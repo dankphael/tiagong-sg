@@ -1,6 +1,8 @@
 import { query } from '@/lib/db';
 import { requireAuth } from '@/lib/auth';
 
+const SG_TODAY = `(now() AT TIME ZONE 'Asia/Singapore')::date`;
+
 export async function PATCH(req) {
   const { error, status, decoded } = requireAuth(req);
   if (error) return Response.json({ error }, { status });
@@ -34,16 +36,15 @@ export async function PATCH(req) {
       // Compute it here, server-side, keyed off the PREVIOUS last_daily_date,
       // so re-sending the same date (e.g. a replayed "Try Again" run, or a
       // retried request) can never bump the streak twice in one day.
-      updates.push(`last_daily_date = $${paramCount}`);
-      params.push(lastDailyDate);
-      paramCount++;
+      // "Today" is the Singapore calendar day, computed by the database, so
+      // the day rolls over at local midnight and a client clock can't skew it.
+      // last_daily_date is a DATE column, so compare date to date.
+      updates.push(`last_daily_date = ${SG_TODAY}`);
       updates.push(`streak = CASE
-        WHEN last_daily_date = $${paramCount} THEN streak
-        WHEN last_daily_date = ($${paramCount}::date - INTERVAL '1 day')::text THEN streak + 1
+        WHEN last_daily_date = ${SG_TODAY} THEN streak
+        WHEN last_daily_date = ${SG_TODAY} - 1 THEN streak + 1
         ELSE 1
       END`);
-      params.push(lastDailyDate);
-      paramCount++;
     } else if (streak != null) {
       // Plain xp/streak sync (no daily-completion event) — trust the client
       // value as before.
@@ -59,12 +60,14 @@ export async function PATCH(req) {
     updates.push(`updated_at = CURRENT_TIMESTAMP`);
     params.push(decoded.userId);
 
-    await query(
-      `UPDATE users SET ${updates.join(', ')} WHERE id = $${paramCount}`,
+    const result = await query(
+      `UPDATE users SET ${updates.join(', ')} WHERE id = $${paramCount}
+       RETURNING streak, to_char(last_daily_date, 'YYYY-MM-DD') AS last_daily_date`,
       params
     );
+    const row = result.rows[0] || {};
 
-    return Response.json({ ok: true }, { status: 200 });
+    return Response.json({ ok: true, streak: row.streak, lastDailyDate: row.last_daily_date || null }, { status: 200 });
   } catch (err) {
     console.error('Error updating XP:', err);
     return Response.json({ error: 'Failed to update XP' }, { status: 500 });
