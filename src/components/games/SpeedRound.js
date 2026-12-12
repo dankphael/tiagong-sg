@@ -51,8 +51,8 @@ export default function SpeedRound({ dialect, dialectId }) {
     return (
       <div style={{ textAlign: "center", padding: "60px 24px" }}>
         <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Zap size={56} /></div>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1A1208", marginBottom: 12 }}>Speed Round</h2>
-        <p style={{ color: "#6B5B45", fontSize: 15, marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", marginBottom: 12 }}>Speed Round</h2>
+        <p style={{ color: "#5E4F3E", fontSize: 15, marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
           Answer as many questions as you can in 60 seconds! +10 XP per correct answer, +15 for speed bonus.
         </p>
         <button className="btn-hover" onClick={start}
@@ -87,12 +87,12 @@ export default function SpeedRound({ dialect, dialectId }) {
     <div>
       {/* Timer bar */}
       <div style={{ marginBottom: 20 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#6B5B45" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#5E4F3E" }}>
           <span>Question {questionIdx + 1} of {questions.length}</span>
-          <span style={{ color: timeLeft <= 10 ? "#C0392B" : dialect.color, fontWeight: 700, fontSize: 16 }}>{timeLeft}s</span>
+          <span style={{ color: timeLeft <= 10 ? "#A3271F" : dialect.color, fontWeight: 700, fontSize: 16 }}>{timeLeft}s</span>
         </div>
-        <div style={{ height: 8, background: "#E8DDD0", borderRadius: 4 }}>
-          <div style={{ width: `${(timeLeft / 60) * 100}%`, height: "100%", background: timeLeft <= 10 ? "#C0392B" : dialect.color, borderRadius: 4, transition: "width 1s linear" }} />
+        <div style={{ height: 8, background: "#E3D7C3", borderRadius: 4 }}>
+          <div style={{ width: `${(timeLeft / 60) * 100}%`, height: "100%", background: timeLeft <= 10 ? "#A3271F" : dialect.color, borderRadius: 4, transition: "width 1s linear" }} />
         </div>
       </div>
 
@@ -130,7 +130,7 @@ export default function SpeedRound({ dialect, dialectId }) {
             }
             setQuestionIdx(i => i + 1);
           }}
-            style={{ padding: "14px 16px", background: "white", border: `2px solid #E8DDD0`, borderRadius: 12, fontSize: 14, cursor: "pointer", color: "#1A1208", fontFamily: "inherit", textAlign: "left", transition: "all 0.2s" }}>
+            style={{ padding: "14px 16px", background: "white", border: `2px solid #E3D7C3`, borderRadius: 12, fontSize: 14, cursor: "pointer", color: "#1B1511", fontFamily: "inherit", textAlign: "left", transition: "all 0.2s" }}>
             <div className="romanized" style={{ fontWeight: 700 }}>{opt}</div>
           </button>
         ))}

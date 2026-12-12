@@ -1,12 +1,12 @@
 // XP and Level system for tiagongSG
 
 export const LEVELS = [
-  { name: "Beginner", minXP: 0, icon: "🌱", color: "#8B7355" },
+  { name: "Beginner", minXP: 0, icon: "🌱", color: "#6E5B46" },
   { name: "Learner", minXP: 100, icon: "📖", color: "#2980B9" },
   { name: "Apprentice", minXP: 300, icon: "🎓", color: "#1A7EA6" },
-  { name: "Speaker", minXP: 600, icon: "🗣️", color: "#A96A08" },
+  { name: "Speaker", minXP: 600, icon: "🗣️", color: "#7A5718" },
   { name: "Conversational", minXP: 1000, icon: "💬", color: "#8E44AD" },
-  { name: "Fluent", minXP: 1500, icon: "🌟", color: "#C0392B" },
+  { name: "Fluent", minXP: 1500, icon: "🌟", color: "#A3271F" },
   { name: "Dialect Master", minXP: 2500, icon: "🏆", color: "#F39C12" },
 ];
 

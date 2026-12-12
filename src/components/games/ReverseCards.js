@@ -56,8 +56,8 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
     return (
       <div style={{ textAlign: "center", padding: "60px 24px" }}>
         <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Repeat size={56} /></div>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1A1208", marginBottom: 12 }}>Reverse Flashcards</h2>
-        <p style={{ color: "#6B5B45", fontSize: 15, marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", marginBottom: 12 }}>Reverse Flashcards</h2>
+        <p style={{ color: "#5E4F3E", fontSize: 15, marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
           See the English meaning — pick the correct {dialect.name} phrase. Harder mode!
         </p>
         <button className="btn-hover" onClick={() => restart(selectedCategory)}
@@ -74,11 +74,11 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
   return (
     <div>
       {/* Progress */}
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#8B7355" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#6E5B46" }}>
         <span>Card {index + 1} of {cards.length}</span>
         <span style={{ color: dialect.color, fontWeight: 600 }}>{sessionKnownCount} known</span>
       </div>
-      <div style={{ height: 4, background: "#E8DDD0", borderRadius: 2, marginBottom: 24 }}>
+      <div style={{ height: 4, background: "#E3D7C3", borderRadius: 2, marginBottom: 24 }}>
         <div style={{ width: `${((index + 1) / cards.length) * 100}%`, height: "100%", background: dialect.color, borderRadius: 2, transition: "width 0.3s" }} />
       </div>
 
@@ -86,7 +86,7 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
       <div style={{ display: "flex", gap: 8, marginBottom: 20, overflowX: "auto", paddingBottom: 4, width: "100%", minWidth: 0 }}>
         {categories.map(cat => (
           <button key={cat.id} className="tab-btn" onClick={() => { onSelectCategory(cat.id); restart(cat.id); }}
-            style={{ flex: "0 0 auto", padding: "8px 12px", borderRadius: 12, background: selectedCategory === cat.id ? dialect.color : "white", color: selectedCategory === cat.id ? "white" : "#1A1208", fontSize: 12, fontWeight: 600, border: `2px solid ${selectedCategory === cat.id ? dialect.color : "#E8DDD0"}`, whiteSpace: "nowrap" }}>
+            style={{ flex: "0 0 auto", padding: "8px 12px", borderRadius: 12, background: selectedCategory === cat.id ? dialect.color : "white", color: selectedCategory === cat.id ? "white" : "#1B1511", fontSize: 12, fontWeight: 600, border: `2px solid ${selectedCategory === cat.id ? dialect.color : "#E3D7C3"}`, whiteSpace: "nowrap" }}>
             {cat.icon} {cat.label}
           </button>
         ))}
@@ -131,7 +131,7 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
             setKnown(prev => { const n = { ...prev }; delete n[key]; return n; });
             setFlipped(false);
             setTimeout(() => setIndex(c => Math.max(0, c - 1)), 150);
-          }} style={{ flex: 1, padding: "13px", background: "#FDEDEC", border: "2px solid #E74C3C", borderRadius: 12, fontSize: 14, fontWeight: 600, color: "#C0392B", cursor: "pointer", fontFamily: "inherit" }}>
+          }} style={{ flex: 1, padding: "13px", background: "#FDEDEC", border: "2px solid #E74C3C", borderRadius: 12, fontSize: 14, fontWeight: 600, color: "#A3271F", cursor: "pointer", fontFamily: "inherit" }}>
             <Repeat size={15} /> Review Again
           </button>
           <button className="btn-hover" onClick={() => {
@@ -147,14 +147,14 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
                 setDone({ score: sessionKnownCount + 1, total: cards.length });
               }
             }, 150);
-          }} style={{ flex: 2, padding: "13px", background: "#EAFAF1", border: "2px solid #27AE60", borderRadius: 12, fontSize: 14, fontWeight: 700, color: "#1A6B3C", cursor: "pointer", fontFamily: "inherit" }}>
+          }} style={{ flex: 2, padding: "13px", background: "#EAFAF1", border: "2px solid #27AE60", borderRadius: 12, fontSize: 14, fontWeight: 700, color: "#2F6B5A", cursor: "pointer", fontFamily: "inherit" }}>
             ✓ Know it!
           </button>
         </div>
       ) : (
         <div style={{ display: "flex", gap: 10, marginBottom: 24 }}>
           <button className="btn-hover" onClick={() => setIndex(i => Math.max(0, i - 1))} disabled={index === 0}
-            style={{ flex: 1, padding: "13px", background: index === 0 ? "#F0EBE3" : "white", border: "2px solid #E8DDD0", borderRadius: 12, fontSize: 14, cursor: index === 0 ? "default" : "pointer", color: index === 0 ? "#8A7866" : "#1A1208", fontFamily: "inherit" }}>
+            style={{ flex: 1, padding: "13px", background: index === 0 ? "#F0EBE3" : "white", border: "2px solid #E3D7C3", borderRadius: 12, fontSize: 14, cursor: index === 0 ? "default" : "pointer", color: index === 0 ? "#8A7866" : "#1B1511", fontFamily: "inherit" }}>
             <ArrowLeft size={15} /> Prev
           </button>
           <button className="btn-hover" onClick={() => {

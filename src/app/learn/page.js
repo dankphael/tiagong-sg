@@ -1,43 +1,33 @@
 'use client';
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
 import { useApp } from "@/components/AppProvider";
-import { SealChip } from "@/components/ui";
+import Signboard from "@/components/Signboard";
 import { dialects } from "@/data/staticData";
 
 export default function LearnIndexPage() {
-  const router = useRouter();
   const { progress } = useApp();
 
   return (
-    <div style={{ maxWidth: 900, margin: "0 auto", padding: "48px 24px" }} className="fade-up">
-      <div style={{ textAlign: "center", marginBottom: 40 }}>
-        <div className="eyebrow" style={{ marginBottom: 8 }}>Choose a Dialect</div>
-        <h1 className="display-1" style={{ fontSize: 44, marginBottom: 12 }}>Start Learning</h1>
-        <p style={{ color: "var(--color-text-muted)", fontSize: 16, maxWidth: 560, margin: "0 auto" }}>
-          Pick a dialect to begin flashcards, story quizzes, and more.
-        </p>
-      </div>
-      <div className="dialect-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 20 }}>
+    <div style={{ maxWidth: 960, margin: "0 auto", padding: "40px 20px 0" }} className="fade-up">
+      <Signboard chinese="学方言" title="Choose a dialect" eyebrow="Start learning">
+        Flashcards, story quizzes and a daily challenge for each one. Pick the dialect your family speaks, or the one you&apos;re curious about.
+      </Signboard>
+      <div className="divider-clouds" role="presentation" />
+      <div className="learn-grid">
         {dialects.map(d => {
-          const dialectProgress = Object.keys(progress).filter(k => k.startsWith(d.id)).length;
+          const started = Object.keys(progress).some(k => k.startsWith(d.id));
           return (
-            <button key={d.id} type="button" className="card card-hover"
-              style={{ padding: 24, cursor: "pointer", textAlign: "left", width: "100%", font: "inherit", color: "inherit" }}
-              onClick={() => router.push(`/learn/${d.id}`)}>
-              <div style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: 14 }}>
-                <SealChip dialect={d} size="lg" />
-                <div>
-                  <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, fontWeight: 700, color: "var(--color-text)" }}>{d.name}</div>
-                  <div style={{ fontSize: 13, color: d.color, fontFamily: "var(--font-chinese)" }}>{d.chinese}</div>
-                </div>
+            <Link key={d.id} href={`/learn/${d.id}`} className="learn-card" style={{ "--seal-color": d.color }}>
+              <Image src={`/images/emblem-${d.id}.webp`} alt="" width={96} height={96} className="learn-card-emblem" />
+              <div>
+                <div className="learn-card-name">{d.name} <span lang="zh">{d.chinese}</span></div>
+                <p className="learn-card-desc">{d.description}</p>
+                <div className="learn-card-meta">{d.origin} · {d.speakers}</div>
+                <div className="learn-card-cta">{started ? "Continue where you left off →" : "Start →"}</div>
               </div>
-              <p style={{ fontSize: 13, color: "var(--color-text-muted)", lineHeight: 1.6, marginBottom: 10 }}>{d.description}</p>
-              <div style={{ fontSize: 12, color: "var(--color-text-faint)" }}>📍 {d.origin} · 👥 {d.speakers}</div>
-              {dialectProgress > 0 && (
-                <div style={{ marginTop: 12, fontSize: 12, color: d.color, fontWeight: 600 }}>Continue where you left off →</div>
-              )}
-            </button>
+            </Link>
           );
         })}
       </div>

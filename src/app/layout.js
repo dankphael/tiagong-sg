@@ -1,30 +1,52 @@
-import { Geist, Geist_Mono, Cormorant_Garamond, Noto_Serif_SC } from "next/font/google";
+import { Fraunces, Source_Sans_3, LXGW_WenKai_TC, Noto_Serif_SC } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { AppProvider } from "@/components/AppProvider";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { XpToastHost } from "@/components/XpToast";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Display serif for headings: soft, slightly wonky optical sizes read as
+// hand-set signage rather than a template serif.
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  axes: ["SOFT", "opsz"],
+});
+
+const sourceSans = Source_Sans_3({
+  variable: "--font-source-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Romanisation (Peh-oe-ji, Jyutping, IPA). Google's pre-split Source Sans 3
+// files leave out U+030D and U+0358, which Peh-oe-ji needs (a̍, o͘), so this
+// is a self-hosted subset that has every character in the dictionary.
+// See src/fonts/LICENSE-romanisation.txt.
+const romanisation = localFont({
+  variable: "--font-romanisation",
+  src: [
+    { path: "../fonts/romanisation-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/romanisation-600.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/romanisation-700.woff2", weight: "700", style: "normal" },
+  ],
 });
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+// Brush-like Kai face for Chinese characters. Its CJK glyphs load on demand
+// (per unicode-range), so it is not preloaded.
+const wenKai = LXGW_WenKai_TC({
+  variable: "--font-wenkai",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "700"],
+  preload: false,
 });
 
+// Fallback for any character WenKai lacks.
 const notoSerifSC = Noto_Serif_SC({
   variable: "--font-noto-serif-sc",
   subsets: ["latin"],
   weight: ["400", "600", "700"],
+  preload: false,
 });
 
 export const viewport = {
@@ -33,9 +55,9 @@ export const viewport = {
 };
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://tiagong.sg"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://tiagongsg.com"),
   title: "tiagongSG",
-  description: "Connect with Sin Sehs and learn Chinese dialects",
+  description: "Learn, hear and record Singapore\u2019s Hokkien, Teochew, Cantonese, Hakka and Hainanese.",
   icons: {
     icon: { url: "/logo/08-app-icon-large.png", type: "image/png" },
     apple: { url: "/logo/08-app-icon-large.png", type: "image/png" },
@@ -46,13 +68,13 @@ export const metadata = {
     type: "website",
     url: "/",
     siteName: "tiagongSG",
-    images: [{ url: "/logo/01-vertical-dark-bg.png", width: 800, height: 600, alt: "tiagongSG" }],
+    images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: "A Singapore shophouse street with clan-association signboards" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "tiagongSG",
     description: "Preserve Singapore's Chinese dialect heritage",
-    images: ["/logo/01-vertical-dark-bg.png"],
+    images: ["/images/og-image.jpg"],
   },
 };
 
@@ -60,7 +82,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} ${notoSerifSC.variable}`}
+      className={`${fraunces.variable} ${sourceSans.variable} ${romanisation.variable} ${wenKai.variable} ${notoSerifSC.variable}`}
     >
       <body className="app-shell">
         <AppProvider>

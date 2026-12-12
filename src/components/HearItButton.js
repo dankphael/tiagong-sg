@@ -51,7 +51,7 @@ export default function HearItButton({ wordId, dialect, phrase, label = "Hear it
     }
   }
 
-  const buttonStyle = { ...(compact ? COMPACT_STYLE : DEFAULT_STYLE), color: clip ? "#1A6B3C" : "#8B7355", ...style };
+  const buttonStyle = { ...(compact ? COMPACT_STYLE : DEFAULT_STYLE), color: clip ? "#2F6B5A" : "#6E5B46", ...style };
   const iconSize = compact ? 11 : 15;
   const Trigger = as === "span" ? "span" : "button";
   const triggerProps = as === "span"
@@ -71,7 +71,7 @@ export default function HearItButton({ wordId, dialect, phrase, label = "Hear it
             <>
               {" · "}
               <button type="button" onClick={onRecord}
-                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 10, color: "#C0392B", fontWeight: 600, textDecoration: "underline" }}>
+                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 10, color: "#A3271F", fontWeight: 600, textDecoration: "underline" }}>
                 Record the real thing
               </button>
             </>

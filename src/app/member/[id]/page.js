@@ -7,6 +7,7 @@ import { useApp } from "@/components/AppProvider";
 import { getAvatar } from "@/lib/avatar";
 import { getLevel } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
+import DialectSeal from "@/components/DialectSeal";
 import { computeBadges } from "@/lib/badges";
 import { Flame, PenLine, Calendar } from "lucide-react";
 
@@ -41,8 +42,8 @@ export default function MemberPage() {
   if (loading) {
     return (
       <div style={{ maxWidth: 640, margin: '0 auto', padding: '48px 24px' }}>
-        <div className="shimmer" style={{ height: 160, borderRadius: 20, background: '#F0E8DA', marginBottom: 20 }} />
-        <div className="shimmer" style={{ height: 80, borderRadius: 14, background: '#F0E8DA' }} />
+        <div className="shimmer" style={{ height: 160, borderRadius: 20, background: '#EBE1CF', marginBottom: 20 }} />
+        <div className="shimmer" style={{ height: 80, borderRadius: 14, background: '#EBE1CF' }} />
       </div>
     );
   }
@@ -71,7 +72,7 @@ export default function MemberPage() {
         <div style={{ fontSize: 56, marginBottom: 10 }}>{getAvatar(profile.gender, profile.role)}</div>
         <div style={{ fontFamily: 'var(--font-serif)', fontSize: 26, color: 'var(--color-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, flexWrap: 'wrap' }}>
           {profile.firstName} {profile.lastName}
-          {profile.verified && <span style={{ color: '#A96A08', fontSize: 18 }} title="Verified">✓</span>}
+          {profile.verified && <span style={{ color: '#7A5718', fontSize: 18 }} title="Verified">✓</span>}
         </div>
         {profile.languageInterest && (
           <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginTop: 4 }}>Learning {profile.languageInterest}</div>
@@ -79,7 +80,7 @@ export default function MemberPage() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', marginTop: 12 }}>
           {memberDialects.map(d => (
             <span key={d.id} className="chip" style={{ background: `${d.color}15`, color: d.color, border: `1px solid ${d.color}40` }}>
-              {d.icon} {d.name} custodian
+              <DialectSeal dialect={d} size={20} /> {d.name} custodian
             </span>
           ))}
         </div>
@@ -133,7 +134,7 @@ export default function MemberPage() {
             </div>
           </div>
           {profile.streak > 0 && (
-            <div style={{ fontSize: 13, color: '#A96A08', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+            <div style={{ fontSize: 13, color: '#7A5718', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
               <Flame size={14} /> {profile.streak} day streak
             </div>
           )}
@@ -146,7 +147,7 @@ export default function MemberPage() {
           ) : (
             <>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                <PenLine size={16} color="#C0392B" />
+                <PenLine size={16} color="#A3271F" />
                 <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--color-text)' }}>{totalContributions} published</div>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>

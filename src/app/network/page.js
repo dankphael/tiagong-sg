@@ -227,7 +227,7 @@ export default function NetworkPage() {
     return 'none';
   }
 
-  const dColors = { Hokkien: "#C0392B", Cantonese: "#8E44AD", Teochew: "#1A6B3C", Hakka: "#A96A08", Hainanese: "#1A7EA6" };
+  const dColors = { Hokkien: "#A3271F", Cantonese: "#8E44AD", Teochew: "#2F6B5A", Hakka: "#7A5718", Hainanese: "#1A7EA6" };
 
   const { filtered: sinSehsFiltered, sorted: sinSehsSorted } = useMemo(() => {
     const sinSehs = registeredUsers.filter(u => (u.role === "mentor" || u.role === "both") && u.id !== currentUser?.id);
@@ -277,24 +277,24 @@ export default function NetworkPage() {
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "40px 24px" }} className="fade-up">
       <div style={{ textAlign: "center", marginBottom: 40 }}>
-        <div style={{ fontSize: 11, letterSpacing: 4, color: "#C0392B", textTransform: "uppercase", marginBottom: 8 }}>Community</div>
-        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(34px, 9vw, 48px)", color: "#1A1208", marginBottom: 12 }}>Network</h1>
-        <p style={{ color: "#8B7355", fontSize: 16, maxWidth: 560, margin: "0 auto" }}>Connect with fellow learners and Sin Sehs (mentors) across Singapore. Keep our dialects alive together.</p>
+        <div style={{ fontSize: 11, letterSpacing: 4, color: "#A3271F", textTransform: "uppercase", marginBottom: 8 }}>Community</div>
+        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(34px, 9vw, 48px)", color: "#1B1511", marginBottom: 12 }}>Network</h1>
+        <p style={{ color: "#6E5B46", fontSize: 16, maxWidth: 560, margin: "0 auto" }}>Connect with fellow learners and Sin Sehs (mentors) across Singapore. Keep our dialects alive together.</p>
       </div>
 
       {/* Main view toggle */}
       <div className="pill-toggle" style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 40, flexWrap: "wrap" }}>
         {[["directory", "Find a Sin Seh"], ["mentorships", "My Mentorships"], ["chats", "Chats"], ["everyone", "Everyone"]].map(([view, label]) => (
           <button key={view} onClick={() => setNetworkView(view)} className={networkView === view ? "active" : ""}
-            style={{ padding: "11px 24px", borderRadius: 10, background: networkView === view ? "#C0392B" : "white", color: networkView === view ? "white" : "#6B5B45", fontSize: 14, border: "2px solid " + (networkView === view ? "#C0392B" : "#E8DDD0"), fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "all 0.2s" }}>
+            style={{ padding: "11px 24px", borderRadius: 10, background: networkView === view ? "#A3271F" : "white", color: networkView === view ? "white" : "#5E4F3E", fontSize: 14, border: "2px solid " + (networkView === view ? "#A3271F" : "#E3D7C3"), fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "all 0.2s" }}>
             {label}
             {view === "mentorships" && pendingRequests.length > 0 && (
-              <span style={{ marginLeft: 8, background: networkView === view ? "rgba(255,255,255,0.3)" : "#C0392B", color: "white", borderRadius: "50%", width: 20, height: 20, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700 }}>
+              <span style={{ marginLeft: 8, background: networkView === view ? "rgba(255,255,255,0.3)" : "#A3271F", color: "white", borderRadius: "50%", width: 20, height: 20, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700 }}>
                 {pendingRequests.length}
               </span>
             )}
             {view === "chats" && totalUnread > 0 && (
-              <span style={{ marginLeft: 8, background: networkView === view ? "rgba(255,255,255,0.3)" : "#C0392B", color: "white", borderRadius: "50%", width: 20, height: 20, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700 }}>
+              <span style={{ marginLeft: 8, background: networkView === view ? "rgba(255,255,255,0.3)" : "#A3271F", color: "white", borderRadius: "50%", width: 20, height: 20, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700 }}>
                 {totalUnread}
               </span>
             )}
@@ -312,11 +312,11 @@ export default function NetworkPage() {
             <div style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: 24 }}>
               <div style={{ fontSize: 36 }}>{requestModal.avatar}</div>
               <div>
-                <div id={requestModalTitleId} style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "#1A1208" }}>Request {requestModal.firstName}</div>
+                <div id={requestModalTitleId} style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "#1B1511" }}>Request {requestModal.firstName}</div>
                 <div style={{ fontSize: 13, color: "var(--color-text-muted)" }}>Sin Seh · {requestModal.languageInterest}</div>
               </div>
             </div>
-            <label htmlFor="request-message" style={{ display: "block", fontSize: 13, color: "#6B5B45", fontWeight: 600, marginBottom: 8 }}>Introduction (optional)</label>
+            <label htmlFor="request-message" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Introduction (optional)</label>
             <textarea
               id="request-message"
               value={requestMessage}
@@ -324,20 +324,20 @@ export default function NetworkPage() {
               maxLength={500}
               rows={4}
               placeholder="Tell this Sin Seh a little about yourself and why you want to learn..."
-              style={{ width: "100%", padding: "12px 16px", borderRadius: 10, border: "2px solid #E8DDD0", fontSize: 14, fontFamily: "inherit", background: "#FAF6F0", resize: "vertical", marginBottom: 20 }}
+              style={{ width: "100%", padding: "12px 16px", borderRadius: 10, border: "2px solid #E3D7C3", fontSize: 14, fontFamily: "inherit", background: "#F4EDE1", resize: "vertical", marginBottom: 20 }}
             />
             {connectError && (
-              <div style={{ background: "#FDEDEC", color: "#C0392B", borderRadius: 8, padding: "10px 14px", fontSize: 13, marginBottom: 16, border: "1px solid #C0392B40" }}>
+              <div style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: 13, marginBottom: 16, border: "1px solid #A3271F40" }}>
                 {connectError}
               </div>
             )}
             <div style={{ display: "flex", gap: 12 }}>
               <button onClick={() => { setRequestModal(null); setRequestMessage(""); setConnectError(null); }}
-                style={{ flex: 1, padding: "13px", borderRadius: 10, background: "#F5F0EA", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#6B5B45" }}>
+                style={{ flex: 1, padding: "13px", borderRadius: 10, background: "#F5F0EA", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
                 Cancel
               </button>
               <button onClick={async () => { const ok = await sendConnectRequest(requestModal.id, requestMessage, requestModal.firstName); if (ok) { setRequestModal(null); setRequestMessage(""); } }}
-                style={{ flex: 1, padding: "13px", borderRadius: 10, background: "#C0392B", color: "white", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                style={{ flex: 1, padding: "13px", borderRadius: 10, background: "#A3271F", color: "white", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                 Send Request
               </button>
             </div>
@@ -352,22 +352,22 @@ export default function NetworkPage() {
           <div ref={removeConfirmRef} role="dialog" aria-modal="true" aria-labelledby={removeConfirmTitleId} tabIndex={-1}
             style={{ background: "white", borderRadius: 20, padding: 36, maxWidth: 420, width: "100%", maxHeight: "85vh", overflowY: "auto", boxShadow: "0 8px 40px rgba(0,0,0,0.2)", outline: "none" }}
             onClick={e => e.stopPropagation()}>
-            <div id={removeConfirmTitleId} style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "#1A1208", marginBottom: 12 }}>Remove Connection?</div>
-            <p style={{ fontSize: 14, color: "#6B5B45", marginBottom: 24, lineHeight: 1.6 }}>
+            <div id={removeConfirmTitleId} style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "#1B1511", marginBottom: 12 }}>Remove Connection?</div>
+            <p style={{ fontSize: 14, color: "#5E4F3E", marginBottom: 24, lineHeight: 1.6 }}>
               This will disconnect you from <strong>{removeConfirm.name}</strong> and permanently delete your chat history with them. You can always send a new connection request later, but the conversation cannot be recovered.
             </p>
             {connectError && (
-              <div style={{ background: "#FDEDEC", color: "#C0392B", borderRadius: 8, padding: "10px 14px", fontSize: 13, marginBottom: 16, border: "1px solid #C0392B40" }}>
+              <div style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: 13, marginBottom: 16, border: "1px solid #A3271F40" }}>
                 {connectError}
               </div>
             )}
             <div style={{ display: "flex", gap: 12 }}>
               <button onClick={() => setRemoveConfirm(null)}
-                style={{ flex: 1, padding: "12px", borderRadius: 10, background: "#F5F0EA", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#6B5B45" }}>
+                style={{ flex: 1, padding: "12px", borderRadius: 10, background: "#F5F0EA", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
                 Cancel
               </button>
               <button onClick={() => removeConnection(removeConfirm.id)}
-                style={{ flex: 1, padding: "12px", borderRadius: 10, background: "#C0392B", color: "white", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                style={{ flex: 1, padding: "12px", borderRadius: 10, background: "#A3271F", color: "white", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                 Remove
               </button>
             </div>
@@ -381,18 +381,18 @@ export default function NetworkPage() {
           <div style={{ background: "linear-gradient(135deg, #2C1508, #4A1F10)", borderRadius: 20, padding: "36px 32px", marginBottom: 24, display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "var(--color-primary)" }}><GraduationCap size={48} /></div>
             <div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(26px, 7vw, 36px)", fontWeight: 700, color: "#F5E6C8" }}>Sin Seh <span style={{ fontStyle: "italic", color: "#C0392B" }}>先生</span></div>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(26px, 7vw, 36px)", fontWeight: 700, color: "#F4EDE1" }}>Sin Seh <span style={{ fontStyle: "italic", color: "#A3271F" }}>先生</span></div>
               <div style={{ fontSize: 14, color: "#A08060", marginTop: 4, marginBottom: 8 }}>Mentorship Programme · Completely Free</div>
-              <p style={{ color: "#8B7355", fontSize: 14, lineHeight: 1.7, maxWidth: 560 }}>Connect with native speakers who give their time freely. Find a mentor for your dialect journey below.</p>
+              <p style={{ color: "#6E5B46", fontSize: 14, lineHeight: 1.7, maxWidth: 560 }}>Connect with native speakers who give their time freely. Find a mentor for your dialect journey below.</p>
             </div>
           </div>
 
           {/* Role-aware CTA */}
           {!currentUser ? (
-            <div style={{ background: "#FAF6F0", borderRadius: 14, padding: "16px 24px", marginBottom: 28, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, border: "1px dashed #D4C9B8" }}>
-              <div style={{ fontSize: 14, color: "#8B7355" }}>Register your profile to access mentorship features.</div>
+            <div style={{ background: "#F4EDE1", borderRadius: 14, padding: "16px 24px", marginBottom: 28, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, border: "1px dashed #D4C9B8" }}>
+              <div style={{ fontSize: 14, color: "#6E5B46" }}>Register your profile to access mentorship features.</div>
               <button onClick={() => router.push("/profile")} className="btn-hover"
-                style={{ padding: "10px 20px", borderRadius: 10, background: "#1A1208", color: "#F5E6C8", border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                style={{ padding: "10px 20px", borderRadius: 10, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                 Register Profile
               </button>
             </div>
@@ -413,12 +413,12 @@ export default function NetworkPage() {
             <Search size={16} style={{ position: "absolute", left: 16, top: "50%", transform: "translateY(-50%)", color: "#B8A898" }} />
             <input type="text" value={sinsehSearch} onChange={e => setSinsehSearch(e.target.value)}
               placeholder="Search mentors by name or username..."
-              className="input" style={{ width: "100%", padding: "14px 16px 14px 44px", borderRadius: 12, border: "2px solid #E8DDD0", fontSize: 14, fontFamily: "inherit", outline: "none", background: "white", boxSizing: "border-box" }} />
+              className="input" style={{ width: "100%", padding: "14px 16px 14px 44px", borderRadius: 12, border: "2px solid #E3D7C3", fontSize: 14, fontFamily: "inherit", outline: "none", background: "white", boxSizing: "border-box" }} />
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12, justifyContent: "center" }}>
             {["All", "Hokkien", "Cantonese", "Teochew", "Hakka", "Hainanese"].map(f => (
               <button key={f} onClick={() => setSinSehDialectFilter(f)} className={sinSehDialectFilter === f ? "active" : ""}
-                style={{ padding: "7px 16px", borderRadius: 20, background: sinSehDialectFilter === f ? "#C0392B" : "white", color: sinSehDialectFilter === f ? "white" : "#6B5B45", fontSize: 13, border: "1px solid " + (sinSehDialectFilter === f ? "#C0392B" : "#E8DDD0"), fontWeight: sinSehDialectFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
+                style={{ padding: "7px 16px", borderRadius: 20, background: sinSehDialectFilter === f ? "#A3271F" : "white", color: sinSehDialectFilter === f ? "white" : "#5E4F3E", fontSize: 13, border: "1px solid " + (sinSehDialectFilter === f ? "#A3271F" : "#E3D7C3"), fontWeight: sinSehDialectFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
                 {f === "All" ? "All Dialects" : f}
               </button>
             ))}
@@ -426,7 +426,7 @@ export default function NetworkPage() {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12, justifyContent: "center" }}>
             {["All", "Male", "Female"].map(f => (
               <button key={f} onClick={() => setSinSehGenderFilter(f)}
-                style={{ padding: "7px 14px", borderRadius: 20, background: sinSehGenderFilter === f ? "#C0392B" : "white", color: sinSehGenderFilter === f ? "white" : "#6B5B45", fontSize: 12, border: "1px solid " + (sinSehGenderFilter === f ? "#C0392B" : "#E8DDD0"), fontWeight: sinSehGenderFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit" }}>
+                style={{ padding: "7px 14px", borderRadius: 20, background: sinSehGenderFilter === f ? "#A3271F" : "white", color: sinSehGenderFilter === f ? "white" : "#5E4F3E", fontSize: 12, border: "1px solid " + (sinSehGenderFilter === f ? "#A3271F" : "#E3D7C3"), fontWeight: sinSehGenderFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit" }}>
                 {f === "All" ? "All Genders" : f}
               </button>
             ))}
@@ -434,7 +434,7 @@ export default function NetworkPage() {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12, justifyContent: "center" }}>
             {["All", "Under 18", "18–24", "25–34", "35–44", "45+"] .map(f => (
               <button key={f} onClick={() => setSinSehAgeFilter(f)}
-                style={{ padding: "7px 14px", borderRadius: 20, background: sinSehAgeFilter === f ? "#C0392B" : "white", color: sinSehAgeFilter === f ? "white" : "#6B5B45", fontSize: 12, border: "1px solid " + (sinSehAgeFilter === f ? "#C0392B" : "#E8DDD0"), fontWeight: sinSehAgeFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit" }}>
+                style={{ padding: "7px 14px", borderRadius: 20, background: sinSehAgeFilter === f ? "#A3271F" : "white", color: sinSehAgeFilter === f ? "white" : "#5E4F3E", fontSize: 12, border: "1px solid " + (sinSehAgeFilter === f ? "#A3271F" : "#E3D7C3"), fontWeight: sinSehAgeFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit" }}>
                 {f === "All" ? "All Ages" : f}
               </button>
             ))}
@@ -444,14 +444,14 @@ export default function NetworkPage() {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 28, justifyContent: "center" }}>
             {[["All", "Any intent"], ...INTENTS.map(i => [i.id, i.label])].map(([id, label]) => (
               <button key={id} onClick={() => setSinSehIntentFilter(id)} className={sinSehIntentFilter === id ? "active" : ""}
-                style={{ padding: "6px 14px", borderRadius: 20, background: sinSehIntentFilter === id ? "#1A1208" : "#FAF6F0", color: sinSehIntentFilter === id ? "#F5E6C8" : "#8B7355", fontSize: 12, border: "1px solid " + (sinSehIntentFilter === id ? "#1A1208" : "#E8DDD0"), fontWeight: sinSehIntentFilter === id ? 600 : 400, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
+                style={{ padding: "6px 14px", borderRadius: 20, background: sinSehIntentFilter === id ? "#1B1511" : "#F4EDE1", color: sinSehIntentFilter === id ? "#F4EDE1" : "#6E5B46", fontSize: 12, border: "1px solid " + (sinSehIntentFilter === id ? "#1B1511" : "#E3D7C3"), fontWeight: sinSehIntentFilter === id ? 600 : 400, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
                 {label}
               </button>
             ))}
           </div>
 
           {connectError && (
-            <div style={{ background: "#FDEDEC", color: "#C0392B", borderRadius: 10, padding: "12px 16px", fontSize: 13, border: "1px solid #C0392B40", marginBottom: 20 }}>
+            <div style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 10, padding: "12px 16px", fontSize: 13, border: "1px solid #A3271F40", marginBottom: 20 }}>
               {connectError}
             </div>
           )}
@@ -463,29 +463,29 @@ export default function NetworkPage() {
             return profilesLoading ? (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: 24 }}>
                 {[0, 1, 2].map(i => (
-                  <div key={i} className="card shimmer" style={{ padding: 28, height: 180, background: "#F0E8DA" }} />
+                  <div key={i} className="card shimmer" style={{ padding: 28, height: 180, background: "#EBE1CF" }} />
                 ))}
               </div>
             ) : profilesError ? (
               <div style={{ textAlign: "center", padding: "60px 24px", color: "var(--color-text-muted)" }}>
-                <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "#C0392B" }}><UserCheck size={40} /></div>
-                <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1A1208", marginBottom: 8 }}>Couldn&apos;t load Sin Sehs</div>
+                <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "#A3271F" }}><UserCheck size={40} /></div>
+                <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1B1511", marginBottom: 8 }}>Couldn&apos;t load Sin Sehs</div>
                 <p style={{ fontSize: 14, marginBottom: 20 }}>Something went wrong on our end — try again.</p>
                 <button className="btn-hover" onClick={loadProfiles}
-                  style={{ padding: "10px 24px", background: "#1A1208", color: "#F5E6C8", border: "none", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                  style={{ padding: "10px 24px", background: "#1B1511", color: "#F4EDE1", border: "none", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                   Retry
                 </button>
               </div>
             ) : filtered.length === 0 ? (
               <div style={{ textAlign: "center", padding: "60px 24px", color: "var(--color-text-muted)" }}>
                 <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "var(--color-primary)" }}><UserCheck size={40} /></div>
-                <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1A1208", marginBottom: 8 }}>No Sin Sehs found</div>
+                <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1B1511", marginBottom: 8 }}>No Sin Sehs found</div>
                 <p style={{ fontSize: 14 }}>{sinSehDialectFilter !== "All" || sinsehSearch || sinSehGenderFilter !== "All" || sinSehAgeFilter !== "All" || sinSehIntentFilter !== "All" ? "No mentors match your filters — try adjusting them." : sinSehDialectFilter !== "All" ? `No mentors available for ${sinSehDialectFilter} yet.` : "Be the first — set your role to Mentor in your Profile."}</p>
               </div>
             ) : (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: 24 }}>
                 {sorted.map(m => {
-                  const dialectColor = dColors[m.languageInterest] || "#8B7355";
+                  const dialectColor = dColors[m.languageInterest] || "#6E5B46";
                   const status = currentUser ? getConnectionStatus(m.id) : 'none';
                   const isDialectMatch = currentUser?.languageInterest === m.languageInterest;
                   const isGreatMatch = currentUser && m._matchScore >= 50;
@@ -493,22 +493,22 @@ export default function NetworkPage() {
                   return (
                     <div key={m.id} className="card" style={{ padding: 28, position: "relative" }}>
                       {isGreatMatch ? (
-                        <div style={{ position: "absolute", top: 12, right: 12, fontSize: 11, background: "#C0392B", color: "white", padding: "4px 8px", borderRadius: 6, fontWeight: 700 }}>
+                        <div style={{ position: "absolute", top: 12, right: 12, fontSize: 11, background: "#A3271F", color: "white", padding: "4px 8px", borderRadius: 6, fontWeight: 700 }}>
                           ⭐ Great match
                         </div>
                       ) : isDialectMatch && currentUser && (
-                        <div style={{ position: "absolute", top: 12, right: 12, fontSize: 11, background: "#1A6B3C", color: "white", padding: "4px 8px", borderRadius: 6, fontWeight: 700 }}>
+                        <div style={{ position: "absolute", top: 12, right: 12, fontSize: 11, background: "#2F6B5A", color: "white", padding: "4px 8px", borderRadius: 6, fontWeight: 700 }}>
                           Matches your dialect ✓
                         </div>
                       )}
                       <div style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: 14 }}>
-                        <div style={{ fontSize: 44, background: "#FAF6F0", borderRadius: "50%", width: 60, height: 60, display: "flex", alignItems: "center", justifyContent: "center" }}>{m.avatar}</div>
+                        <div style={{ fontSize: 44, background: "#F4EDE1", borderRadius: "50%", width: 60, height: 60, display: "flex", alignItems: "center", justifyContent: "center" }}>{m.avatar}</div>
                         <div>
-                          <div style={{ fontWeight: 700, fontSize: 17, color: "#1A1208", display: "flex", alignItems: "center", gap: 6 }}>
+                          <div style={{ fontWeight: 700, fontSize: 17, color: "#1B1511", display: "flex", alignItems: "center", gap: 6 }}>
                             <Link href={`/member/${m.id}`} style={{ color: "inherit", textDecoration: "none" }} onClick={e => e.stopPropagation()}>
                               {m.firstName} {m.lastName}
                             </Link>
-                            {m.verified && <span title="Verified Sin Seh" style={{ display: "inline-flex", color: "#A96A08" }}><BadgeCheck size={16} /></span>}
+                            {m.verified && <span title="Verified Sin Seh" style={{ display: "inline-flex", color: "#7A5718" }}><BadgeCheck size={16} /></span>}
                           </div>
                           {m.username && <div style={{ fontSize: 11, color: "#B8A898" }}>@{m.username}</div>}
                           <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>{[m.ageBand, m.occupation].filter(Boolean).join(" · ")}</div>
@@ -516,34 +516,34 @@ export default function NetworkPage() {
                       </div>
                       <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
                         <span style={{ fontSize: 12, background: dialectColor + "18", color: dialectColor, padding: "4px 12px", borderRadius: 12, fontWeight: 600 }}>{m.languageInterest}</span>
-                        {m.gender && <span style={{ fontSize: 11, background: m.gender === "male" ? "#EEF2FF" : "#FDEDEC", color: m.gender === "male" ? "#3B5998" : "#C0392B", padding: "4px 10px", borderRadius: 8, fontWeight: 600, textTransform: "capitalize" }}>{m.gender}</span>}
-                        <span style={{ fontSize: 11, background: "#FEF3E2", color: "#A96A08", padding: "4px 10px", borderRadius: 8, fontWeight: 600 }}>Sin Seh</span>
+                        {m.gender && <span style={{ fontSize: 11, background: m.gender === "male" ? "#EEF2FF" : "#FDEDEC", color: m.gender === "male" ? "#3B5998" : "#A3271F", padding: "4px 10px", borderRadius: 8, fontWeight: 600, textTransform: "capitalize" }}>{m.gender}</span>}
+                        <span style={{ fontSize: 11, background: "#FEF3E2", color: "#7A5718", padding: "4px 10px", borderRadius: 8, fontWeight: 600 }}>Sin Seh</span>
                         {m.menteeCount > 0 && (
-                          <span style={{ fontSize: 11, background: "#F5F0EA", color: "#6B5B45", padding: "4px 10px", borderRadius: 8, fontWeight: 600 }}>{m.menteeCount} mentee{m.menteeCount > 1 ? "s" : ""}</span>
+                          <span style={{ fontSize: 11, background: "#F5F0EA", color: "#5E4F3E", padding: "4px 10px", borderRadius: 8, fontWeight: 600 }}>{m.menteeCount} mentee{m.menteeCount > 1 ? "s" : ""}</span>
                         )}
                         {hk && (
-                          <span style={{ fontSize: 11, background: "#F5F0EA", color: "#6B5B45", padding: "4px 10px", borderRadius: 8, fontWeight: 600 }}>{hk.shortName || hk.name}</span>
+                          <span style={{ fontSize: 11, background: "#F5F0EA", color: "#5E4F3E", padding: "4px 10px", borderRadius: 8, fontWeight: 600 }}>{hk.shortName || hk.name}</span>
                         )}
                       </div>
                       {m.bio && (
-                        <p style={{ fontSize: 13, color: "#6B5B45", lineHeight: 1.5, marginBottom: 10, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                        <p style={{ fontSize: 13, color: "#5E4F3E", lineHeight: 1.5, marginBottom: 10, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
                           {m.bio}
                         </p>
                       )}
                       {currentUser && m._matchReasons?.length > 0 && (
                         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 14 }}>
                           {m._matchReasons.map((r, i) => (
-                            <span key={i} style={{ fontSize: 11, background: "#EAFAF1", color: "#1A6B3C", padding: "3px 9px", borderRadius: 8, fontWeight: 500 }}>{r}</span>
+                            <span key={i} style={{ fontSize: 11, background: "#EAFAF1", color: "#2F6B5A", padding: "3px 9px", borderRadius: 8, fontWeight: 500 }}>{r}</span>
                           ))}
                         </div>
                       )}
                       {status === 'accepted' ? (
                         <button className="btn-hover" onClick={() => openChatWith(m.id)}
-                          style={{ width: "100%", padding: "12px", borderRadius: 10, background: "#EAFAF1", border: "1px solid #1A6B3C40", fontSize: 13, color: "#1A6B3C", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                          style={{ width: "100%", padding: "12px", borderRadius: 10, background: "#EAFAF1", border: "1px solid #2F6B5A40", fontSize: 13, color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                           <MessageCircle size={15} /> Open Chat
                         </button>
                       ) : status === 'sent' ? (
-                        <div style={{ padding: "12px", borderRadius: 10, background: "#FEF3E2", color: "#A96A08", fontSize: 13, fontWeight: 600, textAlign: "center", border: "1px solid #D4860B40" }}>
+                        <div style={{ padding: "12px", borderRadius: 10, background: "#FEF3E2", color: "#7A5718", fontSize: 13, fontWeight: 600, textAlign: "center", border: "1px solid #D4860B40" }}>
                           Request Sent ✓
                         </div>
                       ) : status === 'received' ? (
@@ -553,12 +553,12 @@ export default function NetworkPage() {
                         </button>
                       ) : !currentUser ? (
                         <button className="btn-hover" onClick={() => router.push("/profile")}
-                          style={{ width: "100%", padding: "12px", borderRadius: 10, background: "#F5F0EA", color: "#8B7355", border: "1px dashed #D4C9B8", fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}>
+                          style={{ width: "100%", padding: "12px", borderRadius: 10, background: "#F5F0EA", color: "#6E5B46", border: "1px dashed #D4C9B8", fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}>
                           Register to Connect
                         </button>
                       ) : (
                         <button className="btn-hover" onClick={() => { setRequestModal(m); setRequestMessage(""); }}
-                          style={{ width: "100%", padding: "12px", borderRadius: 10, background: "#1A1208", color: "#F5E6C8", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                          style={{ width: "100%", padding: "12px", borderRadius: 10, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                           Request Mentorship
                         </button>
                       )}
@@ -577,18 +577,18 @@ export default function NetworkPage() {
           <div style={{ background: "linear-gradient(135deg, #2C1508, #4A1F10)", borderRadius: 20, padding: "36px 32px", marginBottom: 24, display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "var(--color-primary)" }}><GraduationCap size={48} /></div>
             <div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(26px, 7vw, 36px)", fontWeight: 700, color: "#F5E6C8" }}>Sin Seh <span style={{ fontStyle: "italic", color: "#C0392B" }}>先生</span></div>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(26px, 7vw, 36px)", fontWeight: 700, color: "#F4EDE1" }}>Sin Seh <span style={{ fontStyle: "italic", color: "#A3271F" }}>先生</span></div>
               <div style={{ fontSize: 14, color: "#A08060", marginTop: 4, marginBottom: 8 }}>Mentorship Programme · Completely Free</div>
-              <p style={{ color: "#8B7355", fontSize: 14, lineHeight: 1.7, maxWidth: 560 }}>Connect with native speakers who give their time freely. Set your role in your Profile, then find a Sin Seh or manage your mentees here.</p>
+              <p style={{ color: "#6E5B46", fontSize: 14, lineHeight: 1.7, maxWidth: 560 }}>Connect with native speakers who give their time freely. Set your role in your Profile, then find a Sin Seh or manage your mentees here.</p>
             </div>
           </div>
 
           {/* Role-aware CTA banner */}
           {!currentUser ? (
-            <div style={{ background: "#FAF6F0", borderRadius: 14, padding: "16px 24px", marginBottom: 28, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, border: "1px dashed #D4C9B8" }}>
-              <div style={{ fontSize: 14, color: "#8B7355" }}>Register your profile to access mentorship features.</div>
+            <div style={{ background: "#F4EDE1", borderRadius: 14, padding: "16px 24px", marginBottom: 28, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, border: "1px dashed #D4C9B8" }}>
+              <div style={{ fontSize: 14, color: "#6E5B46" }}>Register your profile to access mentorship features.</div>
               <button onClick={() => router.push("/profile")} className="btn-hover"
-                style={{ padding: "10px 20px", borderRadius: 10, background: "#1A1208", color: "#F5E6C8", border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                style={{ padding: "10px 20px", borderRadius: 10, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                 Register Profile
               </button>
             </div>
@@ -612,14 +612,14 @@ export default function NetworkPage() {
             return (
               <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
                 {connectError && (
-                  <div style={{ background: "#FDEDEC", color: "#C0392B", borderRadius: 10, padding: "12px 16px", fontSize: 13, border: "1px solid #C0392B40" }}>
+                  <div style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 10, padding: "12px 16px", fontSize: 13, border: "1px solid #A3271F40" }}>
                     {connectError}
                   </div>
                 )}
                 {!currentUser ? (
                   <div style={{ textAlign: "center", padding: "60px 24px", color: "var(--color-text-muted)" }}>
                     <div style={{ fontSize: 48, marginBottom: 16 }}><Handshake size={40} /></div>
-                    <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1A1208", marginBottom: 16 }}>Sign in to view your mentorships</div>
+                    <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1B1511", marginBottom: 16 }}>Sign in to view your mentorships</div>
                     <Link href={`/signin?next=${encodeURIComponent("/network")}`} className="btn-primary" style={{ textDecoration: "none", display: "inline-block" }}>
                       Sign In
                     </Link>
@@ -627,16 +627,16 @@ export default function NetworkPage() {
                 ) : connectionsLoading ? (
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 260px), 1fr))", gap: 16 }}>
                     {[0, 1, 2].map(i => (
-                      <div key={i} className="card shimmer" style={{ padding: 24, height: 120, background: "#F0E8DA" }} />
+                      <div key={i} className="card shimmer" style={{ padding: 24, height: 120, background: "#EBE1CF" }} />
                     ))}
                   </div>
                 ) : !hasAny ? (
                   <div style={{ textAlign: "center", padding: "60px 24px", color: "var(--color-text-muted)" }}>
                     <div style={{ fontSize: 48, marginBottom: 16 }}><Sprout size={40} /></div>
-                    <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1A1208", marginBottom: 8 }}>No mentorships yet</div>
+                    <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1B1511", marginBottom: 8 }}>No mentorships yet</div>
                     <p style={{ fontSize: 14, marginBottom: 24 }}>Browse Sin Sehs and send a request to get started.</p>
                     <button onClick={() => setNetworkView("directory")} className="btn-hover"
-                      style={{ background: "#C0392B", color: "white", border: "none", padding: "12px 28px", borderRadius: 10, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}>
+                      style={{ background: "#A3271F", color: "white", border: "none", padding: "12px 28px", borderRadius: 10, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}>
                       Find a Sin Seh
                     </button>
                   </div>
@@ -644,28 +644,28 @@ export default function NetworkPage() {
                   <>
                     {incoming.length > 0 && (
                       <div>
-                        <div style={{ fontSize: 11, letterSpacing: 3, color: "#C0392B", textTransform: "uppercase", marginBottom: 16, fontWeight: 700 }}>Incoming Requests ({incoming.length})</div>
+                        <div style={{ fontSize: 11, letterSpacing: 3, color: "#A3271F", textTransform: "uppercase", marginBottom: 16, fontWeight: 700 }}>Incoming Requests ({incoming.length})</div>
                         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                           {incoming.map(r => {
-                            const dialectColor = dColors[r.language_interest] || "#8B7355";
+                            const dialectColor = dColors[r.language_interest] || "#6E5B46";
                             return (
                               <div key={r.id} className="card" style={{ padding: "20px 24px", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
                                 <div style={{ flex: 1, minWidth: 200 }}>
-                                  <div style={{ fontWeight: 700, fontSize: 16, color: "#1A1208" }}>{r.first_name} {r.last_name}</div>
+                                  <div style={{ fontWeight: 700, fontSize: 16, color: "#1B1511" }}>{r.first_name} {r.last_name}</div>
                                   <div style={{ fontSize: 12, color: "var(--color-text-muted)", marginBottom: 8 }}>{[r.ageBand, r.occupation].filter(Boolean).join(" · ")}</div>
                                   <span style={{ fontSize: 11, background: dialectColor + "18", color: dialectColor, padding: "3px 10px", borderRadius: 12, fontWeight: 600 }}>{r.language_interest}</span>
                                   <span style={{ fontSize: 11, background: "#EEF2FF", color: "#5B21B6", padding: "3px 8px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize", marginLeft: 6 }}>{r.role}</span>
                                   {r.message && (
-                                    <div style={{ marginTop: 10, fontSize: 13, color: "#6B5B45", fontStyle: "italic", background: "#FAF6F0", borderRadius: 8, padding: "8px 12px" }}>&quot;{r.message}&quot;</div>
+                                    <div style={{ marginTop: 10, fontSize: 13, color: "#5E4F3E", fontStyle: "italic", background: "#F4EDE1", borderRadius: 8, padding: "8px 12px" }}>&quot;{r.message}&quot;</div>
                                   )}
                                 </div>
                                 <div style={{ display: "flex", gap: 8 }}>
                                   <button onClick={() => rejectConnectRequest(r.id)} className="btn-hover"
-                                    style={{ padding: "10px 18px", borderRadius: 10, background: "#FDEDEC", color: "#C0392B", border: "1px solid #C0392B40", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                                    style={{ padding: "10px 18px", borderRadius: 10, background: "#FDEDEC", color: "#A3271F", border: "1px solid #A3271F40", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                                     Decline
                                   </button>
                                   <button onClick={() => acceptConnectRequest(r.id)} className="btn-hover"
-                                    style={{ padding: "10px 18px", borderRadius: 10, background: "#1A6B3C", color: "white", border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                                    style={{ padding: "10px 18px", borderRadius: 10, background: "#2F6B5A", color: "white", border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                                     Accept
                                   </button>
                                 </div>
@@ -677,16 +677,16 @@ export default function NetworkPage() {
                     )}
                     {sent.length > 0 && (
                       <div>
-                        <div style={{ fontSize: 11, letterSpacing: 3, color: "#8B7355", textTransform: "uppercase", marginBottom: 16, fontWeight: 700 }}>Sent Requests ({sent.length})</div>
+                        <div style={{ fontSize: 11, letterSpacing: 3, color: "#6E5B46", textTransform: "uppercase", marginBottom: 16, fontWeight: 700 }}>Sent Requests ({sent.length})</div>
                         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                           {sent.map(c => (
                             <div key={c.id} className="card" style={{ padding: "20px 24px", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", background: "#FEF9F0", borderColor: "#D4860B30" }}>
                               <div style={{ flex: 1 }}>
-                                <div style={{ fontWeight: 700, fontSize: 16, color: "#1A1208" }}>{c.connected_user_name}</div>
-                                <span style={{ fontSize: 11, background: "#FEF3E2", color: "#A96A08", padding: "3px 8px", borderRadius: 8, fontWeight: 700 }}>Sin Seh · {c.connected_user_dialect}</span>
-                                {c.message && <div style={{ marginTop: 8, fontSize: 13, color: "#6B5B45", fontStyle: "italic" }}>&quot;{c.message}&quot;</div>}
+                                <div style={{ fontWeight: 700, fontSize: 16, color: "#1B1511" }}>{c.connected_user_name}</div>
+                                <span style={{ fontSize: 11, background: "#FEF3E2", color: "#7A5718", padding: "3px 8px", borderRadius: 8, fontWeight: 700 }}>Sin Seh · {c.connected_user_dialect}</span>
+                                {c.message && <div style={{ marginTop: 8, fontSize: 13, color: "#5E4F3E", fontStyle: "italic" }}>&quot;{c.message}&quot;</div>}
                               </div>
-                              <div style={{ fontSize: 13, color: "#A96A08", fontWeight: 600 }}>Awaiting response…</div>
+                              <div style={{ fontSize: 13, color: "#7A5718", fontWeight: 600 }}>Awaiting response…</div>
                             </div>
                           ))}
                         </div>
@@ -705,15 +705,15 @@ export default function NetworkPage() {
                         <>
                           {validMentorships.length > 0 && (
                             <div>
-                              <div style={{ fontSize: 11, letterSpacing: 3, color: "#1A6B3C", textTransform: "uppercase", marginBottom: 16, fontWeight: 700 }}>Active Mentorships ({validMentorships.length})</div>
+                              <div style={{ fontSize: 11, letterSpacing: 3, color: "#2F6B5A", textTransform: "uppercase", marginBottom: 16, fontWeight: 700 }}>Active Mentorships ({validMentorships.length})</div>
                               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 260px), 1fr))", gap: 16 }}>
                                 {validMentorships.map(c => {
-                                  const dialectColor = dColors[c.connected_user_dialect] || "#8B7355";
+                                  const dialectColor = dColors[c.connected_user_dialect] || "#6E5B46";
                                   return (
                                     <div key={c.id} className="card" style={{ padding: 24 }}>
                                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
-                                        <div style={{ fontWeight: 700, fontSize: 16, color: "#1A1208" }}>{c.connected_user_name}</div>
-                                        <span style={{ fontSize: 11, background: c.connected_user_role === "mentor" ? "#FEF3E2" : "#EEF2FF", color: c.connected_user_role === "mentor" ? "#A96A08" : "#5B21B6", padding: "4px 8px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize" }}>
+                                        <div style={{ fontWeight: 700, fontSize: 16, color: "#1B1511" }}>{c.connected_user_name}</div>
+                                        <span style={{ fontSize: 11, background: c.connected_user_role === "mentor" ? "#FEF3E2" : "#EEF2FF", color: c.connected_user_role === "mentor" ? "#7A5718" : "#5B21B6", padding: "4px 8px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize" }}>
                                           {c.connected_user_role}
                                         </span>
                                       </div>
@@ -721,11 +721,11 @@ export default function NetworkPage() {
                                         <span style={{ fontSize: 11, background: dialectColor + "18", color: dialectColor, padding: "3px 10px", borderRadius: 12, fontWeight: 600, display: "block", marginBottom: 10 }}>{c.connected_user_dialect}</span>
                                       )}
                                       <button className="btn-hover" onClick={() => openChatWith(c.connected_user_id)}
-                                        style={{ width: "100%", padding: "10px 14px", borderRadius: 10, background: "#EAFAF1", border: "1px solid #1A6B3C40", fontSize: 13, color: "#1A6B3C", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", marginBottom: 8 }}>
+                                        style={{ width: "100%", padding: "10px 14px", borderRadius: 10, background: "#EAFAF1", border: "1px solid #2F6B5A40", fontSize: 13, color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", marginBottom: 8 }}>
                                         <MessageCircle size={15} /> Open Chat
                                       </button>
                                       <button onClick={() => setRemoveConfirm({ id: c.id, name: c.connected_user_name })} className="btn-hover"
-                                        style={{ width: "100%", padding: "8px", borderRadius: 8, background: "#FDEDEC", color: "#C0392B", border: "1px solid #C0392B40", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                                        style={{ width: "100%", padding: "8px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", border: "1px solid #A3271F40", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                                         Remove Connection
                                       </button>
                                     </div>
@@ -736,18 +736,18 @@ export default function NetworkPage() {
                           )}
                           {lapsedMentorships.length > 0 && (
                             <div>
-                              <div style={{ fontSize: 11, letterSpacing: 3, color: "#8B7355", textTransform: "uppercase", marginBottom: 8, fontWeight: 700 }}>Lapsed Mentorships ({lapsedMentorships.length})</div>
-                              <div style={{ background: "#FEF9F0", borderRadius: 12, padding: 12, marginBottom: 20, fontSize: 12, color: "#8B7355", border: "1px solid #D4860B30" }}>
+                              <div style={{ fontSize: 11, letterSpacing: 3, color: "#6E5B46", textTransform: "uppercase", marginBottom: 8, fontWeight: 700 }}>Lapsed Mentorships ({lapsedMentorships.length})</div>
+                              <div style={{ background: "#FEF9F0", borderRadius: 12, padding: 12, marginBottom: 20, fontSize: 12, color: "#6E5B46", border: "1px solid #D4860B30" }}>
                                 These connections no longer match your current role — both of you may now have the same role. You can remove them below.
                               </div>
                               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 260px), 1fr))", gap: 16 }}>
                                 {lapsedMentorships.map(c => {
-                                  const dialectColor = dColors[c.connected_user_dialect] || "#8B7355";
+                                  const dialectColor = dColors[c.connected_user_dialect] || "#6E5B46";
                                   return (
                                     <div key={c.id} className="card" style={{ padding: 24, opacity: 0.7 }}>
                                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
-                                        <div style={{ fontWeight: 700, fontSize: 16, color: "#1A1208" }}>{c.connected_user_name}</div>
-                                        <span style={{ fontSize: 11, background: c.connected_user_role === "mentor" ? "#FEF3E2" : "#EEF2FF", color: c.connected_user_role === "mentor" ? "#A96A08" : "#5B21B6", padding: "4px 8px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize" }}>
+                                        <div style={{ fontWeight: 700, fontSize: 16, color: "#1B1511" }}>{c.connected_user_name}</div>
+                                        <span style={{ fontSize: 11, background: c.connected_user_role === "mentor" ? "#FEF3E2" : "#EEF2FF", color: c.connected_user_role === "mentor" ? "#7A5718" : "#5B21B6", padding: "4px 8px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize" }}>
                                           {c.connected_user_role}
                                         </span>
                                       </div>
@@ -755,11 +755,11 @@ export default function NetworkPage() {
                                         <span style={{ fontSize: 11, background: dialectColor + "18", color: dialectColor, padding: "3px 10px", borderRadius: 12, fontWeight: 600, display: "block", marginBottom: 10 }}>{c.connected_user_dialect}</span>
                                       )}
                                       <button className="btn-hover" onClick={() => openChatWith(c.connected_user_id)}
-                                        style={{ width: "100%", padding: "10px 14px", borderRadius: 10, background: "#F5F0EA", border: "1px solid #E8DDD0", fontSize: 13, color: "#6B5B45", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", marginBottom: 8 }}>
+                                        style={{ width: "100%", padding: "10px 14px", borderRadius: 10, background: "#F5F0EA", border: "1px solid #E3D7C3", fontSize: 13, color: "#5E4F3E", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", marginBottom: 8 }}>
                                         <MessageCircle size={15} /> Open Chat
                                       </button>
                                       <button onClick={() => setRemoveConfirm({ id: c.id, name: c.connected_user_name })} className="btn-hover"
-                                        style={{ width: "100%", padding: "8px", borderRadius: 8, background: "#FDEDEC", color: "#C0392B", border: "1px solid #C0392B40", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                                        style={{ width: "100%", padding: "8px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", border: "1px solid #A3271F40", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                                         Remove Connection
                                       </button>
                                     </div>
@@ -784,7 +784,7 @@ export default function NetworkPage() {
           {!currentUser ? (
             <div style={{ textAlign: "center", padding: "60px 24px", color: "var(--color-text-muted)" }}>
               <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "var(--color-primary)" }}><MessageCircle size={40} /></div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1A1208", marginBottom: 16 }}>Sign in to view your chats</div>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1B1511", marginBottom: 16 }}>Sign in to view your chats</div>
               <Link href={`/signin?next=${encodeURIComponent("/network")}`} className="btn-primary" style={{ textDecoration: "none", display: "inline-block" }}>
                 Sign In
               </Link>
@@ -799,7 +799,7 @@ export default function NetworkPage() {
       {networkView === "everyone" && (
         <div>
           {connectError && (
-            <div style={{ background: "#FDEDEC", color: "#C0392B", borderRadius: 10, padding: "12px 16px", fontSize: 13, border: "1px solid #C0392B40", marginBottom: 20 }}>
+            <div style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 10, padding: "12px 16px", fontSize: 13, border: "1px solid #A3271F40", marginBottom: 20 }}>
               {connectError}
             </div>
           )}
@@ -808,12 +808,12 @@ export default function NetworkPage() {
               <Search size={16} style={{ position: "absolute", left: 16, top: "50%", transform: "translateY(-50%)", color: "#B8A898" }} />
               <input type="text" value={everyoneSearch} onChange={e => setEveryoneSearch(e.target.value)}
                 placeholder="Search by name or username..."
-                className="input" style={{ width: "100%", padding: "14px 16px 14px 44px", borderRadius: 12, border: "2px solid #E8DDD0", fontSize: 14, fontFamily: "inherit", outline: "none", background: "white", boxSizing: "border-box" }} />
+                className="input" style={{ width: "100%", padding: "14px 16px 14px 44px", borderRadius: 12, border: "2px solid #E3D7C3", fontSize: 14, fontFamily: "inherit", outline: "none", background: "white", boxSizing: "border-box" }} />
             </div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
               {["All", "Hokkien", "Cantonese", "Teochew", "Hakka", "Hainanese"].map(f => (
                 <button key={f} onClick={() => setEveryoneDialectFilter(f)}
-                  style={{ padding: "7px 14px", borderRadius: 20, background: everyoneDialectFilter === f ? "#C0392B" : "white", color: everyoneDialectFilter === f ? "white" : "#6B5B45", fontSize: 12, border: "1px solid " + (everyoneDialectFilter === f ? "#C0392B" : "#E8DDD0"), fontWeight: everyoneDialectFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit" }}>
+                  style={{ padding: "7px 14px", borderRadius: 20, background: everyoneDialectFilter === f ? "#A3271F" : "white", color: everyoneDialectFilter === f ? "white" : "#5E4F3E", fontSize: 12, border: "1px solid " + (everyoneDialectFilter === f ? "#A3271F" : "#E3D7C3"), fontWeight: everyoneDialectFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit" }}>
                   {f === "All" ? "All Dialects" : f}
                 </button>
               ))}
@@ -821,7 +821,7 @@ export default function NetworkPage() {
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginTop: 10 }}>
               {["All", "Mentor", "Mentee", "Both"].map(f => (
                 <button key={f} onClick={() => setNetworkFilter(f)}
-                  style={{ padding: "7px 14px", borderRadius: 20, background: networkFilter === f ? "#C0392B" : "white", color: networkFilter === f ? "white" : "#6B5B45", fontSize: 12, border: "1px solid " + (networkFilter === f ? "#C0392B" : "#E8DDD0"), fontWeight: networkFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit" }}>
+                  style={{ padding: "7px 14px", borderRadius: 20, background: networkFilter === f ? "#A3271F" : "white", color: networkFilter === f ? "white" : "#5E4F3E", fontSize: 12, border: "1px solid " + (networkFilter === f ? "#A3271F" : "#E3D7C3"), fontWeight: networkFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit" }}>
                   {f === "All" ? "All Roles" : f}
                 </button>
               ))}
@@ -829,7 +829,7 @@ export default function NetworkPage() {
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginTop: 10 }}>
               {["All", "Male", "Female"].map(f => (
                 <button key={f} onClick={() => setEveryoneGenderFilter(f)}
-                  style={{ padding: "7px 14px", borderRadius: 20, background: everyoneGenderFilter === f ? "#C0392B" : "white", color: everyoneGenderFilter === f ? "white" : "#6B5B45", fontSize: 12, border: "1px solid " + (everyoneGenderFilter === f ? "#C0392B" : "#E8DDD0"), fontWeight: everyoneGenderFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit" }}>
+                  style={{ padding: "7px 14px", borderRadius: 20, background: everyoneGenderFilter === f ? "#A3271F" : "white", color: everyoneGenderFilter === f ? "white" : "#5E4F3E", fontSize: 12, border: "1px solid " + (everyoneGenderFilter === f ? "#A3271F" : "#E3D7C3"), fontWeight: everyoneGenderFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit" }}>
                   {f === "All" ? "All Genders" : f}
                 </button>
               ))}
@@ -837,7 +837,7 @@ export default function NetworkPage() {
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginTop: 10 }}>
               {["All", "Under 18", "18–24", "25–34", "35–44", "45+"] .map(f => (
                 <button key={f} onClick={() => setEveryoneAgeFilter(f)}
-                  style={{ padding: "7px 14px", borderRadius: 20, background: everyoneAgeFilter === f ? "#C0392B" : "white", color: everyoneAgeFilter === f ? "white" : "#6B5B45", fontSize: 12, border: "1px solid " + (everyoneAgeFilter === f ? "#C0392B" : "#E8DDD0"), fontWeight: everyoneAgeFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit" }}>
+                  style={{ padding: "7px 14px", borderRadius: 20, background: everyoneAgeFilter === f ? "#A3271F" : "white", color: everyoneAgeFilter === f ? "white" : "#5E4F3E", fontSize: 12, border: "1px solid " + (everyoneAgeFilter === f ? "#A3271F" : "#E3D7C3"), fontWeight: everyoneAgeFilter === f ? 600 : 400, cursor: "pointer", fontFamily: "inherit" }}>
                   {f === "All" ? "All Ages" : f}
                 </button>
               ))}
@@ -847,23 +847,23 @@ export default function NetworkPage() {
           {profilesLoading ? (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 260px), 1fr))", gap: 20 }}>
               {[0, 1, 2].map(i => (
-                <div key={i} className="card shimmer" style={{ padding: 24, height: 150, background: "#F0E8DA" }} />
+                <div key={i} className="card shimmer" style={{ padding: 24, height: 150, background: "#EBE1CF" }} />
               ))}
             </div>
           ) : profilesError ? (
             <div style={{ textAlign: "center", padding: "60px 24px", color: "var(--color-text-muted)" }}>
-              <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "#C0392B" }}><Sprout size={40} /></div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1A1208", marginBottom: 8 }}>Couldn&apos;t load the member directory</div>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "#A3271F" }}><Sprout size={40} /></div>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1B1511", marginBottom: 8 }}>Couldn&apos;t load the member directory</div>
               <p style={{ fontSize: 14, marginBottom: 20 }}>Something went wrong on our end — try again.</p>
               <button className="btn-hover" onClick={loadProfiles}
-                style={{ padding: "10px 24px", background: "#1A1208", color: "#F5E6C8", border: "none", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                style={{ padding: "10px 24px", background: "#1B1511", color: "#F4EDE1", border: "none", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                 Retry
               </button>
             </div>
           ) : registeredUsers.length === 0 ? (
             <div style={{ textAlign: "center", padding: "60px 24px", color: "var(--color-text-muted)" }}>
               <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "var(--color-primary)" }}><Sprout size={40} /></div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1A1208", marginBottom: 8 }}>No members yet</div>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1B1511", marginBottom: 8 }}>No members yet</div>
               <p style={{ fontSize: 14 }}>Be the first to join the community and connect with fellow dialect learners.</p>
             </div>
           ) : (() => {
@@ -872,7 +872,7 @@ export default function NetworkPage() {
               return (
                 <div style={{ textAlign: "center", padding: "60px 24px", color: "var(--color-text-muted)" }}>
                   <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}><Search size={40} /></div>
-                  <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, color: "#1A1208", marginBottom: 8 }}>No matching members</div>
+                  <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, color: "#1B1511", marginBottom: 8 }}>No matching members</div>
                   <p style={{ fontSize: 14 }}>Try clearing some filters or adjusting your search.</p>
                 </div>
               );
@@ -881,33 +881,33 @@ export default function NetworkPage() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 260px), 1fr))", gap: 20 }}>
               {filtered
                 .map(m => {
-                  const dialectColor = dColors[m.languageInterest] || "#8B7355";
+                  const dialectColor = dColors[m.languageInterest] || "#6E5B46";
                   const isCurrentUser = currentUser?.id === m.id;
                   const connStatus = currentUser ? getConnectionStatus(m.id) : 'none';
                   return (
                     <div key={m.id} className="card" style={{ padding: 24 }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
                         <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-                          <div style={{ fontSize: 40, background: "#FAF6F0", borderRadius: "50%", width: 56, height: 56, display: "flex", alignItems: "center", justifyContent: "center" }}>{m.avatar}</div>
+                          <div style={{ fontSize: 40, background: "#F4EDE1", borderRadius: "50%", width: 56, height: 56, display: "flex", alignItems: "center", justifyContent: "center" }}>{m.avatar}</div>
                           <div>
-                            <div style={{ fontWeight: 700, fontSize: 16, color: "#1A1208" }}>
+                            <div style={{ fontWeight: 700, fontSize: 16, color: "#1B1511" }}>
                               <Link href={`/member/${m.id}`} style={{ color: "inherit", textDecoration: "none" }}>{m.firstName} {m.lastName}</Link>
                             </div>
                             {m.username && <div style={{ fontSize: 11, color: "#B8A898" }}>@{m.username}</div>}
                             <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>{[m.ageBand, m.occupation].filter(Boolean).join(" · ")}</div>
                           </div>
                         </div>
-                        <div style={{ fontSize: 11, background: m.role === "mentor" ? "#FEF3E2" : m.role === "both" ? "#E8D5F2" : m.role === "none" ? "#F0E8DA" : "#EEF2FF", color: m.role === "mentor" ? "#A96A08" : m.role === "both" ? "#6B21A8" : m.role === "none" ? "#6B5B45" : "#5B21B6", padding: "4px 8px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize" }}>
+                        <div style={{ fontSize: 11, background: m.role === "mentor" ? "#FEF3E2" : m.role === "both" ? "#E8D5F2" : m.role === "none" ? "#EBE1CF" : "#EEF2FF", color: m.role === "mentor" ? "#7A5718" : m.role === "both" ? "#6B21A8" : m.role === "none" ? "#5E4F3E" : "#5B21B6", padding: "4px 8px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize" }}>
                           {m.role}
                         </div>
                       </div>
                       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
                         <span style={{ fontSize: 11, background: dialectColor + "18", color: dialectColor, padding: "3px 10px", borderRadius: 12, fontWeight: 600 }}>{m.languageInterest || "—"}</span>
-                        {m.gender && <span style={{ fontSize: 11, background: m.gender === "male" ? "#EEF2FF" : "#FDEDEC", color: m.gender === "male" ? "#3B5998" : "#C0392B", padding: "3px 10px", borderRadius: 12, fontWeight: 600, textTransform: "capitalize" }}>{m.gender}</span>}
+                        {m.gender && <span style={{ fontSize: 11, background: m.gender === "male" ? "#EEF2FF" : "#FDEDEC", color: m.gender === "male" ? "#3B5998" : "#A3271F", padding: "3px 10px", borderRadius: 12, fontWeight: 600, textTransform: "capitalize" }}>{m.gender}</span>}
                       </div>
                       {connStatus === 'accepted' ? (
                         <button className="btn-hover" onClick={() => openChatWith(m.id)}
-                          style={{ marginTop: 4, width: "100%", padding: "10px 14px", borderRadius: 10, background: "#EAFAF1", border: "1px solid #1A6B3C40", fontSize: 13, color: "#1A6B3C", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                          style={{ marginTop: 4, width: "100%", padding: "10px 14px", borderRadius: 10, background: "#EAFAF1", border: "1px solid #2F6B5A40", fontSize: 13, color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                           <MessageCircle size={15} /> Open Chat
                         </button>
                       ) : isCurrentUser ? (
@@ -916,11 +916,11 @@ export default function NetworkPage() {
                         </div>
                       ) : !currentUser ? (
                         <button className="btn-hover" onClick={() => router.push("/profile")}
-                          style={{ marginTop: 4, width: "100%", padding: "10px", borderRadius: 10, background: "#F5F0EA", color: "#8B7355", border: "1px dashed #D4C9B8", fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}>
+                          style={{ marginTop: 4, width: "100%", padding: "10px", borderRadius: 10, background: "#F5F0EA", color: "#6E5B46", border: "1px dashed #D4C9B8", fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}>
                           Register to Connect
                         </button>
                       ) : connStatus === 'sent' ? (
-                        <div style={{ marginTop: 4, padding: "10px", borderRadius: 10, background: "#FEF3E2", color: "#A96A08", fontSize: 13, fontWeight: 600, textAlign: "center", border: "1px solid #D4860B40" }}>
+                        <div style={{ marginTop: 4, padding: "10px", borderRadius: 10, background: "#FEF3E2", color: "#7A5718", fontSize: 13, fontWeight: 600, textAlign: "center", border: "1px solid #D4860B40" }}>
                           Request Sent ✓
                         </div>
                       ) : connStatus === 'received' ? (
@@ -930,7 +930,7 @@ export default function NetworkPage() {
                         </button>
                       ) : (
                         <button className="btn-hover" onClick={() => sendConnectRequest(m.id, '', m.firstName)}
-                          style={{ marginTop: 4, width: "100%", padding: "10px", borderRadius: 10, background: "#1A1208", color: "#F5E6C8", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                          style={{ marginTop: 4, width: "100%", padding: "10px", borderRadius: 10, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                           Send Connect Request
                         </button>
                       )}

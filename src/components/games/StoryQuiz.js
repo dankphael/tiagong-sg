@@ -17,7 +17,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
   const [done, setDone] = useState(false);
 
   const quizzes = situationalQuizzes[dialectId] || [];
-  if (quizzes.length === 0) return <div style={{ textAlign: "center", padding: "40px", color: "#8B7355" }}>No quizzes available for this dialect yet.</div>;
+  if (quizzes.length === 0) return <div style={{ textAlign: "center", padding: "40px", color: "#6E5B46" }}>No quizzes available for this dialect yet.</div>;
   const quiz = quizzes[quizIndex];
   const totalScenes = quiz.cues.length;
 
@@ -46,8 +46,8 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
     <div>
       {/* Header: score + progress */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-        <div style={{ fontSize: 13, color: "#6B5B45" }}>
-          <span style={{ fontWeight: 700, color: "#1A1208" }}>{quiz.title}</span>
+        <div style={{ fontSize: 13, color: "#5E4F3E" }}>
+          <span style={{ fontWeight: 700, color: "#1B1511" }}>{quiz.title}</span>
         </div>
         <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: 20, padding: "4px 14px", fontSize: 13, fontWeight: 700, color: dialect.color }}>
           {score} / {totalScenes} ✓
@@ -60,7 +60,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
           <div key={i} style={{
             flex: i === cueIndex ? 3 : 1,
             height: 8, borderRadius: 4,
-            background: i < cueIndex ? dialect.color : i === cueIndex ? dialect.color : "#E8DDD0",
+            background: i < cueIndex ? dialect.color : i === cueIndex ? dialect.color : "#E3D7C3",
             opacity: i < cueIndex ? 0.45 : 1,
             transition: "all 0.35s ease"
           }} />
@@ -78,7 +78,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
               style={{ background: `${dialect.color}15`, border: `1px solid ${dialect.color}40`, color: dialect.color }} />
           </div>
           <div style={{ fontSize: 12, color: "var(--color-text-muted)", fontWeight: 700, marginBottom: 8, letterSpacing: 0.5 }}><MessageCircle size={13} /> WHAT WOULD YOU SAY?</div>
-          <div style={{ fontSize: 15, color: "#1A1208", lineHeight: 1.6 }}>
+          <div style={{ fontSize: 15, color: "#1B1511", lineHeight: 1.6 }}>
             <AnnotatedText text={cue.context} dialectColor={dialect.color} />
           </div>
         </div>
@@ -93,11 +93,11 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
         }}>
           <span style={{ fontSize: 22 }}>{cue.dialogues[selectedAnswer]?.correct ? "✅" : "❌"}</span>
           <div>
-            <div style={{ fontWeight: 700, fontSize: 14, color: cue.dialogues[selectedAnswer]?.correct ? "#1A6B3C" : "#C0392B" }}>
+            <div style={{ fontWeight: 700, fontSize: 14, color: cue.dialogues[selectedAnswer]?.correct ? "#2F6B5A" : "#A3271F" }}>
               {cue.dialogues[selectedAnswer]?.correct ? "Correct!" : "Not quite."}
             </div>
             {!cue.dialogues[selectedAnswer]?.correct && (
-              <div style={{ fontSize: 12, color: "#6B5B45", marginTop: 2 }}>
+              <div style={{ fontSize: 12, color: "#5E4F3E", marginTop: 2 }}>
                 Correct: <strong><DialectTooltip phrase={cue.dialogues.find(d => d.correct)?.phrase || ""} meaning={cue.dialogues.find(d => d.correct)?.meaning || ""} color={dialect.color} /></strong> — &quot;{cue.dialogues.find(d => d.correct)?.meaning}&quot;
               </div>
             )}
@@ -110,11 +110,11 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
         {cue.dialogues.map((dialogue, idx) => {
           const isSelected = selectedAnswer === idx;
           const isCorrect = dialogue.correct;
-          let bg = "white", border = "#E8DDD0", color = "#1A1208", shadow = "none";
+          let bg = "white", border = "#E3D7C3", color = "#1B1511", shadow = "none";
           if (!showResult && isSelected) { border = dialect.color; bg = `${dialect.color}12`; shadow = `0 2px 8px ${dialect.color}30`; }
           if (showResult) {
-            if (isCorrect) { bg = "#EAFAF1"; border = "#27AE60"; color = "#1A6B3C"; }
-            else if (isSelected) { bg = "#FDEDEC"; border = "#E74C3C"; color = "#C0392B"; }
+            if (isCorrect) { bg = "#EAFAF1"; border = "#27AE60"; color = "#2F6B5A"; }
+            else if (isSelected) { bg = "#FDEDEC"; border = "#E74C3C"; color = "#A3271F"; }
           }
           return (
             <button key={idx} className="btn-hover" onClick={() => !showResult && setSelectedAnswer(idx)}
@@ -142,7 +142,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
           if (correct) setScore(s => s + 1);
           setShowResult(true);
         }} disabled={selectedAnswer === null}
-          style={{ width: "100%", padding: "14px", background: selectedAnswer !== null ? dialect.color : "#E8DDD0", color: selectedAnswer !== null ? "white" : "var(--color-text-muted)", border: "none", borderRadius: 12, fontSize: 15, fontWeight: 600, cursor: selectedAnswer !== null ? "pointer" : "default", fontFamily: "inherit" }}>
+          style={{ width: "100%", padding: "14px", background: selectedAnswer !== null ? dialect.color : "#E3D7C3", color: selectedAnswer !== null ? "white" : "var(--color-text-muted)", border: "none", borderRadius: 12, fontSize: 15, fontWeight: 600, cursor: selectedAnswer !== null ? "pointer" : "default", fontFamily: "inherit" }}>
           Check Answer
         </button>
       ) : (

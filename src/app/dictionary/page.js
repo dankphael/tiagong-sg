@@ -1,13 +1,13 @@
 'use client';
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
   Search, X, ChevronUp, ChevronDown, Filter, ArrowLeft, ArrowRight,
   Users, Heart, Home, Smile, Plane, Clock, Utensils, Briefcase, MapPin,
   PawPrint, Coffee, Languages, BookOpen, User, CupSoda, Handshake, Hash,
   Waves, Car, Palette, Ruler, Flag, PersonStanding, Package, Sparkles,
-  Repeat, MessageCircle, ScrollText, Mic, Bookmark,
+  Repeat, MessageCircle, ScrollText, Mic, Bookmark, MoreHorizontal, PenLine, Quote, AlertTriangle,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { SealChip, ContributeCallout } from "@/components/ui";
@@ -17,6 +17,7 @@ import ContributionModal from "@/components/ContributionModal";
 import WordDetailModal from "@/components/WordDetailModal";
 import VariantChips from "@/components/VariantChips";
 import WordComments from "@/components/WordComments";
+import HearItButton from "@/components/HearItButton";
 import Link from "next/link";
 
 const CATEGORY_ICONS = {
@@ -31,6 +32,42 @@ const CATEGORY_ICONS = {
 };
 
 const PAGE_SIZE = 60;
+
+// Secondary contribution actions for a dictionary card, folded into one
+// menu so "Hear it" and "Record it" are the obvious next steps. Closes on
+// outside click, Escape, or after choosing an item.
+function CardMoreMenu({ onPick }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const onKey = e => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [open]);
+  const item = (type, Icon, label, cls) => (
+    <button type="button" role="menuitem" className={cls} onClick={() => { setOpen(false); onPick(type); }}>
+      <Icon size={15} aria-hidden /> {label}
+    </button>
+  );
+  return (
+    <div className="card-more" ref={ref}>
+      <button type="button" className="card-more-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+        <MoreHorizontal size={16} aria-hidden /> More
+      </button>
+      {open && (
+        <div className="card-more-menu" role="menu">
+          {item("interpretation", PenLine, "Add your meaning")}
+          {item("usage_example", Quote, "Add an example")}
+          {item("correction", Repeat, "Suggest an edit")}
+          {item("error_flag", AlertTriangle, "Flag a problem", "danger")}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function DictionaryPage() {
   const router = useRouter();
@@ -260,7 +297,7 @@ export default function DictionaryPage() {
           </p>
         </div>
         <Link href="/contribute?type=new_word" className="btn-hover"
-          style={{ padding: "10px 18px", borderRadius: 10, background: "#1A1208", color: "#F5E6C8", border: "none", fontSize: 13, fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap" }}>
+          style={{ padding: "10px 18px", borderRadius: 10, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: 13, fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap" }}>
           + Add a New Word
         </Link>
       </div>
@@ -307,7 +344,7 @@ export default function DictionaryPage() {
       {/* Active filter chips */}
       {(searchDialects.length < 5 || searchCategory !== "all" || searchSort !== "relevance") && (
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 16 }}>
-          <span style={{ fontSize: 12, color: "#8B7355", fontWeight: 600 }}>Active:</span>
+          <span style={{ fontSize: 12, color: "#6E5B46", fontWeight: 600 }}>Active:</span>
           {searchDialects.length < 5 && searchDialects.map(id => {
             const info = dialects.find(d => d.id === id);
             return (
@@ -320,19 +357,19 @@ export default function DictionaryPage() {
             );
           })}
           {searchCategory !== "all" && (
-            <span style={{ background: "#F5EFE6", border: "1.5px solid #D4B896", borderRadius: 20, padding: "3px 10px 3px 10px", fontSize: 12, color: "#6B5B45", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
+            <span style={{ background: "#EFE6D6", border: "1.5px solid #CDB894", borderRadius: 20, padding: "3px 10px 3px 10px", fontSize: 12, color: "#5E4F3E", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
               {searchCategory.split(/[_\s]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(" ")}
               <button onClick={() => setSearchCategory("all")} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 14, padding: 0 }}>×</button>
             </span>
           )}
           {searchSort !== "relevance" && (
-            <span style={{ background: "#F5EFE6", border: "1.5px solid #D4B896", borderRadius: 20, padding: "3px 10px 3px 10px", fontSize: 12, color: "#6B5B45", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
+            <span style={{ background: "#EFE6D6", border: "1.5px solid #CDB894", borderRadius: 20, padding: "3px 10px 3px 10px", fontSize: 12, color: "#5E4F3E", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
               Sort: {searchSort === "a-z" ? "A – Z" : "Z – A"}
               <button onClick={() => setSearchSort("relevance")} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 14, padding: 0 }}>×</button>
             </span>
           )}
           <button onClick={() => { setSearchDialects(["hokkien", "cantonese", "teochew", "hakka", "hainanese"]); setSearchCategory("all"); setSearchSort("relevance"); }}
-            style={{ background: "none", border: "1.5px solid #E8DDD0", borderRadius: 20, padding: "3px 12px", fontSize: 12, color: "#8B7355", cursor: "pointer", fontFamily: "inherit" }}>
+            style={{ background: "none", border: "1.5px solid #E3D7C3", borderRadius: 20, padding: "3px 12px", fontSize: 12, color: "#6E5B46", cursor: "pointer", fontFamily: "inherit" }}>
             Clear all
           </button>
         </div>
@@ -340,7 +377,7 @@ export default function DictionaryPage() {
 
       {/* Mobile filter toggle */}
       <button onClick={() => setSearchFilterOpen(o => !o)}
-        style={{ display: "none", width: "100%", padding: "12px", background: "white", border: "1.5px solid #E8DDD0", borderRadius: 10, marginBottom: 16, fontSize: 14, fontWeight: 600, color: "#1A1208", cursor: "pointer", fontFamily: "inherit", textAlign: "left" }}
+        style={{ display: "none", width: "100%", padding: "12px", background: "white", border: "1.5px solid #E3D7C3", borderRadius: 10, marginBottom: 16, fontSize: 14, fontWeight: 600, color: "#1B1511", cursor: "pointer", fontFamily: "inherit", textAlign: "left" }}
         className="search-mobile-toggle">
         <><Filter size={16} /> Filters {searchFilterOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}</>
       </button>
@@ -350,19 +387,19 @@ export default function DictionaryPage() {
 
         {/* ── Filter sidebar ── */}
         <div className={`search-filter-panel${searchFilterOpen ? " open" : " search-filter-hidden"}`}
-          style={{ background: "white", borderRadius: 16, padding: "20px", border: "1.5px solid #E8DDD0" }}>
-          <div style={{ fontWeight: 700, fontSize: 12, color: "#1A1208", marginBottom: 18, letterSpacing: 1, textTransform: "uppercase" }}>Filters</div>
+          style={{ background: "white", borderRadius: 16, padding: "20px", border: "1.5px solid #E3D7C3" }}>
+          <div style={{ fontWeight: 700, fontSize: 12, color: "#1B1511", marginBottom: 18, letterSpacing: 1, textTransform: "uppercase" }}>Filters</div>
 
           {/* Dialect checkboxes */}
           <div style={{ marginBottom: 22 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "#8B7355", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Dialect</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Dialect</div>
             <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
               <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
                 <button onClick={() => setSearchDialects(["hokkien", "cantonese", "teochew", "hakka", "hainanese"])}
-                  style={{ fontSize: 11, color: "#C0392B", background: "none", border: "none", cursor: "pointer", padding: 0, fontFamily: "inherit" }}>All</button>
-                <span style={{ color: "#E8DDD0" }}>|</span>
+                  style={{ fontSize: 11, color: "#A3271F", background: "none", border: "none", cursor: "pointer", padding: 0, fontFamily: "inherit" }}>All</button>
+                <span style={{ color: "#E3D7C3" }}>|</span>
                 <button onClick={() => setSearchDialects([])}
-                  style={{ fontSize: 11, color: "#8B7355", background: "none", border: "none", cursor: "pointer", padding: 0, fontFamily: "inherit" }}>None</button>
+                  style={{ fontSize: 11, color: "#6E5B46", background: "none", border: "none", cursor: "pointer", padding: 0, fontFamily: "inherit" }}>None</button>
               </div>
               {dialects.map(d => (
                 <label key={d.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", borderRadius: 8, cursor: "pointer", background: searchDialects.includes(d.id) ? `${d.color}0d` : "transparent", transition: "background 0.15s" }}>
@@ -383,7 +420,7 @@ export default function DictionaryPage() {
 
           {/* Category filter */}
           <div style={{ marginBottom: 22 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "#8B7355", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Category</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Category</div>
             {(() => {
               const capitalize = s => s.split(/[_\s]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(" ");
               const apiCats = [...new Set(apiWords.map(w => w.tags?.[0] || "other"))].filter(c => !["greetings", "food", "numbers"].includes(c));
@@ -404,11 +441,11 @@ export default function DictionaryPage() {
 
           {/* Sort */}
           <div style={{ marginBottom: 22 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "#8B7355", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Sort By</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Sort By</div>
             {[["relevance", "Relevance"], ["a-z", "A – Z"], ["z-a", "Z – A"]].map(([v, label]) => (
               <button key={v} onClick={() => setSearchSort(v)}
                 role="radio" aria-checked={searchSort === v}
-                style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "8px 10px", marginBottom: 4, borderRadius: 8, background: searchSort === v ? "#1A1208" : "transparent", color: searchSort === v ? "#F5E6C8" : "#6B5B45", border: searchSort === v ? "none" : "1.5px solid transparent", fontSize: 13, fontWeight: searchSort === v ? 700 : 400, cursor: "pointer", textAlign: "left", fontFamily: "inherit", transition: "all 0.15s" }}>
+                style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "8px 10px", marginBottom: 4, borderRadius: 8, background: searchSort === v ? "#1B1511" : "transparent", color: searchSort === v ? "#F4EDE1" : "#5E4F3E", border: searchSort === v ? "none" : "1.5px solid transparent", fontSize: 13, fontWeight: searchSort === v ? 700 : 400, cursor: "pointer", textAlign: "left", fontFamily: "inherit", transition: "all 0.15s" }}>
                 {label}
               </button>
             ))}
@@ -417,12 +454,12 @@ export default function DictionaryPage() {
           {/* Saved */}
           {currentUser && (
             <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#8B7355", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Saved</div>
-              <label style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", borderRadius: 8, cursor: "pointer", background: savedOnly ? "#1A6B3C0d" : "transparent" }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Saved</div>
+              <label style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", borderRadius: 8, cursor: "pointer", background: savedOnly ? "#2F6B5A0d" : "transparent" }}>
                 <input type="checkbox" checked={savedOnly} onChange={() => setSavedOnly(v => !v)}
                   aria-label="Show only saved entries"
-                  style={{ accentColor: "#1A6B3C", width: 15, height: 15, cursor: "pointer" }} />
-                <Bookmark size={15} color="#1A6B3C" fill={savedOnly ? "#1A6B3C" : "none"} />
+                  style={{ accentColor: "#2F6B5A", width: 15, height: 15, cursor: "pointer" }} />
+                <Bookmark size={15} color="#2F6B5A" fill={savedOnly ? "#2F6B5A" : "none"} />
                 <span style={{ fontSize: 13, color: "var(--color-text)", fontWeight: savedOnly ? 600 : 400 }}>Show saved only</span>
               </label>
             </div>
@@ -431,11 +468,11 @@ export default function DictionaryPage() {
 
         {/* ── Results ── */}
         <div>
-          <div style={{ marginBottom: 14, fontSize: 13, color: "#8B7355", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ marginBottom: 14, fontSize: 13, color: "#6E5B46", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <span>
               {filteredPhrases.length === 0
                 ? "Not in the dictionary yet"
-                : <><strong style={{ color: "#1A1208" }}>{start + 1}–{end}</strong> of <strong style={{ color: "#1A1208" }}>{filteredPhrases.length}</strong> phrase{filteredPhrases.length !== 1 ? "s" : ""}</>
+                : <><strong style={{ color: "#1B1511" }}>{start + 1}–{end}</strong> of <strong style={{ color: "#1B1511" }}>{filteredPhrases.length}</strong> phrase{filteredPhrases.length !== 1 ? "s" : ""}</>
               }
               {q && <> for &quot;<em>{q}</em>&quot;</>}
             </span>
@@ -446,34 +483,34 @@ export default function DictionaryPage() {
 
           {wordsError ? (
             <div style={{ textAlign: "center", padding: "60px 24px", background: "var(--color-surface)", borderRadius: "var(--radius-lg)", border: "1.5px solid var(--color-border)" }}>
-              <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "#C0392B" }}><Search size={48} /></div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 26, color: "#1A1208", marginBottom: 8 }}>Couldn&apos;t load the dictionary</div>
-              <p style={{ color: "#6B5B45", fontSize: 14, marginBottom: 20 }}>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "#A3271F" }}><Search size={48} /></div>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: 26, color: "#1B1511", marginBottom: 8 }}>Couldn&apos;t load the dictionary</div>
+              <p style={{ color: "#5E4F3E", fontSize: 14, marginBottom: 20 }}>
                 Something went wrong fetching entries — this isn&apos;t about your search, try again.
               </p>
               <button className="btn-hover" onClick={loadDictionary}
-                style={{ padding: "10px 24px", background: "#1A1208", color: "#F5E6C8", border: "none", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                style={{ padding: "10px 24px", background: "#1B1511", color: "#F4EDE1", border: "none", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                 Retry
               </button>
             </div>
           ) : wordsLoading && filteredPhrases.length === 0 ? (
             <div className="search-results-grid">
               {[0, 1, 2, 3, 4, 5].map(i => (
-                <div key={i} className="shimmer" style={{ height: 180, borderRadius: 14, background: "#F0E8DA" }} />
+                <div key={i} className="shimmer" style={{ height: 180, borderRadius: 14, background: "#EBE1CF" }} />
               ))}
             </div>
           ) : filteredPhrases.length === 0 ? (
             <div style={{ textAlign: "center", padding: "60px 24px", background: "var(--color-surface)", borderRadius: "var(--radius-lg)", border: "1.5px solid var(--color-border)" }}>
               <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "var(--color-text-faint)" }}><Search size={48} /></div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 26, color: "#1A1208", marginBottom: 8 }}>No matches found</div>
-              <p style={{ color: "#6B5B45", fontSize: 14, marginBottom: 20 }}>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: 26, color: "#1B1511", marginBottom: 8 }}>No matches found</div>
+              <p style={{ color: "#5E4F3E", fontSize: 14, marginBottom: 20 }}>
                 Try a different word or broaden your dialect and category filters.
               </p>
-              <div style={{ fontSize: 13, color: "#8B7355" }}>
+              <div style={{ fontSize: 13, color: "#6E5B46" }}>
                 Try: <em>&quot;rice&quot;</em>, <em>&quot;hello&quot;</em>, <em>&quot;thank you&quot;</em>, <em>&quot;morning&quot;</em>, <em>&quot;eat&quot;</em>
               </div>
               {searchDialects.length === 0 && (
-                <div style={{ marginTop: 16, fontSize: 13, color: "#C0392B", fontWeight: 600 }}>
+                <div style={{ marginTop: 16, fontSize: 13, color: "#A3271F", fontWeight: 600 }}>
                    No dialects selected — check at least one dialect in the filter panel.
                 </div>
               )}
@@ -495,69 +532,55 @@ export default function DictionaryPage() {
                   <div key={p.wordId} className="result-card btn-hover" onClick={() => openWordModal(p)}
                     role="button" tabIndex={0} aria-label={`View details for ${p.phrase}`}
                     onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openWordModal(p); } }}
-                    style={{ background: "white", borderRadius: 14, padding: "16px", border: "1.5px solid #E8DDD0", cursor: "pointer", transition: "all 0.2s", position: "relative" }}>
+                    style={{ background: "white", borderRadius: 14, padding: "16px", border: "1.5px solid #E3D7C3", cursor: "pointer", transition: "all 0.2s", position: "relative" }}>
                     <button onClick={e => { e.stopPropagation(); toggleBookmark(p.wordId, p.dialect); }}
                       aria-label={bookmarks[p.wordId] ? "Remove from saved" : "Save this entry"}
-                      style={{ position: "absolute", top: 12, right: 12, background: "none", border: "none", cursor: "pointer", color: bookmarks[p.wordId] ? "#1A6B3C" : "#8A7866", padding: 4 }}>
-                      <Bookmark size={16} fill={bookmarks[p.wordId] ? "#1A6B3C" : "none"} />
+                      style={{ position: "absolute", top: 12, right: 12, background: "none", border: "none", cursor: "pointer", color: bookmarks[p.wordId] ? "#2F6B5A" : "#8A7866", padding: 4 }}>
+                      <Bookmark size={16} fill={bookmarks[p.wordId] ? "#2F6B5A" : "none"} />
                     </button>
                     <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap", paddingRight: 26 }}>
                       <span style={{ background: `${p.dialectColor}16`, border: `1.5px solid ${p.dialectColor}50`, borderRadius: 20, padding: "3px 10px", fontSize: 11, color: p.dialectColor, fontWeight: 700, letterSpacing: 0.3 }}>
                         {p.dialectName}
                       </span>
-                      <span style={{ background: "#F5EFE6", borderRadius: 20, padding: "3px 10px", fontSize: 11, color: "#8B7355" }}>
+                      <span style={{ background: "#EFE6D6", borderRadius: 20, padding: "3px 10px", fontSize: 11, color: "#6E5B46" }}>
                         {p.category}
                       </span>
                       {p.isCommunity && (
-                        <span style={{ background: "#EAFAF1", border: "1.5px solid #1A6B3C50", borderRadius: 20, padding: "3px 10px", fontSize: 11, color: "#1A6B3C", fontWeight: 700 }}>
+                        <span style={{ background: "#EAFAF1", border: "1.5px solid #2F6B5A50", borderRadius: 20, padding: "3px 10px", fontSize: 11, color: "#2F6B5A", fontWeight: 700 }}>
                           Community
                         </span>
                       )}
                     </div>
-                    <div className="romanized" style={{ fontSize: 22, fontWeight: 700, color: "#1A1208", marginBottom: 2 }}>
+                    <div className="romanized" style={{ fontSize: 22, fontWeight: 700, color: "#1B1511", marginBottom: 2 }}>
                       {p.phrase}
                     </div>
-                    <div style={{ fontFamily: "var(--font-chinese)", fontSize: 15, color: "#8B7355", marginBottom: 6 }}>
+                    <div lang="zh" style={{ fontFamily: "var(--font-chinese)", fontSize: 17, color: "#5E4F3E", marginBottom: 6 }}>
                       {p.chinese}
                     </div>
-                    <div style={{ fontSize: 13, color: "#1A6B3C", fontWeight: 600, marginBottom: 3 }}>
+                    <div style={{ fontSize: 13, color: "#2F6B5A", fontWeight: 600, marginBottom: 3 }}>
                       {p.meaning}
                     </div>
-                    <div style={{ fontSize: 12, color: "var(--color-text-muted)", fontStyle: "italic", marginBottom: 10 }}>
+                    <div className="result-romanized" style={{ marginBottom: 10 }}>
                       /{p.romanisation}/
                     </div>
                     {p.isCommunity && p.contributorName && (
                       <div style={{ fontSize: 11, color: "var(--color-text-muted)", marginBottom: 10 }}>Contributed by {p.contributorName}</div>
                     )}
                     {myReports[p.wordId] && (
-                      <div style={{ fontSize: 11, color: myReports[p.wordId].status === "rejected" ? "#C0392B" : myReports[p.wordId].status === "accepted" ? "#1A6B3C" : "#A96A08", marginBottom: 10, fontWeight: 600 }}>
+                      <div style={{ fontSize: 11, color: myReports[p.wordId].status === "rejected" ? "#A3271F" : myReports[p.wordId].status === "accepted" ? "#2F6B5A" : "#7A5718", marginBottom: 10, fontWeight: 600 }}>
                         You reported this — {myReports[p.wordId].status}
                       </div>
                     )}
                     <div onClick={e => e.stopPropagation()}>
                       <VariantChips variants={p.variants} canModerate={canModerateDialect(p.dialect)} onRemove={handleRemoveVariant} voteMap={voteMap} />
                     </div>
-                    <div onClick={e => e.stopPropagation()} style={{ display: "flex", flexWrap: "wrap", gap: 4, borderTop: "1px solid #F0E8DA", paddingTop: 4, marginLeft: -8 }}>
-                      <button onClick={() => openContribution(p, "interpretation")}
-                        style={{ background: "none", border: "none", cursor: "pointer", fontSize: 11, color: "#8B7355", fontWeight: 600, padding: "8px", fontFamily: "inherit" }}>
-                        Add your meaning
+                    <div onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()} className="card-actions">
+                      <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear it" hideDisclaimer
+                        style={{ fontSize: 13, padding: "7px 4px" }} />
+                      <button type="button" className="card-action-primary" onClick={() => openContribution(p, "pronunciation_audio")}>
+                        <Mic size={14} aria-hidden /> Record it
                       </button>
-                      <button onClick={() => openContribution(p, "pronunciation_audio")}
-                        style={{ background: "none", border: "none", cursor: "pointer", fontSize: 11, color: "#8B7355", fontWeight: 600, padding: "8px", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 3 }}>
-                        <Mic size={11} /> Add pronunciation
-                      </button>
-                      <button onClick={() => openContribution(p, "usage_example")}
-                        style={{ background: "none", border: "none", cursor: "pointer", fontSize: 11, color: "#8B7355", fontWeight: 600, padding: "8px", fontFamily: "inherit" }}>
-                        Add example
-                      </button>
-                      <button onClick={() => openContribution(p, "correction")}
-                        style={{ background: "none", border: "none", cursor: "pointer", fontSize: 11, color: "#8B7355", fontWeight: 600, padding: "8px", fontFamily: "inherit" }}>
-                        Suggest an edit
-                      </button>
-                      <button onClick={() => openContribution(p, "error_flag")}
-                        style={{ background: "none", border: "none", cursor: "pointer", fontSize: 11, color: "#C0392B", fontWeight: 600, padding: "8px", fontFamily: "inherit" }}>
-                        Flag issue
-                      </button>
+                      <CardMoreMenu onPick={type => openContribution(p, type)} />
                     </div>
                     <div onClick={e => e.stopPropagation()} style={{ marginTop: 4 }}>
                       <WordComments wordId={p.wordId} dialect={p.dialect} count={commentCounts[p.wordId] || 0} />
@@ -569,15 +592,15 @@ export default function DictionaryPage() {
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, marginTop: 24 }}>
                   <button onClick={() => { setSearchPage(p => p - 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                     disabled={searchPage === 1}
-                    style={{ padding: "9px 20px", borderRadius: 10, border: "1.5px solid #E8DDD0", background: searchPage === 1 ? "#F5EFE6" : "white", color: searchPage === 1 ? "#8A7866" : "#1A1208", fontWeight: 600, fontSize: 13, cursor: searchPage === 1 ? "default" : "pointer", fontFamily: "inherit" }}>
+                    style={{ padding: "9px 20px", borderRadius: 10, border: "1.5px solid #E3D7C3", background: searchPage === 1 ? "#EFE6D6" : "white", color: searchPage === 1 ? "#8A7866" : "#1B1511", fontWeight: 600, fontSize: 13, cursor: searchPage === 1 ? "default" : "pointer", fontFamily: "inherit" }}>
                     <ArrowLeft size={15} /> Previous
                   </button>
-                  <span style={{ fontSize: 13, color: "#6B5B45" }}>
+                  <span style={{ fontSize: 13, color: "#5E4F3E" }}>
                     Page <strong>{searchPage}</strong> of <strong>{totalPages}</strong>
                   </span>
                   <button onClick={() => { setSearchPage(p => p + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                     disabled={searchPage === totalPages}
-                    style={{ padding: "9px 20px", borderRadius: 10, border: "1.5px solid #E8DDD0", background: searchPage === totalPages ? "#F5EFE6" : "white", color: searchPage === totalPages ? "#8A7866" : "#1A1208", fontWeight: 600, fontSize: 13, cursor: searchPage === totalPages ? "default" : "pointer", fontFamily: "inherit" }}>
+                    style={{ padding: "9px 20px", borderRadius: 10, border: "1.5px solid #E3D7C3", background: searchPage === totalPages ? "#EFE6D6" : "white", color: searchPage === totalPages ? "#8A7866" : "#1B1511", fontWeight: 600, fontSize: 13, cursor: searchPage === totalPages ? "default" : "pointer", fontFamily: "inherit" }}>
                     Next <ArrowRight size={15} />
                   </button>
                 </div>

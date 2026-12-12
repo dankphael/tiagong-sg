@@ -44,8 +44,8 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
     return (
       <div style={{ textAlign: "center", padding: "60px 24px" }}>
         <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Trophy size={56} /></div>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1A1208", marginBottom: 12 }}>Daily Challenge</h2>
-        <p style={{ color: "#6B5B45", fontSize: 15, marginBottom: 16, maxWidth: 400, margin: "0 auto 16px" }}>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", marginBottom: 12 }}>Daily Challenge</h2>
+        <p style={{ color: "#5E4F3E", fontSize: 15, marginBottom: 16, maxWidth: 400, margin: "0 auto 16px" }}>
           {dailyCompleted
             ? `You've already completed today's challenge. Play again for practice — no XP or streak this time.`
             : `10 questions in ${dialect.name}. Test your knowledge and earn bonus XP!`}
@@ -85,11 +85,11 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
   return (
     <div>
       {/* Progress */}
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#6B5B45" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#5E4F3E" }}>
         <span>Question {index + 1} of {questions.length}</span>
         <span style={{ color: dialect.color, fontWeight: 700 }}>Score: {score}</span>
       </div>
-      <div style={{ height: 8, background: "#E8DDD0", borderRadius: 4, marginBottom: 24 }}>
+      <div style={{ height: 8, background: "#E3D7C3", borderRadius: 4, marginBottom: 24 }}>
         <div style={{ width: `${((index + 1) / questions.length) * 100}%`, height: "100%", background: dialect.color, borderRadius: 4, transition: "width 0.3s" }} />
       </div>
 
@@ -110,10 +110,10 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
       {/* Options */}
       <div className="answer-grid" style={{ display: "grid", gap: 10, marginBottom: 20 }}>
         {q.options.map((opt, idx) => {
-          let bg = "white", border = "#E8DDD0", color = "#1A1208";
+          let bg = "white", border = "#E3D7C3", color = "#1B1511";
           if (showResult) {
-            if (idx === q.correctIndex) { bg = "#EAFAF1"; border = "#27AE60"; color = "#1A6B3C"; }
-            else if (selectedAnswer === idx) { bg = "#FDEDEC"; border = "#E74C3C"; color = "#C0392B"; }
+            if (idx === q.correctIndex) { bg = "#EAFAF1"; border = "#27AE60"; color = "#2F6B5A"; }
+            else if (selectedAnswer === idx) { bg = "#FDEDEC"; border = "#E74C3C"; color = "#A3271F"; }
           }
           return (
             <button key={idx} className="btn-hover" onClick={() => {
