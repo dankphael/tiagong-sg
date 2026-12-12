@@ -14,3 +14,21 @@ export function relativeTime(iso) {
   if (diffDay < 7) return `${diffDay}d ago`;
   return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
+
+// Calendar dates for the daily challenge, in Singapore time ("YYYY-MM-DD").
+// toISOString() is UTC, which rolled the day over at 8 am in Singapore.
+const SG_DATE = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Singapore", year: "numeric", month: "2-digit", day: "2-digit",
+});
+
+export function sgDate(ms = Date.now()) {
+  return SG_DATE.format(new Date(ms));
+}
+
+export function sgToday() {
+  return sgDate();
+}
+
+export function sgYesterday() {
+  return sgDate(Date.now() - 86_400_000);
+}

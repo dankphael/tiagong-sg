@@ -12,6 +12,10 @@ const CLIENT_XP_SOURCES = ['correctAnswer', 'dailyComplete', 'speedRoundCorrect'
 // state), just enough to turn "any number, instantly" into "rate-limited".
 const MAX_XP_PER_24H = 2000;
 
+// The Singapore calendar day, computed by the database, so the daily
+// challenge rolls over at local midnight and a client clock can't skew it.
+const SG_TODAY = `(now() AT TIME ZONE 'Asia/Singapore')::date`;
+
 // POST { source } — award XP for a single gameplay event. The server looks
 // up the amount from XP_REWARDS; the client never names a number. Replaces
 // the old contract where the client PATCHed its current absolute xp total,
@@ -61,20 +65,25 @@ export async function PATCH(req) {
       return Response.json({ error: 'lastDailyDate is required' }, { status: 400 });
     }
 
-    await query(
+    // last_daily_date is a DATE column: compare date to date. All SET
+    // expressions read the row's old values, so the CASE sees the PREVIOUS
+    // completion date.
+    const result = await query(
       `UPDATE users SET
          streak = CASE
-           WHEN last_daily_date = $1 THEN streak
-           WHEN last_daily_date = ($1::date - INTERVAL '1 day')::text THEN streak + 1
+           WHEN last_daily_date = ${SG_TODAY} THEN streak
+           WHEN last_daily_date = ${SG_TODAY} - 1 THEN streak + 1
            ELSE 1
          END,
-         last_daily_date = $1,
+         last_daily_date = ${SG_TODAY},
          updated_at = CURRENT_TIMESTAMP
-       WHERE id = $2`,
-      [lastDailyDate, decoded.userId]
+       WHERE id = $1
+       RETURNING streak, to_char(last_daily_date, 'YYYY-MM-DD') AS last_daily_date`,
+      [decoded.userId]
     );
+    const row = result.rows[0] || {};
 
-    return Response.json({ ok: true }, { status: 200 });
+    return Response.json({ ok: true, streak: row.streak, lastDailyDate: row.last_daily_date || null }, { status: 200 });
   } catch (err) {
     console.error('Error updating streak:', err);
     return Response.json({ error: 'Failed to update streak' }, { status: 500 });
