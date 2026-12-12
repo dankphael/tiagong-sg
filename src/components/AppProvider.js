@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { getAvatar } from "@/lib/avatar";
+import { sgToday, sgYesterday } from "@/lib/time";
 import { XP_REWARDS } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
 
@@ -169,7 +170,7 @@ export function AppProvider({ children }) {
           if (data.user.streak != null) setStreak(data.user.streak);
           if (data.user.lastDailyDate) {
             setLastDailyDate(data.user.lastDailyDate);
-            const today = new Date().toISOString().split("T")[0];
+            const today = sgToday();
             setDailyCompleted(data.user.lastDailyDate === today);
           }
           mergeGuestProgress();
@@ -336,7 +337,7 @@ export function AppProvider({ children }) {
             if (data.user.streak != null) setStreak(data.user.streak);
             if (data.user.lastDailyDate) {
               setLastDailyDate(data.user.lastDailyDate);
-              const today = new Date().toISOString().split("T")[0];
+              const today = sgToday();
               setDailyCompleted(data.user.lastDailyDate === today);
             }
             loadBookmarks(token);
@@ -355,7 +356,7 @@ export function AppProvider({ children }) {
         if (guest.streak != null) setStreak(guest.streak);
         if (guest.lastDailyDate) {
           setLastDailyDate(guest.lastDailyDate);
-          const today = new Date().toISOString().split("T")[0];
+          const today = sgToday();
           setDailyCompleted(guest.lastDailyDate === today);
         }
       }
@@ -416,8 +417,8 @@ export function AppProvider({ children }) {
   // a stale one.
   function markDailyComplete() {
     setDailyCompleted(true);
-    const today = new Date().toISOString().split("T")[0];
-    const yesterday = new Date(Date.now() - 86400000).toISOString().split("T")[0];
+    const today = sgToday();
+    const yesterday = sgYesterday();
     setStreak(prev => (lastDailyDate === yesterday ? prev + 1 : lastDailyDate === today ? prev : 1));
     setLastDailyDate(today);
     setCurrentUser(prev => prev ? { ...prev, lastDailyDate: today } : prev);
@@ -427,7 +428,15 @@ export function AppProvider({ children }) {
         method: "PATCH",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ lastDailyDate: today }),
-      }).then(res => { if (res.status === 401) handleSessionExpired(); }).catch(() => {});
+      })
+        .then(async res => {
+          if (res.status === 401) { handleSessionExpired(); return; }
+          if (!res.ok) { console.error("Failed to save daily streak:", res.status); return; }
+          // The server owns the streak; adopt its value so the two can't drift.
+          const data = await res.json();
+          if (typeof data.streak === "number") setStreak(data.streak);
+        })
+        .catch(err => console.error("Failed to save daily streak:", err));
     }
   }
 
