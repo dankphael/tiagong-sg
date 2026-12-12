@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
+import DialectSeal from "@/components/DialectSeal";
 import { relativeTime } from "@/lib/time";
 import { Trophy, Sparkles, Mic, UserPlus, PenLine, Crown } from "lucide-react";
 
@@ -18,7 +19,7 @@ function AvatarDot({ gender, role, size = 32 }) {
     : gender === 'female' && role === 'mentor' ? '👩‍🏫'
     : gender === 'female' ? '👩‍🎓' : '👨‍🎓';
   return (
-    <span style={{ width: size, height: size, borderRadius: '50%', background: '#F5EFE6', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.55, flexShrink: 0 }}>
+    <span style={{ width: size, height: size, borderRadius: '50%', background: '#EFE6D6', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.55, flexShrink: 0 }}>
       {emoji}
     </span>
   );
@@ -31,13 +32,13 @@ function LeaderboardRow({ entry, highlight }) {
         display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 10,
         background: highlight ? 'var(--color-surface-warm)' : 'transparent',
       }}>
-        <div style={{ width: 24, textAlign: 'center', fontWeight: 700, fontSize: 13, color: entry.rank <= 3 ? '#A96A08' : 'var(--color-text-muted)' }}>
+        <div style={{ width: 24, textAlign: 'center', fontWeight: 700, fontSize: 13, color: entry.rank <= 3 ? '#7A5718' : 'var(--color-text-muted)' }}>
           {entry.rank}
         </div>
         <AvatarDot gender={entry.gender} role={entry.role} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {entry.name}{entry.verified && <span style={{ color: '#A96A08', marginLeft: 4 }}>✓</span>}
+            {entry.name}{entry.verified && <span style={{ color: '#7A5718', marginLeft: 4 }}>✓</span>}
           </div>
         </div>
         <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-primary)' }}>{entry.score}</div>
@@ -87,7 +88,7 @@ export default function CommunityPage() {
   return (
     <div style={{ maxWidth: 980, margin: '0 auto', padding: '32px 20px' }} className="fade-up">
       <div style={{ textAlign: 'center', marginBottom: 32 }}>
-        <div style={{ fontSize: 11, letterSpacing: 4, color: '#C0392B', textTransform: 'uppercase', marginBottom: 8 }}>Community</div>
+        <div style={{ fontSize: 11, letterSpacing: 4, color: '#A3271F', textTransform: 'uppercase', marginBottom: 8 }}>Community</div>
         <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(30px, 7vw, 42px)', color: 'var(--color-text)', marginBottom: 10 }}>What&apos;s happening at tiagongSG</h1>
         <p style={{ color: 'var(--color-text-muted)', fontSize: 15, maxWidth: 560, margin: '0 auto' }}>
           See who&apos;s learning, who&apos;s building the archive, and how much of each dialect has real pronunciation recordings.
@@ -110,14 +111,14 @@ export default function CommunityPage() {
             {dialects.map(d => (
               <button key={d.id} onClick={() => setDialectFilter(d.name)} className="tab-btn"
                 style={{ padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: 12, fontWeight: 600, border: `2px solid ${dialectFilter === d.name ? d.color : 'var(--color-border)'}`, background: dialectFilter === d.name ? d.color : 'var(--color-surface)', color: dialectFilter === d.name ? 'white' : 'var(--color-text)' }}>
-                {d.icon} {d.name}
+                <DialectSeal dialect={d} size={20} /> {d.name}
               </button>
             ))}
           </div>
 
           {lbLoading ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {[0, 1, 2, 3].map(i => <div key={i} className="shimmer" style={{ height: 44, borderRadius: 10, background: '#F0E8DA' }} />)}
+              {[0, 1, 2, 3].map(i => <div key={i} className="shimmer" style={{ height: 44, borderRadius: 10, background: '#EBE1CF' }} />)}
             </div>
           ) : lbError ? (
             <div style={{ textAlign: 'center', padding: '32px 12px', color: 'var(--color-text-muted)', fontSize: 13 }}>
@@ -132,7 +133,7 @@ export default function CommunityPage() {
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                     {leaderboard.champions.map(c => (
-                      <Link key={c.userId} href={`/member/${c.userId}`} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6, color: '#1A1208', fontSize: 13, fontWeight: 600 }}>
+                      <Link key={c.userId} href={`/member/${c.userId}`} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6, color: '#1B1511', fontSize: 13, fontWeight: 600 }}>
                         <AvatarDot gender={c.gender} role={c.role} size={22} /> {c.name}
                       </Link>
                     ))}
@@ -165,11 +166,11 @@ export default function CommunityPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div className="card" style={{ padding: 24 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-text)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
-              <Sparkles size={15} color="#C0392B" /> Just happened
+              <Sparkles size={15} color="#A3271F" /> Just happened
             </div>
             {activityLoading ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {[0, 1, 2].map(i => <div key={i} className="shimmer" style={{ height: 32, borderRadius: 8, background: '#F0E8DA' }} />)}
+                {[0, 1, 2].map(i => <div key={i} className="shimmer" style={{ height: 32, borderRadius: 8, background: '#EBE1CF' }} />)}
               </div>
             ) : activity.length === 0 ? (
               <div style={{ fontSize: 13, color: 'var(--color-text-muted)', textAlign: 'center', padding: '16px 0' }}>
@@ -181,7 +182,7 @@ export default function CommunityPage() {
                   const Icon = KIND_ICONS[item.kind] || Sparkles;
                   return (
                     <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 13 }}>
-                      <Icon size={14} style={{ marginTop: 2, flexShrink: 0, color: '#8B7355' }} />
+                      <Icon size={14} style={{ marginTop: 2, flexShrink: 0, color: '#6E5B46' }} />
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <Link href={`/member/${item.userId}`} style={{ fontWeight: 600, color: 'var(--color-text)', textDecoration: 'none' }}>{item.name}</Link>
                         <span style={{ color: 'var(--color-text-muted)' }}> {item.label}</span>
@@ -196,13 +197,13 @@ export default function CommunityPage() {
 
           <div className="card" style={{ padding: 24 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-text)', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
-              <Mic size={15} color="#1A6B3C" /> Real audio coverage
+              <Mic size={15} color="#2F6B5A" /> Real audio coverage
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {coverage.map(d => (
                 <Link key={d.id} href="/dictionary" style={{ textDecoration: 'none', color: 'inherit' }}>
                   <div style={{ fontSize: 12, display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                    <span style={{ fontWeight: 600, color: 'var(--color-text)' }}>{d.icon} {d.name}</span>
+                    <span style={{ fontWeight: 600, color: 'var(--color-text)' }}><DialectSeal dialect={d} size={20} /> {d.name}</span>
                     <span style={{ color: 'var(--color-text-muted)' }}>{d.pct}% · {d.withAudio}/{d.total}</span>
                   </div>
                   <div style={{ height: 6, borderRadius: 3, background: 'var(--color-border)', overflow: 'hidden' }}>

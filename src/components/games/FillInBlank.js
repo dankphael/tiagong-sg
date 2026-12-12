@@ -27,7 +27,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exercises.length]);
 
-  if (exercises.length === 0) return <div style={{ textAlign: "center", padding: "40px", color: "#8B7355" }}>No exercises available yet.</div>;
+  if (exercises.length === 0) return <div style={{ textAlign: "center", padding: "40px", color: "#6E5B46" }}>No exercises available yet.</div>;
 
   if (done) {
     return (
@@ -57,8 +57,8 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
     <div>
       {/* Header */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-        <div style={{ fontSize: 13, color: "#6B5B45" }}>
-          <span style={{ fontWeight: 700, color: "#1A1208" }}>Question {sentenceIndex + 1}</span> of {exercises.length}
+        <div style={{ fontSize: 13, color: "#5E4F3E" }}>
+          <span style={{ fontWeight: 700, color: "#1B1511" }}>Question {sentenceIndex + 1}</span> of {exercises.length}
         </div>
         <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: 20, padding: "4px 14px", fontSize: 13, fontWeight: 700, color: dialect.color }}>
           {score} / {exercises.length} ✓
@@ -116,11 +116,11 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
         }}>
           <span style={{ fontSize: 22 }}>{selectedAnswer === exercise.correctIndex ? "✅" : "❌"}</span>
           <div>
-            <div style={{ fontWeight: 700, fontSize: 14, color: selectedAnswer === exercise.correctIndex ? "#1A6B3C" : "#C0392B" }}>
+            <div style={{ fontWeight: 700, fontSize: 14, color: selectedAnswer === exercise.correctIndex ? "#2F6B5A" : "#A3271F" }}>
               {selectedAnswer === exercise.correctIndex ? "Correct!" : "Not quite."}
             </div>
             {selectedAnswer !== exercise.correctIndex && (
-              <div style={{ fontSize: 12, color: "#6B5B45", marginTop: 2 }}>
+              <div style={{ fontSize: 12, color: "#5E4F3E", marginTop: 2 }}>
                 Answer: <strong>{exercise.options[exercise.correctIndex]}</strong>
               </div>
             )}
@@ -133,11 +133,11 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
         {exercise.options.map((opt, idx) => {
           const isSelected = selectedAnswer === idx;
           const isCorrect = idx === exercise.correctIndex;
-          let bg = "white", border = "#E8DDD0", color = "#1A1208", shadow = "none";
+          let bg = "white", border = "#E3D7C3", color = "#1B1511", shadow = "none";
           if (!showResult && isSelected) { border = dialect.color; bg = `${dialect.color}12`; shadow = `0 2px 8px ${dialect.color}30`; }
           if (showResult) {
-            if (isCorrect) { bg = "#EAFAF1"; border = "#27AE60"; color = "#1A6B3C"; }
-            else if (isSelected) { bg = "#FDEDEC"; border = "#E74C3C"; color = "#C0392B"; }
+            if (isCorrect) { bg = "#EAFAF1"; border = "#27AE60"; color = "#2F6B5A"; }
+            else if (isSelected) { bg = "#FDEDEC"; border = "#E74C3C"; color = "#A3271F"; }
           }
           return (
             <button key={idx} className="btn-hover" onClick={() => !showResult && setSelectedAnswer(idx)}
@@ -157,7 +157,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
           if (correct) setScore(s => s + 1);
           setShowResult(true);
         }} disabled={selectedAnswer === null}
-          style={{ width: "100%", padding: "14px", background: selectedAnswer !== null ? dialect.color : "#E8DDD0", color: selectedAnswer !== null ? "white" : "var(--color-text-muted)", border: "none", borderRadius: 12, fontSize: 15, fontWeight: 600, cursor: selectedAnswer !== null ? "pointer" : "default", fontFamily: "inherit" }}>
+          style={{ width: "100%", padding: "14px", background: selectedAnswer !== null ? dialect.color : "#E3D7C3", color: selectedAnswer !== null ? "white" : "var(--color-text-muted)", border: "none", borderRadius: 12, fontSize: 15, fontWeight: 600, cursor: selectedAnswer !== null ? "pointer" : "default", fontFamily: "inherit" }}>
           Check Answer
         </button>
       ) : (

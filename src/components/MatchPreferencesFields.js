@@ -11,7 +11,7 @@ function PillGroup({ options, selected, onToggle, multi, labelKey = "label", emo
         const checked = multi ? (selected || []).includes(opt.id) : selected === opt.id;
         return (
           <button key={opt.id} type="button" onClick={() => onToggle(opt.id, checked)}
-            style={{ padding: "8px 16px", borderRadius: 20, border: "2px solid " + (checked ? "#C0392B" : "#E8DDD0"), background: checked ? "#FDF0EF" : "white", color: checked ? "#C0392B" : "#6B5B45", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
+            style={{ padding: "8px 16px", borderRadius: 20, border: "2px solid " + (checked ? "#A3271F" : "#E3D7C3"), background: checked ? "#F8E9E4" : "white", color: checked ? "#A3271F" : "#5E4F3E", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
             {emojiKey && opt[emojiKey] ? opt[emojiKey] + " " : (checked ? "✓ " : "")}{opt[labelKey]}
           </button>
         );
@@ -76,7 +76,7 @@ function SearchableSelect({ value, onChange, options, placeholder = "— Not spe
           )}
           {filtered.map(opt => (
             <button key={opt.id} type="button" onClick={() => pick(opt)}
-              style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 14px", background: opt.id === value ? "#FDF0EF" : "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: 14, color: opt.id === value ? "#C0392B" : "#1A1208", fontWeight: opt.id === value ? 600 : 400 }}>
+              style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 14px", background: opt.id === value ? "#F8E9E4" : "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: 14, color: opt.id === value ? "#A3271F" : "#1B1511", fontWeight: opt.id === value ? 600 : 400 }}>
               {opt.label}
             </button>
           ))}
@@ -94,7 +94,7 @@ function Field({ label, children }) {
   const labelId = `field-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   return (
     <div style={{ marginBottom: 20 }}>
-      <div id={labelId} style={{ fontSize: 13, color: "#6B5B45", fontWeight: 600, marginBottom: 10 }}>{label}</div>
+      <div id={labelId} style={{ fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>{label}</div>
       <div role="group" aria-labelledby={labelId}>{children}</div>
     </div>
   );

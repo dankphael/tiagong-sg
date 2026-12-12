@@ -47,8 +47,8 @@ export default function Review({ dialect, dialectId, autoStart }) {
     return (
       <div style={{ textAlign: "center", padding: "60px 24px" }}>
         <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Star size={56} /></div>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1A1208", marginBottom: 12 }}>All caught up!</h2>
-        <p style={{ color: "#6B5B45", fontSize: 15, marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", marginBottom: 12 }}>All caught up!</h2>
+        <p style={{ color: "#5E4F3E", fontSize: 15, marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
           You&apos;ve marked every card in this dialect as known. Keep learning new categories in Flashcards to build up more review material.
         </p>
         <button className="btn-hover" onClick={startReview}
@@ -65,7 +65,7 @@ export default function Review({ dialect, dialectId, autoStart }) {
 
   return (
     <div>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#8B7355" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#6E5B46" }}>
         <span>Card {pos + 1} of {queue.length}</span>
         <span style={{ color: dialect.color, fontWeight: 600 }}>{item.category.replace(/_/g, ' ')}</span>
       </div>
@@ -91,7 +91,7 @@ export default function Review({ dialect, dialectId, autoStart }) {
             </span>
           </div>
           <div className="card-face card-back" style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 700, color: "#1A1208", textAlign: "center", padding: "0 12px" }}>{card.meaning}</div>
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 700, color: "#1B1511", textAlign: "center", padding: "0 12px" }}>{card.meaning}</div>
             <div style={{ fontSize: 14, color: dialect.color, marginTop: 8, fontWeight: 600 }}>{card.romanisation}</div>
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function Review({ dialect, dialectId, autoStart }) {
           hasInteractedRef.current = true;
           setFlipped(false);
           setTimeout(() => setPos(p => (p + 1) % queue.length), 150);
-        }} style={{ flex: 1, padding: "13px", background: "#FDEDEC", border: "2px solid #E74C3C", borderRadius: 12, fontSize: 14, fontWeight: 600, color: "#C0392B", cursor: "pointer", fontFamily: "inherit" }}>
+        }} style={{ flex: 1, padding: "13px", background: "#FDEDEC", border: "2px solid #E74C3C", borderRadius: 12, fontSize: 14, fontWeight: 600, color: "#A3271F", cursor: "pointer", fontFamily: "inherit" }}>
           <Repeat size={15} /> Still learning
         </button>
         <button className="btn-hover" onClick={() => {
@@ -115,7 +115,7 @@ export default function Review({ dialect, dialectId, autoStart }) {
             setQueue(nextQueue);
             setPos(p => nextQueue.length ? p % nextQueue.length : 0);
           }, 150);
-        }} style={{ flex: 2, padding: "13px", background: "#EAFAF1", border: "2px solid #27AE60", borderRadius: 12, fontSize: 14, fontWeight: 700, color: "#1A6B3C", cursor: "pointer", fontFamily: "inherit" }}>
+        }} style={{ flex: 2, padding: "13px", background: "#EAFAF1", border: "2px solid #27AE60", borderRadius: 12, fontSize: 14, fontWeight: 700, color: "#2F6B5A", cursor: "pointer", fontFamily: "inherit" }}>
           ✓ Know it!
         </button>
       </div>

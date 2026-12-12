@@ -3,12 +3,13 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { Flame, ArrowRight, BookOpen, X, Sparkles, Mic, UserPlus, PenLine } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
 import { relativeTime } from "@/lib/time";
+import DialectSeal from "@/components/DialectSeal";
 
 const ACTIVITY_ICONS = { contribution: PenLine, pronunciation: Mic, new_member: UserPlus };
 
@@ -25,11 +26,11 @@ function ProfileNudge() {
   if (dismissed) return null;
   return (
     <div className="card" style={{ padding: "16px 20px", marginBottom: 24, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", background: "#FEF9E7", border: "1px solid #D4860B30" }}>
-      <div style={{ fontSize: 13, color: "#6B5B45" }}>
-        <strong style={{ color: "#1A1208" }}>Finish setting up your profile</strong> — add your availability and interests so Sin Sehs can find you.
+      <div style={{ fontSize: 13, color: "#5E4F3E" }}>
+        <strong style={{ color: "#1B1511" }}>Finish setting up your profile</strong> — add your availability and interests so Sin Sehs can find you.
       </div>
       <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-        <Link href="/profile" style={{ fontSize: 13, fontWeight: 600, color: "#A96A08", textDecoration: "none" }}>Complete profile →</Link>
+        <Link href="/profile" style={{ fontSize: 13, fontWeight: 600, color: "#7A5718", textDecoration: "none" }}>Complete profile →</Link>
         <button onClick={() => { localStorage.setItem(NUDGE_DISMISSED_KEY, '1'); setDismissed(true); }}
           style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-text-muted)", fontSize: 13, fontFamily: "inherit" }}>
           Dismiss
@@ -43,32 +44,23 @@ function ProfileNudge() {
 // until seen/skipped/completed (tracked via AppProvider's introDismissed,
 // backed by the tiagong_onboarded flag); after that it steps back into a
 // low-key permanent link so a redo is still reachable.
-function IntroPrompt({ mobile }) {
+function IntroPrompt() {
   const { introDismissed, markIntroSeen } = useApp();
-
-  // .orbital-center (the desktop hero column this renders inside) sets
-  // pointer-events: none so the orbital rings behind it don't block clicks
-  // through empty space — every interactive child must opt back in with its
-  // own pointerEvents: "auto", inherited "none" otherwise swallows clicks
-  // while still looking perfectly clickable.
   if (introDismissed) {
     return (
-      <Link href="/welcome" style={{ color: mobile ? "#7A6040" : "#A08060", fontSize: 13, textDecoration: "underline", display: "inline-block", marginTop: mobile ? 0 : 14, marginBottom: mobile ? 12 : 0, pointerEvents: "auto", position: "relative", zIndex: 4 }}>
+      <Link href="/welcome" style={{ color: "var(--color-on-dark)", fontSize: 15, textDecoration: "underline", textUnderlineOffset: 3 }}>
         Take the 2-minute intro
       </Link>
     );
   }
-
   return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, marginTop: mobile ? 0 : 16, marginBottom: mobile ? 12 : 0, pointerEvents: "auto", position: "relative", zIndex: 4 }}>
-      <Link href="/welcome" className="btn-primary" style={{ textDecoration: "none", fontSize: 14, padding: "10px 24px", pointerEvents: "auto" }}>
-        New here? 2-minute intro
-      </Link>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+      <Link href="/welcome" className="btn-on-dark">New here? 2-minute intro</Link>
       <button onClick={markIntroSeen} aria-label="Dismiss intro prompt" title="Dismiss"
-        style={{ background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "50%", width: 30, height: 30, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#E8D4A8", flexShrink: 0, pointerEvents: "auto" }}>
-        <X size={14} />
+        style={{ background: "transparent", border: "none", width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "var(--color-on-dark-muted)", borderRadius: "50%" }}>
+        <X size={16} />
       </button>
-    </div>
+    </span>
   );
 }
 
@@ -91,16 +83,16 @@ function CommunityStrip() {
     <div className="card" style={{ padding: 20, marginBottom: 24 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
         <div style={{ fontSize: 13, fontWeight: 700, color: "var(--color-text)", display: "flex", alignItems: "center", gap: 6 }}>
-          <Sparkles size={15} color="#C0392B" /> Just happened
+          <Sparkles size={15} color="#A3271F" /> Just happened
         </div>
-        <Link href="/community" style={{ fontSize: 12, fontWeight: 600, color: "#A96A08", textDecoration: "none" }}>See all →</Link>
+        <Link href="/community" style={{ fontSize: 12, fontWeight: 600, color: "#7A5718", textDecoration: "none" }}>See all →</Link>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {activity.map((item, i) => {
           const Icon = ACTIVITY_ICONS[item.kind] || Sparkles;
           return (
             <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 13 }}>
-              <Icon size={14} style={{ marginTop: 2, flexShrink: 0, color: "#8B7355" }} />
+              <Icon size={14} style={{ marginTop: 2, flexShrink: 0, color: "#6E5B46" }} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <Link href={`/member/${item.userId}`} style={{ fontWeight: 600, color: "var(--color-text)", textDecoration: "none" }}>{item.name}</Link>
                 <span style={{ color: "var(--color-text-muted)" }}> {item.label}</span>
@@ -156,7 +148,7 @@ function DialectPlatformContent() {
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginBottom: 24 }}>
           <div className="card" style={{ padding: 20, display: "flex", alignItems: "center", gap: 14 }}>
-            <Flame size={28} color={dailyCompleted ? "#E8A33D" : "var(--color-text-faint)"} fill={dailyCompleted ? "#E8A33D" : "none"} />
+            <Flame size={28} color={dailyCompleted ? "#D9B46A" : "var(--color-text-faint)"} fill={dailyCompleted ? "#D9B46A" : "none"} />
             <div>
               <div style={{ fontSize: 22, fontWeight: 700, color: "var(--color-text)" }}>{streak}</div>
               <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>day streak</div>
@@ -177,16 +169,16 @@ function DialectPlatformContent() {
         </div>
 
         <Link href={`/learn/${dialect.id}?mode=daily-challenge`} style={{ textDecoration: "none" }}>
-          <div className="card card-hover" style={{ padding: 28, marginBottom: 20, background: "linear-gradient(135deg, #1A1208 0%, #2C1810 100%)", border: "1px solid #3D2A18", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
+          <div className="card card-hover" style={{ padding: 28, marginBottom: 20, background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 100%)", border: "1px solid #3D2A18", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
             <div>
-              <div style={{ fontSize: 11, letterSpacing: 2, color: "#C0392B", textTransform: "uppercase", fontWeight: 700, marginBottom: 6 }}>
+              <div style={{ fontSize: 11, letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 6 }}>
                 {dailyCompleted ? "Done for today" : "Today's Challenge"}
               </div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, color: "#F5E6C8" }}>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, color: "#F4EDE1" }}>
                 {dailyCompleted ? "See you tomorrow" : `10 questions in ${dialect.name}`}
               </div>
             </div>
-            <div style={{ color: "#F5E6C8", display: "flex", alignItems: "center", gap: 6, fontWeight: 600 }}>
+            <div style={{ color: "#F4EDE1", display: "flex", alignItems: "center", gap: 6, fontWeight: 600 }}>
               {dailyCompleted ? "Review anyway" : "Start"} <ArrowRight size={16} />
             </div>
           </div>
@@ -196,7 +188,7 @@ function DialectPlatformContent() {
           <Link href={`/learn/${dialect.id}`} style={{ textDecoration: "none" }}>
             <div className="card card-hover" style={{ padding: 24 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-                <BookOpen size={20} color={dialect.color} />
+                <DialectSeal dialect={dialect} size={24} />
                 <div style={{ fontWeight: 700, color: "var(--color-text)" }}>Continue {dialect.name}</div>
               </div>
               <p style={{ fontSize: 13, color: "var(--color-text-muted)" }}>Pick up your flashcards and lesson modes where you left off.</p>
@@ -217,7 +209,7 @@ function DialectPlatformContent() {
           <Link href="/contribute" style={{ textDecoration: "none" }}>
             <div className="card card-hover" style={{ padding: 24 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-                <PenLine size={20} color="#C0392B" />
+                <PenLine size={20} color="#A3271F" />
                 <div style={{ fontWeight: 700, color: "var(--color-text)" }}>Add what you know</div>
               </div>
               <p style={{ fontSize: 13, color: "var(--color-text-muted)" }}>Every word here started as an AI draft — add a meaning, pronunciation, or correction from your own dialect.</p>
@@ -232,116 +224,106 @@ function DialectPlatformContent() {
     );
   }
 
+  return <GuestHome progress={progress} />;
+}
+
+function HeroImage() {
+  const common = { alt: "", sizes: "100vw" };
+  const { props: { srcSet: desktop } } = getImageProps({ ...common, width: 2400, height: 938, src: "/images/hero-street.webp" });
+  const { props: { srcSet: mobile, ...rest } } = getImageProps({ ...common, width: 1080, height: 894, src: "/images/hero-street-mobile.webp", fetchPriority: "high" });
   return (
-    <>
-      <div>
-        <div className="orbital-wrapper" style={{ background: "linear-gradient(135deg, #1A1208 0%, #2C1810 50%, #3D1F10 100%)" }}>
-            {/* Background radial overlays */}
-            <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(circle at 20% 50%, rgba(192,57,43,0.15) 0%, transparent 50%), radial-gradient(circle at 80% 50%, rgba(212,134,11,0.1) 0%, transparent 50%)", pointerEvents: "none" }} />
+    <picture className="home-hero-img">
+      <source media="(min-width: 769px)" srcSet={desktop} />
+      <img {...rest} alt="" />
+    </picture>
+  );
+}
 
-            {/* Desktop: orbital stage */}
-            <div className="orbital-stage">
-              <div className="orbital-ring" />
-              <div className="orbital-center" style={{ width: 420, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-                <div style={{ marginBottom: 12, width: "100%", maxWidth: 200 }}>
-                  <Image src="/logo/seal_and_name_transparent.png" alt="tiagongSG" width={200} height={164} priority style={{ width: "100%", height: "auto" }} />
-                </div>
-                <p style={{ color: "#E8D4A8", lineHeight: 1.6, marginBottom: 12, fontSize: 15, maxWidth: 320 }}>
-                  Singapore&apos;s Chinese dialects — Hokkien, Cantonese, Teochew, Hakka, Hainanese — are living bridges to our ancestors.
-                </p>
-                <p style={{ color: "#E8D4A8", fontSize: 14, fontStyle: "italic", lineHeight: 1.6, maxWidth: 320 }}>
-                  每一句方言，都是一条连接过去的线。<br />Every dialect phrase is a thread connecting us to our past.
-                </p>
-                <p style={{ color: "#A08060", fontSize: 12, lineHeight: 1.6, marginTop: 10, maxWidth: 320 }}>
-                  Every word starts as an AI-drafted skeleton — native speakers correct, record and grow it from there.
-                </p>
-                <IntroPrompt />
-              </div>
-              {dialects.map((d, i) => {
-                const angle = (-90 + i * 72) * (Math.PI / 180);
-                const R = 285;
-                const x = Math.round(R * Math.cos(angle));
-                const y = Math.round(R * Math.sin(angle));
-                const tooltipBelow = y < -150;
-                const dialectProgress = Object.keys(progress).filter(k => k.startsWith(d.id)).length;
-                return (
-                  <button
-                    key={d.id}
-                    type="button"
-                    className="orbital-card"
-                    onClick={() => router.push(`/learn/${d.id}`)}
-                    style={{
-                      left: `calc(50% + ${x}px)`,
-                      top: `calc(50% + ${y}px)`,
-                      animationDelay: `${0.1 + i * 0.1}s`,
-                      "--dialect-glow": `${d.color}99`,
-                      font: "inherit",
-                      color: "inherit",
-                    }}
-                  >
-                    <div className={`orbital-tooltip ${tooltipBelow ? "orbital-tooltip-below" : "orbital-tooltip-above"}`}>
-                      <div style={{ fontSize: 14, fontWeight: 600, color: d.color, marginBottom: 6 }}>{d.name}</div>
-                      <div style={{ fontSize: 14, color: "#E8D4A8", lineHeight: 1.5 }}>{d.description}</div>
-                      <div style={{ fontSize: 13, color: "#E8D4A8", marginTop: 8 }}>📍 {d.origin}</div>
-                      <div style={{ fontSize: 13, color: "#E8D4A8", marginTop: 2 }}>👥 {d.speakers}</div>
-                    </div>
-                    <div style={{ fontSize: 34 }}>{d.icon}</div>
-                    <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, fontWeight: 700, color: "#F5E6C8", lineHeight: 1.2 }}>{d.name}</div>
-                    <div style={{ fontSize: 18, color: d.color, fontFamily: "var(--font-chinese)" }}>{d.chinese}</div>
-                    {dialectProgress > 0 && (
-                      <div style={{ width: 36, height: 2, background: "rgba(255,255,255,0.12)", borderRadius: 1, marginTop: 3 }}>
-                        <div style={{ width: `${(dialectProgress / 3) * 100}%`, height: "100%", background: d.color, borderRadius: 1 }} />
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Mobile: stacked layout */}
-            <div className="orbital-mobile">
-              <div style={{ textAlign: "center", marginBottom: 32 }}>
-                <div style={{ marginBottom: 12 }}>
-                  <Image src="/logo/seal_and_name_transparent.png" alt="tiagongSG" width={140} height={114} priority style={{ width: "100%", height: "auto", maxWidth: 140, margin: "0 auto" }} />
-                </div>
-                <p className="hero-subtext" style={{ color: "#A08060", lineHeight: 1.6, marginBottom: 8, fontSize: 14 }}>
-                  Singapore&apos;s Chinese dialects — Hokkien, Cantonese, Teochew, Hakka, Hainanese — are living bridges to our ancestors.
-                </p>
-                <p style={{ color: "#7A6040", fontSize: 13, fontStyle: "italic", marginBottom: 12 }}>
-                  每一句方言，都是一条连接过去的线。 · Every dialect phrase is a thread connecting us to our past.
-                </p>
-                <p style={{ color: "#7A6040", fontSize: 12, marginBottom: 20 }}>
-                  Every word starts as an AI-drafted skeleton — native speakers correct, record and grow it from there.
-                </p>
-                <IntroPrompt mobile />
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                {dialects.map((d, i) => {
-                  const dialectProgress = Object.keys(progress).filter(k => k.startsWith(d.id)).length;
-                  return (
-                    <button key={d.id} type="button" className="orbital-mobile-card" onClick={() => router.push(`/learn/${d.id}`)}
-                      style={{ border: `1px solid ${d.color}44`, animationDelay: `${i * 0.08}s`, textAlign: "left", width: "100%", font: "inherit", color: "inherit" }}>
-                      <div style={{ fontSize: 32 }}>{d.icon}</div>
-                      <div style={{ flex: 1 }}>
-                        <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, fontWeight: 700, color: "#F5E6C8" }}>{d.name}</div>
-                        <div style={{ fontSize: 16, color: d.color, fontFamily: "var(--font-chinese)" }}>{d.chinese}</div>
-                        <p style={{ fontSize: 13, color: "#8B7355", marginTop: 4, lineHeight: 1.5 }}>{d.description}</p>
-                      </div>
-                      <div style={{ color: d.color, fontSize: 22, fontWeight: 300 }}>›</div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+function GuestHome({ progress }) {
+  return (
+    <main>
+      <section className="home-hero" aria-labelledby="home-title">
+        <HeroImage />
+        <div className="home-hero-inner fade-up">
+          <div className="home-hero-cn" lang="zh">乡音无改 · 方言长存</div>
+          <h1 id="home-title" className="home-hero-title">Hear the dialects your grandparents spoke.</h1>
+          <p className="home-hero-lede">
+            Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with words recorded by native speakers across Singapore, then add your own voice.
+          </p>
+          <div className="home-hero-ctas">
+            <Link href="/learn" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: 15 }}>
+              Start learning <ArrowRight size={16} aria-hidden />
+            </Link>
+            <Link href="/dictionary" className="btn-on-dark"><BookOpen size={16} aria-hidden /> Search the dictionary</Link>
+            <IntroPrompt />
+          </div>
         </div>
-      </div>
-    </>
+      </section>
+
+      <section className="home-section" aria-labelledby="dialects-title">
+        <div className="home-section-head">
+          <h2 id="dialects-title" className="home-h2">Pick a dialect<span className="home-h2-cn" lang="zh">五种方言</span></h2>
+          <p className="home-section-lede">Each one came with a different wave of migrants and still lives in Singapore&apos;s kitchens, markets and temples.</p>
+        </div>
+        <div className="dialect-cards">
+          {dialects.map((d, i) => {
+            const done = Object.keys(progress).filter(k => k.startsWith(d.id)).length;
+            return (
+              <Link key={d.id} href={`/learn/${d.id}`} className="dialect-photo-card fade-up"
+                style={{ "--seal-color": d.color, animationDelay: `${0.05 * i}s` }}>
+                <div className="dialect-photo-img">
+                  <Image src={`/images/dialect-${d.id}.webp`} alt="" fill sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 220px" />
+                </div>
+                <div className="dialect-photo-body">
+                  <div className="dialect-photo-name"><DialectSeal dialect={d} size={24} /> {d.name}</div>
+                  <div className="dialect-photo-cn" lang="zh">{d.chinese}</div>
+                  <div className="dialect-photo-meta">{d.origin} · {d.speakers.replace("~", "about ").replace(" of Chinese Singaporeans", "")}</div>
+                  {done > 0 && (
+                    <div className="dialect-photo-progress" aria-label={`${done} categories started`}>
+                      <span style={{ width: `${Math.min(100, (done / 3) * 100)}%` }} />
+                    </div>
+                  )}
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <div className="divider-clouds" role="presentation" style={{ marginTop: 56, marginBottom: 0 }} />
+
+      <section className="home-section" aria-labelledby="record-title" style={{ paddingTop: 40 }}>
+        <div className="record-band">
+          <div className="record-band-img">
+            <Image src="/images/record-elder.webp" alt="Illustration: a grandmother talks while a young man records her on his phone over kaya toast and coffee in a kopitiam"
+              fill sizes="(max-width: 768px) 100vw, 560px" />
+          </div>
+          <div className="record-band-body">
+            <div className="home-hero-cn" lang="zh" style={{ marginBottom: 0 }}>一字一音</div>
+            <h2 id="record-title">Every word starts as a draft. Speakers make it real.</h2>
+            <ol className="how-steps">
+              <li><span><strong>A draft goes up.</strong> Each entry begins as an AI-drafted meaning and romanisation, clearly marked.</span></li>
+              <li><span><strong>Speakers fix and record it.</strong> Anyone who grew up with the dialect can correct it and add their pronunciation.</span></li>
+              <li><span><strong>The community votes.</strong> The best recording rises to the top and is what learners hear.</span></li>
+            </ol>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6 }}>
+              <Link href="/contribute" className="btn-primary" style={{ textDecoration: "none" }}><Mic size={16} aria-hidden /> Record a word</Link>
+              <Link href="/community" className="btn-on-dark">See who&apos;s contributing</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section">
+        <CommunityStrip />
+      </section>
+    </main>
   );
 }
 
 export default function DialectPlatform() {
   return (
-    <Suspense fallback={<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: '#FEF8F3', fontSize: 14, color: '#8B7355' }}>Loading...</div>}>
+    <Suspense fallback={<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: '#F4EDE1', fontSize: 14, color: '#6E5B46' }}>Loading...</div>}>
       <DialectPlatformContent />
     </Suspense>
   );

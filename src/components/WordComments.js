@@ -70,12 +70,12 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
   return (
     <div>
       <button onClick={toggleOpen}
-        style={{ background: "none", border: "none", cursor: "pointer", fontSize: 11, color: "#8B7355", fontWeight: 600, padding: "8px", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 4 }}>
+        style={{ background: "none", border: "none", cursor: "pointer", fontSize: 11, color: "#6E5B46", fontWeight: 600, padding: "8px", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 4 }}>
         <MessageSquare size={11} /> {localCount > 0 ? `${localCount} comment${localCount === 1 ? '' : 's'}` : 'Comment'}
       </button>
 
       {open && (
-        <div style={{ marginTop: 8, padding: "12px 14px", background: "#FAF6F0", borderRadius: 10, border: "1px solid #F0E8DA" }}>
+        <div style={{ marginTop: 8, padding: "12px 14px", background: "#F4EDE1", borderRadius: 10, border: "1px solid #EBE1CF" }}>
           {loading ? (
             <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>Loading…</div>
           ) : comments && comments.length > 0 ? (
@@ -84,16 +84,16 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
                 <div key={c.id} style={{ fontSize: 12 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
                     <div>
-                      <Link href={`/member/${c.authorId}`} style={{ fontWeight: 700, color: "#1A1208", textDecoration: "none" }}>{c.authorName}</Link>
+                      <Link href={`/member/${c.authorId}`} style={{ fontWeight: 700, color: "#1B1511", textDecoration: "none" }}>{c.authorName}</Link>
                       <span style={{ color: "var(--color-text-muted)", marginLeft: 6 }}>{relativeTime(c.createdAt)}</span>
                     </div>
                     {(currentUser?.id === c.authorId || isCustodian) && (
-                      <button onClick={() => remove(c.id)} style={{ background: "none", border: "none", cursor: "pointer", color: "#C0392B", fontSize: 11, fontFamily: "inherit", padding: 0 }}>
+                      <button onClick={() => remove(c.id)} style={{ background: "none", border: "none", cursor: "pointer", color: "#A3271F", fontSize: 11, fontFamily: "inherit", padding: 0 }}>
                         Delete
                       </button>
                     )}
                   </div>
-                  <div style={{ color: "#1A1208", marginTop: 3, lineHeight: 1.5 }}>{c.body}</div>
+                  <div style={{ color: "#1B1511", marginTop: 3, lineHeight: 1.5 }}>{c.body}</div>
                 </div>
               ))}
             </div>
@@ -107,13 +107,13 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
                 onKeyDown={e => { if (e.key === "Enter" && !posting) post(); }}
                 placeholder="Share a memory, correction, or usage note…" className="input" style={{ flex: 1, height: 36, fontSize: 13 }} />
               <button onClick={post} disabled={posting}
-                style={{ padding: "0 14px", borderRadius: 8, background: "#1A1208", color: "#F5E6C8", border: "none", fontSize: 12, fontWeight: 600, cursor: posting ? "default" : "pointer", fontFamily: "inherit", opacity: posting ? 0.6 : 1 }}>
+                style={{ padding: "0 14px", borderRadius: 8, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: 12, fontWeight: 600, cursor: posting ? "default" : "pointer", fontFamily: "inherit", opacity: posting ? 0.6 : 1 }}>
                 Post
               </button>
             </div>
           ) : (
             <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
-              <Link href={`/signin?next=${encodeURIComponent("/dictionary")}`} style={{ color: "#C0392B", fontWeight: 600, textDecoration: "none" }}>
+              <Link href={`/signin?next=${encodeURIComponent("/dictionary")}`} style={{ color: "#A3271F", fontWeight: 600, textDecoration: "none" }}>
                 Sign in
               </Link> to join the conversation.
             </div>

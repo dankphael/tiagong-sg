@@ -66,10 +66,10 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
     <div className="card" style={{ padding: 20 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10, flexWrap: "wrap", gap: 8 }}>
         <div>
-          <span style={{ fontSize: 11, background: "#FEF3E2", color: "#A96A08", padding: "3px 10px", borderRadius: 8, fontWeight: 700, marginRight: 6 }}>
+          <span style={{ fontSize: 11, background: "#FEF3E2", color: "#7A5718", padding: "3px 10px", borderRadius: 8, fontWeight: 700, marginRight: 6 }}>
             {TYPE_LABELS[submission.type] || submission.type}
           </span>
-          <span style={{ fontSize: 11, background: "#F5F0EA", color: "#6B5B45", padding: "3px 10px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize" }}>
+          <span style={{ fontSize: 11, background: "#F5F0EA", color: "#5E4F3E", padding: "3px 10px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize" }}>
             {submission.dialect}
           </span>
         </div>
@@ -77,14 +77,14 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
       </div>
 
       {currentWord ? (
-        <div style={{ fontSize: 13, color: "#1A1208", fontWeight: 600, marginBottom: 8 }}>
+        <div style={{ fontSize: 13, color: "#1B1511", fontWeight: 600, marginBottom: 8 }}>
           {currentWord.phrase} · {currentWord.chinese} · {currentWord.meaning}
         </div>
       ) : submission.payload?.snapshot ? (
-        <div style={{ fontSize: 13, color: "#1A1208", fontWeight: 600, marginBottom: 8 }}>
+        <div style={{ fontSize: 13, color: "#1B1511", fontWeight: 600, marginBottom: 8 }}>
           {[submission.payload.snapshot.phrase, submission.payload.snapshot.chinese, submission.payload.snapshot.meaning].filter(Boolean).join(" · ")}
           {submission.payload?.source && (
-            <span style={{ display: "inline-block", marginLeft: 8, fontSize: 10, background: "#F5F0EA", color: "#6B5B45", padding: "2px 8px", borderRadius: 8, fontWeight: 700 }}>
+            <span style={{ display: "inline-block", marginLeft: 8, fontSize: 10, background: "#F5F0EA", color: "#5E4F3E", padding: "2px 8px", borderRadius: 8, fontWeight: 700 }}>
               {[submission.payload.source.gameMode, submission.payload.source.category].filter(Boolean).join(" · ")}
             </span>
           )}
@@ -93,71 +93,71 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
 
       {submission.type === "correction" && (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 10 }}>
-          <div style={{ padding: "8px 12px", borderRadius: 8, background: "#FAF6F0" }}>
+          <div style={{ padding: "8px 12px", borderRadius: 8, background: "#F4EDE1" }}>
             <div style={{ fontSize: 11, color: "var(--color-text-muted)", marginBottom: 2 }}>Current ({submission.payload?.field})</div>
-            <div style={{ fontSize: 13, color: "#1A1208" }}>{submission.payload?.currentValue || "—"}</div>
+            <div style={{ fontSize: 13, color: "#1B1511" }}>{submission.payload?.currentValue || "—"}</div>
           </div>
           <div style={{ padding: "8px 12px", borderRadius: 8, background: "#EAFAF1" }}>
-            <div style={{ fontSize: 11, color: "#1A6B3C", marginBottom: 2 }}>Proposed</div>
-            <div style={{ fontSize: 13, color: "#1A1208", fontWeight: 600 }}>{submission.payload?.proposedValue}</div>
+            <div style={{ fontSize: 11, color: "#2F6B5A", marginBottom: 2 }}>Proposed</div>
+            <div style={{ fontSize: 13, color: "#1B1511", fontWeight: 600 }}>{submission.payload?.proposedValue}</div>
           </div>
         </div>
       )}
 
       {submission.type === "new_word" && (
-        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FAF6F0", marginBottom: 10, fontSize: 13, color: "#1A1208" }}>
+        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#F4EDE1", marginBottom: 10, fontSize: 13, color: "#1B1511" }}>
           <div><strong>{submission.payload?.romanized}</strong> {submission.payload?.traditional}</div>
-          <div style={{ color: "#6B5B45" }}>{submission.payload?.english}</div>
+          <div style={{ color: "#5E4F3E" }}>{submission.payload?.english}</div>
           {submission.payload?.partOfSpeech && <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>{submission.payload.partOfSpeech}</div>}
         </div>
       )}
 
       {submission.type === "usage_example" && (
-        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FAF6F0", marginBottom: 10, fontSize: 13, color: "#1A1208" }}>
+        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#F4EDE1", marginBottom: 10, fontSize: 13, color: "#1B1511" }}>
           &quot;{submission.payload?.exampleText}&quot;
-          {submission.payload?.translation && <div style={{ color: "#6B5B45", fontSize: 12 }}>{submission.payload.translation}</div>}
+          {submission.payload?.translation && <div style={{ color: "#5E4F3E", fontSize: 12 }}>{submission.payload.translation}</div>}
         </div>
       )}
 
       {submission.type === "pronunciation_audio" && (
-        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FAF6F0", marginBottom: 10, display: "flex", alignItems: "center", gap: 10 }}>
+        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#F4EDE1", marginBottom: 10, display: "flex", alignItems: "center", gap: 10 }}>
           <audio ref={audioElRef} src={audioUrl || undefined} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} />
           <button onClick={handlePlayPending} disabled={audioLoading}
-            style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: 8, background: "#1A6B3C", color: "white", border: "none", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+            style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: 8, background: "#2F6B5A", color: "white", border: "none", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
             {isPlaying ? <Pause size={13} /> : <Play size={13} />} {audioLoading ? "Loading…" : isPlaying ? "Pause" : "Play"}
           </button>
           {submission.duration_ms && (
-            <span style={{ fontSize: 12, color: "#6B5B45" }}>{(submission.duration_ms / 1000).toFixed(1)}s</span>
+            <span style={{ fontSize: 12, color: "#5E4F3E" }}>{(submission.duration_ms / 1000).toFixed(1)}s</span>
           )}
         </div>
       )}
 
       {submission.type === "interpretation" && (
-        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FAF6F0", marginBottom: 10, fontSize: 13, color: "#1A1208" }}>
+        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#F4EDE1", marginBottom: 10, fontSize: 13, color: "#1B1511" }}>
           {submission.payload?.meaning}
         </div>
       )}
 
       {submission.type === "error_flag" && (
-        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FDEDEC", marginBottom: 10, fontSize: 13, color: "#1A1208" }}>
+        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FDEDEC", marginBottom: 10, fontSize: 13, color: "#1B1511" }}>
           {submission.payload?.description}
           {submission.word_id && (
             <div style={{ marginTop: 8 }}>
               <a href={`/dictionary?word=${encodeURIComponent(submission.word_id)}`} target="_blank" rel="noopener noreferrer"
-                style={{ fontSize: 12, fontWeight: 600, color: "#C0392B" }}>
+                style={{ fontSize: 12, fontWeight: 600, color: "#A3271F" }}>
                 View reported entry →
               </a>
-              <span style={{ fontSize: 11, color: "#8B7355" }}> — remove any contribution directly from there if it needs to come down</span>
+              <span style={{ fontSize: 11, color: "#6E5B46" }}> — remove any contribution directly from there if it needs to come down</span>
             </div>
           )}
         </div>
       )}
 
       {submission.payload?.contextNote && (
-        <div style={{ fontSize: 12, color: "#8B7355", fontStyle: "italic", marginBottom: 10 }}>Context: {submission.payload.contextNote}</div>
+        <div style={{ fontSize: 12, color: "#6E5B46", fontStyle: "italic", marginBottom: 10 }}>Context: {submission.payload.contextNote}</div>
       )}
       {submission.reason && (
-        <div style={{ fontSize: 12, color: "#8B7355", marginBottom: 10 }}>Reason: {submission.reason}</div>
+        <div style={{ fontSize: 12, color: "#6E5B46", marginBottom: 10 }}>Reason: {submission.reason}</div>
       )}
 
       {rejecting && (
@@ -170,22 +170,22 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
         {rejecting ? (
           <>
             <button onClick={() => setRejecting(false)} disabled={busy}
-              style={{ flex: 1, padding: "9px", borderRadius: 8, background: "#F5F0EA", border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#6B5B45" }}>
+              style={{ flex: 1, padding: "9px", borderRadius: 8, background: "#F5F0EA", border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
               Cancel
             </button>
             <button onClick={() => handle('reject')} disabled={busy}
-              style={{ flex: 1, padding: "9px", borderRadius: 8, background: "#C0392B", color: "white", border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+              style={{ flex: 1, padding: "9px", borderRadius: 8, background: "#A3271F", color: "white", border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
               Confirm Reject
             </button>
           </>
         ) : (
           <>
             <button onClick={() => setRejecting(true)} disabled={busy}
-              style={{ flex: 1, padding: "9px", borderRadius: 8, background: "#FDEDEC", color: "#C0392B", border: "1px solid #C0392B40", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+              style={{ flex: 1, padding: "9px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", border: "1px solid #A3271F40", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
               Reject
             </button>
             <button onClick={() => handle('accept')} disabled={busy}
-              style={{ flex: 1, padding: "9px", borderRadius: 8, background: "#1A6B3C", color: "white", border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+              style={{ flex: 1, padding: "9px", borderRadius: 8, background: "#2F6B5A", color: "white", border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
               Accept
             </button>
           </>

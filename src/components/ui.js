@@ -3,46 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 
-/* ── SealChip ──
-   A carved Chinese seal (印章) for a dialect: a single representative
-   character reversed in white on a solid dialectColor field, wrapped in a
-   classic double-line inner frame. Culturally grounded, never an emoji.
-   Pass `active={false}` to mute the chop (e.g. a deselected filter). */
-export function SealChip({ dialect, size = "md", active = true, style }) {
-  const dims = size === "lg" ? 60 : size === "sm" ? 38 : 48;
-  const font = size === "lg" ? 32 : size === "sm" ? 19 : 26;
-  const ring = size === "lg" ? 2.5 : size === "sm" ? 1.5 : 2;
-  const gap = ring + 1.5;
-  const glyph = dialect.seal || (dialect.chinese ? [...dialect.chinese][0] : "");
-  return (
-    <span
-      aria-hidden="true"
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        width: dims,
-        height: dims,
-        borderRadius: "var(--radius-sm)",
-        background: dialect.color,
-        color: "#fff",
-        fontFamily: "var(--font-chinese)",
-        fontWeight: 700,
-        fontSize: font,
-        lineHeight: 1,
-        // white inner ring + a hair of the field colour around it = carved frame
-        boxShadow: `inset 0 0 0 ${ring}px #fff, inset 0 0 0 ${gap}px ${dialect.color}`,
-        flexShrink: 0,
-        filter: active ? undefined : "grayscale(0.5)",
-        opacity: active ? 1 : 0.45,
-        transition: "opacity 0.15s, filter 0.15s",
-        ...style,
-      }}
-    >
-      {glyph}
-    </span>
-  );
-}
+// SealChip lives in DialectSeal.js (hook-free, so server components can use it too).
+export { SealChip } from "./DialectSeal";
 
 export function Card({ children, hover, className, style }) {
   return (
@@ -70,7 +32,7 @@ export function CountUp({ value, active, duration = 1200 }) {
   return <>{display.toLocaleString()}</>;
 }
 
-export function DialectTooltip({ phrase, meaning, romanization, color = "#C0392B" }) {
+export function DialectTooltip({ phrase, meaning, romanization, color = "#A3271F" }) {
   const [showTooltip, setShowTooltip] = useState(false);
   const [tooltipPos, setTooltipPos] = useState({ top: 0, left: 0 });
   const ref = useRef(null);
@@ -147,19 +109,19 @@ export function DialectTooltip({ phrase, meaning, romanization, color = "#C0392B
 export function ContributeCallout({ title, body, href = "/contribute", cta = "Contribute →", compact = false, style }) {
   return (
     <div className="card" style={{ padding: compact ? "14px 18px" : "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", background: "#FEF9E7", border: "1px solid #D4860B30", ...style }}>
-      <div style={{ fontSize: 13, color: "#6B5B45" }}>
-        {title && <strong style={{ color: "#1A1208" }}>{title}</strong>}
+      <div style={{ fontSize: 13, color: "#5E4F3E" }}>
+        {title && <strong style={{ color: "#1B1511" }}>{title}</strong>}
         {title && body && " — "}
         {body}
       </div>
-      <Link href={href} style={{ fontSize: 13, fontWeight: 600, color: "#A96A08", textDecoration: "none", whiteSpace: "nowrap" }}>
+      <Link href={href} style={{ fontSize: 13, fontWeight: 600, color: "#7A5718", textDecoration: "none", whiteSpace: "nowrap" }}>
         {cta}
       </Link>
     </div>
   );
 }
 
-export function AnnotatedText({ text, dialectColor = "#C0392B" }) {
+export function AnnotatedText({ text, dialectColor = "#A3271F" }) {
   const parts = [];
   const regex = /\[\[([^\|]+)\|([^\|]+)(?:\|([^\]]+))?\]\]/g;
   let lastIndex = 0;

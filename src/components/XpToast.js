@@ -14,7 +14,7 @@ export function XpToastHost() {
       }}
     >
       {toasts.map(t => {
-        const border = t.type === "error" ? "#C0392B" : t.type === "success" ? "#1A6B3C" : "var(--color-primary)";
+        const border = t.type === "error" ? "#A3271F" : t.type === "success" ? "#2F6B5A" : "var(--color-primary)";
         return (
           <div
             key={t.id}

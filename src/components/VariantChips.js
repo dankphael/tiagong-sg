@@ -132,14 +132,14 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap 
       <div key={v.id} style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "4px 0" }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 2, flexShrink: 0, paddingTop: isPronunciation ? 0 : 1 }}>
           <button onClick={() => castVote(v.id, 1)} aria-label="Upvote this contribution"
-            style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 2, color: vs.myVote === 1 ? "#1A6B3C" : "#8A7866" }}>
+            style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 2, color: vs.myVote === 1 ? "#2F6B5A" : "#8A7866" }}>
             <ChevronUp size={16} />
           </button>
-          <span style={{ fontSize: 11, fontWeight: 700, color: vs.score > 0 ? "#1A6B3C" : vs.score < 0 ? "#C0392B" : "var(--color-text-muted)", minWidth: 14, textAlign: "center" }}>
+          <span style={{ fontSize: 11, fontWeight: 700, color: vs.score > 0 ? "#2F6B5A" : vs.score < 0 ? "#A3271F" : "var(--color-text-muted)", minWidth: 14, textAlign: "center" }}>
             {vs.score}
           </span>
           <button onClick={() => castVote(v.id, -1)} aria-label="Downvote this contribution"
-            style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 2, color: vs.myVote === -1 ? "#C0392B" : "#8A7866" }}>
+            style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 2, color: vs.myVote === -1 ? "#A3271F" : "#8A7866" }}>
             <ChevronDown size={16} />
           </button>
         </div>
@@ -147,14 +147,14 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap 
         <div style={{ flex: 1, minWidth: 0 }}>
           {isPronunciation ? (
             <button onClick={() => playClip(v.payload?.audioClipId)}
-              style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "#EAFAF1", border: "1px solid #1A6B3C40", borderRadius: 20, padding: "4px 10px", fontSize: 11, color: "#1A6B3C", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+              style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: 20, padding: "4px 10px", fontSize: 11, color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
               <Play size={10} fill="currentColor" /> {v.contributor_name || "Recording"}
             </button>
           ) : (
-            <div style={{ fontSize: 12, color: "#1A1208" }}>
-              <span style={{ fontWeight: 600, color: "#1A6B3C" }}>{VARIANT_LABELS[v.variant_type] || v.variant_type}:</span>{" "}
+            <div style={{ fontSize: 12, color: "#1B1511" }}>
+              <span style={{ fontWeight: 600, color: "#2F6B5A" }}>{VARIANT_LABELS[v.variant_type] || v.variant_type}:</span>{" "}
               {variantValue(v)}
-              {v.context_note && <span style={{ color: "#8B7355", fontStyle: "italic" }}> — &quot;{v.context_note}&quot;</span>}
+              {v.context_note && <span style={{ color: "#6E5B46", fontStyle: "italic" }}> — &quot;{v.context_note}&quot;</span>}
               {v.contributor_name && <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>Contributed by {v.contributor_name}</div>}
             </div>
           )}
@@ -162,7 +162,7 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap 
 
         {canModerate && (
           <button onClick={() => onRemove?.(v)} title="Remove this contribution"
-            style={{ background: "none", border: "none", cursor: "pointer", fontSize: 11, color: "#C0392B", fontWeight: 600, padding: "2px 4px", fontFamily: "inherit", flexShrink: 0 }}>
+            style={{ background: "none", border: "none", cursor: "pointer", fontSize: 11, color: "#A3271F", fontWeight: 600, padding: "2px 4px", fontFamily: "inherit", flexShrink: 0 }}>
             Remove
           </button>
         )}
@@ -171,8 +171,8 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap 
   }
 
   return (
-    <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid #F0E8DA" }}>
-      <div style={{ fontSize: 10, fontWeight: 700, color: "#8B7355", textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 6 }}>
+    <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid #EBE1CF" }}>
+      <div style={{ fontSize: 10, fontWeight: 700, color: "#6E5B46", textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 6 }}>
         Community Contributions ({list.length})
       </div>
 

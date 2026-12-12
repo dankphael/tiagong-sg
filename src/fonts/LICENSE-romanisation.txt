@@ -1,0 +1,8 @@
+romanisation-*.woff2 are subsets of Source Sans 3 (Adobe), containing only the
+characters used by public/dictionary.json plus basic Latin and punctuation, so
+Peh-oe-ji tone marks (U+030D, U+0358) and IPA render in a single face.
+
+Source Sans 3 is licensed under the SIL Open Font License 1.1:
+https://openfontlicense.org  ·  https://github.com/adobe-fonts/source-sans
+Regenerate with the Google Fonts css2 `text=` API if the dictionary gains new
+characters.

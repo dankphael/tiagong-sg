@@ -10,7 +10,7 @@ import WordComments from "@/components/WordComments";
 import HearItButton from "@/components/HearItButton";
 
 const FREQUENCY_LABELS = { very_common: "Very common", common: "Common", uncommon: "Uncommon", rare: "Rare" };
-const REPORT_STATUS_COLORS = { pending: "#A96A08", accepted: "#1A6B3C", rejected: "#C0392B" };
+const REPORT_STATUS_COLORS = { pending: "#7A5718", accepted: "#2F6B5A", rejected: "#A3271F" };
 
 // Full detail view for a dictionary word — opened by tapping a result card.
 // `word` is the flattened card object (always present — every card, DB-backed
@@ -54,15 +54,15 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
         onClick={e => e.stopPropagation()}>
         <div style={{ position: "absolute", top: 16, right: 16, display: "flex", gap: 6 }}>
           <button onClick={onToggleSave} aria-label={isSaved ? "Remove from saved" : "Save this entry"}
-            style={{ background: "#F5F0EA", border: "none", borderRadius: "50%", width: 32, height: 32, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: isSaved ? "#1A6B3C" : "#6B5B45" }}>
-            <Bookmark size={15} fill={isSaved ? "#1A6B3C" : "none"} />
+            style={{ background: "#F5F0EA", border: "none", borderRadius: "50%", width: 32, height: 32, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: isSaved ? "#2F6B5A" : "#5E4F3E" }}>
+            <Bookmark size={15} fill={isSaved ? "#2F6B5A" : "none"} />
           </button>
           <button onClick={handleShare} aria-label="Copy link to this entry"
-            style={{ background: "#F5F0EA", border: "none", borderRadius: "50%", width: 32, height: 32, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#6B5B45" }}>
+            style={{ background: "#F5F0EA", border: "none", borderRadius: "50%", width: 32, height: 32, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#5E4F3E" }}>
             <Share2 size={15} />
           </button>
           <button onClick={onClose} aria-label="Close"
-            style={{ background: "#F5F0EA", border: "none", borderRadius: "50%", width: 32, height: 32, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#6B5B45" }}>
+            style={{ background: "#F5F0EA", border: "none", borderRadius: "50%", width: 32, height: 32, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#5E4F3E" }}>
             <X size={16} />
           </button>
         </div>
@@ -72,15 +72,15 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
           <span style={{ background: `${word.dialectColor}16`, border: `1.5px solid ${word.dialectColor}50`, borderRadius: 20, padding: "3px 10px", fontSize: 11, color: word.dialectColor, fontWeight: 700, letterSpacing: 0.3 }}>
             {word.dialectName}
           </span>
-          <span style={{ background: "#F5EFE6", borderRadius: 20, padding: "3px 10px", fontSize: 11, color: "#8B7355" }}>{word.category}</span>
+          <span style={{ background: "#EFE6D6", borderRadius: 20, padding: "3px 10px", fontSize: 11, color: "#6E5B46" }}>{word.category}</span>
           {word.isCommunity && (
-            <span style={{ background: "#EAFAF1", border: "1.5px solid #1A6B3C50", borderRadius: 20, padding: "3px 10px", fontSize: 11, color: "#1A6B3C", fontWeight: 700 }}>Community</span>
+            <span style={{ background: "#EAFAF1", border: "1.5px solid #2F6B5A50", borderRadius: 20, padding: "3px 10px", fontSize: 11, color: "#2F6B5A", fontWeight: 700 }}>Community</span>
           )}
         </div>
 
-        <div id={titleId} className="romanized" style={{ fontSize: 32, fontWeight: 700, color: "#1A1208", marginBottom: 4 }}>{word.phrase}</div>
-        <div style={{ fontFamily: "var(--font-chinese)", fontSize: 20, color: "#8B7355", marginBottom: 8 }}>{word.chinese}</div>
-        <div style={{ fontSize: 16, color: "#1A6B3C", fontWeight: 600, marginBottom: 4 }}>{word.meaning}</div>
+        <div id={titleId} className="romanized" style={{ fontSize: 32, fontWeight: 700, color: "#1B1511", marginBottom: 4 }}>{word.phrase}</div>
+        <div style={{ fontFamily: "var(--font-chinese)", fontSize: 20, color: "#6E5B46", marginBottom: 8 }}>{word.chinese}</div>
+        <div style={{ fontSize: 16, color: "#2F6B5A", fontWeight: 600, marginBottom: 4 }}>{word.meaning}</div>
         <div style={{ fontSize: 13, color: "var(--color-text-muted)", fontStyle: "italic", marginBottom: 12 }}>/{word.romanisation}/</div>
 
         {(fullWord?.part_of_speech || fullWord?.frequency || fullWord?.register) && (
@@ -96,7 +96,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
         )}
 
         {reportStatus && (
-          <div style={{ fontSize: 12, color: REPORT_STATUS_COLORS[reportStatus.status] || "#A96A08", fontWeight: 600, marginBottom: 16 }}>
+          <div style={{ fontSize: 12, color: REPORT_STATUS_COLORS[reportStatus.status] || "#7A5718", fontWeight: 600, marginBottom: 16 }}>
             You reported this — {reportStatus.status}
             {reportStatus.status === "rejected" && reportStatus.reviewNote && (
               <span style={{ display: "block", fontStyle: "italic", fontWeight: 400, marginTop: 2 }}>Custodian note: {reportStatus.reviewNote}</span>
@@ -119,7 +119,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
           <div style={{ marginBottom: 16 }}>
             <div style={{ fontSize: 10, color: "var(--color-text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, marginBottom: 6 }}>Pronunciation</div>
             {pronunciations.map((pr, i) => (
-              <div key={i} style={{ fontSize: 13, color: "#6B5B45", marginBottom: 2 }}>
+              <div key={i} style={{ fontSize: 13, color: "#5E4F3E", marginBottom: 2 }}>
                 <span style={{ textTransform: "capitalize" }}>{pr.type}</span>
                 {pr.romanization_system && <> · {pr.romanization_system.toUpperCase()}</>}
                 {pr.romanization && <> {pr.romanization}</>}
@@ -137,16 +137,16 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
             </div>
             {definitions.map((def, i) => (
               <div key={i} style={{ marginBottom: 12 }}>
-                <div style={{ fontSize: 14, color: "#1A1208", fontWeight: 600 }}>
+                <div style={{ fontSize: 14, color: "#1B1511", fontWeight: 600 }}>
                   {definitions.length > 1 && <span style={{ color: "var(--color-text-muted)", fontWeight: 400 }}>{def.order || i + 1}. </span>}
                   {def.english}
                 </div>
-                {def.mandarin && <div style={{ fontSize: 13, color: "#8B7355", fontFamily: "var(--font-chinese)", marginTop: 2 }}>{def.mandarin}</div>}
-                {def.notes && <div style={{ fontSize: 12, color: "#8B7355", fontStyle: "italic", marginTop: 4 }}>{def.notes}</div>}
+                {def.mandarin && <div style={{ fontSize: 13, color: "#6E5B46", fontFamily: "var(--font-chinese)", marginTop: 2 }}>{def.mandarin}</div>}
+                {def.notes && <div style={{ fontSize: 12, color: "#6E5B46", fontStyle: "italic", marginTop: 4 }}>{def.notes}</div>}
                 {(def.examples || []).map((ex, j) => (
-                  <div key={j} style={{ background: "#FAF6F0", borderRadius: 8, padding: "8px 12px", marginTop: 6, fontSize: 12, borderLeft: `3px solid ${word.dialectColor}` }}>
-                    <div style={{ fontStyle: "italic", color: "#1A1208" }}>&quot;{ex.text_source_lang}&quot;</div>
-                    <div style={{ color: "#8B7355", marginTop: 2 }}>{ex.text_target_lang}</div>
+                  <div key={j} style={{ background: "#F4EDE1", borderRadius: 8, padding: "8px 12px", marginTop: 6, fontSize: 12, borderLeft: `3px solid ${word.dialectColor}` }}>
+                    <div style={{ fontStyle: "italic", color: "#1B1511" }}>&quot;{ex.text_source_lang}&quot;</div>
+                    <div style={{ color: "#6E5B46", marginTop: 2 }}>{ex.text_target_lang}</div>
                     {(ex.context || ex.formality) && (
                       <div style={{ display: "flex", gap: 4, marginTop: 4 }}>
                         {ex.context && <span className="chip" style={{ fontSize: 10 }}>{ex.context}</span>}
@@ -163,12 +163,12 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
         {fullWord?.etymology && (
           <div style={{ marginBottom: 16 }}>
             <div style={{ fontSize: 10, color: "var(--color-text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, marginBottom: 6 }}>Etymology</div>
-            <div style={{ fontSize: 13, color: "#6B5B45", lineHeight: 1.6 }}>{fullWord.etymology}</div>
+            <div style={{ fontSize: 13, color: "#5E4F3E", lineHeight: 1.6 }}>{fullWord.etymology}</div>
           </div>
         )}
 
         {fullWord?.notes && (
-          <div style={{ marginBottom: 16, fontSize: 12, color: "#8B7355", fontStyle: "italic" }}>{fullWord.notes}</div>
+          <div style={{ marginBottom: 16, fontSize: 12, color: "#6E5B46", fontStyle: "italic" }}>{fullWord.notes}</div>
         )}
 
         {(synonyms.length > 0 || relatedWords.length > 0) && (
@@ -194,32 +194,32 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
 
         <VariantChips variants={word.variants} canModerate={canModerate} onRemove={onRemoveVariant} />
 
-        <div style={{ marginTop: 16, padding: 16, borderRadius: 12, background: "#FAF6F0", border: "1px solid #F0E8DA" }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: "#1A1208", marginBottom: 2 }}>Community-sourced — add your version</div>
-          <div style={{ fontSize: 12, color: "#8B7355", marginBottom: 12 }}>
+        <div style={{ marginTop: 16, padding: 16, borderRadius: 12, background: "#F4EDE1", border: "1px solid #EBE1CF" }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: "#1B1511", marginBottom: 2 }}>Community-sourced — add your version</div>
+          <div style={{ fontSize: 12, color: "#6E5B46", marginBottom: 12 }}>
             Anyone can contribute a meaning or pronunciation here — yours is added alongside the entry above, not a replacement for it.
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 8 }}>
             <button onClick={() => onContribute(word, "interpretation")}
-              style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 14px", borderRadius: 10, background: "white", border: "1.5px solid #1A6B3C40", color: "#1A6B3C", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
+              style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 14px", borderRadius: 10, background: "white", border: "1.5px solid #2F6B5A40", color: "#2F6B5A", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
               <PenLine size={13} /> Add your interpretation
             </button>
             <button onClick={() => onContribute(word, "pronunciation_audio")}
-              style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 14px", borderRadius: 10, background: "white", border: "1.5px solid #1A6B3C40", color: "#1A6B3C", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
+              style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 14px", borderRadius: 10, background: "white", border: "1.5px solid #2F6B5A40", color: "#2F6B5A", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
               <Mic size={13} /> Add a pronunciation
             </button>
             <button onClick={() => onContribute(word, "usage_example")}
-              style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 14px", borderRadius: 10, background: "white", border: "1.5px solid #1A6B3C40", color: "#1A6B3C", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
+              style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 14px", borderRadius: 10, background: "white", border: "1.5px solid #2F6B5A40", color: "#2F6B5A", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
               <MessageSquarePlus size={13} /> Add an example
             </button>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginLeft: -8 }}>
             <button onClick={() => onContribute(word, "correction")}
-              style={{ background: "none", border: "none", cursor: "pointer", fontSize: 12, color: "#8B7355", fontWeight: 600, padding: "8px", fontFamily: "inherit" }}>
+              style={{ background: "none", border: "none", cursor: "pointer", fontSize: 12, color: "#6E5B46", fontWeight: 600, padding: "8px", fontFamily: "inherit" }}>
               Suggest an edit
             </button>
             <button onClick={() => onContribute(word, "error_flag")}
-              style={{ background: "none", border: "none", cursor: "pointer", fontSize: 12, color: "#C0392B", fontWeight: 600, padding: "8px", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 3 }}>
+              style={{ background: "none", border: "none", cursor: "pointer", fontSize: 12, color: "#A3271F", fontWeight: 600, padding: "8px", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 3 }}>
               <Flag size={12} /> Flag issue
             </button>
           </div>
