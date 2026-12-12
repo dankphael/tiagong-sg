@@ -92,6 +92,11 @@ CREATE TABLE word_variants (
   payload JSONB DEFAULT '{}',
   contributor_name VARCHAR(200),
   context_note TEXT,
+  -- Set once the community upvotes this variant to a net score of +1 or
+  -- more, at which point the submitter's XP is credited (see
+  -- api/recordings/vote/route.js). Acts as the idempotency guard for that
+  -- one-time award — new_word/error_flag are still XP'd on custodian accept.
+  xp_awarded BOOLEAN DEFAULT false,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -183,3 +188,11 @@ CREATE INDEX idx_word_comments_word ON word_comments(word_id);
 CREATE INDEX idx_recording_votes_variant ON recording_votes(variant_id);
 CREATE INDEX idx_bookmarks_user ON bookmarks(user_id);
 CREATE INDEX idx_bookmarks_word ON bookmarks(word_id);
+CREATE INDEX idx_word_comments_user_time ON word_comments(user_id, created_at DESC);
+CREATE INDEX idx_contributions_time ON contributions(created_at);
+CREATE INDEX idx_contributions_status_time ON contributions(status, created_at);
+CREATE INDEX idx_word_variants_time ON word_variants(created_at);
+CREATE INDEX idx_users_time ON users(created_at DESC);
+CREATE INDEX idx_recording_votes_user ON recording_votes(user_id);
+CREATE INDEX idx_connections_updated ON connections(updated_at);
+CREATE INDEX idx_custodian_applications_status ON custodian_applications(status);

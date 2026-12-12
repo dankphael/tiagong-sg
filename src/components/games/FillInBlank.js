@@ -2,11 +2,11 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { useApp } from "@/components/AppProvider";
-import { speak } from "@/lib/tts";
-import { ArrowRight, Repeat, Volume2 } from "lucide-react";
+import { ArrowRight, Repeat } from "lucide-react";
 import { buildSentenceExercises } from "@/lib/gameDecks";
 import { ResultsScreen } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
+import HearItButton from "@/components/HearItButton";
 
 export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
   const { apiWords } = useApp();
@@ -98,15 +98,13 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
         </div>
         {showResult && (
           <div style={{ marginTop: 14, fontSize: 13, color: "rgba(255,255,255,0.8)", fontStyle: "italic" }}>
-            "{exercise.meaning}"
+            &quot;{exercise.meaning}&quot;
           </div>
         )}
       </div>
       <div style={{ textAlign: "center", marginBottom: 20 }}>
-        <button onClick={() => speak(exercise.sentence.replace('___', exercise.options[exercise.correctIndex] || ''), dialectId)}
-          style={{ padding: "8px 20px", background: "white", border: `2px solid ${dialect.color}40`, borderRadius: 20, color: dialect.color, fontSize: 13, cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <Volume2 size={15} /> Hear full sentence
-        </button>
+        <HearItButton dialect={dialectId} phrase={exercise.sentence.replace('___', exercise.options[exercise.correctIndex] || '')} label="Hear full sentence"
+          style={{ padding: "8px 20px", background: "white", border: `2px solid ${dialect.color}40`, borderRadius: 20, color: dialect.color, display: "inline-flex" }} />
       </div>
 
       {/* Result feedback */}
@@ -159,7 +157,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
           if (correct) setScore(s => s + 1);
           setShowResult(true);
         }} disabled={selectedAnswer === null}
-          style={{ width: "100%", padding: "14px", background: selectedAnswer !== null ? dialect.color : "#E8DDD0", color: selectedAnswer !== null ? "white" : "#9B8B75", border: "none", borderRadius: 12, fontSize: 15, fontWeight: 600, cursor: selectedAnswer !== null ? "pointer" : "default", fontFamily: "inherit" }}>
+          style={{ width: "100%", padding: "14px", background: selectedAnswer !== null ? dialect.color : "#E8DDD0", color: selectedAnswer !== null ? "white" : "var(--color-text-muted)", border: "none", borderRadius: 12, fontSize: 15, fontWeight: 600, cursor: selectedAnswer !== null ? "pointer" : "default", fontFamily: "inherit" }}>
           Check Answer
         </button>
       ) : (

@@ -2,11 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useApp } from "@/components/AppProvider";
-import { speak } from "@/lib/tts";
-import { Star, Repeat, Volume2 } from "lucide-react";
-import { XP_REWARDS } from "@/data/xpSystem";
+import { Star, Repeat } from "lucide-react";
 import { buildReviewQueue } from "@/lib/gameDecks";
+import { staticPhraseId } from "@/lib/wordId";
 import ReportButton from "@/components/games/ReportButton";
+import HearItButton from "@/components/HearItButton";
 
 export default function Review({ dialect, dialectId, autoStart }) {
   const { apiWords, knownCards, setKnownCards, awardXp } = useApp();
@@ -49,7 +49,7 @@ export default function Review({ dialect, dialectId, autoStart }) {
         <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Star size={56} /></div>
         <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1A1208", marginBottom: 12 }}>All caught up!</h2>
         <p style={{ color: "#6B5B45", fontSize: 15, marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
-          You've marked every card in this dialect as known. Keep learning new categories in Flashcards to build up more review material.
+          You&apos;ve marked every card in this dialect as known. Keep learning new categories in Flashcards to build up more review material.
         </p>
         <button className="btn-hover" onClick={startReview}
           style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: 16, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
@@ -61,6 +61,7 @@ export default function Review({ dialect, dialectId, autoStart }) {
 
   const item = queue[pos];
   const card = item.card;
+  const cardWordId = card.wordId || staticPhraseId(dialectId, item.category, card.phrase);
 
   return (
     <div>
@@ -72,7 +73,9 @@ export default function Review({ dialect, dialectId, autoStart }) {
         <div className="progress-fill" style={{ width: `${((pos + 1) / queue.length) * 100}%`, background: dialect.color }} />
       </div>
 
-      <div className="card-3d flashcard" style={{ marginBottom: 20, position: "relative" }} onClick={() => setFlipped(!flipped)}>
+      <div className="card-3d flashcard" style={{ marginBottom: 20, position: "relative" }} onClick={() => setFlipped(!flipped)}
+        role="button" tabIndex={0} aria-label="Flip card"
+        onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFlipped(!flipped); } }}>
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={card} gameMode="review" category={item.category} />
         </div>
@@ -81,11 +84,11 @@ export default function Review({ dialect, dialectId, autoStart }) {
             <div style={{ fontSize: 10, letterSpacing: 3, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", marginBottom: 14 }}>Tap to reveal meaning</div>
             <div className="romanized" style={{ fontSize: "clamp(28px, 9vw, 44px)", fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>{card.phrase}</div>
             <div style={{ fontFamily: "var(--font-chinese)", fontSize: 26, color: "rgba(255,255,255,0.75)", marginTop: 8 }}>{card.chinese}</div>
-            <button onClick={(e) => { e.stopPropagation(); speak(card.phrase, dialectId); }}
-              className="btn-tts"
-              style={{ marginTop: 16, padding: "8px 20px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-pill)", color: "white", fontSize: 13, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
-              <Volume2 size={15} /> Hear it
-            </button>
+            <span onClick={(e) => e.stopPropagation()} style={{ marginTop: 16 }}>
+              <HearItButton wordId={cardWordId} dialect={dialectId} phrase={card.phrase}
+                className="btn-tts" mutedColor="rgba(255,255,255,0.6)"
+                style={{ padding: "8px 20px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-pill)", color: "white" }} />
+            </span>
           </div>
           <div className="card-face card-back" style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>
             <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 700, color: "#1A1208", textAlign: "center", padding: "0 12px" }}>{card.meaning}</div>
@@ -105,7 +108,7 @@ export default function Review({ dialect, dialectId, autoStart }) {
         <button className="btn-hover" onClick={() => {
           hasInteractedRef.current = true;
           setKnownCards(prev => ({ ...prev, [item.key]: true }));
-          awardXp(XP_REWARDS.correctAnswer, 'reviewed');
+          awardXp('correctAnswer', 'reviewed');
           setFlipped(false);
           setTimeout(() => {
             const nextQueue = queue.filter((_, i) => i !== pos);

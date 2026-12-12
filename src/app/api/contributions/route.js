@@ -1,13 +1,29 @@
-import { query } from '@/lib/db';
-import { requireAuth } from '@/lib/auth';
+import { query, withTransaction } from '@/lib/db';
+import { requireAuth, requireActiveAuth } from '@/lib/auth';
+import { assertUnderLimit } from '@/lib/rateLimit';
 import { dialects } from '@/data/staticData';
+import { insertVariant, resolveContributorName } from '@/lib/variants';
 
 const VALID_DIALECTS = dialects.map(d => d.id);
-const VALID_TYPES = ['correction', 'new_word', 'usage_example', 'error_flag', 'pronunciation_audio'];
+const VALID_TYPES = ['correction', 'new_word', 'usage_example', 'error_flag', 'pronunciation_audio', 'interpretation'];
 const VALID_CORRECTION_FIELDS = ['spelling', 'romanisation', 'definition', 'usage_context'];
-const VALID_AUDIO_MIME_TYPES = ['audio/webm', 'audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'];
-const MAX_AUDIO_BASE64_CHARS = 400_000; // ~300KB decoded, generous for a ~10s clip
+// These four are additive — they coexist with the entry rather than
+// replacing it — so the community's votes decide their fate instead of a
+// custodian queue: they publish (word_variants + status='published')
+// immediately on submit. 'new_word' mints a brand-new dictionary card and
+// 'error_flag' is a takedown report, so both still need a human at
+// api/contributions/[id]/review/route.js.
+const INSTANT_PUBLISH_TYPES = ['correction', 'usage_example', 'pronunciation_audio', 'interpretation'];
+// Base audio types accepted from either MediaRecorder or a user-picked file;
+// a `;codecs=…` parameter (as MediaRecorder produces) is stripped before
+// comparing, so e.g. "audio/webm;codecs=opus" matches "audio/webm" here.
+const VALID_AUDIO_BASE_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/aac', 'audio/x-m4a', 'audio/wav', 'audio/x-wav', 'audio/flac'];
+const MAX_AUDIO_BASE64_CHARS = 1_400_000; // ~1MB decoded — generous for a ~10s clip, recorded or uploaded
 const MAX_AUDIO_DURATION_MS = 11_000;
+
+function normalizeAudioMimeType(mimeType) {
+  return typeof mimeType === 'string' ? mimeType.split(';')[0].trim().toLowerCase() : '';
+}
 
 function validatePayload(type, payload) {
   if (!payload || typeof payload !== 'object') return 'Missing payload';
@@ -20,6 +36,8 @@ function validatePayload(type, payload) {
     if (!payload.exampleText) return 'exampleText is required';
   } else if (type === 'error_flag') {
     if (!payload.description) return 'description is required';
+  } else if (type === 'interpretation') {
+    if (!payload.meaning) return 'meaning is required';
   }
   // pronunciation_audio: payload only carries an optional contextNote —
   // the actual audio is validated separately in POST (audioData/
@@ -30,14 +48,15 @@ function validatePayload(type, payload) {
 function validateAudioFields(audioData, audioMimeType, durationMs) {
   if (typeof audioData !== 'string' || audioData.length === 0) return 'audioData is required';
   if (audioData.length > MAX_AUDIO_BASE64_CHARS) return 'Recording is too large (max ~10 seconds)';
-  if (!VALID_AUDIO_MIME_TYPES.includes(audioMimeType)) return 'Invalid audio format';
+  if (!VALID_AUDIO_BASE_TYPES.includes(normalizeAudioMimeType(audioMimeType))) return 'Invalid audio format';
   if (typeof durationMs !== 'number' || durationMs <= 0 || durationMs > MAX_AUDIO_DURATION_MS) return 'Invalid recording duration';
   return null;
 }
 
-// POST — submit a contribution (correction, new word, usage example, or error flag)
+// POST — submit a contribution (correction, new word, usage example, error
+// flag, pronunciation, or interpretation)
 export async function POST(req) {
-  const { error, status, decoded } = requireAuth(req);
+  const { error, status, decoded } = await requireActiveAuth(req);
   if (error) return Response.json({ error }, { status });
 
   try {
@@ -57,7 +76,18 @@ export async function POST(req) {
       return Response.json({ error: payloadError }, { status: 400 });
     }
 
+    const rateLimited = await assertUnderLimit({
+      userId: decoded.userId, table: 'contributions', windowMs: 60 * 60 * 1000, max: 20,
+    });
+    if (rateLimited) return Response.json({ error: rateLimited.error }, { status: rateLimited.status });
+
     if (type === 'pronunciation_audio') {
+      const audioRateLimited = await assertUnderLimit({
+        userId: decoded.userId, table: 'contributions', windowMs: 60 * 60 * 1000, max: 5,
+        extraWhere: 'AND type = $3', extraParams: ['pronunciation_audio'],
+      });
+      if (audioRateLimited) return Response.json({ error: audioRateLimited.error }, { status: audioRateLimited.status });
+
       const audioError = validateAudioFields(audioData, audioMimeType, durationMs);
       if (audioError) {
         return Response.json({ error: audioError }, { status: 400 });
@@ -65,46 +95,62 @@ export async function POST(req) {
 
       // Server builds the payload itself — only contextNote comes from the
       // client; audioClipId is set after the clip is inserted, never trusted
-      // from the request. Sequential statements on the same pooled
-      // connection (pg Pool max:1) so this is effectively transactional;
-      // wrapped in BEGIN/COMMIT/ROLLBACK to avoid an orphaned clip on error.
-      await query('BEGIN');
-      try {
-        const contributionResult = await query(
-          `INSERT INTO contributions (user_id, type, word_id, dialect, payload, reason)
-           VALUES ($1, $2, $3, $4, $5, $6)
+      // from the request. pronunciation_audio always publishes instantly
+      // (it's in INSTANT_PUBLISH_TYPES), so the word_variants row is created
+      // in the same transaction as the contribution + clip, never orphaned.
+      const contribution = await withTransaction(async (client) => {
+        const contributionResult = await client.query(
+          `INSERT INTO contributions (user_id, type, word_id, dialect, payload, reason, status)
+           VALUES ($1, $2, $3, $4, $5, $6, 'published')
            RETURNING id`,
           [decoded.userId, type, wordId, dialect, JSON.stringify({ contextNote: payload?.contextNote || null }), reason || null]
         );
         const contributionId = contributionResult.rows[0].id;
 
-        const clipResult = await query(
+        const clipResult = await client.query(
           `INSERT INTO audio_clips (contribution_id, mime_type, data, duration_ms) VALUES ($1, $2, $3, $4) RETURNING id`,
-          [contributionId, audioMimeType, audioData, Math.round(durationMs)]
+          [contributionId, normalizeAudioMimeType(audioMimeType), audioData, Math.round(durationMs)]
         );
         const audioClipId = clipResult.rows[0].id;
 
-        const updated = await query(
+        const updated = await client.query(
           `UPDATE contributions SET payload = payload || $1::jsonb WHERE id = $2
            RETURNING id, user_id, type, word_id, dialect, payload, reason, status, review_note, reviewed_at, created_at`,
           [JSON.stringify({ audioClipId }), contributionId]
         );
-        await query('COMMIT');
-        return Response.json(updated.rows[0], { status: 201 });
-      } catch (txErr) {
-        await query('ROLLBACK');
-        throw txErr;
-      }
+        const contribution = updated.rows[0];
+
+        const contributorName = await resolveContributorName(decoded.userId, client);
+        await insertVariant(contribution, contributorName, {}, client);
+
+        return contribution;
+      });
+
+      return Response.json(contribution, { status: 201 });
     }
 
-    const result = await query(
-      `INSERT INTO contributions (user_id, type, word_id, dialect, payload, reason)
-       VALUES ($1, $2, $3, $4, $5, $6)
-       RETURNING id, user_id, type, word_id, dialect, payload, reason, status, review_note, reviewed_at, created_at`,
-      [decoded.userId, type, wordId || null, dialect, JSON.stringify(payload || {}), reason || null]
-    );
+    const isInstant = INSTANT_PUBLISH_TYPES.includes(type);
 
-    return Response.json(result.rows[0], { status: 201 });
+    // Wrapped in a transaction so an instant-publish contribution never
+    // exists without its word_variants row (mirrors the audio branch above).
+    const contribution = await withTransaction(async (client) => {
+      const result = await client.query(
+        `INSERT INTO contributions (user_id, type, word_id, dialect, payload, reason, status)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         RETURNING id, user_id, type, word_id, dialect, payload, reason, status, review_note, reviewed_at, created_at`,
+        [decoded.userId, type, wordId || null, dialect, JSON.stringify(payload || {}), reason || null, isInstant ? 'published' : 'pending']
+      );
+      const contribution = result.rows[0];
+
+      if (isInstant) {
+        const contributorName = await resolveContributorName(decoded.userId, client);
+        await insertVariant(contribution, contributorName, {}, client);
+      }
+
+      return contribution;
+    });
+
+    return Response.json(contribution, { status: 201 });
   } catch (err) {
     console.error('Error creating contribution:', err);
     return Response.json({ error: 'Failed to submit contribution' }, { status: 500 });
@@ -117,10 +163,22 @@ export async function GET(req) {
   if (error) return Response.json({ error }, { status });
 
   try {
+    // wv.xp_awarded/score: a 'published' contribution doesn't earn XP until
+    // the community upvotes it to net +1 (api/recordings/vote/route.js), so
+    // the caller's own submissions list needs this to show real status
+    // rather than assuming "published" means "paid out".
     const result = await query(
-      `SELECT c.id, c.type, c.word_id, c.dialect, c.payload, c.reason, c.status, c.review_note, c.reviewed_at, c.created_at, ac.duration_ms
+      `SELECT c.id, c.type, c.word_id, c.dialect, c.payload, c.reason, c.status, c.review_note, c.reviewed_at, c.created_at, ac.duration_ms,
+              wv.xp_awarded, COALESCE(rv.up, 0) - COALESCE(rv.down, 0) AS score
        FROM contributions c
        LEFT JOIN audio_clips ac ON ac.contribution_id = c.id
+       LEFT JOIN word_variants wv ON wv.contribution_id = c.id
+       LEFT JOIN (
+         SELECT variant_id,
+                COUNT(*) FILTER (WHERE value = 1) AS up,
+                COUNT(*) FILTER (WHERE value = -1) AS down
+         FROM recording_votes GROUP BY variant_id
+       ) rv ON rv.variant_id = wv.id
        WHERE c.user_id = $1 ORDER BY c.created_at DESC`,
       [decoded.userId]
     );

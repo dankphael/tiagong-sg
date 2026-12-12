@@ -11,10 +11,23 @@ import { dialects, huayKuan, lessons } from "@/data/staticData";
 
 export default function AboutPage() {
   const router = useRouter();
-  const { registeredUsers, apiWords } = useApp();
+  const { apiWords, loadDictionary } = useApp();
   const [aboutFaqOpen, setAboutFaqOpen] = useState(null);
   const [aboutStatsVisible, setAboutStatsVisible] = useState(false);
   const [aboutCopied, setAboutCopied] = useState(null);
+  const [learnerCount, setLearnerCount] = useState(0);
+
+  useEffect(() => { loadDictionary(); }, [loadDictionary]);
+
+  // Public headcount for the impact stats below — guests can't call the
+  // auth-gated /api/users/profiles directory, so this reads from a
+  // count-only endpoint instead.
+  useEffect(() => {
+    fetch("/api/users/count")
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { if (data) setLearnerCount(data.count); })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const el = document.getElementById("about-stats");
@@ -41,7 +54,7 @@ export default function AboutPage() {
           A language lost is a <em style={{ color: "#C0392B" }}>worldview lost.</em>
         </h1>
         <p style={{ color: "#6B5B45", fontSize: 17, lineHeight: 1.6, maxWidth: 560, margin: "0 auto" }}>
-          We're rebuilding the bridge between generations — one phrase at a time.
+          We&apos;re rebuilding the bridge between generations — one phrase at a time.
         </p>
       </div>
 
@@ -50,7 +63,7 @@ export default function AboutPage() {
         {(() => {
           const lessonEntries = Object.values(lessons).reduce((sum, dialectData) => sum + Object.values(dialectData).reduce((s, arr) => s + arr.length, 0), 0);
           return [
-            { label: "Learners", value: registeredUsers.length },
+            { label: "Learners", value: learnerCount },
             { label: "Phrases", value: lessonEntries + apiWords.length },
             { label: "Dialects", value: dialects.length },
             { label: "Associations", value: huayKuan.length },
@@ -103,14 +116,15 @@ export default function AboutPage() {
             { num: "1", color: "#C0392B", title: "Choose your dialect", desc: "Five Singapore dialects to explore — pick where your roots lie, or where curiosity leads.", target: "/learn" },
             { num: "2", color: "#8E44AD", title: "Learn phrases & idioms", desc: "Flashcards, story quizzes, and fill-in-the-blank exercises to build vocabulary your grandparents would recognise.", target: "/learn" },
             { num: "3", color: "#1A6B3C", title: "Find a Sin Seh", desc: "Connect with fluent mentors in our community who can guide you through real conversations.", target: "/network" },
-            { num: "4", color: "#D4860B", title: "Practice in Singlish", desc: "See how dialect words already live in everyday Singlish — and use them with confidence.", target: "/singlish" },
+            { num: "4", color: "#A96A08", title: "Practice in Singlish", desc: "See how dialect words already live in everyday Singlish — and use them with confidence.", target: "/singlish" },
           ].map(s => (
-            <div key={s.num} onClick={() => router.push(s.target)} className="about-step-card" style={{ borderTopColor: s.color }}>
+            <button key={s.num} type="button" onClick={() => router.push(s.target)} className="about-step-card"
+              style={{ borderTopColor: s.color, textAlign: "left", width: "100%", font: "inherit", color: "inherit" }}>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: 38, fontWeight: 700, color: s.color, lineHeight: 1, marginBottom: 12 }}>0{s.num}</div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: 20, fontWeight: 700, color: "#1A1208", marginBottom: 8 }}>{s.title}</div>
               <p style={{ color: "#6B5B45", lineHeight: 1.6, fontSize: 14 }}>{s.desc}</p>
               <div style={{ marginTop: 14, color: s.color, fontSize: 13, fontWeight: 600, letterSpacing: 0.5 }}>Go &rarr;</div>
-            </div>
+            </button>
           ))}
         </div>
       </div>
@@ -119,7 +133,7 @@ export default function AboutPage() {
       <div style={{ background: "linear-gradient(135deg, #FDF6EE, #F5EFE6)", borderRadius: 16, padding: "32px 36px", marginBottom: 64, border: "1px solid #EDE0CC" }}>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: 12, fontWeight: 700, color: "#C0392B", letterSpacing: 3, textTransform: "uppercase", marginBottom: 16 }}>Founder Note</div>
         <p style={{ color: "#3D2A18", fontSize: 16, lineHeight: 1.8, fontStyle: "italic", margin: 0 }}>
-          Built by <strong style={{ fontStyle: "normal", color: "#1A1208" }}>Raphael</strong>, a Singaporean who spent much of his childhood in his grandparents' Teochew-speaking household. Nostalgic for those days, he is building a platform where the social significance of culture and heritage can still shine in an increasingly monolingual Singapore.
+          Built by <strong style={{ fontStyle: "normal", color: "#1A1208" }}>Raphael</strong>, a Singaporean who spent much of his childhood in his grandparents&apos; Teochew-speaking household. Nostalgic for those days, he is building a platform where the social significance of culture and heritage can still shine in an increasingly monolingual Singapore.
         </p>
       </div>
 
@@ -131,7 +145,7 @@ export default function AboutPage() {
             Speak a dialect fluently?<br /><em style={{ color: "#E8D4A8" }}>Help validate our dictionary.</em>
           </h2>
           <p style={{ color: "#C9B58E", fontSize: 15, lineHeight: 1.7, maxWidth: 600, margin: "0 auto" }}>
-            Right now, our phrases are drafted with the help of AI (Qwen and Claude), and language is dynamic — spellings, meanings, and everyday usage shift between generations and families. We need fluent speakers — our <strong style={{ color: "#F5E6C8" }}>Language Custodians</strong> — to review and refine each entry, making sure the translations, romanisations, and tones ring true to how the dialect is actually spoken. Custodians review community-submitted corrections and new words on the <Link href="/contribute" style={{ color: "#F5E6C8", textDecoration: "underline" }}>Contribute</Link> page — credited on the platform, with a direct hand in shaping how Singapore's dialect heritage is preserved online.
+            Right now, our phrases are drafted with the help of AI (Qwen and Claude), and language is dynamic — spellings, meanings, and everyday usage shift between generations and families. That&apos;s why corrections, pronunciations, examples, and alternate meanings from fluent speakers go live immediately on the <Link href="/contribute" style={{ color: "#F5E6C8", textDecoration: "underline" }}>Contribute</Link> page — credited to you — and the community&apos;s own votes decide what rings true to how the dialect is actually spoken. Our <strong style={{ color: "#F5E6C8" }}>Language Custodians</strong> focus on the one thing that still needs a human gate: approving brand-new words before they join the dictionary, plus handling flagged issues and removing anything that shouldn&apos;t be up.
           </p>
         </div>
         <div className="about-curator-grid">
@@ -159,11 +173,11 @@ export default function AboutPage() {
           { q: "Is tiagongSG free?", a: "Yes, completely free. This is a non-commercial project for cultural preservation — no paywalls, no ads." },
           { q: "Why these five dialects?", a: "Hokkien, Cantonese, Teochew, Hakka, and Hainanese are the major Chinese dialect groups in Singapore by historical immigration. They shaped the kopitiam, the wet market, and the family table." },
           { q: "Who built this?", a: "Raphael — a Singaporean who grew up in a Teochew-speaking household and wanted a way to keep that world alive. See the Founder Note above." },
-          { q: "How are the phrases sourced?", a: "Right now, the dictionary is being compiled with the help of large language models (Qwen and Claude). We're aware that AI-generated translations need human verification — which is exactly why we're building a team of Language Custodians (see above) to validate every entry. We'd rather be transparent about this than hide it." },
+          { q: "How are the phrases sourced?", a: "Right now, the dictionary is being compiled with the help of large language models (Qwen and Claude). We're aware that AI-generated translations need human verification — which is exactly why corrections, pronunciations, and alternate meanings from fluent speakers publish immediately and the community votes on what's accurate, rather than waiting on a small review team. We'd rather be transparent about this than hide it." },
           { q: "What's a \"Sin Seh\"?", a: "Sin Seh (先生) is the Hokkien/Teochew term for a teacher, doctor, or wise mentor. The mentorship feature pairs learners with fluent speakers in the community who are willing to teach." },
-          { q: "Can I contribute phrases or corrections?", a: "Yes — every dictionary entry has \"Suggest an edit\", \"Add example\", and \"Flag issue\" buttons, and you can submit brand-new words on the Contribute page. A Language Custodian for that dialect reviews every submission." },
+          { q: "Can I contribute phrases or corrections?", a: "Yes — every dictionary entry has buttons to add your own interpretation, a pronunciation, an example, or a correction, and these publish immediately for the community to vote on. Brand-new words go on the Contribute page instead, where a Language Custodian for that dialect reviews them before they join the dictionary." },
           { q: "Is my learning data private?", a: "Your progress is stored only to track your own learning journey. We don't sell or share data, and we don't run third-party trackers." },
-          { q: "Will more dialects be added?", a: "The focus is on Singapore's five main dialects. Extensions to other dialects (Foochow / Hock Chew, Henghua, etc.) are possible in the future as the curator team grows." },
+          { q: "Will more dialects be added?", a: "The focus is on Singapore's five main dialects. Extensions to other dialects (Foochow / Hock Chew, Henghua, etc.) are possible in the future as the custodian team grows." },
         ].map((item, i) => {
           const open = aboutFaqOpen === i;
           return (
@@ -187,11 +201,11 @@ export default function AboutPage() {
 
       {/* 8. ROADMAP */}
       <div style={{ marginBottom: 64 }}>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 12, fontWeight: 700, color: "#C0392B", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>What's Next</h2>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 12, fontWeight: 700, color: "#C0392B", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>What&apos;s Next</h2>
         <div style={{ background: "white", borderRadius: 16, padding: "28px 32px", border: "1px solid #F0E8DA", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
             {[
-              ["Curator-validated dictionary", "Replace AI drafts with fluent-speaker-verified entries across all five dialects."],
+              ["Custodian-validated dictionary", "Replace AI drafts with fluent-speaker-verified entries across all five dialects."],
               ["Audio pronunciation", "Native-speaker recordings for every phrase — so learners hear, not just read."],
               ["Classroom partnerships", "Bring tiagongSG into Singapore schools and community centres as a heritage learning tool."],
               ["Community meetups", "In-person practice sessions co-hosted with clan associations (huay kuan)."],
@@ -255,16 +269,16 @@ Best regards,
 [Contact info]`
               },
               {
-                label: "Dialect Curator application",
-                template: `Subject: Dialect Curator application — [Dialect name]
+                label: "Language Custodian application",
+                template: `Subject: Language Custodian application — [Dialect name]
 
 Hi Raphael,
 
-I'd like to help validate [Dialect name] entries on tiagongSG as a Dialect Curator.
+I'd like to help validate [Dialect name] entries on tiagongSG as a Language Custodian.
 
 Dialect(s): [Which dialects are you fluent in?]
 Background: [How did you learn this dialect? Where are you from? How long have you spoken it?]
-Why curator: [What motivated you to volunteer?]
+Why custodian: [What motivated you to volunteer?]
 Availability: [How much time could you commit?]
 
 Looking forward to helping preserve our dialect heritage!
@@ -294,7 +308,7 @@ Best regards,
               );
             })}
           </div>
-          <div style={{ marginTop: 12, color: "#9B8B75", fontSize: 12, fontStyle: "italic" }}>
+          <div style={{ marginTop: 12, color: "var(--color-text-muted)", fontSize: 12, fontStyle: "italic" }}>
             Tip: clicking a button copies the full email template to your clipboard. Fill in the bracketed fields and send to raphaeleeingwi@gmail.com
           </div>
         </div>

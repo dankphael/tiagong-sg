@@ -1,12 +1,12 @@
 'use client';
 
 import { useState } from "react";
-import { speak } from "@/lib/tts";
 import { AnnotatedText, DialectTooltip } from "@/components/ui";
-import { ArrowRight, MessageCircle, Repeat, Volume2 } from "lucide-react";
+import { ArrowRight, MessageCircle, Repeat } from "lucide-react";
 import { situationalQuizzes } from "@/data/staticData";
 import { ResultsScreen } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
+import HearItButton from "@/components/HearItButton";
 
 export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
   const [quizIndex, setQuizIndex] = useState(0);
@@ -77,7 +77,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
             <ReportButton dialectId={dialectId} card={{ phrase: cue.context, meaning: quiz.title, staticSource: "storyQuizzes" }} gameMode="story-quiz"
               style={{ background: `${dialect.color}15`, border: `1px solid ${dialect.color}40`, color: dialect.color }} />
           </div>
-          <div style={{ fontSize: 12, color: "#9B8B75", fontWeight: 700, marginBottom: 8, letterSpacing: 0.5 }}><MessageCircle size={13} /> WHAT WOULD YOU SAY?</div>
+          <div style={{ fontSize: 12, color: "var(--color-text-muted)", fontWeight: 700, marginBottom: 8, letterSpacing: 0.5 }}><MessageCircle size={13} /> WHAT WOULD YOU SAY?</div>
           <div style={{ fontSize: 15, color: "#1A1208", lineHeight: 1.6 }}>
             <AnnotatedText text={cue.context} dialectColor={dialect.color} />
           </div>
@@ -98,7 +98,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
             </div>
             {!cue.dialogues[selectedAnswer]?.correct && (
               <div style={{ fontSize: 12, color: "#6B5B45", marginTop: 2 }}>
-                Correct: <strong><DialectTooltip phrase={cue.dialogues.find(d => d.correct)?.phrase || ""} meaning={cue.dialogues.find(d => d.correct)?.meaning || ""} color={dialect.color} /></strong> — "{cue.dialogues.find(d => d.correct)?.meaning}"
+                Correct: <strong><DialectTooltip phrase={cue.dialogues.find(d => d.correct)?.phrase || ""} meaning={cue.dialogues.find(d => d.correct)?.meaning || ""} color={dialect.color} /></strong> — &quot;{cue.dialogues.find(d => d.correct)?.meaning}&quot;
               </div>
             )}
           </div>
@@ -122,11 +122,11 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
               <div style={{ fontWeight: 700, marginBottom: 3 }}>
                 <DialectTooltip phrase={dialogue.phrase} meaning={dialogue.meaning} color={dialect.color} />
               </div>
-              <div style={{ fontSize: 12, opacity: 0.65 }}>"{dialogue.meaning}"</div>
-              <span role="button" tabIndex={0} onClick={(e) => { e.stopPropagation(); speak(dialogue.phrase, dialectId); }}
-                className="btn-tts"
-                style={{ marginTop: 6, padding: "4px 12px", background: `${dialect.color}10`, border: `1px solid ${dialect.color}30`, borderRadius: 12, color: dialect.color, fontSize: 12, cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 4 }}>
-                <Volume2 size={15} /> Hear
+              <div style={{ fontSize: 12, opacity: 0.65 }}>&quot;{dialogue.meaning}&quot;</div>
+              <span onClick={(e) => e.stopPropagation()} style={{ display: "inline-block", marginTop: 6 }}>
+                <HearItButton dialect={dialectId} phrase={dialogue.phrase} label="Hear" compact as="span" hideDisclaimer
+                  className="btn-tts"
+                  style={{ padding: "4px 12px", background: `${dialect.color}10`, border: `1px solid ${dialect.color}30`, borderRadius: 12, color: dialect.color }} />
               </span>
               {showResult && isCorrect && <span style={{ float: "right", fontSize: 18, marginTop: -20 }}>✓</span>}
               {showResult && isSelected && !isCorrect && <span style={{ float: "right", fontSize: 18, marginTop: -20 }}>✗</span>}
@@ -142,7 +142,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
           if (correct) setScore(s => s + 1);
           setShowResult(true);
         }} disabled={selectedAnswer === null}
-          style={{ width: "100%", padding: "14px", background: selectedAnswer !== null ? dialect.color : "#E8DDD0", color: selectedAnswer !== null ? "white" : "#9B8B75", border: "none", borderRadius: 12, fontSize: 15, fontWeight: 600, cursor: selectedAnswer !== null ? "pointer" : "default", fontFamily: "inherit" }}>
+          style={{ width: "100%", padding: "14px", background: selectedAnswer !== null ? dialect.color : "#E8DDD0", color: selectedAnswer !== null ? "white" : "var(--color-text-muted)", border: "none", borderRadius: 12, fontSize: 15, fontWeight: 600, cursor: selectedAnswer !== null ? "pointer" : "default", fontFamily: "inherit" }}>
           Check Answer
         </button>
       ) : (

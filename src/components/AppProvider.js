@@ -40,6 +40,7 @@ let toastId = 0;
 export function AppProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null);
   const [registeredUsers, setRegisteredUsers] = useState([]);
+  const [profilesError, setProfilesError] = useState(false);
   const [xp, setXp] = useState(0);
   const [streak, setStreak] = useState(0);
   const [dailyCompleted, setDailyCompleted] = useState(false);
@@ -48,12 +49,16 @@ export function AppProvider({ children }) {
   const [knownCards, setKnownCards] = useState({});
   const [selectedDialect, setSelectedDialect] = useState(null);
   const [apiWords, setApiWords] = useState([]);
+  const [wordsLoading, setWordsLoading] = useState(false);
+  const [wordsError, setWordsError] = useState(false);
+  const wordsRequestedRef = useRef(false);
+  const profilesRequestedRef = useRef(false);
   const [authError, setAuthError] = useState(null);
   const [successMessage, setSuccessMessage] = useState(null);
   const [pendingGoogle, setPendingGoogle] = useState(null);
   const [ready, setReady] = useState(false);
   const [toasts, setToasts] = useState([]);
-  const [profilesLoading, setProfilesLoading] = useState(true);
+  const [profilesLoading, setProfilesLoading] = useState(false);
   const [overlay, setOverlay] = useState({ variants: {}, newWords: [] });
   const [introDismissed, setIntroDismissed] = useState(false);
   const [bookmarks, setBookmarks] = useState({}); // { [wordId]: true }
@@ -69,24 +74,46 @@ export function AppProvider({ children }) {
 
   // Called right after sign-in: folds any progress made as a guest on this
   // device into the now-current account, so learning done before signing in
-  // isn't lost. Known-cards/categories union together; xp/streak take the
-  // higher of the two (never lose guest progress, never double-award).
+  // isn't lost. Known-cards/categories union together; xp/streak are
+  // deliberately NOT merged — they're unvalidated client-side numbers (a
+  // guest can edit localStorage to anything), and the account's real xp is
+  // the server's, earned via awardXp()'s POST to /api/users/xp.
   function mergeGuestProgress() {
     const guest = readGuestProgress();
     if (!guest) return;
     if (guest.knownCards) setKnownCards(prev => ({ ...guest.knownCards, ...prev }));
     if (guest.completedCategories) setProgress(prev => ({ ...guest.completedCategories, ...prev }));
-    if (guest.xp != null) setXp(prev => Math.max(prev, guest.xp));
-    if (guest.streak != null) setStreak(prev => Math.max(prev, guest.streak));
     if (guest.lastDialect) setSelectedDialect(prev => prev || guest.lastDialect);
     localStorage.removeItem(GUEST_KEY);
   }
 
-  const awardXp = useCallback((amount, label) => {
+  // Awards XP for a gameplay event. `source` must be a key of XP_REWARDS
+  // that api/users/xp's POST handler will also accept (CLIENT_XP_SOURCES
+  // there) — the amount is looked up locally for the optimistic update and
+  // toast, but the server independently looks it up again from `source`
+  // and is what actually persists; the client never sends a raw number.
+  const awardXp = useCallback((source, label) => {
+    const amount = XP_REWARDS[source];
+    if (!amount) return;
     setXp(x => x + amount);
     const id = ++toastId;
     setToasts(t => [...t, { id, text: `+${amount} XP${label ? ` — ${label}` : ""}`, type: "xp" }]);
     setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 1800);
+
+    // No-op for guests (no token yet) — their XP stays purely local until
+    // they sign in, at which point it is NOT merged in (see
+    // mergeGuestProgress above); only real server-awarded XP counts.
+    const token = localStorage.getItem("auth_token");
+    if (token) {
+      fetch("/api/users/xp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ source }),
+      }).then(res => {
+        if (res.status === 401) { handleSessionExpired(); return; }
+        if (!res.ok) showToast("XP earned locally but couldn't be saved to your account", "error");
+      }).catch(() => showToast("XP earned locally but couldn't be saved to your account", "error"));
+    }
   }, []);
 
   // Generic feedback toast — 'success' | 'error' | 'xp'. Reuses the same
@@ -250,7 +277,7 @@ export function AppProvider({ children }) {
           heritageStory, leaderboardOptOut,
           avatar: getAvatar(gender, role),
         }));
-        fetch("/api/users/profiles")
+        fetch("/api/users/profiles", { headers: { Authorization: `Bearer ${token}` } })
           .then(r => r.json())
           .then(users => setRegisteredUsers(Array.isArray(users) ? users : []))
           .catch(err => console.error("Failed to refresh profiles:", err));
@@ -301,16 +328,12 @@ export function AppProvider({ children }) {
     setIntroDismissed(true);
   }
 
-  // Bootstrap: dictionary, community profiles, session restore
-  useEffect(() => {
-    setIntroDismissed(localStorage.getItem("tiagong_onboarded") === "1");
-
-    fetch("/dictionary.json")
-      .then(r => r.json())
-      .then(data => setApiWords(data.words || []))
-      .catch(() => {});
-
-    fetch("/api/contributions/overlay")
+  // Re-fetch the community overlay (accepted/published variants). Exposed
+  // as refreshOverlay so a component can pull a just-submitted contribution
+  // in immediately, rather than waiting out the cache TTL — most
+  // contribution types now publish instantly (see api/contributions/route.js).
+  const refreshOverlay = useCallback(() => {
+    return fetch("/api/contributions/overlay")
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data && data.variants) {
@@ -318,12 +341,50 @@ export function AppProvider({ children }) {
         }
       })
       .catch(() => {});
+  }, []);
 
-    fetch("/api/users/profiles")
-      .then(r => r.json())
+  // Loads the ~1.7MB dictionary.json — only the pages that actually read
+  // apiWords call this on mount (dictionary, learn/[dialect], custodian,
+  // community, about); every other route (network, profile, signin, …)
+  // never pays the fetch/parse cost. Ref-guarded so multiple consumer pages
+  // mounting don't refetch once it's loaded; a failed attempt clears the
+  // ref so a retry can try again.
+  const loadDictionary = useCallback(() => {
+    if (wordsRequestedRef.current) return;
+    wordsRequestedRef.current = true;
+    setWordsLoading(true);
+    setWordsError(false);
+    fetch("/dictionary.json")
+      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(data => setApiWords(data.words || []))
+      .catch(() => { wordsRequestedRef.current = false; setWordsError(true); })
+      .finally(() => setWordsLoading(false));
+  }, []);
+
+  // Loads the member directory — only network/ and member/[id]/ call this,
+  // since they're the only consumers of registeredUsers. Requires a signed-
+  // in session (the API is auth-gated); a no-op for guests.
+  const loadProfiles = useCallback(() => {
+    if (profilesRequestedRef.current) return;
+    const token = localStorage.getItem("auth_token");
+    if (!token) return;
+    profilesRequestedRef.current = true;
+    setProfilesLoading(true);
+    setProfilesError(false);
+    fetch("/api/users/profiles", { headers: { Authorization: `Bearer ${token}` } })
+      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(users => setRegisteredUsers(Array.isArray(users) ? users : []))
-      .catch(err => console.error("Failed to load profiles:", err))
+      .catch(err => { console.error("Failed to load profiles:", err); profilesRequestedRef.current = false; setProfilesError(true); })
       .finally(() => setProfilesLoading(false));
+  }, []);
+
+  // Bootstrap: session restore only — dictionary and community profiles are
+  // lazy-loaded by the pages that need them (see loadDictionary/loadProfiles
+  // above).
+  useEffect(() => {
+    setIntroDismissed(localStorage.getItem("tiagong_onboarded") === "1");
+
+    refreshOverlay();
 
     const token = localStorage.getItem("auth_token");
     if (token) {
@@ -378,29 +439,24 @@ export function AppProvider({ children }) {
           knownCards,
           completedCategories: progress,
         }),
-      }).then(res => { if (res.status === 401) handleSessionExpired(); }).catch(() => {});
+      }).then(res => {
+        if (res.status === 401) { handleSessionExpired(); return; }
+        if (!res.ok) showToast("Couldn't save your progress — check your connection", "error");
+      }).catch(() => showToast("Couldn't save your progress — check your connection", "error"));
     }, 1500);
     return () => clearTimeout(tid);
   }, [knownCards, progress, selectedDialect, currentUser]);
 
-  // Debounced XP/streak persistence
-  useEffect(() => {
-    if (!currentUser) return;
-    const token = localStorage.getItem("auth_token");
-    if (!token) return;
-    const tid = setTimeout(() => {
-      fetch("/api/users/xp", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ xp, streak }),
-      }).then(res => { if (res.status === 401) handleSessionExpired(); }).catch(() => {});
-    }, 1500);
-    return () => clearTimeout(tid);
-  }, [xp, streak, currentUser]);
+  // XP and streak are no longer synced here as a blind "current total" PATCH
+  // — that accepted any client-supplied absolute number with no validation.
+  // xp is now persisted per-event by awardXp() (POST /api/users/xp, amount
+  // looked up server-side from a fixed source); streak is persisted by
+  // markDailyComplete() (PATCH /api/users/xp, computed server-side).
 
   // Guest persistence: mirror the same progress/xp/streak into localStorage
-  // when nobody's signed in, so it survives a reload and can be merged into
-  // an account later (mergeGuestProgress).
+  // when nobody's signed in, so it survives a reload. xp/streak here are
+  // guest-local convenience only — mergeGuestProgress deliberately does NOT
+  // carry them into an account on sign-in, since they're unvalidated.
   useEffect(() => {
     if (currentUser) return;
     const tid = setTimeout(() => {
@@ -431,18 +487,18 @@ export function AppProvider({ children }) {
       })
         .then(async res => {
           if (res.status === 401) { handleSessionExpired(); return; }
-          if (!res.ok) { console.error("Failed to save daily streak:", res.status); return; }
+          if (!res.ok) { showToast("Your streak was updated locally but couldn't be saved", "error"); return; }
           // The server owns the streak; adopt its value so the two can't drift.
           const data = await res.json();
           if (typeof data.streak === "number") setStreak(data.streak);
         })
-        .catch(err => console.error("Failed to save daily streak:", err));
+        .catch(() => showToast("Your streak was updated locally but couldn't be saved", "error"));
     }
   }
 
   const value = {
     currentUser, setCurrentUser,
-    registeredUsers, setRegisteredUsers, profilesLoading, overlay,
+    registeredUsers, setRegisteredUsers, profilesLoading, profilesError, loadProfiles, overlay, refreshOverlay,
     bookmarks, toggleBookmark,
     introDismissed, markIntroSeen,
     xp, setXp, streak, setStreak,
@@ -450,7 +506,7 @@ export function AppProvider({ children }) {
     progress, setProgress,
     knownCards, setKnownCards,
     selectedDialect, setSelectedDialect, dialect,
-    apiWords,
+    apiWords, wordsLoading, wordsError, loadDictionary,
     authError, setAuthError,
     successMessage, setSuccessMessage,
     pendingGoogle, setPendingGoogle,

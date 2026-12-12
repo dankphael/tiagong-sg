@@ -15,6 +15,7 @@ const CONTRIB_LABELS = {
   usage_example: 'examples added',
   pronunciation_audio: 'recordings made',
   correction: 'corrections',
+  interpretation: 'interpretations added',
 };
 
 export default function MemberPage() {
@@ -51,7 +52,7 @@ export default function MemberPage() {
       <div style={{ maxWidth: 640, margin: '0 auto', padding: '64px 24px', textAlign: 'center' }}>
         <div style={{ fontSize: 40, marginBottom: 12 }}>🫥</div>
         <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 24, color: 'var(--color-text)', marginBottom: 8 }}>Member not found</h1>
-        <p style={{ color: 'var(--color-text-muted)', fontSize: 14 }}>This profile doesn't exist or is no longer available.</p>
+        <p style={{ color: 'var(--color-text-muted)', fontSize: 14 }}>This profile doesn&apos;t exist or is no longer available.</p>
       </div>
     );
   }
@@ -70,7 +71,7 @@ export default function MemberPage() {
         <div style={{ fontSize: 56, marginBottom: 10 }}>{getAvatar(profile.gender, profile.role)}</div>
         <div style={{ fontFamily: 'var(--font-serif)', fontSize: 26, color: 'var(--color-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, flexWrap: 'wrap' }}>
           {profile.firstName} {profile.lastName}
-          {profile.verified && <span style={{ color: '#D4860B', fontSize: 18 }} title="Verified">✓</span>}
+          {profile.verified && <span style={{ color: '#A96A08', fontSize: 18 }} title="Verified">✓</span>}
         </div>
         {profile.languageInterest && (
           <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginTop: 4 }}>Learning {profile.languageInterest}</div>
@@ -132,7 +133,7 @@ export default function MemberPage() {
             </div>
           </div>
           {profile.streak > 0 && (
-            <div style={{ fontSize: 13, color: '#D4860B', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+            <div style={{ fontSize: 13, color: '#A96A08', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
               <Flame size={14} /> {profile.streak} day streak
             </div>
           )}
@@ -141,12 +142,12 @@ export default function MemberPage() {
         <div className="card" style={{ padding: 20 }}>
           <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Contributing</div>
           {totalContributions === 0 ? (
-            <div style={{ fontSize: 13, color: 'var(--color-text-faint)' }}>No accepted contributions yet.</div>
+            <div style={{ fontSize: 13, color: 'var(--color-text-faint)' }}>No contributions yet.</div>
           ) : (
             <>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
                 <PenLine size={16} color="#C0392B" />
-                <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--color-text)' }}>{totalContributions} accepted</div>
+                <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--color-text)' }}>{totalContributions} published</div>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                 {contribEntries.map(([type, n]) => (

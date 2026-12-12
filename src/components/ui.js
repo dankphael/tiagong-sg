@@ -1,6 +1,7 @@
 // Shared UI components for tiagongSG
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 
 /* ── SealChip ──
    A carved Chinese seal (印章) for a dialect: a single representative
@@ -43,71 +44,11 @@ export function SealChip({ dialect, size = "md", active = true, style }) {
   );
 }
 
-export function Badge({ children, color, style }) {
-  return (
-    <span
-      className="badge"
-      style={color ? { background: `${color}14`, color, borderColor: `${color}40` } : undefined}
-      {...style}
-    >
-      {children}
-    </span>
-  );
-}
-
-export function Chip({ children, style }) {
-  return (
-    <span className="chip" style={style}>
-      {children}
-    </span>
-  );
-}
-
-export function SectionHeader({ eyebrow, title, subtitle, action, className }) {
-  return (
-    <div className={`section-header${className ? " " + className : ""}`}>
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      {title && <h2 className="heading">{title}</h2>}
-      {subtitle && <p className="body-text" style={{ marginTop: "var(--space-2)", maxWidth: 640 }}>{subtitle}</p>}
-      {action}
-    </div>
-  );
-}
-
 export function Card({ children, hover, className, style }) {
   return (
     <div className={`card${hover ? " card-hover" : ""}${className ? " " + className : ""}`} style={style}>
       {children}
     </div>
-  );
-}
-
-export function IconButton({ children, onClick, label, style }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={label}
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 8,
-        padding: "10px 16px",
-        borderRadius: "var(--radius-md)",
-        border: "1.5px solid var(--color-border)",
-        background: "var(--color-surface)",
-        color: "var(--color-text-secondary)",
-        fontFamily: "var(--font-sans)",
-        fontSize: "var(--text-sm)",
-        fontWeight: 600,
-        cursor: "pointer",
-        transition: "background 0.15s, border-color 0.2s, color 0.2s",
-        ...style,
-      }}
-    >
-      {children}
-    </button>
   );
 }
 
@@ -143,8 +84,14 @@ export function DialectTooltip({ phrase, meaning, romanization, color = "#C0392B
   };
 
   return (
+    // Stays a span with role="button" rather than a real <button> — this
+    // component is sometimes rendered inside another button (e.g. a quiz
+    // answer choice in StoryQuiz.js), and nesting a real <button> inside
+    // one is invalid HTML that browsers will silently break.
     <span
       ref={ref}
+      role="button"
+      tabIndex={0}
       style={{
         cursor: "help",
         color: color,
@@ -153,6 +100,9 @@ export function DialectTooltip({ phrase, meaning, romanization, color = "#C0392B
       onMouseEnter={handleShow}
       onMouseLeave={() => setShowTooltip(false)}
       onClick={handleShow}
+      onFocus={handleShow}
+      onBlur={() => setShowTooltip(false)}
+      onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleShow(); } }}
     >
       {phrase}
       {showTooltip && (
@@ -184,6 +134,28 @@ export function DialectTooltip({ phrase, meaning, romanization, color = "#C0392B
         </div>
       )}
     </span>
+  );
+}
+
+// Nudges a visitor toward /contribute (or wherever `href` points), styled
+// like the home page's ProfileNudge — amber card, bold lead, arrow link.
+// tiagongSG's dictionary is an AI-drafted skeleton the community corrects,
+// records and grows (see about/page.js's "How are the phrases sourced?");
+// this is the recurring reminder of that, placed wherever someone is most
+// likely to have something to add. `compact` tightens the padding for
+// mid-page strips (e.g. between a game and its XP bar).
+export function ContributeCallout({ title, body, href = "/contribute", cta = "Contribute →", compact = false, style }) {
+  return (
+    <div className="card" style={{ padding: compact ? "14px 18px" : "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", background: "#FEF9E7", border: "1px solid #D4860B30", ...style }}>
+      <div style={{ fontSize: 13, color: "#6B5B45" }}>
+        {title && <strong style={{ color: "#1A1208" }}>{title}</strong>}
+        {title && body && " — "}
+        {body}
+      </div>
+      <Link href={href} style={{ fontSize: 13, fontWeight: 600, color: "#A96A08", textDecoration: "none", whiteSpace: "nowrap" }}>
+        {cta}
+      </Link>
+    </div>
   );
 }
 
