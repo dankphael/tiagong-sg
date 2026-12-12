@@ -66,9 +66,20 @@ export async function POST(req) {
     if (rateLimited) return Response.json({ error: rateLimited.error }, { status: rateLimited.status });
 
     const result = await withTransaction(async (client) => {
-      const variantResult = await client.query(`SELECT id FROM word_variants WHERE id = $1`, [id]);
+      const variantResult = await client.query(
+        `SELECT wv.id, c.user_id AS submitter_id
+         FROM word_variants wv LEFT JOIN contributions c ON c.id = wv.contribution_id
+         WHERE wv.id = $1`,
+        [id]
+      );
       if (variantResult.rows.length === 0) {
         return { notFound: true };
+      }
+      // Voting on your own submission is refused outright: a self-upvote
+      // would otherwise claim the one-time xp_awarded flag below without
+      // paying out, so the submitter could never earn XP for it later.
+      if (variantResult.rows[0].submitter_id === decoded.userId) {
+        return { ownVariant: true };
       }
 
       const existing = await client.query(
@@ -128,6 +139,7 @@ export async function POST(req) {
     });
 
     if (result.notFound) return Response.json({ error: 'Variant not found' }, { status: 404 });
+    if (result.ownVariant) return Response.json({ error: "You can't vote on your own submission" }, { status: 403 });
     return Response.json(result, { status: 200 });
   } catch (err) {
     console.error('Error voting on variant:', err);

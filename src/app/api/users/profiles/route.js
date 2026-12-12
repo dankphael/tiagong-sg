@@ -2,8 +2,18 @@ import { query } from '@/lib/db';
 import { getAvatar } from '@/lib/avatar';
 import { requireAuth } from '@/lib/auth';
 
+function ageBand(age) {
+  const n = Number(age);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  if (n < 18) return 'Under 18';
+  if (n <= 24) return '18–24';
+  if (n <= 34) return '25–34';
+  if (n <= 44) return '35–44';
+  return '45+';
+}
+
 // Directory of members for the mentor-matching network. Requires a signed-in
-// session — age/occupation are shown here (unlike the public profile at
+// session — an age bracket and occupation are shown here (unlike the public profile at
 // /api/users/[id]/public) because they're what the mentor filters match on,
 // but that's still member-to-member info, not something anyone on the
 // internet should be able to scrape without an account.
@@ -50,7 +60,9 @@ export async function GET(req) {
       username: u.username,
       firstName: u.first_name,
       lastName: u.last_name,
-      age: u.age,
+      // An age bracket, never the exact age: enough for the network page's
+      // age filters without publishing a birth-year-level detail.
+      ageBand: ageBand(u.age),
       occupation: u.occupation,
       languageInterest: u.dialect_group,
       dialectsKnown: u.dialects_known || [],
@@ -73,6 +85,6 @@ export async function GET(req) {
     return Response.json(users, { status: 200 });
   } catch (error) {
     console.error('Error fetching profiles:', error);
-    return Response.json({ error: 'Failed to fetch profiles', detail: error.message }, { status: 500 });
+    return Response.json({ error: 'Failed to fetch profiles' }, { status: 500 });
   }
 }

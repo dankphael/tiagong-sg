@@ -231,15 +231,8 @@ export default function NetworkPage() {
 
   const { filtered: sinSehsFiltered, sorted: sinSehsSorted } = useMemo(() => {
     const sinSehs = registeredUsers.filter(u => (u.role === "mentor" || u.role === "both") && u.id !== currentUser?.id);
-    const ageFilterFn = (u) => {
-      if (sinSehAgeFilter === "All") return true;
-      if (sinSehAgeFilter === "Under 18") return u.age < 18;
-      if (sinSehAgeFilter === "18–24") return u.age >= 18 && u.age <= 24;
-      if (sinSehAgeFilter === "25–34") return u.age >= 25 && u.age <= 34;
-      if (sinSehAgeFilter === "35–44") return u.age >= 35 && u.age <= 44;
-      if (sinSehAgeFilter === "45+") return u.age >= 45;
-      return true;
-    };
+    // The API sends an age bracket, not the exact age.
+    const ageFilterFn = (u) => sinSehAgeFilter === "All" || u.ageBand === sinSehAgeFilter;
     let filtered = sinSehs.filter(u => {
       if (sinSehDialectFilter !== "All" && u.languageInterest !== sinSehDialectFilter) return false;
       if (sinSehGenderFilter !== "All" && u.gender !== sinSehGenderFilter.toLowerCase()) return false;
@@ -259,15 +252,8 @@ export default function NetworkPage() {
   }, [registeredUsers, currentUser, sinSehDialectFilter, sinSehGenderFilter, sinSehAgeFilter, sinsehSearch, sinSehIntentFilter]);
 
   const everyoneFiltered = useMemo(() => {
-    const ageFilterFn = (u) => {
-      if (everyoneAgeFilter === "All") return true;
-      if (everyoneAgeFilter === "Under 18") return u.age < 18;
-      if (everyoneAgeFilter === "18–24") return u.age >= 18 && u.age <= 24;
-      if (everyoneAgeFilter === "25–34") return u.age >= 25 && u.age <= 34;
-      if (everyoneAgeFilter === "35–44") return u.age >= 35 && u.age <= 44;
-      if (everyoneAgeFilter === "45+") return u.age >= 45;
-      return true;
-    };
+    // The API sends an age bracket, not the exact age.
+    const ageFilterFn = (u) => everyoneAgeFilter === "All" || u.ageBand === everyoneAgeFilter;
     return registeredUsers.filter(m => {
       if (everyoneSearch) {
         const q = everyoneSearch.toLowerCase();
@@ -525,7 +511,7 @@ export default function NetworkPage() {
                             {m.verified && <span title="Verified Sin Seh" style={{ display: "inline-flex", color: "#A96A08" }}><BadgeCheck size={16} /></span>}
                           </div>
                           {m.username && <div style={{ fontSize: 11, color: "#B8A898" }}>@{m.username}</div>}
-                          <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>Age {m.age} · {m.occupation}</div>
+                          <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>{[m.ageBand, m.occupation].filter(Boolean).join(" · ")}</div>
                         </div>
                       </div>
                       <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
@@ -666,7 +652,7 @@ export default function NetworkPage() {
                               <div key={r.id} className="card" style={{ padding: "20px 24px", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
                                 <div style={{ flex: 1, minWidth: 200 }}>
                                   <div style={{ fontWeight: 700, fontSize: 16, color: "#1A1208" }}>{r.first_name} {r.last_name}</div>
-                                  <div style={{ fontSize: 12, color: "var(--color-text-muted)", marginBottom: 8 }}>Age {r.age} · {r.occupation}</div>
+                                  <div style={{ fontSize: 12, color: "var(--color-text-muted)", marginBottom: 8 }}>{[r.ageBand, r.occupation].filter(Boolean).join(" · ")}</div>
                                   <span style={{ fontSize: 11, background: dialectColor + "18", color: dialectColor, padding: "3px 10px", borderRadius: 12, fontWeight: 600 }}>{r.language_interest}</span>
                                   <span style={{ fontSize: 11, background: "#EEF2FF", color: "#5B21B6", padding: "3px 8px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize", marginLeft: 6 }}>{r.role}</span>
                                   {r.message && (
@@ -908,7 +894,7 @@ export default function NetworkPage() {
                               <Link href={`/member/${m.id}`} style={{ color: "inherit", textDecoration: "none" }}>{m.firstName} {m.lastName}</Link>
                             </div>
                             {m.username && <div style={{ fontSize: 11, color: "#B8A898" }}>@{m.username}</div>}
-                            <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>Age {m.age} · {m.occupation}</div>
+                            <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>{[m.ageBand, m.occupation].filter(Boolean).join(" · ")}</div>
                           </div>
                         </div>
                         <div style={{ fontSize: 11, background: m.role === "mentor" ? "#FEF3E2" : m.role === "both" ? "#E8D5F2" : m.role === "none" ? "#F0E8DA" : "#EEF2FF", color: m.role === "mentor" ? "#A96A08" : m.role === "both" ? "#6B21A8" : m.role === "none" ? "#6B5B45" : "#5B21B6", padding: "4px 8px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize" }}>
