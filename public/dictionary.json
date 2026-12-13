@@ -66425,12 +66425,2412 @@
       "created_at": "2026-06-09T12:13:30.733368",
       "updated_at": "2026-06-09T12:13:30.733368",
       "notes": null
+    },
+    {
+      "id": "25d455c1-b75a-4368-9acc-cb92699464f7",
+      "headword": {
+        "traditional": "食",
+        "simplified": null,
+        "romanized": "tsia̍h",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to eat",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá ài tsia̍h pn̄g.",
+              "text_source_chars": "我愛食飯",
+              "text_target_lang": "I want to eat (rice/a meal).",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Bare everyday verb; Singapore uses ài 'want' + verb (Taiwan would say beh)."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "tsia̍h",
+          "ipa": "t͡siaʔ˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Batch theme: common everyday verbs (the theme slot was left blank in the request). Batch conventions: IPA is broad/phonemic with Singapore citation tones (1 = 44, 2 = 42, 3 = 21, 4 = 32, 5 = 24, 7 = 22, 8 = 4), given BEFORE tone sandhi; ts/tsh are palatalised [t͡ɕ, t͡ɕʰ] before i. Examples use guá 'I' (many Singaporeans say uá/wá) and lí 'you' (also lú/lír). 'Have you eaten yet?' is already in the dictionary; this is the plain verb.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "e48cea3e-23f4-4807-9a4a-0cf7875577d1",
+      "headword": {
+        "traditional": "啉",
+        "simplified": null,
+        "romanized": "lim",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to drink",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Lí ài lim ko-pi bô?",
+              "text_source_chars": "汝愛啉咖啡無？",
+              "text_target_lang": "Do you want (a) coffee?",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "lim is the spoken verb for all drinking, including alcohol (lim tsiú); the literary 飲 ím is not used in speech."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "lim",
+          "ipa": "lim˦˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Example uses Singapore ko-pi 咖啡 (from Malay kopi); Taiwanese says ka-pi. Dictionary already has 'hot drink'/'cold drink', not the verb.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "e5e4d34e-bfcc-48e6-9778-e20bf939f149",
+      "headword": {
+        "traditional": "行",
+        "simplified": null,
+        "romanized": "kiâⁿ",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to walk",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Lán kiâⁿ-lōo khì.",
+              "text_source_chars": "咱行路去",
+              "text_target_lang": "Let's go on foot.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Hokkien 行 = walk, while 走 = run; the reverse of Mandarin usage."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "kiâⁿ",
+          "ipa": "kiã˨˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "4b64b724-a252-4b3e-8321-699cbe76e8e7",
+      "headword": {
+        "traditional": "走",
+        "simplified": null,
+        "romanized": "tsáu",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to run",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Gín-á tsáu-lâi-tsáu-khì.",
+              "text_source_chars": "囡仔走來走去",
+              "text_target_lang": "The children are running about.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Also 'to run off / leave / escape' in Singapore speech; never 'to walk' as in Mandarin."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "tsáu",
+          "ipa": "t͡sau˦˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Reviewer: check whether your family also uses tsáu for 'leave, be off'.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "d3e8cd34-ec08-4461-9da7-73c9ef1c52e7",
+      "headword": {
+        "traditional": "徛",
+        "simplified": null,
+        "romanized": "khiā",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to stand",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "I khiā tī mn̂g-kha-kháu.",
+              "text_source_chars": "伊徛佇門跤口",
+              "text_target_lang": "He is standing at the doorway.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "In Singapore khiā also means 'to live/reside' (Guá khiā tī Tiong-bā-lú), alongside tuà."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "khiā",
+          "ipa": "kʰia˨˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Mandarin uses 站; 徛 is the Hokkien word. Confirm the 'reside' sense with older speakers.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "cbcee14b-afb2-40c7-910e-85713b2a65d1",
+      "headword": {
+        "traditional": "坐",
+        "simplified": null,
+        "romanized": "tsē",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to sit",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá ài tsē thâu-tsîng.",
+              "text_source_chars": "我愛坐頭前",
+              "text_target_lang": "I want to sit in front.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Same word as Taiwan tsē; strongly Quanzhou speakers in Singapore say tser (central vowel)."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "tsē",
+          "ipa": "t͡se˨˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Some speakers aspirate it (tshē). Reviewer: confirm tsē vs tshē vs tser in your family.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": "Amoy-type tsē; Quanzhou-influenced speakers say tser",
+        "origin": "native"
+      }
+    },
+    {
+      "id": "65f525d1-325d-407c-9f82-088b4a6e8918",
+      "headword": {
+        "traditional": "講",
+        "simplified": null,
+        "romanized": "kóng",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to speak; to say; to tell",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Lí ē-hiáu kóng Hok-kiàn-uē bô?",
+              "text_source_chars": "汝會曉講福建話無？",
+              "text_target_lang": "Can you speak Hokkien?",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Also 'to explain/tell' (kóng hōo guá 'tell me'); Mandarin 說 is not used."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "kóng",
+          "ipa": "kɔŋ˦˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "3fe4891d-7d52-486d-8619-c42ad2c5cbd4",
+      "headword": {
+        "traditional": "聽",
+        "simplified": null,
+        "romanized": "thiann",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to listen; to hear",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá thiann bô.",
+              "text_source_chars": "我聽無",
+              "text_target_lang": "I don't catch what you're saying.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "thiann bô is the usual way to say 'I don't understand (what I hear)'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "thiann",
+          "ipa": "tʰiã˦˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Compare the Singapore idiom lia̍h-bô-kiû in this batch.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "a307ffb7-54cc-4d0b-a24a-2edac68b4d6f",
+      "headword": {
+        "traditional": "知影",
+        "simplified": null,
+        "romanized": "tsai-iáⁿ",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to know (a fact)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá m̄ tsai-iáⁿ.",
+              "text_source_chars": "我毋知影",
+              "text_target_lang": "I don't know.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Often shortened to tsai in fast speech; negative m̄ tsai-iáⁿ."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "tsai-iáⁿ",
+          "ipa": "t͡sai˦˦ iã˦˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'know + shadow'.",
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Different from bat 捌 'to be acquainted with / have experienced'. Reviewer: check if your family says tsai-iáⁿ or just tsai.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "7cadaf15-2fa9-4907-bb16-aad2327f44cc",
+      "headword": {
+        "traditional": "想",
+        "simplified": null,
+        "romanized": "siūnn",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to think; to reckon",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá siūnn i ē lâi.",
+              "text_source_chars": "我想伊會來",
+              "text_target_lang": "I think he will come.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Also 'to miss (someone)' and, with a following verb, 'to feel like doing'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "siūnn",
+          "ipa": "siũ˨˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Amoy/Taiwan siūnn; Quanzhou siǔnn (a tone Singapore normally lacks), Zhangzhou siōnn. Reviewer: confirm the Singapore tone/vowel.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "medium",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "1ecc1a86-7699-43a3-9230-94e962d531f1",
+      "headword": {
+        "traditional": "愛",
+        "simplified": null,
+        "romanized": "ài",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to want",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá ài lim tsuí.",
+              "text_source_chars": "我愛啉水",
+              "text_target_lang": "I want to drink water.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Key Singapore difference: ài = 'want (to)' and questions are ài … mài? / ài … bô?, where Taiwan uses beh … bô? and keeps ài for 'love/need'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "ài",
+          "ipa": "ai˨˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "ài still also means 'to love' in Singapore; context decides.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "769e7fed-6edf-407c-950a-c379eebc5c66",
+      "headword": {
+        "traditional": "欲",
+        "simplified": null,
+        "romanized": "beh",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "particle",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "going to; about to (future/volition marker)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá beh tńg-tshù.",
+              "text_source_chars": "我欲轉厝",
+              "text_target_lang": "I'm going home.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "In Singapore beh mainly marks 'about to / going to'; everyday 'want' is ài. Sometimes written 卜."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "beh",
+          "ipa": "beʔ˧˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Listed as particle because the schema has no auxiliary class. Zhangzhou-influenced speakers may say bueh; reviewer to check.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "ec55b52b-2f5c-43c1-bed5-65a7b02b7a6d",
+      "headword": {
+        "traditional": "去",
+        "simplified": null,
+        "romanized": "khì",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to go",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "I khì pa-sat bué tshài.",
+              "text_source_chars": "伊去巴刹買菜",
+              "text_target_lang": "He went to the market to buy groceries.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "pa-sat 巴刹 'market' is the everyday Singapore word (Malay pasar)."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "khì",
+          "ipa": "kʰi˨˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Dictionary has 'let's go' (lâi-khì); this is the plain verb.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "eb7d167f-db01-474c-b7eb-49192209df28",
+      "headword": {
+        "traditional": "來",
+        "simplified": null,
+        "romanized": "lâi",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to come",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Lâi tsia̍h-pn̄g!",
+              "text_source_chars": "來食飯！",
+              "text_target_lang": "Come and eat!",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Very common as an invitation on its own: Lâi! 'Come!'"
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "lâi",
+          "ipa": "lai˨˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "dc9f41fe-4139-47d7-a7c1-247775d032fc",
+      "headword": {
+        "traditional": "買",
+        "simplified": null,
+        "romanized": "bué",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to buy",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá ài bué hî.",
+              "text_source_chars": "我愛買魚",
+              "text_target_lang": "I want to buy fish.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singapore says bué; Taiwanese standard is bé and Penang Hokkien also bé."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "bué",
+          "ipa": "bue˦˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Plain verb; dictionary already has 'buy ticket' and 'cannot buy/too expensive'.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": "Amoy/Quanzhou-type bué",
+        "origin": "native"
+      }
+    },
+    {
+      "id": "e2847106-e0c1-4a42-836f-4348fe795bf1",
+      "headword": {
+        "traditional": "賣",
+        "simplified": null,
+        "romanized": "buē",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to sell",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "I tī pa-sat buē hî.",
+              "text_source_chars": "伊佇巴刹賣魚",
+              "text_target_lang": "She sells fish at the market.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singapore buē vs Taiwanese bē; keep it distinct from bué 'buy' (tone 2 vs tone 7)."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "buē",
+          "ipa": "bue˨˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": "Amoy/Quanzhou-type buē",
+        "origin": "native"
+      }
+    },
+    {
+      "id": "3200d934-aca6-469e-93ff-300900ccb6db",
+      "headword": {
+        "traditional": "提",
+        "simplified": null,
+        "romanized": "the̍h",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to take; to bring (in the hand)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Lí the̍h hōo guá.",
+              "text_source_chars": "汝提予我",
+              "text_target_lang": "Pass it to me.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "the̍h lâi 'bring it here', the̍h khì 'take it away'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "the̍h",
+          "ipa": "tʰeʔ˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Quanzhou-type speakers say thue̍h; Amoy/Taiwan the̍h. Reviewer: confirm which your family uses.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "medium",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "51395363-7cf8-432e-9a34-1d56de6fd9ca",
+      "headword": {
+        "traditional": "囥",
+        "simplified": null,
+        "romanized": "khǹg",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to put; to keep (somewhere)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá khǹg tī toh-tíng.",
+              "text_source_chars": "我囥佇桌頂",
+              "text_target_lang": "I put it on the table.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Everyday word for putting/storing things; also 'to save up' (khǹg lui)."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "khǹg",
+          "ipa": "kʰŋ̍˨˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Syllabic -ng with tone 3. Mandarin 放 is not the spoken equivalent.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "637183f0-4d21-4a18-9c3f-6cfb33fad992",
+      "headword": {
+        "traditional": "拾",
+        "simplified": null,
+        "romanized": "khioh",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to pick up",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Khioh khí-lâi!",
+              "text_source_chars": "拾起來！",
+              "text_target_lang": "Pick it up!",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Also 'to gather/collect' (khioh lâi)."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "khioh",
+          "ipa": "kʰioʔ˧˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "In natural speech khí-lâi is often neutral-toned; romanisation here shows citation tones.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "5d4d73b9-8085-458d-a0eb-d6a8b1ffaf77",
+      "headword": {
+        "traditional": "拭",
+        "simplified": null,
+        "romanized": "tshit",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to wipe",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Lí tshit toh-á.",
+              "text_source_chars": "汝拭桌仔",
+              "text_target_lang": "Wipe the table.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Wiping with a cloth; distinct from sàu 'sweep' already in the dictionary."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "tshit",
+          "ipa": "t͡sʰit̚˧˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "0405f0f1-fd7f-47a8-a278-4943b6d156ea",
+      "headword": {
+        "traditional": "洗",
+        "simplified": null,
+        "romanized": "sué",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to wash (things)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Sué tshiú tsiah tsia̍h.",
+              "text_source_chars": "洗手才食",
+              "text_target_lang": "Wash your hands before eating.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singapore sué; Taiwanese standard sé. Same word as in sué-sann 'wash clothes'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "sué",
+          "ipa": "sue˦˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Dictionary has 'bathe' and 'wash dishes'; this is the bare verb, and the Singapore vowel differs from the Taiwanese one.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": "Amoy/Quanzhou-type sué",
+        "origin": "native"
+      }
+    },
+    {
+      "id": "eb0470d6-951a-499b-8f4e-e96110f293d3",
+      "headword": {
+        "traditional": "炒",
+        "simplified": null,
+        "romanized": "tshá",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to stir-fry",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá tshá tshài.",
+              "text_source_chars": "我炒菜",
+              "text_target_lang": "I'll stir-fry the vegetables.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Basic hawker/home cooking verb; tshá-mī 炒麵 'fried noodles'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "tshá",
+          "ipa": "t͡sʰa˦˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Distinct from the general 'cook' (tsú) already in the dictionary.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "ba4c3be9-2b16-4743-b759-35b6125d2f6d",
+      "headword": {
+        "traditional": "包",
+        "simplified": null,
+        "romanized": "pau",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to wrap up; to take away (food)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá ài pau tńg-khì tsia̍h.",
+              "text_source_chars": "我愛包轉去食",
+              "text_target_lang": "I want to take it away and eat at home.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "At hawker centres just say 'Pau!' for takeaway; 'tá-pau' 打包 is also heard but is a Mandarin loan."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "pau",
+          "ipa": "pau˦˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Reviewer: check how common tá-pau is in Hokkien speech compared with plain pau.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "c61b94d8-63ce-49b5-9ae9-ddd61527502b",
+      "headword": {
+        "traditional": "笑",
+        "simplified": null,
+        "romanized": "tshiò",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to laugh; to smile",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "I teh tshiò.",
+              "text_source_chars": "伊咧笑",
+              "text_target_lang": "He is laughing.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "teh is the everyday progressive marker ('is …-ing'), often heard as leh."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "tshiò",
+          "ipa": "t͡sʰio˨˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "11fd6269-2207-4d4c-b81f-0f9168710956",
+      "headword": {
+        "traditional": "拍",
+        "simplified": null,
+        "romanized": "phah",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to hit; to beat",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "I phah guá.",
+              "text_source_chars": "伊拍我",
+              "text_target_lang": "He hit me.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Also the general 'do/make' verb in compounds (phah-kiû 'play ball', phah-sǹg 'plan')."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "phah",
+          "ipa": "pʰaʔ˧˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Mandarin 打 corresponds to Hokkien phah.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "fb1eb544-d494-4277-93d9-87c21003777f",
+      "headword": {
+        "traditional": "疼",
+        "simplified": null,
+        "romanized": "thiànn",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to hurt; to ache",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá ê thâu thiànn.",
+              "text_source_chars": "我的頭疼",
+              "text_target_lang": "My head hurts / I have a headache.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Same word also means 'to dote on, love dearly' (thiànn gín-á)."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "thiànn",
+          "ipa": "tʰiã˨˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Reviewer: confirm the 'dote on' sense is still used in Singapore; it is very common in Taiwan.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "371ed46d-2621-4813-b0c7-f9aecd99c1dd",
+      "headword": {
+        "traditional": "開",
+        "simplified": null,
+        "romanized": "khui",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to open",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Lí khui mn̂g.",
+              "text_source_chars": "汝開門",
+              "text_target_lang": "Open the door.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Also 'to switch on' and 'to start (a shop, a meal)'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "khui",
+          "ipa": "kʰui˦˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "c472a40d-1266-468a-8df9-72d682fd4bf0",
+      "headword": {
+        "traditional": "關",
+        "simplified": null,
+        "romanized": "kuinn",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to close; to shut",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Lí kuinn mn̂g.",
+              "text_source_chars": "汝關門",
+              "text_target_lang": "Close the door.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singapore kuinn (nasalised ui) where Taiwan says kuainn; the literary reading koan is only for names/compounds."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "kuinn",
+          "ipa": "kũĩ˦˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Word and meaning are certain; the Singapore vowel is the point to check (kuinn vs kuainn). Some speakers use khàm for switching things off.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "medium",
+        "variety": "Quanzhou-type kuinn used in Singapore",
+        "origin": "native"
+      }
+    },
+    {
+      "id": "de253217-ac41-4da9-98c4-6d5efe2db201",
+      "headword": {
+        "traditional": "穿",
+        "simplified": null,
+        "romanized": "tshīng",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to wear; to put on (clothes)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "I tshīng âng sann.",
+              "text_source_chars": "伊穿紅衫",
+              "text_target_lang": "She is wearing red.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "sann 衫 = clothes in general; shoes and hats take different verbs."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "tshīng",
+          "ipa": "t͡sʰiŋ˦˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Singapore shifts -ing to -eng in many syllables (生 seng, 冷 léng), so tshēng may be the local form. Reviewer to confirm tshīng vs tshēng.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "medium",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "e91ae0bd-545b-4bac-a97c-715952ae7575",
+      "headword": {
+        "traditional": "學",
+        "simplified": null,
+        "romanized": "o̍h",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to learn",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá teh o̍h Hok-kiàn-uē.",
+              "text_source_chars": "我咧學福建話",
+              "text_target_lang": "I'm learning Hokkien.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "o̍h is the spoken verb; ha̍k is only for compounds like ha̍k-hāu 'school'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "o̍h",
+          "ipa": "oʔ˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "77ee1e29-8326-47fa-a893-bb7ac9b4d285",
+      "headword": {
+        "traditional": "教",
+        "simplified": null,
+        "romanized": "kà",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to teach",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Lí kà guá kóng Hok-kiàn-uē.",
+              "text_source_chars": "汝教我講福建話",
+              "text_target_lang": "Teach me to speak Hokkien.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "kà is the verb 'teach'; kàu is the noun/reading in compounds (e.g. religion)."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "kà",
+          "ipa": "ka˨˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "142a1d5f-5c26-4c7d-9873-d28c7a3c9beb",
+      "headword": {
+        "traditional": "駛",
+        "simplified": null,
+        "romanized": "sái",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to drive",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "I ē-hiáu sái tshia.",
+              "text_source_chars": "伊會曉駛車",
+              "text_target_lang": "He can drive.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "sái tshia 駛車 is the everyday phrase; Mandarin 開車 is not used in Hokkien speech."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "sái",
+          "ipa": "sai˦˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "f28f5fc2-9acb-4715-93e4-4e7c6e71ffe0",
+      "headword": {
+        "traditional": "換",
+        "simplified": null,
+        "romanized": "uānn",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to change; to exchange",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá ài uānn lui.",
+              "text_source_chars": "我愛換鐳",
+              "text_target_lang": "I want to change money.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Money in Singapore is usually lui 鐳 (Taiwan tsînn 錢); uānn also 'to swap (seats, things)'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "uānn",
+          "ipa": "uã˨˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Not 'to return (something)' — different meaning from the 'Return' entry already in the dictionary.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "09421a34-d398-4087-8a53-8dcde5197640",
+      "headword": {
+        "traditional": "招",
+        "simplified": null,
+        "romanized": "tsio",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to invite; to ask someone to come along",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Lí ài tsio i lâi bô?",
+              "text_source_chars": "汝愛招伊來無？",
+              "text_target_lang": "Do you want to invite him along?",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Extremely common in Singlish, spelled 'jio' ('jio me for lunch'); some speakers do say [dzio]."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "tsio",
+          "ipa": "t͡sio˦˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "informal",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Tâi-lô form is tsio; note the popular 'jio' spelling so learners recognise it.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "40113952-d099-4929-b4e6-74746485f691",
+      "headword": {
+        "traditional": "鬥跤手",
+        "simplified": null,
+        "romanized": "tàu-kha-tshiú",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to help; to lend a hand",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Lí ē-sái tàu-kha-tshiú bô?",
+              "text_source_chars": "汝會使鬥跤手無？",
+              "text_target_lang": "Can you give me a hand?",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singapore prefers tàu-kha-tshiú; Taiwan usually tàu-sann-kāng 鬥相共. Malay 'tolong' is also heard in Singapore Hokkien."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "tàu-kha-tshiú",
+          "ipa": "tau˨˩ kʰa˦˦ t͡sʰiu˦˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'join + foot + hand'.",
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Reviewer: check whether tolong or tàu-kha-tshiú is more natural for your speakers; also confirm pronunciation of 跤手.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "06aa6021-fdd1-4ad2-83c6-6d12bbdfb3b9",
+      "headword": {
+        "traditional": "𨑨迌",
+        "simplified": null,
+        "romanized": "tshit-thô",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to play (children)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Gín-á tī guā-kháu tshit-thô.",
+              "text_source_chars": "囡仔佇外口𨑨迌",
+              "text_target_lang": "The children are playing outside.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "In Singapore tshit-thô is simply 'to play'; in Taiwan it often means 'to hang out / fool around' (and has gang slang uses). Going out for leisure in Singapore is tsia̍h-hong 食風."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "tshit-thô",
+          "ipa": "t͡sʰit̚˧˨ tʰo˨˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "informal",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Rare characters 𨑨迌 are the accepted written form; many Singaporeans write the word in romanisation only. Reviewer to confirm the Singapore sense range.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "e72fd121-cdf9-42b3-be38-785846974628",
+      "headword": {
+        "traditional": "趁錢",
+        "simplified": null,
+        "romanized": "thàn-tsînn",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to earn money",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá ài thàn-tsînn.",
+              "text_source_chars": "我愛趁錢",
+              "text_target_lang": "I want to earn money.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Because Singapore money is usually lui 鐳, thàn-lui is also heard; 趁 thàn alone = 'to earn'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "thàn-tsînn",
+          "ipa": "tʰan˨˩ t͡sĩ˨˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'earn + money'.",
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Reviewer: confirm thàn-lui vs thàn-tsînn frequency in Singapore.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "fc3441ea-ed99-4532-b71d-32a06f391623",
+      "headword": {
+        "traditional": "蹛",
+        "simplified": null,
+        "romanized": "tuà",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to live; to reside",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá tuà tī Tiong-bā-lú.",
+              "text_source_chars": "我蹛佇中峇魯",
+              "text_target_lang": "I live in Tiong Bahru.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singapore also uses khiā 徛 for 'reside'; Mandarin 住 tsū is not the everyday spoken word."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "tuà",
+          "ipa": "tua˨˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "f34e9622-d000-48e7-8b45-1bef456c06de",
+      "headword": {
+        "traditional": "遘",
+        "simplified": null,
+        "romanized": "kàu",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to arrive; to reach",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Lán kàu ah.",
+              "text_source_chars": "咱遘矣",
+              "text_target_lang": "We've arrived.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singapore commonly writes 遘; Taiwan and Mandarin write 到. Pronunciation is the same, kàu."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "kàu",
+          "ipa": "kau˨˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "Also used as 'to/until' (kàu tshù 'to the house'). Reviewer: confirm preferred character in Singapore writing.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "a06ba6a2-a637-449e-936b-8f7e71b1b4fb",
+      "headword": {
+        "traditional": "掠無球",
+        "simplified": null,
+        "romanized": "lia̍h-bô-kiû",
+        "english_pinyin": null
+      },
+      "dialect": "hokkien",
+      "part_of_speech": "expression",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to have no clue; to not understand at all",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Guá lia̍h-bô-kiû.",
+              "text_source_chars": "我掠無球",
+              "text_target_lang": "I've got no idea what's going on.",
+              "source_dialect": "hokkien",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singapore-only idiom, a calque of English/Singlish 'catch no ball'; Taiwan would say thiann-bô or m̄-bat."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "tai-lo",
+          "romanization": "lia̍h-bô-kiû",
+          "ipa": "liaʔ˦ bo˨˦ kiu˨˦",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'catch + no + ball'. Borrowed from English.",
+      "tags": [
+        "verbs"
+      ],
+      "frequency": "common",
+      "register": "informal",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:48:13.058781",
+      "updated_at": "2026-12-13T08:48:13.058781",
+      "notes": null,
+      "review_notes": "The syllables themselves are native Hokkien (掠 'catch' + 無 'no' + 球 'ball'); the expression is borrowed from English. Reviewer to confirm tone of kiû in this fixed phrase.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "english"
+      }
     }
   ],
   "metadata": {
     "version": "1.0",
-    "total_words": 1049,
-    "last_updated": "2026-04-26T07:34:46.086687",
+    "total_words": 1311,
+    "last_updated": "2026-12-13T08:48:13.058781",
     "languages_included": [],
     "created_date": "2026-04-26T04:11:52.321720"
   }

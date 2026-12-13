@@ -150,6 +150,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
                 {(def.examples || []).map((ex, j) => (
                   <div key={j} style={{ background: "#F4EDE1", borderRadius: 8, padding: "8px 12px", marginTop: 6, fontSize: 12, borderLeft: `3px solid ${word.dialectColor}` }}>
                     <div style={{ fontStyle: "italic", color: "#1B1511" }}>&quot;{ex.text_source_lang}&quot;</div>
+                    {ex.text_source_chars && <div lang="zh" style={{ fontFamily: "var(--font-chinese)", color: "#5E4F3E", marginTop: 2 }}>{ex.text_source_chars}</div>}
                     <div style={{ color: "#6E5B46", marginTop: 2 }}>{ex.text_target_lang}</div>
                     {(ex.context || ex.formality) && (
                       <div style={{ display: "flex", gap: 4, marginTop: 4 }}>

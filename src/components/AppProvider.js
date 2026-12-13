@@ -355,7 +355,7 @@ export function AppProvider({ children }) {
     wordsRequestedRef.current = true;
     setWordsLoading(true);
     setWordsError(false);
-    fetch("/dictionary.json")
+    fetch(`/dictionary.json?v=${process.env.DICTIONARY_VERSION}`)
       .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(data => setApiWords(data.words || []))
       .catch(() => { wordsRequestedRef.current = false; setWordsError(true); })
