@@ -903,12 +903,12 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .people-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--color-text-faint); pointer-events: none; }
 .people-search input { width: 100%; padding: 13px 16px 13px 44px; border-radius: 12px; border: 2px solid var(--color-border); font: inherit; font-size: 14px; background: var(--color-surface); }
 .chip-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.chip {
+.filter-chip {
   padding: 7px 14px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-surface);
   color: var(--color-text-muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
 }
-.chip[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
-.chip:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.filter-chip[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.filter-chip:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 .people-more { width: 100%; text-align: center; }
 .people-more > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--color-text-muted); list-style: none; display: inline-flex; align-items: center; gap: 6px; }
 .people-more > summary::-webkit-details-marker { display: none; }

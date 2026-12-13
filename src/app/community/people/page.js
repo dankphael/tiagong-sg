@@ -24,7 +24,7 @@ function Chips({ label, options, value, onChange }) {
   return (
     <div className="chip-row" role="group" aria-label={label}>
       {options.map(([id, text]) => (
-        <button key={id} type="button" className="chip" aria-pressed={value === id} onClick={() => onChange(id)}>
+        <button key={id} type="button" className="filter-chip" aria-pressed={value === id} onClick={() => onChange(id)}>
           {text}
         </button>
       ))}
