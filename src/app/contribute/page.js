@@ -270,6 +270,7 @@ export default function ContributePage({ searchParams }) {
             <ul>
               <li>Right-away XP is capped at {DAILY_SUBMIT_XP_CAP} a day. XP for confirmed work has no cap.</li>
               <li>If a custodian removes something, or turns a new word down, the XP it earned is taken back.</li>
+              <li>Contributing anything keeps your daily streak going, just like the daily challenge. The challenge&apos;s own XP is still there to earn.</li>
               <li>Builder points reset every Monday. Last week&apos;s top builder in each dialect becomes its <Link href="/community/leaderboard">Voice</Link>.</li>
               <li>Ranks: {CONTRIB_RANKS.map(r => `${r.name} (${r.minXp} XP)`).join(", ")}.</li>
             </ul>

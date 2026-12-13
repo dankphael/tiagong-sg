@@ -23,6 +23,14 @@ export const DAILY_SUBMIT_XP_CAP = 100;
 // Weekly goal shown on the Contribute page.
 export const WEEKLY_RECORDING_GOAL = 5;
 
+// How many recordings one member can send. Enough for a long record-mode
+// session; the daily XP cap already stops farming, and every clip still
+// needs an upvote before it pays the rest.
+export const RECORDINGS_PER_HOUR = 20;
+export const RECORDINGS_PER_DAY = 100;
+// All contribution types together, per hour.
+export const CONTRIBUTIONS_PER_HOUR = 40;
+
 export function totalXpFor(type, { hasAudio = false } = {}) {
   const r = CONTRIB_XP[type];
   if (!r) return 0;

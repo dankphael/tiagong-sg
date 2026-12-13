@@ -4,7 +4,9 @@ import { assertUnderLimit } from '@/lib/rateLimit';
 import { dialects } from '@/data/staticData';
 import { insertVariant, resolveContributorName } from '@/lib/variants';
 import { awardSubmitXp, xpByContribution } from '@/lib/contribXp';
-import { CONTRIB_XP } from '@/data/contribRules';
+import { CONTRIB_XP, RECORDINGS_PER_HOUR, RECORDINGS_PER_DAY, CONTRIBUTIONS_PER_HOUR } from '@/data/contribRules';
+import { safely } from '@/lib/savepoint';
+import { keepStreak } from '@/lib/streak';
 
 const VALID_DIALECTS = dialects.map(d => d.id);
 const VALID_TYPES = ['correction', 'new_word', 'usage_example', 'error_flag', 'pronunciation_audio', 'interpretation'];
@@ -57,6 +59,12 @@ function validateAudioFields(audioData, audioMimeType, durationMs) {
 
 // POST — submit a contribution (correction, new word, usage example, error
 // flag, pronunciation, or interpretation)
+// Contributing counts as a streak day (see src/lib/streak.js). Optional:
+// if it fails, the contribution still saves.
+function keepStreakSafely(client, userId) {
+  return safely(client, 'streak', () => keepStreak((text, params) => client.query(text, params), userId), null);
+}
+
 export async function POST(req) {
   const { error, status, decoded } = await requireActiveAuth(req);
   if (error) return Response.json({ error }, { status });
@@ -84,7 +92,7 @@ export async function POST(req) {
     }
 
     const rateLimited = await assertUnderLimit({
-      userId: decoded.userId, table: 'contributions', windowMs: 60 * 60 * 1000, max: 20,
+      userId: decoded.userId, table: 'contributions', windowMs: 60 * 60 * 1000, max: CONTRIBUTIONS_PER_HOUR,
     });
     if (rateLimited) return Response.json({ error: rateLimited.error }, { status: rateLimited.status });
 
@@ -98,7 +106,10 @@ export async function POST(req) {
 
     if (type === 'pronunciation_audio') {
       const audioRateLimited = await assertUnderLimit({
-        userId: decoded.userId, table: 'contributions', windowMs: 60 * 60 * 1000, max: 5,
+        userId: decoded.userId, table: 'contributions', windowMs: 60 * 60 * 1000, max: RECORDINGS_PER_HOUR,
+        extraWhere: 'AND type = $3', extraParams: ['pronunciation_audio'],
+      }) || await assertUnderLimit({
+        userId: decoded.userId, table: 'contributions', windowMs: 24 * 60 * 60 * 1000, max: RECORDINGS_PER_DAY,
         extraWhere: 'AND type = $3', extraParams: ['pronunciation_audio'],
       });
       if (audioRateLimited) return Response.json({ error: audioRateLimited.error }, { status: audioRateLimited.status });
@@ -139,7 +150,8 @@ export async function POST(req) {
         await insertVariant(contribution, contributorName, {}, client);
 
         const xpAwarded = await awardSubmitXp(client, decoded.userId, contribution);
-        return { ...contribution, xpAwarded, xpOnConfirm: CONTRIB_XP[type].confirmed };
+        const streak = await keepStreakSafely(client, decoded.userId);
+        return { ...contribution, xpAwarded, xpOnConfirm: CONTRIB_XP[type].confirmed, streak };
       });
 
       return Response.json(contribution, { status: 201 });
@@ -178,7 +190,8 @@ export async function POST(req) {
 
       const rules = CONTRIB_XP[type];
       const xpAwarded = await awardSubmitXp(client, decoded.userId, contribution);
-      return { ...contribution, xpAwarded, xpOnConfirm: rules.confirmed + (newWordAudio && rules.audioBonus ? rules.audioBonus : 0) };
+      const streak = await keepStreakSafely(client, decoded.userId);
+      return { ...contribution, xpAwarded, xpOnConfirm: rules.confirmed + (newWordAudio && rules.audioBonus ? rules.audioBonus : 0), streak };
     });
 
     return Response.json(contribution, { status: 201 });

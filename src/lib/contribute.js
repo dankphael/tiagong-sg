@@ -21,16 +21,24 @@ export async function postContribution(body) {
 }
 
 // Shows the XP a submission paid right away (the server decides the amount,
-// see src/lib/contribXp.js) and adds it to the member's running total.
+// see src/lib/contribXp.js) and adds it to the member's running total. The
+// first contribution of the day also keeps the streak going.
 export function useContribXpFeedback() {
-  const { setXp, showToast } = useApp();
+  const { setXp, showToast, noteStreakDay } = useApp();
   return useCallback((data, label) => {
     const xp = data?.xpAwarded || 0;
     if (xp > 0) {
       setXp(x => x + xp);
       showToast(`+${xp} XP${label ? `: ${label}` : ""}`, "xp");
     }
-  }, [setXp, showToast]);
+    if (data?.streak) {
+      noteStreakDay(data.streak);
+      if (data.streak.extended) {
+        const n = data.streak.streak;
+        showToast(`Streak kept: ${n} day${n === 1 ? "" : "s"}`, "success");
+      }
+    }
+  }, [setXp, showToast, noteStreakDay]);
 }
 
 // Lower-case, tone marks and spacing removed, so "Tsia̍h-pá", "tsiah pa"

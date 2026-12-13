@@ -1,4 +1,5 @@
 import { CONTRIB_XP, DAILY_SUBMIT_XP_CAP } from '@/data/contribRules';
+import { safely } from '@/lib/savepoint';
 
 // Server-side XP for contributions. Every award is an xp_events row whose
 // source names the contribution ("contrib_submit:123"), so each payout can
@@ -9,22 +10,6 @@ import { CONTRIB_XP, DAILY_SUBMIT_XP_CAP } from '@/data/contribRules';
 const submitSource = id => `contrib_submit:${id}`;
 const confirmSource = id => `contrib_confirm:${id}`;
 const clawbackSource = id => `contrib_clawback:${id}`;
-
-// Runs an XP step inside a savepoint: if it fails, only the XP is rolled
-// back and skipped (and logged), never the contribution or review it rides
-// along with. XP is a reward; losing one is better than losing the work.
-async function safely(client, label, fn) {
-  await client.query('SAVEPOINT contrib_xp');
-  try {
-    const result = await fn();
-    await client.query('RELEASE SAVEPOINT contrib_xp');
-    return result;
-  } catch (err) {
-    await client.query('ROLLBACK TO SAVEPOINT contrib_xp');
-    console.error(`Contribution XP (${label}) skipped:`, err);
-    return 0;
-  }
-}
 
 async function pay(client, userId, amount, source) {
   if (!amount) return 0;

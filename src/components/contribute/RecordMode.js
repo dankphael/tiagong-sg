@@ -112,7 +112,7 @@ export default function RecordMode({ onExit }) {
       )}
 
       <p className="flow-xp">
-        Each recording earns <strong>+{XP.now} XP</strong> now and <strong>+{XP.confirmed}</strong> when someone upvotes it. You can send up to 5 an hour.
+        Each recording earns <strong>+{XP.now} XP</strong> now and <strong>+{XP.confirmed}</strong> when someone upvotes it. Your first contribution each day keeps your streak going.
       </p>
     </section>
   );
