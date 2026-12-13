@@ -6,6 +6,14 @@ import { getAvatar } from "@/lib/avatar";
 import { sgToday, sgYesterday } from "@/lib/time";
 import { XP_REWARDS } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
+import { forgetDevice } from "@/lib/pushClient";
+
+// Fired when today's streak is kept for the first time (contribution or
+// daily challenge). AppInstall listens for it to offer reminders.
+export const STREAK_KEPT_EVENT = "tg:streak-kept";
+function announceStreakKept(streak) {
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(STREAK_KEPT_EVENT, { detail: { streak } }));
+}
 
 const AppContext = createContext(null);
 
@@ -289,6 +297,8 @@ export function AppProvider({ children }) {
   }
 
   function handleLogout() {
+    // This device stops getting the signed-out member's notifications.
+    forgetDevice(localStorage.getItem("auth_token"));
     localStorage.removeItem("auth_token");
     localStorage.removeItem(GUEST_KEY);
     setCurrentUser(null);
@@ -477,6 +487,7 @@ export function AppProvider({ children }) {
   function noteStreakDay(result) {
     if (!result || typeof result.streak !== "number") return;
     setStreak(result.streak);
+    if (result.extended) announceStreakKept(result.streak);
     if (result.lastDailyDate) {
       setLastDailyDate(result.lastDailyDate);
       setCurrentUser(prev => prev ? { ...prev, lastDailyDate: result.lastDailyDate } : prev);
@@ -487,6 +498,7 @@ export function AppProvider({ children }) {
     setDailyCompleted(true);
     const today = sgToday();
     const yesterday = sgYesterday();
+    if (lastDailyDate !== today) announceStreakKept(lastDailyDate === yesterday ? streak + 1 : 1);
     setStreak(prev => (lastDailyDate === yesterday ? prev + 1 : lastDailyDate === today ? prev : 1));
     setLastDailyDate(today);
     setCurrentUser(prev => prev ? { ...prev, lastDailyDate: today } : prev);

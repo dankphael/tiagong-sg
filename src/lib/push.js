@@ -1,0 +1,59 @@
+// Server side of push notifications. Needs three environment variables
+// (Vercel → Settings → Environment Variables):
+//   NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY  (a pair, from
+//     `npx web-push generate-vapid-keys`; never change once members subscribe)
+//   VAPID_SUBJECT  (optional; defaults to the site's URL)
+// Without the keys everything here quietly does nothing, so the site works
+// the same as before.
+import { setVapidDetails, sendNotification } from "web-push";
+import { query } from "@/lib/db";
+
+let configured = null;
+export function pushConfigured() {
+  if (configured !== null) return configured;
+  const pub = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+  const priv = process.env.VAPID_PRIVATE_KEY;
+  if (!pub || !priv) return (configured = false);
+  try {
+    setVapidDetails(process.env.VAPID_SUBJECT || process.env.NEXT_PUBLIC_SITE_URL || "https://tiagongsg.com", pub, priv);
+    configured = true;
+  } catch (err) {
+    console.error("Push keys are set but invalid:", err.message);
+    configured = false;
+  }
+  return configured;
+}
+
+// kind: "streak" | "message" — checked against the member's own switches.
+// payload: { title, body, url, tag }. Returns how many devices it reached.
+export async function sendToUser(userId, kind, payload, { ttl = 60 * 60 * 6, urgency = "normal" } = {}) {
+  if (!pushConfigured()) return 0;
+  const column = kind === "streak" ? "notify_streak" : "notify_messages";
+  const { rows } = await query(
+    `SELECT ps.id, ps.endpoint, ps.p256dh, ps.auth
+       FROM push_subscriptions ps JOIN users u ON u.id = ps.user_id
+      WHERE ps.user_id = $1 AND u.${column} AND NOT COALESCE(u.deactivated, false)`,
+    [userId]
+  );
+  let sent = 0;
+  const body = JSON.stringify(payload);
+  await Promise.all(rows.map(async row => {
+    try {
+      await sendNotification(
+        { endpoint: row.endpoint, keys: { p256dh: row.p256dh, auth: row.auth } },
+        body,
+        { TTL: ttl, urgency }
+      );
+      sent++;
+      await query(`UPDATE push_subscriptions SET last_success_at = now() WHERE id = $1`, [row.id]);
+    } catch (err) {
+      // 404/410: the device unsubscribed or the app was removed. Forget it.
+      if (err?.statusCode === 404 || err?.statusCode === 410) {
+        await query(`DELETE FROM push_subscriptions WHERE id = $1`, [row.id]).catch(() => {});
+      } else {
+        console.error("Push send failed", { status: err?.statusCode, message: err?.message });
+      }
+    }
+  }));
+  return sent;
+}

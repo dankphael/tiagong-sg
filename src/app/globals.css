@@ -1170,3 +1170,30 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   font-size: 15px; font-weight: 600; color: var(--color-primary); text-decoration: none;
 }
 .builders-board-link:hover { text-decoration: underline; }
+
+/* Install / reminder card (components/AppInstall.js). */
+.app-card {
+  position: fixed; z-index: 95; right: 20px; bottom: 20px; width: min(400px, calc(100vw - 24px));
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(27, 21, 17, 0.22); padding: 20px 20px 18px;
+  animation: app-card-in 0.25s ease-out;
+}
+@keyframes app-card-in { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .app-card { animation: none; } }
+.app-card-close {
+  position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: none; background: none;
+  color: var(--color-text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+}
+.app-card-head { display: flex; align-items: center; gap: 14px; padding-right: 36px; margin-bottom: 10px; }
+.app-card-head h2 { font-family: var(--font-serif); font-size: 19px; line-height: 1.25; margin: 0; color: var(--color-text); }
+.app-card-icon { flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; }
+.app-card-icon--bell { display: inline-flex; align-items: center; justify-content: center; background: #FEF3E2; color: #7A5718; }
+.app-card p { font-size: 16px; line-height: 1.55; color: var(--color-text-secondary); margin: 0 0 16px; }
+.app-card-steps { margin: 0 0 16px; padding-left: 22px; font-size: 16px; line-height: 1.6; color: var(--color-text-secondary); }
+.app-card-steps li { margin-bottom: 6px; }
+.app-card-steps svg { vertical-align: -3px; color: var(--color-primary); }
+.app-card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.app-card-actions > button { flex: 1 1 140px; min-height: 48px; font-size: 16px; justify-content: center; }
+@media (max-width: 768px) {
+  .app-card { left: 12px; right: 12px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); }
+}

@@ -1,6 +1,8 @@
 import { query } from '@/lib/db';
 import { requireAuth, requireActiveAuth } from '@/lib/auth';
 import { assertUnderLimit } from '@/lib/rateLimit';
+import { after } from 'next/server';
+import { sendToUser } from '@/lib/push';
 
 const VALID_TYPES = ['text', 'meetup_proposal'];
 
@@ -108,6 +110,27 @@ export async function POST(req) {
        RETURNING id, connection_id, sender_id, type, body, metadata, created_at, read_at`,
       [connectionId, decoded.userId, type, body || null, JSON.stringify(finalMetadata)]
     );
+
+    // Tell the other person, after the response has gone out. One
+    // notification per chat (tag), replaced as new messages arrive.
+    const recipientId = connection.requester_id === decoded.userId ? connection.receiver_id : connection.requester_id;
+    after(async () => {
+      try {
+        const { rows } = await query(`SELECT first_name FROM users WHERE id = $1`, [decoded.userId]);
+        const name = rows[0]?.first_name || 'Someone';
+        const text = type === 'meetup_proposal'
+          ? `${name} suggested meeting up${metadata?.place ? ` at ${String(metadata.place).slice(0, 60)}` : ''}.`
+          : (body || '').length > 120 ? `${body.slice(0, 117)}…` : (body || 'Sent you a message');
+        await sendToUser(recipientId, 'message', {
+          title: type === 'meetup_proposal' ? 'Meetup suggestion' : `Message from ${name}`,
+          body: text,
+          url: `/messages?view=chats&c=${connectionId}`,
+          tag: `chat-${connectionId}`,
+        }, { ttl: 60 * 60 * 24, urgency: 'high' });
+      } catch (err) {
+        console.error('Message alert failed:', err);
+      }
+    });
 
     return Response.json(result.rows[0], { status: 201 });
   } catch (err) {
