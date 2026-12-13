@@ -73,14 +73,14 @@ export default function AboutPage() {
             <div style={{ fontFamily: "var(--font-serif)", fontSize: 44, fontWeight: 700, color: "#A3271F", lineHeight: 1 }}>
               {s.value > 0 ? <CountUp value={s.value} active={aboutStatsVisible} /> : "—"}
             </div>
-            <div style={{ fontSize: 12, color: "#6E5B46", letterSpacing: 2, textTransform: "uppercase", marginTop: 8, fontWeight: 600 }}>{s.label}</div>
+            <div style={{ fontSize: 13, color: "#6E5B46", letterSpacing: 2, textTransform: "uppercase", marginTop: 8, fontWeight: 600 }}>{s.label}</div>
           </div>
         ))}
       </div>
 
       {/* 3. THE STORY */}
       <div style={{ marginBottom: 64 }}>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 12, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>The Story</h2>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>The Story</h2>
         {[
           {
             title: "A Heritage at Risk",
@@ -110,7 +110,7 @@ export default function AboutPage() {
 
       {/* 4. HOW IT WORKS */}
       <div style={{ marginBottom: 64 }}>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 12, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>How It Works</h2>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>How It Works</h2>
         <div className="about-steps-grid">
           {[
             { num: "1", color: "#A3271F", title: "Choose your dialect", desc: "Five Singapore dialects to explore — pick where your roots lie, or where curiosity leads.", target: "/learn" },
@@ -123,7 +123,7 @@ export default function AboutPage() {
               <div style={{ fontFamily: "var(--font-serif)", fontSize: 38, fontWeight: 700, color: s.color, lineHeight: 1, marginBottom: 12 }}>0{s.num}</div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: 20, fontWeight: 700, color: "#1B1511", marginBottom: 8 }}>{s.title}</div>
               <p style={{ color: "#5E4F3E", lineHeight: 1.6, fontSize: 14 }}>{s.desc}</p>
-              <div style={{ marginTop: 14, color: s.color, fontSize: 13, fontWeight: 600, letterSpacing: 0.5 }}>Go &rarr;</div>
+              <div style={{ marginTop: 14, color: s.color, fontSize: 14, fontWeight: 600, letterSpacing: 0.5 }}>Go &rarr;</div>
             </button>
           ))}
         </div>
@@ -131,7 +131,7 @@ export default function AboutPage() {
 
       {/* 5. FOUNDER NOTE */}
       <div style={{ background: "linear-gradient(135deg, #FDF6EE, #EFE6D6)", borderRadius: 16, padding: "32px 36px", marginBottom: 64, border: "1px solid #EDE0CC" }}>
-        <div style={{ fontFamily: "var(--font-serif)", fontSize: 12, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 16 }}>Founder Note</div>
+        <div style={{ fontFamily: "var(--font-serif)", fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 16 }}>Founder Note</div>
         <p style={{ color: "#3D2A18", fontSize: 16, lineHeight: 1.8, fontStyle: "italic", margin: 0 }}>
           Built by <strong style={{ fontStyle: "normal", color: "#1B1511" }}>Raphael</strong>, a Singaporean who spent much of his childhood in his grandparents&apos; Teochew-speaking household. Nostalgic for those days, he is building a platform where the social significance of culture and heritage can still shine in an increasingly monolingual Singapore.
         </p>
@@ -140,7 +140,7 @@ export default function AboutPage() {
       {/* 6. BECOME A DIALECT CURATOR */}
       <div style={{ background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 50%, #3D1F10 100%)", borderRadius: 20, padding: "40px 36px", marginBottom: 64, border: "1px solid #3D2A18" }}>
         <div style={{ textAlign: "center", marginBottom: 28 }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 14 }}>Join the Team</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 14 }}>Join the Team</div>
           <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 34, fontWeight: 700, color: "#F4EDE1", lineHeight: 1.2, marginBottom: 14 }}>
             Speak a dialect fluently?<br /><em style={{ color: "#E8D4A8" }}>Help validate our dictionary.</em>
           </h2>
@@ -160,7 +160,7 @@ export default function AboutPage() {
               <div style={{ fontFamily: "var(--font-serif)", fontSize: 17, fontWeight: 700, color: "#F4EDE1", marginBottom: 8 }}>
                 {d.name}<br />Custodian
               </div>
-              <div style={{ fontSize: 12, color: d.color, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase" }}>Apply &rarr;</div>
+              <div style={{ fontSize: 13, color: d.color, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase" }}>Apply &rarr;</div>
             </Link>
           ))}
         </div>
@@ -168,7 +168,7 @@ export default function AboutPage() {
 
       {/* 7. FAQ */}
       <div style={{ marginBottom: 64 }}>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 12, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>Frequently Asked</h2>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>Frequently Asked</h2>
         {[
           { q: "Is tiagongSG free?", a: "Yes, completely free. This is a non-commercial project for cultural preservation — no paywalls, no ads." },
           { q: "Why these five dialects?", a: "Hokkien, Cantonese, Teochew, Hakka, and Hainanese are the major Chinese dialect groups in Singapore by historical immigration. They shaped the kopitiam, the wet market, and the family table." },
@@ -201,7 +201,7 @@ export default function AboutPage() {
 
       {/* 8. ROADMAP */}
       <div style={{ marginBottom: 64 }}>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 12, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>What&apos;s Next</h2>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>What&apos;s Next</h2>
         <div style={{ background: "white", borderRadius: 16, padding: "28px 32px", border: "1px solid #EBE1CF", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
             {[
@@ -224,7 +224,7 @@ export default function AboutPage() {
 
       {/* 9. GET IN TOUCH */}
       <div style={{ marginBottom: 64 }}>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 12, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>Get In Touch</h2>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>Get In Touch</h2>
         <div style={{ background: "white", borderRadius: 16, padding: "28px 32px", border: "1px solid #EBE1CF", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}>
           <p style={{ color: "#5E4F3E", fontSize: 15, lineHeight: 1.7, marginBottom: 16 }}>
             Spotted a translation error? Flag it directly on the entry in the <Link href="/dictionary" style={{ color: "#A3271F", fontWeight: 700 }}>Dictionary</Link> — no email needed.
@@ -301,14 +301,14 @@ Best regards,
                       }).catch(() => {});
                     }
                   }}
-                  style={{ display: "inline-block", padding: "8px 14px", borderRadius: 999, background: isCopied ? "#A3271F" : "#FDF6EE", border: `1px solid ${isCopied ? "#A3271F" : "#EDE0CC"}`, color: isCopied ? "#F4EDE1" : "#5E4F3E", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "background 0.2s, color 0.2s, border-color 0.2s" }}
+                  style={{ display: "inline-block", padding: "8px 14px", borderRadius: 999, background: isCopied ? "#A3271F" : "#FDF6EE", border: `1px solid ${isCopied ? "#A3271F" : "#EDE0CC"}`, color: isCopied ? "#F4EDE1" : "#5E4F3E", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "background 0.2s, color 0.2s, border-color 0.2s" }}
                 >
                   {isCopied ? "Template copied!" : label}
                 </button>
               );
             })}
           </div>
-          <div style={{ marginTop: 12, color: "var(--color-text-muted)", fontSize: 12, fontStyle: "italic" }}>
+          <div style={{ marginTop: 12, color: "var(--color-text-muted)", fontSize: 13, fontStyle: "italic" }}>
             Tip: clicking a button copies the full email template to your clipboard. Fill in the bracketed fields and send to raphaeleeingwi@gmail.com
           </div>
         </div>

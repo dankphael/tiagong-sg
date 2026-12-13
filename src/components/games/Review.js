@@ -65,7 +65,7 @@ export default function Review({ dialect, dialectId, autoStart }) {
 
   return (
     <div>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#6E5B46" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 14, color: "#6E5B46" }}>
         <span>Card {pos + 1} of {queue.length}</span>
         <span style={{ color: dialect.color, fontWeight: 600 }}>{item.category.replace(/_/g, ' ')}</span>
       </div>
@@ -81,7 +81,7 @@ export default function Review({ dialect, dialectId, autoStart }) {
         </div>
         <div className={`card-inner ${flipped ? "flipped" : ""}`} style={{ height: "100%", width: "100%" }}>
           <div className="card-face" style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", borderRadius: 20 }}>
-            <div style={{ fontSize: 10, letterSpacing: 3, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", marginBottom: 14 }}>Tap to reveal meaning</div>
+            <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", marginBottom: 14 }}>Tap to reveal meaning</div>
             <div className="romanized" style={{ fontSize: "clamp(28px, 9vw, 44px)", fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>{card.phrase}</div>
             <div style={{ fontFamily: "var(--font-chinese)", fontSize: 26, color: "rgba(255,255,255,0.75)", marginTop: 8 }}>{card.chinese}</div>
             <span onClick={(e) => e.stopPropagation()} style={{ marginTop: 16 }}>

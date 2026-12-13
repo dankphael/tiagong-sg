@@ -141,7 +141,7 @@ export function Nav() {
             )}
           </div>
         ) : (
-          <Link href={`/signin?next=${encodeURIComponent(pathname)}`} className="btn-primary" style={{ padding: "8px 16px", fontSize: 14, textDecoration: "none" }}>
+          <Link href={`/signin?next=${encodeURIComponent(pathname)}`} className="btn-primary" style={{ padding: "0 16px", minHeight: 44, display: "inline-flex", alignItems: "center", fontSize: 15, textDecoration: "none" }}>
             Sign in
           </Link>
         )}

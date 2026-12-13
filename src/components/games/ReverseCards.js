@@ -74,7 +74,7 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
   return (
     <div>
       {/* Progress */}
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#6E5B46" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 14, color: "#6E5B46" }}>
         <span>Card {index + 1} of {cards.length}</span>
         <span style={{ color: dialect.color, fontWeight: 600 }}>{sessionKnownCount} known</span>
       </div>
@@ -86,7 +86,7 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
       <div style={{ display: "flex", gap: 8, marginBottom: 20, overflowX: "auto", paddingBottom: 4, width: "100%", minWidth: 0 }}>
         {categories.map(cat => (
           <button key={cat.id} className="tab-btn" onClick={() => { onSelectCategory(cat.id); restart(cat.id); }}
-            style={{ flex: "0 0 auto", padding: "8px 12px", borderRadius: 12, background: selectedCategory === cat.id ? dialect.color : "white", color: selectedCategory === cat.id ? "white" : "#1B1511", fontSize: 12, fontWeight: 600, border: `2px solid ${selectedCategory === cat.id ? dialect.color : "#E3D7C3"}`, whiteSpace: "nowrap" }}>
+            style={{ flex: "0 0 auto", padding: "8px 12px", borderRadius: 12, background: selectedCategory === cat.id ? dialect.color : "white", color: selectedCategory === cat.id ? "white" : "#1B1511", fontSize: 13, fontWeight: 600, border: `2px solid ${selectedCategory === cat.id ? dialect.color : "#E3D7C3"}`, whiteSpace: "nowrap" }}>
             {cat.icon} {cat.label}
           </button>
         ))}
@@ -100,20 +100,20 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={card} gameMode="reverse-cards" category={selectedCategory} />
         </div>
-        <div style={{ fontSize: 10, letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Tap to {flipped ? "see question" : "reveal answer"}</div>
+        <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Tap to {flipped ? "see question" : "reveal answer"}</div>
         {!flipped ? (
           <>
             <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 700, color: "white" }}>{card.english}</div>
             {card.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: 18, color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{card.chinese}</div>}
-            <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginTop: 16 }}>Tap to reveal {dialect.name} phrase</div>
+            <div style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", marginTop: 16 }}>Tap to reveal {dialect.name} phrase</div>
           </>
         ) : (
           <>
             <div className="romanized" style={{ fontSize: 36, fontWeight: 700, color: "white", padding: "0 24px" }}>{card.phrase}</div>
             <div style={{ fontFamily: "var(--font-chinese)", fontSize: 22, color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{card.chinese}</div>
-            {card.ipa && <div style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginTop: 8, fontStyle: "italic" }}>{card.ipa}</div>}
-            {card.pos && <span style={{ fontSize: 10, background: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.7)", padding: "2px 8px", borderRadius: 8, marginTop: 6, display: "inline-block" }}>{card.pos}</span>}
-            <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginTop: 10 }}>Tap to go back</div>
+            {card.ipa && <div style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", marginTop: 8, fontStyle: "italic" }}>{card.ipa}</div>}
+            {card.pos && <span style={{ fontSize: 13, background: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.7)", padding: "2px 8px", borderRadius: 8, marginTop: 6, display: "inline-block" }}>{card.pos}</span>}
+            <div style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", marginTop: 10 }}>Tap to go back</div>
             <span onClick={(e) => e.stopPropagation()} style={{ display: "inline-block", marginTop: 10 }}>
               <HearItButton wordId={cardWordId} dialect={dialectId} phrase={card.phrase} label="Hear pronunciation"
                 className="btn-tts" mutedColor="rgba(255,255,255,0.6)"

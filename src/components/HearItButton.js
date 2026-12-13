@@ -18,8 +18,8 @@ function topPronunciation(variants) {
   return clips.reduce((best, v) => ((v.score || 0) > (best.score || 0) ? v : best), clips[0]);
 }
 
-const DEFAULT_STYLE = { display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 13, fontWeight: 600 };
-const COMPACT_STYLE = { display: "inline-flex", alignItems: "center", gap: 5, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 12, fontWeight: 600 };
+const DEFAULT_STYLE = { display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 14, fontWeight: 600 };
+const COMPACT_STYLE = { display: "inline-flex", alignItems: "center", gap: 5, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 13, fontWeight: 600 };
 
 // "Hear it" button used across the dictionary and every learning game. Plays
 // the community's top-voted recording for `wordId` when one exists; falls
@@ -65,13 +65,13 @@ export default function HearItButton({ wordId, dialect, phrase, label = "Hear it
         {clip ? `${label} — ${clip.contributor_name || "a contributor"}` : label}
       </Trigger>
       {!clip && !hideDisclaimer && (
-        <span style={{ fontSize: 10, color: mutedColor, fontStyle: "italic" }}>
+        <span style={{ fontSize: 13, color: mutedColor, fontStyle: "italic" }}>
           Synthesised voice — no community recording yet
           {onRecord && (
             <>
               {" · "}
               <button type="button" onClick={onRecord}
-                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 10, color: "#A3271F", fontWeight: 600, textDecoration: "underline" }}>
+                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 13, color: "#A3271F", fontWeight: 600, textDecoration: "underline" }}>
                 Record the real thing
               </button>
             </>

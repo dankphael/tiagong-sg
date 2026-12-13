@@ -57,10 +57,10 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
     <div>
       {/* Header */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-        <div style={{ fontSize: 13, color: "#5E4F3E" }}>
+        <div style={{ fontSize: 14, color: "#5E4F3E" }}>
           <span style={{ fontWeight: 700, color: "#1B1511" }}>Question {sentenceIndex + 1}</span> of {exercises.length}
         </div>
-        <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: 20, padding: "4px 14px", fontSize: 13, fontWeight: 700, color: dialect.color }}>
+        <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: 20, padding: "4px 14px", fontSize: 14, fontWeight: 700, color: dialect.color }}>
           {score} / {exercises.length} ✓
         </div>
       </div>
@@ -75,7 +75,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={{ phrase: exercise.sentence, meaning: exercise.meaning, staticSource: exercise.staticSource, wordId: exercise.wordId }} gameMode="fill-in-blank" />
         </div>
-        <div style={{ fontSize: 10, letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Fill in the blank</div>
+        <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Fill in the blank</div>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: 36, fontWeight: 700, color: "white", lineHeight: 1.8, flexWrap: "wrap" }}>
           {parts.map((part, idx) => (
             <span key={idx}>
@@ -97,7 +97,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
           ))}
         </div>
         {showResult && (
-          <div style={{ marginTop: 14, fontSize: 13, color: "rgba(255,255,255,0.8)", fontStyle: "italic" }}>
+          <div style={{ marginTop: 14, fontSize: 14, color: "rgba(255,255,255,0.8)", fontStyle: "italic" }}>
             &quot;{exercise.meaning}&quot;
           </div>
         )}
@@ -120,7 +120,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
               {selectedAnswer === exercise.correctIndex ? "Correct!" : "Not quite."}
             </div>
             {selectedAnswer !== exercise.correctIndex && (
-              <div style={{ fontSize: 12, color: "#5E4F3E", marginTop: 2 }}>
+              <div style={{ fontSize: 13, color: "#5E4F3E", marginTop: 2 }}>
                 Answer: <strong>{exercise.options[exercise.correctIndex]}</strong>
               </div>
             )}

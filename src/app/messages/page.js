@@ -89,7 +89,7 @@ export default function MessagesPage({ searchParams }) {
         {conn.unreadCounts[c.id] > 0 && <span className="inbox-count">{conn.unreadCounts[c.id]}</span>}
       </Link>
       <button type="button" onClick={() => setRemoveConfirm({ id: c.id, name: c.connected_user_name })}
-        style={{ width: "100%", padding: 8, borderRadius: 8, background: "transparent", color: "#A3271F", border: "1px solid #A3271F40", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+        style={{ width: "100%", padding: 8, borderRadius: 8, background: "transparent", color: "#A3271F", border: "1px solid #A3271F40", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
         Remove connection
       </button>
     </div>
@@ -129,7 +129,7 @@ export default function MessagesPage({ searchParams }) {
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
           {conn.error && !removeConfirm && (
-            <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 10, padding: "12px 16px", fontSize: 13 }}>{conn.error}</div>
+            <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 10, padding: "12px 16px", fontSize: 14 }}>{conn.error}</div>
           )}
 
           {incoming.length > 0 && (
@@ -146,7 +146,7 @@ export default function MessagesPage({ searchParams }) {
                         <span className="person-tag">{ROLE_LABEL[r.role] || "Member"}</span>
                       </div>
                       {r.message && (
-                        <blockquote style={{ margin: "10px 0 0", fontSize: 13, color: "var(--color-text-muted)", fontStyle: "italic", background: "var(--color-surface-warm)", borderRadius: 8, padding: "8px 12px" }}>
+                        <blockquote style={{ margin: "10px 0 0", fontSize: 14, color: "var(--color-text-muted)", fontStyle: "italic", background: "var(--color-surface-warm)", borderRadius: 8, padding: "8px 12px" }}>
                           &ldquo;{r.message}&rdquo;
                         </blockquote>
                       )}
@@ -170,9 +170,9 @@ export default function MessagesPage({ searchParams }) {
                     <div style={{ flex: 1, minWidth: 200 }}>
                       <div style={{ fontWeight: 700, fontSize: 16, color: "var(--color-text)" }}>{c.connected_user_name}</div>
                       <div className="person-tags" style={{ margin: "6px 0 0" }}><DialectTag name={c.connected_user_dialect} /></div>
-                      {c.message && <div style={{ marginTop: 8, fontSize: 13, color: "var(--color-text-muted)", fontStyle: "italic" }}>&ldquo;{c.message}&rdquo;</div>}
+                      {c.message && <div style={{ marginTop: 8, fontSize: 14, color: "var(--color-text-muted)", fontStyle: "italic" }}>&ldquo;{c.message}&rdquo;</div>}
                     </div>
-                    <div style={{ fontSize: 13, color: "#7A5718", fontWeight: 600 }}>Waiting for a reply</div>
+                    <div style={{ fontSize: 14, color: "#7A5718", fontWeight: 600 }}>Waiting for a reply</div>
                   </div>
                 ))}
               </div>
@@ -190,7 +190,7 @@ export default function MessagesPage({ searchParams }) {
             <section aria-labelledby="others-title">
               <h2 id="others-title" className="people-group-title" style={{ color: "var(--color-text-muted)" }}>Other connections ({others.length})</h2>
               {currentUser.role !== "none" && (
-                <p style={{ fontSize: 13, color: "var(--color-text-muted)", margin: "0 0 14px" }}>
+                <p style={{ fontSize: 14, color: "var(--color-text-muted)", margin: "0 0 14px" }}>
                   You and these members are both learners or both Sin Sehs, so these aren&apos;t mentorships. You can still chat.
                 </p>
               )}
@@ -210,7 +210,7 @@ export default function MessagesPage({ searchParams }) {
               This disconnects you from <strong>{removeConfirm.name}</strong> and permanently deletes your chat history with them. You can send a new request later, but the old conversation can&apos;t be recovered.
             </p>
             {conn.error && (
-              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: 13, marginBottom: 16 }}>{conn.error}</div>
+              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: 14, marginBottom: 16 }}>{conn.error}</div>
             )}
             <div style={{ display: "flex", gap: 12 }}>
               <button type="button" className="btn-secondary" style={{ flex: 1 }} onClick={closeRemove}>Cancel</button>

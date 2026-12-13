@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { AppProvider } from "@/components/AppProvider";
 import { Nav } from "@/components/Nav";
+import MobileTabBar from "@/components/MobileTabBar";
 import { Footer } from "@/components/Footer";
 import { XpToastHost } from "@/components/XpToast";
 
@@ -52,6 +53,9 @@ const notoSerifSC = Noto_Serif_SC({
 export const viewport = {
   width: "device-width",
   initialScale: 1,
+  // Lets the phone bottom bar (MobileTabBar) sit above the iPhone home
+  // indicator via env(safe-area-inset-bottom). Pinch-zoom stays allowed.
+  viewportFit: "cover",
 };
 
 export const metadata = {
@@ -89,6 +93,7 @@ export default function RootLayout({ children }) {
           <Nav />
           {children}
           <Footer />
+          <MobileTabBar />
           <XpToastHost />
         </AppProvider>
       </body>

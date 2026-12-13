@@ -92,50 +92,50 @@ function SignInContent() {
 
           <div className="form-grid-2" style={{ display: "grid", gap: 12, marginBottom: 16 }}>
             <div>
-              <label htmlFor="signin-first-name" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>First name</label>
+              <label htmlFor="signin-first-name" style={{ display: "block", fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>First name</label>
               <input id="signin-first-name" className="input" type="text" value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))} placeholder="First name" />
-              {fieldErrors.firstName && <div style={{ fontSize: 12, color: "#A3271F", marginTop: 4 }}>{fieldErrors.firstName}</div>}
+              {fieldErrors.firstName && <div style={{ fontSize: 13, color: "#A3271F", marginTop: 4 }}>{fieldErrors.firstName}</div>}
             </div>
             <div>
-              <label htmlFor="signin-last-name" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Last name</label>
+              <label htmlFor="signin-last-name" style={{ display: "block", fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Last name</label>
               <input id="signin-last-name" className="input" type="text" value={form.lastName} onChange={e => setForm(f => ({ ...f, lastName: e.target.value }))} placeholder="Last name" />
             </div>
           </div>
 
           <div style={{ marginBottom: 16 }}>
-            <div id="signin-dialect-label" style={{ fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Which dialect are you learning?</div>
+            <div id="signin-dialect-label" style={{ fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Which dialect are you learning?</div>
             <div role="group" aria-labelledby="signin-dialect-label" className="pill-toggle" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {dialects.map(d => (
                 <button key={d.id} type="button" onClick={() => setForm(f => ({ ...f, languageInterest: d.name }))}
                   className={form.languageInterest === d.name ? "active" : ""}
-                  style={{ padding: "8px 14px", borderRadius: 20, border: "2px solid " + (form.languageInterest === d.name ? d.color : "#E3D7C3"), background: form.languageInterest === d.name ? `${d.color}18` : "white", color: form.languageInterest === d.name ? d.color : "#5E4F3E", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                  style={{ padding: "8px 14px", borderRadius: 20, border: "2px solid " + (form.languageInterest === d.name ? d.color : "#E3D7C3"), background: form.languageInterest === d.name ? `${d.color}18` : "white", color: form.languageInterest === d.name ? d.color : "#5E4F3E", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                   <DialectSeal dialect={d} size={20} /> {d.name}
                 </button>
               ))}
             </div>
-            {fieldErrors.languageInterest && <div style={{ fontSize: 12, color: "#A3271F", marginTop: 6 }}>{fieldErrors.languageInterest}</div>}
+            {fieldErrors.languageInterest && <div style={{ fontSize: 13, color: "#A3271F", marginTop: 6 }}>{fieldErrors.languageInterest}</div>}
           </div>
 
           <div style={{ marginBottom: 16 }}>
-            <div id="signin-gender-label" style={{ fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Gender</div>
+            <div id="signin-gender-label" style={{ fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Gender</div>
             <div role="group" aria-labelledby="signin-gender-label" style={{ display: "flex", gap: 12 }}>
               {[["male", Mars, "Male"], ["female", Venus, "Female"]].map(([val, Icon, label]) => (
                 <button key={val} type="button" onClick={() => setForm(f => ({ ...f, gender: val }))}
                   style={{ flex: 1, padding: "14px 12px", borderRadius: 12, border: "2px solid " + (form.gender === val ? "#A3271F" : "#E3D7C3"), background: form.gender === val ? "#F8E9E4" : "white", cursor: "pointer", fontFamily: "inherit", textAlign: "center" }}>
                   <div style={{ fontSize: 22, marginBottom: 4, display: "flex", justifyContent: "center" }}><Icon size={20} /></div>
-                  <div style={{ fontWeight: 700, fontSize: 13, color: form.gender === val ? "#A3271F" : "#1B1511" }}>{label}</div>
+                  <div style={{ fontWeight: 700, fontSize: 14, color: form.gender === val ? "#A3271F" : "#1B1511" }}>{label}</div>
                 </button>
               ))}
             </div>
-            {fieldErrors.gender && <div style={{ fontSize: 12, color: "#A3271F", marginTop: 6 }}>{fieldErrors.gender}</div>}
+            {fieldErrors.gender && <div style={{ fontSize: 13, color: "#A3271F", marginTop: 6 }}>{fieldErrors.gender}</div>}
           </div>
 
           <div style={{ marginBottom: 24 }}>
-            <div id="signin-role-label" style={{ fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>I want to join as a</div>
+            <div id="signin-role-label" style={{ fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>I want to join as a</div>
             <div role="group" aria-labelledby="signin-role-label" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
               {[["mentee", "Learner"], ["mentor", "Sin Seh"], ["both", "Both"]].map(([val, label]) => (
                 <button key={val} type="button" onClick={() => setForm(f => ({ ...f, role: val }))}
-                  style={{ flex: 1, minWidth: 90, padding: "10px 12px", borderRadius: 10, border: "2px solid " + (form.role === val ? "#A3271F" : "#E3D7C3"), background: form.role === val ? "#F8E9E4" : "white", color: form.role === val ? "#A3271F" : "#5E4F3E", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                  style={{ flex: 1, minWidth: 90, padding: "10px 12px", borderRadius: 10, border: "2px solid " + (form.role === val ? "#A3271F" : "#E3D7C3"), background: form.role === val ? "#F8E9E4" : "white", color: form.role === val ? "#A3271F" : "#5E4F3E", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                   {label}
                 </button>
               ))}
@@ -147,7 +147,7 @@ function SignInContent() {
           </button>
 
           {authError && (
-            <div style={{ marginTop: 16, padding: 12, background: "#F8E9E4", border: "1px solid #A3271F", borderRadius: 10, color: "#A3271F", fontSize: 13 }}>
+            <div style={{ marginTop: 16, padding: 12, background: "#F8E9E4", border: "1px solid #A3271F", borderRadius: 10, color: "#A3271F", fontSize: 14 }}>
               {authError}
             </div>
           )}
@@ -169,7 +169,7 @@ function SignInContent() {
 
         <div style={{ textAlign: "left", marginBottom: 28, display: "flex", flexDirection: "column", gap: 10 }}>
           {BENEFITS.map(({ icon: Icon, text }, i) => (
-            <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13, color: "#5E4F3E" }}>
+            <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 14, color: "#5E4F3E" }}>
               <Icon size={16} color="#A3271F" style={{ flexShrink: 0 }} /> {text}
             </div>
           ))}
@@ -184,13 +184,13 @@ function SignInContent() {
             />
           </div>
         ) : (
-          <div style={{ padding: 12, background: "#F5F0EA", borderRadius: 10, color: "#5E4F3E", fontSize: 13 }}>
+          <div style={{ padding: 12, background: "#F5F0EA", borderRadius: 10, color: "#5E4F3E", fontSize: 14 }}>
             Sign-in is temporarily unavailable — please check back soon.
           </div>
         )}
 
         {authError && (
-          <div style={{ marginTop: 16, padding: 12, background: "#F8E9E4", border: "1px solid #A3271F", borderRadius: 10, color: "#A3271F", fontSize: 13 }}>
+          <div style={{ marginTop: 16, padding: 12, background: "#F8E9E4", border: "1px solid #A3271F", borderRadius: 10, color: "#A3271F", fontSize: 14 }}>
             {authError}
           </div>
         )}

@@ -54,14 +54,14 @@ export default function SinglishPage() {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginBottom: 28 }}>
             {disCategories.map(c => (
               <button key={c} className="tab-btn" onClick={() => { setDisFilter(c); setDisCard(0); setDisFlipped(false); }}
-                style={{ padding: "6px 14px", borderRadius: 20, background: disFilter === c ? "#A3271F" : "white", color: disFilter === c ? "white" : "#5E4F3E", fontSize: 12, border: "1px solid " + (disFilter === c ? "#A3271F" : "#E3D7C3"), fontWeight: disFilter === c ? 600 : 400 }}>
+                style={{ padding: "6px 14px", borderRadius: 20, background: disFilter === c ? "#A3271F" : "white", color: disFilter === c ? "white" : "#5E4F3E", fontSize: 13, border: "1px solid " + (disFilter === c ? "#A3271F" : "#E3D7C3"), fontWeight: disFilter === c ? 600 : 400 }}>
                 {c}
               </button>
             ))}
           </div>
 
           {/* Progress */}
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10, fontSize: 13, color: "#6E5B46" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10, fontSize: 14, color: "#6E5B46" }}>
             <span>{disFilter !== "All" ? disFilter : "All Categories"}</span>
             <span style={{ color: "#A3271F" }}>{disCard + 1} / {filtered.length}</span>
           </div>
@@ -76,20 +76,20 @@ export default function SinglishPage() {
             <div className={"card-inner" + (disFlipped ? " flipped" : "")} style={{ height: "100%", width: "100%" }}>
               {/* Front */}
               <div className="card-face" style={{ background: "linear-gradient(135deg, #1B1511 0%, #3D1F10 100%)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 32, textAlign: "center" }}>
-                <div style={{ fontSize: 11, letterSpacing: 3, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", marginBottom: 20 }}>Tap to reveal meaning</div>
+                <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", marginBottom: 20 }}>Tap to reveal meaning</div>
                 <div className="romanized" style={{ fontSize: 52, fontWeight: 700, color: "#F4EDE1", lineHeight: 1.1, marginBottom: 10 }}>{cardPhrase.phrase}</div>
                 <div style={{ fontFamily: "var(--font-chinese)", fontSize: 22, color: "rgba(245,230,200,0.6)", marginBottom: 16 }}>{cardPhrase.chinese}</div>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
-                  <span style={{ fontSize: 12, background: cardPhrase.dialectColor + "40", color: cardPhrase.dialectColor, padding: "4px 12px", borderRadius: 12, fontWeight: 600 }}>{cardPhrase.dialect}</span>
-                  <span style={{ fontSize: 12, background: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.5)", padding: "4px 12px", borderRadius: 12 }}>{cardPhrase.category}</span>
+                  <span style={{ fontSize: 13, background: cardPhrase.dialectColor + "40", color: cardPhrase.dialectColor, padding: "4px 12px", borderRadius: 12, fontWeight: 600 }}>{cardPhrase.dialect}</span>
+                  <span style={{ fontSize: 13, background: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.5)", padding: "4px 12px", borderRadius: 12 }}>{cardPhrase.category}</span>
                 </div>
               </div>
               {/* Back */}
               <div className="card-face card-back" style={{ background: "#F4EDE1", border: "3px solid #A3271F", padding: 28, display: "flex", flexDirection: "column", justifyContent: "center", overflowY: "auto" }}>
-                <div style={{ fontSize: 11, letterSpacing: 3, color: "#A3271F", textTransform: "uppercase", marginBottom: 12 }}>Meaning</div>
+                <div style={{ fontSize: 13, letterSpacing: 3, color: "#A3271F", textTransform: "uppercase", marginBottom: 12 }}>Meaning</div>
                 <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, fontWeight: 700, color: "#1B1511", marginBottom: 14, lineHeight: 1.4 }}>{cardPhrase.meaning}</div>
-                <div style={{ fontSize: 13, color: "#5E4F3E", lineHeight: 1.7, marginBottom: 14 }}>{cardPhrase.fullExplanation}</div>
-                <div style={{ fontSize: 12, color: "#A3271F", fontStyle: "italic", fontWeight: 600 }}>&quot;{cardPhrase.examples[0]}&quot;</div>
+                <div style={{ fontSize: 14, color: "#5E4F3E", lineHeight: 1.7, marginBottom: 14 }}>{cardPhrase.fullExplanation}</div>
+                <div style={{ fontSize: 13, color: "#A3271F", fontStyle: "italic", fontWeight: 600 }}>&quot;{cardPhrase.examples[0]}&quot;</div>
               </div>
             </div>
           </button>
@@ -101,7 +101,7 @@ export default function SinglishPage() {
               <ArrowLeft size={15} /> Prev
             </button>
             <button className="btn-hover" onClick={() => setDisExpanded(disExpanded === cardPhrase.id ? null : cardPhrase.id)}
-              style={{ padding: "13px 20px", background: "#EBE1CF", border: "2px solid #E3D7C3", borderRadius: 12, fontSize: 13, cursor: "pointer", color: "#5E4F3E", fontFamily: "inherit", whiteSpace: "nowrap" }}>
+              style={{ padding: "13px 20px", background: "#EBE1CF", border: "2px solid #E3D7C3", borderRadius: 12, fontSize: 14, cursor: "pointer", color: "#5E4F3E", fontFamily: "inherit", whiteSpace: "nowrap" }}>
               {disExpanded === cardPhrase.id ? <><ChevronUp size={14} /> Less</> : <><ChevronDown size={14} /> Full Details</>}
             </button>
             <button className="btn-hover" onClick={() => { setDisFlipped(false); setTimeout(() => setDisCard(Math.min(filtered.length - 1, disCard + 1)), 150); }} disabled={disCard >= filtered.length - 1}
@@ -114,20 +114,20 @@ export default function SinglishPage() {
           {disExpanded === cardPhrase.id && (
             <div style={{ background: "white", borderRadius: 20, padding: 28, boxShadow: "0 4px 20px rgba(0,0,0,0.07)", border: "1px solid #EBE1CF", marginBottom: 24 }} className="fade-up">
               <div style={{ display: "flex", gap: 12, marginBottom: 16, flexWrap: "wrap" }}>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, background: cardPhrase.dialectColor + "18", color: cardPhrase.dialectColor, padding: "5px 14px", borderRadius: 20, fontWeight: 700 }}><Mic size={13} /> {cardPhrase.dialect}</span>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, background: "#EBE1CF", color: "#5E4F3E", padding: "5px 14px", borderRadius: 20 }}><FolderOpen size={13} /> {cardPhrase.category}</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, background: cardPhrase.dialectColor + "18", color: cardPhrase.dialectColor, padding: "5px 14px", borderRadius: 20, fontWeight: 700 }}><Mic size={13} /> {cardPhrase.dialect}</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, background: "#EBE1CF", color: "#5E4F3E", padding: "5px 14px", borderRadius: 20 }}><FolderOpen size={13} /> {cardPhrase.category}</span>
               </div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: 26, fontWeight: 700, color: "#1B1511", marginBottom: 8 }}>{cardPhrase.phrase} <span style={{ fontFamily: "var(--font-chinese)", fontSize: 18, color: "var(--color-text-muted)" }}>{cardPhrase.chinese}</span></div>
               <div style={{ fontSize: 15, color: "#A3271F", fontWeight: 600, marginBottom: 12 }}>{cardPhrase.meaning}</div>
               <div style={{ fontSize: 14, color: "#5E4F3E", lineHeight: 1.8, marginBottom: 20 }}>{cardPhrase.fullExplanation}</div>
-              <div style={{ fontSize: 13, color: "#6E5B46", fontWeight: 700, marginBottom: 10, textTransform: "uppercase", letterSpacing: 1 }}>Examples in use:</div>
+              <div style={{ fontSize: 14, color: "#6E5B46", fontWeight: 700, marginBottom: 10, textTransform: "uppercase", letterSpacing: 1 }}>Examples in use:</div>
               {cardPhrase.examples.map((ex, i) => (
                 <div key={i} style={{ background: "#F4EDE1", borderRadius: 10, padding: "12px 16px", marginBottom: 8, fontSize: 14, color: "#1B1511", fontStyle: "italic", borderLeft: "3px solid #A3271F" }}>
                   &quot;{ex}&quot;
                 </div>
               ))}
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 16 }}>
-                {cardPhrase.tags.map(t => <span key={t} style={{ fontSize: 11, background: "#F5F0EA", color: "var(--color-text-muted)", padding: "4px 10px", borderRadius: 8 }}>#{t}</span>)}
+                {cardPhrase.tags.map(t => <span key={t} style={{ fontSize: 13, background: "#F5F0EA", color: "var(--color-text-muted)", padding: "4px 10px", borderRadius: 8 }}>#{t}</span>)}
               </div>
             </div>
           )}
@@ -153,14 +153,14 @@ export default function SinglishPage() {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginBottom: 28 }}>
             {disCategories.map(c => (
               <button key={c} className="tab-btn" onClick={() => { setDisFilter(c); setDisExpanded(null); }}
-                style={{ padding: "6px 14px", borderRadius: 20, background: disFilter === c ? "#A3271F" : "white", color: disFilter === c ? "white" : "#5E4F3E", fontSize: 12, border: "1px solid " + (disFilter === c ? "#A3271F" : "#E3D7C3"), fontWeight: disFilter === c ? 600 : 400 }}>
+                style={{ padding: "6px 14px", borderRadius: 20, background: disFilter === c ? "#A3271F" : "white", color: disFilter === c ? "white" : "#5E4F3E", fontSize: 13, border: "1px solid " + (disFilter === c ? "#A3271F" : "#E3D7C3"), fontWeight: disFilter === c ? 600 : 400 }}>
                 {c}
               </button>
             ))}
           </div>
 
           {/* Results count */}
-          <div style={{ textAlign: "center", fontSize: 13, color: "#6E5B46", marginBottom: 24 }}>
+          <div style={{ textAlign: "center", fontSize: 14, color: "#6E5B46", marginBottom: 24 }}>
             {filtered.length === singlishPhrases.length ? `Showing all ${singlishPhrases.length} Singlish dialect phrases` : `Found ${filtered.length} phrase${filtered.length !== 1 ? "s" : ""}${disSearch ? " for \"" + disSearch + "\"" : ""}`}
           </div>
 
@@ -179,28 +179,28 @@ export default function SinglishPage() {
                       <div className="romanized" style={{ fontSize: 26, fontWeight: 700, color: "#1B1511", lineHeight: 1 }}>{p.phrase}</div>
                       <div style={{ fontFamily: "var(--font-chinese)", fontSize: 14, color: "var(--color-text-muted)", marginTop: 2 }}>{p.chinese}</div>
                     </div>
-                    <span style={{ fontSize: 11, background: p.dialectColor + "18", color: p.dialectColor, padding: "4px 10px", borderRadius: 10, fontWeight: 700, whiteSpace: "nowrap", marginLeft: 8 }}>{p.dialect}</span>
+                    <span style={{ fontSize: 13, background: p.dialectColor + "18", color: p.dialectColor, padding: "4px 10px", borderRadius: 10, fontWeight: 700, whiteSpace: "nowrap", marginLeft: 8 }}>{p.dialect}</span>
                   </div>
                   <div style={{ fontSize: 14, color: "#A3271F", fontWeight: 600, marginBottom: 8 }}>{p.meaning}</div>
                   {disExpanded !== p.id && (
-                    <div style={{ fontSize: 13, color: "#6E5B46", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{p.fullExplanation}</div>
+                    <div style={{ fontSize: 14, color: "#6E5B46", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{p.fullExplanation}</div>
                   )}
                   {disExpanded === p.id && (
                     <div className="fade-up">
-                      <div style={{ fontSize: 13, color: "#5E4F3E", lineHeight: 1.7, marginBottom: 16 }}>{p.fullExplanation}</div>
-                      <div style={{ fontSize: 12, color: "#6E5B46", fontWeight: 700, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>Examples:</div>
+                      <div style={{ fontSize: 14, color: "#5E4F3E", lineHeight: 1.7, marginBottom: 16 }}>{p.fullExplanation}</div>
+                      <div style={{ fontSize: 13, color: "#6E5B46", fontWeight: 700, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>Examples:</div>
                       {p.examples.map((ex, i) => (
-                        <div key={i} style={{ background: "#F4EDE1", borderRadius: 8, padding: "10px 14px", marginBottom: 6, fontSize: 13, color: "#1B1511", fontStyle: "italic", borderLeft: "3px solid " + p.dialectColor }}>
+                        <div key={i} style={{ background: "#F4EDE1", borderRadius: 8, padding: "10px 14px", marginBottom: 6, fontSize: 14, color: "#1B1511", fontStyle: "italic", borderLeft: "3px solid " + p.dialectColor }}>
                           &quot;{ex}&quot;
                         </div>
                       ))}
                       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 12 }}>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11, background: "#EBE1CF", color: "#6E5B46", padding: "3px 10px", borderRadius: 8 }}><FolderOpen size={11} /> {p.category}</span>
-                        {p.tags.map(t => <span key={t} style={{ fontSize: 11, background: "#F5F0EA", color: "var(--color-text-muted)", padding: "3px 8px", borderRadius: 8 }}>#{t}</span>)}
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 13, background: "#EBE1CF", color: "#6E5B46", padding: "3px 10px", borderRadius: 8 }}><FolderOpen size={11} /> {p.category}</span>
+                        {p.tags.map(t => <span key={t} style={{ fontSize: 13, background: "#F5F0EA", color: "var(--color-text-muted)", padding: "3px 8px", borderRadius: 8 }}>#{t}</span>)}
                       </div>
                     </div>
                   )}
-                  <div style={{ marginTop: 12, fontSize: 12, color: "var(--color-text-faint)", textAlign: "right", display: "inline-flex", alignItems: "center", gap: 4, justifyContent: "flex-end" }}>{disExpanded === p.id ? <><ChevronUp size={12} /> Collapse</> : <><ChevronDown size={12} /> Expand</>}</div>
+                  <div style={{ marginTop: 12, fontSize: 13, color: "var(--color-text-faint)", textAlign: "right", display: "inline-flex", alignItems: "center", gap: 4, justifyContent: "flex-end" }}>{disExpanded === p.id ? <><ChevronUp size={12} /> Collapse</> : <><ChevronDown size={12} /> Expand</>}</div>
                 </button>
               ))}
             </div>

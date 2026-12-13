@@ -242,16 +242,16 @@ export default function PeoplePage({ searchParams }) {
                 <div className="person-meta">{[ROLE_LABEL[requestTo.role], requestTo.languageInterest].filter(Boolean).join(" · ")}</div>
               </div>
             </div>
-            <label htmlFor="request-message" style={{ display: "block", fontSize: 13, color: "var(--color-text-muted)", fontWeight: 600, marginBottom: 8 }}>
+            <label htmlFor="request-message" style={{ display: "block", fontSize: 14, color: "var(--color-text-muted)", fontWeight: 600, marginBottom: 8 }}>
               Say hello (optional)
             </label>
             <textarea id="request-message" value={requestMessage} onChange={e => setRequestMessage(e.target.value)} maxLength={500} rows={4}
               placeholder={isSinSeh(requestTo) ? "A little about you, and what you'd like to learn" : "Why you'd like to connect"}
               className="input" style={{ width: "100%", resize: "vertical", marginBottom: 16 }} />
             {conn.error && (
-              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: 13, marginBottom: 16 }}>{conn.error}</div>
+              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: 14, marginBottom: 16 }}>{conn.error}</div>
             )}
-            <p style={{ fontSize: 12, color: "var(--color-text-faint)", margin: "0 0 16px" }}>
+            <p style={{ fontSize: 13, color: "var(--color-text-faint)", margin: "0 0 16px" }}>
               Once they accept, a private chat opens in your Messages.
             </p>
             <div style={{ display: "flex", gap: 12 }}>

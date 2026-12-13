@@ -41,12 +41,12 @@ export default function DialectSwitcher({ dialect }) {
               <SealChip dialect={d} size="sm" />
               <div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "var(--color-text)" }}>{d.name}</div>
-                <div style={{ fontSize: 12, color: d.color, fontFamily: "var(--font-chinese)" }}>{d.chinese}</div>
+                <div style={{ fontSize: 13, color: d.color, fontFamily: "var(--font-chinese)" }}>{d.chinese}</div>
               </div>
             </button>
           ))}
           <button onClick={() => { setOpen(false); router.push('/learn'); }}
-            style={{ display: "block", width: "100%", padding: "10px 14px", background: "var(--color-surface)", border: "none", cursor: "pointer", fontFamily: "inherit", textAlign: "left", fontSize: 13, color: "var(--color-text-secondary)", fontWeight: 600 }}>
+            style={{ display: "block", width: "100%", padding: "10px 14px", background: "var(--color-surface)", border: "none", cursor: "pointer", fontFamily: "inherit", textAlign: "left", fontSize: 14, color: "var(--color-text-secondary)", fontWeight: 600 }}>
             All dialects →
           </button>
         </div>
