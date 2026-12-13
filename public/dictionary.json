@@ -68825,12 +68825,1632 @@
         "variety": null,
         "origin": "english"
       }
+    },
+    {
+      "id": "06037bca-ca09-432d-945a-a3897e84723a",
+      "headword": {
+        "traditional": "桌",
+        "simplified": null,
+        "romanized": "doh4",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "table; desk",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Ua2 ai3 bhoi2 doh4.",
+              "text_source_chars": "我愛買桌",
+              "text_target_lang": "I want to buy a table.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Teochew also calls a table 床 ceng5 (飯床 bung7 ceng5 'dining table'); doh4 is the general word for table/desk."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "doh4",
+          "ipa": "toʔ˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Batch theme: household objects (theme slot was left blank). Conventions: Guangdong Peng'im (Swatow-based), tone numbers 1-8; IPA gives citation tones before sandhi: 1=33, 2=52, 3=213, 4=2 (checked), 5=55, 6=35, 7=11, 8=4 (checked). Peng'im b/d/g = [p t k], p/t/k = [pʰ tʰ kʰ], bh/gh = [b g], z/c = [ts tsʰ], e = [ɯ], ê = [e]; -n marks nasal vowels. Examples use ua2 我 'I', le2 汝 'you', u6 有 / bho5 無 'have / not have', ai3 愛 'want', bhoi2 買 'buy', soi2 洗 'wash', kui1 開 'open', bang3 放 'put', keh4 乞 'give'. Reviewer: check doh4 vs ceng5 for the dining table.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "e119e28f-a90f-4154-8bb6-60ee2e0afc9f",
+      "headword": {
+        "traditional": "椅",
+        "simplified": null,
+        "romanized": "in2",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "chair",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Le2 u6 in2 bho5?",
+              "text_source_chars": "汝有椅無",
+              "text_target_lang": "Do you have a chair?",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "in2",
+          "ipa": "ĩ˥˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Vowel is nasalised [ĩ], not [in]. Hokkien says í-á; the Teochew word is in2 — do not mix the two.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "0bbe00d9-53db-4ec9-b3ba-1ddc7018b74d",
+      "headword": {
+        "traditional": "箸",
+        "simplified": null,
+        "romanized": "de7",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "chopsticks",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Ua2 ai3 de7.",
+              "text_source_chars": "我愛箸",
+              "text_target_lang": "I'd like chopsticks.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Chaozhou and Shantou de7; Chaoyang, Puning and Huilai speakers say du7 — both accents are found in Singapore."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "de7",
+          "ipa": "tɯ˩˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Not Mandarin 筷子. Reviewer: confirm de7 vs du7 in your family, and the classifier for 'a pair of chopsticks' (雙).",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": "Chaozhou/Shantou de7",
+        "origin": "native"
+      }
+    },
+    {
+      "id": "7a8c96fe-e7bd-4078-bf62-31dd147a671f",
+      "headword": {
+        "traditional": "湯匙",
+        "simplified": null,
+        "romanized": "teng1 si5",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "spoon",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Bho5 teng1 si5.",
+              "text_source_chars": "無湯匙",
+              "text_target_lang": "There's no spoon.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "teng1 si5",
+          "ipa": "tʰeŋ˧˧ si˥˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'soup + spoon'.",
+      "tags": [
+        "household"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Chaoshan dictionaries give 湯匙 as the local word for spoon; 匙 si5 is also the second syllable of 鎖匙 'key'.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "6125d8af-c0c5-42a7-b2d3-67759e780870",
+      "headword": {
+        "traditional": "杯",
+        "simplified": null,
+        "romanized": "buê1",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "cup",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Ua2 ai3 zek8 buê1 zui2.",
+              "text_source_chars": "我愛一杯水",
+              "text_target_lang": "I want a cup of water.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "buê1",
+          "ipa": "pue˧˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Dictionary already has 'Glass'; Teochew buê1 covers cup, glass and mug, so reviewer should decide whether to merge. Also works as a measure word (一杯水).",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "f425165f-ed73-4529-b62c-eb7c961cd3f1",
+      "headword": {
+        "traditional": "樽",
+        "simplified": null,
+        "romanized": "zung1",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "bottle",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Zung1 u6 zui2.",
+              "text_source_chars": "樽有水",
+              "text_target_lang": "There's water in the bottle.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "zung1",
+          "ipa": "tsuŋ˧˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Teochew uses 樽 where Mandarin uses 瓶 (酒樽 'wine bottle', 豉油樽 'soy sauce bottle'). Reviewer: check how often younger Singaporeans just say 'bottle'.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "44e0545d-4646-4756-a711-983c66b83079",
+      "headword": {
+        "traditional": "刀",
+        "simplified": null,
+        "romanized": "do1",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "knife",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Do1 bang3 ho2.",
+              "text_source_chars": "刀放好",
+              "text_target_lang": "Put the knife away properly.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "do1",
+          "ipa": "to˧˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "b7bbeaf6-6c54-4a67-bd1f-65836e251ab7",
+      "headword": {
+        "traditional": "鼎",
+        "simplified": null,
+        "romanized": "dian2",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "wok",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Ua2 soi2 dian2.",
+              "text_source_chars": "我洗鼎",
+              "text_target_lang": "I'll wash the wok.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Teochew calls a wok 鼎 dian2 (Mandarin 鍋/鑊); a small wok is 鼎仔."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "dian2",
+          "ipa": "tĩã˥˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Nasalised [ĩã]. Same word as Hokkien tiáⁿ. Reviewer: confirm the diminutive 鼎仔 and its tone in Singapore.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "9a899187-bd2d-4a6a-ad6f-f6dd6897572c",
+      "headword": {
+        "traditional": "桶",
+        "simplified": null,
+        "romanized": "tang2",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "bucket",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Bhoi2 zek8 gai5 tang2.",
+              "text_source_chars": "買一個桶",
+              "text_target_lang": "Buy a bucket.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "tang2",
+          "ipa": "tʰaŋ˥˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "個 gai5 is the general measure word; 一 is zek8 before a measure word.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "fce64e3e-6948-419b-814f-2bf05bf6a9c7",
+      "headword": {
+        "traditional": "鏡",
+        "simplified": null,
+        "romanized": "gian3",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "mirror",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Ua2 bhoi2 gian3.",
+              "text_source_chars": "我買鏡",
+              "text_target_lang": "I'm buying a mirror.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "gian3",
+          "ipa": "kĩã˨˩˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Tone 3 is the dipping 213. Same word covers spectacles in compounds (眼鏡).",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "2288e63e-22c4-4b8e-96e8-5aeb95d1da0e",
+      "headword": {
+        "traditional": "扇",
+        "simplified": null,
+        "romanized": "sin3",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "fan (hand fan)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Le2 u6 sin3 bho5?",
+              "text_source_chars": "汝有扇無",
+              "text_target_lang": "Do you have a fan?",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "sin3 is the everyday noun 'fan'; the literary reading siêng3 belongs to the verb 'to fan'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "sin3",
+          "ipa": "sĩ˨˩˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "94e40116-9d56-42b1-8d34-f27bbb5a0e50",
+      "headword": {
+        "traditional": "風扇",
+        "simplified": null,
+        "romanized": "huang1 sin3",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "electric fan",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Kui1 huang1 sin3.",
+              "text_source_chars": "開風扇",
+              "text_target_lang": "Turn on the fan.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "開 kui1 switches appliances on as well as opening doors; 風 is huang1 in everyday speech, hong1 only in literary compounds."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "huang1 sin3",
+          "ipa": "huaŋ˧˧ sĩ˨˩˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'wind + fan'.",
+      "tags": [
+        "household"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Reviewer: check whether Singaporeans say huang1 sin3 or 電風扇 diang6 huang1 sin3 for the electric fan.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "c765a00b-d126-4c3b-b489-05cf71cf329c",
+      "headword": {
+        "traditional": "燈",
+        "simplified": null,
+        "romanized": "dêng1",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "lamp; light",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Kui1 dêng1.",
+              "text_source_chars": "開燈",
+              "text_target_lang": "Turn on the light.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "dêng1",
+          "ipa": "teŋ˧˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Reviewer: check whether Singapore speakers prefer 燈 dêng1 or 電燈 for the electric light.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "ce798b64-f676-4ddb-87ad-5475c13a4e55",
+      "headword": {
+        "traditional": "門",
+        "simplified": null,
+        "romanized": "mung5",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "door",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Kui1 mung5.",
+              "text_source_chars": "開門",
+              "text_target_lang": "Open the door.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Chaozhou and Shantou mung5; Jieyang and Chaoyang speakers say meng5."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "mung5",
+          "ipa": "muŋ˥˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": "Chaozhou/Shantou mung5",
+        "origin": "native"
+      }
+    },
+    {
+      "id": "399716f7-7695-4c60-b784-d445d7c9de17",
+      "headword": {
+        "traditional": "窗",
+        "simplified": null,
+        "romanized": "têng1",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "window",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Ua2 ai3 kui1 têng1.",
+              "text_source_chars": "我愛開窗",
+              "text_target_lang": "I want to open the window.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "têng1",
+          "ipa": "tʰeŋ˧˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Hokkien says thang-á; the Teochew word is têng1.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "4169de38-ae30-48b0-a989-6f2933f59eb5",
+      "headword": {
+        "traditional": "眠床",
+        "simplified": null,
+        "romanized": "ming5 ceng5",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "bed",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Ua2 bhoi2 ming5 ceng5.",
+              "text_source_chars": "我買眠床",
+              "text_target_lang": "I'm buying a bed.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Chaoyang speakers say meng5 ceng5; careful, bare 床 ceng5 in Teochew usually means 'table', so 'bed' is 眠床."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "ming5 ceng5",
+          "ipa": "miŋ˥˥ tsʰeŋ˥˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'sleep + bed'.",
+      "tags": [
+        "household"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Reviewer: confirm ming5 ceng5 vs meng5 ceng5 in Singapore.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "d0f4a661-8cae-4cab-b96b-14e37490fc6e",
+      "headword": {
+        "traditional": "枕頭",
+        "simplified": null,
+        "romanized": "zim2 tao5",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "pillow",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Bho5 zim2 tao5.",
+              "text_source_chars": "無枕頭",
+              "text_target_lang": "There's no pillow.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "zim2 tao5",
+          "ipa": "tsim˥˨ tʰau˥˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'pillow + head'.",
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Chenghai speakers say zing2 (im > ing); Shantou/Chaozhou zim2.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "b6e4a29b-a295-4788-9d0c-ee535a6ca05e",
+      "headword": {
+        "traditional": "被",
+        "simplified": null,
+        "romanized": "puê6",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "blanket; quilt",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Ua2 ai3 puê6.",
+              "text_source_chars": "我愛被",
+              "text_target_lang": "I want a blanket.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "puê6 is the spoken word for blanket/quilt; bi6 is the literary reading (also the passive marker)."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "puê6",
+          "ipa": "pʰue˧˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Chaoshan dictionaries list 〈潮〉被棉 'cotton quilt'. Reviewer: check whether Singaporeans say puê6 alone or a compound like 棉被.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "18a532a0-a6f9-4c2d-ab79-68f62b78f792",
+      "headword": {
+        "traditional": "蚊帳",
+        "simplified": null,
+        "romanized": "bhung1 diên3",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "mosquito net",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Bho5 bhung1 diên3.",
+              "text_source_chars": "無蚊帳",
+              "text_target_lang": "There's no mosquito net.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Chaozhou and Chenghai say diên3, Shantou/Jieyang/Chaoyang say dion3; Singapore speakers come from both areas."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "bhung1 diên3",
+          "ipa": "buŋ˧˧ tĩẽ˨˩˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'mosquito + net/curtain'.",
+      "tags": [
+        "household"
+      ],
+      "frequency": "uncommon",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Word is certain, the Singapore vowel is not: check diên3 vs dion3. 蚊 begins with voiced [b] (bh), not [m].",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "medium",
+        "variety": "Chaozhou/Chenghai diên3; Shantou/Jieyang/Chaoyang dion3",
+        "origin": "native"
+      }
+    },
+    {
+      "id": "ad6636c9-8f2c-49b3-8cbd-6abd15317df9",
+      "headword": {
+        "traditional": "鎖匙",
+        "simplified": null,
+        "romanized": "so2 si5",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "key",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Le2 u6 so2 si5 bho5?",
+              "text_source_chars": "汝有鎖匙無",
+              "text_target_lang": "Do you have the key?",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "so2 si5",
+          "ipa": "so˥˨ si˥˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'lock + key'.",
+      "tags": [
+        "household"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Same word as Hokkien só-sî; Mandarin uses 鑰匙.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "7071cd01-e9ae-4153-abb9-6a04fc5f9138",
+      "headword": {
+        "traditional": "鐘",
+        "simplified": null,
+        "romanized": "zêng1",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "clock; bell",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Ua2 ai3 bhoi2 zêng1.",
+              "text_source_chars": "我愛買鐘",
+              "text_target_lang": "I want to buy a clock.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "zêng1",
+          "ipa": "tseŋ˧˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Reviewer: check whether older Singaporeans say 鐘 zêng1 for a wall clock or use the English word.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "d78a0ce0-6c49-46f6-974b-83427fceac40",
+      "headword": {
+        "traditional": "袋",
+        "simplified": null,
+        "romanized": "do7",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "bag; sack",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Ua2 u6 do7.",
+              "text_source_chars": "我有袋",
+              "text_target_lang": "I have a bag.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "do7",
+          "ipa": "to˩˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Also a measure word (一袋米 'a bag of rice'). Reviewer: check the everyday Singapore term for a plastic bag.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "9bfe8f1b-5e2d-4469-9d03-5e2268add34f",
+      "headword": {
+        "traditional": "花",
+        "simplified": null,
+        "romanized": "huê1",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "flower",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Ua2 ai3 huê1.",
+              "text_source_chars": "我愛花",
+              "text_target_lang": "I like flowers.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "huê1 = flower; hua1 = to spend (money, time). They are different words — do not confuse them."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "huê1",
+          "ipa": "hue˧˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "e021ef52-ca40-4f49-9ec6-288d63af825f",
+      "headword": {
+        "traditional": "樹",
+        "simplified": null,
+        "romanized": "ciu7",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "tree",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Ciu7 u6 huê1.",
+              "text_source_chars": "樹有花",
+              "text_target_lang": "The tree has flowers.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "ciu7",
+          "ipa": "tsʰiu˩˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Vernacular ciu7 'tree'; the literary reading su6 means 'to set up, establish'.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "bb88cc93-bd20-4359-8096-5f2f441b8dd4",
+      "headword": {
+        "traditional": "塗下",
+        "simplified": null,
+        "romanized": "tou5 ê6",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "floor; ground",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Tou5 ê6 u6 zui2.",
+              "text_source_chars": "塗下有水",
+              "text_target_lang": "There's water on the floor.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Teochew says 塗下 (Chaoshan dictionaries: 塗 = 地, 塗下); this is not the Hokkien 塗跤 thôo-kha."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "tou5 ê6",
+          "ipa": "tʰou˥˥ e˧˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'earth + below'.",
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "下 is ê6 in everyday speech (hia6 literary). Reviewer: confirm tou5 ê6 is the Singapore way to say 'the floor'.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "4d66e2a9-8523-4926-ab56-572529300cce",
+      "headword": {
+        "traditional": "樓梯",
+        "simplified": null,
+        "romanized": "lao5 tui1",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "stairs; staircase",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "U6 lao5 tui1.",
+              "text_source_chars": "有樓梯",
+              "text_target_lang": "There are stairs.",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "lao5 tui1",
+          "ipa": "lau˥˥ tʰui˧˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'storey + ladder'.",
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "fb521e4e-61e3-45db-953b-55a395e55938",
+      "headword": {
+        "traditional": "電話",
+        "simplified": null,
+        "romanized": "diang6 uê7",
+        "english_pinyin": null
+      },
+      "dialect": "teochew",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "telephone",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "Le2 u6 diang6 uê7 bho5?",
+              "text_source_chars": "汝有電話無",
+              "text_target_lang": "Do you have a phone?",
+              "source_dialect": "teochew",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Shantou, Jieyang and Chaoyang say diang6, Chaozhou city says diêng6; younger Singaporeans usually just say 'phone' or 'handphone'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "peng'im",
+          "romanization": "diang6 uê7",
+          "ipa": "tiaŋ˧˥ ue˩˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'electric + speech'.",
+      "tags": [
+        "household"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T08:58:28.684547",
+      "updated_at": "2026-12-13T08:58:28.684547",
+      "notes": null,
+      "review_notes": "Reviewer: confirm diang6 vs diêng6 in Singapore, and whether 電話 is still the everyday word for a mobile phone.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "medium",
+        "variety": "Shantou/Jieyang/Chaoyang diang6; Chaozhou city diêng6",
+        "origin": "native"
+      }
     }
   ],
   "metadata": {
     "version": "1.0",
-    "total_words": 1311,
-    "last_updated": "2026-12-13T08:48:13.058781",
+    "total_words": 1338,
+    "last_updated": "2026-12-13T08:58:28.684547",
     "languages_included": [],
     "created_date": "2026-04-26T04:11:52.321720"
   }
