@@ -13,8 +13,9 @@ Skipped, and reported:
   - lines that don't parse or miss required fields
   - low-confidence entries
   - entries already in the dictionary for that dialect: the same spelling
-    (tones included) with an overlapping meaning, or every meaning already
-    covered by another entry
+    (tones included) with an overlapping meaning
+Entries that share a meaning with another entry but are spelled
+differently are different words, so they're added and listed for review.
 
 Qwen's "notes" are meant for native-speaker reviewers, so they're kept in
 "review_notes" (not shown on the site). "sg_note" is shown as the
@@ -157,7 +158,7 @@ def main():
             seen_en |= en
 
     now = datetime.now().isoformat()
-    added, skipped, end_count, n_lines = [], [], None, 0
+    added, skipped, same_meaning, end_count, n_lines = [], [], [], None, 0
     for i, line in enumerate(Path(args.batch).read_text(encoding="utf-8").splitlines(), 1):
         line = line.strip()
         if not line:
@@ -186,10 +187,10 @@ def main():
         if en & seen_rom.get(rom, set()):
             skipped.append((i, e["romanized"], "same word already in the dictionary"))
             continue
-        clash = en & seen_en
-        if clash and en <= seen_en:
-            skipped.append((i, e["romanized"], f"meaning already in the dictionary ({', '.join(sorted(clash))})"))
-            continue
+        # Same meaning but a different word (man1 and kau1 are both
+        # "dollar" in Cantonese): keep it, but flag it for a reviewer.
+        if en and en <= seen_en:
+            same_meaning.append(e["romanized"])
         seen_rom.setdefault(rom, set()).update(en)
         seen_en |= en
         added.append(to_entry(e, args.dialect, args.tag, now))
@@ -198,6 +199,8 @@ def main():
     print(f"{len(added)} to add, {len(skipped)} skipped")
     for i, rom, why in skipped:
         print(f"  line {i}: {rom}: {why}")
+    if same_meaning:
+        print(f"{len(same_meaning)} share a meaning with another entry but are different words (added, worth a look): " + ", ".join(same_meaning))
     medium = [a for a in added if a["draft_meta"]["confidence"] == "medium"]
     if medium:
         print(f"{len(medium)} medium-confidence (added, worth a speaker's check): " + ", ".join(a["headword"]["romanized"] for a in medium))

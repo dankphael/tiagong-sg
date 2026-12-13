@@ -70445,12 +70445,2352 @@
         "variety": "Shantou/Jieyang/Chaoyang diang6; Chaozhou city diêng6",
         "origin": "native"
       }
+    },
+    {
+      "id": "d2fc03f8-1807-4623-86cc-3a456b3b7f86",
+      "headword": {
+        "traditional": "錢",
+        "simplified": null,
+        "romanized": "cin4",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "money",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ngo5 m4 gau3 cin2.",
+              "text_source_chars": "我唔夠錢",
+              "text_target_lang": "I don't have enough money.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "In running speech 錢 usually takes the raised tone cin2 (找錢, 幾多錢, 儲錢); citation tone is cin4."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "cin4",
+          "ipa": "t͡sʰiːn˨˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "Batch theme: money, shopping and paying (theme slot was left blank). Conventions: Jyutping, tones 1-6; IPA is broad with citation tones 1=55, 2=35, 3=33, 4=21, 5=13, 6=22 (checked syllables -p/-t/-k unreleased). Many Singapore speakers merge n-/l- (nei5 > lei5) and drop initial ng- (ngo5 > o5), and show Hokkien/Teochew influence in vowels; examples are written in standard Jyutping.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "ef2ebd1d-ffa0-47de-89a5-8e40791b52bc",
+      "headword": {
+        "traditional": "幾多錢",
+        "simplified": null,
+        "romanized": "gei2 do1 cin2",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "expression",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "how much (does it cost)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ni1 go3 gei2 do1 cin2 aa3?",
+              "text_source_chars": "呢個幾多錢呀",
+              "text_target_lang": "How much is this?",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "幾多 gei2 do1 is the Cantonese 'how much/how many'; Mandarin-derived 多少 do1 siu2 is not used in speech."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "gei2 do1 cin2",
+          "ipa": "kei˧˥ tɔː˥ t͡sʰiːn˧˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'how many + money'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "763bac10-d36e-4688-895e-f31fe9c5f110",
+      "headword": {
+        "traditional": "蚊",
+        "simplified": null,
+        "romanized": "man1",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "measure word",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "dollar (colloquial counter)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ni1 wun2 min6 ng5 man1.",
+              "text_source_chars": "呢碗麵五蚊",
+              "text_target_lang": "This bowl of noodles is five dollars.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Common in HK and understood in Singapore, but Singaporeans also say 摳 kau1 (Hokkien-influenced) or just 'dollar/buck' in English."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "man1",
+          "ipa": "mɐn˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "informal",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "Same character as 蚊 'mosquito'; the money sense is a colloquial usage. Reviewer: check how often man1 vs kau1 is heard in Singapore.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "b501936d-5f39-4825-9a86-fec553a99372",
+      "headword": {
+        "traditional": "",
+        "simplified": null,
+        "romanized": "kau1",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "measure word",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "dollar (Singapore colloquial counter)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "jat1 kau1 ji6.",
+              "text_source_chars": null,
+              "text_target_lang": "One dollar twenty.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singapore (and some Canadian-Chinese) traders and market sellers say 一摳二 jat1 kau1 ji6 for $1.20, where HK says 一個二 jat1 go3 ji6; the counter comes from Hokkien 箍 khoo."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "kau1",
+          "ipa": "kʰɐu˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Borrowed from Hokkien.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "common",
+      "register": "informal",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "Documented by LearnDialect.sg (Special Ep 3). No settled character: informally written 摳 or 扣. Reviewer: confirm the tone (kau1?) and how widely it is still used.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "medium",
+        "variety": null,
+        "origin": "other dialect: Hokkien"
+      }
+    },
+    {
+      "id": "46e89c8b-2bc1-48ec-85be-2015f14ac6a2",
+      "headword": {
+        "traditional": "散紙",
+        "simplified": null,
+        "romanized": "saan2 zi2",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "change; small notes and coins",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "nei5 jau5 mou5 saan2 zi2 aa3?",
+              "text_source_chars": "你有冇散紙呀",
+              "text_target_lang": "Do you have change?",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "HK also says 散銀 saan2 ngan2 / 碎銀 seoi3 ngan2; in Singapore 散紙 is the usual word, and younger speakers often just say 'change'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "saan2 zi2",
+          "ipa": "saːn˧˥ t͡siː˧˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'loose + paper'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "f3d85a84-f49f-4f36-9061-dc4de979feee",
+      "headword": {
+        "traditional": "找錢",
+        "simplified": null,
+        "romanized": "zaau2 cin2",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to give change",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "m4 goi1 zaau2 cin2.",
+              "text_source_chars": "唔該找錢",
+              "text_target_lang": "Please give me my change.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "zaau2 cin2",
+          "ipa": "t͡saːu˧˥ t͡sʰiːn˧˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'search + money'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "找 here means 'give back', not 'look for'. Reviewer: check whether 找續 zaau2 zuk6 is also used in Singapore.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "32059536-544d-4603-861e-62539f27c781",
+      "headword": {
+        "traditional": "埋單",
+        "simplified": null,
+        "romanized": "maai4 daan1",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "bill, please; to settle the bill",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "m4 goi1 maai4 daan1.",
+              "text_source_chars": "唔該埋單",
+              "text_target_lang": "Bill, please.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singapore follows HK 埋單 maai4 daan1; Guangzhou/mainland says 買單 maai5 daan1. Both are heard here, but 埋單 is the local Cantonese form."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "maai4 daan1",
+          "ipa": "maːi˨˩ taːn˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'close + bill'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "f96492e5-32df-4dde-9e3f-29877e16c441",
+      "headword": {
+        "traditional": "收據",
+        "simplified": null,
+        "romanized": "sau1 geoi3",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "receipt",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "m4 goi1 bei2 zoeng1 sau1 geoi3 ngo5.",
+              "text_source_chars": "唔該畀張收據我",
+              "text_target_lang": "Please give me a receipt.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Also just 單 daan1 ('give me the slip'); English 'receipt' is very common in Singapore speech."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "sau1 geoi3",
+          "ipa": "sɐu˥ kɵy˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'receive + document'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "bb63bd96-0e9d-4283-93d5-776c0b465dc8",
+      "headword": {
+        "traditional": "銀包",
+        "simplified": null,
+        "romanized": "ngan4 baau1",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "wallet; purse",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ngo5 m4 gei3 dak1 daai3 ngan4 baau1.",
+              "text_source_chars": "我唔記得帶銀包",
+              "text_target_lang": "I forgot to bring my wallet.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "HK/Singapore 銀包; Guangzhou/mainland 錢包 cin4 baau1."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "ngan4 baau1",
+          "ipa": "ŋɐn˨˩ paːu˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'silver + bag'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "282425c4-b54d-439d-a00c-504d5471570e",
+      "headword": {
+        "traditional": "現金",
+        "simplified": null,
+        "romanized": "jin6 gam1",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "cash",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "nei5 sau1 m4 sau1 jin6 gam1?",
+              "text_source_chars": "你收唔收現金",
+              "text_target_lang": "Do you take cash?",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "jin6 gam1",
+          "ipa": "jiːn˨ kɐm˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'present + gold'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "51249037-d712-4b87-8ffa-db19d62a5c4a",
+      "headword": {
+        "traditional": "信用卡",
+        "simplified": null,
+        "romanized": "seon3 jung6 kaat1",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "credit card",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ho2 m4 ho2 ji5 jung6 seon3 jung6 kaat1?",
+              "text_source_chars": "可唔可以用信用卡",
+              "text_target_lang": "Can I pay by credit card?",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "卡 kaat1 is from English 'card'; in Singapore people often just say 'card', or 'payWave/PayNow' for contactless and transfers."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "seon3 jung6 kaat1",
+          "ipa": "sɵn˧ jʊŋ˨ kʰaːt̚˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'trust + use + card'. Borrowed from English.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "卡 is also read kaa1 in some compounds; kaat1 is the everyday Cantonese reading.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "english"
+      }
+    },
+    {
+      "id": "2af9ef44-83a3-4bb2-81b9-3f4702958c65",
+      "headword": {
+        "traditional": "平",
+        "simplified": null,
+        "romanized": "peng4",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "adjective",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "cheap",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ni1 dou6 di1 coi3 hou2 peng4.",
+              "text_source_chars": "呢度啲菜好平",
+              "text_target_lang": "The vegetables here are very cheap.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Spoken Cantonese uses 平 peng4 (平啲 peng4 di1 'a bit cheaper'); 便宜 pin4 ji4 is the Mandarin/mainland word."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "peng4",
+          "ipa": "pʰɛːŋ˨˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "d15ad828-bfa8-49eb-9fd1-48d96ae96c3d",
+      "headword": {
+        "traditional": "貴",
+        "simplified": null,
+        "romanized": "gwai3",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "adjective",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "expensive",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "taai3 gwai3 laa3, peng4 di1 dak1 m4 dak1?",
+              "text_source_chars": "太貴喇，平啲得唔得",
+              "text_target_lang": "Too expensive — can you make it cheaper?",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "gwai3",
+          "ipa": "kʷɐi˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "7afd7ae1-15ea-4e98-9f9b-4595dd311931",
+      "headword": {
+        "traditional": "抵",
+        "simplified": null,
+        "romanized": "dai2",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "adjective",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "good value; worth it",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ni1 go3 tou3 caan1 hou2 dai2 sik6.",
+              "text_source_chars": "呢個套餐好抵食",
+              "text_target_lang": "This set meal is really good value.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Very common in Singapore too (抵食 dai2 sik6 'worth eating', 抵買 dai2 maai5 'worth buying'); no direct Mandarin equivalent."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "dai2",
+          "ipa": "tɐi˧˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "informal",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "f8b4e089-fc7c-41f2-aab0-5038264c1f61",
+      "headword": {
+        "traditional": "講價",
+        "simplified": null,
+        "romanized": "gong2 gaa3",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to haggle; to bargain",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "hai2 baa1 saat3 ho2 ji5 gong2 gaa3.",
+              "text_source_chars": "喺巴刹可以講價",
+              "text_target_lang": "You can haggle at the wet market.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Also 講吓價 gong2 haa5 gaa3. Reviewer: check where haggling is still normal in Singapore (wet markets vs shops)."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "gong2 gaa3",
+          "ipa": "kɔːŋ˧˥ kaː˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'talk + price'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "f1f544f4-d43a-4c20-aed1-45cfc991cea8",
+      "headword": {
+        "traditional": "減價",
+        "simplified": null,
+        "romanized": "gaam2 gaa3",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "on sale; marked down",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ni1 gin6 saam1 gaam2 gaa3.",
+              "text_source_chars": "呢件衫減價",
+              "text_target_lang": "This shirt is on sale.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "gaam2 gaa3",
+          "ipa": "kaːm˧˥ kaː˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'reduce + price'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "6f724242-1212-4818-a58d-13d8a3961c65",
+      "headword": {
+        "traditional": "折扣",
+        "simplified": null,
+        "romanized": "zit3 kau3",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "discount",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "jau5 mou5 zit3 kau3 aa3?",
+              "text_source_chars": "有冇折扣呀",
+              "text_target_lang": "Is there a discount?",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "In speech people also say 打折 daa2 zit3 or just 'discount'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "zit3 kau3",
+          "ipa": "t͡siːt̚˧ kʰɐu˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'fold + deduct'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "389498eb-816f-4095-aa40-817f12699269",
+      "headword": {
+        "traditional": "巴仙",
+        "simplified": null,
+        "romanized": "baa1 sin1",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "measure word",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "percent",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "gaam2 ji6 sap6 baa1 sin1.",
+              "text_source_chars": "減二十巴仙",
+              "text_target_lang": "Twenty percent off.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "From English 'percent'; standard in Malaysia/Singapore (and HK) Cantonese, while mainland Chinese says 百分之…."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "baa1 sin1",
+          "ipa": "paː˥ siːn˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Borrowed from English.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "Wiktionary marks 巴仙率 as Malaysia/Singapore usage. Reviewer: check if younger speakers just say 'percent'.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "english"
+      }
+    },
+    {
+      "id": "5b0d1858-d0bf-49c6-aaf6-30acb27a5425",
+      "headword": {
+        "traditional": "免費",
+        "simplified": null,
+        "romanized": "min5 fai3",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "adjective",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "free (no charge)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ni1 di1 hai6 min5 fai3 ge3.",
+              "text_source_chars": "呢啲係免費嘅",
+              "text_target_lang": "These are free.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "min5 fai3",
+          "ipa": "miːn˩˧ fɐi˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'exempt + fee'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "1864ea8a-61c5-414e-a654-42d956d876cc",
+      "headword": {
+        "traditional": "街市",
+        "simplified": null,
+        "romanized": "gaai1 si5",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "wet market",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ngo5 heoi3 gaai1 si5 maai5 sung3.",
+              "text_source_chars": "我去街市買餸",
+              "text_target_lang": "I'm going to the wet market to buy groceries.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singaporeans use both 街市 and the Malay loan 巴刹 baa1 saat3; HK only says 街市."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "gaai1 si5",
+          "ipa": "kaːi˥ siː˩˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'street + market'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "8b07d3e5-74f9-4fcb-850f-b745ef524263",
+      "headword": {
+        "traditional": "巴刹",
+        "simplified": null,
+        "romanized": "baa1 saat3",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "market (Malay loan)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ngo5 heoi3 baa1 saat3.",
+              "text_source_chars": "我去巴刹",
+              "text_target_lang": "I'm going to the market.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "From Malay pasar; used in Singapore and Malaysia only, not in HK or Guangzhou. Older Singaporeans say 巴刹 more than 街市."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "baa1 saat3",
+          "ipa": "paː˥ saːt̚˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Borrowed from Malay.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "common",
+      "register": "informal",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "Tone of the second syllable varies: Wiktionary gives baa1 saat3, CantoDict gives baa1 saat1 for Malaysia/Singapore. Reviewer to confirm.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "medium",
+        "variety": null,
+        "origin": "malay"
+      }
+    },
+    {
+      "id": "17e6ff2e-52d9-4d7a-8123-e332e6725509",
+      "headword": {
+        "traditional": "超市",
+        "simplified": null,
+        "romanized": "ciu1 si5",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "supermarket",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ngo5 dei6 heoi3 ciu1 si5 maai5 je5.",
+              "text_source_chars": "我哋去超市買嘢",
+              "text_target_lang": "Let's go to the supermarket to shop.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Short for 超級市場 ciu1 kap1 si5 coeng4; in Singapore people also just name the chain (FairPrice, Sheng Siong)."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "ciu1 si5",
+          "ipa": "t͡sʰiːu˥ siː˩˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'super + market'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "38406f47-9839-4e28-ad00-66c4af30dd78",
+      "headword": {
+        "traditional": "士多",
+        "simplified": null,
+        "romanized": "si6 do1",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "small neighbourhood provision shop",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "lok6 lau4 haa6 si6 do1 maai5 je5.",
+              "text_source_chars": "落樓下士多買嘢",
+              "text_target_lang": "Go down to the shop downstairs to buy something.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "From English 'store'; shared with HK and Malaysia. In Singapore many now say 雜貨店 zaap6 fo3 dim3 or English 'provision shop'."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "si6 do1",
+          "ipa": "siː˨ tɔː˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Borrowed from English.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "uncommon",
+      "register": "informal",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "Different word from the dictionary's 'Shop' (舖頭 pou3 tau2): 士多 is specifically a small provision/tuck shop. Reviewer: check current frequency in Singapore.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "english"
+      }
+    },
+    {
+      "id": "7e2caf59-3e77-4a7b-8351-4a13ffec2a0f",
+      "headword": {
+        "traditional": "排隊",
+        "simplified": null,
+        "romanized": "paai4 deoi2",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to queue; to line up",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "m4 goi1 paai4 deoi2.",
+              "text_source_chars": "唔該排隊",
+              "text_target_lang": "Please queue up.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Same word as HK; in Singapore English 'queue' is often mixed in."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "paai4 deoi2",
+          "ipa": "pʰaːi˨˩ tɵy˧˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'line + row'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "e9b95739-b67c-4189-9458-4aedebd651b4",
+      "headword": {
+        "traditional": "膠袋",
+        "simplified": null,
+        "romanized": "gaau1 doi2",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "plastic bag",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "jiu3 m4 jiu3 gaau1 doi2?",
+              "text_source_chars": "要唔要膠袋",
+              "text_target_lang": "Do you want a plastic bag?",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Same word as HK; Singapore supermarkets charge for bags, so 要唔要膠袋 is a standard checkout question. 袋 is doi6 in isolation, doi2 in this word."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "gaau1 doi2",
+          "ipa": "kaːu˥ tɔːi˧˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'plastic + bag'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "2f1f2a13-f699-4b98-8833-a13bc2a32fbc",
+      "headword": {
+        "traditional": "買餸",
+        "simplified": null,
+        "romanized": "maai5 sung3",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to buy groceries / food for a meal",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ngo5 ji4 gaa1 heoi3 maai5 sung3.",
+              "text_source_chars": "我而家去買餸",
+              "text_target_lang": "I'm going to buy groceries now.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "maai5 sung3",
+          "ipa": "maːi˩˧ sʊŋ˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'buy + dishes'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "餸 means the dishes/ingredients that go with rice, not 'vegetables' (菜 coi3).",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "ff5bfdae-9aa1-4f6a-a21a-bed3f52a29cf",
+      "headword": {
+        "traditional": "餸",
+        "simplified": null,
+        "romanized": "sung3",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "dish eaten with rice; groceries",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "gam1 maan5 sik6 me1 sung3 aa3?",
+              "text_source_chars": "今晚食咩餸呀",
+              "text_target_lang": "What dishes are we having tonight?",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Used in Singapore as in HK (兩餸一湯 etc.); Singapore's economy rice is usually called 菜飯 / cai png rather than HK's 兩餸飯."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "sung3",
+          "ipa": "sʊŋ˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "From 送 'to accompany (the rice)'. Reviewer: check the Singapore term for economy rice.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "49c58c57-85a4-4b8d-a98f-287c1778953d",
+      "headword": {
+        "traditional": "賣",
+        "simplified": null,
+        "romanized": "maai6",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to sell",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ni1 dou6 maai6 me1 gaa3?",
+              "text_source_chars": "呢度賣咩㗎",
+              "text_target_lang": "What do they sell here?",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Keep 賣 maai6 (sell, tone 6) apart from 買 maai5 (buy, tone 5) — the tone is the only difference."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "maai6",
+          "ipa": "maːi˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "bfa06deb-0d59-445e-a660-b75d5c67e90b",
+      "headword": {
+        "traditional": "打包",
+        "simplified": null,
+        "romanized": "daa2 baau1",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to pack up; takeaway",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "m4 goi1 daa2 baau1.",
+              "text_source_chars": "唔該打包",
+              "text_target_lang": "Takeaway, please.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singapore/Malaysia Cantonese says 打包 (borrowed from Mandarin); HK says 外賣 ngoi6 maai6 or 攞走 lo2 zau2. Also spelled 'tapau' locally."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "daa2 baau1",
+          "ipa": "taː˧˥ paːu˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'hit + pack'. Borrowed from Mandarin.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "mandarin"
+      }
+    },
+    {
+      "id": "a844ad30-e8d5-435b-8de4-fee9433fdb1d",
+      "headword": {
+        "traditional": "堂食",
+        "simplified": null,
+        "romanized": "tong4 sik6",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to dine in",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "tong4 sik6 ding6 hai6 daa2 baau1?",
+              "text_source_chars": "堂食定係打包",
+              "text_target_lang": "Dine in or takeaway?",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "The natural pair with 打包 in Singapore; HK pairs 堂食 with 外賣."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "tong4 sik6",
+          "ipa": "tʰɔːŋ˨˩ sɪk̚˨",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'hall + eat'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "4b440eae-382d-45a2-907f-566da6b6d4ca",
+      "headword": {
+        "traditional": "服務費",
+        "simplified": null,
+        "romanized": "fuk6 mou6 fai3",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "service charge",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ni1 dou6 jiu3 sau1 fuk6 mou6 fai3.",
+              "text_source_chars": "呢度要收服務費",
+              "text_target_lang": "They charge a service charge here.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singapore bills show '++' ('plus plus'): 10% service charge plus GST. HK usually says 加一 gaa1 jat1 for the 10%."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "fuk6 mou6 fai3",
+          "ipa": "fʊk̚˨ mou˨ fɐi˧",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'service + fee'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "f91e9a6e-98c6-4677-9c8b-021b545a965e",
+      "headword": {
+        "traditional": "貼士",
+        "simplified": null,
+        "romanized": "tip1 si2",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "tip (gratuity); insider tip / advice",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "m4 sai2 bei2 tip1 si2.",
+              "text_source_chars": "唔使畀貼士",
+              "text_target_lang": "No need to tip.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "From English 'tips'. Tipping is not the norm in Singapore, so 貼士 is most often used in the sense 'advice / inside tip' (畀個貼士你)."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "tip1 si2",
+          "ipa": "tʰiːp̚˥ siː˧˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Borrowed from English.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "common",
+      "register": "informal",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "Reviewer: check whether the gratuity sense is used at all in Singapore Cantonese.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "english"
+      }
+    },
+    {
+      "id": "28a5c7b2-4ad0-45cf-9dee-faff4bca3897",
+      "headword": {
+        "traditional": "出糧",
+        "simplified": null,
+        "romanized": "ceot1 loeng4",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to get paid; payday",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ting1 jat6 ceot1 loeng4.",
+              "text_source_chars": "聽日出糧",
+              "text_target_lang": "Payday is tomorrow.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "HK/Singapore colloquial; mainland says 發工資 faat3 gung1 zi1."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "ceot1 loeng4",
+          "ipa": "t͡sʰɵt̚˥ lœːŋ˨˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'out + provisions'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "common",
+      "register": "informal",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "4a21fa54-068f-4f30-8b67-873bdb869d40",
+      "headword": {
+        "traditional": "人工",
+        "simplified": null,
+        "romanized": "jan4 gung1",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "salary; pay",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ni1 fan6 gung1 jan4 gung1 m4 gou1.",
+              "text_source_chars": "呢份工人工唔高",
+              "text_target_lang": "This job doesn't pay well.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "HK/Singapore 人工; Guangzhou/mainland 工資 gung1 zi1. 人工 also means 'artificial' in formal writing."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "jan4 gung1",
+          "ipa": "jɐn˨˩ kʊŋ˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'person + work'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "72305d01-8977-4da4-b35e-f488b66fc761",
+      "headword": {
+        "traditional": "儲錢",
+        "simplified": null,
+        "romanized": "cyu5 cin2",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to save money",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ngo5 jiu3 cyu5 cin2 maai5 lau2.",
+              "text_source_chars": "我要儲錢買樓",
+              "text_target_lang": "I need to save money to buy a flat.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "cyu5 cin2",
+          "ipa": "t͡sʰyː˩˧ t͡sʰiːn˧˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'store + money'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": null,
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "7f7f9e34-cd1a-4de1-b0bd-e4143e4accc2",
+      "headword": {
+        "traditional": "慳",
+        "simplified": null,
+        "romanized": "haan1",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "frugal; to save (money, water, time)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "haan1 di1 sai2 laa1.",
+              "text_source_chars": "慳啲使啦",
+              "text_target_lang": "Spend a bit less / be more frugal.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "慳錢 haan1 cin2, 慳電 haan1 din6; also 'stingy' when describing a person. Same usage as HK."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "haan1",
+          "ipa": "haːn˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": null,
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "Jyutping is haan1 (not haang1) — checked against Wiktionary and words.hk.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "656a82ea-aa8e-48d3-aa34-7ca87e1b4a41",
+      "headword": {
+        "traditional": "銀行",
+        "simplified": null,
+        "romanized": "ngan4 hong4",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "bank",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ngan4 hong4 gei2 dim2 saan1 mun4?",
+              "text_source_chars": "銀行幾點閂門",
+              "text_target_lang": "What time does the bank close?",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": null
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "ngan4 hong4",
+          "ipa": "ŋɐn˨˩ hɔːŋ˨˩",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'silver + business house'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "閂 saan1 is the spoken Cantonese verb for 'shut'; 關 gwaan1 is more formal.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "9680fcd4-f3d0-4f91-9f21-a731e86009c0",
+      "headword": {
+        "traditional": "撳錢",
+        "simplified": null,
+        "romanized": "gam6 cin2",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "verb",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "to withdraw cash (from an ATM)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "ngo5 jiu3 heoi3 gam6 cin2.",
+              "text_source_chars": "我要去撳錢",
+              "text_target_lang": "I need to go and withdraw cash.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "HK word (撳 = press a button); understood and used in Singapore, though many just say 'withdraw money' or 'ATM' in English."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "gam6 cin2",
+          "ipa": "kɐm˨ t͡sʰiːn˧˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'press + money'.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "common",
+      "register": "informal",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "撳 is gam6 in HK, am6 in Macau. Reviewer: confirm Singapore usage and whether 提款 tai4 fun2 is preferred.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "medium",
+        "variety": null,
+        "origin": "native"
+      }
+    },
+    {
+      "id": "b98a317a-551f-4cb3-aca7-dbcf19bf70ee",
+      "headword": {
+        "traditional": "紅包",
+        "simplified": null,
+        "romanized": "hung4 baau1",
+        "english_pinyin": null
+      },
+      "dialect": "cantonese",
+      "part_of_speech": "noun",
+      "definitions": [
+        {
+          "order": 1,
+          "english": "red packet (gift money)",
+          "mandarin": null,
+          "examples": [
+            {
+              "text_source_lang": "san1 nin4 sau1 dou2 hou2 do1 hung4 baau1.",
+              "text_source_chars": "新年收到好多紅包",
+              "text_target_lang": "I got lots of red packets at Chinese New Year.",
+              "source_dialect": "cantonese",
+              "context": null,
+              "formality": null
+            }
+          ],
+          "notes": "Singapore/Malaysia Cantonese says 紅包 (locally 'ang pow', reinforced by Hokkien âng-pau); HK says 利是 lei6 si6."
+        }
+      ],
+      "pronunciations": [
+        {
+          "type": "colloquial",
+          "romanization_system": "jyutping",
+          "romanization": "hung4 baau1",
+          "ipa": "hʊŋ˨˩ paːu˥",
+          "audio_file": null,
+          "tone_marks": null
+        }
+      ],
+      "etymology": "Literally 'red + packet'. Borrowed from Mandarin.",
+      "tags": [
+        "money"
+      ],
+      "frequency": "very_common",
+      "register": "neutral",
+      "related_words": [],
+      "antonyms": [],
+      "synonyms": [],
+      "source": "ai_generated",
+      "verified_by": null,
+      "created_at": "2026-12-13T09:03:22.951677",
+      "updated_at": "2026-12-13T09:03:22.951677",
+      "notes": null,
+      "review_notes": "Reviewer: check whether older Singapore Cantonese speakers still know 利是 lei6 si6 from HK media.",
+      "draft_meta": {
+        "model": "qwen",
+        "confidence": "high",
+        "variety": null,
+        "origin": "mandarin"
+      }
     }
   ],
   "metadata": {
     "version": "1.0",
-    "total_words": 1338,
-    "last_updated": "2026-12-13T08:58:28.684547",
+    "total_words": 1377,
+    "last_updated": "2026-12-13T09:03:22.951677",
     "languages_included": [],
     "created_date": "2026-04-26T04:11:52.321720"
   }
