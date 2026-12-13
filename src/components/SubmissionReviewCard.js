@@ -119,7 +119,8 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
         </div>
       )}
 
-      {submission.type === "pronunciation_audio" && (
+      {/* A recording on its own, or one that came with a new word */}
+      {(submission.type === "pronunciation_audio" || (submission.type === "new_word" && submission.payload?.audioClipId)) && (
         <div style={{ padding: "10px 14px", borderRadius: 8, background: "#F4EDE1", marginBottom: 10, display: "flex", alignItems: "center", gap: 10 }}>
           <audio ref={audioElRef} src={audioUrl || undefined} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} />
           <button onClick={handlePlayPending} disabled={audioLoading}

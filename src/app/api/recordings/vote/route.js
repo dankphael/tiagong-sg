@@ -1,7 +1,7 @@
 import { query, withTransaction } from '@/lib/db';
 import { requireAuth, requireActiveAuth } from '@/lib/auth';
 import { assertUnderLimit } from '@/lib/rateLimit';
-import { XP_REWARDS } from '@/data/xpSystem';
+import { awardConfirmXp } from '@/lib/contribXp';
 
 // Net score at which a variant's submitter earns XP for it — the community
 // upvoting something to a net positive is what "acceptance" means now for
@@ -122,15 +122,15 @@ export async function POST(req) {
           [id]
         );
         if (claim.rows.length > 0 && claim.rows[0].contribution_id != null) {
-          const contributionResult = await client.query(`SELECT user_id FROM contributions WHERE id = $1`, [claim.rows[0].contribution_id]);
-          const submitterId = contributionResult.rows[0]?.user_id;
+          const contributionResult = await client.query(`SELECT id, user_id, type FROM contributions WHERE id = $1`, [claim.rows[0].contribution_id]);
+          const contribution = contributionResult.rows[0];
+          const submitterId = contribution?.user_id;
           // The flag is claimed above regardless — only the award itself is
           // skipped for a self-vote, so a submitter can't upvote their own
           // work for XP, but a later upvote from someone else still doesn't
           // re-trigger it (xp_awarded is already true).
           if (submitterId != null && submitterId !== decoded.userId) {
-            await client.query(`UPDATE users SET xp = xp + $1 WHERE id = $2`, [XP_REWARDS.contributionAccepted, submitterId]);
-            await client.query(`INSERT INTO xp_events (user_id, amount, source) VALUES ($1, $2, 'contribution_upvoted')`, [submitterId, XP_REWARDS.contributionAccepted]);
+            await awardConfirmXp(client, submitterId, contribution);
           }
         }
       }

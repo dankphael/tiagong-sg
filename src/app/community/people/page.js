@@ -10,6 +10,7 @@ import { useConnections } from "@/lib/useConnections";
 import { rankSinSehs, INTENTS } from "@/lib/matching";
 import { dialects, huayKuan } from "@/data/staticData";
 import EmptyState from "@/components/EmptyState";
+import ContribRank from "@/components/ContribRank";
 
 const HUAY_KUAN_BY_ID = Object.fromEntries(huayKuan.map(h => [h.id, h]));
 const DIALECT_COLOR = Object.fromEntries(dialects.map(d => [d.name, d.color]));
@@ -137,6 +138,7 @@ export default function PeoplePage({ searchParams }) {
           <span className={`person-tag${isSinSeh(m) ? " person-tag--sinseh" : ""}`}>{ROLE_LABEL[m.role] || "Member"}</span>
           {m.menteeCount > 0 && <span className="person-tag">{m.menteeCount} mentee{m.menteeCount > 1 ? "s" : ""}</span>}
           {hk && <span className="person-tag">{hk.shortName || hk.name}</span>}
+          <ContribRank xp={m.contribXp} />
         </div>
         {m.bio && <p className="person-bio">{m.bio}</p>}
         {currentUser && m._matchReasons?.length > 0 && (

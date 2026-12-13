@@ -3,6 +3,8 @@ import { requireAuth, requireActiveAuth } from '@/lib/auth';
 import { assertUnderLimit } from '@/lib/rateLimit';
 import { dialects } from '@/data/staticData';
 import { insertVariant, resolveContributorName } from '@/lib/variants';
+import { awardSubmitXp, xpByContribution } from '@/lib/contribXp';
+import { CONTRIB_XP } from '@/data/contribRules';
 
 const VALID_DIALECTS = dialects.map(d => d.id);
 const VALID_TYPES = ['correction', 'new_word', 'usage_example', 'error_flag', 'pronunciation_audio', 'interpretation'];
@@ -60,7 +62,12 @@ export async function POST(req) {
   if (error) return Response.json({ error }, { status });
 
   try {
-    const { type, wordId, dialect, payload, reason, audioData, audioMimeType, durationMs } = await req.json();
+    const body = await req.json();
+    const { type, wordId, dialect, reason, audioData, audioMimeType, durationMs } = body;
+    // audioClipId is only ever set by the server, after it stores the clip;
+    // never accept one from the client (it could point at someone else's).
+    const payload = body.payload && typeof body.payload === 'object' ? { ...body.payload } : body.payload;
+    if (payload && typeof payload === 'object') delete payload.audioClipId;
 
     if (!VALID_TYPES.includes(type)) {
       return Response.json({ error: 'Invalid contribution type' }, { status: 400 });
@@ -80,6 +87,14 @@ export async function POST(req) {
       userId: decoded.userId, table: 'contributions', windowMs: 60 * 60 * 1000, max: 20,
     });
     if (rateLimited) return Response.json({ error: rateLimited.error }, { status: rateLimited.status });
+
+    // A new word may arrive with its own recording; it's held with the
+    // pending word and published alongside it if a custodian approves.
+    const newWordAudio = type === 'new_word' && audioData != null;
+    if (newWordAudio) {
+      const audioError = validateAudioFields(audioData, audioMimeType, durationMs);
+      if (audioError) return Response.json({ error: audioError }, { status: 400 });
+    }
 
     if (type === 'pronunciation_audio') {
       const audioRateLimited = await assertUnderLimit({
@@ -123,7 +138,8 @@ export async function POST(req) {
         const contributorName = await resolveContributorName(decoded.userId, client);
         await insertVariant(contribution, contributorName, {}, client);
 
-        return contribution;
+        const xpAwarded = await awardSubmitXp(client, decoded.userId, contribution);
+        return { ...contribution, xpAwarded, xpOnConfirm: CONTRIB_XP[type].confirmed };
       });
 
       return Response.json(contribution, { status: 201 });
@@ -140,14 +156,29 @@ export async function POST(req) {
          RETURNING id, user_id, type, word_id, dialect, payload, reason, status, review_note, reviewed_at, created_at`,
         [decoded.userId, type, wordId || null, dialect, JSON.stringify(payload || {}), reason || null, isInstant ? 'published' : 'pending']
       );
-      const contribution = result.rows[0];
+      let contribution = result.rows[0];
+
+      if (newWordAudio) {
+        const clip = await client.query(
+          `INSERT INTO audio_clips (contribution_id, mime_type, data, duration_ms) VALUES ($1, $2, $3, $4) RETURNING id`,
+          [contribution.id, normalizeAudioMimeType(audioMimeType), audioData, Math.round(durationMs)]
+        );
+        const updated = await client.query(
+          `UPDATE contributions SET payload = payload || $1::jsonb WHERE id = $2
+           RETURNING id, user_id, type, word_id, dialect, payload, reason, status, review_note, reviewed_at, created_at`,
+          [JSON.stringify({ audioClipId: clip.rows[0].id }), contribution.id]
+        );
+        contribution = updated.rows[0];
+      }
 
       if (isInstant) {
         const contributorName = await resolveContributorName(decoded.userId, client);
         await insertVariant(contribution, contributorName, {}, client);
       }
 
-      return contribution;
+      const rules = CONTRIB_XP[type];
+      const xpAwarded = await awardSubmitXp(client, decoded.userId, contribution);
+      return { ...contribution, xpAwarded, xpOnConfirm: rules.confirmed + (newWordAudio && rules.audioBonus ? rules.audioBonus : 0) };
     });
 
     return Response.json(contribution, { status: 201 });
@@ -183,7 +214,11 @@ export async function GET(req) {
       [decoded.userId]
     );
 
-    return Response.json(result.rows, { status: 200 });
+    // Net XP each submission has earned so far (both shares, minus any
+    // clawback), so the list can say exactly what each one paid.
+    const earned = await xpByContribution(query, result.rows.map(r => r.id));
+    const rows = result.rows.map(r => ({ ...r, xp_earned: earned[r.id] || 0 }));
+    return Response.json(rows, { status: 200 });
   } catch (err) {
     console.error('Error fetching contributions:', err);
     return Response.json({ error: 'Failed to fetch contributions' }, { status: 500 });

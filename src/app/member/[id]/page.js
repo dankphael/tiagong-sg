@@ -9,6 +9,7 @@ import { getLevel } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
 import DialectSeal from "@/components/DialectSeal";
 import { computeBadges } from "@/lib/badges";
+import ContribRank from "@/components/ContribRank";
 import Badge from "@/components/Badge";
 import { Flame, PenLine, Calendar } from "lucide-react";
 
@@ -79,6 +80,7 @@ export default function MemberPage() {
           <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginTop: 4 }}>Learning {profile.languageInterest}</div>
         )}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', marginTop: 12 }}>
+          <ContribRank xp={profile.contribXp} />
           {memberDialects.map(d => (
             <span key={d.id} className="chip" style={{ background: `${d.color}15`, color: d.color, border: `1px solid ${d.color}40` }}>
               <DialectSeal dialect={d} size={20} /> {d.name} custodian

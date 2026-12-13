@@ -31,7 +31,8 @@ export async function GET(req) {
     let sql = `SELECT id, username, first_name, last_name, age, occupation, dialect_group, dialects_known,
       role, gender, intent, offerings, availability, formats, region, interests, proficiency,
       bio, huay_kuan, verified, created_at,
-      (SELECT COUNT(*) FROM connections c WHERE (c.requester_id = users.id OR c.receiver_id = users.id) AND c.status = 'accepted') AS mentee_count
+      (SELECT COUNT(*) FROM connections c WHERE (c.requester_id = users.id OR c.receiver_id = users.id) AND c.status = 'accepted') AS mentee_count,
+      (SELECT COALESCE(SUM(xe.amount), 0) FROM xp_events xe WHERE xe.user_id = users.id AND xe.source LIKE 'contrib%') AS contrib_xp
       FROM users WHERE 1=1 AND NOT COALESCE(deactivated, false)`;
     const params = [];
     let paramCount = 1;
@@ -79,6 +80,7 @@ export async function GET(req) {
       huayKuan: u.huay_kuan,
       verified: !!u.verified,
       menteeCount: Number(u.mentee_count) || 0,
+      contribXp: Number(u.contrib_xp) || 0,
       avatar: getAvatar(u.gender, u.role)
     }));
 

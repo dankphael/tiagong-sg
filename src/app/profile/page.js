@@ -7,6 +7,7 @@ import { Mars, Venus } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { getAvatar } from "@/lib/avatar";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
+import ContributorCard from "@/components/contribute/ContributorCard";
 import { dialects } from "@/data/staticData";
 import { SealChip } from "@/components/ui";
 import MatchPreferencesFields from "@/components/MatchPreferencesFields";
@@ -305,6 +306,8 @@ export default function ProfilePage() {
                         )}
                       </div>
                     </div>
+
+                    <ContributorCard userId={currentUser.id} />
 
                     {/* Community Role */}
                     <div className="card" style={{ padding: 24 }}>

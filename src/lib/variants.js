@@ -41,11 +41,13 @@ export async function resolveContributorName(userId, client) {
 // defaults to `false` since XP there is earned only by community upvotes.
 // Pass a transaction client (see resolveContributorName above) when this
 // insert must land atomically with the contribution row it belongs to.
+// Returns the new variant's id.
 export async function insertVariant(contribution, contributorName, { xpAwarded = false } = {}, client) {
   const run = client ? client.query.bind(client) : query;
-  await run(
+  const result = await run(
     `INSERT INTO word_variants (contribution_id, word_id, dialect, variant_type, payload, contributor_name, context_note, xp_awarded)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+     RETURNING id`,
     [
       contribution.id,
       contribution.word_id,
@@ -57,4 +59,5 @@ export async function insertVariant(contribution, contributorName, { xpAwarded =
       xpAwarded,
     ]
   );
+  return result.rows[0].id;
 }
