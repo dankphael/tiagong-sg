@@ -10,8 +10,9 @@ export async function GET() {
   try {
     const result = await query(
       `SELECT wv.id, wv.word_id, wv.dialect, wv.variant_type, wv.payload, wv.contributor_name, wv.context_note, wv.created_at,
-              COALESCE(rv.up, 0) AS up, COALESCE(rv.down, 0) AS down
+              COALESCE(rv.up, 0) AS up, COALESCE(rv.down, 0) AS down, c.user_id AS contributor_id
        FROM word_variants wv
+       LEFT JOIN contributions c ON c.id = wv.contribution_id
        LEFT JOIN (
          SELECT variant_id,
                 COUNT(*) FILTER (WHERE value = 1) AS up,

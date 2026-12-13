@@ -197,8 +197,9 @@ export function AppProvider({ children }) {
           if (data.user.streak != null) setStreak(data.user.streak);
           if (data.user.lastDailyDate) {
             setLastDailyDate(data.user.lastDailyDate);
-            const today = sgToday();
-            setDailyCompleted(data.user.lastDailyDate === today);
+            // A streak day can come from contributing, so whether the
+            // challenge itself is done comes from the server when it says.
+            setDailyCompleted(data.user.challengeDoneToday ?? data.user.lastDailyDate === sgToday());
           }
           mergeGuestProgress();
           loadBookmarks(data.token);
@@ -471,6 +472,17 @@ export function AppProvider({ children }) {
   // and keeps lastDailyDate (both local state and currentUser) in sync so a
   // same-session "Try Again" replay reads the freshly-updated date instead of
   // a stale one.
+  // A contribution kept today's streak: adopt the server's numbers. Leaves
+  // dailyCompleted alone, so the challenge's reward is still there.
+  function noteStreakDay(result) {
+    if (!result || typeof result.streak !== "number") return;
+    setStreak(result.streak);
+    if (result.lastDailyDate) {
+      setLastDailyDate(result.lastDailyDate);
+      setCurrentUser(prev => prev ? { ...prev, lastDailyDate: result.lastDailyDate } : prev);
+    }
+  }
+
   function markDailyComplete() {
     setDailyCompleted(true);
     const today = sgToday();
@@ -502,7 +514,8 @@ export function AppProvider({ children }) {
     bookmarks, toggleBookmark,
     introDismissed, markIntroSeen,
     xp, setXp, streak, setStreak,
-    dailyCompleted, setDailyCompleted, markDailyComplete, lastDailyDate,
+    dailyCompleted, setDailyCompleted, markDailyComplete, lastDailyDate, noteStreakDay,
+    streakKeptToday: lastDailyDate === sgToday(),
     progress, setProgress,
     knownCards, setKnownCards,
     selectedDialect, setSelectedDialect, dialect,

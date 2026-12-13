@@ -1,108 +1,133 @@
 'use client';
 
-import { useState, useEffect } from "react";
+import { use, useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { useApp } from "@/components/AppProvider";
-import { dialects } from "@/data/staticData";
-import { XP_REWARDS } from "@/data/xpSystem";
-import Signboard from "@/components/Signboard";
 import Image from "next/image";
 import Link from "next/link";
+import { Mic, PenLine, Quote, Wrench, ChevronRight } from "lucide-react";
+import { useApp } from "@/components/AppProvider";
+import { dialects } from "@/data/staticData";
+import {
+  CONTRIB_XP, DAILY_SUBMIT_XP_CAP, WEEKLY_RECORDING_GOAL, CONTRIB_RANKS,
+  getContribRank, getNextContribRank,
+} from "@/data/contribRules";
+import Signboard from "@/components/Signboard";
+import ContributionModal from "@/components/ContributionModal";
+import AddWordFlow from "@/components/contribute/AddWordFlow";
+import RecordMode from "@/components/contribute/RecordMode";
+
+const TYPE_LABELS = {
+  correction: "Correction",
+  new_word: "New word",
+  usage_example: "Example sentence",
+  error_flag: "Reported problem",
+  pronunciation_audio: "Recording",
+  interpretation: "Meaning",
+};
+
+const REWARD_ROWS = [
+  ["pronunciation_audio", "Record a word", "when someone upvotes it"],
+  ["new_word", "Add a missing word", "when a custodian approves it"],
+  ["usage_example", "Add an example sentence", "when someone upvotes it"],
+  ["interpretation", "Add what a word means to you", "when someone upvotes it"],
+  ["correction", "Suggest a correction", "when someone upvotes it"],
+  ["error_flag", "Report a problem", "when a custodian confirms it"],
+];
+
+const hasVariant = (overlay, id, type) => (overlay?.variants?.[id] || []).some(v => v.variant_type === type);
+
+// Plain-words status for one of the member's own submissions, and what it
+// can still earn.
+function describe(s) {
+  const rules = CONTRIB_XP[s.type] || { confirmed: 0 };
+  const more = rules.confirmed + (s.type === "new_word" && s.payload?.audioClipId && rules.audioBonus ? rules.audioBonus : 0);
+  switch (s.status) {
+    case "pending": return { label: "Waiting for a custodian", tone: "wait", more, when: "when it's approved" };
+    case "accepted": return { label: "Approved", tone: "ok" };
+    case "published": return s.xp_awarded
+      ? { label: "Live · the community upvoted it", tone: "ok" }
+      : { label: `Live${s.score ? ` · score ${s.score > 0 ? "+" : ""}${s.score}` : ""}`, tone: "live", more, when: "with its first upvote" };
+    case "rejected": return { label: "Not added", tone: "no" };
+    case "removed": return { label: "Removed by a custodian", tone: "no" };
+    default: return { label: s.status, tone: "wait" };
+  }
+}
+
+function summary(s) {
+  const p = s.payload || {};
+  if (s.type === "new_word") return [p.romanized || p.traditional, p.english].filter(Boolean).join(" · ");
+  if (s.type === "pronunciation_audio") return `Recording${s.duration_ms ? ` (${(s.duration_ms / 1000).toFixed(1)}s)` : ""}${p.snapshot?.phrase ? ` of ${p.snapshot.phrase}` : ""}`;
+  return p.proposedValue || p.exampleText || p.meaning || p.description || "";
+}
 
 const STATUS_COLORS = {
   pending: { bg: "#FEF3E2", color: "#7A5718" },
   accepted: { bg: "#EAFAF1", color: "#2F6B5A" },
-  published: { bg: "#EAFAF1", color: "#2F6B5A" },
   rejected: { bg: "#FDEDEC", color: "#A3271F" },
-  removed: { bg: "#FDEDEC", color: "#A3271F" },
 };
 
-const TYPE_LABELS = {
-  correction: "Correction",
-  new_word: "New Word",
-  usage_example: "Usage Example",
-  error_flag: "Error Flag",
-  pronunciation_audio: "Pronunciation",
-  interpretation: "Interpretation",
-};
-
-export default function ContributePage() {
+export default function ContributePage({ searchParams }) {
+  const params = use(searchParams);
   const router = useRouter();
-  const { currentUser, showToast } = useApp();
+  const { currentUser, showToast, apiWords, overlay, loadDictionary } = useApp();
+  useEffect(() => { if (currentUser) loadDictionary(); }, [currentUser, loadDictionary]);
 
-  const [newWordForm, setNewWordForm] = useState({ dialect: "hokkien", romanized: "", traditional: "", english: "", mandarin: "", partOfSpeech: "", contextNote: "", reason: "" });
-  const [submittingWord, setSubmittingWord] = useState(false);
-
-  const [submissions, setSubmissions] = useState([]);
-  const [submissionsLoading, setSubmissionsLoading] = useState(true);
+  const [view, setView] = useState(params?.type === "new_word" ? "add" : params?.mode === "record" ? "record" : "menu");
+  const [version, setVersion] = useState(0); // bump to reload after a submission
+  const [mine, setMine] = useState({ submissions: null, stats: null });
+  const [showAll, setShowAll] = useState(false);
+  const [exampleWord, setExampleWord] = useState(null);
 
   const [applicationForm, setApplicationForm] = useState({ dialects: [], background: "", credentials: "", huayKuan: "" });
   const [application, setApplication] = useState(null);
   const [applicationLoading, setApplicationLoading] = useState(true);
   const [submittingApplication, setSubmittingApplication] = useState(false);
+  const [lastHuayKuan, setLastHuayKuan] = useState(null);
+  if (currentUser?.huayKuan && currentUser.huayKuan !== lastHuayKuan) {
+    setLastHuayKuan(currentUser.huayKuan);
+    setApplicationForm(f => ({ ...f, huayKuan: currentUser.huayKuan }));
+  }
 
   useEffect(() => {
-    if (currentUser?.huayKuan) setApplicationForm(f => ({ ...f, huayKuan: currentUser.huayKuan }));
-  }, [currentUser?.huayKuan]);
+    const token = currentUser && localStorage.getItem("auth_token");
+    if (!token) return;
+    const headers = { Authorization: `Bearer ${token}` };
+    let cancelled = false;
+    Promise.all([
+      fetch("/api/contributions", { headers }).then(r => r.json()).catch(() => []),
+      fetch("/api/contributions/stats", { headers }).then(r => r.ok ? r.json() : null).catch(() => null),
+    ]).then(([submissions, stats]) => {
+      if (!cancelled) setMine({ submissions: Array.isArray(submissions) ? submissions : [], stats });
+    });
+    return () => { cancelled = true; };
+  }, [currentUser, version]);
 
   useEffect(() => {
-    if (!currentUser) { setSubmissionsLoading(false); setApplicationLoading(false); return; }
-    const token = localStorage.getItem("auth_token");
-    if (!token) { setSubmissionsLoading(false); setApplicationLoading(false); return; }
-
-    fetch("/api/contributions", { headers: { Authorization: `Bearer ${token}` } })
-      .then(r => r.json())
-      .then(data => setSubmissions(Array.isArray(data) ? data : []))
-      .catch(err => console.error("Failed to load submissions:", err))
-      .finally(() => setSubmissionsLoading(false));
-
+    const token = currentUser && localStorage.getItem("auth_token");
+    if (!token) return;
     fetch("/api/custodian/apply", { headers: { Authorization: `Bearer ${token}` } })
       .then(r => r.json())
       .then(data => setApplication(data || null))
       .catch(err => console.error("Failed to load application:", err))
       .finally(() => setApplicationLoading(false));
-  }, [currentUser?.id]);
+  }, [currentUser]);
 
-  async function submitNewWord() {
-    if (!currentUser) { showToast("Sign in to contribute", "error"); router.push("/signin?next=" + encodeURIComponent("/contribute")); return; }
-    if (!newWordForm.romanized.trim() && !newWordForm.traditional.trim()) {
-      showToast("Please enter at least a romanized or Chinese-character form", "error");
-      return;
-    }
-    setSubmittingWord(true);
-    const token = localStorage.getItem("auth_token");
-    try {
-      const res = await fetch("/api/contributions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({
-          type: "new_word",
-          dialect: newWordForm.dialect,
-          payload: {
-            romanized: newWordForm.romanized.trim(),
-            traditional: newWordForm.traditional.trim(),
-            english: newWordForm.english.trim(),
-            mandarin: newWordForm.mandarin.trim(),
-            partOfSpeech: newWordForm.partOfSpeech.trim(),
-            contextNote: newWordForm.contextNote.trim(),
-          },
-          reason: newWordForm.reason.trim() || null,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        showToast(data.error || "Failed to submit", "error");
-      } else {
-        showToast("Thanks! A Language Custodian will review your new word.", "success");
-        setSubmissions(s => [data, ...s]);
-        setNewWordForm({ dialect: newWordForm.dialect, romanized: "", traditional: "", english: "", mandarin: "", partOfSpeech: "", contextNote: "", reason: "" });
-      }
-    } catch (e) {
-      console.error("Failed to submit new word:", e);
-      showToast("Network error — please try again", "error");
-    } finally {
-      setSubmittingWord(false);
-    }
+  const refresh = () => setVersion(v => v + 1);
+  const wordName = useMemo(() => Object.fromEntries(apiWords.map(w => [w.id, w.headword?.romanized || w.headword?.traditional])), [apiWords]);
+
+  // A word in the member's dialect that has no example sentence yet, for
+  // the "Add an example" task.
+  const myDialect = dialects.find(d => d.name === currentUser?.languageInterest)?.id;
+  function suggestExampleWord() {
+    const pool = apiWords.filter(w => w.headword?.romanized && w.definitions?.[0]?.english && !hasVariant(overlay, w.id, "usage_example"));
+    const mineFirst = pool.filter(w => w.dialect === myDialect);
+    const list = mineFirst.length ? mineFirst : pool;
+    if (list.length === 0) { router.push("/dictionary"); return; }
+    const w = list[(mine.submissions?.length || 0) % list.length];
+    setExampleWord({
+      wordId: w.id, dialect: w.dialect, phrase: w.headword.romanized, chinese: w.headword?.traditional || "",
+      meaning: w.definitions[0].english, romanisation: w.headword.romanized,
+    });
   }
 
   async function submitApplication() {
@@ -126,135 +151,169 @@ export default function ContributePage() {
       }
     } catch (e) {
       console.error("Failed to submit application:", e);
-      showToast("Network error — please try again", "error");
+      showToast("Network error. Please try again.", "error");
     } finally {
       setSubmittingApplication(false);
     }
   }
 
   const isCustodian = currentUser?.custodianDialects?.length > 0;
+  const stats = mine.stats;
+  const rank = stats ? getContribRank(stats.lifetimeXp) : null;
+  const next = stats ? getNextContribRank(stats.lifetimeXp) : null;
+  const rankFloor = rank?.minXp || 0;
+  const rankPct = next ? Math.min(100, Math.round(((stats?.lifetimeXp || 0) - rankFloor) / (next.minXp - rankFloor) * 100)) : 100;
+  const goal = Math.min(stats?.weekRecordings || 0, WEEKLY_RECORDING_GOAL);
+  const atCap = (stats?.todaySubmitXp || 0) >= DAILY_SUBMIT_XP_CAP;
+  const submissions = mine.submissions || [];
+
+  const tasks = [
+    { id: "record", icon: Mic, title: "Record words", blurb: "Say a word that has no recording yet. About 30 seconds each.", xp: CONTRIB_XP.pronunciation_audio, when: "upvoted", onClick: () => setView("record") },
+    { id: "add", icon: PenLine, title: "Add a missing word", blurb: "A word your family uses that isn't in the dictionary.", xp: CONTRIB_XP.new_word, when: "approved", onClick: () => setView("add") },
+    { id: "example", icon: Quote, title: "Add an example sentence", blurb: "Show how a word is really used. We'll pick a word for you.", xp: CONTRIB_XP.usage_example, when: "upvoted", onClick: suggestExampleWord },
+    { id: "fix", icon: Wrench, title: "Fix or explain a word", blurb: "Spotted a mistake? Open any word and tap More.", xp: CONTRIB_XP.correction, when: "upvoted", href: "/dictionary" },
+  ];
 
   return (
-    <div style={{ maxWidth: 780, margin: "0 auto", padding: "48px 24px" }} className="fade-up">
+    <div className="contribute-page fade-up">
       <Signboard className="page-signboard" chinese="一字一音" eyebrow="Add what you know" title="Contribute">
-        This dictionary is written by everyone who speaks it. Add your meaning, record a pronunciation or correct what&apos;s here: it goes live straight away, credited to you, and the community votes on it. New words are the one thing a Language Custodian still reviews.
+        This dictionary is written by everyone who speaks it. Every word, recording and example you add is credited to you and earns Builder points.
       </Signboard>
 
       {!currentUser ? (
-        <div className="art-panel" style={{ marginBottom: 32 }}>
+        <div className="art-panel">
           <div className="art-panel-img">
             <Image src="/images/onboard-record.webp" alt="" fill sizes="(max-width: 640px) 100vw, 390px" />
           </div>
           <div className="art-panel-body">
-            <h2>Sign in to add a word</h2>
-            <p>Sign in to submit a new word or apply to become a Language Custodian. Meanings, examples and recordings can be added from any dictionary entry.</p>
+            <h2>Sign in to contribute</h2>
+            <p>Record how a word sounds, add a missing word, or share an example sentence. Each one earns XP and climbs you up the weekly Builders board.</p>
             <div><Link href="/signin?next=%2Fcontribute" className="btn-primary" style={{ textDecoration: "none" }}>Sign in</Link></div>
           </div>
         </div>
+      ) : view === "add" ? (
+        <AddWordFlow initialQuery={params?.q || ""} onCancel={() => setView("menu")} onDone={refresh} onRecordMode={() => setView("record")} />
+      ) : view === "record" ? (
+        <RecordMode onExit={() => { setView("menu"); refresh(); }} />
       ) : (
         <>
-          {/* Add a new word */}
-          <div className="card" style={{ padding: 28, marginBottom: 32 }}>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "#1B1511", marginBottom: 16 }}>Add a New Word</div>
-
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
-              <div>
-                <label htmlFor="nw-dialect" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Dialect</label>
-                <select id="nw-dialect" value={newWordForm.dialect} onChange={e => setNewWordForm(f => ({ ...f, dialect: e.target.value }))} className="input" style={{ height: 44 }}>
-                  {dialects.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
-                </select>
+          <section className="card standing-card" aria-label="Your contributor standing">
+            <div className="standing-rank">
+              {rank ? (
+                <>
+                  <span className="standing-cn" lang="zh">{rank.chinese}</span>
+                  <span><span className="standing-eyebrow">Your rank</span><strong>{rank.name}</strong></span>
+                </>
+              ) : (
+                <span><span className="standing-eyebrow">Your rank</span><strong>Not ranked yet</strong></span>
+              )}
+            </div>
+            {stats && (
+              <div className="standing-progress">
+                {next ? (
+                  <>
+                    <div className="standing-bar" role="progressbar" aria-label={`Progress to ${next.name}`} aria-valuenow={rankPct} aria-valuemin={0} aria-valuemax={100}>
+                      <span style={{ width: `${rankPct}%` }} />
+                    </div>
+                    <div className="standing-note">{next.minXp - stats.lifetimeXp} XP to <strong>{next.name}</strong> <span lang="zh">{next.chinese}</span></div>
+                  </>
+                ) : <div className="standing-note">The highest rank. Thank you for all you&apos;ve given.</div>}
               </div>
-              <div>
-                <label htmlFor="nw-part-of-speech" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Part of speech (optional)</label>
-                <input id="nw-part-of-speech" type="text" value={newWordForm.partOfSpeech} onChange={e => setNewWordForm(f => ({ ...f, partOfSpeech: e.target.value }))}
-                  placeholder="e.g. verb, noun" className="input" />
+            )}
+            <div className="standing-stats">
+              <div><strong>{stats?.weekXp ?? "–"}</strong><span>Builder points this week</span></div>
+              <div className="standing-goal" aria-label={`${goal} of ${WEEKLY_RECORDING_GOAL} recordings this week`}>
+                <span className="goal-dots" aria-hidden>
+                  {Array.from({ length: WEEKLY_RECORDING_GOAL }, (_, i) => <span key={i} className={i < goal ? "on" : ""} />)}
+                </span>
+                <span>{goal >= WEEKLY_RECORDING_GOAL ? "Weekly goal done!" : `Record ${WEEKLY_RECORDING_GOAL} this week`}</span>
               </div>
             </div>
+            {atCap && <p className="standing-cap">You&apos;ve earned today&apos;s {DAILY_SUBMIT_XP_CAP} right-away XP. Keep going: the rest still pays when your work is confirmed.</p>}
+          </section>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
-              <div>
-                <label htmlFor="nw-romanized" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Romanized spelling</label>
-                <input id="nw-romanized" type="text" value={newWordForm.romanized} onChange={e => setNewWordForm(f => ({ ...f, romanized: e.target.value }))} className="input" />
-              </div>
-              <div>
-                <label htmlFor="nw-traditional" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Chinese characters</label>
-                <input id="nw-traditional" type="text" value={newWordForm.traditional} onChange={e => setNewWordForm(f => ({ ...f, traditional: e.target.value }))} className="input" />
-              </div>
-            </div>
-
-            <div style={{ marginBottom: 16 }}>
-              <label htmlFor="nw-english" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>English meaning</label>
-              <input id="nw-english" type="text" value={newWordForm.english} onChange={e => setNewWordForm(f => ({ ...f, english: e.target.value }))} className="input" />
-            </div>
-
-            <div style={{ marginBottom: 16 }}>
-              <label htmlFor="nw-context-note" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Context note (optional)</label>
-              <input id="nw-context-note" type="text" value={newWordForm.contextNote} onChange={e => setNewWordForm(f => ({ ...f, contextNote: e.target.value }))}
-                placeholder="When/how is this word used?" className="input" />
-            </div>
-
-            <div style={{ marginBottom: 20 }}>
-              <label htmlFor="nw-reason" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Why should this be added? (optional)</label>
-              <textarea id="nw-reason" value={newWordForm.reason} onChange={e => setNewWordForm(f => ({ ...f, reason: e.target.value }))} rows={2}
-                className="input" style={{ resize: "vertical", padding: 12 }} />
-            </div>
-
-            <button className="btn-primary" onClick={submitNewWord} disabled={submittingWord} style={{ width: "100%" }}>
-              {submittingWord ? "Submitting..." : "Submit New Word"}
-            </button>
+          <h2 className="contribute-heading">Pick a task</h2>
+          <div className="task-grid">
+            {tasks.map(t => {
+              const Icon = t.icon;
+              const inner = (
+                <>
+                  <span className="task-icon" aria-hidden><Icon size={22} /></span>
+                  <span className="task-text">
+                    <strong>{t.title}</strong>
+                    <span>{t.blurb}</span>
+                    <span className="task-xp">+{t.xp.now} XP now · +{t.xp.confirmed} when {t.when}</span>
+                  </span>
+                  <ChevronRight size={18} aria-hidden className="task-arrow" />
+                </>
+              );
+              return t.href
+                ? <Link key={t.id} href={t.href} className="card task-card">{inner}</Link>
+                : <button key={t.id} type="button" className="card task-card" onClick={t.onClick}>{inner}</button>;
+            })}
           </div>
 
-          {/* My submissions */}
-          <div className="card" style={{ padding: 28, marginBottom: 32 }}>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "#1B1511", marginBottom: 16 }}>My Submissions</div>
-            {submissionsLoading ? (
+          <details className="card rewards-details">
+            <summary>How Builder points work</summary>
+            <table>
+              <thead><tr><th scope="col">You</th><th scope="col">Right away</th><th scope="col">Later</th></tr></thead>
+              <tbody>
+                {REWARD_ROWS.map(([type, label, when]) => (
+                  <tr key={type}>
+                    <th scope="row">{label}</th>
+                    <td>{CONTRIB_XP[type].now ? `+${CONTRIB_XP[type].now}` : "–"}</td>
+                    <td>+{CONTRIB_XP[type].confirmed} {when}{CONTRIB_XP[type].audioBonus ? ` (+${CONTRIB_XP[type].audioBonus} more if you record it)` : ""}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <ul>
+              <li>Right-away XP is capped at {DAILY_SUBMIT_XP_CAP} a day. XP for confirmed work has no cap.</li>
+              <li>If a custodian removes something, or turns a new word down, the XP it earned is taken back.</li>
+              <li>Contributing anything keeps your daily streak going, just like the daily challenge. The challenge&apos;s own XP is still there to earn.</li>
+              <li>Builder points reset every Monday. Last week&apos;s top builder in each dialect becomes its <Link href="/community/leaderboard">Voice</Link>.</li>
+              <li>Ranks: {CONTRIB_RANKS.map(r => `${r.name} (${r.minXp} XP)`).join(", ")}.</li>
+            </ul>
+          </details>
+
+          <section className="card" style={{ padding: 24, marginBottom: 28 }} aria-labelledby="mine-title">
+            <h2 id="mine-title" className="contribute-heading" style={{ margin: "0 0 14px" }}>Your contributions</h2>
+            {mine.submissions === null ? (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {[0, 1].map(i => <div key={i} className="shimmer" style={{ background: "#EBE1CF", borderRadius: 10, height: 56 }} />)}
               </div>
-            ) : !Array.isArray(submissions) || submissions.length === 0 ? (
-              <p style={{ fontSize: 14, color: "var(--color-text-muted)" }}>You haven&apos;t submitted anything yet. Add a new word above, or suggest an edit from the Dictionary.</p>
+            ) : submissions.length === 0 ? (
+              <p style={{ fontSize: 14, color: "var(--color-text-muted)", margin: 0 }}>Nothing yet. Pick a task above: recording a word takes about 30 seconds.</p>
             ) : (
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                {submissions.map(s => {
-                  const sc = STATUS_COLORS[s.status] || STATUS_COLORS.pending;
-                  return (
-                    <div key={s.id} style={{ padding: "12px 16px", borderRadius: 10, border: "1px solid #E3D7C3", background: "#F4EDE1" }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-                        <span style={{ fontSize: 13, fontWeight: 600, color: "#1B1511" }}>{TYPE_LABELS[s.type] || s.type}</span>
-                        <span style={{ fontSize: 11, background: sc.bg, color: sc.color, padding: "3px 10px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize" }}>{s.status}</span>
-                      </div>
-                      {s.payload?.proposedValue && <div style={{ fontSize: 13, color: "#5E4F3E" }}>→ {s.payload.proposedValue}</div>}
-                      {s.payload?.romanized && <div style={{ fontSize: 13, color: "#5E4F3E" }}>{s.payload.romanized} — {s.payload.english}</div>}
-                      {s.payload?.exampleText && <div style={{ fontSize: 13, color: "#5E4F3E" }}>&quot;{s.payload.exampleText}&quot;</div>}
-                      {s.payload?.description && <div style={{ fontSize: 13, color: "#5E4F3E" }}>{s.payload.description}</div>}
-                      {s.payload?.meaning && <div style={{ fontSize: 13, color: "#5E4F3E" }}>{s.payload.meaning}</div>}
-                      {s.type === "pronunciation_audio" && (
-                        <div style={{ fontSize: 13, color: "#5E4F3E" }}>Pronunciation recording{s.duration_ms ? ` (${(s.duration_ms / 1000).toFixed(1)}s)` : ""}</div>
-                      )}
-                      {s.status === "rejected" && s.review_note && (
-                        <div style={{ fontSize: 12, color: "#A3271F", marginTop: 6, fontStyle: "italic" }}>Custodian note: {s.review_note}</div>
-                      )}
-                      {s.status === "accepted" && (
-                        <div style={{ fontSize: 12, color: "#2F6B5A", marginTop: 6 }}>+{XP_REWARDS.contributionAccepted} XP awarded</div>
-                      )}
-                      {s.status === "published" && (
-                        s.xp_awarded ? (
-                          <div style={{ fontSize: 12, color: "#2F6B5A", marginTop: 6 }}>+{XP_REWARDS.contributionAccepted} XP awarded — the community upvoted this</div>
-                        ) : (
-                          <div style={{ fontSize: 12, color: "#6E5B46", marginTop: 6 }}>
-                            Live now{s.score != null ? ` · score ${s.score > 0 ? "+" : ""}${s.score}` : ""} — earns +{XP_REWARDS.contributionAccepted} XP once the community upvotes it
-                          </div>
-                        )
-                      )}
-                      {s.status === "removed" && (
-                        <div style={{ fontSize: 12, color: "#A3271F", marginTop: 6, fontStyle: "italic" }}>Removed by a custodian</div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+              <>
+                <ul className="mine-list">
+                  {(showAll ? submissions : submissions.slice(0, 8)).map(s => {
+                    const d = describe(s);
+                    const text = s.type === "pronunciation_audio" && wordName[s.word_id] ? `Recording of ${wordName[s.word_id]}` : summary(s);
+                    return (
+                      <li key={s.id}>
+                        <div className="mine-main">
+                          <span className="mine-type">{TYPE_LABELS[s.type] || s.type}</span>
+                          <span className="mine-text">{text}</span>
+                          {s.status === "rejected" && s.review_note && <span className="mine-note">Custodian&apos;s note: {s.review_note}</span>}
+                        </div>
+                        <div className="mine-side">
+                          <span className={`mine-status mine-status--${d.tone}`}>{d.label}</span>
+                          <span className="mine-xp">
+                            {s.xp_earned > 0 ? `+${s.xp_earned} XP` : s.xp_earned < 0 ? `${s.xp_earned} XP` : ""}
+                            {d.more ? <span> · +{d.more} {d.when}</span> : null}
+                          </span>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {submissions.length > 8 && !showAll && (
+                  <button type="button" className="btn-secondary" style={{ marginTop: 12 }} onClick={() => setShowAll(true)}>Show all {submissions.length}</button>
+                )}
+              </>
             )}
-          </div>
+          </section>
 
           {/* Become a custodian */}
           <div className="card" style={{ padding: 28 }}>
@@ -311,6 +370,10 @@ export default function ContributePage() {
             )}
           </div>
         </>
+      )}
+
+      {exampleWord && (
+        <ContributionModal word={exampleWord} type="usage_example" onClose={() => { setExampleWord(null); refresh(); }} />
       )}
     </div>
   );

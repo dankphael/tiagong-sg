@@ -1,6 +1,7 @@
 import { query } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
 import { XP_REWARDS } from '@/data/xpSystem';
+import { keepStreak, markChallengeDone } from '@/lib/streak';
 
 // Sources a client is allowed to claim XP for directly — exactly the
 // gameplay events wired to awardXp() in src/components/AppProvider.js.
@@ -11,10 +12,6 @@ const CLIENT_XP_SOURCES = ['correctAnswer', 'dailyComplete', 'speedRoundCorrect'
 // Soft anti-grind ceiling — not real anti-cheat (that needs server-side game
 // state), just enough to turn "any number, instantly" into "rate-limited".
 const MAX_XP_PER_24H = 2000;
-
-// The Singapore calendar day, computed by the database, so the daily
-// challenge rolls over at local midnight and a client clock can't skew it.
-const SG_TODAY = `(now() AT TIME ZONE 'Asia/Singapore')::date`;
 
 // POST { source } — award XP for a single gameplay event. The server looks
 // up the amount from XP_REWARDS; the client never names a number. Replaces
@@ -50,8 +47,9 @@ export async function POST(req) {
   }
 }
 
-// PATCH { lastDailyDate } — the one place streak changes: completing the
-// daily challenge. Streak is computed here, server-side, keyed off the
+// PATCH { lastDailyDate } — completing the daily challenge: keeps the
+// streak and marks today's challenge done (contributing also keeps the
+// streak, see api/contributions, but doesn't mark the challenge). Streak is computed here, server-side, keyed off the
 // PREVIOUS last_daily_date, so replaying the same date can never bump the
 // streak twice in one day. This route no longer accepts a client-supplied
 // xp or streak value.
@@ -65,25 +63,10 @@ export async function PATCH(req) {
       return Response.json({ error: 'lastDailyDate is required' }, { status: 400 });
     }
 
-    // last_daily_date is a DATE column: compare date to date. All SET
-    // expressions read the row's old values, so the CASE sees the PREVIOUS
-    // completion date.
-    const result = await query(
-      `UPDATE users SET
-         streak = CASE
-           WHEN last_daily_date = ${SG_TODAY} THEN streak
-           WHEN last_daily_date = ${SG_TODAY} - 1 THEN streak + 1
-           ELSE 1
-         END,
-         last_daily_date = ${SG_TODAY},
-         updated_at = CURRENT_TIMESTAMP
-       WHERE id = $1
-       RETURNING streak, to_char(last_daily_date, 'YYYY-MM-DD') AS last_daily_date`,
-      [decoded.userId]
-    );
-    const row = result.rows[0] || {};
+    const row = await keepStreak(query, decoded.userId);
+    await markChallengeDone(query, decoded.userId);
 
-    return Response.json({ ok: true, streak: row.streak, lastDailyDate: row.last_daily_date || null }, { status: 200 });
+    return Response.json({ ok: true, streak: row.streak, lastDailyDate: row.lastDailyDate }, { status: 200 });
   } catch (err) {
     console.error('Error updating streak:', err);
     return Response.json({ error: 'Failed to update streak' }, { status: 500 });

@@ -1,0 +1,48 @@
+'use client';
+
+import { useCallback } from "react";
+import { useApp } from "@/components/AppProvider";
+
+// POSTs a contribution. Resolves to { ok, data } or { ok: false, error }.
+export async function postContribution(body) {
+  const token = localStorage.getItem("auth_token");
+  try {
+    const res = await fetch("/api/contributions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return { ok: false, error: data.error || `Couldn't submit (${res.status})` };
+    return { ok: true, data };
+  } catch {
+    return { ok: false, error: "Network error. Please try again." };
+  }
+}
+
+// Shows the XP a submission paid right away (the server decides the amount,
+// see src/lib/contribXp.js) and adds it to the member's running total. The
+// first contribution of the day also keeps the streak going.
+export function useContribXpFeedback() {
+  const { setXp, showToast, noteStreakDay } = useApp();
+  return useCallback((data, label) => {
+    const xp = data?.xpAwarded || 0;
+    if (xp > 0) {
+      setXp(x => x + xp);
+      showToast(`+${xp} XP${label ? `: ${label}` : ""}`, "xp");
+    }
+    if (data?.streak) {
+      noteStreakDay(data.streak);
+      if (data.streak.extended) {
+        const n = data.streak.streak;
+        showToast(`Streak kept: ${n} day${n === 1 ? "" : "s"}`, "success");
+      }
+    }
+  }, [setXp, showToast, noteStreakDay]);
+}
+
+// Lower-case, tone marks and spacing removed, so "Tsia̍h-pá", "tsiah pa"
+// and "tsiahpa" all compare equal.
+export function foldText(s) {
+  return (s || "").normalize("NFD").replace(/[̀-ͯ̍͘]/g, "").toLowerCase().replace(/[\s\-'’.]/g, "");
+}

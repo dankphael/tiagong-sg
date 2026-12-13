@@ -6,6 +6,8 @@ import { useApp } from "@/components/AppProvider";
 import { useModalA11y } from "@/lib/useModalA11y";
 import AudioRecorder from "@/components/AudioRecorder";
 import { isSyntheticWordId } from "@/lib/wordId";
+import { CONTRIB_XP } from "@/data/contribRules";
+import { useContribXpFeedback } from "@/lib/contribute";
 
 const CORRECTION_FIELDS = [
   ["spelling", "Spelling / Chinese characters"],
@@ -27,6 +29,7 @@ const INSTANT_PUBLISH_TYPES = ["correction", "usage_example", "pronunciation_aud
 export default function ContributionModal({ word, type, onClose }) {
   const router = useRouter();
   const { currentUser, showToast, refreshOverlay } = useApp();
+  const giveXp = useContribXpFeedback();
   const [field, setField] = useState("definition");
   const [proposedValue, setProposedValue] = useState("");
   const [meaning, setMeaning] = useState("");
@@ -104,6 +107,7 @@ export default function ContributionModal({ word, type, onClose }) {
         } else {
           showToast("Thanks! A Language Custodian will review your submission.", "success");
         }
+        giveXp(data, type === "error_flag" ? null : "thanks for adding to the archive");
         onClose();
       }
     } catch (e) {
@@ -181,6 +185,8 @@ export default function ContributionModal({ word, type, onClose }) {
           </>
         )}
 
+        <details className="flow-more" style={{ marginBottom: 20 }}>
+          <summary>More details (optional)</summary>
         {type !== "error_flag" && (
           <>
             <label htmlFor="cm-context-note" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Context note (optional)</label>
@@ -193,7 +199,16 @@ export default function ContributionModal({ word, type, onClose }) {
         <label htmlFor="cm-reason" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Why do you think this is right? (optional)</label>
         <textarea id="cm-reason" value={reason} onChange={e => setReason(e.target.value)} rows={2}
           placeholder={type === "error_flag" ? "Any evidence or background that helps a custodian review this" : "Any evidence or background that helps others judge this"}
-          className="input" style={{ marginBottom: 24, resize: "vertical", padding: 12 }} />
+          className="input" style={{ marginBottom: 4, resize: "vertical", padding: 12 }} />
+
+        </details>
+
+        {CONTRIB_XP[type] && (
+          <p style={{ fontSize: 12, color: "var(--color-text-muted)", margin: "0 0 16px" }}>
+            {CONTRIB_XP[type].now > 0 && <>Earns <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].now} XP</strong> now and </>}
+            <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].confirmed} XP</strong> {type === "error_flag" ? "if a custodian confirms the problem" : "when someone upvotes it"}.
+          </p>
+        )}
 
         <div style={{ display: "flex", gap: 12 }}>
           <button onClick={onClose} style={{ flex: 1, padding: "12px", borderRadius: 10, background: "#F5F0EA", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>

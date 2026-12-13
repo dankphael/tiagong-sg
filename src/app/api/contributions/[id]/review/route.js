@@ -1,7 +1,8 @@
 import { query, withTransaction } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
-import { XP_REWARDS } from '@/data/xpSystem';
 import { insertVariant, resolveContributorName } from '@/lib/variants';
+import { awardConfirmXp, clawbackXp } from '@/lib/contribXp';
+import { communityWordId } from '@/lib/wordId';
 
 // PATCH {action: 'accept'|'reject', note} — a custodian reviews a pending
 // contribution. Only 'new_word' (mints a brand-new dictionary card) and
@@ -56,17 +57,33 @@ export async function PATCH(req, { params }) {
         [newStatus, decoded.userId, note || null, id]
       );
 
+      const audioClipId = contribution.payload?.audioClipId || null;
       if (action === 'accept') {
         if (contribution.type !== 'error_flag') {
           const contributorName = await resolveContributorName(contribution.user_id, client);
-          // xpAwarded: true — the unconditional XP grant below already pays
-          // out for this variant, so the vote route must not pay it again if
-          // it also crosses the upvote threshold.
-          await insertVariant(contribution, contributorName, { xpAwarded: true }, client);
+          // xpAwarded: true — the confirmed XP below pays out for this
+          // variant, so the vote route must not pay it again if it also
+          // crosses the upvote threshold.
+          const variantId = await insertVariant(contribution, contributorName, { xpAwarded: true }, client);
+
+          // A new word submitted with its own recording: publish the clip
+          // as the new card's first pronunciation. contribution_id is left
+          // empty so removing just the recording later doesn't take the
+          // word (and its XP) down with it; the recording bonus is paid
+          // below, so votes on it pay nothing more.
+          if (contribution.type === 'new_word' && audioClipId) {
+            await client.query(
+              `INSERT INTO word_variants (contribution_id, word_id, dialect, variant_type, payload, contributor_name, xp_awarded)
+               VALUES (NULL, $1, $2, 'pronunciation', $3, $4, true)`,
+              [communityWordId(variantId), contribution.dialect, JSON.stringify({ audioClipId }), contributorName]
+            );
+          }
         }
 
-        await client.query(`UPDATE users SET xp = xp + $1 WHERE id = $2`, [XP_REWARDS.contributionAccepted, contribution.user_id]);
-        await client.query(`INSERT INTO xp_events (user_id, amount, source) VALUES ($1, $2, 'contribution_accepted')`, [contribution.user_id, XP_REWARDS.contributionAccepted]);
+        await awardConfirmXp(client, contribution.user_id, contribution, { hasAudio: !!audioClipId });
+      } else {
+        // Turned down: return any "right away" XP the submission earned.
+        await clawbackXp(client, contribution.id);
       }
 
       return updated.rows[0];

@@ -1,5 +1,6 @@
 import { query, withTransaction } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
+import { clawbackXp } from '@/lib/contribXp';
 
 // DELETE — an admin or a custodian of the variant's dialect removes a
 // published community contribution (audio, correction, example,
@@ -33,6 +34,8 @@ export async function DELETE(req, { params }) {
       await client.query(`DELETE FROM word_variants WHERE id = $1`, [id]);
       if (variant.contribution_id != null) {
         await client.query(`UPDATE contributions SET status = 'removed', updated_at = CURRENT_TIMESTAMP WHERE id = $1`, [variant.contribution_id]);
+        // Removed content keeps none of the XP it earned.
+        await clawbackXp(client, variant.contribution_id);
       }
     });
 

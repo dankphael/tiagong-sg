@@ -6,7 +6,7 @@ import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import DialectSeal from "@/components/DialectSeal";
 import { relativeTime } from "@/lib/time";
-import { Sparkles, Mic, UserPlus, PenLine, Users, ArrowRight } from "lucide-react";
+import { Sparkles, Mic, UserPlus, PenLine, Users, ArrowRight, Hammer } from "lucide-react";
 import EmptyState from "@/components/EmptyState";
 
 const KIND_ICONS = {
@@ -26,6 +26,7 @@ export default function HappeningPage() {
   useEffect(() => { loadDictionary(); }, [loadDictionary]);
   const [activity, setActivity] = useState([]);
   const [activityLoading, setActivityLoading] = useState(true);
+  const [builders, setBuilders] = useState([]);
 
   useEffect(() => {
     fetch('/api/community/activity')
@@ -33,6 +34,10 @@ export default function HappeningPage() {
       .then(data => setActivity(Array.isArray(data) ? data : []))
       .catch(() => setActivity([]))
       .finally(() => setActivityLoading(false));
+    fetch('/api/community/leaderboard?board=builders')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => setBuilders(Array.isArray(data?.top) ? data.top.slice(0, 3) : []))
+      .catch(() => setBuilders([]));
   }, []);
 
   const coverage = useMemo(() => dialects.map(d => {
@@ -83,6 +88,28 @@ export default function HappeningPage() {
       </section>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <section className="card" style={{ padding: 24 }} aria-labelledby="builders-title">
+          <h2 id="builders-title" className="community-section-title">
+            <Hammer size={15} color="#7A5718" aria-hidden /> Top builders this week
+          </h2>
+          {builders.length === 0 ? (
+            <p style={{ fontSize: 13, color: 'var(--color-text-muted)', margin: 0 }}>
+              Nobody has added anything yet this week. <Link href="/contribute">Be the first builder</Link>.
+            </p>
+          ) : (
+            <ol className="builders-strip">
+              {builders.map(b => (
+                <li key={b.userId}>
+                  <span className="builders-rank">{b.rank}</span>
+                  <Link href={`/member/${b.userId}`}>{b.name}</Link>
+                  <span className="builders-score">{b.score} pts</span>
+                </li>
+              ))}
+            </ol>
+          )}
+          <Link href="/community/leaderboard" style={{ display: 'inline-block', marginTop: 10, fontSize: 13, fontWeight: 600 }}>See the full board</Link>
+        </section>
+
         {needsVoice.length > 0 && (
           <section className="card" style={{ padding: 24 }} aria-labelledby="needs-voice-title">
             <h2 id="needs-voice-title" className="community-section-title">

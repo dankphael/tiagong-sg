@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Play, ChevronUp, ChevronDown, ChevronsDown } from "lucide-react";
+import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import { playClip as playClipShared } from "@/lib/audioPlayback";
 
@@ -42,6 +43,17 @@ function variantValue(v) {
 // already fetched in bulk (dictionary/page.js does one request for every
 // card on the page instead of one per card). When omitted — WordDetailModal
 // renders a single card at a time — this component fetches its own votes.
+// The contributor's name, linked to their member page when we know who
+// they are (the overlay includes contributor_id for member contributions).
+function Credit({ v }) {
+  if (!v.contributor_id) return <>{v.contributor_name}</>;
+  return (
+    <Link href={`/member/${v.contributor_id}`} onClick={e => e.stopPropagation()} style={{ color: "inherit", fontWeight: 600 }}>
+      {v.contributor_name}
+    </Link>
+  );
+}
+
 export default function VariantChips({ variants, canModerate, onRemove, voteMap }) {
   const { currentUser, showToast } = useApp();
   const [voteState, setVoteState] = useState({}); // { [variantId]: {up, down, score, myVote} }
@@ -146,16 +158,23 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap 
 
         <div style={{ flex: 1, minWidth: 0 }}>
           {isPronunciation ? (
-            <button onClick={() => playClip(v.payload?.audioClipId)}
-              style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: 20, padding: "4px 10px", fontSize: 11, color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-              <Play size={10} fill="currentColor" /> {v.contributor_name || "Recording"}
-            </button>
+            <>
+              <button onClick={() => playClip(v.payload?.audioClipId)}
+                style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: 20, padding: "4px 10px", fontSize: 11, color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                <Play size={10} fill="currentColor" /> {v.contributor_name ? "Play" : "Recording"}
+              </button>
+              {v.contributor_name && (
+                <span style={{ fontSize: 11, color: "var(--color-text-muted)", marginLeft: 6 }}>
+                  Voice by <Credit v={v} />
+                </span>
+              )}
+            </>
           ) : (
             <div style={{ fontSize: 12, color: "#1B1511" }}>
               <span style={{ fontWeight: 600, color: "#2F6B5A" }}>{VARIANT_LABELS[v.variant_type] || v.variant_type}:</span>{" "}
               {variantValue(v)}
               {v.context_note && <span style={{ color: "#6E5B46", fontStyle: "italic" }}> — &quot;{v.context_note}&quot;</span>}
-              {v.contributor_name && <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>Contributed by {v.contributor_name}</div>}
+              {v.contributor_name && <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>Contributed by <Credit v={v} /></div>}
             </div>
           )}
         </div>

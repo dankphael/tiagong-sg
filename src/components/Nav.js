@@ -30,7 +30,7 @@ export function Nav() {
   const [queueCount, setQueueCount] = useState(0);
   const accountRef = useRef(null);
   const pathname = usePathname();
-  const { currentUser, handleLogout, streak, dailyCompleted, selectedDialect } = useApp();
+  const { currentUser, handleLogout, streak, dailyCompleted, streakKeptToday, selectedDialect } = useApp();
   // Once a learner has a dialect in progress, "Learn" jumps straight back
   // into it instead of the dialect-chooser grid.
   const learnHref = selectedDialect ? `/learn/${selectedDialect}` : "/learn";
@@ -103,10 +103,10 @@ export function Nav() {
 
       <div style={{ display: "flex", alignItems: "center", gap: 12, flexShrink: 0 }}>
         {currentUser && (
-          <div title={dailyCompleted ? "Today's daily challenge is done" : "Complete today's daily challenge to keep your streak"}
+          <div title={dailyCompleted ? "Today's daily challenge is done" : streakKeptToday ? "Streak kept today. The daily challenge is still open." : "Do the daily challenge or contribute something to keep your streak"}
             aria-label={`${streak} day streak`}
-            style={{ display: "flex", alignItems: "center", gap: 5, color: dailyCompleted ? "var(--color-gold-light)" : "var(--color-on-dark-muted)", fontSize: 14, fontWeight: 700 }}>
-            <Flame size={16} fill={dailyCompleted ? "currentColor" : "none"} aria-hidden /> {streak}
+            style={{ display: "flex", alignItems: "center", gap: 5, color: streakKeptToday || dailyCompleted ? "var(--color-gold-light)" : "var(--color-on-dark-muted)", fontSize: 14, fontWeight: 700 }}>
+            <Flame size={16} fill={streakKeptToday || dailyCompleted ? "currentColor" : "none"} aria-hidden /> {streak}
           </div>
         )}
         {currentUser && (

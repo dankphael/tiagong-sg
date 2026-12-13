@@ -32,6 +32,12 @@ export async function GET(req, { params }) {
     const contributions = {};
     for (const row of contribResult.rows) contributions[row.type] = Number(row.n);
 
+    // Lifetime contribution XP, for the contributor rank.
+    const contribXpResult = await query(
+      `SELECT COALESCE(SUM(amount), 0)::int AS xp FROM xp_events WHERE user_id = $1 AND source LIKE 'contrib%'`,
+      [userId]
+    );
+
     return Response.json({
       id: u.id,
       firstName: u.first_name,
@@ -47,6 +53,7 @@ export async function GET(req, { params }) {
       streak: u.streak || 0,
       memberSince: u.created_at,
       contributions,
+      contribXp: contribXpResult.rows[0].xp,
     }, {
       status: 200,
       headers: { 'Cache-Control': 'public, max-age=60' },

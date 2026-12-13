@@ -1,23 +1,12 @@
 import { query } from '@/lib/db';
 import { extractToken, verifyToken } from '@/lib/auth';
+import { weekStartUtc } from '@/lib/sgWeek';
+import { dialects } from '@/data/staticData';
 
-const SGT_OFFSET_MS = 8 * 60 * 60 * 1000;
-
-// Monday 00:00 Singapore time, expressed as a true UTC instant. Assumes
-// created_at is stored as a UTC timestamp (Postgres default
-// CURRENT_TIMESTAMP behavior) — good enough for a weekly leaderboard, not
-// meant to be to-the-second precise. The Builders board windows on
-// contributions.created_at rather than reviewed_at: most contribution types
-// now publish instantly and are never explicitly "reviewed" (see
-// api/contributions/route.js), so reviewed_at is NULL for them.
-function weekStartUtc(offsetWeeks = 0) {
-  const nowSgt = new Date(Date.now() + SGT_OFFSET_MS);
-  const day = nowSgt.getUTCDay();
-  const diffToMonday = day === 0 ? 6 : day - 1;
-  const mondaySgt = Date.UTC(nowSgt.getUTCFullYear(), nowSgt.getUTCMonth(), nowSgt.getUTCDate() - diffToMonday - offsetWeeks * 7, 0, 0, 0);
-  return new Date(mondaySgt - SGT_OFFSET_MS);
-}
-
+// The Builders board counts contribution XP (xp_events whose source starts
+// with "contrib", see src/lib/contribXp.js), so it weighs a recorded new
+// word above a one-letter fix and drops anything a custodian removed.
+// Learners counts every other XP event (lessons and games).
 function displayName(row) {
   return `${row.first_name || ''} ${row.last_name || ''}`.trim() || 'A community member';
 }
@@ -34,26 +23,42 @@ function rowToEntry(row) {
   };
 }
 
-async function fetchBoard(board, dialect, weekStart) {
+const DIALECT_ID_BY_NAME = Object.fromEntries(dialects.map(d => [d.name, d.id]));
+const ACTIVE_MEMBER = `NOT COALESCE(u.leaderboard_opt_out, false) AND NOT COALESCE(u.deactivated, false)`;
+// The contribution an XP row belongs to, as text (NULL for older rows that
+// don't name one) — compared as text so no cast can fail.
+const CONTRIB_ID_OF_SOURCE = `substring(xe.source from '^contrib_[a-z]+:([0-9]+)$')`;
+
+// One board for the window [from, to). `dialect` is a display name
+// ("Hokkien"): Learners filters by the member's own dialect, Builders by
+// the dialect of the work they contributed.
+async function fetchBoard(board, dialect, from, to = null, limit = null) {
+  const params = [from];
+  let windowClause = '';
+  if (to) { params.push(to); windowClause = `AND xe.created_at < $${params.length}`; }
+  const limitClause = limit ? `LIMIT ${Number(limit)}` : '';
+
   if (board === 'builders') {
-    const params = [weekStart];
-    let dialectClause = '';
-    if (dialect) { params.push(dialect); dialectClause = `AND c.dialect = $${params.length}`; }
+    let dialectJoin = '';
+    if (dialect) {
+      params.push(DIALECT_ID_BY_NAME[dialect] || dialect);
+      dialectJoin = `JOIN contributions c ON c.id::text = ${CONTRIB_ID_OF_SOURCE} AND c.dialect = $${params.length}`;
+    }
     const result = await query(
       `SELECT u.id, u.first_name, u.last_name, u.gender, u.role, u.verified,
-              COUNT(c.id) AS score,
-              RANK() OVER (ORDER BY COUNT(c.id) DESC) AS rank
-       FROM users u
-       JOIN contributions c ON c.user_id = u.id AND c.status IN ('accepted', 'published') AND c.created_at >= $1 ${dialectClause}
-       WHERE NOT COALESCE(u.leaderboard_opt_out, false) AND NOT COALESCE(u.deactivated, false)
+              SUM(xe.amount) AS score, RANK() OVER (ORDER BY SUM(xe.amount) DESC) AS rank
+       FROM xp_events xe
+       JOIN users u ON u.id = xe.user_id
+       ${dialectJoin}
+       WHERE xe.source LIKE 'contrib%' AND xe.created_at >= $1 ${windowClause} AND ${ACTIVE_MEMBER}
        GROUP BY u.id
-       ORDER BY score DESC`,
+       HAVING SUM(xe.amount) > 0
+       ORDER BY score DESC ${limitClause}`,
       params
     );
     return result.rows;
   }
 
-  const params = [weekStart];
   let dialectClause = '';
   if (dialect) { params.push(dialect); dialectClause = `AND u.dialect_group = $${params.length}`; }
   const result = await query(
@@ -61,14 +66,32 @@ async function fetchBoard(board, dialect, weekStart) {
             COALESCE(SUM(xe.amount), 0) AS score,
             RANK() OVER (ORDER BY COALESCE(SUM(xe.amount), 0) DESC) AS rank
      FROM users u
-     LEFT JOIN xp_events xe ON xe.user_id = u.id AND xe.created_at >= $1
-     WHERE NOT COALESCE(u.leaderboard_opt_out, false) AND NOT COALESCE(u.deactivated, false) ${dialectClause}
+     LEFT JOIN xp_events xe ON xe.user_id = u.id AND xe.created_at >= $1 ${windowClause}
+       AND (xe.source IS NULL OR xe.source NOT LIKE 'contrib%')
+     WHERE ${ACTIVE_MEMBER} ${dialectClause}
      GROUP BY u.id
      HAVING COALESCE(SUM(xe.amount), 0) > 0
-     ORDER BY score DESC`,
+     ORDER BY score DESC ${limitClause}`,
     params
   );
   return result.rows;
+}
+
+// Last week's top builder in each dialect: the "Voice of Hokkien" and so on.
+async function fetchVoices(from, to) {
+  const result = await query(
+    `SELECT DISTINCT ON (c.dialect) c.dialect, u.id, u.first_name, u.last_name, u.gender, u.role, u.verified,
+            SUM(xe.amount) AS score, 1 AS rank
+     FROM xp_events xe
+     JOIN users u ON u.id = xe.user_id
+     JOIN contributions c ON c.id::text = ${CONTRIB_ID_OF_SOURCE}
+     WHERE xe.source LIKE 'contrib%' AND xe.created_at >= $1 AND xe.created_at < $2 AND ${ACTIVE_MEMBER}
+     GROUP BY c.dialect, u.id
+     HAVING SUM(xe.amount) > 0
+     ORDER BY c.dialect, score DESC`,
+    [from, to]
+  );
+  return result.rows.map(r => ({ dialect: r.dialect, ...rowToEntry(r) }));
 }
 
 // GET ?board=learners|builders&dialect=<display name, optional> — public
@@ -85,31 +108,11 @@ export async function GET(req) {
 
     const currentRows = await fetchBoard(board, dialect, currentWeekStart);
 
-    // Previous week's champions need a closed [prevWeekStart, currentWeekStart)
-    // window, not the >= used by fetchBoard, so this is a separate query.
-    const champParams = dialect ? [prevWeekStart, currentWeekStart, dialect] : [prevWeekStart, currentWeekStart];
-    const champDialectClause = board === 'builders'
-      ? (dialect ? 'AND c.dialect = $3' : '')
-      : (dialect ? 'AND u.dialect_group = $3' : '');
-    const champRows = board === 'builders'
-      ? (await query(
-          `SELECT u.id, u.first_name, u.last_name, u.gender, u.role, u.verified,
-                  COUNT(c.id) AS score, RANK() OVER (ORDER BY COUNT(c.id) DESC) AS rank
-           FROM users u
-           JOIN contributions c ON c.user_id = u.id AND c.status IN ('accepted', 'published') AND c.created_at >= $1 AND c.created_at < $2 ${champDialectClause}
-           WHERE NOT COALESCE(u.leaderboard_opt_out, false) AND NOT COALESCE(u.deactivated, false)
-           GROUP BY u.id ORDER BY score DESC LIMIT 3`,
-          champParams
-        )).rows
-      : (await query(
-          `SELECT u.id, u.first_name, u.last_name, u.gender, u.role, u.verified,
-                  COALESCE(SUM(xe.amount), 0) AS score, RANK() OVER (ORDER BY COALESCE(SUM(xe.amount), 0) DESC) AS rank
-           FROM users u
-           LEFT JOIN xp_events xe ON xe.user_id = u.id AND xe.created_at >= $1 AND xe.created_at < $2
-           WHERE NOT COALESCE(u.leaderboard_opt_out, false) AND NOT COALESCE(u.deactivated, false) ${champDialectClause}
-           GROUP BY u.id HAVING COALESCE(SUM(xe.amount), 0) > 0 ORDER BY score DESC LIMIT 3`,
-          champParams
-        )).rows;
+    // Last week's champions use the closed window [prevWeekStart, currentWeekStart).
+    const [champRows, voices] = await Promise.all([
+      fetchBoard(board, dialect, prevWeekStart, currentWeekStart, 3),
+      board === 'builders' && !dialect ? fetchVoices(prevWeekStart, currentWeekStart) : Promise.resolve([]),
+    ]);
 
     const token = extractToken(req);
     const decoded = token ? verifyToken(token) : null;
@@ -119,6 +122,7 @@ export async function GET(req) {
       top: currentRows.slice(0, 10).map(rowToEntry),
       me: meRow ? rowToEntry(meRow) : null,
       champions: champRows.map(rowToEntry),
+      voices,
     }, {
       status: 200,
       headers: { 'Cache-Control': 'public, max-age=60' },

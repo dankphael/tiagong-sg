@@ -1,4 +1,5 @@
 import { query } from '@/lib/db';
+import { CHALLENGE_DONE_TODAY_SQL } from '@/lib/streak';
 import { requireAuth } from '@/lib/auth';
 import { getAvatar } from '@/lib/avatar';
 
@@ -10,7 +11,7 @@ export async function GET(req) {
     const result = await query(
       `SELECT id, email, username, first_name, last_name, age, occupation, dialect_group, role, gender, progress, dialects_known, xp, streak, to_char(last_daily_date, 'YYYY-MM-DD') AS last_daily_date,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified, custodian_dialects, account_type, deactivated,
-       heritage_story, leaderboard_opt_out
+       heritage_story, leaderboard_opt_out, ${CHALLENGE_DONE_TODAY_SQL} AS challenge_done
        FROM users WHERE id = $1`,
       [decoded.userId]
     );
@@ -41,6 +42,7 @@ export async function GET(req) {
         xp: u.xp || 0,
         streak: u.streak || 0,
         lastDailyDate: u.last_daily_date || null,
+        challengeDoneToday: !!u.challenge_done,
         intent: u.intent,
         offerings: u.offerings || [],
         availability: u.availability || [],

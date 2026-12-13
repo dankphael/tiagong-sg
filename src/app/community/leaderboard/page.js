@@ -6,7 +6,9 @@ import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import DialectSeal from "@/components/DialectSeal";
 import AvatarDot from "@/components/community/AvatarDot";
-import { Crown } from "lucide-react";
+import { Crown, Mic } from "lucide-react";
+
+const DIALECT_BY_ID = Object.fromEntries(dialects.map(d => [d.id, d]));
 
 function LeaderboardRow({ entry, highlight }) {
   return (
@@ -57,7 +59,7 @@ export default function LeaderboardPage() {
   return (
     <div style={{ maxWidth: 720, margin: '0 auto' }}>
       <p style={{ textAlign: 'center', fontSize: 14, color: 'var(--color-text-muted)', margin: '0 0 20px' }}>
-        <strong>Learners</strong> earn XP from lessons and games. <strong>Builders</strong> score a point for every word or recording they add. Both boards reset at midnight every Monday, Singapore time.
+        <strong>Learners</strong> earn XP from lessons and games. <strong>Builders</strong> earn points for every word, recording and example they add, and more once the community confirms it. Both boards reset at midnight every Monday, Singapore time. <Link href="/contribute">How to earn Builder points</Link>
       </p>
       <div className="card leaderboard-card" style={{ padding: 24 }}>
         <div className="pill-toggle" style={{ marginBottom: 16 }}>
@@ -88,6 +90,26 @@ export default function LeaderboardPage() {
           </div>
         ) : (
           <>
+            {board === 'builders' && leaderboard?.voices?.length > 0 && (
+              <div className="voices-panel">
+                <div className="voices-title"><Mic size={13} aria-hidden /> Last week&apos;s voices</div>
+                <ul>
+                  {leaderboard.voices.map(v => {
+                    const d = DIALECT_BY_ID[v.dialect];
+                    return (
+                      <li key={v.dialect}>
+                        <DialectSeal dialect={d || v.dialect} size={28} />
+                        <span>
+                          <span className="voices-role">Voice of {d?.name || v.dialect}</span>
+                          <Link href={`/member/${v.userId}`}>{v.name}</Link>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+
             {leaderboard?.champions?.length > 0 && (
               <div style={{ background: 'linear-gradient(135deg, #FEF3E2, #FEF9E7)', border: '1px solid #D4860B30', borderRadius: 12, padding: '12px 14px', marginBottom: 16 }}>
                 <div style={{ fontSize: 11, fontWeight: 700, color: '#8B6020', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 5 }}>
