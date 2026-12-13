@@ -10,7 +10,7 @@ import {
   Repeat, MessageCircle, ScrollText, Mic, Bookmark, MoreHorizontal, PenLine, Quote, AlertTriangle,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
-import { SealChip, ContributeCallout } from "@/components/ui";
+import { SealChip, ContributeCallout, DraftBadge, isDraftEntry } from "@/components/ui";
 import { dialects, lessons } from "@/data/staticData";
 import { staticPhraseId, communityWordId } from "@/lib/wordId";
 import ContributionModal from "@/components/ContributionModal";
@@ -140,6 +140,7 @@ export default function DictionaryPage() {
             dialectIcon: dialectInfo?.icon || "",
             category,
             variants: overlay.variants[wordId] || [],
+            verifiedBy: p.verifiedBy || null,
           });
         }
       }
@@ -159,6 +160,7 @@ export default function DictionaryPage() {
         dialectIcon: dialectInfo?.icon || "",
         category: cat,
         variants: overlay.variants[word.id] || [],
+        verifiedBy: word.verified_by || null,
       });
     }
     for (const nw of overlay.newWords || []) {
@@ -542,6 +544,7 @@ export default function DictionaryPage() {
                           Community
                         </span>
                       )}
+                      {isDraftEntry(p) && <DraftBadge />}
                     </div>
                     <div className="romanized" style={{ fontSize: 22, fontWeight: 700, color: "#1B1511", marginBottom: 2 }}>
                       {p.phrase}

@@ -308,7 +308,7 @@ function GuestHome({ progress }) {
             <div className="home-hero-cn" lang="zh" style={{ marginBottom: 0 }}>一字一音</div>
             <h2 id="record-title">Words start as drafts. Speakers make them real.</h2>
             <ol className="how-steps">
-              <li><span><strong>A word goes up.</strong> Speakers add the words they know are missing, and some entries start as an AI draft, clearly marked.</span></li>
+              <li><span><strong>A word goes up.</strong> Speakers add the words they know are missing. The starting set began as AI drafts, each labelled until a speaker checks it.</span></li>
               <li><span><strong>Speakers fix and record it.</strong> Anyone who grew up with the dialect can correct it and add their pronunciation.</span></li>
               <li><span><strong>The community votes.</strong> The best recording rises to the top and is what learners hear.</span></li>
             </ol>
