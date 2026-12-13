@@ -218,7 +218,7 @@ function DialectPlatformContent() {
                 <PenLine size={20} color="#A3271F" />
                 <div style={{ fontWeight: 700, color: "var(--color-text)" }}>Add what you know</div>
               </div>
-              <p style={{ fontSize: 13, color: "var(--color-text-muted)" }}>Every word here started as an AI draft — add a meaning, pronunciation, or correction from your own dialect.</p>
+              <p style={{ fontSize: 13, color: "var(--color-text-muted)" }}>Add a missing word, or a meaning, pronunciation or correction from your own dialect.</p>
             </div>
           </Link>
         </div>
@@ -306,9 +306,9 @@ function GuestHome({ progress }) {
           </div>
           <div className="record-band-body">
             <div className="home-hero-cn" lang="zh" style={{ marginBottom: 0 }}>一字一音</div>
-            <h2 id="record-title">Every word starts as a draft. Speakers make it real.</h2>
+            <h2 id="record-title">Words start as drafts. Speakers make them real.</h2>
             <ol className="how-steps">
-              <li><span><strong>A draft goes up.</strong> Each entry begins as an AI-drafted meaning and romanisation, clearly marked.</span></li>
+              <li><span><strong>A word goes up.</strong> Speakers add the words they know are missing, and some entries start as an AI draft, clearly marked.</span></li>
               <li><span><strong>Speakers fix and record it.</strong> Anyone who grew up with the dialect can correct it and add their pronunciation.</span></li>
               <li><span><strong>The community votes.</strong> The best recording rises to the top and is what learners hear.</span></li>
             </ol>

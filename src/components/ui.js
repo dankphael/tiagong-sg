@@ -101,8 +101,9 @@ export function DialectTooltip({ phrase, meaning, romanization, color = "#A3271F
 
 // Nudges a visitor toward /contribute (or wherever `href` points), styled
 // like the home page's ProfileNudge — amber card, bold lead, arrow link.
-// tiagongSG's dictionary is an AI-drafted skeleton the community corrects,
-// records and grows (see about/page.js's "How are the phrases sourced?");
+// tiagongSG's dictionary mixes AI-drafted entries and member-added words,
+// which the community corrects, records and grows (see about/page.js's
+// "How are the phrases sourced?");
 // this is the recurring reminder of that, placed wherever someone is most
 // likely to have something to add. `compact` tightens the padding for
 // mid-page strips (e.g. between a game and its XP bar).
