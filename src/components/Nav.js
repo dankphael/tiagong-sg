@@ -4,18 +4,18 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, Flame, ChevronDown, User } from "lucide-react";
+import { Menu, X, Flame, ChevronDown, User, Inbox } from "lucide-react";
 import { useApp } from "./AppProvider";
+import { useInboxCount } from "@/lib/useConnections";
 
-// Five primary destinations. Singlish, Associations and About live in the
-// footer (and in the mobile menu), and the account-only pages (profile,
-// custodian queue, admin) live under the account menu, so the bar stays
-// short enough to read at a glance.
+// Four primary destinations. Singlish, Associations and About live in the
+// footer (and in the mobile menu), messages sit behind the inbox icon, and
+// the account-only pages (profile, custodian queue, admin) live under the
+// account menu, so the bar stays short enough to read at a glance.
 const PRIMARY = [
   ["/dictionary", "Dictionary", "dictionary"],
   ["/contribute", "Contribute", "contribute"],
   ["/community", "Community", "community"],
-  ["/network", "Sin Sehs", "network"],
 ];
 
 const SECONDARY = [
@@ -37,6 +37,7 @@ export function Nav() {
   const isAdmin = currentUser?.accountType === 'admin';
   const isCustodian = currentUser?.custodianDialects?.length > 0 || isAdmin;
   const activeScreen = pathname === "/" ? "home" : pathname.replace(/^\//, "").split("/")[0];
+  const inboxCount = useInboxCount(currentUser?.id, pathname);
 
   useEffect(() => {
     if (!isCustodian) { setQueueCount(0); return; }
@@ -107,6 +108,14 @@ export function Nav() {
             style={{ display: "flex", alignItems: "center", gap: 5, color: dailyCompleted ? "var(--color-gold-light)" : "var(--color-on-dark-muted)", fontSize: 14, fontWeight: 700 }}>
             <Flame size={16} fill={dailyCompleted ? "currentColor" : "none"} aria-hidden /> {streak}
           </div>
+        )}
+        {currentUser && (
+          <Link href="/messages" className={`nav-inbox${activeScreen === "messages" ? " active" : ""}`}
+            aria-label={inboxCount ? `Messages, ${inboxCount} new` : "Messages"} title="Messages"
+            aria-current={activeScreen === "messages" ? "page" : undefined}>
+            <Inbox size={18} aria-hidden />
+            {inboxCount > 0 && <span className="nav-count" aria-hidden>{inboxCount > 99 ? "99+" : inboxCount}</span>}
+          </Link>
         )}
         {currentUser ? (
           <div ref={accountRef} className="nav-account nav-desktop-only">

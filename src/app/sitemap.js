@@ -1,6 +1,6 @@
 import { dialects } from "@/data/staticData";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tiagong.sg";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tiagongsg.com";
 
 export default function sitemap() {
   const staticRoutes = [
@@ -9,6 +9,7 @@ export default function sitemap() {
     { path: "/learn", priority: 0.9 },
     { path: "/singlish", priority: 0.8 },
     { path: "/community", priority: 0.7 },
+    { path: "/community/leaderboard", priority: 0.5 },
     { path: "/associations", priority: 0.7 },
     { path: "/about", priority: 0.6 },
     { path: "/contribute", priority: 0.6 },

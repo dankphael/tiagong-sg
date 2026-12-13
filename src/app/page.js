@@ -119,7 +119,7 @@ function LegacyRedirect() {
     const dialectParam = searchParams.get('dialect');
 
     const routeMap = {
-      search: '/dictionary', singlish: '/singlish', network: '/network',
+      search: '/dictionary', singlish: '/singlish', network: '/community/people',
       profile: '/profile', associations: '/associations', about: '/about',
     };
 

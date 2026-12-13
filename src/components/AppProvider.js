@@ -345,7 +345,7 @@ export function AppProvider({ children }) {
 
   // Loads the ~1.7MB dictionary.json — only the pages that actually read
   // apiWords call this on mount (dictionary, learn/[dialect], custodian,
-  // community, about); every other route (network, profile, signin, …)
+  // community, about); every other route (people, profile, signin, …)
   // never pays the fetch/parse cost. Ref-guarded so multiple consumer pages
   // mounting don't refetch once it's loaded; a failed attempt clears the
   // ref so a retry can try again.
@@ -361,7 +361,7 @@ export function AppProvider({ children }) {
       .finally(() => setWordsLoading(false));
   }, []);
 
-  // Loads the member directory — only network/ and member/[id]/ call this,
+  // Loads the member directory — only community/people and member/[id] call this,
   // since they're the only consumers of registeredUsers. Requires a signed-
   // in session (the API is auth-gated); a no-op for guests.
   const loadProfiles = useCallback(() => {
