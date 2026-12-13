@@ -310,13 +310,13 @@ export default function ProfilePage() {
                     <div className="card" style={{ padding: 24 }}>
                       <div style={{ fontSize: 11, letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 12 }}>Community Role</div>
                       <div style={{ fontSize: 14, color: "#1B1511", marginBottom: 8 }}>
-                        {currentUser.role === "mentor" && "You are a Sin Seh (先生) — an experienced mentor. Learners can find you in the Network directory."}
-                        {currentUser.role === "mentee" && "You are a learner. Browse Sin Sehs in the Network to find a mentor for your dialect journey."}
+                        {currentUser.role === "mentor" && "You are a Sin Seh (先生) — an experienced mentor. Learners can find you in the People directory under Community."}
+                        {currentUser.role === "mentee" && "You are a learner. Browse Sin Sehs under Community to find a mentor for your dialect journey."}
                         {currentUser.role === "both" && "You are both a mentor and learner. Help others while continuing your own dialect journey."}
                         {currentUser.role === "none" && "You're exploring the community. You can update your role anytime to connect with mentors or mentees."}
                       </div>
-                      <button className="btn-primary" onClick={() => router.push("/network")} style={{ marginTop: 12, width: "100%" }}>
-                        Go to Network
+                      <button className="btn-primary" onClick={() => router.push("/community/people")} style={{ marginTop: 12, width: "100%" }}>
+                        Find people
                       </button>
                     </div>
                   </>

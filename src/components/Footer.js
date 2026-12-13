@@ -8,7 +8,7 @@ const EXPLORE = [
   ["/dictionary", "Dictionary"],
   ["/contribute", "Contribute"],
   ["/community", "Community"],
-  ["/network", "Find a Sin Seh"],
+  ["/community/people?show=sinsehs", "Find a Sin Seh"],
 ];
 const MORE = [
   ["/singlish", "Dialects in Singlish"],

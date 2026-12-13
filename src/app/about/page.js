@@ -324,7 +324,7 @@ Best regards,
         </p>
         <div className="about-cta-buttons">
           <button onClick={() => router.push("/")} className="btn-primary" style={{ fontSize: 15 }}>Start Learning</button>
-          <button onClick={() => router.push("/network")} className="btn-secondary" style={{ fontSize: 15 }}>Find a Sin Seh</button>
+          <button onClick={() => router.push("/community/people?show=sinsehs")} className="btn-secondary" style={{ fontSize: 15 }}>Find a Sin Seh</button>
           <button onClick={() => router.push("/associations")} className="btn-secondary" style={{ fontSize: 15 }}>Browse Associations</button>
         </div>
       </div>

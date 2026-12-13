@@ -14,7 +14,7 @@ function fmtTime(iso) {
     d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
 }
 
-// Fourth "Chats" view for the Network page — deliberately lightweight
+// The chat view of the Messages inbox — deliberately lightweight
 // vestibule chat: conversation list + thread + icebreakers + meetup
 // proposals. Not meant to replace WhatsApp, just to get two people to a
 // first coffee chat.
