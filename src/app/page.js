@@ -106,13 +106,14 @@ function CommunityStrip() {
   );
 }
 
-function DialectPlatformContent() {
+// Legacy ?screen=&dialect= query params (pre-route-split) redirect to their
+// new routes so old bookmarks/links keep working. Kept in its own component
+// under its own <Suspense>: reading search params opts that subtree out of
+// static rendering, and when it lived in the page component the server HTML
+// for "/" was just the "Loading..." fallback, invisible to search engines.
+function LegacyRedirect() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { currentUser, xp, streak, dailyCompleted, progress, selectedDialect } = useApp();
-
-  // Legacy ?screen=&dialect= query params (pre-route-split) redirect to
-  // their new routes so old bookmarks/links keep working.
   useEffect(() => {
     const screenParam = searchParams.get('screen');
     const dialectParam = searchParams.get('dialect');
@@ -128,7 +129,12 @@ function DialectPlatformContent() {
     } else if (screenParam && routeMap[screenParam]) {
       router.replace(routeMap[screenParam]);
     }
-  }, [searchParams]);
+  }, [searchParams, router]);
+  return null;
+}
+
+function DialectPlatformContent() {
+  const { currentUser, xp, streak, dailyCompleted, progress, selectedDialect } = useApp();
 
   if (currentUser) {
     const level = getLevel(xp);
@@ -323,8 +329,11 @@ function GuestHome({ progress }) {
 
 export default function DialectPlatform() {
   return (
-    <Suspense fallback={<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: '#F4EDE1', fontSize: 14, color: '#6E5B46' }}>Loading...</div>}>
+    <>
+      <Suspense fallback={null}>
+        <LegacyRedirect />
+      </Suspense>
       <DialectPlatformContent />
-    </Suspense>
+    </>
   );
 }
