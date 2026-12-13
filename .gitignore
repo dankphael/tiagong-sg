@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated Qwen prompts (python3 scripts/qwen_prompts.py)
+data-intake/qwen/prompt-*.txt

@@ -8,6 +8,7 @@ import { useModalA11y } from "@/lib/useModalA11y";
 import VariantChips from "@/components/VariantChips";
 import WordComments from "@/components/WordComments";
 import HearItButton from "@/components/HearItButton";
+import { DraftBadge, DraftNote, isDraftEntry } from "@/components/ui";
 
 const FREQUENCY_LABELS = { very_common: "Very common", common: "Common", uncommon: "Uncommon", rare: "Rare" };
 const REPORT_STATUS_COLORS = { pending: "#7A5718", accepted: "#2F6B5A", rejected: "#A3271F" };
@@ -76,12 +77,15 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
           {word.isCommunity && (
             <span style={{ background: "#EAFAF1", border: "1.5px solid #2F6B5A50", borderRadius: 20, padding: "3px 10px", fontSize: 11, color: "#2F6B5A", fontWeight: 700 }}>Community</span>
           )}
+          {isDraftEntry(word) && <DraftBadge />}
         </div>
 
         <div id={titleId} className="romanized" style={{ fontSize: 32, fontWeight: 700, color: "#1B1511", marginBottom: 4 }}>{word.phrase}</div>
         <div style={{ fontFamily: "var(--font-chinese)", fontSize: 20, color: "#6E5B46", marginBottom: 8 }}>{word.chinese}</div>
         <div style={{ fontSize: 16, color: "#2F6B5A", fontWeight: 600, marginBottom: 4 }}>{word.meaning}</div>
         <div style={{ fontSize: 13, color: "var(--color-text-muted)", fontStyle: "italic", marginBottom: 12 }}>/{word.romanisation}/</div>
+
+        {isDraftEntry(word) && <DraftNote onFix={() => onContribute(word, "correction")} />}
 
         {(fullWord?.part_of_speech || fullWord?.frequency || fullWord?.register) && (
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 16 }}>
@@ -146,6 +150,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
                 {(def.examples || []).map((ex, j) => (
                   <div key={j} style={{ background: "#F4EDE1", borderRadius: 8, padding: "8px 12px", marginTop: 6, fontSize: 12, borderLeft: `3px solid ${word.dialectColor}` }}>
                     <div style={{ fontStyle: "italic", color: "#1B1511" }}>&quot;{ex.text_source_lang}&quot;</div>
+                    {ex.text_source_chars && <div lang="zh" style={{ fontFamily: "var(--font-chinese)", color: "#5E4F3E", marginTop: 2 }}>{ex.text_source_chars}</div>}
                     <div style={{ color: "#6E5B46", marginTop: 2 }}>{ex.text_target_lang}</div>
                     {(ex.context || ex.formality) && (
                       <div style={{ display: "flex", gap: 4, marginTop: 4 }}>

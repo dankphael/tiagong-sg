@@ -1071,3 +1071,20 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .contrib-rank { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #F6E9CF; color: #7A5718; white-space: nowrap; }
 .contrib-rank > span { font-family: var(--font-chinese); font-size: 12px; }
 .contrib-rank--voice, .contrib-rank--archive { background: var(--color-primary); color: #fff; }
+
+/* "AI draft" label on unverified dictionary entries (components/ui.js) */
+.draft-badge {
+  display: inline-flex; align-items: center;
+  background: #FEF9E7; border: 1.5px solid #D4860B55; color: #7A5718;
+  border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.3px;
+  cursor: help;
+}
+.draft-note {
+  background: #FEF9E7; border: 1px solid #D4860B30; border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 16px; font-size: 13px; line-height: 1.55; color: #5E4F3E;
+}
+.draft-note strong { color: #7A5718; }
+.draft-note button, .draft-note a {
+  background: none; border: none; padding: 0; font: inherit; font-weight: 600;
+  color: #7A5718; text-decoration: underline; cursor: pointer;
+}

@@ -107,6 +107,32 @@ export function DialectTooltip({ phrase, meaning, romanization, color = "#A3271F
 // this is the recurring reminder of that, placed wherever someone is most
 // likely to have something to add. `compact` tightens the padding for
 // mid-page strips (e.g. between a game and its XP bar).
+// Built-in dictionary entries were drafted with AI (Qwen and Claude) and
+// stay marked until a custodian verifies them (words.verified_by). Words
+// members add are checked by a custodian before they go live, so they
+// never carry this.
+export function isDraftEntry(word) {
+  return !!word && !word.isCommunity && !word.verifiedBy;
+}
+
+const DRAFT_EXPLAINER = "Drafted with AI and not yet checked by a native speaker, so the meaning, spelling or tones may be off.";
+
+export function DraftBadge() {
+  return <span className="draft-badge" title={DRAFT_EXPLAINER}>AI draft</span>;
+}
+
+// The longer version, for an entry's detail view.
+export function DraftNote({ onFix }) {
+  return (
+    <div className="draft-note">
+      <strong>AI draft.</strong> {DRAFT_EXPLAINER}{" "}
+      {onFix && <button type="button" onClick={onFix}>Suggest a correction</button>}
+      {onFix && " · "}
+      <Link href="/about#sourcing">How the dictionary is made</Link>
+    </div>
+  );
+}
+
 export function ContributeCallout({ title, body, href = "/contribute", cta = "Contribute →", compact = false, style }) {
   return (
     <div className="card" style={{ padding: compact ? "14px 18px" : "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", background: "#FEF9E7", border: "1px solid #D4860B30", ...style }}>

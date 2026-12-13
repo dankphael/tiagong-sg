@@ -1,5 +1,19 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+// The dictionary is cached for a year (see headers below), so the app
+// fetches it as /dictionary.json?v=<hash of its contents>: a changed
+// dictionary gets a new URL and every visitor picks it up on the next deploy.
+const DICTIONARY_VERSION = createHash('sha256')
+  .update(readFileSync(new URL('./public/dictionary.json', import.meta.url)))
+  .digest('hex')
+  .slice(0, 12);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: {
+    DICTIONARY_VERSION,
+  },
   // The old Network page was split up: messages moved to /messages and the
   // directory to Community → People. Keep old links (and the chat links in
   // past notifications) working. Query strings pass through, so
@@ -23,9 +37,9 @@ const nextConfig = {
         ],
       },
       {
-        // Unversioned but effectively static between deploys — a new
-        // dictionary build should ship under a new URL/query if it ever
-        // needs to bust this cache.
+        // Safe to cache for a year: the app always asks for it with
+        // ?v=<content hash> (DICTIONARY_VERSION above), so new contents
+        // mean a new URL.
         source: '/dictionary.json',
         headers: [
           {
