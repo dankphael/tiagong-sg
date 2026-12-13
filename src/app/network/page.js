@@ -9,6 +9,8 @@ import { useModalA11y } from "@/lib/useModalA11y";
 import { rankSinSehs, INTENTS } from "@/lib/matching";
 import { huayKuan } from "@/data/staticData";
 import ChatPanel from "@/components/ChatPanel";
+import Signboard from "@/components/Signboard";
+import EmptyState from "@/components/EmptyState";
 
 const HUAY_KUAN_BY_ID = Object.fromEntries(huayKuan.map(h => [h.id, h]));
 
@@ -276,11 +278,9 @@ export default function NetworkPage() {
 
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "40px 24px" }} className="fade-up">
-      <div style={{ textAlign: "center", marginBottom: 40 }}>
-        <div style={{ fontSize: 11, letterSpacing: 4, color: "#A3271F", textTransform: "uppercase", marginBottom: 8 }}>Community</div>
-        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(34px, 9vw, 48px)", color: "#1B1511", marginBottom: 12 }}>Network</h1>
-        <p style={{ color: "#6E5B46", fontSize: 16, maxWidth: 560, margin: "0 auto" }}>Connect with fellow learners and Sin Sehs (mentors) across Singapore. Keep our dialects alive together.</p>
-      </div>
+      <Signboard className="page-signboard" chinese="先生" eyebrow="Network" title="Sin Sehs and learners">
+        Find a Sin Seh (a dialect mentor) or a fellow learner anywhere in Singapore, and keep the dialects alive together.
+      </Signboard>
 
       {/* Main view toggle */}
       <div className="pill-toggle" style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 40, flexWrap: "wrap" }}>
@@ -477,11 +477,9 @@ export default function NetworkPage() {
                 </button>
               </div>
             ) : filtered.length === 0 ? (
-              <div style={{ textAlign: "center", padding: "60px 24px", color: "var(--color-text-muted)" }}>
-                <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "var(--color-primary)" }}><UserCheck size={40} /></div>
-                <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1B1511", marginBottom: 8 }}>No Sin Sehs found</div>
-                <p style={{ fontSize: 14 }}>{sinSehDialectFilter !== "All" || sinsehSearch || sinSehGenderFilter !== "All" || sinSehAgeFilter !== "All" || sinSehIntentFilter !== "All" ? "No mentors match your filters — try adjusting them." : sinSehDialectFilter !== "All" ? `No mentors available for ${sinSehDialectFilter} yet.` : "Be the first — set your role to Mentor in your Profile."}</p>
-              </div>
+              <EmptyState image="radio" title="No Sin Sehs found">
+                <p>{sinSehDialectFilter !== "All" || sinsehSearch || sinSehGenderFilter !== "All" || sinSehAgeFilter !== "All" || sinSehIntentFilter !== "All" ? "No mentors match your filters — try adjusting them." : sinSehDialectFilter !== "All" ? `No mentors available for ${sinSehDialectFilter} yet.` : "Be the first — set your role to Mentor in your Profile."}</p>
+              </EmptyState>
             ) : (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: 24 }}>
                 {sorted.map(m => {

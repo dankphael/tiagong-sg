@@ -797,3 +797,78 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   .signin-art { min-height: 180px; border-radius: 16px 16px 0 0; }
   .signin-card { border-radius: 0 0 16px 16px !important; }
 }
+
+/* ── Badges ── */
+.badge-row { display: flex; flex-wrap: wrap; gap: 14px 8px; }
+.badge-item { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; }
+.badge-item figcaption { font-size: 12px; font-weight: 600; color: var(--color-text-secondary); text-align: center; line-height: 1.25; }
+.badge-medallion {
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #3C7A68, #2F6B5A 60%, #22503F);
+  box-shadow: inset 0 0 0 3px #1B1511, inset 0 0 0 6px #D9B46A, inset 0 0 0 8px #8C6420, 0 2px 6px rgba(27,21,17,0.18);
+}
+
+/* ── Learn: dialect header + game tiles ── */
+.learn-header {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 16px 20px; margin-bottom: 24px; border-radius: 16px;
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-top: 4px solid var(--seal-color); box-shadow: var(--shadow-sm);
+}
+.learn-header-emblem { width: 72px; height: 72px; flex-shrink: 0; }
+.game-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 32px; }
+.game-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+  padding: 12px 10px 14px; border-radius: 14px; cursor: pointer; font: inherit;
+  background: #FBF6EC; border: 2px solid var(--color-border); color: var(--color-text);
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+.game-tile:hover { transform: translateY(-2px); border-color: var(--color-border-medium); box-shadow: var(--shadow-sm); }
+.game-tile.active {
+  border-color: var(--seal-color); background: var(--color-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--seal-color) 22%, transparent), var(--shadow-sm);
+}
+.game-tile-art { width: 88px; height: 88px; border-radius: 10px; mix-blend-mode: multiply; }
+.game-tile-label { font-family: var(--font-serif); font-weight: 600; font-size: 16px; line-height: 1.2; }
+.game-tile-desc { font-size: 13px; color: var(--color-text-muted); line-height: 1.3; }
+@media (max-width: 520px) {
+  .game-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .game-tile-art { width: 72px; height: 72px; }
+  .learn-header { padding: 14px; gap: 12px; }
+  .learn-header-emblem { width: 56px; height: 56px; }
+}
+
+/* ── Empty states ── */
+.empty-state { text-align: center; padding: 40px 24px; }
+.empty-state--compact { padding: 12px 8px; }
+.empty-state-art { display: block; margin: 0 auto 14px; height: auto; mix-blend-mode: multiply; }
+.empty-state-title { font-family: var(--font-serif); font-weight: 600; font-size: 24px; color: var(--color-text); margin-bottom: 8px; }
+.empty-state--compact .empty-state-title { font-size: 18px; }
+.empty-state-body { color: var(--color-text-secondary); font-size: 15px; line-height: 1.6; max-width: 460px; margin: 0 auto; }
+
+/* ── Page signboards ── */
+.page-signboard { margin-bottom: 32px; }
+.signboard-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.signboard--left .signboard-actions { justify-content: flex-start; }
+
+/* ── Associations banner ── */
+.assoc-banner { position: relative; aspect-ratio: 8 / 3; border-radius: 16px 16px 0 0; overflow: hidden; box-shadow: var(--shadow-md); }
+.assoc-banner img { object-fit: cover; }
+.assoc-banner + .signboard { border-radius: 0 0 6px 6px; }
+
+/* ── Illustrated side panels (custodian, contribute invite, welcome) ── */
+.art-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 16px; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); }
+.art-panel-img { position: relative; min-height: 260px; }
+.art-panel-img img { object-fit: cover; }
+.art-panel-body { padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.art-panel-body h2 { font-family: var(--font-serif); font-weight: 600; font-size: 26px; line-height: 1.15; color: var(--color-text); }
+.art-panel-body p { color: var(--color-text-secondary); font-size: 15px; line-height: 1.6; }
+.welcome-art { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
+.welcome-art img { object-fit: cover; }
+@media (max-width: 640px) {
+  .art-panel { grid-template-columns: 1fr; }
+  .art-panel-img { min-height: 200px; }
+}
+
+/* Visually hidden, still read by screen readers */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

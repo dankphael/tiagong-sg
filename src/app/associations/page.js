@@ -2,25 +2,20 @@
 
 import { Landmark, MapPin, Phone, MessageCircle, Printer, Clock, Mail, Globe, Building2 } from "lucide-react";
 import { huayKuan } from "@/data/staticData";
+import Signboard from "@/components/Signboard";
+import Image from "next/image";
 
 export default function AssociationsPage() {
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px" }} className="fade-up">
 
       {/* Header */}
-      <div style={{ marginBottom: 32 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 10 }}>
-          <div style={{ fontSize: 40 }}><Landmark size={40} /></div>
-          <div>
-            <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 38, fontWeight: 700, color: "#1B1511", marginBottom: 4 }}>
-              Clan Associations
-            </h1>
-            <p style={{ color: "#5E4F3E", fontSize: 14, lineHeight: 1.6 }}>
-              The <em>huay kuan</em> (会馆) of Singapore&apos;s dialect communities — guardians of language, culture, and identity since the 1800s.
-            </p>
-          </div>
-        </div>
+      <div className="assoc-banner">
+        <Image src="/images/page-associations.webp" alt="Illustration: the courtyard of a clan association hall, with red lanterns and an ancestral altar" fill sizes="(max-width: 1100px) 100vw, 1060px" preload />
       </div>
+      <Signboard className="page-signboard" chinese="会馆" eyebrow="Huay kuan" title="Clan associations">
+        The huay kuan of Singapore&apos;s dialect communities, guardians of language, culture and identity since the 1800s.
+      </Signboard>
 
       {/* DIRECTORY */}
       <div style={{ marginBottom: 16 }}>

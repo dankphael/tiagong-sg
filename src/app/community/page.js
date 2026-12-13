@@ -7,6 +7,8 @@ import { dialects } from "@/data/staticData";
 import DialectSeal from "@/components/DialectSeal";
 import { relativeTime } from "@/lib/time";
 import { Trophy, Sparkles, Mic, UserPlus, PenLine, Crown } from "lucide-react";
+import Signboard from "@/components/Signboard";
+import EmptyState from "@/components/EmptyState";
 
 const KIND_ICONS = {
   contribution: PenLine,
@@ -87,13 +89,9 @@ export default function CommunityPage() {
 
   return (
     <div style={{ maxWidth: 980, margin: '0 auto', padding: '32px 20px' }} className="fade-up">
-      <div style={{ textAlign: 'center', marginBottom: 32 }}>
-        <div style={{ fontSize: 11, letterSpacing: 4, color: '#A3271F', textTransform: 'uppercase', marginBottom: 8 }}>Community</div>
-        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(30px, 7vw, 42px)', color: 'var(--color-text)', marginBottom: 10 }}>What&apos;s happening at tiagongSG</h1>
-        <p style={{ color: 'var(--color-text-muted)', fontSize: 15, maxWidth: 560, margin: '0 auto' }}>
-          See who&apos;s learning, who&apos;s building the archive, and how much of each dialect has real pronunciation recordings.
-        </p>
-      </div>
+      <Signboard className="page-signboard" chinese="社群" eyebrow="Community" title="What&apos;s happening at tiagongSG">
+        See who&apos;s learning, who&apos;s building the archive, and how much of each dialect has real pronunciation recordings.
+      </Signboard>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 20, alignItems: 'start' }}>
         {/* Leaderboard */}
@@ -173,9 +171,9 @@ export default function CommunityPage() {
                 {[0, 1, 2].map(i => <div key={i} className="shimmer" style={{ height: 32, borderRadius: 8, background: '#EBE1CF' }} />)}
               </div>
             ) : activity.length === 0 ? (
-              <div style={{ fontSize: 13, color: 'var(--color-text-muted)', textAlign: 'center', padding: '16px 0' }}>
-                No activity yet — contribute a word or a recording to get things started.
-              </div>
+              <EmptyState image="radio" compact>
+                No activity yet. Contribute a word or a recording to get things started.
+              </EmptyState>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {activity.slice(0, 12).map((item, i) => {

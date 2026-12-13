@@ -3,6 +3,7 @@
 import { Suspense, useState, useEffect } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { useApp } from "@/components/AppProvider";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
@@ -15,18 +16,16 @@ import SpeedRound from "@/components/games/SpeedRound";
 import DailyChallenge from "@/components/games/DailyChallenge";
 import ReverseCards from "@/components/games/ReverseCards";
 import Review from "@/components/games/Review";
-import {
-  ArrowLeft, BookOpen, Clapperboard, PenLine, Zap, Trophy, Repeat, Flame, Star,
-} from "lucide-react";
+import { ArrowLeft, Flame } from "lucide-react";
 
 const MODES = [
-  { mode: "flashcards", icon: BookOpen, label: "Flashcards", desc: "Tap to flip & learn" },
-  { mode: "situational-quiz", icon: Clapperboard, label: "Story Quiz", desc: "Real-life scenarios" },
-  { mode: "completing-sentence", icon: PenLine, label: "Fill in Blank", desc: "Complete sentences" },
-  { mode: "speed-round", icon: Zap, label: "Speed Round", desc: "60s rapid fire" },
-  { mode: "daily-challenge", icon: Trophy, label: "Daily Challenge", desc: "10 questions" },
-  { mode: "reverse-cards", icon: Repeat, label: "Reverse Cards", desc: "English → dialect" },
-  { mode: "review", icon: Star, label: "Review", desc: "Cards you don't know yet" },
+  { mode: "flashcards", art: "game-flashcards", label: "Flashcards", desc: "Tap to flip & learn" },
+  { mode: "situational-quiz", art: "game-story-quiz", label: "Story Quiz", desc: "Real-life scenarios" },
+  { mode: "completing-sentence", art: "game-fill-blank", label: "Fill in Blank", desc: "Complete sentences" },
+  { mode: "speed-round", art: "game-speed-round", label: "Speed Round", desc: "60s rapid fire" },
+  { mode: "daily-challenge", art: "game-daily", label: "Daily Challenge", desc: "10 questions" },
+  { mode: "reverse-cards", art: "game-reverse", label: "Reverse Cards", desc: "English → dialect" },
+  { mode: "review", art: "game-review", label: "Review", desc: "Cards you don't know yet" },
 ];
 
 const VALID_MODES = MODES.map(m => m.mode);
@@ -70,28 +69,26 @@ function LearnDialectContent() {
   return (
     <div style={{ maxWidth: 760, margin: "0 auto", padding: "32px 20px" }} className="fade-up">
 
-      {/* Dialect Header — compact */}
-      <div style={{ background: `linear-gradient(135deg, ${dialect.color}18, ${dialect.color}08)`, border: `1.5px solid ${dialect.color}30`, borderRadius: "var(--radius-lg)", padding: "20px 24px", marginBottom: 28, display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+      {/* Dialect header */}
+      <h1 className="sr-only">Learn {dialect.name}</h1>
+      <div className="learn-header" style={{ "--seal-color": dialect.color }}>
+        <Image src={`/images/emblem-${dialect.id}.webp`} alt="" width={72} height={72} className="learn-header-emblem" preload />
         <DialectSwitcher dialect={dialect} />
-        <button className="btn-secondary" onClick={() => router.push("/learn")} style={{ fontSize: 13, padding: "8px 16px", display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <ArrowLeft size={15} /> Back
+        <button className="btn-secondary" onClick={() => router.push("/learn")} style={{ fontSize: 14, padding: "8px 16px", display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <ArrowLeft size={15} aria-hidden /> All dialects
         </button>
       </div>
 
-      {/* Mode Selector — card grid */}
-      <div className="mode-grid" style={{ marginBottom: 32 }}>
-        {MODES.map(({ mode, icon: Icon, label, desc }) => (
-          <button key={mode} className="tab-btn" onClick={() => setLessonMode(mode)} style={{
-            padding: "14px 10px", borderRadius: "var(--radius-md)",
-            background: lessonMode === mode ? dialect.color : "var(--color-surface)",
-            color: lessonMode === mode ? "white" : "var(--color-text-secondary)",
-            border: `2px solid ${lessonMode === mode ? dialect.color : "var(--color-border)"}`,
-            textAlign: "center", boxShadow: lessonMode === mode ? `0 4px 16px ${dialect.color}40` : "none",
-            display: "flex", flexDirection: "column", alignItems: "center", gap: 4,
-          }}>
-            <Icon size={22} style={{ marginBottom: 4 }} />
-            <div style={{ fontWeight: 700, fontSize: 13 }}>{label}</div>
-            <div style={{ fontSize: 11, opacity: 0.75, marginTop: 2 }}>{desc}</div>
+      {/* Mode picker: one illustrated tile per game */}
+      <div className="game-tiles" role="group" aria-label="Choose a way to learn">
+        {MODES.map(({ mode, art, label, desc }) => (
+          <button key={mode} type="button" aria-pressed={lessonMode === mode}
+            className={`game-tile${lessonMode === mode ? " active" : ""}`}
+            style={{ "--seal-color": dialect.color }}
+            onClick={() => setLessonMode(mode)}>
+            <Image src={`/images/${art}.webp`} alt="" width={88} height={88} className="game-tile-art" />
+            <span className="game-tile-label">{label}</span>
+            <span className="game-tile-desc">{desc}</span>
           </button>
         ))}
       </div>
