@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
+import Signboard from "@/components/Signboard";
 
 export default function AdminPage() {
   const { currentUser, ready, showToast, setRegisteredUsers } = useApp();
@@ -155,13 +156,9 @@ export default function AdminPage() {
 
   return (
     <div style={{ maxWidth: 900, margin: "0 auto", padding: "48px 24px" }} className="fade-up">
-      <div style={{ marginBottom: 32 }}>
-        <div style={{ fontSize: 11, letterSpacing: 4, color: "#A3271F", textTransform: "uppercase", marginBottom: 8 }}>Admin Console</div>
-        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 36, color: "#1B1511", marginBottom: 8 }}>Manage tiagongSG</h1>
-        <Link href="/custodian" style={{ fontSize: 13, color: "#A3271F", fontWeight: 600 }}>
-          Review contribution queue — all dialects →
-        </Link>
-      </div>
+      <Signboard className="page-signboard" chinese="管理" eyebrow="Admin console" title="Manage tiagongSG" align="left">
+        <Link href="/custodian" style={{ color: "var(--color-gold-light)", fontWeight: 600 }}>Review the contribution queue for all dialects →</Link>
+      </Signboard>
 
       <div className="pill-toggle" style={{ display: "flex", gap: 8, marginBottom: 28 }}>
         {[["applications", `Applications (${applications.length})`], ["users", "Users"]].map(([id, label]) => (

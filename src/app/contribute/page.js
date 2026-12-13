@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import { XP_REWARDS } from "@/data/xpSystem";
+import Signboard from "@/components/Signboard";
+import Image from "next/image";
+import Link from "next/link";
 
 const STATUS_COLORS = {
   pending: { bg: "#FEF3E2", color: "#7A5718" },
@@ -133,21 +136,20 @@ export default function ContributePage() {
 
   return (
     <div style={{ maxWidth: 780, margin: "0 auto", padding: "48px 24px" }} className="fade-up">
-      <div style={{ textAlign: "center", marginBottom: 40 }}>
-        <div style={{ fontSize: 11, letterSpacing: 4, color: "#A3271F", textTransform: "uppercase", marginBottom: 8 }}>Community</div>
-        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 42, color: "#1B1511", marginBottom: 12 }}>Contribute</h1>
-        <p style={{ color: "#6E5B46", fontSize: 15, maxWidth: 560, margin: "0 auto" }}>
-          Language is alive. Spellings, meanings, and everyday usage shift between generations and families —
-          this dictionary is written by everyone who speaks it. Add your own interpretation of a meaning,
-          contribute a pronunciation — recorded or uploaded, on any device — or correct what&apos;s here, and it
-          goes live immediately, credited to you, alongside the original entry. The community votes on it from
-          there. New words are the one thing a Language Custodian still reviews before they join the dictionary.
-        </p>
-      </div>
+      <Signboard className="page-signboard" chinese="一字一音" eyebrow="Add what you know" title="Contribute">
+        This dictionary is written by everyone who speaks it. Add your meaning, record a pronunciation or correct what&apos;s here: it goes live straight away, credited to you, and the community votes on it. New words are the one thing a Language Custodian still reviews.
+      </Signboard>
 
       {!currentUser ? (
-        <div className="card" style={{ padding: 36, textAlign: "center", marginBottom: 32 }}>
-          <p style={{ color: "#6E5B46", fontSize: 14 }}>Sign in to submit a new word or apply to become a Language Custodian.</p>
+        <div className="art-panel" style={{ marginBottom: 32 }}>
+          <div className="art-panel-img">
+            <Image src="/images/onboard-record.webp" alt="" fill sizes="(max-width: 640px) 100vw, 390px" />
+          </div>
+          <div className="art-panel-body">
+            <h2>Sign in to add a word</h2>
+            <p>Sign in to submit a new word or apply to become a Language Custodian. Meanings, examples and recordings can be added from any dictionary entry.</p>
+            <div><Link href="/signin?next=%2Fcontribute" className="btn-primary" style={{ textDecoration: "none" }}>Sign in</Link></div>
+          </div>
         </div>
       ) : (
         <>

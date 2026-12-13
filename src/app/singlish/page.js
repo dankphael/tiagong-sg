@@ -4,6 +4,8 @@ import { useState } from "react";
 import { FolderOpen, Search, ArrowLeft, ArrowRight, ChevronUp, ChevronDown, Mic } from "lucide-react";
 import { singlishPhrases } from "@/data/staticData";
 import { ContributeCallout } from "@/components/ui";
+import Signboard from "@/components/Signboard";
+import EmptyState from "@/components/EmptyState";
 
 export default function SinglishPage() {
   const [disMode, setDisMode] = useState("cards"); // cards | search
@@ -24,15 +26,9 @@ export default function SinglishPage() {
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "40px 24px" }} className="fade-up">
       {/* Header */}
-      <div style={{ textAlign: "center", marginBottom: 40 }}>
-        <div style={{ fontSize: 11, letterSpacing: 4, color: "#A3271F", textTransform: "uppercase", marginBottom: 8 }}>Singapore Heritage</div>
-        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 48, color: "#1B1511", marginBottom: 8, lineHeight: 1.1 }}>
-          Dialects<span style={{ color: "#A3271F", fontStyle: "italic" }}>In</span>Singlish
-        </h1>
-        <p style={{ color: "#6E5B46", fontSize: 15, maxWidth: 640, margin: "0 auto", lineHeight: 1.7 }}>
-          The Singlish we speak every day — at the market, in NS, at the kopitiam — is woven through with dialect. Discover where your favourite phrases really come from.
-        </p>
-      </div>
+      <Signboard className="page-signboard" chinese="星式英语" eyebrow="Singapore heritage" title="Dialects in Singlish">
+        The Singlish we speak every day, at the market, in NS, at the kopitiam, is woven through with dialect. Find out where your favourite phrases really come from.
+      </Signboard>
 
       {/* Mode Toggle */}
       <div className="pill-toggle" style={{ maxWidth: 360, margin: "0 auto 24px" }}>
@@ -170,11 +166,9 @@ export default function SinglishPage() {
 
           {/* Results Grid */}
           {filtered.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "60px 24px" }}>
-              <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "var(--color-text-faint)" }}><Search size={48} /></div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, color: "#1B1511", marginBottom: 8 }}>No phrases found</div>
-              <div style={{ color: "#6E5B46", fontSize: 14 }}>Try a different search or clear the filters</div>
-            </div>
+            <EmptyState image="birdcage" title="No phrases found">
+              Try a different search or clear the filters.
+            </EmptyState>
           ) : (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(320px, 100%), 1fr))", gap: 16 }}>
               {filtered.map(p => (

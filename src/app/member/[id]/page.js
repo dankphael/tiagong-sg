@@ -9,6 +9,7 @@ import { getLevel } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
 import DialectSeal from "@/components/DialectSeal";
 import { computeBadges } from "@/lib/badges";
+import Badge from "@/components/Badge";
 import { Flame, PenLine, Calendar } from "lucide-react";
 
 const CONTRIB_LABELS = {
@@ -60,7 +61,7 @@ export default function MemberPage() {
 
   const isOwn = currentUser?.id === profile.id;
   const level = getLevel(profile.xp);
-  const badges = computeBadges(profile.contributions, { xp: profile.xp, streak: profile.streak });
+  const badges = computeBadges(profile.contributions, { xp: profile.xp, streak: profile.streak, isCustodian: (profile.custodianDialects || []).length > 0, role: profile.role });
   const memberDialects = (profile.custodianDialects || []).map(id => dialects.find(d => d.id === id)).filter(Boolean);
   const contribEntries = Object.entries(profile.contributions || {}).filter(([, n]) => n > 0);
   const totalContributions = contribEntries.reduce((sum, [, n]) => sum + n, 0);
@@ -112,13 +113,8 @@ export default function MemberPage() {
       {badges.length > 0 && (
         <div className="card" style={{ padding: 24, marginBottom: 20 }}>
           <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Badges</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            {badges.map(b => (
-              <div key={b.id} title={b.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, width: 76 }}>
-                <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--color-surface-warm)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22 }}>{b.icon}</div>
-                <div style={{ fontSize: 10, color: 'var(--color-text-muted)', textAlign: 'center', lineHeight: 1.2 }}>{b.label}</div>
-              </div>
-            ))}
+          <div className="badge-row">
+            {badges.map(b => <Badge key={b.id} badge={b} />)}
           </div>
         </div>
       )}

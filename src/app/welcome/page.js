@@ -5,10 +5,10 @@ import { useRouter } from "next/navigation";
 import { GoogleLogin } from "@react-oauth/google";
 import { ArrowRight } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
-import { SealChip } from "@/components/ui";
 import { dialects, lessons } from "@/data/staticData";
 import { staticPhraseId } from "@/lib/wordId";
 import HearItButton from "@/components/HearItButton";
+import Image from "next/image";
 
 const STEPS = ["pick", "micro-lesson", "done"];
 
@@ -79,6 +79,9 @@ export default function WelcomePage() {
       {/* Step 0: Pick a dialect */}
       {step === 0 && (
         <div>
+          <div className="welcome-art">
+            <Image src="/images/onboard-learn.webp" alt="" fill sizes="(max-width: 640px) 100vw, 592px" preload />
+          </div>
           <div style={{ textAlign: "center", marginBottom: 32 }}>
             <div className="eyebrow" style={{ marginBottom: 8 }}>Welcome to tiagongSG</div>
             <h1 className="display-1" style={{ fontSize: 36, marginBottom: 12 }}>Pick a dialect to start</h1>
@@ -91,7 +94,7 @@ export default function WelcomePage() {
               <button key={d.id} type="button" className="card card-hover"
                 style={{ padding: 20, cursor: "pointer", textAlign: "center", width: "100%", font: "inherit", color: "inherit" }}
                 onClick={() => pickDialect(d)}>
-                <SealChip dialect={d} size="lg" style={{ margin: "0 auto 10px" }} />
+                <Image src={`/images/emblem-${d.id}.webp`} alt="" width={72} height={72} style={{ display: "block", margin: "0 auto 10px" }} />
                 <div style={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 700 }}>{d.name}</div>
                 <div style={{ fontSize: 12, color: "var(--color-text-muted)", marginTop: 4 }}>{d.speakers}</div>
               </button>
@@ -151,6 +154,9 @@ export default function WelcomePage() {
       {/* Step 2: You're in — soft finish, no sign-up gate */}
       {step === 2 && (
         <div style={{ textAlign: "center" }}>
+          <div className="welcome-art">
+            <Image src="/images/onboard-listen.webp" alt="" fill sizes="(max-width: 640px) 100vw, 592px" />
+          </div>
           <div className="eyebrow" style={{ marginBottom: 8 }}>Nice work!</div>
           <h1 className="display-1" style={{ fontSize: 32, marginBottom: 12 }}>You earned {earnedXp} XP</h1>
           <p style={{ color: "var(--color-text-muted)", fontSize: 15, marginBottom: 28 }}>

@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import SubmissionReviewCard from "@/components/SubmissionReviewCard";
+import Signboard from "@/components/Signboard";
+import Image from "next/image";
 
 export default function CustodianPage() {
   const { currentUser, ready, apiWords, showToast, loadDictionary } = useApp();
@@ -67,30 +69,32 @@ export default function CustodianPage() {
 
   if (!isCustodian) {
     return (
-      <div style={{ maxWidth: 560, margin: "0 auto", padding: "80px 24px", textAlign: "center" }}>
-        <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1B1511", marginBottom: 12 }}>Custodian Access Required</div>
-        <p style={{ color: "#6E5B46", fontSize: 14, marginBottom: 24 }}>
-          This page is for Language Custodians approving new-word submissions and handling flagged issues. Apply on the Contribute page if you&apos;re a fluent dialect speaker.
-        </p>
-        <Link href="/contribute" className="btn-primary" style={{ display: "inline-block", textDecoration: "none" }}>
-          Go to Contribute
-        </Link>
+      <div style={{ maxWidth: 900, margin: "0 auto", padding: "48px 20px 0" }} className="fade-up">
+        <div className="art-panel">
+          <div className="art-panel-img">
+            <Image src="/images/page-custodian.webp" alt="" fill sizes="(max-width: 640px) 100vw, 450px" />
+          </div>
+          <div className="art-panel-body">
+            <div className="eyebrow">Language Custodians</div>
+            <h1 style={{ fontFamily: "var(--font-serif)", fontWeight: 600, fontSize: 28, lineHeight: 1.15 }}>Custodian access required</h1>
+            <p>
+              Custodians are fluent speakers who approve new words and handle flagged problems for their dialect. If that&apos;s you, apply on the Contribute page.
+            </p>
+            <div><Link href="/contribute" className="btn-primary" style={{ textDecoration: "none" }}>Apply to be a custodian</Link></div>
+          </div>
+        </div>
       </div>
     );
   }
 
   return (
     <div style={{ maxWidth: 780, margin: "0 auto", padding: "48px 24px" }} className="fade-up">
-      <div style={{ marginBottom: 32 }}>
-        <div style={{ fontSize: 11, letterSpacing: 4, color: "#A3271F", textTransform: "uppercase", marginBottom: 8 }}>Custodian Console</div>
-        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 36, color: "#1B1511", marginBottom: 8 }}>Review Queue</h1>
-        <p style={{ color: "#6E5B46", fontSize: 14, marginBottom: 4 }}>
-          Reviewing for: {currentUser.custodianDialects?.length > 0 ? currentUser.custodianDialects.join(", ") : "All dialects (admin)"} · {queue.length} pending
-        </p>
-        <p style={{ color: "var(--color-text-muted)", fontSize: 12 }}>
-          Pronunciations, meanings, examples, and corrections now publish instantly and are decided by community votes — this queue is just new-word submissions (which mint a new dictionary card) and flagged issues. You can also remove any published contribution directly from its entry in the Dictionary.
-        </p>
-      </div>
+      <Signboard className="page-signboard" chinese="审核" eyebrow="Custodian console" title="Review queue" align="left">
+        Reviewing {currentUser.custodianDialects?.length > 0 ? currentUser.custodianDialects.join(", ") : "all dialects (admin)"} · <strong>{queue.length} pending</strong>
+        <div style={{ fontSize: 14, marginTop: 6, color: "var(--color-on-dark-muted)" }}>
+          Pronunciations, meanings, examples and corrections publish instantly and are settled by community votes. This queue is just new-word submissions (which create a new dictionary card) and flagged problems. You can also remove any published contribution from its entry in the Dictionary.
+        </div>
+      </Signboard>
 
       {queue.length === 0 ? (
         <div style={{ textAlign: "center", padding: "60px 24px", color: "var(--color-text-muted)" }}>

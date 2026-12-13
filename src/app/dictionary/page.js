@@ -19,6 +19,8 @@ import VariantChips from "@/components/VariantChips";
 import WordComments from "@/components/WordComments";
 import HearItButton from "@/components/HearItButton";
 import Link from "next/link";
+import Signboard from "@/components/Signboard";
+import EmptyState from "@/components/EmptyState";
 
 const CATEGORY_ICONS = {
   family: Users, body: Heart, daily_life: Home, emotions: Smile, travel: Plane,
@@ -287,20 +289,12 @@ export default function DictionaryPage() {
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px" }} className="fade-up">
 
       {/* Page header */}
-      <div style={{ marginBottom: 24, display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 16, flexWrap: "wrap" }}>
-        <div>
-          <h1 className="heading" style={{ fontSize: 38, marginBottom: 6 }}>
-            Search All Dialects
-          </h1>
-          <p className="body-text" style={{ fontSize: 14 }}>
-            Search across Hokkien, Cantonese, Teochew, Hakka and Hainanese simultaneously
-          </p>
+      <Signboard className="page-signboard" chinese="词典" eyebrow="Dictionary" title="Search all five dialects">
+        Hokkien, Cantonese, Teochew, Hakka and Hainanese at once, by English meaning, romanisation or Chinese characters.
+        <div className="signboard-actions">
+          <Link href="/contribute?type=new_word" className="btn-on-dark">+ Add a new word</Link>
         </div>
-        <Link href="/contribute?type=new_word" className="btn-hover"
-          style={{ padding: "10px 18px", borderRadius: 10, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: 13, fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap" }}>
-          + Add a New Word
-        </Link>
-      </div>
+      </Signboard>
 
       {wordModal && (
         <WordDetailModal
@@ -500,12 +494,10 @@ export default function DictionaryPage() {
               ))}
             </div>
           ) : filteredPhrases.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "60px 24px", background: "var(--color-surface)", borderRadius: "var(--radius-lg)", border: "1.5px solid var(--color-border)" }}>
-              <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "var(--color-text-faint)" }}><Search size={48} /></div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 26, color: "#1B1511", marginBottom: 8 }}>No matches found</div>
-              <p style={{ color: "#5E4F3E", fontSize: 14, marginBottom: 20 }}>
+            <div style={{ background: "var(--color-surface)", borderRadius: "var(--radius-lg)", border: "1.5px solid var(--color-border)", paddingBottom: 32 }}>
+              <EmptyState image="birdcage" title="No matches found">
                 Try a different word or broaden your dialect and category filters.
-              </p>
+              </EmptyState>
               <div style={{ fontSize: 13, color: "#6E5B46" }}>
                 Try: <em>&quot;rice&quot;</em>, <em>&quot;hello&quot;</em>, <em>&quot;thank you&quot;</em>, <em>&quot;morning&quot;</em>, <em>&quot;eat&quot;</em>
               </div>
