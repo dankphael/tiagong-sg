@@ -46,10 +46,10 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
     <div>
       {/* Header: score + progress */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-        <div style={{ fontSize: 13, color: "#5E4F3E" }}>
+        <div style={{ fontSize: 14, color: "#5E4F3E" }}>
           <span style={{ fontWeight: 700, color: "#1B1511" }}>{quiz.title}</span>
         </div>
-        <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: 20, padding: "4px 14px", fontSize: 13, fontWeight: 700, color: dialect.color }}>
+        <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: 20, padding: "4px 14px", fontSize: 14, fontWeight: 700, color: dialect.color }}>
           {score} / {totalScenes} ✓
         </div>
       </div>
@@ -70,14 +70,14 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
       {/* Scene badge + context */}
       <div style={{ marginBottom: 20 }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: `${dialect.color}15`, border: `1.5px solid ${dialect.color}35`, borderRadius: 20, padding: "4px 12px", marginBottom: 12 }}>
-          <span style={{ fontSize: 11, fontWeight: 700, color: dialect.color, textTransform: "uppercase", letterSpacing: 1 }}>Scene {cueIndex + 1} of {totalScenes}</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: dialect.color, textTransform: "uppercase", letterSpacing: 1 }}>Scene {cueIndex + 1} of {totalScenes}</span>
         </div>
         <div style={{ background: "#F9F5EE", borderRadius: 14, padding: "18px 20px", border: `2px solid ${dialect.color}25`, position: "relative" }}>
           <div style={{ position: "absolute", top: 10, right: 10, zIndex: 2 }}>
             <ReportButton dialectId={dialectId} card={{ phrase: cue.context, meaning: quiz.title, staticSource: "storyQuizzes" }} gameMode="story-quiz"
               style={{ background: `${dialect.color}15`, border: `1px solid ${dialect.color}40`, color: dialect.color }} />
           </div>
-          <div style={{ fontSize: 12, color: "var(--color-text-muted)", fontWeight: 700, marginBottom: 8, letterSpacing: 0.5 }}><MessageCircle size={13} /> WHAT WOULD YOU SAY?</div>
+          <div style={{ fontSize: 13, color: "var(--color-text-muted)", fontWeight: 700, marginBottom: 8, letterSpacing: 0.5 }}><MessageCircle size={13} /> WHAT WOULD YOU SAY?</div>
           <div style={{ fontSize: 15, color: "#1B1511", lineHeight: 1.6 }}>
             <AnnotatedText text={cue.context} dialectColor={dialect.color} />
           </div>
@@ -97,7 +97,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
               {cue.dialogues[selectedAnswer]?.correct ? "Correct!" : "Not quite."}
             </div>
             {!cue.dialogues[selectedAnswer]?.correct && (
-              <div style={{ fontSize: 12, color: "#5E4F3E", marginTop: 2 }}>
+              <div style={{ fontSize: 13, color: "#5E4F3E", marginTop: 2 }}>
                 Correct: <strong><DialectTooltip phrase={cue.dialogues.find(d => d.correct)?.phrase || ""} meaning={cue.dialogues.find(d => d.correct)?.meaning || ""} color={dialect.color} /></strong> — &quot;{cue.dialogues.find(d => d.correct)?.meaning}&quot;
               </div>
             )}
@@ -122,7 +122,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
               <div style={{ fontWeight: 700, marginBottom: 3 }}>
                 <DialectTooltip phrase={dialogue.phrase} meaning={dialogue.meaning} color={dialect.color} />
               </div>
-              <div style={{ fontSize: 12, opacity: 0.65 }}>&quot;{dialogue.meaning}&quot;</div>
+              <div style={{ fontSize: 13, opacity: 0.65 }}>&quot;{dialogue.meaning}&quot;</div>
               <span onClick={(e) => e.stopPropagation()} style={{ display: "inline-block", marginTop: 6 }}>
                 <HearItButton dialect={dialectId} phrase={dialogue.phrase} label="Hear" compact as="span" hideDisclaimer
                   className="btn-tts"

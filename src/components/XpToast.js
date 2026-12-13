@@ -23,7 +23,7 @@ export function XpToastHost() {
             style={{
               background: "var(--color-dark)", color: "var(--color-cream)",
               padding: "10px 18px", borderRadius: "var(--radius-md)",
-              fontSize: 13, fontWeight: 600, boxShadow: "var(--shadow-md)",
+              fontSize: 14, fontWeight: 600, boxShadow: "var(--shadow-md)",
               border: `1px solid ${border}`,
             }}
           >

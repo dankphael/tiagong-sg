@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState, useEffect } from "react";
+import { Suspense, useState, useEffect, useRef } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -16,7 +16,7 @@ import SpeedRound from "@/components/games/SpeedRound";
 import DailyChallenge from "@/components/games/DailyChallenge";
 import ReverseCards from "@/components/games/ReverseCards";
 import Review from "@/components/games/Review";
-import { ArrowLeft, Flame } from "lucide-react";
+import { ArrowLeft, ArrowUp, Flame } from "lucide-react";
 
 const MODES = [
   { mode: "flashcards", art: "game-flashcards", label: "Flashcards", desc: "Tap to flip & learn" },
@@ -53,6 +53,27 @@ function LearnDialectContent() {
   // via the mode grid should never auto-start anything.
   const [autoStartMode, setAutoStartMode] = useState(null);
 
+  // On a phone the game sits below the tile grid, a screen or more down,
+  // so picking a tile used to look like nothing happened. Picking one now
+  // brings its game into view (and focus, for keyboard/screen-reader users).
+  const tilesRef = useRef(null);
+  const gameRef = useRef(null);
+  const [jumpToGame, setJumpToGame] = useState(0);
+  useEffect(() => {
+    if (!jumpToGame || !gameRef.current) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    gameRef.current.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    gameRef.current.focus({ preventScroll: true });
+  }, [jumpToGame]);
+  function pickMode(mode) {
+    setLessonMode(mode);
+    setJumpToGame(n => n + 1);
+  }
+  function backToTiles() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    tilesRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
   useEffect(() => {
     const mode = searchParams.get('mode');
     if (mode && VALID_MODES.includes(mode)) {
@@ -80,12 +101,12 @@ function LearnDialectContent() {
       </div>
 
       {/* Mode picker: one illustrated tile per game */}
-      <div className="game-tiles" role="group" aria-label="Choose a way to learn">
+      <div className="game-tiles" role="group" aria-label="Choose a way to learn" ref={tilesRef}>
         {MODES.map(({ mode, art, label, desc }) => (
           <button key={mode} type="button" aria-pressed={lessonMode === mode}
             className={`game-tile${lessonMode === mode ? " active" : ""}`}
             style={{ "--seal-color": dialect.color }}
-            onClick={() => setLessonMode(mode)}>
+            onClick={() => pickMode(mode)}>
             <Image src={`/images/${art}.webp`} alt="" width={88} height={88} className="game-tile-art" />
             <span className="game-tile-label">{label}</span>
             <span className="game-tile-desc">{desc}</span>
@@ -95,14 +116,21 @@ function LearnDialectContent() {
 
       {/* Every game mounts exclusively — switching modes unmounts the
           previous game, which resets all of its state for free. */}
+      <section ref={gameRef} tabIndex={-1} className="game-area" aria-label={MODES.find(m => m.mode === lessonMode)?.label}>
+      <div className="game-area-head">
+        <h2>{MODES.find(m => m.mode === lessonMode)?.label}</h2>
+        <button type="button" className="game-area-back" onClick={backToTiles}>
+          <ArrowUp size={16} aria-hidden /> Choose another game
+        </button>
+      </div>
       {lessonMode === "flashcards" && (
-        <Flashcards dialect={dialect} dialectId={dialectId} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} onSwitchMode={setLessonMode} />
+        <Flashcards dialect={dialect} dialectId={dialectId} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} onSwitchMode={pickMode} />
       )}
       {lessonMode === "situational-quiz" && (
-        <StoryQuiz dialect={dialect} dialectId={dialectId} onSwitchMode={setLessonMode} />
+        <StoryQuiz dialect={dialect} dialectId={dialectId} onSwitchMode={pickMode} />
       )}
       {lessonMode === "completing-sentence" && (
-        <FillInBlank dialect={dialect} dialectId={dialectId} onSwitchMode={setLessonMode} />
+        <FillInBlank dialect={dialect} dialectId={dialectId} onSwitchMode={pickMode} />
       )}
       {lessonMode === "speed-round" && (
         <SpeedRound dialect={dialect} dialectId={dialectId} />
@@ -111,11 +139,12 @@ function LearnDialectContent() {
         <DailyChallenge dialect={dialect} dialectId={dialectId} autoStart={autoStartMode === "daily-challenge"} />
       )}
       {lessonMode === "reverse-cards" && (
-        <ReverseCards dialect={dialect} dialectId={dialectId} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} autoStart={autoStartMode === "reverse-cards"} onSwitchMode={setLessonMode} />
+        <ReverseCards dialect={dialect} dialectId={dialectId} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} autoStart={autoStartMode === "reverse-cards"} onSwitchMode={pickMode} />
       )}
       {lessonMode === "review" && (
         <Review dialect={dialect} dialectId={dialectId} autoStart={autoStartMode === "review"} />
       )}
+      </section>
 
       <div style={{ marginTop: 24 }}>
         <ContributeCallout compact
@@ -130,9 +159,9 @@ function LearnDialectContent() {
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ fontSize: 20 }}>{getLevel(xp).icon}</span>
             <span style={{ fontWeight: 700, fontSize: 14, color: "#1B1511" }}>{getLevel(xp).name}</span>
-            <span style={{ fontSize: 12, color: "#6E5B46" }}>• {xp} XP</span>
+            <span style={{ fontSize: 13, color: "#6E5B46" }}>• {xp} XP</span>
           </div>
-          <div style={{ fontSize: 12, color: "#6E5B46" }}>
+          <div style={{ fontSize: 13, color: "#6E5B46" }}>
             {getNextLevel(xp) ? `${getNextLevel(xp).minXP - xp} XP to ${getNextLevel(xp).name}` : "Max Level!"}
           </div>
         </div>
@@ -140,7 +169,7 @@ function LearnDialectContent() {
           <div style={{ width: `${getLevelProgress(xp)}%`, height: "100%", background: getLevel(xp).color, borderRadius: 4, transition: "width 0.5s ease" }} />
         </div>
         {streak > 0 && (
-          <div style={{ marginTop: 8, fontSize: 12, color: "#7A5718", fontWeight: 600 }}>
+          <div style={{ marginTop: 8, fontSize: 13, color: "#7A5718", fontWeight: 600 }}>
             <Flame size={16} /> {streak} day streak
           </div>
         )}

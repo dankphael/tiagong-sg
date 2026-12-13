@@ -78,7 +78,7 @@ export default function HappeningPage() {
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <Link href={`/member/${item.userId}`} style={{ fontWeight: 600, color: 'var(--color-text)', textDecoration: 'none' }}>{item.name}</Link>
                     <span style={{ color: 'var(--color-text-muted)' }}> {item.label}</span>
-                    <div style={{ fontSize: 12, color: 'var(--color-text-faint)', marginTop: 1 }}>{relativeTime(item.at)}</div>
+                    <div style={{ fontSize: 13, color: 'var(--color-text-faint)', marginTop: 1 }}>{relativeTime(item.at)}</div>
                   </div>
                 </li>
               );
@@ -93,9 +93,21 @@ export default function HappeningPage() {
             <Hammer size={15} color="#7A5718" aria-hidden /> Top builders this week
           </h2>
           {builders.length === 0 ? (
-            <p style={{ fontSize: 13, color: 'var(--color-text-muted)', margin: 0 }}>
-              Nobody has added anything yet this week. <Link href="/contribute">Be the first builder</Link>.
-            </p>
+            <div className="builders-empty">
+              {/* An empty podium reads as an invitation rather than a gap. */}
+              <ol className="builders-strip builders-strip--ghost" aria-hidden>
+                {[1, 2, 3].map(n => (
+                  <li key={n}>
+                    <span className="builders-rank">{n}</span>
+                    {n === 1 ? <span className="builders-ghost-name">Your name here?</span> : <span className="builders-ghost-bar" />}
+                  </li>
+                ))}
+              </ol>
+              <p className="builders-empty-text">
+                The board is still empty this week. Add one word or recording and you&apos;re on it.
+              </p>
+              <Link href="/contribute" className="btn-primary builders-empty-cta">Add something</Link>
+            </div>
           ) : (
             <ol className="builders-strip">
               {builders.map(b => (
@@ -107,7 +119,7 @@ export default function HappeningPage() {
               ))}
             </ol>
           )}
-          <Link href="/community/leaderboard" style={{ display: 'inline-block', marginTop: 10, fontSize: 13, fontWeight: 600 }}>See the full board</Link>
+          <Link href="/community/leaderboard" className="builders-board-link">See the full board <ArrowRight size={15} aria-hidden /></Link>
         </section>
 
         {needsVoice.length > 0 && (
@@ -126,7 +138,7 @@ export default function HappeningPage() {
                 </li>
               ))}
             </ul>
-            <p style={{ fontSize: 12, color: 'var(--color-text-faint)', margin: '12px 0 0', textAlign: 'center' }}>
+            <p style={{ fontSize: 13, color: 'var(--color-text-faint)', margin: '12px 0 0', textAlign: 'center' }}>
               Know how one sounds? Open it and tap <strong>Record it</strong>.
             </p>
           </section>
@@ -139,7 +151,7 @@ export default function HappeningPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {coverage.map(d => (
               <div key={d.id}>
-                <div style={{ fontSize: 12, display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                <div style={{ fontSize: 13, display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                   <span style={{ fontWeight: 600, color: 'var(--color-text)' }}><DialectSeal dialect={d} size={20} /> {d.name}</span>
                   <span style={{ color: 'var(--color-text-muted)' }}>{d.pct}% · {d.withAudio}/{d.total}</span>
                 </div>
@@ -156,7 +168,7 @@ export default function HappeningPage() {
           <Users size={22} color="#A3271F" aria-hidden />
           <span style={{ flex: 1 }}>
             <strong style={{ display: 'block', color: 'var(--color-text)' }}>Looking for a Sin Seh?</strong>
-            <span style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>Find a dialect mentor or a fellow learner.</span>
+            <span style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>Find a dialect mentor or a fellow learner.</span>
           </span>
           <ArrowRight size={18} aria-hidden />
         </Link>

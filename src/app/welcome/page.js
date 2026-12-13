@@ -96,7 +96,7 @@ export default function WelcomePage() {
                 onClick={() => pickDialect(d)}>
                 <Image src={`/images/emblem-${d.id}.webp`} alt="" width={72} height={72} style={{ display: "block", margin: "0 auto 10px" }} />
                 <div style={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 700 }}>{d.name}</div>
-                <div style={{ fontSize: 12, color: "var(--color-text-muted)", marginTop: 4 }}>{d.speakers}</div>
+                <div style={{ fontSize: 13, color: "var(--color-text-muted)", marginTop: 4 }}>{d.speakers}</div>
               </button>
             ))}
           </div>
@@ -111,7 +111,7 @@ export default function WelcomePage() {
         <div>
           <div style={{ textAlign: "center", marginBottom: 20 }}>
             <div className="eyebrow" style={{ marginBottom: 6 }}>{dialect.name} · Greetings</div>
-            <div style={{ fontSize: 13, color: "var(--color-text-muted)" }}>Card {cardIndex + 1} of {microCards.length}</div>
+            <div style={{ fontSize: 14, color: "var(--color-text-muted)" }}>Card {cardIndex + 1} of {microCards.length}</div>
           </div>
           <div className="progress" style={{ marginBottom: 24 }}>
             <div className="progress-fill" style={{ width: `${((cardIndex + 1) / microCards.length) * 100}%`, background: dialect.color }} />
@@ -139,7 +139,7 @@ export default function WelcomePage() {
                 <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, fontWeight: 700, color: "var(--color-text)", textAlign: "center" }}>
                   {microCards[cardIndex]?.meaning}
                 </div>
-                <div style={{ fontSize: 13, color: dialect.color, marginTop: 8, fontWeight: 600 }}>
+                <div style={{ fontSize: 14, color: dialect.color, marginTop: 8, fontWeight: 600 }}>
                   {microCards[cardIndex]?.romanisation}
                 </div>
               </div>
@@ -166,7 +166,7 @@ export default function WelcomePage() {
             Start learning {dialect?.name} <ArrowRight size={16} />
           </button>
           <div style={{ paddingTop: 20, borderTop: "1px solid var(--color-border)" }}>
-            <p style={{ color: "var(--color-text-muted)", fontSize: 13, marginBottom: 14 }}>
+            <p style={{ color: "var(--color-text-muted)", fontSize: 14, marginBottom: 14 }}>
               Want to save this progress across devices? Sign in — totally optional.
             </p>
             <div style={{ display: "flex", justifyContent: "center" }}>

@@ -79,7 +79,7 @@ export function DialectTooltip({ phrase, meaning, romanization, color = "#A3271F
           boxShadow: "var(--shadow-md)",
           border: `1.5px solid ${color}40`,
           minWidth: 200,
-          fontSize: 13,
+          fontSize: 14,
           fontFamily: "var(--font-sans)"
         }}>
           <div style={{ fontWeight: 700, color: color, marginBottom: 6, fontSize: 14 }}>
@@ -89,7 +89,7 @@ export function DialectTooltip({ phrase, meaning, romanization, color = "#A3271F
             {meaning}
           </div>
           {romanization && (
-            <div style={{ fontSize: 12, color: "var(--color-text-faint)", fontStyle: "italic" }}>
+            <div style={{ fontSize: 13, color: "var(--color-text-faint)", fontStyle: "italic" }}>
               {romanization}
             </div>
           )}
@@ -136,12 +136,12 @@ export function DraftNote({ onFix }) {
 export function ContributeCallout({ title, body, href = "/contribute", cta = "Contribute →", compact = false, style }) {
   return (
     <div className="card" style={{ padding: compact ? "14px 18px" : "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", background: "#FEF9E7", border: "1px solid #D4860B30", ...style }}>
-      <div style={{ fontSize: 13, color: "#5E4F3E" }}>
+      <div style={{ fontSize: 14, color: "#5E4F3E" }}>
         {title && <strong style={{ color: "#1B1511" }}>{title}</strong>}
         {title && body && " — "}
         {body}
       </div>
-      <Link href={href} style={{ fontSize: 13, fontWeight: 600, color: "#7A5718", textDecoration: "none", whiteSpace: "nowrap" }}>
+      <Link href={href} style={{ fontSize: 15, fontWeight: 600, color: "#7A5718", textDecoration: "none", whiteSpace: "nowrap", minHeight: 44, display: "inline-flex", alignItems: "center" }}>
         {cta}
       </Link>
     </div>

@@ -87,7 +87,7 @@ export default function SpeedRound({ dialect, dialectId }) {
     <div>
       {/* Timer bar */}
       <div style={{ marginBottom: 20 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#5E4F3E" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 14, color: "#5E4F3E" }}>
           <span>Question {questionIdx + 1} of {questions.length}</span>
           <span style={{ color: timeLeft <= 10 ? "#A3271F" : dialect.color, fontWeight: 700, fontSize: 16 }}>{timeLeft}s</span>
         </div>
@@ -108,13 +108,13 @@ export default function SpeedRound({ dialect, dialectId }) {
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={{ phrase: q.answerPhrase, chinese: q.chinese, meaning: q.english, romanisation: q.romanisation, staticSource: q.staticSource, wordId: q.wordId }} gameMode="speed-round" />
         </div>
-        <div style={{ fontSize: 10, letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>What is this in {dialect.name}?</div>
+        <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>What is this in {dialect.name}?</div>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: 32, fontWeight: 700, color: "white" }}>{q.english}</div>
         {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: 20, color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{q.chinese}</div>}
         {(q.ipa || q.pos) && (
           <div style={{ display: "flex", gap: 6, justifyContent: "center", marginTop: 10 }}>
-            {q.ipa && <span style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", fontStyle: "italic" }}>{q.ipa}</span>}
-            {q.pos && <span style={{ fontSize: 10, background: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.7)", padding: "2px 8px", borderRadius: 8 }}>{q.pos}</span>}
+            {q.ipa && <span style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", fontStyle: "italic" }}>{q.ipa}</span>}
+            {q.pos && <span style={{ fontSize: 13, background: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.7)", padding: "2px 8px", borderRadius: 8 }}>{q.pos}</span>}
           </div>
         )}
       </div>

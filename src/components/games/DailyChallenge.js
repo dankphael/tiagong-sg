@@ -50,7 +50,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
             ? `You've already completed today's challenge. Play again for practice — no XP or streak this time.`
             : `10 questions in ${dialect.name}. Test your knowledge and earn bonus XP!`}
         </p>
-        <div style={{ background: "#FEF9E2", borderRadius: 12, padding: "12px 20px", marginBottom: 32, display: "inline-block", fontSize: 13, color: "#8B6020" }}>
+        <div style={{ background: "#FEF9E2", borderRadius: 12, padding: "12px 20px", marginBottom: 32, display: "inline-block", fontSize: 14, color: "#8B6020" }}>
           <Flame size={16} /> {streak} day streak • {xp} XP total
         </div>
         <br />
@@ -85,7 +85,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
   return (
     <div>
       {/* Progress */}
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#5E4F3E" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 14, color: "#5E4F3E" }}>
         <span>Question {index + 1} of {questions.length}</span>
         <span style={{ color: dialect.color, fontWeight: 700 }}>Score: {score}</span>
       </div>
@@ -98,7 +98,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={{ phrase: q.options[q.correctIndex], chinese: q.chinese, meaning: q.english, romanisation: q.romanisation, staticSource: q.staticSource, wordId: q.wordId }} gameMode="daily-challenge" />
         </div>
-        <div style={{ fontSize: 10, letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Translate</div>
+        <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Translate</div>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 700, color: "white" }}>{q.english}</div>
         {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: 18, color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{q.chinese}</div>}
       </div>

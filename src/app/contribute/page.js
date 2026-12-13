@@ -335,14 +335,14 @@ export default function ContributePage({ searchParams }) {
             ) : (
               <>
                 <div style={{ marginBottom: 16 }}>
-                  <div id="ca-dialects-label" style={{ fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>Dialects you&apos;re an expert in</div>
+                  <div id="ca-dialects-label" style={{ fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>Dialects you&apos;re an expert in</div>
                   <div role="group" aria-labelledby="ca-dialects-label" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                     {dialects.map(d => {
                       const checked = applicationForm.dialects.includes(d.id);
                       return (
                         <button key={d.id} type="button"
                           onClick={() => setApplicationForm(f => ({ ...f, dialects: checked ? f.dialects.filter(x => x !== d.id) : [...f.dialects, d.id] }))}
-                          style={{ padding: "8px 16px", borderRadius: 20, border: "2px solid " + (checked ? "#A3271F" : "#E3D7C3"), background: checked ? "#F8E9E4" : "white", color: checked ? "#A3271F" : "#5E4F3E", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                          style={{ padding: "8px 16px", borderRadius: 20, border: "2px solid " + (checked ? "#A3271F" : "#E3D7C3"), background: checked ? "#F8E9E4" : "white", color: checked ? "#A3271F" : "#5E4F3E", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                           {checked ? "✓ " : ""}{d.name}
                         </button>
                       );
@@ -350,17 +350,17 @@ export default function ContributePage({ searchParams }) {
                   </div>
                 </div>
                 <div style={{ marginBottom: 16 }}>
-                  <label htmlFor="ca-background" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Your dialect background</label>
+                  <label htmlFor="ca-background" style={{ display: "block", fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Your dialect background</label>
                   <textarea id="ca-background" value={applicationForm.background} onChange={e => setApplicationForm(f => ({ ...f, background: e.target.value }))} rows={3}
                     placeholder="e.g. native speaker, grew up speaking this at home, studied linguistics..."
                     className="input" style={{ resize: "vertical", padding: 12 }} />
                 </div>
                 <div style={{ marginBottom: 16 }}>
-                  <label htmlFor="ca-credentials" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Credentials (optional)</label>
+                  <label htmlFor="ca-credentials" style={{ display: "block", fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Credentials (optional)</label>
                   <input id="ca-credentials" type="text" value={applicationForm.credentials} onChange={e => setApplicationForm(f => ({ ...f, credentials: e.target.value }))} className="input" />
                 </div>
                 <div style={{ marginBottom: 20 }}>
-                  <label htmlFor="ca-huay-kuan" style={{ display: "block", fontSize: 13, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Huay kuan affiliation (optional)</label>
+                  <label htmlFor="ca-huay-kuan" style={{ display: "block", fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Huay kuan affiliation (optional)</label>
                   <input id="ca-huay-kuan" type="text" value={applicationForm.huayKuan} onChange={e => setApplicationForm(f => ({ ...f, huayKuan: e.target.value }))} className="input" />
                 </div>
                 <button className="btn-primary" onClick={submitApplication} disabled={submittingApplication} style={{ width: "100%" }}>

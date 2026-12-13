@@ -77,7 +77,7 @@ export default function MemberPage() {
           {profile.verified && <span style={{ color: '#7A5718', fontSize: 18 }} title="Verified">✓</span>}
         </div>
         {profile.languageInterest && (
-          <div style={{ fontSize: 13, color: 'var(--color-text-muted)', marginTop: 4 }}>Learning {profile.languageInterest}</div>
+          <div style={{ fontSize: 14, color: 'var(--color-text-muted)', marginTop: 4 }}>Learning {profile.languageInterest}</div>
         )}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', marginTop: 12 }}>
           <ContribRank xp={profile.contribXp} />
@@ -88,20 +88,20 @@ export default function MemberPage() {
           ))}
         </div>
         {memberSince && (
-          <div style={{ fontSize: 12, color: 'var(--color-text-faint)', marginTop: 14, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+          <div style={{ fontSize: 13, color: 'var(--color-text-faint)', marginTop: 14, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
             <Calendar size={12} /> Member since {memberSince}
           </div>
         )}
         {isOwn && (
           <div style={{ marginTop: 12 }}>
-            <Link href="/profile" style={{ fontSize: 13, color: 'var(--color-primary)', fontWeight: 600, textDecoration: 'none' }}>Edit your story →</Link>
+            <Link href="/profile" style={{ fontSize: 14, color: 'var(--color-primary)', fontWeight: 600, textDecoration: 'none' }}>Edit your story →</Link>
           </div>
         )}
       </div>
 
       {profile.heritageStory && (
         <div className="card" style={{ padding: 24, marginBottom: 20 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 10 }}>My Dialect Journey</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 10 }}>My Dialect Journey</div>
           <p style={{ fontSize: 15, color: 'var(--color-text)', lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{profile.heritageStory}</p>
         </div>
       )}
@@ -114,7 +114,7 @@ export default function MemberPage() {
 
       {badges.length > 0 && (
         <div className="card" style={{ padding: 24, marginBottom: 20 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Badges</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Badges</div>
           <div className="badge-row">
             {badges.map(b => <Badge key={b.id} badge={b} />)}
           </div>
@@ -123,25 +123,25 @@ export default function MemberPage() {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
         <div className="card" style={{ padding: 20 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Learning</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Learning</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
             <span style={{ fontSize: 20 }}>{level.icon}</span>
             <div>
               <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--color-text)' }}>{level.name}</div>
-              <div style={{ fontSize: 12, color: 'var(--color-text-muted)' }}>{profile.xp} XP</div>
+              <div style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>{profile.xp} XP</div>
             </div>
           </div>
           {profile.streak > 0 && (
-            <div style={{ fontSize: 13, color: '#7A5718', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+            <div style={{ fontSize: 14, color: '#7A5718', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
               <Flame size={14} /> {profile.streak} day streak
             </div>
           )}
         </div>
 
         <div className="card" style={{ padding: 20 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Contributing</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Contributing</div>
           {totalContributions === 0 ? (
-            <div style={{ fontSize: 13, color: 'var(--color-text-faint)' }}>No contributions yet.</div>
+            <div style={{ fontSize: 14, color: 'var(--color-text-faint)' }}>No contributions yet.</div>
           ) : (
             <>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
@@ -150,7 +150,7 @@ export default function MemberPage() {
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                 {contribEntries.map(([type, n]) => (
-                  <div key={type} style={{ fontSize: 12, color: 'var(--color-text-muted)' }}>{n} {CONTRIB_LABELS[type] || type}</div>
+                  <div key={type} style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>{n} {CONTRIB_LABELS[type] || type}</div>
                 ))}
               </div>
             </>
