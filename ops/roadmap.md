@@ -4,6 +4,8 @@ Updated by the GM; each role ticks off its own items. Now = this fortnight,
 Next = this quarter, Later = when the numbers justify it.
 
 ## Now
+- [ ] **CLO → CTO** Family-friendly review screen for built-in entries (older speakers on phones): hear/see a word, answer "Correct / Not quite / Don't know", say or record the right version; two checks = verified. Priority: the owner's relatives are the first Teochew reviewers.
+- [ ] **Community** Invite-and-onboard flow for family reviewers (simple steps, Chinese + English, a phone call script).
 - [ ] **CTO** App Phase 1: installable app, offline page, streak reminders, message alerts (branch `app-phase1`, GM finishing it; CTO takes over maintenance once merged).
 - [ ] **CLO** Decide the Hokkien romanisation: `Golden_Standard.md` says POJ, but its own examples and the Qwen importer use Tâi-lô spellings (`tsia̍h`). Pick one, then plan the conversion.
 - [ ] **CLO** Fix known errors: 你好 stored as `nei5 hou3` (should be `nei5 hou2`); ~226 Cantonese entries labelled `poj` instead of `jyutping`; Hakka entry "chit4 po3 mi5" looks like Hokkien.
@@ -13,6 +15,11 @@ Next = this quarter, Later = when the numbers justify it.
 - [x] **CMO** Brand voice guide for three audiences (grandparents, parents, students) and a first 4-week content calendar (drafts in `marketing/`; phrases await CLO sign-off).
 
 ## Next
+- [ ] **CTO** Search that ignores spelling system + optional "Singapore spelling" field.
+- [ ] **CLO** Dictionary fixes as PRs: relabel spelling systems → archive 155 broken entries → redraft batches.
+- [ ] **CTO** Private `?from=` referral count (spec in `ops/marketing/channels.md`).
+- [ ] **CTO + Community** All-ages Play listing: Families policy requirements, age check, what children can and can't do (messages, mentor matching, recordings), parental consent; plan before submitting.
+- [ ] **Owner** Create the project contact email; open Instagram, Facebook Page, TikTok.
 - [ ] **CTO** App Phase 2: Play Store package (Bubblewrap TWA), `/.well-known/assetlinks.json`, privacy policy page, data-safety form answers.
 - [ ] **CMO** Play Store listing: name, short + long description, screenshots brief (drafted: `marketing/play-listing.md`), launch campaign.
 - [ ] **CTO** Remaining mobile audit items: shorter dictionary pages (15 at a time + "Show more"), slimmer page banners, faint text, plainer labels.
