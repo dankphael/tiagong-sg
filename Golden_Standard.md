@@ -233,10 +233,15 @@ source or a Hakka custodian confirms them.
 | Phrase | Hakka pinyin | English | Source |
 |---|---|---|---|
 | 客家 | hag5 ga1 | Hakka | Guangdong scheme |
-| 食飽吂 | sed6 bau3 mang2 | Have you eaten? (Hakka says 吂 "not yet", not 未) | Phrase: Taiwan MOE Hakka dictionary. Meixian 食 = `sed6`: Wiktionary 食飯 |
+| 食飽吂 | sed6 bau3 mang2 | Have you eaten? (Hakka says 吂 "not yet", not 未) | Phrase: Taiwan MOE Hakka dictionary. Meixian 食 = `sed6`: Wiktionary 食 |
+| 你好 | ngi2 hau3 | Hello | Wiktionary (Guangdong Hakka romanisation, `gd=`) 你好 |
+| 多謝 | do1 qia4 | Thank you | Wiktionary (Guangdong Hakka romanisation, `gd=`) 多謝 |
+| 食飯 | sed6 fan4 | To eat (a meal) | Wiktionary (Guangdong Hakka romanisation, `gd=`) 食飯 |
+| 阿公 | a1 gung1 | Grandfather | Wiktionary (Guangdong Hakka romanisation, `gd=`) 阿公 |
+| 阿婆 | a1 po2 | Grandmother | Wiktionary (Guangdong Hakka romanisation, `gd=`) 阿婆 |
 
-"Hello" and "Thank you" are left out for now. The only spellings found
-(`do1 qia4`) are given for Taiwan's Sixian Hakka, not Meixian.
+Wiktionary gives three Hakka spellings: `pfs` (church), `hrs` (Taiwan) and
+`gd` (Guangdong, Meixian). Only the `gd` forms are used here.
 
 The old example `chit4 po3 mi5` was a Hokkien-style spelling. It was copied
 into the dictionary and has been removed (audit 2026-12, §5).
@@ -259,14 +264,15 @@ as unchecked. New examples are added once the reference is chosen.
 
 ## 6. Cross-dialect comparison
 
-† = no sourced form yet. Leave it out rather than guess.
+† = no sourced form yet. Leave it out rather than guess. Teochew 你好 and 多謝
+are from Wiktionary's Peng'im (`mn-t=`) lines.
 
 | English | Hokkien (Tâi-lô) | Cantonese (Jyutping) | Teochew (Peng'im) | Hakka (Meixian) |
 |---|---|---|---|---|
-| Hello | lí hó | nei5 hou2 | † | † |
+| Hello | lí hó | nei5 hou2 | lu2 ho2 / le2 ho2 | ngi2 hau3 |
 | Have you eaten? | tsia̍h-pá-buē | sik6 zo2 faan6 mei6 | ziah8 ba2 bhuê7 | sed6 bau3 mang2 |
-| Thank you | to-siā | do1 ze6 / m4 goi1 | † | † |
-| Grandfather | a-kong | aa3 gung1 (mother's father) / aa3 je4 (father's father) | a1 gong1 | † |
+| Thank you | to-siā | do1 ze6 / m4 goi1 | zoi7 sia7 | do1 qia4 |
+| Grandfather | a-kong | aa3 gung1 (mother's father) / aa3 je4 (father's father) | a1 gong1 | a1 gung1 |
 | Water | tsuí | seoi2 | † | † |
 
 Hainanese is left out until §5 is settled.
