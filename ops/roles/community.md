@@ -29,3 +29,7 @@ community safe and kind.
 
 ## Working notes
 - Work lives in `../community/`.
+- 2026-12-19: Custodians can't clear the "AI draft" label: no site action sets `words.verified_by` (only import scripts). Needs a CTO "Mark as checked" button + CLO vetting rules. See `community/custodians.md` Team note.
+- 2026-12-19: Moderation gaps: no report button for comments/messages/people, no block, no recording-consent line, no guidelines/privacy page. See `community/guidelines.md`.
+- 2026-12-19: Google Play rule (checked): personal accounts after 13 Nov 2023 need 12+ testers opted in 14 consecutive days; opting out resets that tester. We aim for 20.
+
