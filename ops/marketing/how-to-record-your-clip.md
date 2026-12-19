@@ -5,7 +5,7 @@ A phone is enough; nothing here costs money. Allow about 20 minutes per clip, in
 ## Before you press record
 
 1. **Read the script aloud twice,** then put it away. Say it in your own words; a natural line beats a perfect one.
-2. **Check the dialect word.** Say only words the CLO has signed off (`[CLO check]` cleared). Listen to how it should sound first, from the CLO or a relative who speaks it.
+2. **Check the dialect word.** Say only words the CLO has signed off (marked `[CLO ✓]` or `[CLO ✓ corrected]` in the calendar; use the corrected spelling). Listen to how it should sound first, from the CLO or a relative who speaks it.
 3. **Clean the lens** on your shirt. It makes a real difference.
 4. **Set the camera** to 1080p at 30 fps (Settings → Camera → Record Video on iPhone; the camera app's settings gear on Android).
 5. **Do Not Disturb on,** so no notifications ring or show on screen.

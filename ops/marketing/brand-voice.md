@@ -48,7 +48,7 @@ Never blame a policy, a school or a generation for dialect loss. State it plainl
 
 1. Every phrase comes from `public/dictionary.json`; quote its headword, romanisation and meaning exactly, and note its entry id.
 2. Mark it `[CLO check]` in the draft. It is not posted until the CLO has signed off (and, ideally, a custodian).
-3. Show it as: **食飽未 chiah-pá-buē** · *Have you eaten yet?* (characters as stored, romanisation, meaning). Don't convert characters or "fix" spellings yourself; ask the CLO.
+3. Show it as: **食飽未 tsia̍h-pá-buē** · *Have you eaten yet?* (characters, romanisation, meaning). Use the CLO's spelling when it differs from the stored one. Don't convert characters or "fix" spellings yourself; ask the CLO. Don't mix simplified and traditional characters in one Mandarin line.
 4. Add an invitation: *"Is this how your family says it? Add your version on tiagongsg.com."* A wrong word becomes a reason to join, not a mistake to hide.
 
 ## Example lines
@@ -56,7 +56,7 @@ Never blame a policy, a school or a generation for dialect loss. State it plainl
 **For grandparents** (short; large text on images; Chinese first where the image is for them):
 - 您讲的话，孙子想学。*The words you speak, your grandchildren want to learn.* `[CLO check: Chinese]`
 - Teach us one word. Record it once, and every learner hears your voice.
-- 阿嬤，这个字怎么讲？ *Ah Ma, how do you say this one?* `[CLO check: Chinese]` (a caption for a grandchild-and-grandparent photo, with written consent)
+- 阿嬷，这个字怎么讲？ *Ah Ma, how do you say this one?* `[CLO check: Chinese]` (a caption for a grandchild-and-grandparent photo, with written consent)
 
 **For parents:**
 - You understood every word at Ah Kong's table. Now help your kids understand them too.
@@ -64,7 +64,7 @@ Never blame a policy, a school or a generation for dialect loss. State it plainl
 - Free, no ads. Hokkien, Teochew, Cantonese, Hakka and Hainanese, all in one place.
 
 **For students and young adults:**
-- Ah Ma's been asking "食飽未" (chiah-pá-buē, *have you eaten yet?*) for years. Time to answer her properly. `[CLO check: entry 7f4e0a23]`
+- Ah Ma's been asking "食飽未" (tsia̍h-pá-buē, *have you eaten yet?*) for years. Time to answer her properly. `[CLO ✓ corrected, 19 Dec]`
 - 10 questions a day. Keep your streak. Surprise your grandparents at reunion dinner.
 - The dictionary started as AI drafts. You know someone who can fix it: go ask them.
 

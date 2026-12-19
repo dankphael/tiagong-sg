@@ -11,7 +11,12 @@
 
 ## Rules for this calendar
 
-- Every dialect phrase is copied from `public/dictionary.json` exactly as stored (entry id given) and marked **`[CLO check]`**. Nothing marked is posted until the CLO signs it off; if the CLO changes a spelling, change it everywhere in this file.
+- Every dialect phrase comes from `public/dictionary.json` (entry id given) and has been through the CLO. The **CLO signed off on 19 Dec 2026**; the full table is in `ops/linguistics/signoff-cmo-2027-01.md` (PR #32). Markers:
+  - **`[CLO ✓]`**: approved as stored.
+  - **`[CLO ✓ corrected]`**: the CLO corrected the spelling. Post the corrected spelling here even if the dictionary fix hasn't landed yet; a post that disagrees with the site is better than an error.
+  - **`[CLO hold]`**: don't post until it's confirmed.
+  - **`[CLO check]`**: not yet reviewed.
+- **Hokkien spelling** uses Tâi-lô (`tsia̍h-pá-buē`), the CLO's recommendation, until the owner chooses between POJ and Tâi-lô. If he picks POJ, it's `chia̍h-pá-buē`.
 - All these entries are AI drafts. Each word post says so and asks speakers for their version. That invitation is the call to action.
 - Faces and voices: the owner's own (approved). Anyone else on camera, family included, needs written consent first (Community has the form). Children appear only with a parent's written consent, and never with their name, school or uniform shown. No member recordings without permission.
 - The owner says a dialect word on camera only if the CLO has signed it off. In a dialect he doesn't speak, he says it as a learner ("correct me in the comments"), never as the teacher.
@@ -21,7 +26,8 @@
 
 - [ ] Owner: create the Instagram account, the linked Facebook Page and the TikTok account (decided 19 Dec). Use the bio below; put [project email] in each profile's contact field once that address exists.
 - [ ] Owner: make two Canva templates: square word card (1080×1080) and vertical video cover (1080×1920), in the site's cream, deep red and gold.
-- [ ] CLO: sign off every `[CLO check]` below by **Fri 8 Jan**, or tell us which to swap.
+- [x] CLO: sign-off done on 19 Dec (see the rules above). Still open: the Teochew 食飽未 spelling (`[CLO hold]`, week 1) and 新年快乐 (week 4).
+- [ ] Owner (optional): ask a Teochew-speaking family member how they say 食飽未, especially the last syllable 未. The CLO thinks it may be `bhuê7` or `bhoi7`. Tell the CLO the answer, through the GM.
 - [ ] Owner: film the week 2 founder clip this week, while there's time for retakes (script in week 2).
 - [ ] Owner: schedule week 1 on Sun 10 Jan.
 
@@ -32,14 +38,14 @@
 
 ## Week 1: 11–17 Jan · "Have you eaten?"
 
-**Word of the week (Hokkien):** **食飽未 chiah-pá-buē** · *Have you eaten yet?* · entry `7f4e0a23` `[CLO check]`
-Example in the dictionary: *Lí chiah-pá-buē?* · *Have you eaten?* `[CLO check]`
+**Word of the week (Hokkien):** **食飽未 tsia̍h-pá-buē** · *Have you eaten yet?* · entry `7f4e0a23` `[CLO ✓ corrected]`
+Example: *Lí tsia̍h-pá-buē?* · *Have you eaten?* `[CLO ✓ corrected]`
 
 **Mon 11 Jan · card**
-Card text: 食飽未 / chiah-pá-buē / Have you eaten yet? / Hokkien
+Card text: 食飽未 / tsia̍h-pá-buē / Have you eaten yet? / Hokkien. Optional small line: "Street spelling: jiak pa buay"
 Caption:
 > Singapore grandparents rarely say "I love you". They ask this instead.
-> 食飽未 chiah-pá-buē: "Have you eaten yet?" (Hokkien)
+> 食飽未 tsia̍h-pá-buē: "Have you eaten yet?" (Hokkien)
 > Next time Ah Ma asks, surprise her: start learning Hokkien free at tiagongsg.com.
 > Our dictionary started as AI drafts. Is this how your family says it? Tell us in the comments or add your version on the site.
 > #Hokkien #SingaporeDialects #tiagongSG
@@ -47,22 +53,21 @@ Caption:
 **Wed 13 Jan · video (15–20 s, text on screen; the only video without the owner on camera, so the first week stays light)**
 Scene: steaming bowl of rice or a kopitiam table. Text slides, one per second or two:
 1. "How do Singapore grandparents say 'I love you'?"
-2. "Hokkien: 食飽未 chiah-pá-buē" `[CLO check: 7f4e0a23]`
-3. "Teochew: 食飽未 ziah8 ba2 boi6" `[CLO check: 264754e0]`
-4. "Cantonese: 食咗飯未 sik6 zo2 faan6 mei6" `[CLO check: 08836b1d]`
-5. "Hainanese: 食飽未 tsiok8 pau8 boi8" `[CLO check: 10f7c27c]`
-6. "Hakka: … we're not sure yet. Hakka speakers, help us?"
-7. "Have you eaten? tiagongsg.com"
+2. "Hokkien: 食飽未 tsia̍h-pá-buē" `[CLO ✓ corrected: 7f4e0a23]`
+3. "Cantonese: 食咗飯未 sik6 zo2 faan6 mei6" `[CLO ✓: 08836b1d]`
+4. (Only if the owner's family confirms it; otherwise skip this slide.) "Teochew: 食飽未 ziah8 ba2 …" `[CLO hold: 264754e0]`. Use the confirmed spelling of the last syllable, not the stored `boi6`.
+5. "Teochew? Hakka? Hainanese? How does your family ask? Tell us."
+6. "Have you eaten? tiagongsg.com"
 Caption:
-> Five dialects, one question. Our Hakka entry is on our list to fix: if your family speaks Hakka, tell us how they ask. 🍚
-Note: our Hakka entry (`37e73600`, "chit4 po3 mi5") is on the CLO's list of suspected errors, so we don't show it.
+> Five dialects, one question. We're sure of two. For the rest, we'd rather ask you than guess: if your family speaks Teochew, Hakka or Hainanese, tell us how they ask. 🍚
+Note: our Hakka (`37e73600`) and Hainanese (`10f7c27c`) entries failed the CLO's check, so they aren't shown. Teochew is held until a speaker confirms it.
 
 **Sat 16 Jan · family challenge**
 Caption:
-> This weekend's challenge: ask your grandparent "Lí chiah-pá-buē?" `[CLO check: 7f4e0a23]`
+> This weekend's challenge: ask your grandparent "Lí tsia̍h-pá-buē?" `[CLO ✓ corrected: 7f4e0a23]`
 > Then ask them how *they* would say it. If it's different, add their version on tiagongsg.com. Their way counts.
 WhatsApp forward (owner sends to own family groups; members can copy):
-> 这个周末问阿嬤/阿公一句：食飽未？`[CLO check: Chinese]` This weekend, ask Ah Ma or Ah Kong "Have you eaten?" in dialect. Learn how at tiagongsg.com
+> 这个周末问阿嬷、阿公一句：食饱未？`[CLO ✓]` This weekend, ask Ah Ma or Ah Kong "Have you eaten?" in dialect. Learn how at tiagongsg.com
 
 ---
 
@@ -70,20 +75,20 @@ WhatsApp forward (owner sends to own family groups; members can copy):
 
 Chinese New Year visiting is when everyone forgets what to call which relative. This week: grandparents.
 
-**Word of the week (Teochew):** **阿嬤 a1 ma2** · *Grandmother (paternal)* · entry `de7945f4` `[CLO check]`, with **阿公 a1 kong1** · *Grandfather (paternal)* · entry `b9ca9d52` `[CLO check]`
+**Word of the week (Teochew):** **阿嬤 a1 ma2** · *Grandmother* · entry `de7945f4` `[CLO ✓]`, with **阿公 a1 gong1** · *Grandfather* · entry `b9ca9d52` `[CLO ✓ corrected]`. Gloss them as plain "Grandmother" and "Grandfather": many families use these words for both sides.
 
 **Mon 18 Jan · card**
-Card text: 阿嬤 a1 ma2 · Grandmother / 阿公 a1 kong1 · Grandfather / Teochew
+Card text: 阿嬤 a1 ma2 · Grandmother / 阿公 a1 gong1 · Grandfather / Teochew
 Caption:
 > The first words many of us learned in dialect.
-> In Teochew: 阿嬤 a1 ma2 (grandmother) and 阿公 a1 kong1 (grandfather).
+> In Teochew: 阿嬤 a1 ma2 (grandmother) and 阿公 a1 gong1 (grandfather).
 > Mum's side or Dad's side? Many families use different words. Tell us what you call yours.
 > tiagongSG started in a Teochew-speaking household. More on Wednesday.
 > #Teochew #SingaporeDialects #tiagongSG
 Make it a carousel (Instagram/Facebook; on TikTok use a photo post). Slide 2 is "Grandma in three dialects":
-- Hokkien: 阿嬤 a-má `[CLO check: 33d06689]`
-- Teochew: 阿嬤 a1 ma2 `[CLO check: de7945f4]`
-- Cantonese: 阿嫲 aa3 maa4 `[CLO check: 7d4e1811]`
+- Hokkien: 阿嬤 a-má `[CLO ✓: 33d06689]`
+- Teochew: 阿嬤 a1 ma2 `[CLO ✓: de7945f4]`
+- Cantonese: 阿嫲 aa3 maa4 `[CLO ✓: 7d4e1811]` (Dad's mum; for Mum's side, Cantonese families often say 婆婆 or 外婆, which fits the "Mum's side or Dad's side?" question)
 - Hakka? Hainanese? Tell us in the comments.
 
 Note: there's no Hakka grandmother entry yet, and the Hainanese one (`a34dd7af`, "Grandmother / mother") needs the CLO to look at it first. The question on the last slide is on purpose.
@@ -93,7 +98,7 @@ Film at home or at a kopitiam table, in daylight. Ideally hold an old family pho
 > (0–3 s, the hook) "I spent much of my childhood in my grandparents' home, where everyone spoke Teochew."
 > (3–15 s) "I miss those days. And I don't want those words to go quiet." (Add one true detail of your own here: a dish, a phrase, a sound you remember.)
 > (15–25 s) "So I'm building tiagongSG: a free place to learn Hokkien, Teochew, Cantonese, Hakka and Hainanese, and to record the people who still speak them."
-> (25–35 s) "In Teochew, grandma is 阿嬤, a1 ma2." `[CLO check: de7945f4]` (say it slowly, twice) "What do you call yours? Tell me below."
+> (25–35 s) "In Teochew, grandma is 阿嬤, a1 ma2." `[CLO ✓: de7945f4]` (say it slowly, twice) "What do you call yours? Tell me below."
 > (end card, text only) "tiagongsg.com · free, no ads"
 On-screen captions: type them yourself. Auto-captions will garble the dialect word, so write it as 阿嬤 a1 ma2.
 Caption:
@@ -110,21 +115,21 @@ Visual: phone screen recording of the Daily Challenge, on the owner's own phone 
 
 ## Week 3: 25–31 Jan · Red packets
 
-**Word of the week (Cantonese):** **紅包 hung4 baau1** · *red packet (gift money)* · entry `b98a317a` `[CLO check]`
-Dictionary note on this entry: Singapore and Malaysia Cantonese say 紅包; Hong Kong says 利是 lei6 si6. `[CLO check]`
+**Word of the week (Cantonese):** **紅包 hung4 baau1** · *red packet (gift money)* · entry `b98a317a` `[CLO ✓]`
+Note (softened by the CLO): in Singapore, most Cantonese speakers say 紅包; Hong Kong says 利是 lei6 si6 (some Singapore families say 利是 too). `[CLO ✓]`
 
 **Mon 25 Jan · card**
 Card text: 紅包 / hung4 baau1 / red packet / Cantonese (Singapore)
 Caption:
-> In Singapore, Cantonese speakers say 紅包 hung4 baau1. In Hong Kong it's 利是 lei6 si6.
+> In Singapore, most Cantonese speakers say 紅包 hung4 baau1. In Hong Kong it's 利是 lei6 si6. Which does your family say?
 > Small differences like this are why we want Singapore speakers to check our words. Is this how your family says it?
 > #Cantonese #ChineseNewYear #tiagongSG
 
 **Wed 27 Jan · video: one sentence for reunion dinner**
-Dictionary example: *san1 nin4 sau1 dou2 hou2 do1 hung4 baau1* · *I got lots of red packets at Chinese New Year.* `[CLO check: b98a317a; the CLO to supply the characters, as the entry stores only romanisation]`
-**Owner to camera, as a learner (20–30 s).** Hold a few red packets. Text on screen shows the romanisation, then the English.
+Dictionary example: **新年收到好多紅包。** *san1 nin4 sau1 dou2 hou2 do1 hung4 baau1* · *I got lots of red packets at Chinese New Year.* `[CLO ✓: b98a317a]`
+**Owner to camera, as a learner (20–30 s).** Hold a few red packets. Text on screen shows 新年收到好多紅包。, then the romanisation, then the English.
 > (0–3 s) "I don't speak Cantonese. Yet."
-> (3–12 s) "This is the one sentence I'm learning for reunion dinner:" (read it slowly from the screen) *san1 nin4 sau1 dou2 hou2 do1 hung4 baau1* `[CLO check: b98a317a]`
+> (3–12 s) "This is the one sentence I'm learning for reunion dinner:" (read it slowly from the screen) *san1 nin4 sau1 dou2 hou2 do1 hung4 baau1* `[CLO ✓: b98a317a]`
 > (12–20 s) "It means: I got lots of red packets at Chinese New Year. Cantonese speakers, how did I do? Correct me in the comments."
 > (end card) "Learn one sentence for reunion dinner: tiagongsg.com"
 Before filming, ask the CLO, or a Cantonese-speaking relative, to say it for you once. The point is an honest attempt, not a perfect one.
@@ -145,13 +150,13 @@ Rules: say "add to your home screen", not "download the app"; no Google Play men
 
 ## Week 4: 1–7 Feb · Chinese New Year
 
-**Word of the week (Cantonese):** **恭喜 gung1 hei3** · *Congratulations* · entry `2f0332fd` `[CLO check]`
+**Word of the week (Cantonese):** **恭喜 gung1 hei2** · *Congratulations* · entry `2f0332fd` `[CLO ✓ corrected]`. The full greeting, supplied by the CLO (not in the dictionary yet): **恭喜發財 gung1 hei2 faat3 coi4** `[CLO ✓]`
 
 **Mon 1 Feb · card**
-Card text: 恭喜 / gung1 hei3 / Congratulations / Cantonese
+Card text: 恭喜 / gung1 hei2 / Congratulations / Cantonese; second line: 恭喜發財 gung1 hei2 faat3 coi4
 Caption:
-> You'll hear 恭喜 gung1 hei3 all week. It means "congratulations", and it starts the best-known New Year greeting.
-> Our dictionary doesn't have the full greeting yet, in any dialect. How does your family say it? Add it on tiagongsg.com and a speaker will check it.
+> You'll hear 恭喜 gung1 hei2 all week. It means "congratulations", and it starts the best-known New Year greeting: 恭喜發財 gung1 hei2 faat3 coi4 (Cantonese).
+> How does your family say it in Hokkien, Teochew, Hakka or Hainanese? Add it on tiagongsg.com and a speaker will check it.
 > #ChineseNewYear #Cantonese #tiagongSG
 
 **Wed 3 Feb · video: reunion dinner cheat sheet (owner to camera, 25–35 s)**
@@ -161,10 +166,10 @@ The owner speaks to camera; the words appear as text slides beside him. He says 
 > (end) "Pick one. Say it to your grandparents on Friday. Then tell me how it went."
 Slides:
 1. "Reunion dinner in 2 days. Your dialect cheat sheet:"
-2. "Have you eaten? 食飽未 chiah-pá-buē (Hokkien)" `[CLO check: 7f4e0a23]`
-3. "Grandma: 阿嬤 a1 ma2 (Teochew)" `[CLO check: de7945f4]`
-4. "Red packet: 紅包 hung4 baau1 (Cantonese)" `[CLO check: b98a317a]`
-5. "Congratulations: 恭喜 gung1 hei3 (Cantonese)" `[CLO check: 2f0332fd]`
+2. "Have you eaten? 食飽未 tsia̍h-pá-buē (Hokkien)" `[CLO ✓ corrected: 7f4e0a23]`
+3. "Grandma: 阿嬤 a1 ma2 (Teochew)" `[CLO ✓: de7945f4]`
+4. "Red packet: 紅包 hung4 baau1 (Cantonese)" `[CLO ✓: b98a317a]`
+5. "Congratulations: 恭喜 gung1 hei2 (Cantonese)" `[CLO ✓ corrected: 2f0332fd]`
 6. "Learn your family's dialect free: tiagongsg.com"
 Caption:
 > Save this for Friday. Then tell us which one made Ah Ma smile.
@@ -175,14 +180,14 @@ Caption:
 **Sat 6 Feb · Chinese New Year day**
 Card: festive version of the template, no dialect phrase. Optional 10-second owner clip for TikTok and Reels: "Happy New Year from tiagongSG. Thank you for every word you added this month. What did your family say at dinner last night?"
 Caption:
-> 新年快乐 from tiagongSG. `[CLO check: Chinese]`
+> 新年快乐 from tiagongSG. `[CLO check]` (Mandarin; not in the 19 Dec sign-off)
 > Thank you to everyone who added a word or a recording this month. Tell us: what's one word your family said at dinner last night that we should add?
 
 **Sun 7 Feb · second day of New Year: record a grandparent (through grandchildren)**
 Caption:
 > Visiting today? Record your grandparent saying one New Year word, in their dialect.
 > On tiagongsg.com, look the word up in the dictionary and tap "Record it". Their voice can become the one every learner hears.
-> 一字一音：录下阿嬤/阿公的声音。`[CLO check: Chinese]`
+> 一字一音：录下阿嬷、阿公的声音。`[CLO ✓]`
 Consent line for the caption: *"Ask them first, and only record if they're happy to."*
 
 ---
@@ -195,21 +200,26 @@ Consent line for the caption: *"Ask them first, and only record if they're happy
 - List the words members suggested in comments; send them to the CLO as next batch topics.
 - Next calendar: Lantern Festival / Chap Goh Mei (15th day of the new year), and the Play Store launch once App Phase 2 is live.
 
-## Phrases for the CLO to check (summary)
+## Phrases and the CLO's verdicts (19 Dec 2026)
 
-| Week | Dialect | Headword | Romanisation | Meaning | Entry |
-|---|---|---|---|---|---|
-| 1 | Hokkien | 食飽未 | chiah-pá-buē | Have you eaten yet? | 7f4e0a23 |
-| 1 | Hokkien | (example) | Lí chiah-pá-buē? | Have you eaten? | 7f4e0a23 |
-| 1 | Teochew | 食飽未 | ziah8 ba2 boi6 | Have you eaten? | 264754e0 |
-| 1 | Cantonese | 食咗飯未 | sik6 zo2 faan6 mei6 | Have you eaten? | 08836b1d |
-| 1 | Hainanese | 食飽未 | tsiok8 pau8 boi8 | Have you eaten? | 10f7c27c |
-| 2 | Teochew | 阿嬤 / 阿公 | a1 ma2 / a1 kong1 | Grandmother / Grandfather (paternal) | de7945f4, b9ca9d52 |
-| 2 | Hokkien | 阿嬤 | a-má | Grandmother (paternal) | 33d06689 |
-| 2 | Cantonese | 阿嫲 | aa3 maa4 | Grandmother (paternal) | 7d4e1811 |
-| 3 | Cantonese | 紅包 (+ note on 利是 lei6 si6) | hung4 baau1 | red packet | b98a317a |
-| 3 | Cantonese | (example, needs characters) | san1 nin4 sau1 dou2 hou2 do1 hung4 baau1 | I got lots of red packets at Chinese New Year | b98a317a |
-| 4 | Cantonese | 恭喜 | gung1 hei3 | Congratulations | 2f0332fd |
-| all | Mandarin lines | 这个周末问阿嬤/阿公一句：食飽未？ · 一字一音：录下阿嬤/阿公的声音。 · 新年快乐 | | | n/a |
+| Week | Dialect | Headword | Use this romanisation | Meaning | Verdict | Entry |
+|---|---|---|---|---|---|---|
+| 1 | Hokkien | 食飽未 | tsia̍h-pá-buē (POJ: chia̍h-pá-buē) | Have you eaten yet? | corrected (stored: chiah-pá-buē) | 7f4e0a23 |
+| 1 | Hokkien | (example) | Lí tsia̍h-pá-buē? | Have you eaten? | corrected | 7f4e0a23 |
+| 1 | Teochew | 食飽未 | ziah8 ba2 + last syllable unconfirmed | Have you eaten? | **hold** | 264754e0 |
+| 1 | Cantonese | 食咗飯未 | sik6 zo2 faan6 mei6 | Have you eaten? | approved | 08836b1d |
+| 1 | Hainanese | 食飽未 | n/a | Have you eaten? | **dropped**: "help us?" | 10f7c27c |
+| 2 | Teochew | 阿嬤 | a1 ma2 | Grandmother | approved | de7945f4 |
+| 2 | Teochew | 阿公 | a1 gong1 | Grandfather | corrected (stored: a1 kong1) | b9ca9d52 |
+| 2 | Hokkien | 阿嬤 | a-má | Grandmother | approved | 33d06689 |
+| 2 | Cantonese | 阿嫲 | aa3 maa4 | Grandmother (father's mother) | approved | 7d4e1811 |
+| 3 | Cantonese | 紅包 (note: most SG speakers; HK 利是 lei6 si6) | hung4 baau1 | red packet | approved, note softened | b98a317a |
+| 3 | Cantonese | 新年收到好多紅包。 | san1 nin4 sau1 dou2 hou2 do1 hung4 baau1 | I got lots of red packets at Chinese New Year | approved | b98a317a |
+| 4 | Cantonese | 恭喜 | gung1 hei2 | Congratulations | corrected (stored: gung1 hei3) | 2f0332fd |
+| 4 | Cantonese | 恭喜發財 | gung1 hei2 faat3 coi4 | (New Year greeting) | supplied by the CLO | not in dictionary |
+| 1, 3 | Mandarin | 这个周末问阿嬷、阿公一句：食饱未？ · 一字一音：录下阿嬷、阿公的声音。 | | | fixed to simplified | n/a |
+| 4 | Mandarin | 新年快乐 | | | **not yet reviewed** | n/a |
+
+The CLO's audit will fix the dictionary entries for 食飽未 (Hokkien), 阿公 (Teochew) and 恭喜 (Cantonese) once the owner approves the audit.
 
 Things noticed while picking words (for the CLO's audit, via the GM): many Teochew, Cantonese, Hakka and Hainanese entries are labelled `poj`; the simplified headword for 食飽未 is stored as Mandarin 吃饱了吗; some entries appear in several dialects with the same Hokkien spelling (e.g. 叔叔 "tshueh-tshueh", 外公 "ghuē-kong" under Cantonese); Cantonese 早晨 has two entries with different tones (zou2 san4, zou6 san1); Cantonese 厚茶 is "gau2 caa4".
