@@ -98,6 +98,9 @@ def to_entry(e, dialect, tag, now):
             "simplified": None,
             "romanized": e["romanized"],
             "english_pinyin": None,
+            # Singapore spellings (kopi-o, siu dai), when the prompt asks for them
+            **({"sg_spelling": [x for x in e["sg_spelling"] if isinstance(x, str) and x.strip()]}
+               if isinstance(e.get("sg_spelling"), list) and e["sg_spelling"] else {}),
         },
         "dialect": dialect,
         "part_of_speech": e["pos"],
