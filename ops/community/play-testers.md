@@ -46,8 +46,8 @@ Google Group or opt-in link.
 ### English
 
 > Hi! I'm building **tiagongSG**, a free app for learning and keeping our
-> dialects alive: Hokkien, Cantonese, Teochew, Hakka and Hainanese. Words,
-> real recordings from native speakers, games, and a way to find a teacher.
+> dialects alive: Hokkien, Cantonese, Teochew, Hakka and Hainanese: a
+> dictionary, a daily challenge, flashcards and games.
 >
 > Before Google lets it into the Play Store, I need **12 or more people with
 > an Android phone** to test it for **14 days**. Would you help?
@@ -64,7 +64,7 @@ Google Group or opt-in link.
 ### 中文
 
 > 你好！我在做一个叫 **tiagongSG** 的免费应用程序，帮助大家学习和保留我们的方言：
-> 福建话、广东话、潮州话、客家话和海南话。里面有词典、母语者的真实录音、小游戏，还可以找老师。
+> 福建话、广东话、潮州话、客家话和海南话。里面有词典、每日挑战、字卡和小游戏。
 >
 > 在 Google 允许它上架 Play 商店之前，我需要 **至少 12 位使用安卓手机的朋友** 帮忙测试 **14 天**。
 > 可以帮我吗？

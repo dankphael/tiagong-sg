@@ -74,7 +74,8 @@ their dialect for the next generation.
 > I run **tiagongSG** (tiagongsg.com), a free website, and soon an Android
 > app, for learning Singapore's Chinese dialects: Hokkien, Cantonese,
 > Teochew, Hakka and Hainanese. Grandparents, parents and students use it to
-> look up words, hear real recordings and play short learning games.
+> look up words and play short learning games, and members' recordings are
+> starting to come in.
 >
 > Many of our dictionary entries were first drafted with the help of AI, and
 > every one is marked "AI draft" until a native speaker checks it. We would be
@@ -97,7 +98,7 @@ their dialect for the next generation.
 >
 > 我是 **tiagongSG**（tiagongsg.com）的创办人。这是一个免费的网站（安卓应用程序即将推出），
 > 帮助大家学习新加坡的华族方言：福建话、广东话、潮州话、客家话和海南话。
-> 从祖父母、父母到学生，都可以用它查词、听真人录音、玩学习小游戏。
+> 从祖父母、父母到学生，都可以用它查词、玩学习小游戏，会员的录音也在慢慢增加。
 >
 > 我们词典里的许多词条最初是借助人工智能起草的，每一条都标明"AI 草稿"，直到有母语者核对为止。
 > 我们诚意邀请贵会 **两三位精通[方言]的会员或老师** 担任 **"守护人"**：
