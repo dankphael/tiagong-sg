@@ -40,14 +40,15 @@ One big flashcard with a word every family uses. Only CLO-approved words go here
 | Hokkien | 食飽未 tsia̍h-pá-buē · *Have you eaten yet?* | CLO ✓ (corrected) |
 | Cantonese | 食咗飯未 sik6 zo2 faan6 mei6 · *Have you eaten?* | CLO ✓ |
 | Teochew | 阿嬤 a1 ma2 · *Grandmother* | CLO ✓ |
-| Hakka | none approved yet | see below |
+| Hakka | 多謝 do1 qia4 · *Thank you* | CLO ✓ (published Meixian form, not yet checked against Singapore usage; alternative: 阿婆 a1 po2 · *grandma*) |
 | Hainanese | none approved yet | see below |
 
 On the card:
 - The characters, large; the romanisation; the meaning.
 - **"Hear it"**, honest about what plays: "Computer voice for now." Once a recording exists, the top-voted one plays and the label reads "A speaker's voice".
 - Under it: **"Grandparents ask this instead of 'How are you?'. Try it on yours."** (For Teochew 阿嬤: "Call her this next time you visit.")
-- Hakka and Hainanese, until the CLO approves a first word:
+- Hakka: under the card add "Hakka speakers: is this how your family says it?" with a link to add their version.
+- Hainanese, until the CLO can source a first word (none found so far):
   > We're still checking our {Dialect} words with speakers. Here's one to start, and if your family says it differently, tell us.
 
   Show the CLO's chosen word with an "AI draft" tag.
