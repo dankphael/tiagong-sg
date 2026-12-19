@@ -77,7 +77,7 @@ CREATE TABLE contributions (
   payload JSONB DEFAULT '{}',
   reason TEXT,
   status VARCHAR(20) DEFAULT 'pending',
-  reviewer_id INT REFERENCES users(id),
+  reviewer_id INT REFERENCES users(id) ON DELETE SET NULL,
   review_note TEXT,
   reviewed_at TIMESTAMP,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
