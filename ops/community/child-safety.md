@@ -6,6 +6,12 @@ file is policy and plain-language rules; the CTO's `app-phase2.md` covers how
 the app enforces them. Items marked **[product change]** need the CTO (via
 the GM) before the Play launch.
 
+**Decided design (GM, owner delegated, 2026-12-20):** under 13s **learn
+without an account**, so we collect nothing from them; 13–17s have their own
+accounts and are **hidden from adults** in People and Sin Seh by default. The
+CTO's `/privacy` page (PR #49) says the same. This replaces the earlier
+parent-consent accounts for under-13s.
+
 ## What the rules require
 
 **Google Play** (read 2026-12-19):
@@ -78,29 +84,30 @@ a child as **under 18**):
 ## Our rules, by age
 
 The age comes from the date of birth entered at sign-up (neutral age screen).
-We keep only what we need (e.g. birth year or age band), not the full date.
+Under 13: no account is made and the date isn't kept. 13 and over: we keep
+only the age group, not the full date.
 
-| Feature | Under 13 | 13–17 | 18+ |
+| Feature | Under 13 (no account) | 13–17 | 18+ |
 |---|---|---|---|
-| Dictionary, games, listening, streaks, saving words | Yes | Yes | Yes |
-| Account | Only with a **parent's consent** (parent confirms by email) | Yes, with a plain-language privacy notice | Yes |
-| Add words, examples, meanings | Yes, shown under a nickname | Yes | Yes |
-| **Publish voice recordings** | **No** | Yes, after a one-time "your voice will be public" notice; parent may ask for removal any time | Yes |
-| Comments under words | No | Yes | Yes |
-| **Listed in "Find people" / Sin Seh directory** | **No** | **No** (hidden) | Yes, if they choose |
-| **Messages and connection requests** | **No** | Only with **teachers marked "verified"**, and only after a **parent approves by email**; the teen sends the request, an adult can't start it | Yes |
-| In-person meetup proposals | No | No (in the app); meetings with a teacher are arranged with the parent | Yes |
-| Leaderboard | Nickname only | Nickname or first name | As chosen |
+| Dictionary, games, lessons, listening | Yes, without signing in; progress stays on their device | Yes | Yes |
+| Account | **No.** If a parent finds one, we delete it | Yes, with a plain-language privacy notice | Yes |
+| Add words, examples, meanings, comments | No (needs an account) | Yes | Yes |
+| **Publish voice recordings** | No | Yes; public, and the teen or a parent can have any recording deleted, no questions asked | Yes |
+| **Seen by adults in People / Sin Seh** | n/a | **No, hidden by default** | Yes, if they choose |
+| Connection requests and messages | No | Adults can't find them, so can't start contact; a teen may contact a teacher, with a "be safe online" reminder first | Yes |
+| In-person meetups | n/a | Only with a parent knowing | Yes |
 
-Plain-language version for the guidelines page:
+Plain-language version for the guidelines page (matches the CTO's
+`/privacy` wording):
 
-> **Under 13?** You can learn, play and add words. Ask your parent to help you
-> make an account. You can't send messages, post comments or put your voice
-> on the site yet.
+> **Under 13?** You can use the dictionary, games and lessons without an
+> account; your progress stays on your device. Please don't make an account
+> yet: accounts are for people 13 and over.
 >
-> **13 to 17?** You can do almost everything. You won't appear in the people
-> list, and to message a teacher you need your parent's OK first. Never meet
-> anyone from the site without your parent knowing.
+> **13 to 17?** You can make your own account. Adults won't see you in the
+> people list. If you record your voice, it's public; you or your parent can
+> have it deleted any time. Never share your phone number, school or address,
+> and never meet anyone from the site without your parent knowing.
 >
 > **Grown-ups:** never ask a young member for their phone number, school,
 > address or photos, or to move to another app. Doing so means your account
@@ -108,14 +115,14 @@ Plain-language version for the guidelines page:
 
 ## Recordings by or of children
 
-- **Under 13: no published recordings**, theirs or of them. (Their voice
-  attached to an account is personal data needing a parent's consent; not
-  publishing is simpler and safer.)
-- **13–17** may publish their own voice after the notice above. A parent can
+- **Under 13s can't record on the site** (no account), and members must not
+  upload recordings of them.
+- **13–17** may publish their own voice; it's public. They or a parent can
   ask for any recording to be taken down, no questions asked.
 - **Adults recording a child** (e.g. a grandparent and grandchild together):
-  only with the parent's permission; no child's full name, school or face;
-  the recording is credited to the adult.
+  not for under 13s (we keep nothing about them). For 13–17s, only with the
+  parent's permission; no child's full name, school or face; the recording is
+  credited to the adult.
 - Recordings never include location or a photo.
 
 **Photos and videos (social media, events), same rules as the CMO's content
@@ -126,9 +133,10 @@ uniform** shown or said.
 
 ## Teachers (Sin Sehs) and young learners
 
-- Only teachers with the **verified** mark (given by the owner in `/admin`
-  after a check, e.g. clan-association teacher or known to a partner) can be
-  contacted by 13–17s.
+- Teens are hidden from adults, so **adults, including teachers, can't find
+  or approach them first**. A teen may contact a teacher; we recommend
+  teachers with the **verified** mark (given by the owner in `/admin` after a
+  check, e.g. clan-association teacher or known to a partner).
 - Lessons with under-18s: a parent knows and agrees; online, or in a public
   place, or with the parent present. Never alone at a private home.
 - Fees are agreed with the parent, not the child.
@@ -148,23 +156,26 @@ once built), but handled first:
 4. **Keep evidence; don't spread it.** Note what was reported, when and by
    whom. Never forward or save sexual images of a child, even as evidence:
    tell the police where it is instead.
-5. **Tell the child's parent** (we have their email for under-13s and for
-   teens who've linked a parent) unless that would put the child at risk.
+5. **Tell the child's parent** if the reporter is the parent, or if the teen
+   agrees to us contacting one, unless that would put the child at risk. (We
+   don't hold parents' contacts.)
 6. Close the account for good if the report holds. Record the outcome (no
    personal details) in a private log the owner keeps, not in this repo.
 
 ## Data handling for children (for the privacy policy, with the CTO)
 
-The publishable wording is in `privacy-children.md`.
+The published wording is the CTO's `/privacy` page (PR #49); the longer
+draft is `privacy-policy-children.md` (PR #45).
 
-- Collect only: nickname, age band, dialects, and for under-13s a parent's
-  email. No phone number, school, photo or precise location for under-18s.
-  Region stays an approximate area (as today).
-- No ads, no tracking identifiers, no third-party analytics on child
-  accounts.
-- A child or parent can delete the account and everything in it from the
-  app; deleting is as easy as signing up.
-- Data breach: tell affected parents, and teens in plain words.
+- **Under 13: nothing collected.** Progress stays on their device. An account
+  found to belong to an under-13 is deleted on request.
+- **13–17:** only what any member gives (name and email from Google, optional
+  profile, learning, what they add, messages). No phone number, school,
+  photo or precise location; region is a town area picked from a list.
+- No ads, no tracking identifiers, no third-party analytics.
+- Account deletion: by email today (within 7 days, per `/privacy`); in-app
+  deletion is on the CTO's list.
+- Data breach: tell affected teens in plain words, and parents where we can.
 - Owner and CTO do a short DPIA before the Play launch, using PDPC Annex A.
 
 ## [product change] list for the CTO (via the GM)
@@ -177,11 +188,11 @@ In order of urgency:
    can search for teenagers. Needed even before the age rules.
 2. **Neutral age screen at sign-up** (month/day/year, nothing pre-filled),
    stored as an age band. Existing members: ask once on next sign-in.
-3. **Parent consent by email** for under-13 accounts, and parent approval
-   before a 13–17 can message (Google's "adult action").
-4. **Turn off for under-13s:** messages, connection requests, comments,
-   publishing recordings, meetup proposals. **For 13–17:** connection
-   requests only *to* verified teachers; no meetup proposals.
+3. **No account under 13:** the age screen stops sign-up and keeps nothing
+   (no parent-consent flow needed).
+4. **Teens hidden from adults** in People / Sin Seh and their search, and
+   adults can't send them connection requests. Age group of under-18s not
+   shown to adults (today `/privacy` says members see an age group).
 5. **"Be safe online" reminder** before a young member's first message or
    comment (Google item 7).
 6. **Report button** on messages, comments, recordings and profiles, with
@@ -191,23 +202,20 @@ In order of urgency:
 6a. **Terms of use** that members accept before their first comment,
    recording or message (Google UGC policy), separate from the privacy
    policy. Community drafts the plain-language terms with the guidelines.
-6b. **Parent controls:** a parent who gave consent can switch a child's
-   messaging off again (Google: adults must be able to manage social
-   features).
+6b. **Managing teens' social features:** Google's "adult action" and
+   "adults can manage social features" rules apply to children, i.e. under
+   13s, who have no accounts here. Keep the safety reminder for teens; no
+   parent controls are planned.
 7. **Google sign-in check:** the Families policy says services not meant for
-   children must sit behind the age screen; confirm Google sign-in is
-   allowed for child users, or offer under-13 accounts through the parent.
+   children must sit behind the age screen. With no under-13 accounts,
+   Google sign-in comes after the age screen, which meets this.
 8. **Account deletion** from inside the app.
 
 ## Decisions for the owner
 
-1. **Keep "all ages", or declare 13+?** Google says pick all ages only if the
-   app is designed for children too, and flags search (ages 6–8) and
-   user-to-user features (ages 9–12). All ages works **only with the
-   restrictions above**; 13+ avoids parent-consent flows but loses
-   primary-school learners and the Teacher Approved programme.
-2. **Under-13s:** accounts with a parent's email consent (recommended), or
-   no accounts at all (learn without signing in).
-3. **13–17 messaging:** with verified teachers after parent approval
-   (recommended), or no messaging until 18.
-4. Who checks teachers before giving the verified mark, and what the check is.
+Decided 2026-12-20 (GM, owner delegated): all ages; under 13s learn without
+an account; teens hidden from adults by default. Still open:
+
+1. Can a teen choose to show their profile to adults? (The CTO's page doesn't
+   promise it; leave it out unless built.)
+2. Who checks teachers before giving the verified mark, and what the check is.

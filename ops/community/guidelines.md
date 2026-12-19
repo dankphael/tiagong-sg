@@ -40,9 +40,9 @@ arrangement you make.
   internet so learners everywhere can hear how you say it. It will show my
   name, not yours. We can take it down whenever you want."
   Only record if they say yes.
-- **Children:** members under 13 can't publish recordings. Recording any
-  child under 18 needs a parent's permission; never say their full name,
-  school or what school uniform they wear.
+- **Children:** never record a child under 13. Recording anyone aged 13 to
+  17 needs a parent's permission; never say their full name, school or what
+  school uniform they wear.
 - No background voices of strangers, no music, no TV.
 - Every recording is public and can be heard by anyone using the site.
   You (or the person you recorded) can ask for it to be removed at any time.
@@ -54,11 +54,14 @@ Custodians (native-speaker reviewers) may remove anything that's wrong.
 
 **7. Children and young people.**
 tiagongSG is for all ages, with extra care for young members.
-Under 13: learn, play and add words with a parent's OK; no messages,
-comments or voice recordings yet. 13 to 17: you won't appear in the people
-list, and you need a parent's OK to message a teacher. Grown-ups: never ask a
+Under 13: use the dictionary, games and lessons without an account; your
+progress stays on your device. Accounts are for people 13 and over.
+13 to 17: you can have your own account, and adults won't see you in the
+people list. Never share your phone number, school or address, and never meet
+anyone from the site without your parent knowing. Grown-ups: never ask a
 young member for their phone number, school, address or photos, or to move to
-another app; doing so closes your account. Full rules: child safety policy.
+another app; doing so closes your account. More in our privacy policy
+(Children and young people).
 
 **8. Your details stay yours.**
 Don't post phone numbers, addresses or other people's personal details in
@@ -122,12 +125,12 @@ should exist before the public Play launch):
 3. **No consent prompt on the recorder.** Add one line under the record
    button: "Only record people who agreed. Recordings are public." with a
    link to rule 5. Google Play's data-safety form will also ask about audio.
-4. **No guidelines, privacy or terms page.** The CTO's Phase 2 already plans
-   a privacy policy page; this page should ship with it.
+4. **No guidelines or terms page.** The privacy page is in the CTO's PR #49;
+   this guidelines page should ship next to it.
 5. **No age check, and minors are searchable.** Age is an optional profile
    field, and Find people lets any member filter by "Under 18". The owner
-   chose an all-ages Play audience, so see `child-safety.md` for the age
-   rules and the product changes they need (most urgent: remove that filter
+   chose an all-ages Play audience (under 13: no account; teens hidden from
+   adults), so see `child-safety.md` for the age rules and the product changes they need (most urgent: remove that filter
    and hide under-18s from the directory).
 6. **Admins can't see messages.** Good for privacy; it means a message report
    relies on the reporter's screenshot. Say so in the privacy policy.
