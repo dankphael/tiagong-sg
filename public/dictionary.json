@@ -2776,7 +2776,7 @@
       "headword": {
         "traditional": "外公",
         "simplified": "外公",
-        "romanized": "ghuē-kong",
+        "romanized": "guā-kong",
         "english_pinyin": null
       },
       "dialect": "hokkien",
@@ -2788,7 +2788,7 @@
           "mandarin": "外公",
           "examples": [
             {
-              "text_source_lang": "Ghuē-kong.",
+              "text_source_lang": "Guā-kong.",
               "text_target_lang": "Maternal grandfather.",
               "source_dialect": "hokkien",
               "context": "family",
@@ -2802,8 +2802,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "ghuē-kong",
-          "ipa": "[ghuē˧˥ kong˧˥]",
+          "romanization": "guā-kong",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -2820,15 +2820,16 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133874",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T08:05:45.608229",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-grandparents.csv): 外公 is gōa-kong in church spelling (Wiktionary 外公), guā-kong in Tâi-lô; ghuē- is not a Hokkien syllable; IPA was built on the wrong spelling; left empty until checked"
     },
     {
       "id": "c6b4471c-cc4a-4fd6-9ee8-a735ef05c6ca",
       "headword": {
         "traditional": "外嬤",
-        "simplified": "外婆",
-        "romanized": "ghuē-má",
+        "simplified": "外嬷",
+        "romanized": "guā-má",
         "english_pinyin": null
       },
       "dialect": "hokkien",
@@ -2840,7 +2841,7 @@
           "mandarin": "外婆",
           "examples": [
             {
-              "text_source_lang": "Ghuē-má.",
+              "text_source_lang": "Guā-má.",
               "text_target_lang": "Maternal grandmother.",
               "source_dialect": "hokkien",
               "context": "family",
@@ -2854,8 +2855,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "ghuē-má",
-          "ipa": "[ghuē˧˥ ma˧˥]",
+          "romanization": "guā-má",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -2872,8 +2873,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133880",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T08:05:45.608229",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-grandparents.csv): 外媽/外嬤 is gōa-má (Wiktionary 外媽), guā-má in Tâi-lô; ghuē- is not a Hokkien syllable; simplified must be the same word: 外嬤 → 外嬷 (外婆 is Mandarin); IPA was built on the wrong spelling; left empty until checked"
     },
     {
       "id": "7f4daa56-532c-4539-8afe-459e31c2a4da",
@@ -72799,7 +72801,7 @@
   "metadata": {
     "version": "1.0",
     "total_words": 1377,
-    "last_updated": "2026-12-20T01:19:27.958714",
+    "last_updated": "2026-12-20T08:05:45.608229",
     "languages_included": [],
     "created_date": "2026-04-26T04:11:52.321720"
   }
