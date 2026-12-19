@@ -251,6 +251,26 @@ adult action, a parent dashboard to switch social features off, and parental
 consent records under PDPA [12][14]: weeks of work and ongoing support. We can
 add it later if schools or families ask.
 
+### Requirement-by-requirement check against the code (2026-12-19)
+
+The rules below are in Google's current Families Policies article [12][15].
+It gives no future effective date, so we treat them as **in force now**.
+The CMO's listing no longer mentions messaging or Sin Seh matching, but the
+**app still has them**. The content-rating questionnaire and the Families
+rules go by what the app does, not by what the listing says.
+
+| Requirement | What the code does today | What we must build |
+|---|---|---|
+| No advertising ID or device IDs from children or users of unknown age [15] | Nothing in the site reads them. No ad, analytics or tracking code: dependencies are only Google sign-in, `pg`, JWT, bcrypt, `web-push` and icons. | Check that the built Android wrapper has no `AD_ID` permission (section 8, point 7). |
+| No precise location [12] | No `navigator.geolocation` anywhere. The only location is the town a member picks (`users.region`), and it is shown to other members in People. | Hide or remove the town for under-18s (under-13s have no account). |
+| Only child-safe third-party code [12][15] | No ads SDKs. Google sign-in is the one outside service. | Show Google sign-in only after the age screen, and only to people 13 and over. |
+| In-app "stay safe online" reminder before children exchange messages or media [12] | None. | Reminder before anyone's first message, first public recording and first comment. |
+| An adult's action before a child can share personal information [12] | None. Any member can share their name, town, bio, heritage story, clan association, a voice recording, comments, chat messages and a meetup date and place. | Under-13s get no account, so they share nothing (this proposal). For teens, follow the limits in point 4 of section 8. |
+| Adults can switch off social features for a child [12] | None. | Not needed if under-13s have no account. Needed if the owner later wants accounts for children. |
+| A privacy policy that covers children [12] | No privacy page yet. | Section 5, point 7. |
+| An honest content-rating questionnaire | n/a | Declare that users can interact, share content and share location (town), because messages, matching and recordings stay in the app. |
+| Moderation of recordings and comments | Comments can be deleted by their author, a custodian of that dialect or an admin (soft delete). Custodians can remove published contributions. Members vote on recordings. Admins can deactivate accounts. Users can't report a chat or block anyone. | Report and block in chat, a "Report" button on recordings and comments, and a short admin queue. Community writes the rules. |
+
 ### Must be built before submission (in addition to section 1)
 
 - [ ] Age screen (sign-up + once for existing members), under-13 guest path, birth year/month columns (migration).
@@ -278,3 +298,4 @@ Estimate: about 3–4 days of CTO work on top of section 1.
 12. Play Console Help, "Families policies": https://support.google.com/googleplay/android-developer/answer/9893335
 13. Play Console Help, "Manage target audience and app content settings" (neutral age screen): https://support.google.com/googleplay/android-developer/answer/9867159
 14. PDPC, Advisory Guidelines on the PDPA for Children's Personal Data in the Digital Environment (28 March 2024): https://pdpc.gov.sg/guidelines-and-consultation/2024/03/advisory-guidelines-on-the-pdpa-for-childrens-personal-data-in-the-digital-environment
+15. Play Console Help, "Data practices in Families apps": https://support.google.com/googleplay/android-developer/answer/11043825 ; Families Policies article: https://support.google.com/googleplay/android-developer/answer/17122218
