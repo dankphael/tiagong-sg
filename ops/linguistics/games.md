@@ -81,7 +81,20 @@ Nothing new in the database.
   grandparent's voice is saved for the family and, with consent, for the
   dictionary.
 
-**Flow** (the grandchild holds the phone; the grandparent needs no account):
+**Who holds the phone** (decided 2026-12-20): children under 13 have no
+account, so the challenge always runs on a **signed-in account of someone 13
+or over**: a teenage grandchild, or a parent playing with a younger child. The
+grandparent needs no account.
+
+A younger grandchild can still take part (listen, say it back, get the
+grandparent's rating), but:
+- nothing is saved as theirs;
+- **no recording of a child under 13 is kept**. The say-it-back recording in
+  step 4 plays back once and is then discarded, never uploaded.
+- At step 4 the app asks "Who is saying it back? Me / A child under 13". If
+  the answer is "A child under 13", that rule applies.
+
+**Flow** (the account holder holds the phone):
 1. **This week's phrase** shows large, in characters, with the meaning in
    Chinese and English. Example: 食飽未 / 吃饱了吗？ / "Have you eaten?". The
    grandchild picks the dialect their grandparent speaks.
@@ -126,9 +139,11 @@ the Word of the day file: `{ "weeks": { "2027-01-04": { "teochew": id, … } } }
 - **The recordings:** use the existing contribution + audio storage. Add a
   `consent` value (`family` | `public`) and a `speaker` value (`self` |
   `grandparent`).
-- **Child safety:** for under-13 members, follow Community's child-safety rules
-  (`ops/community/child-safety.md`). Their own voice is never public, whatever
-  the grandparent chooses for theirs.
+- **Child safety:** under-13s have no account, and no recording of a child
+  under 13 is ever stored (see "Who holds the phone"). A 13–17 account
+  holder's own say-it-back recording is family-only, whatever the grandparent
+  chooses for theirs. This follows Community's child-safety rules
+  (`ops/community/child-safety.md`).
 
 **Smallest first version:**
 - One phrase per week; steps 1–3 and 6 only.
@@ -188,7 +203,7 @@ recording drive.
 
 ## Decisions needed
 
-1. **Family phrase challenge:** should the grandparent's voice be public only
-   when they tap "Also to help others learn", with no other route?
-   (Recommended.)
-2. **Listening quiz:** switch it on per dialect at 20 recordings?
+Both approved by the GM on 2026-12-20 (recorded in #42):
+1. **Family phrase challenge:** the grandparent's voice is public only when
+   they tap "Also to help others learn".
+2. **Listening quiz:** it switches on per dialect at 20 recordings.
