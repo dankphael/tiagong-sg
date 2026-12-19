@@ -37,6 +37,16 @@ const nextConfig = {
         ],
       },
       {
+        // The service worker (public/sw.js) must never be served stale, or
+        // phones keep running an old copy. It may only load same-origin code.
+        source: '/sw.js',
+        headers: [
+          { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
+          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+          { key: 'Content-Security-Policy', value: "default-src 'self'; script-src 'self'" },
+        ],
+      },
+      {
         // Safe to cache for a year: the app always asks for it with
         // ?v=<content hash> (DICTIONARY_VERSION above), so new contents
         // mean a new URL.

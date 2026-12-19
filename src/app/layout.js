@@ -6,6 +6,7 @@ import { Nav } from "@/components/Nav";
 import MobileTabBar from "@/components/MobileTabBar";
 import { Footer } from "@/components/Footer";
 import { XpToastHost } from "@/components/XpToast";
+import AppInstall from "@/components/AppInstall";
 
 // Display serif for headings: soft, slightly wonky optical sizes read as
 // hand-set signage rather than a template serif.
@@ -56,6 +57,8 @@ export const viewport = {
   // Lets the phone bottom bar (MobileTabBar) sit above the iPhone home
   // indicator via env(safe-area-inset-bottom). Pinch-zoom stays allowed.
   viewportFit: "cover",
+  // Colours the phone's status bar to match the dark top bar.
+  themeColor: "#1B1511",
 };
 
 export const metadata = {
@@ -64,8 +67,10 @@ export const metadata = {
   description: "Learn, hear and record Singapore\u2019s Hokkien, Teochew, Cantonese, Hakka and Hainanese.",
   icons: {
     icon: { url: "/logo/08-app-icon-large.png", type: "image/png" },
-    apple: { url: "/logo/08-app-icon-large.png", type: "image/png" },
+    apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
+  // Home-screen app on iPhone: full-screen, with its own name under the icon.
+  appleWebApp: { capable: true, title: "tiagongSG", statusBarStyle: "black-translucent" },
   openGraph: {
     title: "tiagongSG",
     description: "Preserve Singapore's Chinese dialect heritage",
@@ -95,6 +100,7 @@ export default function RootLayout({ children }) {
           <Footer />
           <MobileTabBar />
           <XpToastHost />
+          <AppInstall />
         </AppProvider>
       </body>
     </html>

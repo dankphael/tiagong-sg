@@ -35,6 +35,9 @@ CREATE TABLE users (
   -- Community Pulse
   heritage_story TEXT,
   leaderboard_opt_out BOOLEAN DEFAULT false,
+  -- Notifications (see push_subscriptions)
+  notify_streak BOOLEAN NOT NULL DEFAULT true,
+  notify_messages BOOLEAN NOT NULL DEFAULT true,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -196,3 +199,16 @@ CREATE INDEX idx_users_time ON users(created_at DESC);
 CREATE INDEX idx_recording_votes_user ON recording_votes(user_id);
 CREATE INDEX idx_connections_updated ON connections(updated_at);
 CREATE INDEX idx_custodian_applications_status ON custodian_applications(status);
+
+-- Devices subscribed to push notifications
+CREATE TABLE push_subscriptions (
+  id SERIAL PRIMARY KEY,
+  user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  endpoint TEXT NOT NULL UNIQUE,
+  p256dh TEXT NOT NULL,
+  auth TEXT NOT NULL,
+  user_agent VARCHAR(300),
+  created_at TIMESTAMPTZ DEFAULT now(),
+  last_success_at TIMESTAMPTZ
+);
+CREATE INDEX idx_push_subscriptions_user ON push_subscriptions(user_id);
