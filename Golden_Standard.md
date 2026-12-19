@@ -1,297 +1,360 @@
 # Romanization Golden Standard for tiagongSG
 
-This document defines the canonical romanization system for each of Singapore's five major Chinese dialects. All dictionary entries, inline phrase cards, and learning materials on tiagongSG must adhere to these standards.
+This document defines the standard romanisation for each of Singapore's five
+major Chinese dialects. All dictionary entries, phrase cards and learning
+materials on tiagongSG follow it.
 
-**Authority**: This document is the single source of truth. If any romanization in the codebase conflicts with these standards, this document takes precedence.
+**Authority:** this document is the single source of truth for spelling. If
+any romanisation in the codebase conflicts with it, this document wins. It is
+kept by the CLO, and changes need the owner's approval (see §8).
+
+**Status of each section:**
+
+| Dialect | System | Reference | Status |
+|---|---|---|---|
+| Hokkien | Tâi-lô | Taiwan Ministry of Education Hokkien dictionary (教育部臺灣台語常用詞辭典) | **Settled** (owner decision 2026-12-19) |
+| Cantonese | Jyutping | LSHK; words.hk; CC-Canto | Settled |
+| Teochew | Peng'im (潮州话拼音方案) | Guangdong 1960 scheme; a Peng'im dictionary to be named with a custodian | Tones and letters settled; **examples provisional** until a Teochew custodian checks them |
+| Hakka | Meixian Hakka pinyin (客家话拼音方案) | Guangdong 1960 scheme (Meixian) | Tones and letters settled; **examples provisional** until a Hakka custodian checks them |
+| Hainanese | Hainanese pinyin (海南话拼音方案) | **Not yet chosen.** To be chosen with a Hainanese custodian. | **Provisional**: tone numbering not yet tied to a reference |
+
+Each dialect's examples are AI-drafted like the rest of the site until a
+custodian confirms them. "Settled" means the *system* is decided, not that
+every example has been checked.
 
 ---
 
-## 1. Hokkien — Pe̍h-ōe-jī (POJ / 白話字)
+## 1. Hokkien — Tâi-lô (臺灣閩南語羅馬字拼音方案)
 
-**System**: Pe̍h-ōe-jī (POJ) — the "Church Romanization"  
-**Origin**: Presbyterian missionaries, 1800s (Bible translation 1873)  
-**Global usage**: 150+ years of Bible, dictionaries, literature (Douglas, Barclay, Maryknoll)  
-**Tone marks**: Diacritics placed above vowels (á, à, â, ǎ, ā, etc.) or as combining marks  
-**Tone count**: 7 tones (+ 1 checked tone = 8 total)
+**System:** Tâi-lô, published by Taiwan's Ministry of Education in 2006. It is
+a modernised form of the older church romanisation (Pe̍h-ōe-jī, POJ).
 
-### Tone markings in POJ
+**Why Tâi-lô** (owner decision, 2026-12-19; reasoning in
+`ops/linguistics/hokkien-romanisation.md`):
+- The dictionary was already written in it.
+- It has the largest free reference with audio.
+- It needs no special characters on phones.
 
-| Tone | Name | Mark | Example | Meaning |
-|---|---|---|---|---|
-| 1 | High level | none (flat) | ka | home |
-| 2 | Rising | á (acute) | ká | family |
-| 3 | Returning | à (grave) | kà | to press |
-| 5 | Low falling | e̍ (dot above) | ke̍ | to open |
-| 7 | High checked | eˉ (macron) or ē | kē | guest |
-| 8 | Low checked | e̊ (ring) or o͘ | ko͘ | dry |
+Search also accepts POJ, Singapore street spellings and tone numbers
+(`ops/linguistics/spelling-search.md`).
 
-**Special notes**:
-- Tone 4 doesn't exist in most Hokkien dialects (it's merged with tone 3 or 2)
-- Tone marks on **final consonant** if there's no vowel: e.g., `tsiok̚` (stone)
-- Nasal vowels use combining `ⁿ`: `kauⁿ` (light), `kiⁿ` (shoulder)
-- `ts`, `tsh`, `j`, `tsi`, `tshi` for affricate initials
-- Common digraphs: `oa`, `oe`, `oo`, `au`, `ai`, `ia`, `io`, `iu`, `ua`
+**Variety:** Singapore Hokkien, an Amoy-type mix of Quanzhou and Zhangzhou
+speech. Where Singapore usage differs from Taiwan usage, give the Singapore form
+and note the difference.
 
-### POJ examples (common phrases in tiagongSG)
+### Tones
 
-| Phrase | POJ | English |
+Tone marks go over a vowel. The classic memory line is 獅 虎 豹 鱉 猴 象 鹿.
+
+| Tone | Mark | Pitch (citation) | Example |
+|---|---|---|---|
+| 1 | none | high level | sai 獅 |
+| 2 | acute á | high falling | hóo 虎 |
+| 3 | grave à | low falling | pà 豹 |
+| 4 | none, ends in -p/-t/-k/-h | low, short | pih 鱉 |
+| 5 | circumflex â | rising | kâu 猴 |
+| 6 | caron ǎ | (merged with 7 in Singapore and most varieties; don't use) | n/a |
+| 7 | macron ā | mid level | tshiūnn 象 |
+| 8 | vertical line a̍, ends in -p/-t/-k/-h | high, short | lo̍k 鹿 |
+
+**Where the mark goes:**
+- On `a` if the syllable has one.
+- Otherwise on `oo`/`o` or `e`.
+- In `iu` and `ui` it goes on the second vowel (`kiû`, `uí`).
+- On a syllable with no vowel, it goes on the `m` or the first letter of `ng`:
+  `m̄`, `ǹg`, `pn̄g`.
+
+Write the citation tones, not the changed tones used inside phrases.
+
+### Letters
+
+| Sound | Tâi-lô | (POJ, for reference only) |
 |---|---|---|
-| 你好 | lí-hó | Hello |
-| 食飽未 | tsia̍h-pa̍-buē | Have you eaten? |
-| 多謝 | to-tsiann | Thank you |
-| 再見 | tsuà-kinn | Goodbye |
-| 肉干 | ba̍h-kua⁷ or ba̍h-kua | Jerky (ba kua) |
-| 虾米 | hê-bí | Dried shrimp (hae bee) |
-| 食飯 | tsia̍h-pn̄g | Eat rice (jiak png) |
-| 烧饼 | sio-tsiann or sio-piànn | Sesame flatbread (zhor bia) |
+| Plain / breathy stops | p / ph, t / th, k / kh | same |
+| Voiced | b, g, j, l | same |
+| "ts" sound | **ts**, **tsh** | ch, chh |
+| Open o | **oo** | o͘ |
+| Nasal vowel | **nn** after the vowel (`kiann`) | ⁿ |
+| ua / ue | **ua**, **ue** | oa, oe |
+| -ik / -ing | **ik**, **ing** | ek, eng |
+
+**Hyphens and spaces:**
+- Use hyphens between the syllables of one word: `tsia̍h-pá-buē`.
+- Use a space between words.
+- Use a double hyphen before a neutral-tone syllable: `khì--ah`.
+
+### Examples
+
+| Phrase | Tâi-lô | English |
+|---|---|---|
+| 你好 | lí hó | Hello |
+| 食飽未 | tsia̍h-pá-buē | Have you eaten? |
+| 多謝 | to-siā | Thank you |
+| 再見 | tsài-kiàn | Goodbye |
+| 肉乾 | ba̍h-kuann | Jerky (bak kwa) |
+| 蝦米 | hê-bí | Dried shrimp (hae bee) |
+| 食飯 | tsia̍h-pn̄g | Eat a meal (jiak png) |
+| 水 | tsuí | Water |
+| 快樂 | khuài-lo̍k | Happy |
+
+**Singapore spelling** (`headword.sg_spelling`, optional): how Singaporeans
+write the word on menus and signs, e.g. `jiak pa buay`, `bak kwa`, `kiasu`. It is
+never a substitute for the Tâi-lô spelling.
 
 ---
 
 ## 2. Cantonese — Jyutping (粵拼)
 
-**System**: Jyutping (粵拼) — Linguistic Society of Hong Kong  
-**Origin**: 1993 (LSHK standard)  
-**Global usage**: Dominant in modern digital dictionaries (CC-Canto, Words.hk, CantoDict, Cantonese.org)  
-**Tone marks**: Numbers 1–6 appended to each syllable (or word)  
-**Tone count**: 6 tones
+**System:** Jyutping, Linguistic Society of Hong Kong (1993).
 
-### Tone numbering in Jyutping
+### Tones
 
-| Tone # | Pitch | Example | Meaning |
-|---|---|---|---|
-| 1 | High level | si1 | yes |
-| 2 | High rising | si2 | matter |
-| 3 | Mid level | si3 | is |
-| 4 | Low falling | si4 | time |
-| 5 | Low rising | si5 | try |
-| 6 | Low level | si6 | history |
+The tone number goes at the end of every syllable.
 
-**Special notes**:
-- Tone mark always comes at the **end** of the syllable, even if syllable has consonant cluster: `sik6` (eat)
-- Initial consonants: `ts`, `tsh`, `j` for affricates
-- Nasal finals: `-m`, `-n`, `-ng`
-- Common diphthongs: `ai`, `au`, `ei`, `eu`, `oi`, `ou`, `oe`, `ui`, `un`, `ung`
-- **Zero initial** syllable (starts with vowel): `aa`, `aai`, `aam`, `aan`, `aang`, `aap`, `aat`
+| Tone | Pitch | Example |
+|---|---|---|
+| 1 | high level (or high falling) | si1 詩 |
+| 2 | high rising | si2 史 |
+| 3 | mid level | si3 試 |
+| 4 | low falling | si4 時 |
+| 5 | low rising | si5 市 |
+| 6 | low level | si6 事 |
 
-### Jyutping examples
+Syllables ending in -p/-t/-k take only tones 1, 3 or 6 (`sik1`, `baat3`,
+`sik6`).
+
+### Letters
+
+- Initials:
+  - b, p, m, f, d, t, n, l, g, k, ng, h, gw, kw, w;
+  - **z, c, s** for the "ts" sounds (茶 `caa4`, 請 `cing2`, 車 `ce1`);
+  - **j** for the "y" sound (人 `jan4`).
+- Never use ts, tsh, ch or y.
+- Long a is written `aa`. `eo` and `oe` are different vowels. Finals: -m, -n,
+  -ng, -p, -t, -k.
+- Separate syllables with spaces.
+
+### Examples
 
 | Phrase | Jyutping | English |
 |---|---|---|
 | 你好 | nei5 hou2 | Hello |
 | 食咗飯未 | sik6 zo2 faan6 mei6 | Have you eaten? |
-| 多謝 | do1 ze6 | Thank you |
+| 多謝 | do1 ze6 | Thank you (for a gift) |
+| 唔該 | m4 goi1 | Thank you (for a service) |
 | 再見 | zoi3 gin3 | Goodbye |
+| 恭喜 | gung1 hei2 | Congratulations |
 
 ---
 
 ## 3. Teochew — Peng'im (潮州话拼音方案)
 
-**System**: Peng'im (潮州话拼音方案) — Guangdong Education Department  
-**Origin**: 1960 (standardized modern romanization)  
-**Global usage**: Academic dictionaries, mainland textbooks, language research  
-**Tone marks**: Numbers 1–8 appended to syllable  
-**Tone count**: 8 tones (characteristic of Teochew)
+**System:** Peng'im, Guangdong education department (1960).
 
-### Tone numbering in Peng'im
+### Tones
 
-| Tone # | Pitch | Example | Meaning |
+| Tone | Name | Pitch | Notes |
 |---|---|---|---|
-| 1 | High level | si1 | silk |
-| 2 | High rising | si2 | try |
-| 3 | Mid rising | si3 | matter |
-| 5 | Low falling | si5 | dead |
-| 6 | Low rising | si6 | time |
-| 7 | High checked | sik7 | eat |
-| 8 | Low checked | sik8 | color |
+| 1 | 阴平 | mid level (33) | |
+| 2 | 阴上 | high falling (53) | |
+| 3 | 阴去 | low dipping (213) | |
+| 4 | 阴入 | low, short | only on syllables ending -b/-g/-h |
+| 5 | 阳平 | high level (55) | |
+| 6 | 阳上 | rising (35) | |
+| 7 | 阳去 | low level (11) | |
+| 8 | 阳入 | high, short | only on syllables ending -b/-g/-h |
 
-**Special notes**:
-- Tone 4 is not used in Teochew (rare in Southeast Asian Teochew)
-- Checked tones (7, 8) end in `-p`, `-t`, `-k`, `-h`
-- Initial consonants similar to Hokkien: `ts`, `tsh`, `j` for affricates
-- Nasal vowels: trailing `nn` or `m`
-- Common finals: `-a`, `-e`, `-i`, `-o`, `-u`, `-ia`, `-io`, `-ua`, `-ue`
+**Stop endings** are written **-b, -g, -h** (never -p, -t, -k). Only tones 4
+and 8 go on them, and open syllables never take 4 or 8.
 
-### Peng'im examples
+### Letters (the trap)
+
+**In Peng'im, b, d, g are the plain sounds and p, t, k are the breathy
+ones.** This is the opposite of the church spelling:
+- 公 is `gong1`, not `kong1`;
+- 起 (breathy) is `ki2`.
+
+| Sound | Peng'im |
+|---|---|
+| Plain / breathy | b / p, d / t, g / k |
+| Voiced | bh, gh, r |
+| "ts" sounds | **z**, **c**, s (never ts, tsh, ch) |
+| Vowels | `ê` = [e]; `e` = [ɯ] (as in 豬 `de1`); `ou`, `ao`, `ue`, `oi` |
+| Nasal vowel | -n after the vowel (三 `san1`), separate from the -ng ending |
+
+Separate syllables with spaces.
+
+### Examples (provisional: to be checked by a Teochew custodian)
 
 | Phrase | Peng'im | English |
 |---|---|---|
-| 你好 | lu2 ho2 | Hello |
-| 食飽未 | ziah8 ba2 boi6 | Have you eaten? |
-| 多謝 | do1 sia6 | Thank you |
-| 再見 | zai3 gian3 | Goodbye |
+| 潮州 | dio5 ziu1 | Teochew (place) |
+| 阿公 | a1 gong1 | Grandfather |
+| 阿嬤 | a1 ma2 | Grandmother |
+| 食飽未 | ziah8 ba2 … | Have you eaten? (last syllable 未 to be confirmed: `bhuê7` or `bhoi7`) |
 
 ---
 
-## 4. Hakka — Hakka Pinyin (客家话拼音方案)
+## 4. Hakka — Meixian Hakka pinyin (客家话拼音方案)
 
-**System**: Hakka Pinyin (客家话拼音方案) — PRC standardized system  
-**Origin**: 1960s (mainland standard), refined for digital use  
-**Global usage**: PRC textbooks, digital resources, academic work  
-**Tone marks**: Numbers 1–7 appended to syllable (some systems use 6 tones; 7-tone is more inclusive)  
-**Tone count**: 7 tones (East Hakka; West/Meizhou variant has 6)
+**System:** the Guangdong 1960 scheme, Meixian (梅县) standard. Singapore has
+several Hakka varieties (Hopo 河婆, Dabu 大埔, Huiyang 惠阳, Meixian 梅县).
+Use Meixian forms unless a word belongs to another variety, and say which in
+the entry.
 
-### Tone numbering in Hakka Pinyin
+### Tones (6)
 
-| Tone # | Pitch | Example | Meaning |
+| Tone | Name | Pitch | Notes |
 |---|---|---|---|
-| 1 | High level | ka1 | family |
-| 2 | High rising | ka2 | (variant reading) |
-| 3 | Low rising | ka3 | (variant reading) |
-| 4 | Mid falling | ka4 | (variant reading) |
-| 5 | Low level | ka5 | (variant reading) |
-| 6 | High checked | kat6 | (checked) |
-| 7 | Low checked | kat7 | (checked) |
+| 1 | 阴平 | mid-high level (44) | |
+| 2 | 阳平 | low level (11) | |
+| 3 | 上声 | low falling (31) | |
+| 4 | 去声 | high falling (53) | |
+| 5 | 阴入 | low, short | only on syllables ending -b/-d/-g |
+| 6 | 阳入 | high, short | only on syllables ending -b/-d/-g |
 
-**Special notes**:
-- Like Mandarin Pinyin, but with **7 tones** instead of 4
-- Initial consonants: `c`, `ch`, `j` for affricates (unlike POJ `ts`, `tsh`, `j`)
-- Finals: `-a`, `-e`, `-i`, `-o`, `-u`, `-ia`, `-ie`, `-io`, `-ua`, `-ue`, `-ui`
-- Nasal vowels: `-an`, `-en`, `-in`, `-on`, `-un` (also `-ang`, `-eng`, `-ing`, `-ong`, `-ung`)
+**Stop endings** are written **-b, -d, -g** (never -p, -t, -k, -h). There are
+no tones 7 or 8.
 
-### Hakka Pinyin examples
+### Letters
 
-| Phrase | Hakka Pinyin | English |
+- Plain / breathy: b / p, d / t, g / k.
+- "ts" sounds: **z, c, s**. Never ts, tsh or ch.
+- `ng` and `v` are initials.
+- The buzzing vowel after z/c/s is written `ii` (`zii3` 子).
+
+Never borrow Hokkien spellings. `chit4` for 食 is Hokkien, not Hakka.
+
+### Examples (provisional: to be checked by a Hakka custodian)
+
+| Phrase | Hakka pinyin | English |
 |---|---|---|
-| 你好 | ni5 ho3 | Hello |
-| 食飽未 | chit4 po3 mi5 | Have you eaten? |
-| 多謝 | to1 tsia6 | Thank you |
-| 再見 | tsai3 kien3 | Goodbye |
+| 客家 | hag5 ga1 | Hakka |
+| 你好 | n2 ho3 | Hello |
+| 食飽吂 | siid6 bau3 mang2 | Have you eaten? (Hakka says 吂 "not yet", not 未) |
+| 多謝 | do1 cia4 | Thank you |
+
+The old example `chit4 po3 mi5` was a Hokkien-style spelling. It was copied
+into the dictionary and has been removed (audit 2026-12, §5).
 
 ---
 
-## 5. Hainanese — Hainan Pinyin (海南话拼音方案)
+## 5. Hainanese — Hainanese pinyin (provisional)
 
-**System**: Hainan Pinyin (海南话拼音方案) — Guangdong Provincial Education Department  
-**Origin**: 1960 (standardized modern romanization)  
-**Global usage**: PRC textbooks, academic reference; limited diaspora material  
-**Tone marks**: Numbers 1–8 appended to syllable  
-**Tone count**: 8 tones
+**Status:** the system and tone numbering are **not yet tied to a reference**.
+Until a Hainanese custodian helps choose one:
+- Write a tone number after every syllable, 1–8.
+- Give IPA for every entry; show the implosives `ɓ` and `ɗ` in the IPA.
+- Use `z`, `c`, `s` for the "ts" sounds, not `ts`/`tsh`.
+- Variety: Wenchang (文昌), the main variety in Singapore.
 
-### Tone numbering in Hainan Pinyin
-
-| Tone # | Pitch | Example | Meaning |
-|---|---|---|---|
-| 1 | High level | si1 | silk |
-| 2 | High rising | si2 | try |
-| 3 | Mid level | si3 | lion |
-| 5 | Low falling | si5 | private |
-| 6 | Low rising | si6 | time |
-| 7 | High checked | sik7 | eat |
-| 8 | Low checked | sik8 | (variant) |
-
-**Special notes**:
-- Tone 4 is not used (merged with tone 3 or 5)
-- Very similar to Teochew Peng'im; Hainanese shares many features with Teochew
-- Checked tones (7, 8) end in `-p`, `-t`, `-k`
-- Initial consonants: `ts`, `tsh`, `j` for affricates (sometimes `c`, `ch`)
-- Common nasal: `-n`, `-m`, `-ng`
-
-### Hainan Pinyin examples
-
-| Phrase | Hainan Pinyin | English |
-|---|---|---|
-| 你好 | ni2 hau3 or ni2 hau5 | Hello |
-| 食飽未 | tsiok7 pau2 mi5 | Have you eaten? |
-| 多謝 | to1 sia6 | Thank you |
-| 再見 | tsai3 kien3 | Goodbye |
+Earlier examples in this document (`tsiok7 pau2 mi5` and others) are withdrawn
+as unchecked. New examples are added once the reference is chosen.
 
 ---
 
-## 6. Cross-Dialect Comparison
+## 6. Cross-dialect comparison
 
-### Key words in all 5 systems
+Entries marked † are provisional, as in the sections above.
 
-| English | Hokkien (POJ) | Cantonese (Jyutping) | Teochew (Peng'im) | Hakka (Hakka Pinyin) | Hainanese (Hainan Pinyin) |
-|---|---|---|---|---|---|
-| Hello | lí-hó | nei5 hou2 | lu2 ho2 | ni5 ho3 | ni2 hau3 |
-| Have you eaten? | tsia̍h-pa̍-buē | sik6 zo2 faan6 mei6 | ziah8 ba2 boi6 | chit4 po3 mi5 | tsiok7 pau2 mi5 |
-| Thank you | to-tsiann | do1 ze6 | do1 sia6 | to1 tsia6 | to1 sia6 |
-| Goodbye | tsuà-kinn | zoi3 gin3 | zai3 gian3 | tsai3 kien3 | tsai3 kien3 |
-| Rice / Meal | pn̄g | faan6 | buan2 | fan2 | huan3 |
-| Pork | ba̍h | juk6 | bah7 or bak7 | chuk6 | bak7 |
-| Water | tsuí | seoi2 | zui2 | shui3 | zui3 |
+| English | Hokkien (Tâi-lô) | Cantonese (Jyutping) | Teochew (Peng'im) | Hakka (Meixian) |
+|---|---|---|---|---|
+| Hello | lí hó | nei5 hou2 | † | n2 ho3 † |
+| Have you eaten? | tsia̍h-pá-buē | sik6 zo2 faan6 mei6 | ziah8 ba2 … † | siid6 bau3 mang2 † |
+| Thank you | to-siā | do1 ze6 / m4 goi1 | † | do1 cia4 † |
+| Grandfather | a-kong | aa3 gung1 (mother's father) / aa3 je4 (father's father) | a1 gong1 † | † |
+| Water | tsuí | seoi2 | † | † |
+
+Hainanese is left out until §5 is settled.
 
 ---
 
-## 7. Implementation Rules
+## 7. Implementation rules
 
-### For `dictionary.json` entries
-
-Each word in the dictionary must have:
+### `public/dictionary.json`
 
 ```json
 {
   "headword": {
-    "traditional": "[Chinese characters]",
-    "simplified": "[Simplified Chinese]",
-    "romanized": "[GOLDEN STANDARD romanization for this dialect]",
+    "traditional": "食飽未",
+    "simplified": "食饱未",
+    "romanized": "tsia̍h-pá-buē",
+    "sg_spelling": ["jiak pa buay"],
     "english_pinyin": null
   },
-  "dialect": "[hokkien|cantonese|teochew|hakka|hainanese]",
+  "dialect": "hokkien",
   "pronunciations": [
     {
       "type": "colloquial",
-      "romanization_system": "[poj|jyutping|peng'im|hakka_pinyin|hainan_pinyin]",
-      "romanization": "[SAME as headword.romanized]",
-      "tone_marks": "[tone system explanation, e.g., 'POJ diacritics' or 'tone numbers 1-6']"
+      "romanization_system": "tai-lo",
+      "romanization": "tsia̍h-pá-buē",
+      "ipa": "…"
     }
-  ],
-  // ... other fields
+  ]
 }
 ```
 
-**Rule**: `headword.romanized` and `pronunciations[0].romanization` must be **identical** and in the **golden standard** for that dialect. No informal Singapore-style romanization in these fields.
+**Rules:**
+- `romanization_system` is exactly one of:
+  - `tai-lo` (Hokkien)
+  - `jyutping` (Cantonese)
+  - `peng'im` (Teochew)
+  - `hakka_pinyin` (Hakka)
+  - `hainan_pinyin` (Hainanese)
+- `headword.romanized` and `pronunciations[0].romanization` are identical
+  and follow this document. The key is `romanization`, never `romanized`,
+  inside `pronunciations`.
+- `headword.simplified` holds the **same word in simplified characters**, not
+  a Mandarin equivalent. The Mandarin meaning goes in
+  `definitions[].mandarin`.
+- Informal Singapore spellings go only in `headword.sg_spelling`.
+- **Never copy an entry from one dialect into another.** A word in another
+  dialect is drafted in that dialect's own system, or left out.
 
-### For `page.js` inline arrays
+### Changing entries
 
-Each phrase card entry must have:
+All changes go through scripts, never by hand:
+- `scripts/import_qwen_batch.py` for new words;
+- `scripts/apply_fixes.py` for corrections;
+- `scripts/withdraw_entries.py` for removals;
+- `scripts/fix_labels.py` for labels.
 
-```javascript
-{
-  phrase: "[GOLDEN STANDARD romanization]",  // e.g., "lí-hó" not "lee ho"
-  chinese: "[Chinese characters]",
-  meaning: "[English translation]",
-  romanisation: "[Informal pronunciation guide for English readers]"  // e.g., "lee ho"
-}
-```
+Run `scripts/audit_dictionary.py` before and after each change.
 
-**Rule**: `phrase` uses the golden standard. `romanisation` is the **informal English-reader pronunciation guide** and is optional — only include if it differs meaningfully from `phrase`.
+### Phrase cards in `page.js`
 
-### For new entries (Phase 4 balancing)
-
-When adding Teochew/Hakka/Hainanese equivalents for Hokkien words:
-
-1. Use the **same Chinese character(s)** if the word exists in that dialect
-2. Apply the **golden standard romanization** for that dialect
-3. Reuse the English definition and semantic tags
-4. Mark `verified_by: null` and `source: "ai_generated"` or update per codebase convention
-5. If the word doesn't naturally translate to a dialect, **skip it** (don't force equivalents)
-
----
-
-## 8. Tie-Breaker Rule
-
-**If there is any discrepancy between this document and any other source (dictionary, page.js, API, or comment), this Golden_Standard.md is authoritative.**
-
-To update this standard in the future:
-1. Create a pull request explaining the change (dialect system change, tonal mismatch, etc.)
-2. Confirm the change applies to **all entries** in that dialect
-3. Update this document **before** running automated fixes
+`phrase` uses the standard spelling. `romanisation` is an optional informal
+guide for English readers ("lee ho"), included only when it differs
+meaningfully.
 
 ---
 
-## Appendix: Common Errors to Avoid
+## 8. Changing this standard
 
-| Error | Wrong | Right | Reason |
+1. The CLO proposes the change in a pull request, with the reason and the
+   reference.
+2. The owner approves it.
+3. This document is updated **before** any script changes entries to match.
+4. The change is applied to **all** entries of that dialect, through a script.
+
+---
+
+## Appendix: common errors
+
+| Error | Wrong | Right | Why |
 |---|---|---|---|
-| **POJ tone 8** | `ko` or `ko8` | `ko͘` or `ko̊` | POJ uses diacritics, not numbers |
-| **Jyutping tone mark** | `ne5i hou2` | `nei5 hou2` | Tone number at **end** of syllable |
-| **Teochew lacks tone 4** | `si4` | `si3` or `si5` | Teochew merges tone 4 into 3 or 5 |
-| **Hakka pinyin affricate** | `tsi` (POJ style) | `ci` | Hakka Pinyin uses `c`, `ch`, not `ts`, `tsh` |
-| **Hainanese nasal** | `sia` | `sia6` | Must include tone number |
-| **Mixed systems** | `lí-hó` (POJ) + `si3` (Jyutping) | Use only **one** system per dialect | Golden standard is **per-dialect**, not mixed |
+| Hokkien POJ letters | `chiah`, `o͘`, `kiâⁿ`, `oa` | `tsia̍h`, `oo`, `kiânn`, `ua` | Tâi-lô is the standard |
+| Hokkien missing tone 8 mark | `tsiah` for 食 | `tsia̍h` | Tone 8 needs the vertical line |
+| Jyutping "ts" | `tsa4`, `ching2` | `caa4`, `cing2` | Jyutping uses z/c |
+| Jyutping wrong tone on 好 | `hou3` (hello) | `hou2` | 好 "good" is tone 2 |
+| Peng'im church letters | `kong1`, `tshit8`, `zit8` | `gong1`, `cig4`, `zêg8` † | Peng'im k = breathy; stop endings -b/-g/-h |
+| Hakka Hokkien-style | `chit4 po3 mi5` | `siid6 bau3 mang2` † | Meixian letters, 6 tones, -b/-d/-g endings |
+| Month as a digit | `gue̍h 3` | the number word + month | The digit isn't a pronunciation |
+| Copied across dialects | Hokkien `hî-guân` under Cantonese | that dialect's own word | Every dialect gets its own spelling |
+| Mandarin in `simplified` | `吃饱了吗` for 食飽未 | `食饱未` | `simplified` is the same word |
 
 ---
 
-**Last Updated**: 2026-04-29  
-**Status**: Active — all new entries and fixes must conform to this standard.
+**Last updated:** 2026-12-20 (CLO; Hokkien to Tâi-lô by owner decision
+2026-12-19; tone tables for Teochew and Hakka corrected; Hainanese marked
+provisional).
