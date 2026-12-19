@@ -8,6 +8,7 @@ import { Mars, Venus, BookOpen, PenLine, Handshake } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import DialectSeal from "@/components/DialectSeal";
+import { AgeGatedSignIn } from "@/components/AgeGate";
 
 const BENEFITS = [
   { icon: BookOpen, text: "Save your streak and XP across devices" },
@@ -176,13 +177,15 @@ function SignInContent() {
         </div>
 
         {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ? (
-          <div style={{ display: "flex", justifyContent: "center" }}>
-            <GoogleLogin
-              onSuccess={onGoogleSuccess}
-              onError={() => setAuthError("Google sign-in failed")}
-              text="signin_with"
-            />
-          </div>
+          <AgeGatedSignIn>
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <GoogleLogin
+                onSuccess={onGoogleSuccess}
+                onError={() => setAuthError("Google sign-in failed")}
+                text="signin_with"
+              />
+            </div>
+          </AgeGatedSignIn>
         ) : (
           <div style={{ padding: 12, background: "#F5F0EA", borderRadius: 10, color: "#5E4F3E", fontSize: 14 }}>
             Sign-in is temporarily unavailable — please check back soon.

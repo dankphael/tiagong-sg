@@ -1,5 +1,6 @@
 import { query } from '@/lib/db';
 import { requireAuth, requireActiveAuth } from '@/lib/auth';
+import { ageSql, ADULT_AGE } from '@/lib/age';
 
 // POST: Send a connection request
 export async function POST(req) {
@@ -22,6 +23,28 @@ export async function POST(req) {
 
     if (requesterId === receiverId) {
       return Response.json({ error: 'Cannot connect with yourself' }, { status: 400 });
+    }
+
+    // Age rules (owner decision via the GM, 2026-12-20): members under 18,
+    // or who haven't answered the age question, can't be sent requests; an
+    // under-18 can send one only to a verified Sin Seh.
+    const ages = await query(
+      `SELECT id, ${ageSql()} AS age, verified, role FROM users WHERE id = ANY($1::int[])`,
+      [[requesterId, Number(receiverId)]]
+    );
+    const requester = ages.rows.find(r => r.id === requesterId);
+    const receiver = ages.rows.find(r => r.id === Number(receiverId));
+    if (!receiver) {
+      return Response.json({ error: 'Member not found' }, { status: 404 });
+    }
+    if (requester?.age == null) {
+      return Response.json({ error: 'Please answer the age question first.' }, { status: 403 });
+    }
+    if (receiver.age == null || receiver.age < ADULT_AGE) {
+      return Response.json({ error: "This member can't receive connection requests." }, { status: 403 });
+    }
+    if (requester.age < ADULT_AGE && !(receiver.verified && ['mentor', 'both'].includes(receiver.role))) {
+      return Response.json({ error: 'Members under 18 can connect only with verified Sin Sehs.' }, { status: 403 });
     }
 
     // Check if connection already exists

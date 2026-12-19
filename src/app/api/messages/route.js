@@ -1,5 +1,6 @@
 import { query } from '@/lib/db';
 import { requireAuth, requireActiveAuth } from '@/lib/auth';
+import { ageSql, ADULT_AGE } from '@/lib/age';
 import { assertUnderLimit } from '@/lib/rateLimit';
 import { after } from 'next/server';
 import { sendToUser } from '@/lib/push';
@@ -98,6 +99,15 @@ export async function POST(req) {
 
     let finalMetadata = metadata || {};
     if (type === 'meetup_proposal') {
+      // Meetup suggestions only between two adults (known age 18+).
+      const { rows: [ages] } = await query(
+        `SELECT MIN(${ageSql()}) AS youngest, COUNT(*) FILTER (WHERE ${ageSql()} IS NULL) AS unknown
+           FROM users WHERE id IN ($1, $2)`,
+        [connection.requester_id, connection.receiver_id]
+      );
+      if (Number(ages.unknown) > 0 || Number(ages.youngest) < ADULT_AGE) {
+        return Response.json({ error: 'Meetup suggestions are only between adults.' }, { status: 403 });
+      }
       if (!metadata?.date || !metadata?.place) {
         return Response.json({ error: 'Meetup proposals require a date and place' }, { status: 400 });
       }
