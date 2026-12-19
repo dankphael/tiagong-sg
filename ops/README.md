@@ -36,7 +36,28 @@ Decisions: [`decisions.md`](decisions.md). Weekly notes: [`status/`](status/).
 6. **Plain words.** Users span grandparents to students: no jargon in
    anything a user sees; say what a feature does, not what it's called.
 
+## Where each role works
+
+Each role has its own copy of the repo (a git worktree), so they never
+switch branches under each other:
+
+| Role | Folder | Base branch |
+|---|---|---|
+| GM | `~/Documents/tiagong-ops` (+ the main chat) | `ops-team` |
+| CTO | `~/Documents/tiagong-sg` (the main checkout) | its own `cto*` branches |
+| CLO | `~/Documents/tiagong-clo` | `clo-work` |
+| CMO | `~/Documents/tiagong-cmo` | `cmo-work` |
+| Community | `~/Documents/tiagong-community` | `community-work` |
+
+Start each new piece of work on a fresh branch from `origin/main` and open
+a PR to `main`.
+
 ## Weekly check-in
+
+A scheduled task ("tiagongSG weekly team check-in", Mondays 9:00 am)
+reads the week's PRs and branches and writes the notes below as one PR; a
+role can also write or correct its own note.
+
 
 Every Monday each role writes `status/<YYYY>-W<week>-<role>.md`:
 done last week, doing this week, blocked on / needs from the owner, one
