@@ -26,7 +26,7 @@
 
 - [ ] Owner: create the Instagram account, the linked Facebook Page and the TikTok account (decided 19 Dec). Use the bio below; put [project email] in each profile's contact field once that address exists.
 - [ ] Owner: make two Canva templates: square word card (1080×1080) and vertical video cover (1080×1920), in the site's cream, deep red and gold.
-- [x] CLO: sign-off done on 19 Dec (see the rules above). Still open: the Teochew 食飽未 spelling (`[CLO hold]`, week 1) and 新年快乐 (week 4).
+- [x] CLO: sign-off done on 19 Dec (see the rules above). Still open: the Teochew 食飽未 spelling (`[CLO hold]`, week 1).
 - [ ] Owner (optional): ask a Teochew-speaking family member how they say 食飽未, especially the last syllable 未. The CLO thinks it may be `bhuê7` or `bhoi7`. Tell the CLO the answer, through the GM.
 - [ ] Owner: film the week 2 founder clip this week, while there's time for retakes (script in week 2).
 - [ ] Owner: schedule week 1 on Sun 10 Jan.
@@ -180,7 +180,7 @@ Caption:
 **Sat 6 Feb · Chinese New Year day**
 Card: festive version of the template, no dialect phrase. Optional 10-second owner clip for TikTok and Reels: "Happy New Year from tiagongSG. Thank you for every word you added this month. What did your family say at dinner last night?"
 Caption:
-> 新年快乐 from tiagongSG. `[CLO check]` (Mandarin; not in the 19 Dec sign-off)
+> 新年快乐！ Cantonese 恭喜發財 gung1 hei2 faat3 coi4 · Hokkien 新年快樂 sin-nî khuài-lo̍k. How does your family say it? `[CLO ✓]` (both greetings supplied by the CLO; due in the dictionary with the 25–31 Jan New Year batch; Teochew, Hakka and Hainanese left as the question)
 > Thank you to everyone who added a word or a recording this month. Tell us: what's one word your family said at dinner last night that we should add?
 
 **Sun 7 Feb · second day of New Year: record a grandparent (through grandchildren)**
@@ -218,8 +218,9 @@ Consent line for the caption: *"Ask them first, and only record if they're happy
 | 4 | Cantonese | 恭喜 | gung1 hei2 | Congratulations | corrected (stored: gung1 hei3) | 2f0332fd |
 | 4 | Cantonese | 恭喜發財 | gung1 hei2 faat3 coi4 | (New Year greeting) | supplied by the CLO | not in dictionary |
 | 1, 3 | Mandarin | 这个周末问阿嬷、阿公一句：食饱未？ · 一字一音：录下阿嬷、阿公的声音。 | | | fixed to simplified | n/a |
-| 4 | Mandarin | 新年快乐 | | | **not yet reviewed** | n/a |
+| 4 | Mandarin | 新年快乐 | | | approved | n/a |
+| 4 | Hokkien | 新年快樂 | sin-nî khuài-lo̍k | Happy New Year | supplied by the CLO | not in dictionary yet |
 
-The CLO's audit will fix the dictionary entries for 食飽未 (Hokkien), 阿公 (Teochew) and 恭喜 (Cantonese) once the owner approves the audit.
+Dictionary fixes for 食飽未 (Hokkien), 阿公 (Teochew), 恭喜 (Cantonese) and Hokkien 快樂 are in PR #39 (merge PR #38 first).
 
 Things noticed while picking words (for the CLO's audit, via the GM): many Teochew, Cantonese, Hakka and Hainanese entries are labelled `poj`; the simplified headword for 食飽未 is stored as Mandarin 吃饱了吗; some entries appear in several dialects with the same Hokkien spelling (e.g. 叔叔 "tshueh-tshueh", 外公 "ghuē-kong" under Cantonese); Cantonese 早晨 has two entries with different tones (zou2 san4, zou6 san1); Cantonese 厚茶 is "gau2 caa4".
