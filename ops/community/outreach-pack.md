@@ -30,6 +30,13 @@ there are very few recordings. That's exactly why we're asking for help. The
 press kit's 50- and 150-word descriptions and facts table can go with any
 email as an attachment.
 
+**Attachments from the CMO (PR #62):** the press kit in Chinese and English
+(`ops/marketing/press-kit.md`), and the A4 poster "为长辈录音 · Record our
+elders" (`ops/marketing/poster-record-our-elders.md`) for the recording
+afternoon ask, with boxes for date, venue and host association. The CLO
+checks all Chinese before anything is printed or sent. On the day, bring the
+consent form (`consent-form.md`, PR #33).
+
 What we ask: an introduction to **2–3 fluent speakers** willing to check words
 and record (an hour a week on their phone), permission to tell their **class
 students** about the site, and a **15-minute meeting** to show it.
