@@ -10,11 +10,11 @@ Next = this quarter, Later = when the numbers justify it.
 - [ ] **CLO** Write the vetting workflow: how an AI draft or member submission becomes "verified" (who, how many checks, what custodians see).
 - [ ] **Community** Recruit 12+ Android testers for the Play Store closed test (they keep the app 14 days). Draft the invitation.
 - [ ] **Community** List clan associations / community groups to approach for native-speaker reviewers (custodians).
-- [ ] **CMO** Brand voice guide for three audiences (grandparents, parents, students) and a first 4-week content calendar.
+- [x] **CMO** Brand voice guide for three audiences (grandparents, parents, students) and a first 4-week content calendar (drafts in `marketing/`; phrases await CLO sign-off).
 
 ## Next
 - [ ] **CTO** App Phase 2: Play Store package (Bubblewrap TWA), `/.well-known/assetlinks.json`, privacy policy page, data-safety form answers.
-- [ ] **CMO** Play Store listing: name, short + long description, screenshots brief, launch campaign.
+- [ ] **CMO** Play Store listing: name, short + long description, screenshots brief (drafted: `marketing/play-listing.md`), launch campaign.
 - [ ] **CTO** Remaining mobile audit items: shorter dictionary pages (15 at a time + "Show more"), slimmer page banners, faint text, plainer labels.
 - [ ] **CLO** Weekly Qwen batch per dialect (rotate Hokkien, Cantonese, Teochew, Hakka, Hainanese); topics chosen from search terms with no results.
 - [ ] **CLO** Game ideas backlog: Word of the day, listening quiz from real recordings, family-phrase challenges for grandparent + grandchild.
