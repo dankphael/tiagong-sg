@@ -18,7 +18,7 @@ Next = this quarter, Later = when the numbers justify it.
 - [ ] **CTO** Search that ignores spelling system + optional "Singapore spelling" field.
 - [ ] **CLO** Dictionary fixes as PRs: relabel spelling systems → archive 155 broken entries → redraft batches.
 - [ ] **CTO** Private `?from=` referral count (spec in `ops/marketing/channels.md`).
-- [ ] **CTO + Community** All-ages Play listing: Families policy requirements, age check, what children can and can't do (messages, mentor matching, recordings), parental consent; plan before submitting. Community policy drafted: `ops/community/child-safety.md`, `privacy-children.md`, `consent-form.md`.
+- [ ] **CTO + Community** All-ages Play listing: Families policy requirements, age check, what children can and can't do (messages, mentor matching, recordings), parental consent; plan before submitting. Community policy drafted: `ops/community/child-safety.md`, `consent-form.md`; children's privacy wording in `privacy-policy-children.md` (PR #45) and the CTO's `/privacy` (PR #49).
 - [ ] **Owner** Create the project contact email; open Instagram, Facebook Page, TikTok.
 - [ ] **CTO** App Phase 2: Play Store package (Bubblewrap TWA), `/.well-known/assetlinks.json`, privacy policy page, data-safety form answers.
 - [ ] **CMO** Play Store listing: name, short + long description, screenshots brief (drafted: `marketing/play-listing.md`), launch campaign.

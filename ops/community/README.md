@@ -9,6 +9,5 @@ Community working folder: outreach lists (no personal phone numbers or emails in
 | [custodians.md](custodians.md) | Custodian onboarding guide and the code gaps behind it |
 | [guidelines.md](guidelines.md) | Community guidelines (one page), report handling, moderation tools today |
 | [child-safety.md](child-safety.md) | Rules by age (all-ages Play audience), Google Families + PDPA requirements, reports involving children, product changes needed |
-| [privacy-children.md](privacy-children.md) | Children's section of the privacy policy, plain words, for the CTO to publish |
 | [consent-form.md](consent-form.md) | Consent form (EN + 中文) for anyone filmed, photographed or recorded; parent form for children |
 | [grants.md](grants.md) | Grants and sponsorship shortlist with eligibility, amounts, dates |
