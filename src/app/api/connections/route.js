@@ -1,5 +1,8 @@
 import { query } from '@/lib/db';
 import { requireAuth, requireActiveAuth } from '@/lib/auth';
+import { blockedEitherWay, notBlockedSql, requireGuidelines, guidelinesResponse } from '@/lib/safety';
+
+const RESEND_AFTER_DECLINE_DAYS = 30;
 
 // POST: Send a connection request
 export async function POST(req) {
@@ -24,9 +27,17 @@ export async function POST(req) {
       return Response.json({ error: 'Cannot connect with yourself' }, { status: 400 });
     }
 
+    const g = await requireGuidelines(requesterId);
+    if (g) return guidelinesResponse(g);
+
+    // Same answer whichever side blocked, so a blocked member can't tell.
+    if (await blockedEitherWay(requesterId, receiverId)) {
+      return Response.json({ error: "You can't send a request to this member" }, { status: 403 });
+    }
+
     // Check if connection already exists
     const existingConnection = await query(
-      `SELECT id, status FROM connections
+      `SELECT id, status, requester_id, updated_at FROM connections
        WHERE (requester_id = $1 AND receiver_id = $2)
        OR (requester_id = $2 AND receiver_id = $1)`,
       [requesterId, receiverId]
@@ -42,6 +53,11 @@ export async function POST(req) {
       }
       // Rejected — flip back to pending so the unique constraint doesn't block resend
       if (existing.status === 'rejected') {
+        // Someone who declined isn't asked again for 30 days.
+        const declinedAt = new Date(existing.updated_at).getTime();
+        if (existing.requester_id === requesterId && Date.now() - declinedAt < RESEND_AFTER_DECLINE_DAYS * 86400000) {
+          return Response.json({ error: 'This member declined your request recently. Please give them some space.' }, { status: 409 });
+        }
         const updated = await query(
           `UPDATE connections SET status='pending', message=$1, updated_at=CURRENT_TIMESTAMP
            WHERE id=$2
@@ -106,7 +122,8 @@ export async function GET(req) {
        FROM connections c
        JOIN users u1 ON c.requester_id = u1.id
        JOIN users u2 ON c.receiver_id = u2.id
-       WHERE c.requester_id = $1 OR c.receiver_id = $1
+       WHERE (c.requester_id = $1 OR c.receiver_id = $1)
+         AND ${notBlockedSql('CASE WHEN c.requester_id = $1 THEN c.receiver_id ELSE c.requester_id END', '$1')}
        ORDER BY c.updated_at DESC`,
       [userId]
     );

@@ -8,6 +8,7 @@ import AudioRecorder from "@/components/AudioRecorder";
 import { isSyntheticWordId } from "@/lib/wordId";
 import { CONTRIB_XP } from "@/data/contribRules";
 import { useContribXpFeedback } from "@/lib/contribute";
+import { ensureGuidelines } from "@/lib/guidelines";
 
 const CORRECTION_FIELDS = [
   ["spelling", "Spelling / Chinese characters"],
@@ -88,6 +89,8 @@ export default function ContributionModal({ word, type, onClose }) {
       payload.snapshot = { phrase: word.phrase, chinese: word.chinese, meaning: word.meaning, romanisation: word.romanisation };
       payload.source = { gameMode: word.gameMode, category: word.category, staticSource: word.staticSource };
     }
+
+    if (type !== "error_flag" && !(await ensureGuidelines(currentUser?.id))) return;
 
     setSubmitting(true);
     const token = localStorage.getItem("auth_token");

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { MessageSquare } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { relativeTime } from "@/lib/time";
+import { ensureGuidelines } from "@/lib/guidelines";
+import { ReportButton } from "@/components/SafetyActions";
 
 // Collapsed "💬 N" button that expands into an inline comment thread for one
 // dictionary word. `count` is the bulk-fetched count from the parent
@@ -31,10 +33,11 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
     }
   }
 
-  function post() {
+  async function post() {
     const trimmed = draft.trim();
     if (trimmed.length < 3) { showToast("Comment is too short", "error"); return; }
     if (!currentUser) { showToast("Sign in to join the conversation", "error"); return; }
+    if (!(await ensureGuidelines(currentUser.id))) return;
     const token = localStorage.getItem("auth_token");
     setPosting(true);
     fetch("/api/comments", {
@@ -87,11 +90,16 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
                       <Link href={`/member/${c.authorId}`} style={{ fontWeight: 700, color: "#1B1511", textDecoration: "none" }}>{c.authorName}</Link>
                       <span style={{ color: "var(--color-text-muted)", marginLeft: 6 }}>{relativeTime(c.createdAt)}</span>
                     </div>
-                    {(currentUser?.id === c.authorId || isCustodian) && (
-                      <button onClick={() => remove(c.id)} style={{ background: "none", border: "none", cursor: "pointer", color: "#A3271F", fontSize: 13, fontFamily: "inherit", padding: 0 }}>
-                        Delete
-                      </button>
-                    )}
+                    <div style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
+                      {currentUser?.id !== c.authorId && (
+                        <ReportButton targetType="comment" targetId={c.id} what="this comment" style={{ minHeight: 32 }} />
+                      )}
+                      {(currentUser?.id === c.authorId || isCustodian) && (
+                        <button onClick={() => remove(c.id)} style={{ background: "none", border: "none", cursor: "pointer", color: "#A3271F", fontSize: 13, fontFamily: "inherit", padding: "0 6px", minHeight: 32 }}>
+                          Delete
+                        </button>
+                      )}
+                    </div>
                   </div>
                   <div style={{ color: "#1B1511", marginTop: 3, lineHeight: 1.5 }}>{c.body}</div>
                 </div>

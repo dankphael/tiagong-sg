@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Play, ChevronUp, ChevronDown, ChevronsDown } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
+import { ReportButton } from "@/components/SafetyActions";
 import { playClip as playClipShared } from "@/lib/audioPlayback";
 
 const VARIANT_LABELS = {
@@ -179,6 +180,10 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap 
           )}
         </div>
 
+        {currentUser?.id !== v.contributor_id && (
+          <ReportButton targetType="variant" targetId={v.id} what={v.variant_type === "pronunciation" ? "this recording" : "this contribution"}
+            style={{ minHeight: 32, padding: "2px 4px", flexShrink: 0 }} />
+        )}
         {canModerate && (
           <button onClick={() => onRemove?.(v)} title="Remove this contribution"
             style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, color: "#A3271F", fontWeight: 600, padding: "2px 4px", fontFamily: "inherit", flexShrink: 0 }}>
