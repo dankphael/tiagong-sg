@@ -41,8 +41,8 @@ arrangement you make.
   name, not yours. We can take it down whenever you want."
   Only record if they say yes.
 - **Children:** members under 13 can't publish recordings. Recording any
-  child under 18 needs a parent's permission; never say their full name or
-  school.
+  child under 18 needs a parent's permission; never say their full name,
+  school or what school uniform they wear.
 - No background voices of strangers, no music, no TV.
 - Every recording is public and can be heard by anyone using the site.
   You (or the person you recorded) can ask for it to be removed at any time.
@@ -107,11 +107,18 @@ comments. Use the app's messages instead.
 **Gaps** (ask the GM to route to the CTO; none block the closed test, but 1–3
 should exist before the public Play launch):
 
-1. **No "Report" button** on comments, messages or profiles. Reports can only
-   come by the support channel. Needed: a report button that lands in the
+1. **No "Report" button** on comments, messages, recordings or profiles.
+   Reports can only come by email. Needed: a report button that lands in the
    admin page with the reported item attached.
 2. **No block.** Removing a connection stops messages, but the person can send
    a new connection request. Needed: block = no requests, no messages.
+   Items 1 and 2 are **required by Google Play's user-generated content
+   policy** for every audience
+   ([Google](https://support.google.com/googleplay/android-developer/answer/9876937)),
+   so they block the Play launch.
+2a. **No terms of use.** The same policy requires members to accept terms of
+   use before they post. These guidelines can become the heart of them;
+   Community drafts, the owner approves, the CTO adds the "I agree" step.
 3. **No consent prompt on the recorder.** Add one line under the record
    button: "Only record people who agreed. Recordings are public." with a
    link to rule 5. Google Play's data-safety form will also ask about audio.
@@ -124,6 +131,9 @@ should exist before the public Play launch):
    and hide under-18s from the directory).
 6. **Admins can't see messages.** Good for privacy; it means a message report
    relies on the reporter's screenshot. Say so in the privacy policy.
+
+**Consent for photos and videos** (social media, events): `consent-form.md`,
+used with the CMO's content calendar.
 
 **Support channel:** a new project email the owner creates, written as
 [project email] in drafts. It goes in the CTO's footer and the Play listing.

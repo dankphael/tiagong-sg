@@ -25,8 +25,27 @@ the GM) before the Play launch.
   information, show an **in-app reminder to be safe online**; adults must be
   able to manage social features; and the app must **require adult action**
   (e.g. an adult's PIN, password, birthdate or email verification) before
-  children can exchange personal information. Apps whose main purpose is
-  chatting with strangers must not target children. (Families policy, item 7.)
+  children can exchange personal information. Adults must also be able to
+  **manage children's social features** (e.g. switch them off). Apps whose
+  main purpose is chatting with strangers must not target children.
+  (Families policy, item 7.) These rules are in the **current** Families
+  policy text (checked 2026-12-19), so treat them as in force. The CMO's
+  "policy preview" link ([answer/17122218](https://support.google.com/googleplay/android-developer/answer/17122218))
+  now shows the same Families article. Google defines a social feature as
+  sharing free-form content or talking with large groups; our one-to-one
+  messages and public comments and recordings are treated as covered, to be
+  safe.
+- **User-generated content (all ages):** members must **accept terms of use
+  before posting**; the app needs **in-app reporting** of content and users,
+  **blocking** of users (required for one-to-one messaging), and timely,
+  ongoing moderation.
+  ([Google: User Generated Content](https://support.google.com/googleplay/android-developer/answer/9876937),
+  [moderation requirements](https://support.google.com/googleplay/android-developer/answer/12923286))
+- **Privacy policy:** must accurately reflect how data is collected and
+  handled; microphone data counts as sensitive and must be disclosed; don't
+  request the phone number; sign-in for mixed audiences must not use a
+  service not approved for children. (Families policy;
+  [Data practices in Families apps](https://support.google.com/googleplay/android-developer/answer/11043825))
 - **Mixed audiences** must use a **neutral age screen**: users freely enter
   month, day and year of birth, with no date pre-filled. (Target audience
   page.)
@@ -99,6 +118,12 @@ Plain-language version for the guidelines page:
   the recording is credited to the adult.
 - Recordings never include location or a photo.
 
+**Photos and videos (social media, events), same rules as the CMO's content
+calendar:** anyone other than the owner, family included, signs the consent
+form (`consent-form.md`) first. Children under 18 appear only with a
+**parent's written consent**, and **never with their name, school or school
+uniform** shown or said.
+
 ## Teachers (Sin Sehs) and young learners
 
 - Only teachers with the **verified** mark (given by the owner in `/admin`
@@ -130,6 +155,8 @@ once built), but handled first:
 
 ## Data handling for children (for the privacy policy, with the CTO)
 
+The publishable wording is in `privacy-children.md`.
+
 - Collect only: nickname, age band, dialects, and for under-13s a parent's
   email. No phone number, school, photo or precise location for under-18s.
   Region stays an approximate area (as today).
@@ -157,8 +184,16 @@ In order of urgency:
    requests only *to* verified teachers; no meetup proposals.
 5. **"Be safe online" reminder** before a young member's first message or
    comment (Google item 7).
-6. **Report button** on messages, comments and profiles, with reports about
-   children flagged first (already in `guidelines.md` gaps).
+6. **Report button** on messages, comments, recordings and profiles, with
+   reports about children flagged first, and **block a user**. Google's
+   user-generated content policy requires both for every audience, so this
+   is a Play blocker, not only a child-safety item.
+6a. **Terms of use** that members accept before their first comment,
+   recording or message (Google UGC policy), separate from the privacy
+   policy. Community drafts the plain-language terms with the guidelines.
+6b. **Parent controls:** a parent who gave consent can switch a child's
+   messaging off again (Google: adults must be able to manage social
+   features).
 7. **Google sign-in check:** the Families policy says services not meant for
    children must sit behind the age screen; confirm Google sign-in is
    allowed for child users, or offer under-13 accounts through the parent.
