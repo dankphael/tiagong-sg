@@ -20,7 +20,7 @@ export function isStandalone() {
 }
 
 export function isIOS() {
-  if (typeof navigator === "undefined") return false;
+  if (typeof navigator === "undefined" || /Android/i.test(navigator.userAgent)) return false;
   return /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 }

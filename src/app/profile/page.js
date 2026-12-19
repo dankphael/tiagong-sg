@@ -11,6 +11,7 @@ import ContributorCard from "@/components/contribute/ContributorCard";
 import { dialects } from "@/data/staticData";
 import { SealChip } from "@/components/ui";
 import MatchPreferencesFields from "@/components/MatchPreferencesFields";
+import NotificationSettings from "@/components/NotificationSettings";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -308,6 +309,8 @@ export default function ProfilePage() {
                     </div>
 
                     <ContributorCard userId={currentUser.id} />
+
+                    <NotificationSettings />
 
                     {/* Community Role */}
                     <div className="card" style={{ padding: 24 }}>
