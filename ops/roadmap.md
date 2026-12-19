@@ -13,6 +13,9 @@ Next = this quarter, Later = when the numbers justify it.
 - [ ] **CMO** Brand voice guide for three audiences (grandparents, parents, students) and a first 4-week content calendar.
 
 ## Next
+- [ ] **CTO** Private `?from=` referral count (spec in `ops/marketing/channels.md`).
+- [ ] **CTO + Community** All-ages Play listing: Families policy requirements, age check, what children can and can't do (messages, mentor matching, recordings), parental consent; plan before submitting.
+- [ ] **Owner** Create the project contact email; open Instagram, Facebook Page, TikTok.
 - [ ] **CTO** App Phase 2: Play Store package (Bubblewrap TWA), `/.well-known/assetlinks.json`, privacy policy page, data-safety form answers.
 - [ ] **CMO** Play Store listing: name, short + long description, screenshots brief, launch campaign.
 - [ ] **CTO** Remaining mobile audit items: shorter dictionary pages (15 at a time + "Show more"), slimmer page banners, faint text, plainer labels.

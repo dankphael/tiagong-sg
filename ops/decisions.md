@@ -2,6 +2,11 @@
 
 Newest first. One line per decision: date, decision, who decided, why (short).
 
+- 2026-12-19: Marketing (CMO plan, PR #34): open Instagram + linked Facebook Page + TikTok now, YouTube Shorts + WhatsApp Channel in month 2; owner gives ~2.5 h/week (Sunday batch, 3 posts/week). Owner.
+- 2026-12-19: The owner's founder story (grandparents' Teochew-speaking household) may be used in posts, with the owner's own face and voice in videos. Owner.
+- 2026-12-19: Google Play app name "tiagongSG: Learn SG Dialects"; target audience ALL AGES (so Google's Families policy applies: CTO + Community to plan child safety, e.g. age check, limits on messaging and mentor matching for children, parental consent, before submission). Owner.
+- 2026-12-19: Build the private ?from= referral count (daily totals per fixed label; no personal data, cookies, IP or third parties; one sentence in the privacy policy). Owner.
+- 2026-12-19: Public contact is a new project email address (owner creates it), not the owner's personal email. Owner.
 - 2026-12-19: Team of five sessions (GM, CTO, CLO, CMO, Community & Partnerships); shared notes in `ops/`; weekly Monday check-ins. Owner.
 - 2026-12-19: Push notifications: evening streak reminder (~7:30 pm SGT, only if streak not yet kept; one "start again" nudge 3 days after a lapse) and message alerts. Permission is asked after a member keeps a streak, never on arrival. Owner.
 - 2026-12-13: App route: installable web app first (Phase 1), then Google Play via a wrapper (Phase 2, personal Play account, so a 12-tester / 14-day closed test), iPhone App Store + home-screen widget later via Capacitor (Phase 3). Owner.
