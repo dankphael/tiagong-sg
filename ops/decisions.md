@@ -2,6 +2,10 @@
 
 Newest first. One line per decision: date, decision, who decided, why (short).
 
+- 2026-12-19: Hokkien uses Tâi-lô (already 208 of 319 entries); fix the `poj` labels and `Golden_Standard.md` to match. Search should find words whatever spelling is typed (POJ, Tâi-lô, Singapore-style), with an optional "Singapore spelling" on entries. Owner (CLO PR #32).
+- 2026-12-19: Dictionary fix order approved: relabel the 1,022 wrong spelling-system labels first, then move 155 broken entries (incl. 108 script copies of Hokkien words) to an archive file for redrafting. Problem Hakka/Teochew/Hainanese entries are redrafted with Qwen + custodian review, not hand-fixed. 8-week Qwen batch plan approved. Owner.
+- 2026-12-19: "Verified" = checked by two custodians; "Checked by 1 speaker" shows after the first. Owner.
+- 2026-12-19: Reviewing must be easy enough for the owner's father and relatives (older Teochew speakers) to do on a phone; they will be the first Teochew custodians. The Teochew 食飽未 post waits for their check. Owner.
 - 2026-12-19: Marketing (CMO plan, PR #34): open Instagram + linked Facebook Page + TikTok now, YouTube Shorts + WhatsApp Channel in month 2; owner gives ~2.5 h/week (Sunday batch, 3 posts/week). Owner.
 - 2026-12-19: The owner's founder story (grandparents' Teochew-speaking household) may be used in posts, with the owner's own face and voice in videos. Owner.
 - 2026-12-19: Google Play app name "tiagongSG: Learn SG Dialects"; target audience ALL AGES (so Google's Families policy applies: CTO + Community to plan child safety, e.g. age check, limits on messaging and mentor matching for children, parental consent, before submission). Owner.
