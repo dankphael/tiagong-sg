@@ -7,6 +7,7 @@ import { sgToday, sgYesterday } from "@/lib/time";
 import { XP_REWARDS } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
 import { forgetDevice } from "@/lib/pushClient";
+import { REFERRAL_SESSION_KEY } from "@/lib/referralLabels";
 
 // Fired when today's streak is kept for the first time (contribution or
 // daily challenge). AppInstall listens for it to offer reminders.
@@ -18,6 +19,10 @@ function announceStreakKept(streak) {
 const AppContext = createContext(null);
 
 const GUEST_KEY = "tiagong_guest_progress";
+
+function readReferralLabel() {
+  try { return sessionStorage.getItem(REFERRAL_SESSION_KEY); } catch { return null; }
+}
 
 function readGuestProgress() {
   try {
@@ -230,7 +235,10 @@ export function AppProvider({ children }) {
     return fetch("/api/auth/google", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ credential: pendingGoogle.credential, profileData }),
+      // The ?from= label this tab arrived with (if any), so the new
+      // account counts toward that link's daily sign-up total. It is not
+      // saved with the account.
+      body: JSON.stringify({ credential: pendingGoogle.credential, profileData, from: readReferralLabel() }),
     })
       .then(res => res.json().then(data => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
@@ -239,6 +247,7 @@ export function AppProvider({ children }) {
           return false;
         }
         localStorage.setItem("auth_token", data.token);
+        try { sessionStorage.removeItem(REFERRAL_SESSION_KEY); } catch { /* private mode */ }
         setCurrentUser(data.user);
         mergeGuestProgress();
         loadBookmarks(data.token);
