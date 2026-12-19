@@ -28,5 +28,6 @@ and come back, especially families learning together.
 ## Working notes
 - Work lives in `../marketing/`: `brand-voice.md`, `channels.md`, `calendar-2027-01.md`, `play-listing.md`.
 - Most words have no recording yet ("Hear it" falls back to a computer voice), and every entry is an AI draft: never claim "recorded by native speakers" or "verified".
-- The site has no analytics by design (About page: no third-party trackers); measure campaigns by weekly sign-ups until the CTO adds first-party `?from=` counts.
+- The site has no analytics by design (About page: no third-party trackers); measure campaigns by weekly sign-ups until the owner decides on the private `?from=` referral count (proposal in `../marketing/channels.md`).
+- App Phase 1 is live (19 Dec 2026): "Add to home screen" from the browser, evening streak reminders, message alerts. Say "add to your home screen", not "download", until the Play app is out.
 - Chinese New Year 2027: Sat 6 Feb (reunion dinner Fri 5 Feb; Mon 8 Feb holiday in lieu).

@@ -115,16 +115,13 @@ Scene: hands holding red packets (no faces). Text: the sentence in romanisation,
 Caption:
 > One sentence, ready for Chinese New Year. Practise it this week.
 
-**Sat 30 Jan · for grandparents (through grandchildren)**
+**Sat 30 Jan · keep your streak to New Year (installable app, live since 19 Dec)**
+Visual: phone screen recording of the "Add tiagongSG to your home screen" card on tiagongsg.com, then the icon on the home screen, then Profile → Notifications → "Streak reminders".
 Caption:
-> This week, record your grandparent saying one Chinese New Year word, in their dialect.
-> On tiagongsg.com, look the word up in the dictionary and tap "Record it". Their voice can become the one every learner hears.
-> 一字一音：录下阿嬤/阿公的声音。`[CLO check: Chinese]`
-Consent line for the caption: *"Ask them first, and only record if they're happy to."*
-
-**Swap if the installable app is live by now (CTO confirms through the GM; don't post before):**
-> tiagongSG now sits on your home screen. Open tiagongsg.com on your phone, tap Share or the menu, then "Add to Home Screen". It can remind you in the evening to keep your streak.
-(Wording to match exactly what App Phase 1 does; no Play Store mention until App Phase 2 is live.)
+> One week to Chinese New Year. Keep your streak going till reunion dinner.
+> Put tiagongSG on your phone's home screen, straight from the browser: open tiagongsg.com and tap "Add to home screen" (on iPhone: Share, then "Add to Home Screen").
+> Then turn on streak reminders in your Profile: one in the evening, only if you haven't kept your streak that day.
+Rules: say "add to your home screen", not "download the app"; no Google Play mention until App Phase 2 is live. Wording matches the site's install card and notification settings on `main` (19 Dec).
 
 ---
 
@@ -158,6 +155,13 @@ Card: festive version of the template, no dialect phrase.
 Caption:
 > 新年快乐 from tiagongSG. `[CLO check: Chinese]`
 > Thank you to everyone who added a word or a recording this month. Tell us: what's one word your family said at dinner last night that we should add?
+
+**Sun 7 Feb · second day of New Year: record a grandparent (through grandchildren)**
+Caption:
+> Visiting today? Record your grandparent saying one New Year word, in their dialect.
+> On tiagongsg.com, look the word up in the dictionary and tap "Record it". Their voice can become the one every learner hears.
+> 一字一音：录下阿嬤/阿公的声音。`[CLO check: Chinese]`
+Consent line for the caption: *"Ask them first, and only record if they're happy to."*
 
 ---
 

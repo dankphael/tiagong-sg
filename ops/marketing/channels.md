@@ -65,7 +65,23 @@ Evenings and Saturday mornings are when families are together; adjust after four
 
 - **Main number:** new sign-ups per week (GM, from the database), compared with the four weeks before we started.
 - **Per post:** saves and shares (shares = forwarded to family; these matter more than likes).
-- **Ask for the CTO (through the GM):** count visits that arrive with `?from=ig`, `?from=tiktok`, `?from=wa` in our own database, with no third-party trackers (the About page promises none). Until then, link in bio is the only link and we can't tell channels apart.
+- **Which channel works:** needs the referral count below (an owner decision). Until then, the link in bio is the only link and we can't tell channels apart.
+
+## Proposal: a private referral count (`?from=`)
+
+**For the owner to decide; the CTO would build it.** It costs nothing.
+
+**The idea.** Every link we post carries a short label, e.g. `tiagongsg.com/?from=ig`. Our own site counts how many visits and sign-ups arrived with each label, as daily totals. That tells us whether TikTok, Instagram, Facebook, WhatsApp or a poster brings people in, so the owner's 2½ hours a week go where they work.
+
+**What it counts** (one row per day per label, in our own database):
+- the date, the label, the number of visits that arrived with it, and the number of those visits that went on to sign up in the same browser session.
+- Labels come from a fixed list (`ig`, `fb`, `tiktok`, `yt`, `wa`, `reddit`, `poster`, and one per partner as needed). Anything else is ignored.
+
+**What it never stores:** no names, accounts or emails linked to a label (the sign-up is counted, not recorded against the person); no IP addresses, cookies, device or browser IDs; no full web address, search terms or where the visitor went next. The label is held only in the open browser tab (session storage) until the visitor leaves or signs up, then dropped. The site also removes `?from=…` from the address bar once counted, so a forwarded link doesn't keep the label.
+
+**Why it fits our "no third-party trackers" promise:** nothing is sent to Google, Meta, TikTok or any other company; no outside script is added; nobody is followed across sites or visits; and the result is only totals, like counting how many people came in from a poster. The privacy policy (App Phase 2) should say so in one line: *"We count how many visitors arrive from each of our own links, as daily totals; we don't record who they are."*
+
+**What we'd see:** a weekly table for the GM's status note, e.g. *Instagram: 40 visits, 3 sign-ups; TikTok: 120 visits, 5 sign-ups.* Small numbers at first; the trend over 4–8 weeks is what matters.
 
 ## Hand-offs
 

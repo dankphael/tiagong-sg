@@ -78,7 +78,7 @@ tiagongSG is a non-commercial project built in Singapore. Spotted a mistake? Fla
 
 Checks before pasting:
 - "more than 1,300 words": 1,377 entries on 19 Dec 2026; update to the current count.
-- "evening reminder" and "alerts when someone replies": App Phase 1 features; keep only if live.
+- "evening reminder" and "alerts when someone replies": App Phase 1, live on the site since 19 Dec 2026 (GM checked); confirm they also work inside the Play app before submitting.
 - Chinese dialect names are in simplified characters, as on the site. `[CLO check: Chinese]`
 
 ## Screenshots (phone, 1080 × 1920 PNG, 8)
