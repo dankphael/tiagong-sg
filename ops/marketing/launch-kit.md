@@ -69,15 +69,16 @@ This video is text on screen only: 15–20 seconds over a bowl of rice or a kopi
 1  How do Singapore grandparents say "I love you"?
 2  Hokkien: 食飽未 tsia̍h-pá-buē
 3  Cantonese: 食咗飯未 sik6 zo2 faan6 mei6
-4  Teochew? Hakka? Hainanese? How does your family ask? Tell us.
-5  Have you eaten? tiagongsg.com
+4  Teochew: 食飽未 ziah8 ba2 bhuê7
+5  Hakka? Hainanese? How does your family ask? Tell us.
+6  Have you eaten? tiagongsg.com
 ```
-A Teochew slide is on hold. Add it after slide 3 only if the CLO sends a spelling; otherwise leave it out. Don't use the stored Teochew, Hakka or Hainanese spellings.
+The CLO approved the Teochew spelling on 20 Dec. The dictionary shows `boi6` until its fix merges; use bhuê7 regardless. Don't use the stored Hakka or Hainanese spellings.
 **Caption:**
 ```
-Five dialects, one question. We're sure of two. For the rest, we'd rather ask you than guess: if your family speaks Teochew, Hakka or Hainanese, tell us how they ask. 🍚
+Five dialects, one question. We're sure of three. For the rest, we'd rather ask you than guess: if your family speaks Hakka or Hainanese, tell us how they ask. 🍚
 
-#SingaporeDialects #Hokkien #Cantonese #tiagongSG
+#SingaporeDialects #Hokkien #Cantonese #Teochew #tiagongSG
 ```
 
 ### Sat 16 Jan, 10 am · family challenge (Instagram + Facebook, and TikTok as a photo post)
@@ -99,5 +100,4 @@ This weekend, ask Ah Ma or Ah Kong "Have you eaten?" in dialect. Learn how at ti
 - [ ] Profiles set up as above. Put the link in each bio.
 - [ ] Monday's card made from the Canva template.
 - [ ] All three posts scheduled: Meta Business Suite for Instagram and Facebook, TikTok's scheduler on the web.
-- [ ] The Teochew slide is in only if the CLO approved a spelling.
 - [ ] From Monday, 10 minutes a day for replies.
