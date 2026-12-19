@@ -56,9 +56,12 @@
       "id": "7f4e0a23-ec9d-4679-a7ae-3043f2d1efb8",
       "headword": {
         "traditional": "食飽未",
-        "simplified": "吃饱了吗",
-        "romanized": "chiah-pá-buē",
-        "english_pinyin": null
+        "simplified": "食饱未",
+        "romanized": "tsia̍h-pá-buē",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "jiak pa buay"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "expression",
@@ -69,7 +72,7 @@
           "mandarin": "你吃饱了吗",
           "examples": [
             {
-              "text_source_lang": "Lí chiah-pá-buē?",
+              "text_source_lang": "Lí tsia̍h-pá-buē?",
               "text_target_lang": "Have you eaten?",
               "source_dialect": "hokkien",
               "context": "common greeting",
@@ -83,8 +86,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "chiah-pá-buē",
-          "ipa": "[tɕia˥˧ pa˧˥ bue˩˧]",
+          "romanization": "tsia̍h-pá-buē",
+          "ipa": "[tsiaʔ˥ pa˥˧ bue˧]",
           "audio_file": null,
           "tone_marks": null
         }
@@ -102,8 +105,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133387",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T01:12:05.753774",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-cmo-words.csv): Tâi-lô spelling (owner decision 2026-12-19); stored form mixed POJ ch with Tâi-lô and lost the tone-8 mark on 食; simplified field held the Mandarin phrase 吃饱了吗, not the simplified characters; Singapore spelling per spelling-search.md; IPA redone for citation tones (食 tone 8, 飽 tone 2, 未 tone 7); check against a recording"
     },
     {
       "id": "7fe7ceeb-df8e-41bb-8e82-f6b1fbfe181d",
@@ -12353,8 +12357,8 @@
       "id": "b9ca9d52-611b-4a19-8c92-937eafc7e20b",
       "headword": {
         "traditional": "阿公",
-        "simplified": "爷爷",
-        "romanized": "a1 kong1",
+        "simplified": "阿公",
+        "romanized": "a1 gong1",
         "english_pinyin": null
       },
       "dialect": "teochew",
@@ -12366,7 +12370,7 @@
           "mandarin": "爷爷",
           "examples": [
             {
-              "text_source_lang": "A1 kong1.",
+              "text_source_lang": "A1 gong1.",
               "text_target_lang": "Grandfather.",
               "source_dialect": "teochew",
               "context": "family",
@@ -12380,8 +12384,8 @@
         {
           "type": "colloquial",
           "romanization_system": "peng'im",
-          "romanization": "a1 kong1",
-          "ipa": "[a˥˧ koŋ˥˧]",
+          "romanization": "a1 gong1",
+          "ipa": "[a˧ koŋ˧]",
           "audio_file": null,
           "tone_marks": null
         }
@@ -12398,8 +12402,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:12.678249",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T01:12:05.753774",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-cmo-words.csv): Peng'im writes the plain k sound of 公 as g; k is the breathy sound; simplified field held the Mandarin word 爷爷, not the simplified characters; IPA redone: Teochew tone 1 is mid level (33); check against a recording"
     },
     {
       "id": "de7945f4-7f51-4c80-8c0b-9e53557485e8",
@@ -25112,7 +25117,7 @@
       "headword": {
         "traditional": "快樂",
         "simplified": "快乐",
-        "romanized": "khuai-gio̍ok",
+        "romanized": "khuài-lo̍k",
         "english_pinyin": null
       },
       "dialect": "hokkien",
@@ -25124,7 +25129,7 @@
           "mandarin": "快乐",
           "examples": [
             {
-              "text_source_lang": "Khuai-gio̍ok!",
+              "text_source_lang": "Khuài-lo̍k!",
               "text_target_lang": "Happy!",
               "source_dialect": "hokkien",
               "context": "emotions",
@@ -25138,8 +25143,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "khuai-gio̍ok",
-          "ipa": "[kʰuai gio̍ok]",
+          "romanization": "khuài-lo̍k",
+          "ipa": "[kʰuai˨˩ lɔk˥]",
           "audio_file": null,
           "tone_marks": null
         }
@@ -25156,8 +25161,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:33:39.490278",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T01:12:05.753774",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-cmo-words.csv): stored spelling khuai-gio̍ok is garbled; Tâi-lô khuài-lo̍k (快 tone 3, 樂 tone 8)"
     },
     {
       "id": "464e86e5-9eca-41b8-b45f-20ead79bb8fa",
@@ -60623,7 +60629,7 @@
       "headword": {
         "traditional": "恭喜",
         "simplified": "恭喜",
-        "romanized": "gung1 hei3",
+        "romanized": "gung1 hei2",
         "english_pinyin": null
       },
       "dialect": "cantonese",
@@ -60635,7 +60641,7 @@
           "mandarin": "恭喜",
           "examples": [
             {
-              "text_source_lang": "gung1 hei3!",
+              "text_source_lang": "gung1 hei2!",
               "text_target_lang": "Congratulations",
               "source_dialect": "cantonese",
               "context": "daily",
@@ -60649,8 +60655,8 @@
         {
           "type": "colloquial",
           "romanization_system": "jyutping",
-          "romanization": "gung1 hei3",
-          "ipa": "[guŋ˥ hɛi˧]",
+          "romanization": "gung1 hei2",
+          "ipa": "[kʊŋ˥ hei˧˥]",
           "audio_file": null,
           "tone_marks": null
         }
@@ -60668,8 +60674,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731793",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T01:12:05.753774",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-cmo-words.csv): 喜 is tone 2 in Jyutping (hei2), not tone 3"
     },
     {
       "id": "8458ee98-c0f8-47ab-aa88-3a2d1ee0cdd7",
@@ -72790,7 +72797,7 @@
   "metadata": {
     "version": "1.0",
     "total_words": 1377,
-    "last_updated": "2026-12-19T21:33:01.983987",
+    "last_updated": "2026-12-20T01:12:05.753774",
     "languages_included": [],
     "created_date": "2026-04-26T04:11:52.321720"
   }
