@@ -5,6 +5,21 @@ import { Bell, BellOff } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { pushSupported, isIOS, isStandalone, enablePush, disablePush, deviceSubscribed } from "@/lib/pushClient";
 
+function Switch({ id, label, hint, checked, onFlip }) {
+  return (
+    <div className="switch-row">
+      <div>
+        <div id={`${id}-label`} className="switch-label">{label}</div>
+        <div className="switch-hint">{hint}</div>
+      </div>
+      <button type="button" role="switch" aria-checked={checked} aria-labelledby={`${id}-label`}
+        className="switch" onClick={onFlip}>
+        <span className="switch-knob" aria-hidden />
+      </button>
+    </div>
+  );
+}
+
 // Profile card: turn notifications on or off for this phone, and choose
 // which kinds to get (on every device). Hidden until the site has push keys.
 export default function NotificationSettings() {
@@ -63,19 +78,6 @@ export default function NotificationSettings() {
     }
   }
 
-  const Switch = ({ id, label, hint }) => (
-    <div className="switch-row">
-      <div>
-        <div id={`${id}-label`} className="switch-label">{label}</div>
-        <div className="switch-hint">{hint}</div>
-      </div>
-      <button type="button" role="switch" aria-checked={!!prefs[id]} aria-labelledby={`${id}-label`}
-        className="switch" onClick={() => flip(id)}>
-        <span className="switch-knob" aria-hidden />
-      </button>
-    </div>
-  );
-
   return (
     <section className="card" style={{ padding: 24, marginBottom: 20 }} aria-labelledby="notif-title">
       <h2 id="notif-title" style={{ fontSize: 13, letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, margin: "0 0 14px" }}>
@@ -106,8 +108,8 @@ export default function NotificationSettings() {
         {device === "unsupported" && <p>This browser can&apos;t show notifications. Try Chrome or Safari on your phone.</p>}
       </div>
 
-      <Switch id="streak" label="Streak reminders" hint="One in the evening, only if you haven't kept your streak that day." />
-      <Switch id="messages" label="Message alerts" hint="When someone messages you or suggests meeting up." />
+      <Switch id="streak" checked={!!prefs.streak} onFlip={() => flip("streak")} label="Streak reminders" hint="One in the evening, only if you haven't kept your streak that day." />
+      <Switch id="messages" checked={!!prefs.messages} onFlip={() => flip("messages")} label="Message alerts" hint="When someone messages you or suggests meeting up." />
     </section>
   );
 }
