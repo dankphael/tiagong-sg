@@ -14,6 +14,11 @@ const nextConfig = {
   env: {
     DICTIONARY_VERSION,
   },
+  // /api/word-of-the-day reads these with fs, which the file tracer can't
+  // see on its own; without this they'd be missing on Vercel.
+  outputFileTracingIncludes: {
+    '/api/word-of-the-day': ['./public/word-of-the-day.json', './public/dictionary.json'],
+  },
   // The old Network page was split up: messages moved to /messages and the
   // directory to Community → People. Keep old links (and the chat links in
   // past notifications) working. Query strings pass through, so

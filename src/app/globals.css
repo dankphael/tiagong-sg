@@ -1218,3 +1218,27 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .switch-knob { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform 0.2s; }
 .switch[aria-checked="true"] .switch-knob { transform: translateX(24px); }
 @media (prefers-reduced-motion: reduce) { .switch, .switch-knob { transition: none; } }
+
+/* ── Word of the day (home) ── */
+.wotd { padding-top: 40px; }
+.wotd-inline .wotd { padding: 0; margin-bottom: 20px; }
+.wotd-card { padding: 24px 28px; border-left: 5px solid var(--seal-color); }
+.wotd-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.wotd-label { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--color-primary); margin: 0; }
+.wotd-dialect { font-size: 14px; font-weight: 700; color: var(--color-text-secondary); }
+.wotd-chars { font-family: var(--font-chinese); font-size: clamp(44px, 9vw, 64px); line-height: 1.15; color: var(--color-text); margin-bottom: 8px; }
+.wotd-simp { font-size: 0.5em; color: var(--color-text-secondary); }
+.wotd-say { font-size: 18px; color: var(--color-text); margin-bottom: 4px; }
+.wotd-say-label { font-size: 15px; color: var(--color-text-secondary); }
+.wotd-say .romanized { font-weight: 700; }
+.wotd-meaning { font-size: 18px; font-weight: 600; color: #2F6B5A; margin-bottom: 12px; }
+.wotd-example { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; background: #F4EDE1; border-radius: 10px; font-size: 15px; color: var(--color-text); margin-bottom: 16px; }
+.wotd-example-en { color: var(--color-text-secondary); }
+.wotd-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.wotd-actions .btn-primary { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-size: 16px; }
+.wotd-by { font-weight: 400; opacity: 0.9; }
+.wotd-record, .wotd-more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 768px) {
+  .wotd { padding-top: 28px; }
+  .wotd-card { padding: 18px 18px; }
+}
