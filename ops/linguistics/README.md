@@ -9,6 +9,7 @@ decisions it needs from the owner; decisions taken go in `../decisions.md`.
 | [audit-2026-12.md](audit-2026-12.md) | Known-error audit with counts, examples and proposed fix scripts |
 | [vetting.md](vetting.md) | How an entry goes from AI draft to verified; what the site needs |
 | [signoff-cmo-2027-01.md](signoff-cmo-2027-01.md) | Check of the dialect words in the CMO's January calendar |
+| [review-screen.md](review-screen.md) | Spec for the CTO: the word-check screen for older speakers (one word per screen, no typing) |
 | [batch-plan-8-weeks.md](batch-plan-8-weeks.md) | Qwen batch themes and dialects, 21 Dec 2026 to 14 Feb 2027 |
 
 Counts come from `scripts/audit_dictionary.py` (read-only).

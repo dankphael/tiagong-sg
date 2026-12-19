@@ -3,6 +3,13 @@
 CLO, 2026-12-19. This is a proposal for the owner, and building it is CTO work.
 Nothing in it is built yet unless the text says "today".
 
+> **Owner decisions, 2026-12-19:**
+> - "Verified" means two custodians have checked the entry.
+> - "Checked by 1 speaker" shows after the first check.
+> - The simple screen for older speakers is specified in
+>   [`review-screen.md`](review-screen.md). It adds one rule: a "Verified" entry
+>   also needs one check of its sound by ear and one check of its spelling.
+
 ## What exists today
 
 Read from the code on 2026-12-19.
