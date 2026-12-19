@@ -15,12 +15,20 @@ Only promise what exists, or say "planned":
 
 | We offer | Status |
 |---|---|
-| A free website (and soon an Android app) where their class students and members practise the dialect: dictionary, real recordings, short games | Live |
+| A free website (and soon an Android app) where their class students and members practise the dialect: dictionary, short games, and members' recordings as they come in (very few so far) | Live |
 | Their members' **names on every recording** they make | Live |
+| Their entry in the site's **clan associations directory** kept up to date | Live |
 | A **"Record our elders" afternoon** at their premises: we bring phones and volunteers, elders record everyday words, with honoraria for the speakers | Planned; depends on the SG Partnerships Fund Seed grant (`grants-next.md`, PR #45) |
 | Acknowledgement as a **partner** on the site | Planned (needs a partners section from the CTO) |
 | **"Checked by [name]"** on every word their speakers check | Planned (needs the review screen and labels) |
 | A **joint grant** application (NHB Heritage Grant, or the SFCCA–SCCC Chinese Language and Culture Fund, which needs an organisation as lead) | Possible, if they're interested |
+
+**Say it honestly** (same rule as the CMO's press kit, `ops/marketing/press-kit.md`,
+PR #62): don't describe tiagongSG as "verified", "authoritative" or "recorded
+by native speakers". No entry has been checked by a native speaker yet, and
+there are very few recordings. That's exactly why we're asking for help. The
+press kit's 50- and 150-word descriptions and facts table can go with any
+email as an attachment.
 
 What we ask: an introduction to **2–3 fluent speakers** willing to check words
 and record (an hour a week on their phone), permission to tell their **class
@@ -45,7 +53,7 @@ Hokkien class students about the site as practice between lessons.
 > 尊敬的新加坡福建会馆文化学院负责人：
 >
 > 您好！我是 tiagongSG（tiagongsg.com）的创办人。这是一个免费学习新加坡华族方言的网站，安卓应用程序也即将推出。
-> 用户可以查词、听母语者的真实录音、玩简短的学习游戏，从祖父母到学生都在用。
+> 用户可以查词、玩简短的学习游戏，会员的录音也在慢慢增加，从祖父母到学生都在用。
 >
 > 贵会文化学院多年来开办福建话课程，我们非常敬佩。我们的福建话词条最初是借助人工智能起草的，
 > 每一条都标明"AI 草稿"，需要母语者核对。我们诚意请教：
@@ -63,9 +71,9 @@ Hokkien class students about the site as practice between lessons.
 > Dear Cultural Academy team, Singapore Hokkien Huay Kuan,
 >
 > I run tiagongSG (tiagongsg.com), a free website, with an Android app coming,
-> for learning Singapore's Chinese dialects: a dictionary, real recordings by
-> native speakers and short learning games, used by grandparents and students
-> alike.
+> for learning Singapore's Chinese dialects: a dictionary, short learning
+> games and a growing set of members' recordings, used by grandparents and
+> students alike.
 >
 > We admire the Academy's Hokkien classes. Our Hokkien entries were first
 > drafted with AI help, and each is marked "AI draft" until a native speaker
@@ -199,7 +207,7 @@ member associations; any Cantonese classes or opera groups they know.
 > 尊敬的新加坡广东会馆负责人：
 >
 > 您好！我是 tiagongSG（tiagongsg.com）的创办人。这是一个免费学习新加坡华族方言的网站，
-> 安卓应用程序即将推出，里面有广东话词典、母语者录音和学习游戏。
+> 安卓应用程序即将推出，里面有广东话词典和学习游戏，会员的录音也在慢慢增加。
 >
 > 我们的广东话词条最初借助人工智能起草，需要母语者核对。贵会是广东社群的总机构，
 > 我们诚意请教：
@@ -218,7 +226,8 @@ member associations; any Cantonese classes or opera groups they know.
 >
 > I run tiagongSG (tiagongsg.com), a free website, with an Android app coming,
 > for learning Singapore's Chinese dialects, including a Cantonese
-> dictionary, recordings by native speakers and learning games.
+> dictionary and learning games, with members' recordings starting to come
+> in.
 >
 > Our Cantonese entries were first drafted with AI help and need native
 > speakers to check them. As the umbrella body for the Cantonese community,
