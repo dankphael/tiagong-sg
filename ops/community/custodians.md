@@ -130,7 +130,12 @@ What we plan (not built yet, see Team note):
 
 ---
 
-## Family reviewers: the first Teochew custodians
+## Family reviewers: the first Teochew custodians (for later)
+
+> **For later, once the review screen is live.** The owner will invite
+> relatives and people they know only when the app is fully working and easy
+> to use, as **ordinary members** with normal Google sign-in, no special
+> invite links. The final WhatsApp text is in `family-invitation.md` (PR #45).
 
 The owner's father and older relatives, fluent Teochew speakers, will be the
 first reviewers. They're doing the owner a favour, so everything here is
@@ -184,20 +189,21 @@ phrase at the top is a nice touch; ask the CLO for the written form.)
 
 ### How to start: 3 steps
 
-Send this as a third message, or read it out on the call. There's no form to
-fill in: the owner invites each relative from the admin page, and the CTO's
-sign-in needs no password typing.
+Send this as a third message, or read it out on the call. They join like
+any member, with Google sign-in; once they're in, the owner turns on
+word-checking for Teochew for them in `/admin`.
 
 **中文**
 
-> 1. 按我发给你的链接。第一次会问能不能用麦克风，按 **"允许"**。
+> 1. 打开 tiagongsg.com，按 **"登录"**，再选你的 Google（Gmail）账号。登录以后告诉我，我帮你开通"帮忙看字"。第一次录音时会问能不能用麦克风，按 **"允许"**。
 > 2. 回答一个问题：**"可以让其他学习的人听到您的声音吗？"** 可以就按 **"可以"**，不想就按 **"不可以"**（你的录音只给我们核对用）。
 > 3. 以后打开网站，按大按钮 **"帮忙看字"**。每个词按 **"对"**、**"不太对"** 或 **"不知道"**。不太对的话，按 **"请说出对的说法"**，说完按 **"发送"**。想停就按 **"停一下"**。
 
 **English**
 
-> 1. Tap the link I sent you. The first time, it asks to use the microphone:
->    tap **Allow**.
+> 1. Open tiagongsg.com, tap **Sign in**, and choose your Google (Gmail)
+>    account. Tell me once you're in, and I'll switch on word-checking for
+>    you. The first time you record, tap **Allow** for the microphone.
 > 2. Answer one question: **"Can learners hear your voice?"** Tap **Yes**, or
 >    **No** if you'd rather not (then your recordings are only used for
 >    checking).
@@ -206,8 +212,8 @@ sign-in needs no password typing.
 >    not quite right, tap **Say the right way**, speak, then tap **Send**.
 >    Tap **Stop for now** whenever you like.
 
-For the owner: before sending the link, invite the relative for Teochew as a
-family reviewer in `/admin`. If the finished screen's labels differ from the
+For the owner: after they sign in, turn on word-checking for Teochew for
+them in `/admin` (today: approve them as a Teochew custodian). If the finished screen's labels differ from the
 spec, update these steps to match.
 
 ### The phone call or visit (about 5 minutes)
@@ -217,7 +223,9 @@ tap; don't take the phone.
 
 1. **Why** (one sentence): "The computer wrote these Teochew words, and only
    you can tell if they're right. 电脑写的潮州话，只有你知道对不对。"
-2. **Open the link together.** "Tap the link… tap Allow for the microphone."
+2. **Sign in together.** "Open tiagongsg.com… tap Sign in… choose your
+   Gmail." If they have no Google account, set one up another day. Then
+   switch on word-checking for them in `/admin` while you talk.
 3. **The voice question.** Read it with them and explain plainly: "If you say
    可以 Yes, learners can hear your voice on the website, with your name or a
    nickname. If you say 不可以 No, only we hear it, to check words. You can
@@ -243,7 +251,7 @@ Pass anything they found hard to the GM for the CTO.
 ### How they'll be credited
 
 - The **Custodian** badge (lantern pin) on their profile, from the day the
-  owner invites them.
+  owner switches on word-checking for them.
 - **Their name (or chosen nickname) on every recording** that learners can
   hear, if they said Yes to the voice question.
 - **Their checks build the word labels**: "Checked by 1 speaker", then
