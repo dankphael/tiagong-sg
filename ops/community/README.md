@@ -8,4 +8,5 @@ Community working folder: outreach lists (no personal phone numbers or emails in
 | [partners.md](partners.md) | Clan associations and groups to approach for custodians, order, first-contact letter |
 | [custodians.md](custodians.md) | Custodian onboarding guide and the code gaps behind it |
 | [guidelines.md](guidelines.md) | Community guidelines (one page), report handling, moderation tools today |
+| [child-safety.md](child-safety.md) | Rules by age (all-ages Play audience), Google Families + PDPA requirements, reports involving children, product changes needed |
 | [grants.md](grants.md) | Grants and sponsorship shortlist with eligibility, amounts, dates |

@@ -28,7 +28,7 @@ money, bank details, NRIC numbers or passwords. If someone makes you
 uncomfortable, **remove the connection**: they can no longer message you.
 
 **4. Meeting a teacher (Sin Seh) or a learner?**
-Meet first in a public place (a hawker centre, library or community centre),
+Under 18? Your parent must know and agree. Everyone: meet first in a public place (a hawker centre, library or community centre),
 tell a family member where you're going, and agree on any fees between
 yourselves. tiagongSG doesn't handle payments and isn't part of any
 arrangement you make.
@@ -40,8 +40,9 @@ arrangement you make.
   internet so learners everywhere can hear how you say it. It will show my
   name, not yours. We can take it down whenever you want."
   Only record if they say yes.
-- **Children under 18:** only with a parent's permission. Don't say their
-  full name or school in the recording.
+- **Children:** members under 13 can't publish recordings. Recording any
+  child under 18 needs a parent's permission; never say their full name or
+  school.
 - No background voices of strangers, no music, no TV.
 - Every recording is public and can be heard by anyone using the site.
   You (or the person you recorded) can ask for it to be removed at any time.
@@ -52,8 +53,12 @@ books or other websites without permission, and don't make things up.
 Custodians (native-speaker reviewers) may remove anything that's wrong.
 
 **7. Children and young people.**
-You should be 13 or older to make an account. If you're under 18, ask a
-parent before messaging anyone or meeting anyone from the site.
+tiagongSG is for all ages, with extra care for young members.
+Under 13: learn, play and add words with a parent's OK; no messages,
+comments or voice recordings yet. 13 to 17: you won't appear in the people
+list, and you need a parent's OK to message a teacher. Grown-ups: never ask a
+young member for their phone number, school, address or photos, or to move to
+another app; doing so closes your account. Full rules: child safety policy.
 
 **8. Your details stay yours.**
 Don't post phone numbers, addresses or other people's personal details in
@@ -63,9 +68,11 @@ comments. Use the app's messages instead.
 
 - **A wrong word, meaning or recording:** open the word, tap **Flag issue**.
   A custodian for that dialect will look at it.
-- **An unkind comment, a worrying message, or a person:** contact us at
-  [support channel: owner to decide] with the person's name and what happened.
-  A screenshot helps.
+- **An unkind comment, a worrying message, or a person:** email us at
+  [project email] with the person's name and what happened. A screenshot
+  helps.
+- **Anything involving a child:** say so in the subject line. We act on it
+  first.
 - **Danger right now** (threats, someone at risk): call the police on 999
   first, then tell us.
 
@@ -110,12 +117,14 @@ should exist before the public Play launch):
    link to rule 5. Google Play's data-safety form will also ask about audio.
 4. **No guidelines, privacy or terms page.** The CTO's Phase 2 already plans
    a privacy policy page; this page should ship with it.
-5. **No age check.** Age is an optional profile field. Decide (owner) whether
-   sign-up asks "Are you 13 or older?"; this also affects the Play Store
-   target-audience answers.
+5. **No age check, and minors are searchable.** Age is an optional profile
+   field, and Find people lets any member filter by "Under 18". The owner
+   chose an all-ages Play audience, so see `child-safety.md` for the age
+   rules and the product changes they need (most urgent: remove that filter
+   and hide under-18s from the directory).
 6. **Admins can't see messages.** Good for privacy; it means a message report
    relies on the reporter's screenshot. Say so in the privacy policy.
 
-**Support channel:** the owner needs to pick one (a dedicated email address
-or a form). Don't use a personal number. Once chosen, it replaces the
-placeholder above and goes in the CTO's footer and the Play listing.
+**Support channel:** a new project email the owner creates, written as
+[project email] in drafts. It goes in the CTO's footer and the Play listing.
+Never a personal number.
