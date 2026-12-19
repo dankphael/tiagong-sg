@@ -122,10 +122,149 @@ What we plan (not built yet, see Team note):
 
 ### Your privacy
 
-- Only your display name appears publicly. You can use a nickname.
+- Your recordings show the first and last name on your Profile. Change
+  them to a nickname if you prefer.
 - Your recordings are public on the site so learners can hear them. You can
   ask us to remove any of your recordings at any time.
 - See the community guidelines (`guidelines.md`) for how recordings are used.
+
+---
+
+## Family reviewers: the first Teochew custodians
+
+The owner's father and older relatives, fluent Teochew speakers, will be the
+first reviewers. They're doing the owner a favour, so everything here is
+short, warm, and done for them where possible.
+
+The steps follow the review screen the CLO is specifying: one word at a time,
+three big buttons **Correct / Not quite / Don't know**, and a way to record
+the right version. **Send the invitation only once the CTO has built that
+screen** (see "Until the screen is ready" below).
+
+### WhatsApp invitation
+
+Send as two messages: Chinese first, then English. A voice note in Teochew
+saying the same thing, in the owner's own words, works even better.
+
+**中文**
+
+> 爸／叔叔／阿姨：
+>
+> 我在做一个学方言的网站，叫 tiagongSG。里面有很多潮州话的词语，可是很多是电脑写的，
+> 不一定对。
+>
+> 想请你帮我听一听、看一看：每个词只要按 **"对"**、**"不太对"** 或 **"不知道"**。
+> 不对的话，就按麦克风，用潮州话说一次正确的说法。
+>
+> 每天几分钟就好，什么时候做都可以。你说的潮州话会留下来，给孙子孙女和以后的人学。
+>
+> 我等下打电话教你，五分钟就会了。谢谢！
+
+**English**
+
+> Pa / Uncle / Auntie,
+>
+> I'm building a website for learning dialects, called tiagongSG. It has lots
+> of Teochew words, but many were written by a computer and may be wrong.
+>
+> Could you help me check them? For each word, just tap **Correct**, **Not
+> quite** or **Don't know**. If it's wrong, tap the microphone and say it the
+> right way in Teochew.
+>
+> A few minutes a day, whenever you like. Your Teochew will be kept for the
+> grandchildren and everyone who comes after.
+>
+> I'll call you to show you. It takes five minutes. Thank you!
+
+(Adjust the greeting to how the owner addresses each person. A Teochew
+phrase at the top is a nice touch; ask the CLO for the written form.)
+
+### How to start: 3 steps
+
+Send this as a third message, or read it out on the call.
+
+**中文**
+
+> 1. 按我发给你的链接，再按 **"用 Google 登录"**。
+> 2. 按 **"潮州话"**，写一句关于你自己的话（例如"潮州话是我的母语"），再按 **"Apply to Become a Custodian"**（申请）。我会马上帮你开通。
+> 3. 以后每次按同一个链接，就会看到词语。听一听、看一看，按 **"对"**、**"不太对"** 或 **"不知道"**。不太对的话，按麦克风，说正确的说法。
+
+**English**
+
+> 1. Tap the link I sent you, then tap **Sign in with Google**.
+> 2. Tap **Teochew**, write one line about yourself (e.g. "Teochew is my
+>    mother tongue"), and tap **Apply to Become a Custodian**. I'll switch
+   you on straight away.
+> 3. From then on, open the same link to see the words. Listen and read, then
+>    tap **Correct**, **Not quite** or **Don't know**. If it's not quite
+>    right, tap the microphone and say it the right way.
+
+For the owner: the link is the review page (tiagongsg.com/custodian). Step 2
+is today's custodian application on the Contribute page; approve it in
+`/admin` while you're still on the phone. If the button labels in the
+finished screen differ, update these steps to match.
+
+### The phone call (about 5 minutes)
+
+Best done on a video call, or in person with their phone in their hand. Let
+them tap; don't take the phone.
+
+1. **Why** (one sentence): "The computer wrote these Teochew words, and only
+   you can tell if they're right. 电脑写的潮州话，只有你知道对不对。"
+2. **Sign in together:** "Tap the link… now the Google button… choose your
+   Gmail." If they don't have a Google account, stop here and set one up
+   another day; don't rush it.
+3. **Apply:** "Tap 潮州话, write one line, tap Apply." Approve it in
+   `/admin` while you talk, then: "Close it and open the link again."
+4. **Do one word together:** "Read the word. Does it sound right? If yes, tap
+   对 Correct. If it's a little wrong, tap 不太对 Not quite, then the
+   microphone, and say it your way. If you've never heard it, tap 不知道 Don't
+   know. That's fine, it's useful too."
+5. **Reassure:** "You can't break anything. 'Don't know' is a good answer.
+   Ten words a day is plenty. Stop whenever you're tired."
+6. **Recording consent:** "When you record, your voice goes on the website so
+   learners can hear it, with your name or a nickname. Is that OK? You can
+   ask me to take any of it down." Only switch on recording if they say yes;
+   if not, they can still tap the buttons.
+7. **Name:** "How should the website thank you? Your name, or something like
+   'Teochew Ah Gong'?" Set it as the first and last name on their
+   **Profile**: the site credits recordings with that name.
+8. **Close:** "I'll message you in a few days to see how it's going."
+
+Follow-up: after 3 days, a short WhatsApp ("You checked 12 words! 多谢").
+Fix any problems they hit and pass them to the GM.
+
+### How they'll be credited
+
+- The **Custodian** badge (lantern pin) on their profile, from the day the
+  owner approves them.
+- **Their name (or chosen nickname) on every recording** they make, already
+  how the site works.
+- **"Checked by [name]" on every word they review**, once the CTO builds the
+  CLO's checking labels (the CLO proposes "Checked by 1 speaker" after one
+  check and "Verified by native speakers" after two).
+- **Founding custodians**: with their permission, named first on a thank-you
+  list on the About page (request the page through the GM).
+- Something they can hold: a printed thank-you card or certificate from the
+  owner at the next family gathering, with the number of words they checked.
+
+### Until the screen is ready
+
+Don't send the invitation yet. If the family is keen to start now:
+
+- They can sign in, apply (steps 1–2) and the owner approves them, so the
+  badge shows.
+- They can record words already: open a word in the **Dictionary** and tap
+  **Add a pronunciation**. This works today.
+- Avoid asking them to use the current review queue: it only holds new words
+  and reports from members, and there are almost none yet.
+
+### Note for the CLO
+
+Several relatives from one family may check the same words. The CLO's rule
+for "Verified" is two different custodians; decide whether two relatives
+count as two independent checks, or whether one non-family speaker is
+needed for "Verified".
 
 ---
 
