@@ -4,8 +4,8 @@ Updated by the GM; each role ticks off its own items. Now = this fortnight,
 Next = this quarter, Later = when the numbers justify it.
 
 ## Now
-- [ ] **CLO → CTO** Family-friendly review screen for built-in entries (older speakers on phones): hear/see a word, answer "Correct / Not quite / Don't know", say or record the right version; two checks = verified. Priority: the owner's relatives are the first Teochew reviewers.
-- [ ] **Community** Invite-and-onboard flow for family reviewers (simple steps, Chinese + English, a phone call script).
+- [ ] **CLO → CTO** Easy review screen for built-in entries, for all members (designed so older speakers can use it on phones): hear/see a word, answer "Correct / Not quite / Don't know", say or record the right version; two checks = verified. Normal sign-in.
+- [ ] **Later (once the app is easy to use)** Owner invites relatives and people he knows to review; Community's invitation and how-to are ready for then.
 - [ ] **CTO** App Phase 1: installable app, offline page, streak reminders, message alerts (branch `app-phase1`, GM finishing it; CTO takes over maintenance once merged).
 - [ ] **CLO** Decide the Hokkien romanisation: `Golden_Standard.md` says POJ, but its own examples and the Qwen importer use Tâi-lô spellings (`tsia̍h`). Pick one, then plan the conversion.
 - [ ] **CLO** Fix known errors: 你好 stored as `nei5 hou3` (should be `nei5 hou2`); ~226 Cantonese entries labelled `poj` instead of `jyutping`; Hakka entry "chit4 po3 mi5" looks like Hokkien.

@@ -2,6 +2,7 @@
 
 Newest first. One line per decision: date, decision, who decided, why (short).
 
+- 2026-12-20: CORRECTION to 2026-12-19 "family reviewers": the owner will bring in relatives and people he knows only once the app is fully working and easy to use. No special family-reviewer accounts or invite links; the review screen is built for all members (with older speakers in mind) on normal sign-in. Posts don't wait on relatives' checks. Owner.
 - 2026-12-20: All ages on Google Play is built as "under 13 learn without an account (nothing collected); age question before sign-up; teens (13-17) hidden from adults in People/Sin Seh by default". GM (owner delegated overnight), from the CTO's design; owner to confirm.
 - 2026-12-20: Backups: free nightly encrypted dump via GitHub Actions, not Supabase Pro (US$25/month). Owner adds the DATABASE_URL secret and keeps the key. GM (owner delegated); owner to confirm.
 - 2026-12-20: Error/uptime alerts (Sentry) wait until the project email exists; no accounts opened for the owner. GM.
