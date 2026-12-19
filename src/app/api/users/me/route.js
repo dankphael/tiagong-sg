@@ -6,15 +6,18 @@ import { requireAuth } from '@/lib/auth';
 // is /delete-account). Plain requireAuth, not requireActiveAuth: a
 // deactivated member may still delete their data.
 //
-// What goes:
-// - their published words, corrections, examples and recordings
-//   (word_variants rows of their contributions are deleted explicitly,
-//   because that link is ON DELETE SET NULL and would otherwise leave them
-//   public under their name);
-// - then the users row, which cascades to contributions (+ audio clips),
-//   connections (+ every message in those chats, for both people),
-//   comments, votes, bookmarks, XP history, custodian application and
-//   push subscriptions.
+// What goes. Explicit deletes first, because these tables have no foreign
+// key to users, so the users delete alone would miss them:
+// - audio_clips of their contributions (the recordings themselves: the
+//   audio bytes live in audio_clips.data, nowhere else);
+// - word_variants of their contributions (their published words,
+//   corrections, examples and recordings, which carry contributor_name;
+//   that link is ON DELETE SET NULL and would otherwise leave them public
+//   under their name). Votes on those variants go with them (CASCADE).
+// Then the users row, which cascades to contributions, connections (+ every
+// message in those chats, for both people), messages they sent, comments,
+// votes they cast, bookmarks, XP history, custodian application and push
+// subscriptions.
 // Custodian reviews they made of other people's contributions stay, with
 // the reviewer cleared (migration 20261220000000_reviewer_on_delete.sql).
 export async function DELETE(req) {
@@ -41,11 +44,9 @@ export async function DELETE(req) {
     }
 
     await withTransaction(async (client) => {
-      await client.query(
-        `DELETE FROM word_variants
-          WHERE contribution_id IN (SELECT id FROM contributions WHERE user_id = $1)`,
-        [decoded.userId]
-      );
+      const mine = `SELECT id FROM contributions WHERE user_id = $1`;
+      await client.query(`DELETE FROM audio_clips WHERE contribution_id IN (${mine})`, [decoded.userId]);
+      await client.query(`DELETE FROM word_variants WHERE contribution_id IN (${mine})`, [decoded.userId]);
       await client.query('DELETE FROM users WHERE id = $1', [decoded.userId]);
     });
 
