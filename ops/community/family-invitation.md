@@ -1,4 +1,9 @@
-# WhatsApp invitation for the owner's relatives (final)
+# WhatsApp invitation for the owner's relatives (for later)
+
+> **For later, once the review screen is live.** The owner will invite
+> relatives and people they know only when the app is fully working and easy
+> to use, as **ordinary members** with normal Google sign-in (no special
+> invite links). Nothing here is sent before then.
 
 Owner: Community. For the owner to send to the father and older relatives,
 the first Teochew reviewers. **Send only once the CTO has built the word-check
@@ -6,11 +11,12 @@ screen** in `ops/linguistics/review-screen.md`; the steps below use that
 screen's labels. If the built screen's labels differ, change them here first.
 
 **Before sending, the owner:**
-1. Invites the relative as a Teochew family reviewer in `/admin` and gets
-   their one-tap sign-in link.
+1. Checks the review screen is live and easy enough to use without help.
 2. Replaces `[称呼]` / `[name]` with how the owner addresses them (爸, 阿叔,
-   阿姨…), and `[link]` with their link.
-3. Optionally records a Teochew voice note saying the same thing in their own
+   阿姨…). The link is the ordinary site address, tiagongsg.com.
+3. After they've signed in, turns on word-checking for Teochew for them in
+   `/admin` (however the CTO builds it; today, approving a custodian).
+4. Optionally records a Teochew voice note saying the same thing in their own
    words. For many elders that lands better than text.
 
 Send as **three messages**: the Chinese invitation, the Chinese steps, then
@@ -37,8 +43,9 @@ helper). Arrange a call or visit for the first time.
 
 > 怎么开始：
 >
-> 1️⃣ 按这个链接：[link]
-> 第一次会问能不能用麦克风，按 **"允许"**。
+> 1️⃣ 打开 tiagongsg.com，按 **"登录"**，再选你的 Google（Gmail）账号。
+> 登录以后告诉我，我帮你开通"帮忙看字"。
+> 第一次录音时会问能不能用麦克风，按 **"允许"**。
 >
 > 2️⃣ 回答一个问题：**"可以让其他学习的人听到您的声音吗？"**
 > 可以就按 **"可以"**；不想就按 **"不可以"**（你的录音只给我们核对用，不会公开）。
@@ -62,7 +69,9 @@ helper). Arrange a call or visit for the first time.
 > Your Teochew will be kept for the grandchildren and everyone after them.
 >
 > How to start:
-> 1️⃣ Tap this link: [link]. The first time, tap **Allow** for the microphone.
+> 1️⃣ Open tiagongsg.com, tap **Sign in**, and choose your Google (Gmail)
+> account. Tell me once you're in, and I'll switch on word-checking for you.
+> The first time you record, tap **Allow** for the microphone.
 > 2️⃣ Answer one question: **"Can learners hear your voice?"** Tap **Yes**, or
 > **No** if you'd rather not (then your recordings are only used for
 > checking, never public).
