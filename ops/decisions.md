@@ -2,6 +2,7 @@
 
 Newest first. One line per decision: date, decision, who decided, why (short).
 
+- 2026-12-20: Games (CLO PR #60): a grandparent's voice in the family phrase challenge goes public only if they tap "Also help others learn"; the listening quiz unlocks per dialect at 20 real recordings. The signed-in account holder must be 13+ (under-13s have no account), so the challenge is run on a teen's or parent's account. GM (owner delegated); owner to confirm.
 - 2026-12-20: Custodian status is never automatic. After 30 review answers in a dialect with high agreement, a member is invited to apply; the owner approves each custodian. Why: with few verified words, "agreement" can't yet be measured reliably, and custodians decide what counts as verified. GM (owner delegated); owner to confirm.
 - 2026-12-20: CORRECTION to 2026-12-19 "family reviewers": the owner will bring in relatives and people he knows only once the app is fully working and easy to use. No special family-reviewer accounts or invite links; the review screen is built for all members (with older speakers in mind) on normal sign-in. Posts don't wait on relatives' checks. Owner.
 - 2026-12-20: All ages on Google Play is built as "under 13 learn without an account (nothing collected); age question before sign-up; teens (13-17) hidden from adults in People/Sin Seh by default". GM (owner delegated overnight), from the CTO's design; owner to confirm.
