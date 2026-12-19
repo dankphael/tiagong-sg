@@ -27,7 +27,7 @@
 - [ ] Owner: create the Instagram account, the linked Facebook Page and the TikTok account (decided 19 Dec). Use the bio below; put [project email] in each profile's contact field once that address exists.
 - [ ] Owner: make two Canva templates: square word card (1080×1080) and vertical video cover (1080×1920), in the site's cream, deep red and gold.
 - [x] CLO: sign-off done on 19 Dec (see the rules above). Still open: the Teochew 食飽未 spelling (`[CLO hold]`, week 1) and 新年快乐 (week 4).
-- [ ] Owner (optional): ask a Teochew-speaking family member how they say 食飽未, especially the last syllable 未. The CLO thinks it may be `bhuê7` or `bhoi7`. Tell the CLO the answer, through the GM.
+- [ ] CLO: send a verdict on the Teochew 食飽未 slide (week 1) straight to the CMO: a spelling to use, or drop the slide.
 - [ ] Owner: film the week 2 founder clip this week, while there's time for retakes (script in week 2).
 - [ ] Owner: schedule week 1 on Sun 10 Jan.
 
@@ -55,7 +55,7 @@ Scene: steaming bowl of rice or a kopitiam table. Text slides, one per second or
 1. "How do Singapore grandparents say 'I love you'?"
 2. "Hokkien: 食飽未 tsia̍h-pá-buē" `[CLO ✓ corrected: 7f4e0a23]`
 3. "Cantonese: 食咗飯未 sik6 zo2 faan6 mei6" `[CLO ✓: 08836b1d]`
-4. (Only if the owner's family confirms it; otherwise skip this slide.) "Teochew: 食飽未 ziah8 ba2 …" `[CLO hold: 264754e0]`. Use the confirmed spelling of the last syllable, not the stored `boi6`.
+4. (Only if the CLO gives a spelling; otherwise drop this slide.) "Teochew: 食飽未 …" `[CLO hold: 264754e0]`. Use the CLO's spelling, never the stored `boi6`.
 5. "Teochew? Hakka? Hainanese? How does your family ask? Tell us."
 6. "Have you eaten? tiagongsg.com"
 Caption:
@@ -132,7 +132,7 @@ Dictionary example: **新年收到好多紅包。** *san1 nin4 sau1 dou2 hou2 do
 > (3–12 s) "This is the one sentence I'm learning for reunion dinner:" (read it slowly from the screen) *san1 nin4 sau1 dou2 hou2 do1 hung4 baau1* `[CLO ✓: b98a317a]`
 > (12–20 s) "It means: I got lots of red packets at Chinese New Year. Cantonese speakers, how did I do? Correct me in the comments."
 > (end card) "Learn one sentence for reunion dinner: tiagongsg.com"
-Before filming, ask the CLO, or a Cantonese-speaking relative, to say it for you once. The point is an honest attempt, not a perfect one.
+Before filming, check how it sounds (for example from a Cantonese speaker you know, or a recording the CLO points you to). The point is an honest attempt, not a perfect one.
 Caption:
 > Learning one Cantonese sentence for reunion dinner. Be kind, and correct me 😅 What's yours?
 

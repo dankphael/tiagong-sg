@@ -72,7 +72,7 @@ This video is text on screen only: 15–20 seconds over a bowl of rice or a kopi
 4  Teochew? Hakka? Hainanese? How does your family ask? Tell us.
 5  Have you eaten? tiagongsg.com
 ```
-A Teochew slide is on hold. Add it after slide 3 only if your family confirms the spelling; tell the CLO the spelling first, through the GM. Don't use the stored Teochew, Hakka or Hainanese spellings.
+A Teochew slide is on hold. Add it after slide 3 only if the CLO sends a spelling; otherwise leave it out. Don't use the stored Teochew, Hakka or Hainanese spellings.
 **Caption:**
 ```
 Five dialects, one question. We're sure of two. For the rest, we'd rather ask you than guess: if your family speaks Teochew, Hakka or Hainanese, tell us how they ask. 🍚
@@ -99,5 +99,5 @@ This weekend, ask Ah Ma or Ah Kong "Have you eaten?" in dialect. Learn how at ti
 - [ ] Profiles set up as above. Put the link in each bio.
 - [ ] Monday's card made from the Canva template.
 - [ ] All three posts scheduled: Meta Business Suite for Instagram and Facebook, TikTok's scheduler on the web.
-- [ ] The Teochew slide is in only if your family confirmed the spelling.
+- [ ] The Teochew slide is in only if the CLO approved a spelling.
 - [ ] From Monday, 10 minutes a day for replies.
