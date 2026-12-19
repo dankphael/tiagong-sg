@@ -2,6 +2,10 @@
 
 Newest first. One line per decision: date, decision, who decided, why (short).
 
+- 2026-12-20: All ages on Google Play is built as "under 13 learn without an account (nothing collected); age question before sign-up; teens (13-17) hidden from adults in People/Sin Seh by default". GM (owner delegated overnight), from the CTO's design; owner to confirm.
+- 2026-12-20: Backups: free nightly encrypted dump via GitHub Actions, not Supabase Pro (US$25/month). Owner adds the DATABASE_URL secret and keeps the key. GM (owner delegated); owner to confirm.
+- 2026-12-20: Error/uptime alerts (Sentry) wait until the project email exists; no accounts opened for the owner. GM.
+- 2026-12-20: Team runs on Opus 5.5: medium effort, low for lean roles (CMO for now). Owner.
 - 2026-12-19: Hokkien uses Tâi-lô (already 208 of 319 entries); fix the `poj` labels and `Golden_Standard.md` to match. Search should find words whatever spelling is typed (POJ, Tâi-lô, Singapore-style), with an optional "Singapore spelling" on entries. Owner (CLO PR #32).
 - 2026-12-19: Dictionary fix order approved: relabel the 1,022 wrong spelling-system labels first, then move 155 broken entries (incl. 108 script copies of Hokkien words) to an archive file for redrafting. Problem Hakka/Teochew/Hainanese entries are redrafted with Qwen + custodian review, not hand-fixed. 8-week Qwen batch plan approved. Owner.
 - 2026-12-19: "Verified" = checked by two custodians; "Checked by 1 speaker" shows after the first. Owner.
