@@ -1,6 +1,7 @@
 import { query } from '@/lib/db';
 import jwt from 'jsonwebtoken';
 import { getAvatar } from '@/lib/avatar';
+import { countReferral } from '@/lib/referral';
 
 // Verify the Google ID token against Google's tokeninfo endpoint rather than
 // trusting a local base64 decode — an unverified credential is forgeable by
@@ -71,7 +72,7 @@ function userResponse(row, picture) {
 export async function POST(req) {
   try {
     const body = await req.json();
-    const { credential, profileData } = body;
+    const { credential, profileData, from } = body;
 
     if (!credential) {
       return Response.json({ error: 'Missing Google credential' }, { status: 400 });
@@ -145,6 +146,9 @@ export async function POST(req) {
     );
 
     const row = result.rows[0];
+    // A new account from one of our own links: add one to that link's
+    // sign-up total for today. The label is not stored with the account.
+    await countReferral(from, 'signup');
     const token = signToken(row.id, row.email);
     return Response.json({ token, user: userResponse(row, googleData.picture) }, { status: 201 });
   } catch (error) {
