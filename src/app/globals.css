@@ -851,6 +851,19 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .signboard-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
 .signboard--left .signboard-actions { justify-content: flex-start; }
 
+/* Phones: page banners were close to 300px tall at 375px wide, pushing the
+   page itself below the fold. Same content, tighter spacing and type. */
+@media (max-width: 768px) {
+  .signboard { padding: 16px 16px 14px; }
+  .signboard-eyebrow { font-size: 12px; margin-bottom: 2px; }
+  .signboard-cn { font-size: 24px; letter-spacing: 0.16em; margin-right: -0.16em; }
+  .signboard-title { font-size: 20px; margin-top: 2px; }
+  .signboard-sub { margin-top: 6px; font-size: 14px; line-height: 1.45; }
+  .signboard-actions { margin-top: 10px; }
+  .signboard-actions .btn-on-dark { padding: 9px 16px; font-size: 14px; }
+  .page-signboard { margin-bottom: 20px; }
+}
+
 /* ── Associations banner ── */
 .assoc-banner { position: relative; aspect-ratio: 8 / 3; border-radius: 16px 16px 0 0; overflow: hidden; box-shadow: var(--shadow-md); }
 .assoc-banner img { object-fit: cover; }
@@ -1159,7 +1172,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 
 /* Community: "Top builders this week" when nobody has built yet. */
 .builders-strip--ghost li { min-height: 28px; }
-.builders-strip--ghost .builders-rank { background: transparent; border: 1.5px dashed #D9C39A; color: #B79A6E; }
+.builders-strip--ghost .builders-rank { background: transparent; border: 1.5px dashed #D9C39A; color: #6E5B46; }
 .builders-ghost-name { font-size: 14px; font-style: italic; color: var(--color-text-faint); }
 .builders-ghost-bar { flex: 1; max-width: 140px; height: 10px; border-radius: 5px; background: #EFE6D6; }
 .builders-strip--ghost li:nth-child(3) .builders-ghost-bar { max-width: 100px; }

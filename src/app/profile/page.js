@@ -63,7 +63,7 @@ export default function ProfilePage() {
                   <input id="profile-username" className="input" type="text" value={profileForm.username} onChange={e => setProfileForm(f => ({ ...f, username: e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 30) }))} placeholder="pick a username"
                     style={{ paddingLeft: 28 }} />
                 </div>
-                <div style={{ fontSize: 13, color: "#B8A898", marginTop: 4 }}>Lowercase letters, numbers and underscores. 3–30 characters.</div>
+                <div style={{ fontSize: 13, color: "#6E5B46", marginTop: 4 }}>Lowercase letters, numbers and underscores. 3–30 characters.</div>
               </div>
 
               {[["Age", "number", "profile-age", profileForm.age, v => setProfileForm(f => ({ ...f, age: v }))],
@@ -183,7 +183,7 @@ export default function ProfilePage() {
                         </div>
                         <div style={{ flex: 1 }}>
                           <div style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", marginBottom: 2 }}>{currentUser.firstName} {currentUser.lastName}</div>
-                          {currentUser.username && <div style={{ fontSize: 13, color: "#B8A898", marginBottom: 2 }}>@{currentUser.username}</div>}
+                          {currentUser.username && <div style={{ fontSize: 13, color: "#6E5B46", marginBottom: 2 }}>@{currentUser.username}</div>}
                           <div style={{ fontSize: 14, color: "#6E5B46", marginBottom: 12 }}>{currentUser.occupation}{currentUser.age ? ` · Age ${currentUser.age}` : ""}</div>
                           <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 16, flexWrap: "wrap" }}>
                             {level && (

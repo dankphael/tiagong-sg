@@ -234,13 +234,17 @@ function DialectPlatformContent() {
 }
 
 function HeroImage() {
-  const common = { alt: "", sizes: "100vw" };
+  // The hero is the first thing on screen, so it loads eagerly (the
+  // default is lazy). The phone image keeps its own srcSet: without it the
+  // <img> fell back to its single 3840px src, which on a phone could take
+  // long enough that the hero showed as an empty dark block.
+  const common = { alt: "", sizes: "100vw", loading: "eager" };
   const { props: { srcSet: desktop } } = getImageProps({ ...common, width: 2400, height: 938, src: "/images/hero-street.webp" });
   const { props: { srcSet: mobile, ...rest } } = getImageProps({ ...common, width: 1080, height: 894, src: "/images/hero-street-mobile.webp", fetchPriority: "high" });
   return (
     <picture className="home-hero-img">
       <source media="(min-width: 769px)" srcSet={desktop} />
-      <img {...rest} alt="" />
+      <img {...rest} srcSet={mobile} alt="" />
     </picture>
   );
 }

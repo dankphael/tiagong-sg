@@ -215,7 +215,7 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
           <div style={{ background: "#1B1511", borderRadius: 14, padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
             <div>
               <div style={{ color: "#F4EDE1", fontSize: 15, fontFamily: "var(--font-serif)" }}>Ready for a challenge?</div>
-              <div style={{ color: "#5E4F3E", fontSize: 13, marginTop: 2 }}>Test yourself with story scenarios</div>
+              <div style={{ color: "var(--color-on-dark-muted)", fontSize: 13, marginTop: 2 }}>Test yourself with story scenarios</div>
             </div>
             <button className="btn-hover" onClick={() => onSwitchMode("situational-quiz")}
               style={{ background: dialect.color, color: "white", border: "none", padding: "10px 22px", borderRadius: 8, fontSize: 14, cursor: "pointer", fontFamily: "inherit", fontWeight: 600, whiteSpace: "nowrap" }}>
