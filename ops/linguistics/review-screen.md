@@ -156,12 +156,15 @@ differently:
   - A member's "Correct" moves the entry up the custodian queue.
   - **Two members answering "Not quite"** send the entry to the fix list
     straight away.
-- **Members become custodians by their answers, without applying.** Proposed
-  rule (owner to confirm): after **30 answers in a dialect**, where **at least
-  80% agree** with the other speakers' answers on the same words, the member is
-  offered custodian status for that dialect. One tap accepts, and an admin can
-  remove it. This is how older members become checkers without any form.
-  Applying as today still works.
+- **Members are invited to become custodians, never made one automatically**
+  (owner decision, 2026-12-20).
+  - After **30 answers in a dialect** that agree with the other speakers' answers
+    on the same words at least 80% of the time, the member sees an invitation:
+    "您很懂潮州话！想帮忙把关吗？ / You know Teochew well! Would you like to become a
+    word checker?"
+  - Tapping it opens the custodian application, already filled in with their
+    dialect and their answer record.
+  - **The owner approves each custodian**, as today.
 
 Speakers can judge the word and the sound, but not the spelling. So a
 custodian's check is counted by what it covered:
