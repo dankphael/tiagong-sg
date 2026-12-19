@@ -23,7 +23,7 @@
 | Parents (35–59) | WhatsApp, Facebook, Instagram | Facebook Page and Instagram feed: "learn with your kids" posts, Chinese New Year family content |
 | Students and young adults (13–34) | TikTok, Instagram Reels, YouTube Shorts | Short vertical videos: one word, a family moment, a challenge to use it with Ah Ma |
 
-## Recommendation: open three, add two later
+## Recommendation: open three, add two later (approved by the owner 19 Dec)
 
 **Month 1 (open now):**
 1. **Instagram** account and a linked **Facebook Page**, managed together in Meta Business Suite (free; posts and schedules to both at once). Reaches parents and young adults on Instagram, and the 50+ on Facebook.
@@ -45,7 +45,7 @@ One idea a week, made once, cut three ways:
 | **15–30 s vertical video**: the word said aloud, a short family scene or a phone-screen demo of a game | Phone + CapCut or Canva | TikTok, Reels, (month 2) YouTube Shorts |
 | **Caption** in English with Chinese characters; link in bio to tiagongsg.com | This calendar | All |
 
-Voices and faces: the owner's own, or a family member's with written consent (ask Community for the consent form). Never use a stranger's recording from the site without permission.
+Voices and faces: the owner's own (approved; he appears in the videos, see [how-to-record-your-clip.md](how-to-record-your-clip.md)), or a family member's with written consent (ask Community for the consent form). Never use a stranger's recording from the site without permission.
 
 ## Posting rhythm for one person
 
@@ -65,11 +65,11 @@ Evenings and Saturday mornings are when families are together; adjust after four
 
 - **Main number:** new sign-ups per week (GM, from the database), compared with the four weeks before we started.
 - **Per post:** saves and shares (shares = forwarded to family; these matter more than likes).
-- **Which channel works:** needs the referral count below (an owner decision). Until then, the link in bio is the only link and we can't tell channels apart.
+- **Which channel works:** the referral count below (approved; the CTO is building it). Until it's live, the link in bio is the only link and we can't tell channels apart.
 
-## Proposal: a private referral count (`?from=`)
+## Private referral count (`?from=`)
 
-**For the owner to decide; the CTO would build it.** It costs nothing.
+**Approved by the owner 19 Dec; the CTO builds it.** It costs nothing.
 
 **The idea.** Every link we post carries a short label, e.g. `tiagongsg.com/?from=ig`. Our own site counts how many visits and sign-ups arrived with each label, as daily totals. That tells us whether TikTok, Instagram, Facebook, WhatsApp or a poster brings people in, so the owner's 2½ hours a week go where they work.
 

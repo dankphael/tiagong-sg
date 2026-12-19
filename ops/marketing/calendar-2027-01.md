@@ -5,20 +5,24 @@
 
 **Dates checked:** Chinese New Year falls on **Saturday 6 February 2027** (2nd day Sun 7 Feb, Mon 8 Feb a public holiday in lieu), per [MOM's 2027 public holidays](https://mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027). Reunion dinner is the eve, **Friday 5 February**.
 
+**Owner decisions (19 Dec, `../decisions.md`):** open Instagram, a linked Facebook Page and TikTok now, and YouTube Shorts and a WhatsApp Channel in month 2. The plan takes about 2½ hours a week. The owner tells the founder story and appears in the videos with his own face and voice. Each video he records has a script below; how to film it is in [how-to-record-your-clip.md](how-to-record-your-clip.md).
+
 **Channels:** Instagram + Facebook Page (one post via Meta Business Suite), TikTok; Reels get the TikTok video. Times as in [channels.md](channels.md): Mon 8 pm card, Wed 8 pm video, Sat 10 am challenge/moment. Brand rules: [brand-voice.md](brand-voice.md).
 
 ## Rules for this calendar
 
 - Every dialect phrase is copied from `public/dictionary.json` exactly as stored (entry id given) and marked **`[CLO check]`**. Nothing marked is posted until the CLO signs it off; if the CLO changes a spelling, change it everywhere in this file.
 - All these entries are AI drafts. Each word post says so and asks speakers for their version. That invitation is the call to action.
-- Faces and voices: the owner's own, or a family member's with written consent (Community has the form). No member recordings without permission.
+- Faces and voices: the owner's own (approved). Anyone else on camera, family included, needs written consent first (Community has the form). Children appear only with a parent's written consent, and never with their name, school or uniform shown. No member recordings without permission.
+- The owner says a dialect word on camera only if the CLO has signed it off. In a dialect he doesn't speak, he says it as a learner ("correct me in the comments"), never as the teacher.
 - Link: tiagongsg.com (link in bio on Instagram and TikTok).
 
 ## Week 0: 4–10 Jan (set-up, nothing posted)
 
-- [ ] Owner: decide which accounts to open (see the end of this file); create them; bio below.
+- [ ] Owner: create the Instagram account, the linked Facebook Page and the TikTok account (decided 19 Dec). Use the bio below; put [project email] in each profile's contact field once that address exists.
 - [ ] Owner: make two Canva templates: square word card (1080×1080) and vertical video cover (1080×1920), in the site's cream, deep red and gold.
 - [ ] CLO: sign off every `[CLO check]` below by **Fri 8 Jan**, or tell us which to swap.
+- [ ] Owner: film the week 2 founder clip this week, while there's time for retakes (script in week 2).
 - [ ] Owner: schedule week 1 on Sun 10 Jan.
 
 **Bio (all platforms, 150 characters max):**
@@ -40,7 +44,7 @@ Caption:
 > Our dictionary started as AI drafts. Is this how your family says it? Tell us in the comments or add your version on the site.
 > #Hokkien #SingaporeDialects #tiagongSG
 
-**Wed 13 Jan · video (15–20 s, text on screen, no voice needed)**
+**Wed 13 Jan · video (15–20 s, text on screen; the only video without the owner on camera, so the first week stays light)**
 Scene: steaming bowl of rice or a kopitiam table. Text slides, one per second or two:
 1. "How do Singapore grandparents say 'I love you'?"
 2. "Hokkien: 食飽未 chiah-pá-buē" `[CLO check: 7f4e0a23]`
@@ -74,26 +78,33 @@ Caption:
 > The first words many of us learned in dialect.
 > In Teochew: 阿嬤 a1 ma2 (grandmother) and 阿公 a1 kong1 (grandfather).
 > Mum's side or Dad's side? Many families use different words. Tell us what you call yours.
+> tiagongSG started in a Teochew-speaking household. More on Wednesday.
 > #Teochew #SingaporeDialects #tiagongSG
-Optional (owner decides): add one line from the About page founder note, e.g. *"tiagongSG started in a Teochew-speaking household."*
+Make it a carousel (Instagram/Facebook; on TikTok use a photo post). Slide 2 is "Grandma in three dialects":
+- Hokkien: 阿嬤 a-má `[CLO check: 33d06689]`
+- Teochew: 阿嬤 a1 ma2 `[CLO check: de7945f4]`
+- Cantonese: 阿嫲 aa3 maa4 `[CLO check: 7d4e1811]`
+- Hakka? Hainanese? Tell us in the comments.
 
-**Wed 20 Jan · video: "Ah Ma in three dialects"**
-Text slides:
-1. "Grandma, in Singapore's dialects"
-2. "Hokkien: 阿嬤 a-má" `[CLO check: 33d06689]`
-3. "Teochew: 阿嬤 a1 ma2" `[CLO check: de7945f4]`
-4. "Cantonese: 阿嫲 aa3 maa4" `[CLO check: 7d4e1811]`
-5. "Hakka? Hainanese? Tell us in the comments."
-6. "tiagongsg.com"
+Note: there's no Hakka grandmother entry yet, and the Hainanese one (`a34dd7af`, "Grandmother / mother") needs the CLO to look at it first. The question on the last slide is on purpose.
+
+**Wed 20 Jan · founder clip: "Why I built tiagongSG" (30–40 s, owner to camera)**
+Film at home or at a kopitiam table, in daylight. Ideally hold an old family photo of your grandparents, with consent from living family members in it. Speak naturally; this is a guide, not a script to read word for word:
+> (0–3 s, the hook) "I spent much of my childhood in my grandparents' home, where everyone spoke Teochew."
+> (3–15 s) "I miss those days. And I don't want those words to go quiet." (Add one true detail of your own here: a dish, a phrase, a sound you remember.)
+> (15–25 s) "So I'm building tiagongSG: a free place to learn Hokkien, Teochew, Cantonese, Hakka and Hainanese, and to record the people who still speak them."
+> (25–35 s) "In Teochew, grandma is 阿嬤, a1 ma2." `[CLO check: de7945f4]` (say it slowly, twice) "What do you call yours? Tell me below."
+> (end card, text only) "tiagongsg.com · free, no ads"
+On-screen captions: type them yourself. Auto-captions will garble the dialect word, so write it as 阿嬤 a1 ma2.
 Caption:
-> Same grandma, three ways to say it. What does your family call her?
-Note: Hakka has no grandmother entry yet, and the Hainanese one (`a34dd7af`, "Grandmother / mother") needs the CLO's look first. The ask in slide 5 is deliberate.
+> Why I'm building tiagongSG. What did your grandparents call you, and what did you call them? 👇
+The lines follow the founder note on the About page. Before filming, the owner changes anything that isn't exactly his story; nothing here should be said just because it's in the script.
 
 **Sat 23 Jan · for parents**
 Caption:
 > Ten minutes after dinner. Ten questions. Learn alongside your kids.
 > tiagongsg.com has a free Daily Challenge in each dialect, plus flashcards, story quizzes and a speed round. Keep a streak together until Chinese New Year, then try your words on Ah Ma at reunion dinner.
-Visual: phone screen recording of the Daily Challenge (owner records on own phone, own account).
+Visual: phone screen recording of the Daily Challenge, on the owner's own phone and account. Optional 5-second voice-over from the owner at the start: "This is what I do after dinner. Ten questions, then I'm done."
 
 ---
 
@@ -111,12 +122,19 @@ Caption:
 
 **Wed 27 Jan · video: one sentence for reunion dinner**
 Dictionary example: *san1 nin4 sau1 dou2 hou2 do1 hung4 baau1* · *I got lots of red packets at Chinese New Year.* `[CLO check: b98a317a; the CLO to supply the characters, as the entry stores only romanisation]`
-Scene: hands holding red packets (no faces). Text: the sentence in romanisation, then English, then "Say it at reunion dinner. tiagongsg.com".
+**Owner to camera, as a learner (20–30 s).** Hold a few red packets. Text on screen shows the romanisation, then the English.
+> (0–3 s) "I don't speak Cantonese. Yet."
+> (3–12 s) "This is the one sentence I'm learning for reunion dinner:" (read it slowly from the screen) *san1 nin4 sau1 dou2 hou2 do1 hung4 baau1* `[CLO check: b98a317a]`
+> (12–20 s) "It means: I got lots of red packets at Chinese New Year. Cantonese speakers, how did I do? Correct me in the comments."
+> (end card) "Learn one sentence for reunion dinner: tiagongsg.com"
+Before filming, ask the CLO, or a Cantonese-speaking relative, to say it for you once. The point is an honest attempt, not a perfect one.
 Caption:
-> One sentence, ready for Chinese New Year. Practise it this week.
+> Learning one Cantonese sentence for reunion dinner. Be kind, and correct me 😅 What's yours?
 
 **Sat 30 Jan · keep your streak to New Year (installable app, live since 19 Dec)**
-Visual: phone screen recording of the "Add tiagongSG to your home screen" card on tiagongsg.com, then the icon on the home screen, then Profile → Notifications → "Streak reminders".
+Visual: phone screen recording of the "Add tiagongSG to your home screen" card on tiagongsg.com, then the icon on the home screen, then Profile → Notifications → "Streak reminders". Owner voice-over (about 15 s):
+> "One week to Chinese New Year. Here's how I keep my streak: add tiagongSG to your home screen, right from the browser, then switch on streak reminders. One nudge in the evening, only if I haven't practised yet."
+
 Caption:
 > One week to Chinese New Year. Keep your streak going till reunion dinner.
 > Put tiagongSG on your phone's home screen, straight from the browser: open tiagongsg.com and tap "Add to home screen" (on iPhone: Share, then "Add to Home Screen").
@@ -136,8 +154,12 @@ Caption:
 > Our dictionary doesn't have the full greeting yet, in any dialect. How does your family say it? Add it on tiagongsg.com and a speaker will check it.
 > #ChineseNewYear #Cantonese #tiagongSG
 
-**Wed 3 Feb · video: reunion dinner cheat sheet (students)**
-Text slides, recapping the month:
+**Wed 3 Feb · video: reunion dinner cheat sheet (owner to camera, 25–35 s)**
+The owner speaks to camera; the words appear as text slides beside him. He says the English for each and says aloud only the Teochew word (his family's dialect). The others stay on screen for viewers to try.
+> (0–3 s) "Reunion dinner is in two days. Here's your dialect cheat sheet."
+> (one line per slide) "Have you eaten? … Grandma (阿嬤, a1 ma2) … Red packet … Congratulations."
+> (end) "Pick one. Say it to your grandparents on Friday. Then tell me how it went."
+Slides:
 1. "Reunion dinner in 2 days. Your dialect cheat sheet:"
 2. "Have you eaten? 食飽未 chiah-pá-buē (Hokkien)" `[CLO check: 7f4e0a23]`
 3. "Grandma: 阿嬤 a1 ma2 (Teochew)" `[CLO check: de7945f4]`
@@ -151,7 +173,7 @@ Caption:
 > Tonight's the night. One word, one grandparent. 🧧
 
 **Sat 6 Feb · Chinese New Year day**
-Card: festive version of the template, no dialect phrase.
+Card: festive version of the template, no dialect phrase. Optional 10-second owner clip for TikTok and Reels: "Happy New Year from tiagongSG. Thank you for every word you added this month. What did your family say at dinner last night?"
 Caption:
 > 新年快乐 from tiagongSG. `[CLO check: Chinese]`
 > Thank you to everyone who added a word or a recording this month. Tell us: what's one word your family said at dinner last night that we should add?
@@ -166,6 +188,8 @@ Consent line for the caption: *"Ask them first, and only record if they're happy
 ---
 
 ## After week 4 (for the GM)
+
+- Scripts and filming tips: [how-to-record-your-clip.md](how-to-record-your-clip.md). Videos the owner records: 20 Jan (founder), 27 Jan (learner), 30 Jan (voice-over), 3 Feb (cheat sheet), and 6 Feb (optional).
 
 - Compare sign-ups for 11 Jan – 7 Feb with 14 Dec – 10 Jan.
 - List the words members suggested in comments; send them to the CLO as next batch topics.
