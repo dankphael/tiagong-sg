@@ -15,6 +15,10 @@ under 18.
 Rules that go with it (same as `child-safety.md` and the CMO's calendar):
 - **Children under 18** appear only with a **parent's written consent**, and
   **never with their name, school or school uniform** shown or said.
+- **On the website, no recordings of children under 13** (they have no
+  accounts and we keep nothing about them; `child-safety.md`). At a "Record
+  our elders" afternoon, grandchildren can hold the phone, but only voices of
+  people 13 and over go on the site.
 - No recording or filming of anyone who hasn't agreed, including people in
   the background. Members' recordings on the site are never reused in social
   posts without asking the member first.
