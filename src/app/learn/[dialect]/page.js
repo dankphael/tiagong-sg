@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useApp } from "@/components/AppProvider";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
+import { resolveLearnMode } from "@/lib/learnModes";
 import { ContributeCallout } from "@/components/ui";
 import DialectSwitcher from "@/components/DialectSwitcher";
 import Flashcards from "@/components/games/Flashcards";
@@ -28,7 +29,6 @@ const MODES = [
   { mode: "review", art: "game-review", label: "Review", desc: "Cards you don't know yet" },
 ];
 
-const VALID_MODES = MODES.map(m => m.mode);
 
 function LearnDialectContent() {
   const params = useParams();
@@ -75,8 +75,10 @@ function LearnDialectContent() {
   }
 
   useEffect(() => {
-    const mode = searchParams.get('mode');
-    if (mode && VALID_MODES.includes(mode)) {
+    // Accepts the names used in links too: ?mode=story-quiz opens the
+    // Story Quiz (its id is "situational-quiz"), not the Flashcards default.
+    const mode = resolveLearnMode(searchParams.get('mode'));
+    if (mode && MODES.some(m => m.mode === mode)) {
       setLessonMode(mode);
       setAutoStartMode(mode);
     }
