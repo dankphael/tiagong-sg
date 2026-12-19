@@ -30,3 +30,6 @@ activities that actually help people speak with their families.
 - 1,377 entries as of 2026-12-13, all `source: ai_generated`.
 - Romanisation systems in data: Hokkien Tâi-lô (diacritics), Cantonese Jyutping, Teochew Peng'im, Hakka and Hainanese pinyin with tone numbers.
 - Regenerate Qwen prompts after every import: `python3 scripts/qwen_prompts.py`.
+- Run `python3 scripts/audit_dictionary.py` before and after every import or fix (read-only; `--list <check>` shows entries with ids).
+- 2026-12-19 first pass, in `ops/linguistics/`: Hokkien system recommendation (`hokkien-romanisation.md`), audit (`audit-2026-12.md`: 440 entries with content problems, 1,022 wrong labels), vetting workflow (`vetting.md`), 8-week batch plan (`batch-plan-8-weeks.md`). All await owner decisions.
+- No route or table lets a custodian verify a built-in entry yet; `verified_by` is never written. The word page reads only `pronunciations[0].romanization` (146 entries use `romanized` and show no pronunciation).
