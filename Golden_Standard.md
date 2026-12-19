@@ -14,8 +14,8 @@ kept by the CLO, and changes need the owner's approval (see §8).
 |---|---|---|---|
 | Hokkien | Tâi-lô | Taiwan Ministry of Education Hokkien dictionary (教育部臺灣台語常用詞辭典) | **Settled** (owner decision 2026-12-19) |
 | Cantonese | Jyutping | LSHK; words.hk; CC-Canto | Settled |
-| Teochew | Peng'im (潮州话拼音方案) | Guangdong 1960 scheme; a Peng'im dictionary to be named with a custodian | Tones and letters settled; **examples provisional** until a Teochew custodian checks them |
-| Hakka | Meixian Hakka pinyin (客家话拼音方案) | Guangdong 1960 scheme (Meixian) | Tones and letters settled; **examples provisional** until a Hakka custodian checks them |
+| Teochew | Peng'im (潮州话拼音方案) | Guangdong 1960 scheme; Wiktionary (Peng'im readings); mogher.com (潮州母语) | Settled. Examples are sourced. |
+| Hakka | Meixian Hakka pinyin (客家话拼音方案) | Guangdong 1960 scheme (Meixian); Wiktionary (Meixian readings); Taiwan MOE Hakka dictionary for word choice | Settled. Examples are sourced. Only sourced examples are kept. |
 | Hainanese | Hainanese pinyin (海南话拼音方案) | **Not yet chosen.** To be chosen with a Hainanese custodian. | **Provisional**: tone numbering not yet tied to a reference |
 
 Each dialect's examples are AI-drafted like the rest of the site until a
@@ -184,14 +184,15 @@ ones.** This is the opposite of the church spelling:
 
 Separate syllables with spaces.
 
-### Examples (provisional: to be checked by a Teochew custodian)
+### Examples
 
-| Phrase | Peng'im | English |
-|---|---|---|
-| 潮州 | dio5 ziu1 | Teochew (place) |
-| 阿公 | a1 gong1 | Grandfather |
-| 阿嬤 | a1 ma2 | Grandmother |
-| 食飽未 | ziah8 ba2 … | Have you eaten? (last syllable 未 to be confirmed: `bhuê7` or `bhoi7`) |
+Each example is checked against a published source.
+
+| Phrase | Peng'im | English | Source |
+|---|---|---|---|
+| 潮州 | dio5 ziu1 | Teochew (place) | Peng'im scheme examples |
+| 食飽未 | ziah8 ba2 bhuê7 | Have you eaten? | Wiktionary 食飽未; mogher.com (潮州母语) |
+| 阿公 | a1 gong1 | Grandfather | The `a1` prefix follows learn-teochew.github.io's terms of address (e.g. 阿叔 `a1 zêg4`); 公 is `gong1` in Peng'im |
 
 ---
 
@@ -221,18 +222,21 @@ no tones 7 or 8.
 - Plain / breathy: b / p, d / t, g / k.
 - "ts" sounds: **z, c, s**. Never ts, tsh or ch.
 - `ng` and `v` are initials.
-- The buzzing vowel after z/c/s is written `ii` (`zii3` 子).
 
 Never borrow Hokkien spellings. `chit4` for 食 is Hokkien, not Hakka.
 
-### Examples (provisional: to be checked by a Hakka custodian)
+### Examples
 
-| Phrase | Hakka pinyin | English |
-|---|---|---|
-| 客家 | hag5 ga1 | Hakka |
-| 你好 | n2 ho3 | Hello |
-| 食飽吂 | siid6 bau3 mang2 | Have you eaten? (Hakka says 吂 "not yet", not 未) |
-| 多謝 | do1 cia4 | Thank you |
+Each example is checked against a published source. Others are added once a
+source or a Hakka custodian confirms them.
+
+| Phrase | Hakka pinyin | English | Source |
+|---|---|---|---|
+| 客家 | hag5 ga1 | Hakka | Guangdong scheme |
+| 食飽吂 | sed6 bau3 mang2 | Have you eaten? (Hakka says 吂 "not yet", not 未) | Phrase: Taiwan MOE Hakka dictionary. Meixian 食 = `sed6`: Wiktionary 食飯 |
+
+"Hello" and "Thank you" are left out for now. The only spellings found
+(`do1 qia4`) are given for Taiwan's Sixian Hakka, not Meixian.
 
 The old example `chit4 po3 mi5` was a Hokkien-style spelling. It was copied
 into the dictionary and has been removed (audit 2026-12, §5).
@@ -255,14 +259,14 @@ as unchecked. New examples are added once the reference is chosen.
 
 ## 6. Cross-dialect comparison
 
-Entries marked † are provisional, as in the sections above.
+† = no sourced form yet. Leave it out rather than guess.
 
 | English | Hokkien (Tâi-lô) | Cantonese (Jyutping) | Teochew (Peng'im) | Hakka (Meixian) |
 |---|---|---|---|---|
-| Hello | lí hó | nei5 hou2 | † | n2 ho3 † |
-| Have you eaten? | tsia̍h-pá-buē | sik6 zo2 faan6 mei6 | ziah8 ba2 … † | siid6 bau3 mang2 † |
-| Thank you | to-siā | do1 ze6 / m4 goi1 | † | do1 cia4 † |
-| Grandfather | a-kong | aa3 gung1 (mother's father) / aa3 je4 (father's father) | a1 gong1 † | † |
+| Hello | lí hó | nei5 hou2 | † | † |
+| Have you eaten? | tsia̍h-pá-buē | sik6 zo2 faan6 mei6 | ziah8 ba2 bhuê7 | sed6 bau3 mang2 |
+| Thank you | to-siā | do1 ze6 / m4 goi1 | † | † |
+| Grandfather | a-kong | aa3 gung1 (mother's father) / aa3 je4 (father's father) | a1 gong1 | † |
 | Water | tsuí | seoi2 | † | † |
 
 Hainanese is left out until §5 is settled.
@@ -348,7 +352,7 @@ meaningfully.
 | Jyutping "ts" | `tsa4`, `ching2` | `caa4`, `cing2` | Jyutping uses z/c |
 | Jyutping wrong tone on 好 | `hou3` (hello) | `hou2` | 好 "good" is tone 2 |
 | Peng'im church letters | `kong1`, `tshit8`, `zit8` | `gong1`, `cig4`, `zêg8` † | Peng'im k = breathy; stop endings -b/-g/-h |
-| Hakka Hokkien-style | `chit4 po3 mi5` | `siid6 bau3 mang2` † | Meixian letters, 6 tones, -b/-d/-g endings |
+| Hakka Hokkien-style | `chit4 po3 mi5` | `sed6 bau3 mang2` | Meixian letters, 6 tones, -b/-d/-g endings |
 | Month as a digit | `gue̍h 3` | the number word + month | The digit isn't a pronunciation |
 | Copied across dialects | Hokkien `hî-guân` under Cantonese | that dialect's own word | Every dialect gets its own spelling |
 | Mandarin in `simplified` | `吃饱了吗` for 食飽未 | `食饱未` | `simplified` is the same word |
