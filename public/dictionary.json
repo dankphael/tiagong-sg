@@ -10896,8 +10896,8 @@
       "id": "264754e0-03b2-4591-b155-6f20bd488a99",
       "headword": {
         "traditional": "食飽未",
-        "simplified": "吃饱了吗",
-        "romanized": "ziah8 ba2 boi6",
+        "simplified": "食饱未",
+        "romanized": "ziah8 ba2 bhuê7",
         "english_pinyin": null
       },
       "dialect": "teochew",
@@ -10909,7 +10909,7 @@
           "mandarin": "你吃饱了吗",
           "examples": [
             {
-              "text_source_lang": "Lu2 ziah8 ba2 boi6?",
+              "text_source_lang": "Lu2 ziah8 ba2 bhuê7?",
               "text_target_lang": "Have you eaten?",
               "source_dialect": "teochew",
               "context": "greeting",
@@ -10923,8 +10923,8 @@
         {
           "type": "colloquial",
           "romanization_system": "peng'im",
-          "romanization": "ziah8 ba2 boi6",
-          "ipa": "[ziah˥ ba˧˥ boi˧˩]",
+          "romanization": "ziah8 ba2 bhuê7",
+          "ipa": "[tsiaʔ˥ pa˥˧ bue˩]",
           "audio_file": null,
           "tone_marks": null
         }
@@ -10942,8 +10942,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:12.678015",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T01:19:27.958714",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-greetings.csv): 未 is bhuê7 in Peng'im (voiced bh, tone 7), per Wiktionary 食飽未 and mogher.com 潮州母语; boi6 had the wrong initial and tone; simplified field held the Mandarin phrase 吃饱了吗, not the simplified characters"
     },
     {
       "id": "f1c3a0e5-f9d3-4a7c-8114-b2d9e4261a7a",
@@ -15373,9 +15374,9 @@
     {
       "id": "37e73600-3566-40ab-ac53-d9eac5fe8a3e",
       "headword": {
-        "traditional": "食飽未",
-        "simplified": "吃饱了吗",
-        "romanized": "chit4 po3 mi5",
+        "traditional": "食飽吂",
+        "simplified": "食饱吂",
+        "romanized": "sed6 bau3 mang2",
         "english_pinyin": null
       },
       "dialect": "hakka",
@@ -15387,7 +15388,7 @@
           "mandarin": "你吃饱了吗",
           "examples": [
             {
-              "text_source_lang": "Ni5 chit4 po3 mi5?",
+              "text_source_lang": "Sed6 bau3 mang2?",
               "text_target_lang": "Have you eaten?",
               "source_dialect": "hakka",
               "context": "greeting",
@@ -15401,8 +15402,8 @@
         {
           "type": "colloquial",
           "romanization_system": "hakka_pinyin",
-          "romanization": "chit4 po3 mi5",
-          "ipa": "[chit4 po3 mi5]",
+          "romanization": "sed6 bau3 mang2",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -15420,8 +15421,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:12.711749",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T01:19:27.958714",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-greetings.csv): Hakka says 食飽吂 (mang 'not yet'), not 未; Meixian pinyin sed6 bau3 mang2 (食 sed6 per Wiktionary Meixian; phrase per Taiwan MOE Hakka dictionary). Old form chit4 po3 mi5 was Hokkien-style, copied from Golden_Standard.md; Hakka says 食飽吂 (mang 'not yet'), not 未; Meixian pinyin sed6 bau3 mang2 (食 sed6 per Wiktionary Meixian; phrase per Taiwan MOE Hakka dictionary). Old form chit4 po3 mi5 was Hokkien-style, copied from Golden_Standard.md; IPA left empty until a Hakka speaker records it"
     },
     {
       "id": "e040064d-d0f9-4b08-b0de-0d7e9fdd97a8",
@@ -72797,7 +72799,7 @@
   "metadata": {
     "version": "1.0",
     "total_words": 1377,
-    "last_updated": "2026-12-20T01:12:05.753774",
+    "last_updated": "2026-12-20T01:19:27.958714",
     "languages_included": [],
     "created_date": "2026-04-26T04:11:52.321720"
   }
