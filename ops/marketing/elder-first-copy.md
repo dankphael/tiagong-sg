@@ -138,7 +138,7 @@ Shown in place of the empty leaderboards until the first 10 places fill.
 
 | # | Word (entry id) | Why it's debatable | Caption |
 |---|---|---|---|
-| 1 | 阿媽 Grandma (`de7945f4-7f51-4c80-8c0b-9e53557485e8`) | Teochew usually writes 阿媽 (CLO; our entry shows 阿嬤); and mum's mum is often different (外媽) | **What did you call your grandma in Teochew?** Our dictionary has 阿媽, but lots of families had a different word for Mum's mum. Record how *your* family said it 👇 [link] |
+| 1 | 阿媽 Grandma (`de7945f4-7f51-4c80-8c0b-9e53557485e8`) | Teochew usually writes 阿媽 (CLO; our entry shows 阿嬤); and mum's mum is often different (外媽) | **What did you call your grandma in Teochew?** Teochew usually writes it 阿媽, but lots of families had a different word for Mum's mum. Record how *your* family said it 👇 [link] |
 | 2 | 爸爸 Father (`fbcd4019-863b-4e00-8d8d-109f280dc667`) | The draft looks like Mandarin; Teochew is usually 阿爸 (CLO) | **How did you call your father in Teochew?** Our draft says 爸爸, and we're not sure that's how Teochew families talk. Show us 👇 [link] |
 | 3 | 媽媽 Mother (`67191a41-d980-401c-b030-f022c833ee4b`) | The draft looks like Mandarin; Teochew is usually 阿母 (CLO) | **And Mum?** Every Teochew family seems to say it a bit differently. Record yours, in your own voice 👇 [link] |
 | 4 | 昨日 Yesterday (`45e7b18d-30a2-4ee9-a77b-28d41864973e`) | Wiktionary gives three Teochew forms (CLO); replaces 今仔日, whose draft is a Hokkien form | **How do you say "yesterday" in Teochew?** There are at least three ways. Which one did your family use? Record it 👇 [link] |
