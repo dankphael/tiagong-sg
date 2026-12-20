@@ -104,7 +104,7 @@ export default function RecordMode({ onExit }) {
               <Send size={16} aria-hidden /> {sending ? "Sending…" : "Send and next word"}
             </button>
             <button type="button" className="btn-secondary" onClick={skip} disabled={sending}>
-              <SkipForward size={16} aria-hidden /> I don&apos;t know this one
+              <SkipForward size={16} aria-hidden />{" "}I don&apos;t know this one
             </button>
           </div>
           <p className="flow-hint">{queue.length} word{queue.length === 1 ? "" : "s"} in {dialects.find(d => d.id === dialect)?.name} still need a voice.</p>
