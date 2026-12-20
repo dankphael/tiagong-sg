@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { useModalA11y } from "@/lib/useModalA11y";
 import { GUIDELINES_EVENT } from "@/lib/guidelines";
@@ -79,6 +80,13 @@ export default function GuidelinesPrompt() {
           <li style={item}><strong>Record only people who agree</strong>, and never a child under 13. Recordings are public.</li>
           <li style={item}><strong>Something feels wrong?</strong> Use <strong>Report</strong> or <strong>Block</strong>. We read every report, and reports about children first.</li>
         </ul>
+
+        <p style={{ fontSize: 15, color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.5 }}>
+          By tapping <strong>I agree</strong> you accept our{" "}
+          <Link href="/terms" target="_blank" style={{ color: "#A3271F", fontWeight: 600 }}>terms of use</Link>{" "}
+          (what you add stays yours; you let us show it so learners can learn). Our{" "}
+          <Link href="/privacy" target="_blank" style={{ color: "#A3271F", fontWeight: 600 }}>privacy policy</Link> says what we keep.
+        </p>
 
         {error && <div role="alert" style={{ fontSize: 14, color: "#A3271F", marginBottom: 10 }}>{error}</div>}
 
