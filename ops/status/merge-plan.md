@@ -1,24 +1,34 @@
 # Merge plan (rehearsed 21 Dec 2026)
 
-Engineer 2 merged every open PR (except #95, a paused work in progress) into a
-local scratch branch, `test/merge-rehearsal` at `3dc485e`, starting from
-`main`. That branch was not pushed, and nothing went to `main`, to any PR
-branch or to the database.
+Engineer 2 merged every open PR except #95 (paused work in progress) into a
+local scratch branch, `test/merge-rehearsal` at `c562ee9`, starting from
+`main`. Engineer 2 then ran a second, shorter rehearsal of only the
+elder-first group (section 1), at `test/elder-first-min` (`206b28c`). Neither
+branch was pushed. Nothing went to `main`, to any PR branch or to the
+database.
 
-**Result:**
-- All 69 PRs merge.
-- 16 merges conflicted. Every conflict was resolved, and every fix is listed
+**Result of the full rehearsal:**
+- All 73 PRs merge.
+- 18 merges conflicted. Every conflict was resolved, and every fix is listed
   below.
-- `npm run lint` shows 0 errors. There are 33 warnings, against 31 on `main`, all hook-dependency and set-state-in-effect warnings.
+- `npm run lint` shows 0 errors. There are 33 warnings, against 31 on `main`.
+  All are hook-dependency and set-state-in-effect warnings.
 - `npx next build` passes. /privacy, /terms, /delete-account and /check are
   built as static pages.
 - `scripts/test-spelling-search.mjs` and `scripts/test-word-of-day.mjs` pass.
 - A dev-server check returned 200 for 17 pages, including /learn,
   /learn/hokkien, /welcome, /dictionary?q=ah kong, /privacy, /terms,
-  /delete-account, /check and /singlish.
-- `scripts/audit_dictionary.py` on the merged dictionary: 1,219 entries.
+  /delete-account, /check and /singlish. Dictionary cards work with #78, #85,
+  #92 and #105 together: a tap anywhere opens the word, no buttons are
+  nested, and "Close matches", "Often written" and More → Comment all show.
+- `scripts/audit_dictionary.py` on the merged dictionary: 1,210 entries.
   Entries with a problem fall from 440 on `main` to 261. No new kind of
   problem appears.
+
+**Result of the elder-first rehearsal (section 1 only, onto today's `main`):**
+- Every PR merges. The one conflict is a single line in #93: keep both
+  links.
+- Lint shows 0 errors, and the build passes with /privacy and /terms.
 
 ## Why this is urgent
 
@@ -27,13 +37,9 @@ sign-in "I agree" step both link to them.
 
 - **/privacy is one PR, #49.** It merges cleanly on today's `main`, needs no
   database change and can go first.
-- **/terms is #93,** which is stacked on #75 (report and block). Its code
-  reads two new `users` columns from its migration. So #93 needs the database
-  steps below, then #75, then #93.
-- If /terms must be live before the database work is done, Engineer 2 can
-  split out a small PR with only the page: `src/app/terms/page.js`,
-  `src/lib/terms.js`, the Footer link and the sitemap. That needs no database
-  change.
+- **/terms is #93,** which is stacked on #75 (report and block). Each carries
+  a migration that its code reads: **5** for #75 and **7** for #93, in the
+  table below. Nothing else is needed for /terms.
 
 ## Step 0: the owner applies the database migrations
 
@@ -54,7 +60,9 @@ All seven only add things, apart from #54's swap of one foreign key, which
 drops the constraint and re-adds it with `ON DELETE SET NULL`. Each one says
 it is safe to run twice. The code on `main` today doesn't read any of the new
 tables or columns, so **applying all seven in one sitting, before any
-merge, is safe**. That is the simplest route. `db/schema.sql` in the merged
+merge, is safe**. That is the simplest route. The elder-first group needs only
+migrations **5 and 7**. Apply them in that order before #75 and #93. Migration
+7 is written to run after 5. `db/schema.sql` in the merged
 result matches all seven together.
 
 ## The merge order
@@ -69,28 +77,47 @@ When a later PR conflicts on GitHub, the fix goes on that PR's own branch: the
 PR's owner, or Auto-fix, updates the branch from `main`. The fixes below say
 what to keep. They are the same fixes that worked in the rehearsal.
 
-### 1. Documents only (any order, no code)
+### 1. Elder-first, live first
 
-#30, #33, #40, #42, #43, #45, #46, #47, #48, #50, #51, #53, #55, #56, #58,
-#59, #60, #62, #64, #68, #69, #77, #79, #88, #97, #100, #101. All clean.
-
-### 2. Legal pages and Play blockers (CTO). This is the elder-first critical path.
+These are what elder-first needs on the live site first. Merge them in this
+order. Migrations 5 and 7 must be applied before #75 and #93.
 
 | # | Branch | Result | Fix if it conflicts |
 |---|---|---|---|
-| #49 | cto/privacy-page | clean | Fixes the /privacy 404. Can go first, today. |
+| #49 | cto/privacy-page | clean | Fixes the /privacy 404. No database change. |
+| #69 | community-terms | clean | The terms text that /terms uses (documents only) |
+| #99 | eng/home-hero-phone | clean | Home title and main buttons above the phone tab bar |
+| #75 | cto/report-block | clean | Migration 5 first |
+| #93 | cto/terms | conflict, **retarget** (base cto/report-block) | `sitemap.js` and `Footer.js`: #49 added /privacy and #93 adds /terms on the same line. Keep both. Migration 7 first. Fixes the /terms 404. |
+| #98 | cto/consent-note | clean, **retarget** (base cto/terms) | Consent note on /signin and beside every Record button (elder-first 1) |
+
+### 2. Documents only (any order, no code)
+
+#30, #33, #40, #42, #43, #45, #46, #47, #48, #50, #51, #53, #55, #56, #58,
+#59, #60, #62, #64, #68, #77, #79, #88, #97, #100, #101, #103, #104. All
+clean. Elder-first refers to these: #97 (CMO elder-first copy), #100 (family
+recording link design), #101 (first 100 words), #103 (community elder-first
+outreach) and #104 (CLO "How we write dialects", plus 中文 for the consent
+note and the QR sheet).
+
+### 3. The rest of the CTO's account and safety PRs
+
+If #75 is already in, #65 and #75 conflict in the same files, and the same
+fix applies, written below on #75. This order was also rehearsed with these
+PRs before #75, with the same conflicts.
+
+| # | Branch | Result | Fix if it conflicts |
+|---|---|---|---|
 | #31 | cto/soften-copy-claims | clean | |
 | #37 | cto/push-subscriptions-rls | clean | Migration 1 first |
 | #36 | cto/referral-count | clean | Migration 2 first |
 | #66 | cto/session-renewal | conflict | `AppProvider.js`: #36 and #66 each add a helper at the same spot (`readReferralLabel`, `renewSessionDaily`). Keep both. |
 | #44 | cto/romanisation-names | clean | |
-| #54 | cto/delete-account | conflict | `sitemap.js`: keep both the /privacy and /delete-account entries. Migration 3 first. |
+| #54 | cto/delete-account | conflict | `sitemap.js`: keep /privacy, /delete-account and /terms. Migration 3 first. |
 | #65 | cto/age-screen | conflict | Overlaps #36 in `api/auth/google/route.js`, `layout.js` and `AppProvider.js`. Keep both imports and both components. Destructure `{ credential, profileData, from }` once and keep the age check. The sign-in body sends both `from:` and `birth:`. Migration 4 first. |
-| #75 | cto/report-block | conflict | `schema.sql` and `layout.js`: keep both. `api/connections` POST: age checks first, then guidelines and the block check. `api/users/profiles` GET: both filters (`age >= 18 AND not blocked`), params `[userId]`, `paramCount` 2. Migration 5 first. |
-| #93 | cto/terms | conflict, **retarget** (base cto/report-block) | `sitemap.js` and `Footer.js`: keep /privacy, /delete-account and /terms. Migration 7 first. Fixes the /terms 404. |
-| #98 | cto/consent-note | clean, **retarget** (base cto/terms) | Elder-first 1 |
+| #75 (if not yet in) | cto/report-block | conflict with #65 | `schema.sql` and `layout.js`: keep both. `api/connections` POST: age checks first, then guidelines and the block check. `api/users/profiles` GET: both filters (`age >= 18 AND not blocked`), params `[userId]`, `paramCount` 2. |
 
-### 3. Dictionary data (CLO). Elder-first needs these, because the CMO's posts use these words.
+### 4. Dictionary data (CLO). Elder-first needs these, because the CMO's posts use these words.
 
 Until #70 is in, `headword.simplified` can't be trusted, so the site shows
 traditional characters only.
@@ -104,6 +131,7 @@ traditional characters only.
 | #102 | clo/review-readings | clean, **retarget** (base clo/archive-155) | Withdraws 3 more entries (1,219). |
 | #52 | clo/greeting-fixes | conflict | Merge by entry and field. 外嬤 and two 食飽未 entries were changed by both #70 and #52. Keep #52's version, which carries the same simplified fix, and join the notes. |
 | #92 | clo/sg-spelling | conflict, **retarget** (base clo/greeting-fixes) | All 174 clashes were #92 adding `headword.sg_spelling` where #70 and #52 changed other `headword` keys. Merge inside `headword`, keep the later `updated_at` and join the notes. No real clash. |
+| #106 | clo/garbled-33 | conflict, **retarget** (base clo/sg-spelling) | Merge by entry and field. Apply the 92 changes only #106 made. Of its 10 withdrawals, #102 had already withdrawn 囡, so 9 more drop. No real clash. 1,210 entries. |
 | #57, #61, #63 | | clean | |
 
 **How to fix the dictionary.json conflicts:** git's line-by-line merge is
@@ -116,7 +144,7 @@ useless on this file, so do a three-way merge by entry `id` and field:
 The only real decisions were the 5 entries above. Engineer 2 has the script
 used here and can redo any of these on the PR branch.
 
-### 4. Static lesson cards and other CLO work
+### 5. Static lesson cards and other CLO work
 
 | # | Branch | Result |
 |---|---|---|
@@ -127,7 +155,7 @@ used here and can redo any of these on the PR branch.
 | #96 | clo/singlish | clean |
 | #86 | clo/story-quizzes | clean. Story Quiz stays hidden until #76's flag is turned on. |
 
-### 5. Engineer PRs
+### 6. Engineer PRs
 
 | # | Branch | Result | Fix if it conflicts |
 |---|---|---|---|
@@ -141,10 +169,10 @@ used here and can redo any of these on the PR branch.
 | #82 | eng/bold-spacing | clean | |
 | #85 | eng/plainer-labels | conflict | `globals.css`: #76's `.learn-mode-hint` and #85's `.learn-first-step` were added on the same line. Keep both. |
 | #89 | eng/unchecked-label | clean | Needs #84 (it reads `checked: false`) |
-| #99 | eng/home-hero-phone | clean | |
+| #105 | eng/dictionary-card-a11y | conflict | `dictionary/page.js`, 6 blocks. Imports: `Fragment` and `useId`. More list: keep #85's Comment item, as a plain button, since #105 drops `role="menu"`. Results: keep #78's `Fragment` and "Close matches" heading around #105's card, which is no longer a button itself. Word heading: #105's `card-open` button, with #92's "Often written" line under it. Actions: Comments stay in More (#85), so leave out #105's `WordComments` row. The Engineer rebases whichever of #78, #85 and #105 merges later. |
 | #95 | eng/local-fonts | **do not merge** | Paused work in progress |
 
-### 6. Word-check screen and word pages (CTO)
+### 7. Word-check screen and word pages (CTO)
 
 | # | Branch | Result | Fix if it conflicts |
 |---|---|---|---|
@@ -156,22 +184,24 @@ used here and can redo any of these on the PR branch.
 ## What elder-first needs now, and what can wait
 
 **Needed now (in this order):**
-1. #49. /privacy works again. No database change.
-2. Migrations 1–7, then #37, #36, #66, #54, #65 and #75. Then #93 (/terms
-   works again) and #98 (consent note beside Record, elder-first 1).
-3. The documents elder-first refers to: #97 (CMO elder-first copy), #100
-   (family recording link design) and #101 (first 100 words). These are
-   documents only, so they are safe at any time.
-4. The dictionary chain #38 → #39 → #41 → #70 → #102 → #52 → #92. The CMO's
-   debatable-word posts and the elder screens show these words, and #70
-   makes the simplified forms correct.
-5. #99 (home title and buttons above the phone tab bar) and #74 (text
-   contrast to WCAG AA, home picture and slimmer banners on phones). Older eyes need both.
+1. Section 1: #49 (/privacy), #69, #99, migration 5, #75, migration 7, #93
+   (/terms) and #98 (consent note).
+2. The section 2 documents elder-first refers to: #97, #100, #101, #103 and
+   #104. They are safe at any time.
+3. The dictionary chain #38 → #39 → #41 → #70 → #102 → #52 → #92 → #106. The
+   CMO's debatable-word posts and the elder screens show these words, and
+   #70 makes the simplified forms correct.
+4. #74 (text contrast to WCAG AA, home picture and slimmer banners on
+   phones) and #105 (dictionary cards with no nested buttons and 48px tap
+   targets). Older eyes and screen readers need both.
 
 **Can wait:**
+- The rest of the CTO's account and safety PRs (section 3, migrations 1–4).
+  #54 (delete account) is a Play requirement but not an elder-first one.
 - The static-card stack: #67, #72, #84 and #91, then #89, which needs #84.
-- #86 (Story Quiz is hidden), #96, #31 and #44.
-- Dictionary features: #71, #73, #78, #81, #82, #85, #90 and #76.
+- #86 (Story Quiz is hidden) and #96.
+- The other dictionary and learn PRs: #71, #73, #76, #78, #81, #82, #85 and
+  #90.
 - #80, and the word-check screen #83, #87 and #94, which needs migration 6.
 - #46 (nightly backup): it needs about 10 minutes of owner setup, as
   `ops/tech/backups.md` describes. Merging it changes nothing on the site.
