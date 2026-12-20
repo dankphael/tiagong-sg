@@ -7,6 +7,7 @@ import { XP_REWARDS } from "@/data/xpSystem";
 import { buildSpeedQuestions } from "@/lib/gameDecks";
 import { ResultsScreen } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
+import { UncheckedBadge, isUncheckedCard } from "@/components/ui";
 
 export default function SpeedRound({ dialect, dialectId }) {
   const { apiWords, awardXp } = useApp();
@@ -108,6 +109,9 @@ export default function SpeedRound({ dialect, dialectId }) {
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={{ phrase: q.answerPhrase, chinese: q.chinese, meaning: q.english, romanisation: q.romanisation, staticSource: q.staticSource, wordId: q.wordId }} gameMode="speed-round" />
         </div>
+        {isUncheckedCard(q) && (
+          <div style={{ position: "absolute", top: 14, left: 14, zIndex: 2 }}><UncheckedBadge /></div>
+        )}
         <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>What is this in {dialect.name}?</div>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: 32, fontWeight: 700, color: "white" }}>{q.english}</div>
         {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: 20, color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{q.chinese}</div>}

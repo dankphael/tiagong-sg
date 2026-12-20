@@ -37,6 +37,7 @@ export function buildCardsForCategory(apiWords, dialectId, catId) {
         register: dictMatch.register || 'informal',
         fromDictionary: true,
         wordId: dictMatch.id,
+        checked: sc.checked,
       };
     }
     return { ...sc, ipa: '', pos: '', examples: [], frequency: 'common', register: 'informal', fromDictionary: false, staticSource: 'lessons' };
@@ -104,6 +105,7 @@ export function buildSpeedQuestions(apiWords, dialectId) {
       answerPhrase: card.phrase,
       wordId: card.wordId,
       staticSource: card.staticSource,
+      checked: card.checked,
     };
   });
 }
@@ -155,6 +157,7 @@ export function buildDailyQuestions(apiWords, dialectId) {
       correctIndex: options.indexOf(card.phrase),
       wordId: card.wordId,
       staticSource: card.staticSource,
+      checked: card.checked,
     };
   });
 }

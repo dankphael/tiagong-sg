@@ -117,6 +117,19 @@ export function isDraftEntry(word) {
 
 const DRAFT_EXPLAINER = "Drafted with AI and not yet checked by a native speaker, so the meaning, spelling or tones may be off.";
 
+// Static lesson cards the CLO could not verify against a published source
+// carry `checked: false` in src/data/staticData.js. Shown on those cards in
+// Flashcards and Speed Round, styled like the dictionary's "AI draft" label.
+const UNCHECKED_EXPLAINER = "We couldn't check this card against a published source yet, so the spelling, meaning or tones may be off.";
+
+export function isUncheckedCard(card) {
+  return !!card && card.checked === false;
+}
+
+export function UncheckedBadge() {
+  return <span className="draft-badge" title={UNCHECKED_EXPLAINER}>Unchecked</span>;
+}
+
 export function DraftBadge() {
   return <span className="draft-badge" title={DRAFT_EXPLAINER}>AI draft</span>;
 }
