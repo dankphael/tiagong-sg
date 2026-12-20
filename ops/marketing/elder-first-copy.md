@@ -53,6 +53,7 @@ Show it beside every Record button (short version) and on `/signin` and the firs
 **Full (on /signin and the first record screen):**
 > **Before you record**
 > - **What we do with it:** we keep your voice recording so people can hear how the word is really said. A checker listens first. Nothing is shown to anyone until it's approved.
+>   *(True for the family link. Today's signed-in recording is public straight away, so the app uses #98's wording; follow #98.)*
 > - **Your name:** you choose what we show: your name, a nickname, or nothing at all.
 > - **Deleting:** you can delete any of your recordings yourself, any time, from your profile. Or email [project email] and we'll do it for you.
 > - **We never** sell your voice, use it for adverts or share it with other companies.
@@ -64,7 +65,7 @@ Show it beside every Record button (short version) and on `/signin` and the firs
 - **"From your profile":** this needs a working delete button. Until one exists, say "email us and we'll delete it within 7 days".
 - **Family link:** when the family link exists, the member who made it reads this note to or with the older speaker. Add a line to the link screen: "Your grandchild made this link. They can delete these recordings for you."
 
-**中文 (short and full): [CLO 中文].** Please write it plainly enough for a reader in their 70s, and keep 录音 / 删除 / 名字 or 化名 in the text.
+**中文:** done by the CLO in PR #104 (`ops/linguistics/elder-first-zh.md`): the short line, the full note, the interim email line and the family-link line. The same two conditions apply.
 
 ---
 
@@ -100,9 +101,10 @@ Used at clan associations, Active Ageing Centres and community centres. Print on
 └──────────────────────────────────────────────┘
 ```
 
-- **QR:** placeholder. Point it at `tiagongsg.com/?from=poster` for now; switch to the family link or "Record 5 words" link once the CTO builds it. Test-scan from 1 m before printing.
+- **QR:** placeholder. Don't print it until it points at the family link or a recording path where a checker listens first (today's signed-in recording goes public straight away). For now it can point at `tiagongsg.com/?from=poster`; switch to the family link or "Record 5 words" link once the CTO builds it. Test-scan from 1 m before printing.
 - **Text:** no photos of people, no dialect words on the sheet (each would need its own CLO check).
 - **Under 18:** add "Under 18? Ask a parent first" if the venue has young visitors.
+- **中文 for the sheet:** in PR #104 (`ops/linguistics/elder-first-zh.md`). The headline stays 您的方言，值得被听见.
 - Pairs with the earlier "Record our elders" event poster (PR #62); this sheet is the standing one for a notice board.
 
 ---
@@ -137,13 +139,72 @@ Shown in place of the empty leaderboards until the first 10 places fill.
 
 | # | Word (entry id) | Why it's debatable | Caption |
 |---|---|---|---|
-| 1 | 阿嬤 Grandma (`de7945f4-7f51-4c80-8c0b-9e53557485e8`) | Paternal vs maternal grandma: many families use different words | **What did you call your grandma in Teochew?** Our dictionary has 阿嬤, but lots of families had a different word for Mum's mum. Record how *your* family said it 👇 [link] |
-| 2 | 爸爸 Father (`fbcd4019-863b-4e00-8d8d-109f280dc667`) | Our draft looks like Mandarin; families say many different things | **How did you call your father in Teochew?** Our draft says 爸爸, and we're not sure that's how Teochew families talk. Show us 👇 [link] |
-| 3 | 媽媽 Mother (`67191a41-d980-401c-b030-f022c833ee4b`) | Same as above | **And Mum?** Every Teochew family seems to say it a bit differently. Record yours, in your own voice 👇 [link] |
-| 4 | 今仔日 Today (`8b61636e-6dd6-4ede-9a87-36ea7eacf766`) | The draft's form may be Hokkien, not Teochew | **"Today" in Teochew: help us get it right.** Our AI draft might have mixed it up with Hokkien. Teochew speakers, how do you say it? 👇 [link] |
+| 1 | 阿媽 Grandma (`de7945f4-7f51-4c80-8c0b-9e53557485e8`) | Teochew usually writes 阿媽 (CLO; our entry shows 阿嬤); and mum's mum is often different (外媽) | **What did you call your grandma in Teochew?** Teochew usually writes it 阿媽, but lots of families had a different word for Mum's mum. Record how *your* family said it 👇 [link] |
+| 2 | 爸爸 Father (`fbcd4019-863b-4e00-8d8d-109f280dc667`) | The draft looks like Mandarin; Teochew is usually 阿爸 (CLO) | **How did you call your father in Teochew?** Our draft says 爸爸, and we're not sure that's how Teochew families talk. Show us 👇 [link] |
+| 3 | 媽媽 Mother (`67191a41-d980-401c-b030-f022c833ee4b`) | The draft looks like Mandarin; Teochew is usually 阿母 (CLO) | **And Mum?** Every Teochew family seems to say it a bit differently. Record yours, in your own voice 👇 [link] |
+| 4 | 昨日 Yesterday (`45e7b18d-30a2-4ee9-a77b-28d41864973e`) | Wiktionary gives three Teochew forms (CLO); replaces 今仔日, whose draft is a Hokkien form | **How do you say "yesterday" in Teochew?** There are at least three ways. Which one did your family use? Record it 👇 [link] |
 | 5 | 計程車 Taxi (`97d93fee-44b0-40cd-91e8-d94661f2a8ae`) | Singapore families may use a loanword (e.g. from English "taxi") rather than this | **How does your family say "taxi" in Teochew?** The textbook word, or something very Singapore? Record it 👇 [link] |
 | 6 | 公車 Bus (`5e31ea92-bcc1-4b32-ac39-34a2d7d11d8b`) | Same: textbook vs Singapore everyday | **Last one: "bus".** Did your ah ma say the textbook word or the Singapore one? Tell us in your own voice 👇 [link] |
 
-**The CLO decides:** whether each "why it's debatable" note is right, and whether to swap any word for a better one (the 100-word sprint list may give stronger picks). Hashtags, if any: #Teochew #潮州话 #SGdialects.
+**CLO checked (21 Dec, #104 message):** all six are fine as questions, with the fixes above.
+- **Cards 2 and 3:** show the draft word, since the post asks whether it's right.
+- **Spares if any post falls through:** 魚 Fish (CLO's pick, he5/hu5 by town), then 去 Go and 明日 Tomorrow from the sprint list (#101). Same format, characters and English only. Hashtags, if any: #Teochew #潮州话 #SGdialects.
 
 **After each post:** add a line in the comments the next day, e.g. "3 of you recorded it. Thank you! A checker is listening now." Use real numbers only.
+
+---
+
+## Appendix: 中文 text (by the CLO, copied from PR #104, `ops/linguistics/elder-first-zh.md`)
+
+If #104 changes, it wins. The consent note's app version lives in #98.
+
+## 1. Consent note (for the CTO)
+
+> **Superseded for the app (2026-12-21).** The CTO's build (#98, `src/lib/consentCopy.js`) changed the English to match what the app does today: recordings are public, the name is the profile name or a nickname, you delete with the Delete button, and "we never" covers only selling and adverts. The CLO sent the CTO matching 中文 by message, and the CTO commits it in #98. The text below matches the CMO's original draft and the review-queue version, so use it once a checker listens first.
+
+**Short (beside every Record button, one line):**
+
+> 您的录音会用来教大家说方言。显示什么名字由您决定，录音随时可以删除。［我们怎样使用录音］
+
+**Full (on /signin and the first record screen):**
+
+> **录音之前，请先看一看**
+> - **录音做什么用：** 我们会保存您的录音，让大家听到这个词真正怎么说。审核员会先听，批准以后才会给别人听到。
+> - **您的名字：** 显示什么由您决定：真名、化名，或者不显示名字。
+> - **删除：** 您随时可以在"我的资料"里自己删除录音，也可以写电邮到［项目电邮］，我们帮您删除。
+> - **我们绝不** 出售您的声音，不拿来做广告，也不交给其他公司。
+> - 未满 18 岁？请先问父母。
+>
+> ［ 我明白了，开始录音 ］
+
+Two conditions carried over from the English:
+- **"From your profile."** Until a working delete button exists, replace the
+  删除 line with:
+  > - **删除：** 写电邮到［项目电邮］告诉我们，我们会在 7 天内删除您的录音。
+- **"We never."** Use the 我们绝不 line only once the CTO and `/privacy`
+  confirm it is true. If they don't, drop the line.
+
+**Family link screen (one line):**
+
+> 这个链接是您的孙儿做的。他们也可以帮您删除这些录音。
+
+(孙儿 covers grandsons and granddaughters.)
+
+## 2. A4 QR sheet (for the CMO and Community)
+
+| Part | 中文 | English (CMO) |
+|---|---|---|
+| Headline (48 pt+) | **您的方言，值得被听见** | Your dialect deserves to be heard |
+| Paragraph (22 pt) | tiagongSG 是一个免费网站，教大家学福建话、潮州话、广东话、客家话和海南话。现在网站上的词语都是电脑写的草稿。我们需要像您这样真正会说的人来录音。 | tiagongSG is a free website… We need real voices like yours. |
+| Step 1 | 1. 用手机扫描二维码 | Scan with your phone |
+| Step 2 | 2. 说 5 个词 | Say 5 words |
+| Step 3 | 3. 完成！大约 2 分钟 | Done! About 2 minutes |
+| Ticks | ✓ 免费　✓ 没有广告　✓ 可以用化名　✓ 随时可以删除 | Free · No adverts · Use a nickname · Delete any time |
+| Help | 需要帮忙？可以请孙儿帮忙，或者联系： | Need help? Ask a grandchild, or: |
+| Under 18 (optional) | 未满 18 岁？请先问父母。 | Under 18? Ask a parent first. |
+
+Notes:
+- **The dialect names** are the everyday ones Singapore readers use: 福建话,
+  潮州话, 广东话, 客家话, 海南话.
+- **"No adverts"** (没有广告): keep this tick only if the site really carries
+  no ads, the same condition as the English.
