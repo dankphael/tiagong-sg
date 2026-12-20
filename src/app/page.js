@@ -264,7 +264,7 @@ function GuestHome({ progress }) {
             Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese from a growing dictionary that speakers across Singapore check and record. Add your own voice.
           </p>
           <div className="home-hero-ctas">
-            <Link href="/learn" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: 15 }}>
+            <Link href="/learn" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: 16 }}>
               Start learning <ArrowRight size={16} aria-hidden />
             </Link>
             <Link href="/dictionary" className="btn-on-dark"><BookOpen size={16} aria-hidden /> Search the dictionary</Link>
