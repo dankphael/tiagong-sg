@@ -85,7 +85,8 @@ CREATE TABLE messages (
 -- usage examples, error flags; polymorphic via type + payload)
 CREATE TABLE contributions (
   id SERIAL PRIMARY KEY,
-  user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  -- NULL only for a guest's "Record 1 word" clip (payload source 'guest')
+  user_id INT REFERENCES users(id) ON DELETE CASCADE,
   type VARCHAR(30) NOT NULL,
   word_id VARCHAR(64),
   dialect VARCHAR(50) NOT NULL,
@@ -315,3 +316,5 @@ CREATE INDEX idx_family_links_maker ON family_links(maker_id);
 ALTER TABLE contributions ADD CONSTRAINT contributions_family_link_fk
   FOREIGN KEY (family_link_id) REFERENCES family_links(id) ON DELETE SET NULL;
 CREATE INDEX idx_contributions_family_link ON contributions(family_link_id) WHERE family_link_id IS NOT NULL;
+ALTER TABLE contributions ADD CONSTRAINT contributions_owner_or_guest
+  CHECK (user_id IS NOT NULL OR COALESCE(payload->>'source', '') = 'guest');

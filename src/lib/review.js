@@ -139,7 +139,7 @@ export async function listenSound(entryId, userId, isCustodian) {
        FROM contributions c
        LEFT JOIN word_variants wv ON wv.contribution_id = c.id
        LEFT JOIN recording_votes rv ON rv.variant_id = wv.id
-      WHERE c.type = 'pronunciation_audio' AND c.word_id = $1 AND c.user_id <> $2
+      WHERE c.type = 'pronunciation_audio' AND c.word_id = $1 AND c.user_id IS DISTINCT FROM $2
         AND (c.status IN ('published', 'accepted') OR ($3 AND c.status = 'review_only'))
         AND c.payload ? 'audioClipId'
       GROUP BY c.id

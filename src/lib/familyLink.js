@@ -15,6 +15,10 @@ export const HELD_CAP = 300;             // family clips waiting for review, sit
 export const UPLOAD_GAP_MS = 3000;       // one clip every 3 seconds per link
 export const CONSENT_VERSION = '2026-12-21';
 export const NEUTRAL_CREDIT = 'A tiagongSG family';
+export const GUEST_CREDIT = 'A tiagongSG speaker';
+export const GUEST_PER_DAY = 5;          // per phone/network, see guestKey()
+export const GUEST_SITE_PER_DAY = 100;   // all guests together
+export const GUEST_PER_WORD = 3;         // held guest clips per word
 
 // 128 random bits, base64url (22 characters). Only its hash is stored.
 export function newToken() {
@@ -46,11 +50,23 @@ export async function findLink(token) {
   return { ...link, state: ended ? 'ended' : 'open' };
 }
 
+// Held recordings from people without their own account (family links
+// and guests) count against one site-wide cap.
 export async function heldCount() {
   const { rows } = await query(
-    `SELECT COUNT(*)::int AS n FROM contributions WHERE family_link_id IS NOT NULL AND status = 'pending'`
+    `SELECT COUNT(*)::int AS n FROM contributions
+      WHERE status = 'pending' AND (family_link_id IS NOT NULL OR payload->>'source' = 'guest')`
   );
   return rows[0].n;
+}
+
+// A guest's daily key: a hash of their IP address and today's date with a
+// server secret, so it changes every day and can't be traced back. Kept
+// only on the guest's held clip, and deleted with it.
+export function guestKey(req) {
+  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
+  const day = new Date().toISOString().slice(0, 10);
+  return createHash('sha256').update(`${process.env.JWT_SECRET || ''}|${day}|${ip}`).digest('hex').slice(0, 32);
 }
 
 // The words already recorded through this link.
