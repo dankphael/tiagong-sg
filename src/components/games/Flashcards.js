@@ -7,14 +7,19 @@ import { ArrowLeft, ArrowRight, Repeat, Languages } from "lucide-react";
 import { lessons, categories } from "@/data/staticData";
 import { buildCardsForCategory } from "@/lib/gameDecks";
 import { staticPhraseId } from "@/lib/wordId";
-import { CATEGORY_ICONS } from "@/components/games/GameShared";
+import { CATEGORY_ICONS, topicLabel, MAIN_TOPICS } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
 import HearItButton from "@/components/HearItButton";
+
+// Plain words for the dictionary's frequency field (it stores "very_common").
+const FREQUENCY_LABELS = { very_common: "Common word", common: "Common word", uncommon: "Less common", rare: "Rare word" };
+const COMMON_FREQUENCIES = ["very_common", "common"];
 
 export default function Flashcards({ dialect, dialectId, selectedCategory, onSelectCategory, onSwitchMode }) {
   const { apiWords, knownCards, setKnownCards, progress, setProgress } = useApp();
   const [cardIndex, setCardIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [showAllTopics, setShowAllTopics] = useState(false);
 
   const cards = useMemo(
     () => buildCardsForCategory(apiWords, dialectId, selectedCategory),
@@ -54,11 +59,17 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
     <div>
       {/* Category tabs — includes dictionary tags + part_of_speech */}
       {(() => {
-        const capitalize = s => s.split(/[_\s]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(" ");
         const dictTags = dialectId ? [...new Set(apiWords.filter(w => w.dialect === dialectId).flatMap(w => w.tags || []))] : [];
         const staticCats = categories.map(c => c.id);
-        const dictOnlyTags = dictTags.filter(t => !staticCats.includes(t)).map(t => ({ id: t, label: capitalize(t) }));
-        const allCats = [...categories, ...dictOnlyTags];
+        const dictOnlyTags = dictTags.filter(t => !staticCats.includes(t)).map(t => ({ id: t }));
+        const allCats = [...categories, ...dictOnlyTags].map(c => ({ ...c, label: topicLabel(c.id) }));
+        // Eight everyday topics first; the long tail (some with one or two
+        // words) behind "More topics", so a phone shows a short row. The
+        // chosen topic always stays visible.
+        const mainCats = MAIN_TOPICS.map(id => allCats.find(c => c.id === id)).filter(Boolean);
+        const moreCats = allCats.filter(c => !MAIN_TOPICS.includes(c.id));
+        const showMore = showAllTopics || moreCats.some(c => c.id === selectedCategory);
+        const shownCats = showMore ? [...mainCats, ...moreCats] : mainCats;
 
         const getCardCount = (catId) => {
           const staticCount = lessons[dialectId]?.[catId]?.length || 0;
@@ -68,7 +79,7 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
 
         return (
           <div style={{ display: "flex", gap: 8, marginBottom: 20, overflowX: "auto", paddingBottom: 4, width: "100%", minWidth: 0 }}>
-            {allCats.map(cat => {
+            {shownCats.map(cat => {
               const key = `${dialectId}-${cat.id}`;
               const done = progress[key];
               const knownCount = Object.keys(knownCards).filter(k => k.startsWith(`${dialectId}-${cat.id}-`)).length;
@@ -82,6 +93,12 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
                 </button>
               );
             })}
+            {moreCats.length > 0 && !moreCats.some(c => c.id === selectedCategory) && (
+              <button type="button" className="tab-btn" aria-expanded={showMore} onClick={() => setShowAllTopics(v => !v)}
+                style={{ flex: "0 0 auto", padding: "10px 12px", borderRadius: "var(--radius-md)", background: "var(--color-surface)", color: "var(--color-text)", border: "1.5px dashed var(--color-border-medium)", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                {showMore ? "Fewer topics" : `More topics (${moreCats.length})`}
+              </button>
+            )}
           </div>
         );
       })()}
@@ -139,19 +156,20 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
                 <div style={{ fontFamily: "var(--font-chinese)", fontSize: 18, color: "#6E5B46", marginTop: 4 }}>
                   {currentCard?.chinese}
                 </div>
-                {currentCard?.ipa && (
-                  <div style={{ fontSize: 14, color: "var(--color-text-muted)", marginTop: 8, fontStyle: "italic" }}>
-                    {currentCard?.ipa}
+                {FREQUENCY_LABELS[currentCard?.frequency] && (
+                  <div style={{ display: "flex", justifyContent: "center", marginTop: 8 }}>
+                    <span style={{ fontSize: 13, background: COMMON_FREQUENCIES.includes(currentCard.frequency) ? "#EAFAF1" : "#FEF9E7", color: COMMON_FREQUENCIES.includes(currentCard.frequency) ? "#2F6B5A" : "#7A5718", padding: "2px 8px", borderRadius: 8, fontWeight: 600 }}>{FREQUENCY_LABELS[currentCard.frequency]}</span>
                   </div>
                 )}
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center", marginTop: 8 }}>
-                  {currentCard?.pos && (
-                    <span style={{ fontSize: 13, background: "#EBE1CF", color: "#6E5B46", padding: "2px 8px", borderRadius: 8, fontWeight: 600 }}>{currentCard?.pos}</span>
-                  )}
-                  {currentCard?.frequency && (
-                    <span style={{ fontSize: 13, background: currentCard?.frequency === 'very_common' ? "#EAFAF1" : "#FEF9E7", color: currentCard?.frequency === 'very_common' ? "#2F6B5A" : "#7A5718", padding: "2px 8px", borderRadius: 8, fontWeight: 600 }}>{currentCard?.frequency}</span>
-                  )}
-                </div>
+                {/* Grammar term and IPA are for the curious: kept one tap away
+                    so a first-time learner sees the word, not the jargon. */}
+                {(currentCard?.pos || currentCard?.ipa) && (
+                  <details className="card-more-details" onClick={e => e.stopPropagation()} style={{ marginTop: 8, fontSize: 13, color: "var(--color-text-muted)", textAlign: "center" }}>
+                    <summary style={{ cursor: "pointer", fontWeight: 600 }}>More details</summary>
+                    {currentCard?.pos && <div style={{ marginTop: 4 }}>Word type: {currentCard.pos}</div>}
+                    {currentCard?.ipa && <div style={{ marginTop: 2, fontStyle: "italic" }}>Sounds (IPA): {currentCard.ipa}</div>}
+                  </details>
+                )}
                 {currentCard?.examples && currentCard?.examples.length > 0 && (
                   <div style={{ marginTop: 10, width: "100%" }}>
                     <div style={{ fontSize: 13, color: "var(--color-text-muted)", fontWeight: 700, marginBottom: 4, textTransform: "uppercase", letterSpacing: 1 }}>Example</div>

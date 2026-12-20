@@ -253,7 +253,7 @@ export default function ProfilePage() {
                                 <div className="progress-fill" style={{ width: progress + "%", background: level?.color || "#A3271F" }}></div>
                               </div>
                               <div style={{ fontSize: 13, color: "var(--color-text-muted)", marginTop: 6 }}>
-                                {xp} XP · {nextLevel.minXP - xp} XP to {nextLevel.name}
+                                {xp} points · {nextLevel.minXP - xp} points to {nextLevel.name}
                               </div>
                             </div>
                           </>
@@ -268,7 +268,7 @@ export default function ProfilePage() {
                             </div>
                           </div>
                           <div style={{ background: "#F4EDE1", borderRadius: 10, padding: 12, textAlign: "center" }}>
-                            <div style={{ fontSize: 13, color: "#5E4F3E", marginBottom: 4 }}>Total XP</div>
+                            <div style={{ fontSize: 13, color: "#5E4F3E", marginBottom: 4 }}>Total points</div>
                             <div style={{ fontSize: 20, fontWeight: 700, color: "#1B1511" }}>{xp}</div>
                           </div>
                           <div style={{ background: "#F4EDE1", borderRadius: 10, padding: 12, textAlign: "center" }}>

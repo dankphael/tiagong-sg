@@ -51,7 +51,7 @@ export default function CustodianPage() {
         return;
       }
       setQueue(q => q.filter(s => s.id !== id));
-      showToast(action === "accept" ? "Accepted — variant added and XP awarded" : "Rejected", "success");
+      showToast(action === "accept" ? "Accepted — variant added and points awarded" : "Rejected", "success");
     } catch (e) {
       console.error("Failed to review submission:", e);
       showToast("Network error — please try again", "error");

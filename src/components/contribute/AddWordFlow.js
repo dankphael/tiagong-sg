@@ -109,8 +109,8 @@ export default function AddWordFlow({ initialQuery = "", onCancel, onDone, onRec
         <h2>Thank you. Your word is in.</h2>
         <p>
           A {dialectInfo?.name} custodian will check <strong>{form.romanized || form.traditional}</strong> and publish it.
-          {result.xpAwarded > 0 ? <> You&apos;ve earned <strong>+{result.xpAwarded} XP</strong> already,</> : <> You&apos;ve reached today&apos;s limit for right-away XP,</>}
-          {" "}and you&apos;ll get <strong>+{result.xpOnConfirm} XP</strong>{" "}more when it&apos;s approved.
+          {result.xpAwarded > 0 ? <> You&apos;ve earned <strong>+{result.xpAwarded} points</strong> already,</> : <> You&apos;ve reached today&apos;s limit for right-away points,</>}
+          {" "}and you&apos;ll get <strong>+{result.xpOnConfirm} points</strong>{" "}more when it&apos;s approved.
         </p>
         <div className="flow-actions">
           <button type="button" className="btn-primary" onClick={onRecordMode}><Mic size={16} aria-hidden /> Record words that need a voice</button>

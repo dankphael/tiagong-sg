@@ -12,9 +12,9 @@ import DialectSeal from "@/components/DialectSeal";
 import { AgeGatedSignIn } from "@/components/AgeGate";
 
 const BENEFITS = [
-  { icon: BookOpen, text: "Save your streak and XP across devices" },
+  { icon: BookOpen, text: "Save your streak and points across devices" },
   { icon: PenLine, text: "Contribute words, examples, and recordings" },
-  { icon: Handshake, text: "Connect with Sin Sehs and fellow learners" },
+  { icon: Handshake, text: "Learn alongside your family and other learners" },
 ];
 
 // Only ever redirect within the site — an attacker-controlled ?next= must

@@ -47,11 +47,11 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
         <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", marginBottom: 12 }}>Daily Challenge</h2>
         <p style={{ color: "#5E4F3E", fontSize: 15, marginBottom: 16, maxWidth: 400, margin: "0 auto 16px" }}>
           {dailyCompleted
-            ? `You've already completed today's challenge. Play again for practice — no XP or streak this time.`
-            : `10 questions in ${dialect.name}. Test your knowledge and earn bonus XP!`}
+            ? `You've already completed today's challenge. Play again for practice — no points or streak this time.`
+            : `10 questions in ${dialect.name}. Test your knowledge and earn bonus points.`}
         </p>
         <div style={{ background: "#FEF9E2", borderRadius: 12, padding: "12px 20px", marginBottom: 32, display: "inline-block", fontSize: 14, color: "#8B6020" }}>
-          <Flame size={16} /> {streak} day streak • {xp} XP total
+          <Flame size={16} /> {streak} day streak • {xp} points total
         </div>
         <br />
         <button className="btn-hover" onClick={start}
@@ -69,7 +69,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
         score={score}
         total={questions.length}
         dialectColor={dialect.color}
-        extraLine={countsForReward ? `+${score * XP_REWARDS.correctAnswer + XP_REWARDS.dailyComplete} XP earned!` : "Practice run — no XP or streak awarded"}
+        extraLine={countsForReward ? `+${score * XP_REWARDS.correctAnswer + XP_REWARDS.dailyComplete} points earned!` : "Practice run — no points or streak awarded"}
         actions={[
           {
             label: "Try Again", icon: <Repeat size={15} />, primary: true, onClick: () => {

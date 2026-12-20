@@ -208,8 +208,8 @@ export default function ContributionModal({ word, type, onClose }) {
 
         {CONTRIB_XP[type] && (
           <p style={{ fontSize: 13, color: "var(--color-text-muted)", margin: "0 0 16px" }}>
-            {CONTRIB_XP[type].now > 0 && <>Earns <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].now} XP</strong> now and </>}
-            <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].confirmed} XP</strong> {type === "error_flag" ? "if a custodian confirms the problem" : "when someone upvotes it"}.
+            {CONTRIB_XP[type].now > 0 && <>Earns <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].now} points</strong> now and </>}
+            <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].confirmed} points</strong> {type === "error_flag" ? "if a custodian confirms the problem" : "when someone upvotes it"}.
           </p>
         )}
 
