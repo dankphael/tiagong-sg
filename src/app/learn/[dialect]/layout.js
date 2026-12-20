@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
   }
   return buildMetadata({
     title: `Learn ${dialect.name}`,
-    description: `${dialect.description} Flashcards, story quizzes, and more — practice ${dialect.name} phrases and pronunciation.`,
+    description: `Learn ${dialect.name} the way Singapore speaks it: greetings, family, food and hawker words, with flashcards, quizzes and a daily challenge. Free.`,
     path: `/learn/${dialect.id}`,
   });
 }

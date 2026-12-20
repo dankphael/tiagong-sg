@@ -3,8 +3,8 @@ import Signboard from "@/components/Signboard";
 import CommunityTabs from "@/components/community/CommunityTabs";
 
 export const metadata = buildMetadata({
-  title: "Community",
-  description: "See what the tiagongSG community is recording, find a Sin Seh or a fellow learner, and check the weekly leaderboard.",
+  title: "Community: Record and Fix Dialect Words",
+  description: "See what Singaporeans are adding and recording in Hokkien, Teochew, Cantonese, Hakka and Hainanese, and add your own family's words.",
   path: "/community",
 });
 

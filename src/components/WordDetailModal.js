@@ -28,11 +28,23 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
   const showDraft = isDraftEntry(word) && !checkStatus;
   const canModerate = !!currentUser && (currentUser.accountType === 'admin' || (currentUser.custodianDialects || []).includes(word?.dialect));
 
-  function handleShare() {
-    const url = `${window.location.origin}/dictionary?word=${encodeURIComponent(word.wordId)}`;
-    navigator.clipboard.writeText(url)
-      .then(() => showToast("Link copied", "success"))
-      .catch(() => showToast("Couldn't copy link", "error"));
+  // "Send to family": built-in words have their own page (/word/[id]) whose
+  // link previews the word; other cards link into the dictionary. Tagged
+  // ?from=share for the referral count. Share sheet on phones, else copy.
+  async function handleShare() {
+    const path = fullWord
+      ? `/word/${encodeURIComponent(word.wordId)}?from=share`
+      : `/dictionary?word=${encodeURIComponent(word.wordId)}&from=share`;
+    const url = `${window.location.origin}${path}`;
+    const said = [word.chinese, word.romanisation || word.phrase].filter(Boolean).join(" ");
+    const text = `Do you say it like this? ${said}: "${word.meaning}" (${word.dialectName}).`;
+    if (navigator.share) {
+      try { await navigator.share({ text, url }); return; }
+      catch (e) { if (e?.name === "AbortError") return; }
+    }
+    navigator.clipboard.writeText(`${text} ${url}`)
+      .then(() => showToast("Copied. Paste it in your family chat", "success"))
+      .catch(() => showToast("Couldn't copy the link", "error"));
   }
   // Rendered via a portal straight into document.body: the page content
   // wrapper uses the site-wide .fade-up entrance animation, which ends at
@@ -63,7 +75,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
             style={{ background: "#F5F0EA", border: "none", borderRadius: "50%", width: 44, height: 44, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: isSaved ? "#2F6B5A" : "#5E4F3E" }}>
             <Bookmark size={15} fill={isSaved ? "#2F6B5A" : "none"} />
           </button>
-          <button onClick={handleShare} aria-label="Copy link to this entry"
+          <button onClick={handleShare} aria-label="Send to family" title="Send to family"
             style={{ background: "#F5F0EA", border: "none", borderRadius: "50%", width: 44, height: 44, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#5E4F3E" }}>
             <Share2 size={15} />
           </button>

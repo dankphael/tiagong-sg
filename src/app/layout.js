@@ -66,8 +66,10 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://tiagongsg.com"),
-  title: "tiagongSG",
-  description: "Learn, hear and record Singapore\u2019s Hokkien, Teochew, Cantonese, Hakka and Hainanese.",
+  // The home page's title and description (ops/marketing/seo-and-sharing.md);
+  // other pages set their own in their layout.js.
+  title: "Learn Hokkien, Teochew & Cantonese | tiagongSG",
+  description: "Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with your family: games, a dictionary of 1,000 words, and your own recordings. Free, no ads.",
   icons: {
     icon: { url: "/logo/08-app-icon-large.png", type: "image/png" },
     apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
@@ -75,8 +77,8 @@ export const metadata = {
   // Home-screen app on iPhone: full-screen, with its own name under the icon.
   appleWebApp: { capable: true, title: "tiagongSG", statusBarStyle: "black-translucent" },
   openGraph: {
-    title: "tiagongSG",
-    description: "Preserve Singapore's Chinese dialect heritage",
+    title: "Learn Hokkien, Teochew & Cantonese | tiagongSG",
+    description: "Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with your family: games, a dictionary of 1,000 words, and your own recordings. Free, no ads.",
     type: "website",
     url: "/",
     siteName: "tiagongSG",
@@ -84,8 +86,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "tiagongSG",
-    description: "Preserve Singapore's Chinese dialect heritage",
+    title: "Learn Hokkien, Teochew & Cantonese | tiagongSG",
+    description: "Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with your family: games, a dictionary of 1,000 words, and your own recordings. Free, no ads.",
     images: ["/images/og-image.jpg"],
   },
 };

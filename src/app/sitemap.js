@@ -1,4 +1,5 @@
 import { dialects } from "@/data/staticData";
+import { allWordIds, dictionaryUpdatedAt } from "@/lib/wordEntry";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tiagongsg.com";
 
@@ -21,9 +22,16 @@ export default function sitemap() {
 
   const dialectRoutes = dialects.map(d => ({ path: `/learn/${d.id}`, priority: 0.8 }));
 
-  return [...staticRoutes, ...dialectRoutes].map(({ path, priority }) => ({
+  const pages = [...staticRoutes, ...dialectRoutes].map(({ path, priority }) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date(),
     priority,
   }));
+
+  // One page per dictionary word (src/app/word/[id]). Withdrawn words are
+  // no longer in dictionary.json, so they drop out on the next deploy.
+  const updated = dictionaryUpdatedAt();
+  const words = allWordIds().map(id => ({ url: `${SITE_URL}/word/${id}`, lastModified: updated, priority: 0.4 }));
+
+  return [...pages, ...words];
 }
