@@ -42,7 +42,12 @@
   --radius-pill: 9999px;
 
   --font-serif: var(--font-fraunces), Georgia, 'Times New Roman', serif;
-  --font-chinese: var(--font-wenkai), var(--font-noto-serif-sc), 'Noto Serif SC', 'Songti SC', serif;
+  /* Chinese text (words, examples, cards): the phone's own font, nothing to
+     download. Traditional-first faces, since entries are traditional. */
+  --font-chinese: 'PingFang TC', 'PingFang SC', 'Hiragino Sans TC', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'Source Han Sans TC', 'Microsoft JhengHei', 'Microsoft YaHei', sans-serif;
+  /* Brush Kai, only for Chinese written into the site (headings, seals,
+     dialect and rank names): src/fonts/wenkai-display-*.woff2, 17 KB each. */
+  --font-chinese-display: var(--font-wenkai), var(--font-chinese);
   --font-sans: var(--font-source-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', sans-serif;
   --font-roman: var(--font-romanisation), 'Source Sans 3', 'Segoe UI', 'DejaVu Sans', 'Noto Sans', sans-serif;
 
@@ -266,7 +271,7 @@ html {
 .hero .eyebrow { color: var(--color-primary); }
 .hero-title { font-family: var(--font-serif); font-weight: 700; font-size: var(--display-1); line-height: 1.05; color: var(--color-cream); letter-spacing: -0.01em; }
 .hero-subtitle { font-family: var(--font-sans); font-size: var(--text-lg); line-height: 1.7; color: var(--color-on-dark); max-width: 620px; margin: 0 auto; }
-.hero-subtitle-cn { font-family: var(--font-chinese); font-style: normal; font-size: var(--text-md); color: var(--color-on-dark-muted); }
+.hero-subtitle-cn { font-family: var(--font-chinese-display); font-style: normal; font-size: var(--text-md); color: var(--color-on-dark-muted); }
 
 /* ── Dialect grid (home) ── */
 .dialect-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-5); }
@@ -280,7 +285,7 @@ html {
 .dialect-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--color-border-medium); }
 .dialect-card-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .dialect-card-name { font-family: var(--font-serif); font-weight: 700; font-size: var(--text-xl); color: var(--color-text); line-height: 1.1; }
-.dialect-card-cn { font-family: var(--font-chinese); font-size: var(--text-md); color: var(--dialect-color, var(--color-primary)); }
+.dialect-card-cn { font-family: var(--font-chinese-display); font-size: var(--text-md); color: var(--dialect-color, var(--color-primary)); }
 .dialect-card-desc { font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-text-secondary); line-height: 1.55; }
 .dialect-card-meta { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
 .dialect-card-meta-row { display: flex; align-items: center; gap: 8px; font-family: var(--font-sans); font-size: var(--text-xs); color: var(--color-text-muted); }
@@ -579,7 +584,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   color: var(--color-gold-light); margin-bottom: 6px;
 }
 .signboard-cn {
-  font-family: var(--font-chinese); font-weight: 700;
+  font-family: var(--font-chinese-display); font-weight: 700;
   font-size: clamp(30px, 5vw, 46px); line-height: 1.15; letter-spacing: 0.22em;
   margin-right: -0.22em;
   background: linear-gradient(180deg, #F6E2A8 0%, #D9B46A 45%, #A57A2C 100%);
@@ -616,7 +621,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 }
 .home-hero-inner { width: 100%; max-width: 1120px; margin: 0 auto; padding: 120px 24px 56px; }
 .home-hero-cn {
-  font-family: var(--font-chinese); font-size: clamp(20px, 2.4vw, 26px);
+  font-family: var(--font-chinese-display); font-size: clamp(20px, 2.4vw, 26px);
   color: var(--color-gold-light); letter-spacing: 0.08em; margin-bottom: 12px;
 }
 .home-hero-title {
@@ -641,7 +646,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .home-section { max-width: 1120px; margin: 0 auto; padding: 72px 24px 0; }
 .home-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
 .home-h2 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; color: var(--color-text); }
-.home-h2-cn { font-family: var(--font-chinese); color: var(--color-primary); font-size: 0.6em; margin-left: 10px; letter-spacing: 0.1em; }
+.home-h2-cn { font-family: var(--font-chinese-display); color: var(--color-primary); font-size: 0.6em; margin-left: 10px; letter-spacing: 0.1em; }
 .home-section-lede { max-width: 520px; color: var(--color-text-secondary); font-size: 16px; line-height: 1.6; }
 
 /* ── Dialect image cards ── */
@@ -658,7 +663,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .dialect-photo-img img { object-fit: cover; }
 .dialect-photo-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; border-top: 3px solid var(--seal-color); }
 .dialect-photo-name { display: flex; align-items: center; gap: 8px; font-family: var(--font-serif); font-weight: 600; font-size: 21px; color: var(--color-text); }
-.dialect-photo-cn { font-family: var(--font-chinese); font-size: 16px; color: var(--seal-color); letter-spacing: 0.06em; }
+.dialect-photo-cn { font-family: var(--font-chinese-display); font-size: 16px; color: var(--seal-color); letter-spacing: 0.06em; }
 .dialect-photo-meta { font-size: 14px; color: var(--color-text-muted); line-height: 1.45; margin-top: 2px; }
 .dialect-photo-progress { height: 3px; border-radius: 2px; background: var(--color-border); margin-top: 8px; overflow: hidden; }
 .dialect-photo-progress > span { display: block; height: 100%; background: var(--seal-color); }
@@ -685,7 +690,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .how-steps strong { color: #FFF8EC; font-weight: 600; }
 
 /* ── Nav additions ── */
-.nav-brand-cn { font-family: var(--font-chinese); color: var(--color-gold-light); font-size: 12px; letter-spacing: 0.3em; }
+.nav-brand-cn { font-family: var(--font-chinese-display); color: var(--color-gold-light); font-size: 12px; letter-spacing: 0.3em; }
 .nav-account { position: relative; }
 .nav-menu {
   position: absolute; right: 0; top: calc(100% + 10px); min-width: 220px; z-index: 120;
@@ -773,7 +778,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .learn-card:focus-visible { outline: 3px solid var(--seal-color); outline-offset: 3px; }
 .learn-card-emblem { width: 96px; height: 96px; }
 .learn-card-name { font-family: var(--font-serif); font-weight: 600; font-size: 24px; color: var(--color-text); line-height: 1.15; }
-.learn-card-name span { font-family: var(--font-chinese); font-size: 18px; color: var(--seal-color); margin-left: 6px; letter-spacing: 0.06em; }
+.learn-card-name span { font-family: var(--font-chinese-display); font-size: 18px; color: var(--seal-color); margin-left: 6px; letter-spacing: 0.06em; }
 .learn-card-desc { font-size: 15px; color: var(--color-text-secondary); line-height: 1.55; margin: 6px 0 8px; }
 .learn-card-meta { font-size: 14px; color: var(--color-text-muted); }
 .learn-card-cta { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--seal-color); }
@@ -975,7 +980,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .standing-card { padding: 22px 24px; display: grid; grid-template-columns: auto 1fr; gap: 14px 24px; align-items: center; }
 .standing-rank { display: flex; align-items: center; gap: 12px; }
 .standing-rank strong { display: block; font-size: 17px; color: var(--color-text); }
-.standing-cn { font-family: var(--font-chinese); font-size: 26px; color: var(--color-primary); line-height: 1; }
+.standing-cn { font-family: var(--font-chinese-display); font-size: 26px; color: var(--color-primary); line-height: 1; }
 .standing-eyebrow { display: block; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; color: var(--color-text-muted); }
 .standing-bar { height: 8px; border-radius: 4px; background: var(--color-border); overflow: hidden; }
 .standing-bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--color-gold), var(--color-primary)); border-radius: 4px; }
@@ -1069,7 +1074,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .record-word-cn { font-size: 20px; color: var(--color-text-muted); }
 .record-word-meaning { font-size: 14px; color: var(--color-text-muted); margin-top: 4px; }
 .contrib-rank { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #F6E9CF; color: #7A5718; white-space: nowrap; }
-.contrib-rank > span { font-family: var(--font-chinese); font-size: 13px; }
+.contrib-rank > span { font-family: var(--font-chinese-display); font-size: 13px; }
 .contrib-rank--voice, .contrib-rank--archive { background: var(--color-primary); color: #fff; }
 
 /* "AI draft" label on unverified dictionary entries (components/ui.js) */

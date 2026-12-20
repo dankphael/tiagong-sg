@@ -1,0 +1,21 @@
+Self-hosted fonts (committed so builds never download from Google Fonts).
+All are licensed under the SIL Open Font License 1.1: https://openfontlicense.org
+
+fraunces-latin.woff2        Fraunces, Latin subset, variable (opsz, wght, SOFT)
+                            Copyright 2020 The Fraunces Project Authors
+                            https://github.com/undercasetype/Fraunces
+source-sans-3-latin.woff2   Source Sans 3, Latin subset, variable (wght)
+                            © 2023 Adobe, with Reserved Font Name 'Source'
+                            https://github.com/adobe-fonts/source-sans
+wenkai-display-400.woff2    LXGW WenKai TC, Regular and Bold, cut down to the
+wenkai-display-700.woff2    ~60 Chinese characters written in the site's own
+                            code (headings, seals, dialect names). Dictionary
+                            words use the phone's built-in Chinese font.
+                            Copyright 2024 The LXGW WenKai Project Authors
+                            https://github.com/lxgw/LxgwWenkaiTC
+
+The two Latin files are Google Fonts' own "latin" files for these families.
+Regenerate the WenKai files after adding Chinese characters to a heading:
+  python3 scripts/subset_display_font.py LXGWWenKaiTC-Regular.ttf 400
+  python3 scripts/subset_display_font.py LXGWWenKaiTC-Bold.ttf 700
+(fonts from https://github.com/lxgw/LxgwWenkaiTC/releases; needs fonttools)

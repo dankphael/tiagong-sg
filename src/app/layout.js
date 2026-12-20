@@ -1,4 +1,3 @@
-import { Fraunces, Source_Sans_3, LXGW_WenKai_TC, Noto_Serif_SC } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { AppProvider } from "@/components/AppProvider";
@@ -8,17 +7,23 @@ import { Footer } from "@/components/Footer";
 import { XpToastHost } from "@/components/XpToast";
 import AppInstall from "@/components/AppInstall";
 
+// All fonts are committed files in src/fonts (licences in
+// LICENSE-fonts.txt), so builds never download from Google Fonts. Those
+// downloads failed previews more than once.
+
 // Display serif for headings: soft, slightly wonky optical sizes read as
-// hand-set signage rather than a template serif.
-const fraunces = Fraunces({
+// hand-set signage rather than a template serif. Variable: weight, SOFT, opsz.
+const fraunces = localFont({
   variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["SOFT", "opsz"],
+  src: "../fonts/fraunces-latin.woff2",
+  weight: "100 900",
+  adjustFontFallback: "Times New Roman",
 });
 
-const sourceSans = Source_Sans_3({
+const sourceSans = localFont({
   variable: "--font-source-sans",
-  subsets: ["latin"],
+  src: "../fonts/source-sans-3-latin.woff2",
+  weight: "200 900",
 });
 
 // Romanisation (Peh-oe-ji, Jyutping, IPA). Google's pre-split Source Sans 3
@@ -34,21 +39,18 @@ const romanisation = localFont({
   ],
 });
 
-// Brush-like Kai face for Chinese characters. Its CJK glyphs load on demand
-// (per unicode-range), so it is not preloaded.
-const wenKai = LXGW_WenKai_TC({
+// Brush-like Kai face, only for the Chinese written into the site itself:
+// headings, seals, dialect names (~60 characters, 16 KB per weight; see
+// scripts/subset_display_font.py). Dictionary words and examples use the
+// phone's own Chinese font (--font-chinese in globals.css), which costs
+// nothing to download; the full web font was 2.3 MB on the dictionary page.
+const wenKaiDisplay = localFont({
   variable: "--font-wenkai",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  preload: false,
-});
-
-// Fallback for any character WenKai lacks.
-const notoSerifSC = Noto_Serif_SC({
-  variable: "--font-noto-serif-sc",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  preload: false,
+  src: [
+    { path: "../fonts/wenkai-display-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/wenkai-display-700.woff2", weight: "700", style: "normal" },
+  ],
+  adjustFontFallback: false,
 });
 
 export const viewport = {
@@ -91,7 +93,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${sourceSans.variable} ${romanisation.variable} ${wenKai.variable} ${notoSerifSC.variable}`}
+      className={`${fraunces.variable} ${sourceSans.variable} ${romanisation.variable} ${wenKaiDisplay.variable}`}
     >
       <body className="app-shell">
         <AppProvider>
