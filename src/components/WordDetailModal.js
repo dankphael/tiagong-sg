@@ -99,6 +99,9 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
         </div>
 
         <div id={titleId} className="romanized" style={{ fontSize: 32, fontWeight: 700, color: "#1B1511", marginBottom: 4 }}>{word.phrase}</div>
+        {word.sgSpelling?.length > 0 && (
+          <div className="often-written">Often written: {word.sgSpelling.join(", ")}</div>
+        )}
         <div style={{ fontFamily: "var(--font-chinese)", fontSize: 20, color: "#6E5B46", marginBottom: 8 }}>{word.chinese}</div>
         <div style={{ fontSize: 16, color: "#2F6B5A", fontWeight: 600, marginBottom: 4 }}>{word.meaning}</div>
         <div style={{ fontSize: 14, color: "var(--color-text-muted)", fontStyle: "italic", marginBottom: 12 }}>/{word.romanisation}/</div>
