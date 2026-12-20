@@ -145,7 +145,7 @@ Shown in place of the empty leaderboards until the first 10 places fill.
 | 6 | `tiagongsg.com/record/5e31ea92-bcc1-4b32-ac39-34a2d7d11d8b?from={platform}` (same) |
 | spare | `tiagongsg.com/record/teochew/fish?from={platform}` |
 
-**CTO check:** does `?from=` pass through the record page to the referral count? If not, drop it from these links.
+**Counting:** `?from=` is counted on every page, /record included, once #36 merges (CTO, 21 Dec). Only these labels count: ig, fb, tiktok, yt, wa, reddit, poster; the QR sheet uses `poster`. It counts visits and sign-ups only, not guest recordings.
 
 Visitors with no account see "请您说一遍 Say this word for us". They can record as a guest, credited "A tiagongSG speaker", and get a delete code. For words the CLO isn't sure of, the page adds "We're not sure of this one yet…", which suits these posts.
 - **When to post:** once the owner restarts posting. A card in the brand template (big characters, English, "How does your family say it?"), plus the caption.
