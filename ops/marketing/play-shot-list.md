@@ -18,7 +18,7 @@ If an Engineer label PR merges after you capture, retake any shot showing the ol
 - Phone portrait. Export or crop to **1080 × 1920 PNG**.
 - Then, in Canva, add a cream caption band across the top: the caption in deep red, 6 words max, in the site font. Same layout on all 8.
 - Signed out for shots 1–4, 7 and 8; demo account for 5 and 6. No real member's name, face, voice or message anywhere.
-- **No Hokkien** on screen until the owner confirms Tâi-lô is final. Use Teochew, Cantonese and Singlish.
+- Hokkien on screen uses Tâi-lô only (owner decision, 19 Dec). Show only the words this list names.
 
 ## The 8 shots
 
@@ -30,12 +30,12 @@ If an Engineer label PR merges after you capture, retake any shot showing the ol
 | 4 | **Look up any word** | `/dictionary?q=恭喜` | Cantonese 恭喜 gung1 hei2 at the top, with its "AI draft" label, Hear it and Record it all in view. Keep the AI-draft label. |
 | 5 | **Add your family's voice** | Record it (demo account) | The record screen for 恭喜, with the demo recording's play button. No names. |
 | 6 | **Keep your streak going** | Signed-in home (demo account) | The streak count (5 days or more) and the level bar. |
-| 7 | **From kopitiam to family dinner** | `/learn/hokkien` → tap the Story Quiz tile (the `?mode=` link doesn't open it) | **CLO pick:** "At the Kopitiam" (id 102), scene 1, "Order a coffee", with the 3 answers showing. The right one is "Guá beh tsi̍t-pue ko-pi." Only after the story-set switch. **This shot is Hokkien:** take it only once the owner confirms Tâi-lô is final; until then, leave shot 7 out and upload 7 shots. |
+| 7 | **From kopitiam to family dinner** | `/learn/hokkien` → tap the Story Quiz tile (the `?mode=` link doesn't open it) | **CLO pick:** "At the Kopitiam" (id 102), scene 1, "Order a coffee", with the 3 answers showing. The right one is "Guá beh tsi̍t-pue ko-pi." Only after the story-set switch. Hokkien in Tâi-lô, which the owner confirmed on 19 Dec (`ops/decisions.md`). Fallback: the Cantonese version of the same story (id 102 in #86), whose right answer is "Ngo5 jiu3 jat1 bui1 gaa3 fe1." |
 | 8 | **Dialect you already speak** | `/singlish` | One flashcard, not the top banner. **CLO pick:** Kiasu 驚輸, "fear of losing out" (Hokkien kiann-su). Avoid Chio Bu, Walao Eh, Wah Piang and Gam Siah until the CLO fixes them. |
 
 Order in the listing is as numbered: 1 and 2 are what most people see without swiping.
 
-**Approved words only:** 阿嬤 a1 ma2 (Teochew), 恭喜 gung1 hei2 and 唔該 m4 goi1 (Cantonese), the Kopitiam story (Hokkien, shot 7 only) and Kiasu 驚輸 (Singlish).
+**Approved words only:** 阿嬤 a1 ma2 (Teochew), 恭喜 gung1 hei2 and 唔該 m4 goi1 (Cantonese), the Kopitiam story (Hokkien, shot 7) and Kiasu 驚輸 (Singlish).
 
 ## 15-second preview video (storyboard)
 Google Play takes a preview video as a **YouTube link** (public or unlisted, ads off), shown at the top of the listing. Record the screen in the installed app (phone screen recorder), then edit in CapCut. No voice-over is needed; use the app's own sounds or quiet music from CapCut's licensed library. Burn the captions in, since many people watch muted.
@@ -49,7 +49,7 @@ Google Play takes a preview video as a **YouTube link** (public or unlisted, ads
 | 11–13 s | Demo account home: streak count | Keep your streak |
 | 13–15 s | End card: logo, "tiagongSG · free, no ads" | Learn with your family |
 
-Rules: show no Hokkien, no member data and no messaging. The words shown are only the approved ones above. Don't say "native speakers", and don't use "recorded" over the Hear it moment, since the voice is synthesised.
+Rules: show no member data and no messaging. The words shown are only the approved ones above. Don't say "native speakers", and don't use "recorded" over the Hear it moment, since the voice is synthesised.
 
 ## When it's done
 - [ ] 8 PNGs named `play-01.png` … `play-08.png`, uploaded in order.

@@ -119,7 +119,7 @@ Checks before pasting:
 - **Caption band:** each screenshot gets a short caption band at the top (6 words max, in the site's fonts and colours).
 - **Demo account only:** take them on a demo account with no real members' names, photos or voices in view.
 - **Nothing social:** no messages, no member profiles, no Sin Seh list.
-- **No Hokkien yet:** show Teochew, Cantonese, Hakka or Hainanese until the CLO settles the Hokkien spelling system, so we don't publish spellings that are about to change.
+- **Hokkien in Tâi-lô:** the owner settled the Hokkien spelling system on 19 Dec (`ops/decisions.md`). Show only CLO-approved words (see `play-shot-list.md`).
 - **Pictures that suit all ages:** grandparent and grandchild together is right. Avoid cartoon styles that read as "for young children only".
 
 | # | Screen | Caption |
