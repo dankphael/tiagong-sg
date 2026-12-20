@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import DialectSeal from "@/components/DialectSeal";
+import FoundingContributors, { useFounders } from "@/components/FoundingContributors";
 import { relativeTime } from "@/lib/time";
 import { Sparkles, Mic, UserPlus, PenLine, Users, ArrowRight, Hammer } from "lucide-react";
 import EmptyState from "@/components/EmptyState";
@@ -27,6 +28,7 @@ export default function HappeningPage() {
   const [activity, setActivity] = useState([]);
   const [activityLoading, setActivityLoading] = useState(true);
   const [builders, setBuilders] = useState([]);
+  const founders = useFounders();
 
   useEffect(() => {
     fetch('/api/community/activity')
@@ -76,7 +78,9 @@ export default function HappeningPage() {
                 <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14 }}>
                   <Icon size={15} style={{ marginTop: 3, flexShrink: 0, color: '#6E5B46' }} aria-hidden />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <Link href={`/member/${item.userId}`} style={{ fontWeight: 600, color: 'var(--color-text)', textDecoration: 'none' }}>{item.name}</Link>
+                    {item.userId
+                      ? <Link href={`/member/${item.userId}`} style={{ fontWeight: 600, color: 'var(--color-text)', textDecoration: 'none' }}>{item.name}</Link>
+                      : <span style={{ fontWeight: 600, color: 'var(--color-text)' }}>{item.name}</span>}
                     <span style={{ color: 'var(--color-text-muted)' }}> {item.label}</span>
                     <div style={{ fontSize: 13, color: 'var(--color-text-faint)', marginTop: 1 }}>{relativeTime(item.at)}</div>
                   </div>
@@ -88,39 +92,27 @@ export default function HappeningPage() {
       </section>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-        <section className="card" style={{ padding: 24 }} aria-labelledby="builders-title">
-          <h2 id="builders-title" className="community-section-title">
-            <Hammer size={15} color="#7A5718" aria-hidden /> Top builders this week
-          </h2>
-          {builders.length === 0 ? (
-            <div className="builders-empty">
-              {/* An empty podium reads as an invitation rather than a gap. */}
-              <ol className="builders-strip builders-strip--ghost" aria-hidden>
-                {[1, 2, 3].map(n => (
-                  <li key={n}>
-                    <span className="builders-rank">{n}</span>
-                    {n === 1 ? <span className="builders-ghost-name">Your name here?</span> : <span className="builders-ghost-bar" />}
-                  </li>
-                ))}
-              </ol>
-              <p className="builders-empty-text">
-                The board is still empty this week. Add one word or recording and you&apos;re on it.
-              </p>
-              <Link href="/contribute" className="btn-primary builders-empty-cta">Add something</Link>
-            </div>
-          ) : (
+        {/* While nobody has scored this week, the empty board is hidden and
+            the Founding Contributors card takes its place. */}
+        {builders.length === 0 ? (
+          <FoundingContributors data={founders} compact />
+        ) : (
+          <section className="card" style={{ padding: 24 }} aria-labelledby="builders-title">
+            <h2 id="builders-title" className="community-section-title">
+              <Hammer size={15} color="#7A5718" aria-hidden /> Top builders this week
+            </h2>
             <ol className="builders-strip">
               {builders.map(b => (
                 <li key={b.userId}>
                   <span className="builders-rank">{b.rank}</span>
-                  <Link href={`/member/${b.userId}`}>{b.name}</Link>
+                  {b.linkable === false ? <span>{b.name}</span> : <Link href={`/member/${b.userId}`}>{b.name}</Link>}
                   <span className="builders-score">{b.score} pts</span>
                 </li>
               ))}
             </ol>
-          )}
-          <Link href="/community/leaderboard" className="builders-board-link">See the full board <ArrowRight size={15} aria-hidden /></Link>
-        </section>
+            <Link href="/community/leaderboard" className="builders-board-link">See the full board <ArrowRight size={15} aria-hidden /></Link>
+          </section>
+        )}
 
         {needsVoice.length > 0 && (
           <section className="card" style={{ padding: 24 }} aria-labelledby="needs-voice-title">
