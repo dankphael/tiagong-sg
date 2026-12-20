@@ -64,7 +64,7 @@ Show it beside every Record button (short version) and on `/signin` and the firs
 - **"From your profile":** this needs a working delete button. Until one exists, say "email us and we'll delete it within 7 days".
 - **Family link:** when the family link exists, the member who made it reads this note to or with the older speaker. Add a line to the link screen: "Your grandchild made this link. They can delete these recordings for you."
 
-**中文 (short and full): [CLO 中文].** Please write it plainly enough for a reader in their 70s, and keep 录音 / 删除 / 名字 or 化名 in the text.
+**中文:** done by the CLO in PR #104 (`ops/linguistics/elder-first-zh.md`): the short line, the full note, the interim email line and the family-link line. The same two conditions apply.
 
 ---
 
@@ -103,6 +103,7 @@ Used at clan associations, Active Ageing Centres and community centres. Print on
 - **QR:** placeholder. Point it at `tiagongsg.com/?from=poster` for now; switch to the family link or "Record 5 words" link once the CTO builds it. Test-scan from 1 m before printing.
 - **Text:** no photos of people, no dialect words on the sheet (each would need its own CLO check).
 - **Under 18:** add "Under 18? Ask a parent first" if the venue has young visitors.
+- **中文 for the sheet:** in PR #104 (`ops/linguistics/elder-first-zh.md`). The headline stays 您的方言，值得被听见.
 - Pairs with the earlier "Record our elders" event poster (PR #62); this sheet is the standing one for a notice board.
 
 ---
@@ -137,13 +138,15 @@ Shown in place of the empty leaderboards until the first 10 places fill.
 
 | # | Word (entry id) | Why it's debatable | Caption |
 |---|---|---|---|
-| 1 | 阿嬤 Grandma (`de7945f4-7f51-4c80-8c0b-9e53557485e8`) | Paternal vs maternal grandma: many families use different words | **What did you call your grandma in Teochew?** Our dictionary has 阿嬤, but lots of families had a different word for Mum's mum. Record how *your* family said it 👇 [link] |
-| 2 | 爸爸 Father (`fbcd4019-863b-4e00-8d8d-109f280dc667`) | Our draft looks like Mandarin; families say many different things | **How did you call your father in Teochew?** Our draft says 爸爸, and we're not sure that's how Teochew families talk. Show us 👇 [link] |
-| 3 | 媽媽 Mother (`67191a41-d980-401c-b030-f022c833ee4b`) | Same as above | **And Mum?** Every Teochew family seems to say it a bit differently. Record yours, in your own voice 👇 [link] |
-| 4 | 今仔日 Today (`8b61636e-6dd6-4ede-9a87-36ea7eacf766`) | The draft's form may be Hokkien, not Teochew | **"Today" in Teochew: help us get it right.** Our AI draft might have mixed it up with Hokkien. Teochew speakers, how do you say it? 👇 [link] |
+| 1 | 阿媽 / 阿嬤 Grandma (`de7945f4-7f51-4c80-8c0b-9e53557485e8`) | Teochew usually writes 阿媽 (CLO); and families split paternal vs maternal grandma | **What did you call your grandma in Teochew?** We've seen it written 阿媽 and 阿嬤, but lots of families had a different word for Mum's mum. Record how *your* family said it 👇 [link] |
+| 2 | 爸爸 Father (`fbcd4019-863b-4e00-8d8d-109f280dc667`) | The draft looks like Mandarin; Teochew is usually 阿爸 (CLO) | **How did you call your father in Teochew?** Our draft says 爸爸, and we're not sure that's how Teochew families talk. Show us 👇 [link] |
+| 3 | 媽媽 Mother (`67191a41-d980-401c-b030-f022c833ee4b`) | The draft looks like Mandarin; Teochew is usually 阿母 (CLO) | **And Mum?** Every Teochew family seems to say it a bit differently. Record yours, in your own voice 👇 [link] |
+| 4 | 今日 Today (`8b61636e-6dd6-4ede-9a87-36ea7eacf766`) | The draft has the Hokkien form 今仔日; Teochew says 今日 (CLO). The card shows 今日 | **"Today" in Teochew: help us get it right.** Our AI draft might have mixed it up with Hokkien. Teochew speakers, how do you say it? 👇 [link] |
 | 5 | 計程車 Taxi (`97d93fee-44b0-40cd-91e8-d94661f2a8ae`) | Singapore families may use a loanword (e.g. from English "taxi") rather than this | **How does your family say "taxi" in Teochew?** The textbook word, or something very Singapore? Record it 👇 [link] |
 | 6 | 公車 Bus (`5e31ea92-bcc1-4b32-ac39-34a2d7d11d8b`) | Same: textbook vs Singapore everyday | **Last one: "bus".** Did your ah ma say the textbook word or the Singapore one? Tell us in your own voice 👇 [link] |
 
-**The CLO decides:** whether each "why it's debatable" note is right, and whether to swap any word for a better one (the 100-word sprint list may give stronger picks). Hashtags, if any: #Teochew #潮州话 #SGdialects.
+**CLO checked (21 Dec, #104 message):** all six are fine as questions, with the fixes above.
+- **Cards 2 and 3:** show the draft word, since the post asks whether it's right.
+- **Spares if any post falls through:** the sprint list (#101) words with real family variation: 魚 Fish, 去 Go, 明日 Tomorrow, 昨日 Yesterday. Same format, characters and English only. Hashtags, if any: #Teochew #潮州话 #SGdialects.
 
 **After each post:** add a line in the comments the next day, e.g. "3 of you recorded it. Thank you! A checker is listening now." Use real numbers only.
