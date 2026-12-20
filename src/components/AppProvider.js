@@ -24,6 +24,29 @@ function readReferralLabel() {
   try { return sessionStorage.getItem(REFERRAL_SESSION_KEY); } catch { return null; }
 }
 
+// Stay signed in while active: once a day, ask the server to swap a session
+// older than a week for a fresh one (see /api/auth/refresh).
+const SESSION_CHECKED_KEY = "tg_session_checked";
+function renewSessionDaily(token) {
+  const today = new Date().toISOString().slice(0, 10);
+  try {
+    if (localStorage.getItem(SESSION_CHECKED_KEY) === today) return;
+    localStorage.setItem(SESSION_CHECKED_KEY, today);
+  } catch {
+    return;
+  }
+  fetch("/api/auth/refresh", { method: "POST", headers: { Authorization: `Bearer ${token}` } })
+    .then(r => (r.ok ? r.json() : null))
+    .then(data => {
+      // Only replace the token this tab started with (not one from a
+      // sign-out or another sign-in that happened meanwhile).
+      if (data?.token && localStorage.getItem("auth_token") === token) {
+        localStorage.setItem("auth_token", data.token);
+      }
+    })
+    .catch(() => {});
+}
+
 function readGuestProgress() {
   try {
     const raw = localStorage.getItem(GUEST_KEY);
@@ -422,6 +445,7 @@ export function AppProvider({ children }) {
               setDailyCompleted(data.user.lastDailyDate === today);
             }
             loadBookmarks(token);
+            renewSessionDaily(token);
           } else {
             localStorage.removeItem("auth_token");
             restoreProgress(readGuestProgress());
