@@ -19,7 +19,30 @@ const EXTRA_CARDS_MAP = {
 const SPEED_CATS = ["greetings", "numbers", "food", "verbs", "family", "emotions", "hawker", "travel", "body", "time", "daily_life"];
 
 // Flashcard deck: hardcoded lessons + dictionary words with full rich data.
+// Dictionary-only topics with fewer cards than this (some have one word:
+// Questions, Comparison, Singapore, Appearance) are shown as one "More words"
+// deck instead of a row of one-card topics. Lesson topics are never merged.
+export const MIXED_TOPIC = "more_words";
+export const SMALL_TOPIC_MIN = 6;
+
+export function smallTopicIds(apiWords, dialectId) {
+  if (!dialectId) return new Set();
+  const lessonTopics = new Set(categories.map(c => c.id));
+  const counts = {};
+  for (const w of apiWords) {
+    if (w.dialect !== dialectId) continue;
+    for (const t of w.tags || []) if (!lessonTopics.has(t)) counts[t] = (counts[t] || 0) + 1;
+  }
+  return new Set(Object.keys(counts).filter(t => counts[t] < SMALL_TOPIC_MIN));
+}
+
 export function buildCardsForCategory(apiWords, dialectId, catId) {
+  if (catId === MIXED_TOPIC) {
+    const small = smallTopicIds(apiWords, dialectId);
+    return apiWords
+      .filter(w => w.dialect === dialectId && (w.tags || []).some(t => small.has(t)))
+      .map(dictionaryCard);
+  }
   const dictForCat = dialectId ? apiWords.filter(w => w.dialect === dialectId && (w.tags || []).includes(catId)) : [];
   const staticCards = (dialectId && lessons[dialectId]?.[catId]) || [];
   const richStatic = staticCards.map(sc => {
@@ -42,7 +65,12 @@ export function buildCardsForCategory(apiWords, dialectId, catId) {
     }
     return { ...sc, ipa: '', pos: '', examples: [], frequency: 'common', register: 'informal', fromDictionary: false, staticSource: 'lessons' };
   });
-  const dictCards = dictForCat.filter(d => !staticCards.find(s => s.phrase === d.headword?.romanized)).map(d => ({
+  const dictCards = dictForCat.filter(d => !staticCards.find(s => s.phrase === d.headword?.romanized)).map(dictionaryCard);
+  return [...richStatic, ...dictCards];
+}
+
+function dictionaryCard(d) {
+  return {
     phrase: d.headword?.romanized || '',
     chinese: d.headword?.traditional || '',
     meaning: d.definitions?.[0]?.english || '',
@@ -54,8 +82,7 @@ export function buildCardsForCategory(apiWords, dialectId, catId) {
     register: d.register || 'informal',
     fromDictionary: true,
     wordId: d.id,
-  }));
-  return [...richStatic, ...dictCards];
+  };
 }
 
 // Speed Round: generate questions from lessons + expanded data + dictionary.

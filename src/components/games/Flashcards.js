@@ -5,7 +5,7 @@ import { useApp } from "@/components/AppProvider";
 import { STORY_QUIZ_ENABLED } from "@/lib/learnModes";
 import { ArrowLeft, ArrowRight, Repeat, Languages } from "lucide-react";
 import { categories } from "@/data/staticData";
-import { buildCardsForCategory } from "@/lib/gameDecks";
+import { buildCardsForCategory, smallTopicIds, MIXED_TOPIC } from "@/lib/gameDecks";
 import { staticPhraseId } from "@/lib/wordId";
 import { CATEGORY_ICONS, topicLabel, MAIN_TOPICS } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
@@ -63,7 +63,10 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
       {(() => {
         const dictTags = dialectId ? [...new Set(apiWords.filter(w => w.dialect === dialectId).flatMap(w => w.tags || []))] : [];
         const staticCats = categories.map(c => c.id);
-        const dictOnlyTags = dictTags.filter(t => !staticCats.includes(t)).map(t => ({ id: t }));
+        // Topics with only a few words go together in one "More words" deck.
+        const small = smallTopicIds(apiWords, dialectId);
+        const dictOnlyTags = dictTags.filter(t => !staticCats.includes(t) && !small.has(t)).map(t => ({ id: t }));
+        if (small.size > 0) dictOnlyTags.push({ id: MIXED_TOPIC });
         const allCats = [...categories, ...dictOnlyTags].map(c => ({ ...c, label: topicLabel(c.id) }));
         // Eight everyday topics first; the long tail (some with one or two
         // words) behind "More topics", so a phone shows a short row. The
