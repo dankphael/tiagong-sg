@@ -113,7 +113,7 @@ export default function LeaderboardPage() {
             {leaderboard?.champions?.length > 0 && (
               <div style={{ background: 'linear-gradient(135deg, #FEF3E2, #FEF9E7)', border: '1px solid #D4860B30', borderRadius: 12, padding: '12px 14px', marginBottom: 16 }}>
                 <div style={{ fontSize: 13, fontWeight: 700, color: '#8B6020', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 5 }}>
-                  <Crown size={13} /> Last week&apos;s champions
+                  <Crown size={13} />{" "}Last week&apos;s champions
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                   {leaderboard.champions.map(c => (
