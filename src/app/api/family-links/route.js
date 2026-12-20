@@ -1,8 +1,7 @@
 import { query } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
-import { getEntry } from '@/lib/review';
 import {
-  newToken, hashToken, pickWords, LINK_DAYS, MAX_CLIPS, OPEN_LINKS_PER_MAKER, LINKS_PER_DAY,
+  newToken, hashToken, pickWords, wordCard, LINK_DAYS, MAX_CLIPS, OPEN_LINKS_PER_MAKER, LINKS_PER_DAY,
 } from '@/lib/familyLink';
 
 // Family Recording Links (ops/tech/family-link.md).
@@ -83,11 +82,10 @@ export async function GET(req) {
     const now = new Date();
     const out = links.map(l => {
       const mine = clips.filter(c => c.family_link_id === l.id).map(c => {
-        const e = getEntry(c.word_id);
+        const card = wordCard(c.word_id, l.dialect);
         return {
           id: c.id, wordId: c.word_id, status: c.status, clipId: c.clip_id, createdAt: c.created_at,
-          characters: e?.headword?.traditional || e?.headword?.simplified || '',
-          english: e?.definitions?.[0]?.english || '',
+          characters: card?.characters || '', english: card?.english || '',
         };
       });
       const open = !l.closed_at && new Date(l.expires_at) > now && mine.length < l.max_clips;
