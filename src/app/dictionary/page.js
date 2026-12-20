@@ -11,8 +11,8 @@ import {
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { SealChip, ContributeCallout, DraftBadge, isDraftEntry } from "@/components/ui";
-import { dialects, lessons } from "@/data/staticData";
-import { staticPhraseId, communityWordId } from "@/lib/wordId";
+import { dialects } from "@/data/staticData";
+import { communityWordId } from "@/lib/wordId";
 import ContributionModal from "@/components/ContributionModal";
 import WordDetailModal from "@/components/WordDetailModal";
 import VariantChips from "@/components/VariantChips";
@@ -119,32 +119,15 @@ export default function DictionaryPage() {
       .catch(() => {});
   }, [currentUser?.id]);
 
-  // Build flat, searchable phrase database across all dialects. Every card
-  // gets a stable wordId — dictionary entries use their DB uuid, static
-  // lesson phrases and accepted community new-words get a deterministic
-  // synthetic id (src/lib/wordId.js) — so comments, error reports, suggested
-  // edits, and recordings can anchor to any card, not just DB-backed ones.
+  // Build a flat, searchable list across all dialects. The dictionary
+  // (public/dictionary.json) is the single source here: the static lesson
+  // phrases in src/data/staticData.js stay in lessons, flashcards and games
+  // but are no longer mixed into the dictionary. Accepted community
+  // new-words are added on top. Every card has a stable wordId (DB uuid, or
+  // a synthetic id from src/lib/wordId.js for community words) so comments,
+  // reports, edits and recordings can anchor to it.
   const allPhrases = useMemo(() => {
     const result = [];
-    for (const [dialectId, dialectData] of Object.entries(lessons)) {
-      const dialectInfo = dialects.find(d => d.id === dialectId);
-      for (const [category, phrases] of Object.entries(dialectData)) {
-        for (const p of phrases) {
-          const wordId = staticPhraseId(dialectId, category, p.phrase);
-          result.push({
-            ...p,
-            wordId,
-            dialect: dialectId,
-            dialectName: dialectInfo?.name || dialectId,
-            dialectColor: dialectInfo?.color || "#666",
-            dialectIcon: dialectInfo?.icon || "",
-            category,
-            variants: overlay.variants[wordId] || [],
-            verifiedBy: p.verifiedBy || null,
-          });
-        }
-      }
-    }
     for (const word of apiWords) {
       const dialectInfo = dialects.find(d => d.id === word.dialect);
       const cat = word.tags?.[0] || "other";
@@ -186,9 +169,9 @@ export default function DictionaryPage() {
   }, [apiWords, overlay]);
 
   // Deep-link support: /dictionary?word=<id> opens that entry's detail modal
-  // once the dictionary has loaded — resolves against all three card
-  // namespaces (DB entries, static phrases, community new-words), so Share
-  // links work regardless of which kind of card was shared.
+  // once the dictionary has loaded — resolves against dictionary entries and
+  // community new-words. Old share links to a static lesson phrase no longer
+  // match anything and just open the dictionary.
   useEffect(() => {
     if (allPhrases.length === 0) return;
     const id = new URLSearchParams(window.location.search).get('word');
