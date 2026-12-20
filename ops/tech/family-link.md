@@ -25,7 +25,9 @@ Owner: CTO. Status: **approved by the GM on 2026-12-21 (owner can reverse); buil
 
 - **The speaker must be an adult.** The consent screen has a separate "I am 18 or older" button. If someone taps "I'm under 18", the page stops with "Please ask an adult in your family to record. Thank you!" and nothing is saved. We can't verify this, as with the age question at sign-up; the review step is the backstop: a reviewer who hears a child rejects the clip.
 - **The link maker can be any member 13+.** A teen recording a grandparent is the main use.
-- **Credit:** the default is the neutral **"A tiagongSG family"**. An adult maker (18+) can opt in to **"{display name}'s family"** when making the link; teens can't, so a teen is never named. The private label is never shown.
+- **Credit:** the default is the neutral **"A tiagongSG family"**. An adult maker (18+) can choose instead **"{display name}'s family"**, or **"Recorded at {place}"** for a centre session (`family_links.credit_place`, migration `20261221030000`). Teens can't, so a teen is never named. The private label is never shown.
+- **Speaker nickname** (optional, off by default, up to 30 characters, nothing phone-like): typed on the hello screen and kept on each clip. The reviewer approves it with the clip, or approves "without nickname". The public credit is then "{nickname} ({base credit})", e.g. "Ah Huat (Recorded at Bedok AAC)". Guests get the same option; their base credit is "A tiagongSG visitor".
+- **Checking only:** a reviewer can approve a clip as checking-only even if the speaker said learners may hear it.
 - **No personal data about the speaker is collected:** no name, age or phone number. The maker may add a private label for their own list (e.g. "Ah Ma"), which only they and the reviewers see. It is never public and never in the URL.
 
 ## The link

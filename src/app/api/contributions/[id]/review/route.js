@@ -3,7 +3,7 @@ import { requireActiveAuth } from '@/lib/auth';
 import { insertVariant, resolveContributorName } from '@/lib/variants';
 import { awardConfirmXp, clawbackXp } from '@/lib/contribXp';
 import { communityWordId } from '@/lib/wordId';
-import { creditFor, GUEST_CREDIT } from '@/lib/familyLink';
+import { creditFor, withNickname, GUEST_CREDIT } from '@/lib/familyLink';
 
 // PATCH {action: 'accept'|'reject', note} — a custodian reviews a pending
 // contribution. Only 'new_word' (mints a brand-new dictionary card) and
@@ -21,7 +21,9 @@ export async function PATCH(req, { params }) {
 
   try {
     const { id } = await params;
-    const { action, note } = await req.json();
+    // checkingOnly: approve as 'review_only' even if the speaker said yes.
+    // dropNickname: approve the clip but not the speaker's nickname.
+    const { action, note, checkingOnly, dropNickname } = await req.json();
 
     if (!['accept', 'reject'].includes(action)) {
       return Response.json({ error: 'Invalid action' }, { status: 400 });
@@ -59,7 +61,12 @@ export async function PATCH(req, { params }) {
           await client.query(`DELETE FROM contributions WHERE id = $1`, [contribution.id]);
           return { id: contribution.id, status: 'deleted' };
         }
-        const isPublic = isGuest ? contribution.payload?.voicePublic === true : link?.voice_public === true;
+        const isPublic = checkingOnly !== true &&
+          (isGuest ? contribution.payload?.voicePublic === true : link?.voice_public === true);
+        if (dropNickname === true && contribution.payload?.nickname) {
+          await client.query(`UPDATE contributions SET payload = payload - 'nickname' WHERE id = $1`, [contribution.id]);
+        }
+        const nickname = dropNickname === true ? null : contribution.payload?.nickname || null;
         const updated = await client.query(
           `UPDATE contributions SET status = $1, reviewer_id = $2, review_note = $3, reviewed_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
            WHERE id = $4
@@ -67,7 +74,7 @@ export async function PATCH(req, { params }) {
           [isPublic ? 'accepted' : 'review_only', decoded.userId, note || null, id]
         );
         if (isPublic) {
-          const credit = isGuest ? GUEST_CREDIT : await creditFor(link, client);
+          const credit = withNickname(isGuest ? GUEST_CREDIT : await creditFor(link, client), nickname);
           // The public variant gets only the clip id: never a guest's daily
           // key, delete hash or consent details.
           const publicPayload = { audioClipId: contribution.payload?.audioClipId, source: contribution.payload?.source };
