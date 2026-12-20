@@ -8,6 +8,7 @@ import { buildCardsForCategory } from "@/lib/gameDecks";
 import { staticPhraseId } from "@/lib/wordId";
 import { CATEGORY_ICONS } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
+import FlipToggle, { hiddenFaceProps } from "@/components/games/FlipToggle";
 import HearItButton from "@/components/HearItButton";
 
 export default function Flashcards({ dialect, dialectId, selectedCategory, onSelectCategory, onSwitchMode }) {
@@ -103,14 +104,12 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
           </div>
 
           {/* Flashcard */}
-          <div className="card-3d flashcard" style={{ marginBottom: 20, position: "relative" }} onClick={() => setFlipped(!flipped)}
-            role="button" tabIndex={0} aria-label="Flip card"
-            onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFlipped(!flipped); } }}>
+          <div className={`card-3d flashcard${flipped && currentCard?.examples?.length ? " flashcard-tall" : ""}`} style={{ marginBottom: 20, position: "relative" }} onClick={() => setFlipped(!flipped)}>
             <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
               <ReportButton dialectId={dialectId} card={currentCard} gameMode="flashcards" category={selectedCategory} />
             </div>
             <div className={`card-inner ${flipped ? "flipped" : ""}`} style={{ height: "100%", width: "100%" }}>
-              <div className="card-face" style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", borderRadius: 20 }}>
+              <div className="card-face" {...hiddenFaceProps(flipped)} style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", borderRadius: 20 }}>
                 <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", marginBottom: 14 }}>Tap to reveal meaning</div>
                 <div className="romanized" style={{ fontSize: "clamp(28px, 9vw, 44px)", fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>
                   {currentCard?.phrase}
@@ -121,13 +120,13 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
                 <div style={{ fontSize: 13, color: "rgba(255,255,255,0.45)", marginTop: 8, fontStyle: "italic" }}>
                   /{currentCard?.romanisation}/
                 </div>
-                <span onClick={(e) => e.stopPropagation()} style={{ marginTop: 16 }}>
-                  <HearItButton wordId={currentWordId} dialect={dialectId} phrase={currentCard?.phrase}
+                <span onClick={(e) => e.stopPropagation()} style={{ display: "flex", justifyContent: "center", marginTop: 16 }}>
+                  <HearItButton wordId={currentWordId} dialect={dialectId} phrase={currentCard?.phrase} align="center"
                     className="btn-tts" mutedColor="rgba(255,255,255,0.6)"
                     style={{ padding: "8px 20px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-pill)", color: "white" }} />
                 </span>
               </div>
-              <div className="card-face card-back" style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", cursor: "pointer", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px", overflowY: "auto" }}>
+              <div className="card-face card-back" {...hiddenFaceProps(!flipped)} style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", cursor: "pointer", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px", overflowY: "auto" }}>
                 <div style={{ fontSize: 13, letterSpacing: 3, color: "var(--color-text-muted)", textTransform: "uppercase", marginBottom: 10 }}>Meaning</div>
                 <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 700, color: "#1B1511", textAlign: "center", padding: "0 12px" }}>
                   {currentCard?.meaning}
@@ -162,14 +161,16 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
                     ))}
                   </div>
                 )}
-                <span onClick={(e) => e.stopPropagation()} style={{ marginTop: 12 }}>
-                  <HearItButton wordId={currentWordId} dialect={dialectId} phrase={currentCard?.phrase} label="Hear pronunciation"
+                <span onClick={(e) => e.stopPropagation()} style={{ display: "flex", justifyContent: "center", marginTop: 12 }}>
+                  <HearItButton wordId={currentWordId} dialect={dialectId} phrase={currentCard?.phrase} label="Hear pronunciation" align="center"
                     className="btn-tts"
                     style={{ padding: "8px 20px", background: `${dialect.color}15`, border: `1px solid ${dialect.color}40`, borderRadius: "var(--radius-pill)", color: dialect.color }} />
                 </span>
               </div>
             </div>
           </div>
+
+          <FlipToggle flipped={flipped} onToggle={() => setFlipped(!flipped)} />
 
           {/* Know it / Still learning + nav */}
           {flipped ? (

@@ -6,6 +6,7 @@ import { Star, Repeat } from "lucide-react";
 import { buildReviewQueue } from "@/lib/gameDecks";
 import { staticPhraseId } from "@/lib/wordId";
 import ReportButton from "@/components/games/ReportButton";
+import FlipToggle, { hiddenFaceProps } from "@/components/games/FlipToggle";
 import HearItButton from "@/components/HearItButton";
 
 export default function Review({ dialect, dialectId, autoStart }) {
@@ -73,29 +74,29 @@ export default function Review({ dialect, dialectId, autoStart }) {
         <div className="progress-fill" style={{ width: `${((pos + 1) / queue.length) * 100}%`, background: dialect.color }} />
       </div>
 
-      <div className="card-3d flashcard" style={{ marginBottom: 20, position: "relative" }} onClick={() => setFlipped(!flipped)}
-        role="button" tabIndex={0} aria-label="Flip card"
-        onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFlipped(!flipped); } }}>
+      <div className="card-3d flashcard" style={{ marginBottom: 20, position: "relative" }} onClick={() => setFlipped(!flipped)}>
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={card} gameMode="review" category={item.category} />
         </div>
         <div className={`card-inner ${flipped ? "flipped" : ""}`} style={{ height: "100%", width: "100%" }}>
-          <div className="card-face" style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", borderRadius: 20 }}>
+          <div className="card-face" {...hiddenFaceProps(flipped)} style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", borderRadius: 20 }}>
             <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", marginBottom: 14 }}>Tap to reveal meaning</div>
             <div className="romanized" style={{ fontSize: "clamp(28px, 9vw, 44px)", fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>{card.phrase}</div>
             <div style={{ fontFamily: "var(--font-chinese)", fontSize: 26, color: "rgba(255,255,255,0.75)", marginTop: 8 }}>{card.chinese}</div>
-            <span onClick={(e) => e.stopPropagation()} style={{ marginTop: 16 }}>
-              <HearItButton wordId={cardWordId} dialect={dialectId} phrase={card.phrase}
+            <span onClick={(e) => e.stopPropagation()} style={{ display: "flex", justifyContent: "center", marginTop: 16 }}>
+              <HearItButton wordId={cardWordId} dialect={dialectId} phrase={card.phrase} align="center"
                 className="btn-tts" mutedColor="rgba(255,255,255,0.6)"
                 style={{ padding: "8px 20px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-pill)", color: "white" }} />
             </span>
           </div>
-          <div className="card-face card-back" style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>
+          <div className="card-face card-back" {...hiddenFaceProps(!flipped)} style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>
             <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 700, color: "#1B1511", textAlign: "center", padding: "0 12px" }}>{card.meaning}</div>
             <div style={{ fontSize: 14, color: dialect.color, marginTop: 8, fontWeight: 600 }}>{card.romanisation}</div>
           </div>
         </div>
       </div>
+
+      <FlipToggle flipped={flipped} onToggle={() => setFlipped(!flipped)} />
 
       <div style={{ display: "flex", gap: 10, marginBottom: 24 }}>
         <button className="btn-hover" onClick={() => {
