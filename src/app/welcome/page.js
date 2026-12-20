@@ -29,6 +29,9 @@ export default function WelcomePage() {
 
   function goTo(idx) {
     setStep(idx);
+    // Each step starts at the top: on a phone, picking a dialect from lower
+    // down the list left the first card half off the screen.
+    window.scrollTo({ top: 0 });
   }
 
   function pickDialect(d) {
@@ -39,7 +42,9 @@ export default function WelcomePage() {
 
   function onKnowCard() {
     setEarnedXp(x => x + 10);
-    awardXp('greetingLearned', 'greeting learned');
+    // No toast: this screen counts the points itself ("You earned 30 XP" at
+    // the end), and three toasts in a row covered the step dots.
+    awardXp('greetingLearned', 'greeting learned', { toast: false });
     if (cardIndex < microCards.length - 1) {
       setFlipped(false);
       setTimeout(() => setCardIndex(i => i + 1), 150);

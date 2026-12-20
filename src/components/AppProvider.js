@@ -130,13 +130,17 @@ export function AppProvider({ children }) {
   // there) — the amount is looked up locally for the optimistic update and
   // toast, but the server independently looks it up again from `source`
   // and is what actually persists; the client never sends a raw number.
-  const awardXp = useCallback((source, label) => {
+  // { toast: false } skips the "+N" toast, for screens that show their own
+  // running total (/welcome), where three toasts in a row covered the page.
+  const awardXp = useCallback((source, label, { toast = true } = {}) => {
     const amount = XP_REWARDS[source];
     if (!amount) return;
     setXp(x => x + amount);
-    const id = ++toastId;
-    setToasts(t => [...t, { id, text: `+${amount} points${label ? ` — ${label}` : ""}`, type: "xp" }]);
-    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 1800);
+    if (toast) {
+      const id = ++toastId;
+      setToasts(t => [...t, { id, text: `+${amount} points${label ? ` — ${label}` : ""}`, type: "xp" }]);
+      setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 1800);
+    }
 
     // No-op for guests (no token yet) — their XP stays purely local until
     // they sign in, at which point it is NOT merged in (see
