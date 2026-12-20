@@ -18,7 +18,7 @@ Replaces "…with words recorded by native speakers across Singapore, then add y
 
 **N** is the one phrase count the Engineer is settling (3,011, 2,789 or 1,377 today). The **0** must come live from the database: the number of words with at least one approved real recording. Never hard-code it.
 
-### Option A: the honest ask (recommended)
+### Option A: the honest ask (**chosen**: GM for the owner, 21 Dec)
 > **Our dialects, in real Singaporean voices**
 > Every word here is an AI draft for now. Help us replace them with real voices: **0 of N words recorded.**
 > [ 🎙 Record a word ]  [ Start learning ]
@@ -122,7 +122,7 @@ Shown in place of the empty leaderboards until the first 10 places fill.
 **Rules to show on a small "How it works" line:**
 > A place goes to anyone with at least one recording approved by a checker. One place per person.
 
-**Owner to confirm:** "stays here for good" is permanent, so the owner must approve it. The fallback is "Your name stays here while the site runs."
+**Decided (21 Dec):** the credit is permanent, but the person can switch to a nickname or remove their name any time. Add under the card: *"You can change or remove your name any time from your profile."*
 
 ---
 
