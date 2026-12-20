@@ -118,7 +118,10 @@ export function isDraftEntry(word) {
 const DRAFT_EXPLAINER = "Drafted with AI and not yet checked by a native speaker, so the meaning, spelling or tones may be off.";
 
 export function DraftBadge() {
-  return <span className="draft-badge" title={DRAFT_EXPLAINER}>AI draft</span>;
+  // The explainer is also in the text (screen-reader only), not just the
+  // title tooltip, which phones and most screen readers never show. Sighted
+  // phone users get the full note when they open the word (DraftNote).
+  return <span className="draft-badge" title={DRAFT_EXPLAINER}>AI draft<span className="sr-only">: {DRAFT_EXPLAINER}</span></span>;
 }
 
 // The longer version, for an entry's detail view.
