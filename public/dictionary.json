@@ -6,7 +6,11 @@
         "traditional": "你好",
         "simplified": "你好",
         "romanized": "lí-hó",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "li ho",
+          "lee ho"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "interjection",
@@ -49,8 +53,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133368",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "7f4e0a23-ec9d-4679-a7ae-3043f2d1efb8",
@@ -115,7 +120,10 @@
         "traditional": "早起好",
         "simplified": "早起好",
         "romanized": "chá-khí-hó",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "cha khi ho"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "interjection",
@@ -158,8 +166,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133443",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "588e01d8-72d2-4679-a1d9-70f3343b3dd2",
@@ -220,7 +229,10 @@
         "traditional": "再見",
         "simplified": "再见",
         "romanized": "chài-kiàn",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chai kian"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "interjection",
@@ -263,8 +275,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133470",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "b5e9a7bc-07e2-4298-97b7-375a68984e54",
@@ -272,7 +285,11 @@
         "traditional": "多謝",
         "simplified": "多谢",
         "romanized": "to-siā",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "toh sia",
+          "to sia"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -316,8 +333,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133478",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "7e066a14-9211-4c1b-9da2-e04b75f8c6a3",
@@ -750,7 +768,11 @@
         "traditional": "飯",
         "simplified": "饭",
         "romanized": "pn̄g",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "png",
+          "bng"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -793,8 +815,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133588",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "36ec6577-97d3-43a6-8edb-d021f080916f",
@@ -802,7 +825,10 @@
         "traditional": "麵",
         "simplified": "面",
         "romanized": "bê",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "mee"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -845,8 +871,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133595",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "4a22cb5f-c5cb-4967-a2cc-9a9c377fcd80",
@@ -854,7 +881,11 @@
         "traditional": "魚",
         "simplified": "鱼",
         "romanized": "hî",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "hi",
+          "hee"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -897,8 +928,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133605",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "b7c3f044-532e-4fe4-97ef-7273963a95e0",
@@ -906,7 +938,11 @@
         "traditional": "肉",
         "simplified": "肉",
         "romanized": "ba̍h",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "bak",
+          "bah"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -949,8 +985,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133612",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "41b121fb-1f32-4c74-8108-c9c780430948",
@@ -958,7 +995,11 @@
         "traditional": "菜",
         "simplified": "菜",
         "romanized": "tshài",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chai",
+          "chye"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -1001,8 +1042,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133619",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "d3792310-4a26-462f-89d8-09edcbbb710b",
@@ -1010,7 +1052,11 @@
         "traditional": "雞",
         "simplified": "鸡",
         "romanized": "ke",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kay",
+          "ke"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -1053,8 +1099,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133627",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "fdd3930e-e64b-4a07-94a1-c01a16fbfbd4",
@@ -1062,7 +1109,11 @@
         "traditional": "豬",
         "simplified": "猪",
         "romanized": "ti",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ti",
+          "dee"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -1105,8 +1156,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133633",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "8cddfecc-4e80-4a42-b783-80772573729e",
@@ -1166,7 +1218,11 @@
         "traditional": "蝦",
         "simplified": "虾",
         "romanized": "hê",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "heh",
+          "hay"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -1209,8 +1265,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133649",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "952c4db4-306e-4529-97b6-962e2a4bb674",
@@ -1270,7 +1327,11 @@
         "traditional": "水",
         "simplified": "水",
         "romanized": "tsuí",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chui",
+          "zui"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -1314,8 +1375,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133664",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "d0b37eb8-b296-439e-b982-b71d77f19515",
@@ -1323,7 +1385,11 @@
         "traditional": "茶",
         "simplified": "茶",
         "romanized": "tê",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "teh",
+          "tay"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -1367,8 +1433,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133675",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "177a0c42-53e8-418f-b248-3157458a9328",
@@ -1481,7 +1548,10 @@
         "traditional": "鹹",
         "simplified": "咸",
         "romanized": "kiâm",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kiam"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "adjective",
@@ -1524,8 +1594,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133694",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "aa7e6bff-ab16-446b-a862-86dfeb2e3002",
@@ -1689,7 +1760,12 @@
         "traditional": "好食",
         "simplified": "好食",
         "romanized": "huó-tsiáh",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ho jiak",
+          "ho chiak",
+          "ho jia"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "adjective",
@@ -1733,9 +1809,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133724",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 好食, was 好吃"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 好食, was 好吃 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "0272b62e-4b23-4a46-b877-772c93201749",
@@ -1743,7 +1819,11 @@
         "traditional": "炒飯",
         "simplified": "炒饭",
         "romanized": "tshá-pn̄g",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "char png",
+          "cha png"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -1786,8 +1866,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133732",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "ae014e7f-16b4-47fa-b05c-ec3c7de17fe8",
@@ -1899,7 +1980,11 @@
         "traditional": "蛋",
         "simplified": "蛋",
         "romanized": "nn̄g",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "neng",
+          "nng"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -1942,8 +2027,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133754",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "e1957f1b-4637-4e26-be49-45dd4660a4c3",
@@ -2367,7 +2453,10 @@
         "traditional": "爸爸",
         "simplified": "爸爸",
         "romanized": "pa-pa",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "papa"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -2410,8 +2499,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133818",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "c317480c-e6e6-4ffb-b1ae-5c1d9c957473",
@@ -2419,7 +2509,10 @@
         "traditional": "媽媽",
         "simplified": "妈妈",
         "romanized": "ma-ma",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "mama"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -2462,8 +2555,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133825",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "b9830862-b5d1-4676-b6da-82f6c5f1107e",
@@ -2471,7 +2565,10 @@
         "traditional": "阿兄",
         "simplified": "阿兄",
         "romanized": "a-hiann",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ah hia"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -2514,9 +2611,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133831",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 阿兄, was 哥哥"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 阿兄, was 哥哥 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "99aeb622-e4c1-4323-a323-0ec7e05b1b67",
@@ -2524,7 +2621,11 @@
         "traditional": "阿姊",
         "simplified": "阿姊",
         "romanized": "a-tsiá",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ah chi",
+          "ah ci"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -2567,9 +2668,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133837",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 阿姊, was 姐姐"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 阿姊, was 姐姐 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "01dbfc6f-3026-4f85-a2f4-b09100def9dc",
@@ -2577,7 +2678,10 @@
         "traditional": "小弟",
         "simplified": "小弟",
         "romanized": "sió-tē",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "sio di"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -2620,9 +2724,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133844",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 小弟, was 弟弟"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 小弟, was 弟弟 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "601a6b79-3798-4291-a832-5d4aed6177b5",
@@ -2683,7 +2787,11 @@
         "traditional": "阿公",
         "simplified": "阿公",
         "romanized": "a-kong",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ah kong",
+          "akong"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -2726,9 +2834,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133857",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 阿公, was 爷爷"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 阿公, was 爷爷 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "33d06689-89c4-4249-a79d-41de2d2675c4",
@@ -2736,7 +2844,12 @@
         "traditional": "阿嬤",
         "simplified": "阿嬷",
         "romanized": "a-má",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ah ma",
+          "ah mah",
+          "ama"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -2779,9 +2892,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133864",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 阿嬷, was 奶奶"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 阿嬷, was 奶奶 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "36d88ea6-69e3-4b9d-8be4-9b1e7e057493",
@@ -2895,7 +3008,11 @@
         "traditional": "囝",
         "simplified": "囝",
         "romanized": "kiánn",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kia",
+          "kiah"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -2938,9 +3055,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133886",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 囝, was 儿子"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 囝, was 儿子 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "33b00dc5-1e43-4794-a7a5-a2c5e62a48bc",
@@ -2948,7 +3065,11 @@
         "traditional": "老公",
         "simplified": "老公",
         "romanized": "ló-kong",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lao kong",
+          "lau kong"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -2991,8 +3112,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133894",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "fee95938-770c-4bb4-b570-a09513202044",
@@ -3000,7 +3122,11 @@
         "traditional": "老婆",
         "simplified": "老婆",
         "romanized": "ló-pô",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lao po",
+          "lau po"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -3043,8 +3169,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133900",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "892ca95a-c6d5-4456-873f-8d2e252e33d9",
@@ -3315,7 +3442,11 @@
         "traditional": "一",
         "simplified": "一",
         "romanized": "tsi̍t",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chit",
+          "jit"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -3358,8 +3489,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133944",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "fb40e21a-f708-4382-ab8c-3d0e626b8ece",
@@ -3367,7 +3499,11 @@
         "traditional": "二",
         "simplified": "二",
         "romanized": "jī",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ji",
+          "li"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -3410,8 +3546,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133950",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "51c878a2-ed56-4c8c-84ca-f1873fbe93a7",
@@ -3419,7 +3556,11 @@
         "traditional": "三",
         "simplified": "三",
         "romanized": "sann",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "sa",
+          "saa"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -3462,8 +3603,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133957",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "62b5ebf0-f494-458d-a52e-b09bea4cff13",
@@ -3471,7 +3613,10 @@
         "traditional": "四",
         "simplified": "四",
         "romanized": "sì",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "si"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -3514,8 +3659,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133963",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "18a4ca23-1b6a-4c73-83aa-e380604dd1e6",
@@ -3575,7 +3721,10 @@
         "traditional": "六",
         "simplified": "六",
         "romanized": "la̍k",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lak"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -3618,8 +3767,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133979",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "844b2b58-5b76-49fd-b6f5-31b390174af1",
@@ -3679,7 +3829,11 @@
         "traditional": "八",
         "simplified": "八",
         "romanized": "peh",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "peh",
+          "puay"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -3722,8 +3876,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133992",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "0d20c6be-8680-462e-9236-f04f07314f29",
@@ -3783,7 +3938,11 @@
         "traditional": "十",
         "simplified": "十",
         "romanized": "tsa̍p",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chap",
+          "zap"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -3826,8 +3985,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.134008",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "54654451-b1e3-4718-8aab-2355d9773033",
@@ -4043,7 +4203,11 @@
         "traditional": "頭",
         "simplified": "头",
         "romanized": "thau",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "tau",
+          "thau"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -4086,8 +4250,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.134049",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "1183ebb1-f40b-412e-a3f7-b2ea070ac31f",
@@ -4095,7 +4260,10 @@
         "traditional": "目",
         "simplified": "目",
         "romanized": "bak-tshiu",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "bak chiu"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -4138,9 +4306,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.134056",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 目, was 眼 (Mandarin meaning kept as 眼睛)"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 目, was 眼 (Mandarin meaning kept as 眼睛) | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "3728401e-00c5-4a86-a363-789281f60380",
@@ -4148,7 +4316,11 @@
         "traditional": "鼻",
         "simplified": "鼻",
         "romanized": "phi",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "pi",
+          "phi"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -4191,8 +4363,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.134091",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "ba3eb12b-d960-4bfe-9691-65264ccc0da3",
@@ -4200,7 +4373,10 @@
         "traditional": "嘴",
         "simplified": "嘴",
         "romanized": "tshui",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chui"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -4243,8 +4419,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.134097",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "122bf792-9646-41da-8b46-63c992ed5bd6",
@@ -4252,7 +4429,11 @@
         "traditional": "耳",
         "simplified": "耳",
         "romanized": "hi",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "hi",
+          "hee"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -4295,8 +4476,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.134104",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "e353cc78-9f00-46cd-a941-fac7fe452346",
@@ -4304,7 +4486,10 @@
         "traditional": "手",
         "simplified": "手",
         "romanized": "tshiu",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chiu"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -4347,8 +4532,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.134114",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "05364f1c-dcb5-452a-ae02-ecc4b88f16fb",
@@ -4356,7 +4542,11 @@
         "traditional": "腳",
         "simplified": "脚",
         "romanized": "kha",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ka",
+          "kha"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -4399,8 +4589,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.134121",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "9788a9f1-eac2-4039-94bb-bc66ab810443",
@@ -4408,7 +4599,11 @@
         "traditional": "腹肚",
         "simplified": "腹肚",
         "romanized": "pak-too",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "pak tor",
+          "bak tor"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -4451,9 +4646,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.134127",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 腹肚, was 肚子"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 腹肚, was 肚子 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "8c3d7b9e-2efa-4307-875a-d375a809ab5a",
@@ -4776,7 +4971,11 @@
         "traditional": "你好",
         "simplified": "你好",
         "romanized": "nei5 hou3",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "nei ho",
+          "lei ho"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "interjection",
@@ -4819,8 +5018,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954338",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "08836b1d-f67a-4604-bd21-8609a7534394",
@@ -4828,7 +5028,11 @@
         "traditional": "食咗飯未",
         "simplified": "食咗饭未",
         "romanized": "sik6 zo2 faan6 mei6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "sik jor fan mei",
+          "sik zo faan mei"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "expression",
@@ -4872,9 +5076,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954358",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 食咗饭未, was 吃了饭吗 (Mandarin meaning kept as 你吃饱了吗)"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 食咗饭未, was 吃了饭吗 (Mandarin meaning kept as 你吃饱了吗) | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "1de0af24-7096-4951-9f2b-7735e8aa3c18",
@@ -4882,7 +5086,11 @@
         "traditional": "早晨",
         "simplified": "早晨",
         "romanized": "zou2 san4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "jo san",
+          "zou san"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "interjection",
@@ -4925,8 +5133,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954367",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "4df78b65-4fa5-4e56-ae18-64f6ce3d1dd2",
@@ -4934,7 +5143,11 @@
         "traditional": "再見",
         "simplified": "再见",
         "romanized": "zoi3 gin3",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "joi gin",
+          "zoi gin"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "interjection",
@@ -4977,8 +5190,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954374",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "da33c4ff-4a57-4ff2-907d-01ad6fd1a72b",
@@ -4986,7 +5200,11 @@
         "traditional": "多謝",
         "simplified": "多谢",
         "romanized": "do1 ze6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "doh je",
+          "dor jeh"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "verb",
@@ -5030,8 +5248,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954381",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "7ab7993c-e36d-413d-a4a1-ff31574a05fa",
@@ -5146,7 +5365,11 @@
         "traditional": "對唔住",
         "simplified": "对唔住",
         "romanized": "deoi3 m4 zyu6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "dui m ju",
+          "dui mm jue"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "expression",
@@ -5189,9 +5412,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954408",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 对唔住, was 对不起"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 对唔住, was 对不起 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "fccc3487-bbfb-48be-8a25-fb67406e3e3e",
@@ -5199,7 +5422,11 @@
         "traditional": "飯",
         "simplified": "饭",
         "romanized": "faan6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "fan",
+          "faan"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -5242,8 +5469,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954414",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "94c38a7e-845f-45c1-a25f-56e506a9a222",
@@ -5251,7 +5479,11 @@
         "traditional": "麵",
         "simplified": "面",
         "romanized": "min6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "min",
+          "mein"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -5294,8 +5526,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954421",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "b86c0f7c-76e1-4f8e-9f61-0354e50530ba",
@@ -5303,7 +5536,11 @@
         "traditional": "魚",
         "simplified": "鱼",
         "romanized": "jyu4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "yu",
+          "yue"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -5346,8 +5583,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954427",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "33cd9abf-a8b0-4c5e-b91b-27185574bc94",
@@ -5355,7 +5593,10 @@
         "traditional": "肉",
         "simplified": "肉",
         "romanized": "juk6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "yuk"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -5398,8 +5639,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954435",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "eb0513f4-92c4-4ef0-9c34-80823d331aa6",
@@ -5407,7 +5649,11 @@
         "traditional": "菜",
         "simplified": "菜",
         "romanized": "coi3",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "choy",
+          "choi"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -5450,8 +5696,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954451",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "f295d127-0336-4113-87ee-98b5ba9e7d1a",
@@ -5459,7 +5706,10 @@
         "traditional": "雞",
         "simplified": "鸡",
         "romanized": "gai1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "gai"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -5502,8 +5752,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954462",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "689cbf13-0069-4e92-b83b-2b404bca104f",
@@ -5511,7 +5762,11 @@
         "traditional": "豬肉",
         "simplified": "猪肉",
         "romanized": "zyu1 juk6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chu yuk",
+          "jyu yuk"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -5554,8 +5809,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954469",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "06a1364a-f854-4f23-b0d9-572f0a2240c9",
@@ -5615,7 +5871,11 @@
         "traditional": "蝦",
         "simplified": "虾",
         "romanized": "haa1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ha",
+          "har"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -5658,8 +5918,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954552",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "8a1bb915-e749-475a-a7db-9fa299d88015",
@@ -5719,7 +5980,11 @@
         "traditional": "水",
         "simplified": "水",
         "romanized": "seoi2",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "sui",
+          "seoi"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -5763,8 +6028,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954582",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "e1dd77c7-a054-4164-a60b-d95e6270e24c",
@@ -5772,7 +6038,10 @@
         "traditional": "茶",
         "simplified": "茶",
         "romanized": "caa4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "cha"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -5816,8 +6085,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954592",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "f2d6af0e-8b00-4be9-aec1-c8e661303ec5",
@@ -5878,7 +6148,10 @@
         "traditional": "甜",
         "simplified": "甜",
         "romanized": "tim4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "tim"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "adjective",
@@ -5921,8 +6194,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954615",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "c0a25752-03ae-4f87-b11a-6e016b8caa1a",
@@ -5930,7 +6204,10 @@
         "traditional": "鹹",
         "simplified": "咸",
         "romanized": "haam4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ham"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "adjective",
@@ -5973,8 +6250,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954622",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "4354c7a0-02b9-4e67-98fd-3baa021fc45a",
@@ -6138,7 +6416,10 @@
         "traditional": "好食",
         "simplified": "好食",
         "romanized": "hou2 sik6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ho sik"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "adjective",
@@ -6182,9 +6463,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954650",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 好食, was 好吃"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 好食, was 好吃 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "7769b2ed-9d61-43c2-ba0b-9abf690ffa73",
@@ -6192,7 +6473,11 @@
         "traditional": "炒飯",
         "simplified": "炒饭",
         "romanized": "caau2 faan6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chao fan",
+          "chau faan"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -6235,8 +6520,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954656",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "77904f8a-6995-41b1-afd6-d25085fdc212",
@@ -6348,7 +6634,11 @@
         "traditional": "蛋",
         "simplified": "蛋",
         "romanized": "daan2",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "dan",
+          "daan"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -6391,8 +6681,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954682",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "a6231bdd-978f-4590-9f86-9b129a828217",
@@ -6452,7 +6743,11 @@
         "traditional": "爸爸",
         "simplified": "爸爸",
         "romanized": "baa4 baa1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "baba",
+          "papa"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -6495,8 +6790,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954699",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "3f80af9d-9783-4ba5-bd9f-5738ac0610ca",
@@ -6504,7 +6800,10 @@
         "traditional": "媽媽",
         "simplified": "妈妈",
         "romanized": "maa4 maa1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "mama"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -6547,8 +6846,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954706",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "5fa6ece1-cb09-4793-92e9-da6074a80394",
@@ -6556,7 +6856,11 @@
         "traditional": "哥哥",
         "simplified": "哥哥",
         "romanized": "go4 go1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "gor gor",
+          "goh goh"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -6599,8 +6903,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954713",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "d426e450-9573-4a74-af45-443e47bcc9e2",
@@ -6608,7 +6913,11 @@
         "traditional": "家姐",
         "simplified": "家姐",
         "romanized": "gaa1 ze4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ga je",
+          "kar jeh"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -6651,9 +6960,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954720",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 家姐, was 姐姐"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 家姐, was 姐姐 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "7e7465d0-9140-40f7-baa2-b29480007bfb",
@@ -6661,7 +6970,11 @@
         "traditional": "細佬",
         "simplified": "细佬",
         "romanized": "sai3 lou2",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "sai lo",
+          "sai lou"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -6704,9 +7017,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954730",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 细佬, was 弟弟"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 细佬, was 弟弟 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "c711291a-07c3-4fb6-8d2c-7c87ddc134e3",
@@ -6714,7 +7027,11 @@
         "traditional": "細妹",
         "simplified": "细妹",
         "romanized": "sai3 mui2",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "sai mui",
+          "sai mooi"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -6757,9 +7074,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954739",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 细妹, was 妹妹"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 细妹, was 妹妹 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "898ab9be-b81a-4049-96e0-91e27693a608",
@@ -6767,7 +7084,11 @@
         "traditional": "阿爺",
         "simplified": "阿爷",
         "romanized": "aa3 je4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ah yeh",
+          "ah ye"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -6810,9 +7131,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954747",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 阿爷, was 爷爷"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 阿爷, was 爷爷 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "7d4e1811-d043-48be-b4dd-86b20a216680",
@@ -6820,7 +7141,11 @@
         "traditional": "阿嫲",
         "simplified": "阿嫲",
         "romanized": "aa3 maa4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ah ma",
+          "ah mah"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -6863,9 +7188,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954753",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 阿嫲, was 奶奶"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 阿嫲, was 奶奶 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "6dbdbfcb-d20e-4a5e-b31d-fd43e237a4d1",
@@ -6979,7 +7304,11 @@
         "traditional": "仔",
         "simplified": "仔",
         "romanized": "zai2",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "jai",
+          "zai"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -7022,9 +7351,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954772",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 仔, was 儿子"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 仔, was 儿子 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "51b3b53a-9610-48aa-9dd8-17941edcb95a",
@@ -7032,7 +7361,11 @@
         "traditional": "老公",
         "simplified": "老公",
         "romanized": "lou5 gung1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lo gong",
+          "lou gung"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -7075,8 +7408,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954778",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "bb580f3e-864d-4681-89f7-c1dbf2ea9a5a",
@@ -7084,7 +7418,11 @@
         "traditional": "老婆",
         "simplified": "老婆",
         "romanized": "lou5 po4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lo por",
+          "lou po"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -7127,8 +7465,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954786",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "0e5b6d35-351a-4b1e-9c0d-8ec9b105f80f",
@@ -7188,7 +7527,11 @@
         "traditional": "二",
         "simplified": "二",
         "romanized": "ji6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "yi",
+          "ji"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -7231,8 +7574,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954800",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "1addb318-f7bf-4572-884b-c850353661d7",
@@ -7344,7 +7688,10 @@
         "traditional": "五",
         "simplified": "五",
         "romanized": "ng5",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ng"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -7387,8 +7734,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954822",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "475542f8-63f6-401a-a6e4-610f8f302ff1",
@@ -7396,7 +7744,10 @@
         "traditional": "六",
         "simplified": "六",
         "romanized": "luk6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "luk"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -7439,8 +7790,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954828",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "135d2b35-0922-445e-af3c-1134f2e9f92e",
@@ -7448,7 +7800,10 @@
         "traditional": "七",
         "simplified": "七",
         "romanized": "cat1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chat"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -7491,8 +7846,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954835",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "ce434425-d238-42e3-98b7-e1ac39493dfd",
@@ -8384,7 +8740,10 @@
         "traditional": "睏覺",
         "simplified": "睏觉",
         "romanized": "fan3 gaau3",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "fan gau"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "verb",
@@ -8427,9 +8786,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954962",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 睏觉, was 睡觉"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 睏觉, was 睡觉 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "aefacca4-75f1-49dd-8c06-c067644d1ebb",
@@ -8437,7 +8796,10 @@
         "traditional": "食嘢",
         "simplified": "食嘢",
         "romanized": "sik6 je5",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "sik ye"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "verb",
@@ -8480,9 +8842,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954968",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 食嘢, was 吃饭"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 食嘢, was 吃饭 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "14f19ec2-7f10-4c5c-a7b0-53c1e5d07c4e",
@@ -8490,7 +8852,10 @@
         "traditional": "行",
         "simplified": "行",
         "romanized": "haang4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "hang"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "verb",
@@ -8533,9 +8898,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954974",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 行, was 走"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 行, was 走 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "3809bd79-913c-4373-ac73-504b3f43165d",
@@ -8912,7 +9277,10 @@
         "traditional": "換衫",
         "simplified": "换衫",
         "romanized": "wun6 saam1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "wun sam"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "verb",
@@ -8955,9 +9323,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955029",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 换衫, was 换衣服"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 换衫, was 换衣服 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "9a41c476-131e-43ba-b913-e4c5c6ea1b62",
@@ -9593,7 +9961,11 @@
         "traditional": "去",
         "simplified": "去",
         "romanized": "heoi3",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "hui",
+          "heoi"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "verb",
@@ -9636,8 +10008,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955119",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "69490b74-2d3c-4e8a-aa26-d3875dd51fae",
@@ -9645,7 +10018,10 @@
         "traditional": "來",
         "simplified": "来",
         "romanized": "lai4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lai"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "verb",
@@ -9688,8 +10064,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955154",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "f7c65151-d199-4d73-9af8-c1e23077115c",
@@ -10065,7 +10442,10 @@
         "traditional": "聽日",
         "simplified": "听日",
         "romanized": "ting1 jat6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ting yat"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -10108,9 +10488,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955214",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 听日, was 明天"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 听日, was 明天 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "413157fc-b3b6-444d-9e92-8b59828430d4",
@@ -10171,7 +10551,10 @@
         "traditional": "下晝",
         "simplified": "下昼",
         "romanized": "haa6 zau3",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ha jau"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -10214,9 +10597,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955229",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 下昼, was 下午"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 下昼, was 下午 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "f4302d72-d8b5-4eeb-af28-05437792b9e0",
@@ -10224,7 +10607,10 @@
         "traditional": "夜晚",
         "simplified": "夜晚",
         "romanized": "je6 maan5",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ye man"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -10267,9 +10653,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955235",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 夜晚, was 晚上"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 夜晚, was 晚上 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "8431481e-af6d-463c-aacb-f6a72f5d1848",
@@ -10277,7 +10663,11 @@
         "traditional": "而家",
         "simplified": "而家",
         "romanized": "ji4 gaa1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "yi ga",
+          "yi gah"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "adverb",
@@ -10320,9 +10710,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955242",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 而家, was 现在"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 而家, was 现在 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "7f43afd3-d5a1-4ec6-a828-7f8007fae0fa",
@@ -10540,7 +10930,10 @@
         "traditional": "叻沙",
         "simplified": "叻沙",
         "romanized": "lek6 saa1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "laksa"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -10583,8 +10976,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955279",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "8ce98b76-c617-4a68-b32a-5f8e400aaa31",
@@ -10592,7 +10986,11 @@
         "traditional": "海南雞飯",
         "simplified": "海南鸡饭",
         "romanized": "hoi2 naam4 gai1 faan6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "hainanese chicken rice",
+          "hoi nam gai fan"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -10635,8 +11033,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955287",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "f601a240-e225-42cf-a230-d20ee2971c78",
@@ -10644,7 +11043,11 @@
         "traditional": "炒貴刁",
         "simplified": "炒贵刁",
         "romanized": "caau2 gwai3 diu1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "char kway teow",
+          "char kuay teow"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -10687,9 +11090,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955293",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 炒贵刁, was 炒粿条"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 炒贵刁, was 炒粿条 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "a1f8c5ca-d1cc-45b8-9e03-1cfbf7c4d149",
@@ -10697,7 +11100,11 @@
         "traditional": "肉骨茶",
         "simplified": "肉骨茶",
         "romanized": "juk6 gwat1 caa4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "bak kut teh",
+          "yuk gwat cha"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -10740,8 +11147,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955300",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "09090924-1671-423d-a6c9-9ba1511e4f9f",
@@ -10853,7 +11261,10 @@
         "traditional": "冰",
         "simplified": "冰",
         "romanized": "bing1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "bing"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -10897,8 +11308,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955322",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "b19c32aa-84ab-4cb1-b498-5a99cd010b52",
@@ -36993,7 +37405,10 @@
         "traditional": "紅",
         "simplified": "紅",
         "romanized": "hung4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "hung"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "adjective",
@@ -37036,8 +37451,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "83d04484-8d49-4cb0-990f-3d47f61620ba",
@@ -37253,7 +37669,10 @@
         "traditional": "藍",
         "simplified": "藍",
         "romanized": "laam4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lam"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "adjective",
@@ -37296,8 +37715,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "f19f394a-7b10-4d16-a2fe-49c73a8d539f",
@@ -37877,7 +38297,11 @@
         "traditional": "白",
         "simplified": "白",
         "romanized": "pe̍h",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "peh",
+          "pek"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "adjective",
@@ -37920,8 +38344,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "71839017-9d20-4caa-ba0f-a295eebd8e68",
@@ -38189,7 +38614,10 @@
         "traditional": "黑",
         "simplified": "黑",
         "romanized": "hak1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "hak"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "adjective",
@@ -38232,8 +38660,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "719c4c1f-5403-4071-8197-6c9c38f24a48",
@@ -39489,7 +39918,10 @@
         "traditional": "晚安",
         "simplified": "晚安",
         "romanized": "maan5 on1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "man on"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "interjection",
@@ -39532,8 +39964,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "7b0d9f3d-84ce-4fd0-bbb0-9a4eb14de3e3",
@@ -39749,7 +40182,10 @@
         "traditional": "回頭見",
         "simplified": "回頭見",
         "romanized": "wui4 tau4 gin3",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "wui tau gin"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "interjection",
@@ -39792,8 +40228,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "400ac96b-7723-4a47-8dfe-d5526949a1f8",
@@ -40009,7 +40446,11 @@
         "traditional": "你好嗎",
         "simplified": "你好嗎",
         "romanized": "nei5 hou2 ma1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "nei ho ma",
+          "lei ho ma"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "expression",
@@ -40052,8 +40493,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "062efff0-f072-4b34-b36d-8570c82c3dcd",
@@ -43546,7 +43988,10 @@
         "traditional": "茶",
         "simplified": "茶",
         "romanized": "tsa4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "cha"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -43590,8 +44035,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "37eb602d-1e45-4eb8-9e23-f32a0750cf59",
@@ -43758,7 +44204,10 @@
         "traditional": "咖啡",
         "simplified": "咖啡",
         "romanized": "kua-hui",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kopi"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -43802,8 +44251,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "1a76f935-ca41-410c-bfc5-0cb9b4ef34c4",
@@ -43811,7 +44261,11 @@
         "traditional": "咖啡",
         "simplified": "咖啡",
         "romanized": "ka1 fe1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kopi",
+          "ga fe"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -43855,8 +44309,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "c1de036d-75b9-4722-8788-ef5afd02e979",
@@ -44076,7 +44531,11 @@
         "traditional": "果汁",
         "simplified": "果汁",
         "romanized": "gwo2 zap1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "gwo zap",
+          "guo zap"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -44120,8 +44579,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "376c213b-3575-4cf0-bd20-bd506e091978",
@@ -44341,7 +44801,10 @@
         "traditional": "牛奶",
         "simplified": "牛奶",
         "romanized": "ngau4 naai5",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ngau nai"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -44385,8 +44848,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "29ccfa29-9dda-4b54-8539-1955070257fd",
@@ -45241,7 +45705,11 @@
         "traditional": "女人",
         "simplified": "女人",
         "romanized": "neoi5 jan4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lui yan",
+          "neui yan"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -45284,8 +45752,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-04-30T07:38:09.538608",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "70cfddb6-ea80-449f-a4a1-20c2ea550623",
@@ -45501,7 +45970,10 @@
         "traditional": "男人",
         "simplified": "男人",
         "romanized": "naam4 jan4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "nam yan"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -45544,8 +46016,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-04-30T07:38:09.538608",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "3f407836-1d1b-416d-9233-b6f26cb0167a",
@@ -46489,7 +46962,10 @@
         "traditional": "朋友",
         "simplified": "朋友",
         "romanized": "ping-iu",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ping yu"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -46532,8 +47008,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "7f5321a3-9408-49a6-86c5-2ec718065a77",
@@ -47945,7 +48422,10 @@
         "traditional": "香",
         "simplified": "香",
         "romanized": "hoeng1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "heung"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "adjective",
@@ -47988,8 +48468,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-04-30T07:38:09.538608",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "92ffbb0b-b863-4ad9-9ac6-c4a750d4409f",
@@ -48569,7 +49050,11 @@
         "traditional": "貓",
         "simplified": "貓",
         "romanized": "maau1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "mao",
+          "maau"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -48612,8 +49097,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-04-30T07:38:09.538608",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "d61c6e3b-a929-40b8-99e0-057cfb1e0107",
@@ -48829,7 +49315,10 @@
         "traditional": "鳥",
         "simplified": "鳥",
         "romanized": "niu5",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "niu"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -48872,8 +49361,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-04-30T07:38:09.538608",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "14fa6c0d-8f97-4cb5-89ed-ae01848154c1",
@@ -49557,7 +50047,10 @@
         "traditional": "請",
         "simplified": "請",
         "romanized": "ching2",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ching"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "adverb",
@@ -49600,8 +50093,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-04-30T07:38:09.538608",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "57148f54-192f-4950-94ad-1f045cd59743",
@@ -50077,7 +50571,10 @@
         "traditional": "請問",
         "simplified": "請問",
         "romanized": "ching2 man6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ching man"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "expression",
@@ -50120,8 +50617,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-04-30T07:38:09.538608",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "722c7260-3bcd-40da-a038-9d670116cb31",
@@ -50337,7 +50835,10 @@
         "traditional": "車",
         "simplified": "車",
         "romanized": "che1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "che"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -50380,8 +50881,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-04-30T07:38:09.538608",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "2f774224-e862-43e5-be19-00c8569e8436",
@@ -50545,7 +51047,10 @@
         "traditional": "巴士",
         "simplified": "巴士",
         "romanized": "ba1 si2",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ba si"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -50588,8 +51093,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-04-30T07:38:09.538608",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "06caa4bc-f2c2-4eae-aa47-893500996fa5",
@@ -51429,7 +51935,10 @@
         "traditional": "驚輸",
         "simplified": "驚輸",
         "romanized": "kiasu",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kiasu"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "adjective",
@@ -51473,8 +51982,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.730838",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "e2142939-fd4a-438f-a455-44fe5600e923",
@@ -51482,7 +51992,10 @@
         "traditional": "驚死",
         "simplified": "驚死",
         "romanized": "kiasi",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kiasi"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "adjective",
@@ -51526,8 +52039,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.730934",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "54827aa0-d194-45d3-908e-f18552af58bd",
@@ -51535,7 +52049,11 @@
         "traditional": "雞婆",
         "simplified": "雞婆",
         "romanized": "kaypoh",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kaypoh",
+          "kay poh"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "adjective",
@@ -51579,8 +52097,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.730966",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "1037e9c9-03a6-41b3-b431-a54275c62e6c",
@@ -51588,7 +52107,11 @@
         "traditional": "仙",
         "simplified": "仙",
         "romanized": "sian",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "sian",
+          "xian"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "adjective",
@@ -51632,8 +52155,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.730978",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "b19ee8ce-530e-462e-a766-7d55224020b5",
@@ -51641,7 +52165,11 @@
         "traditional": "歹勢",
         "simplified": "歹勢",
         "romanized": "paisi",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "paiseh",
+          "pai seh"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "expression",
@@ -51685,8 +52213,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.730999",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "9cb772d9-89c5-43d5-98a3-bc7b83ddf6fd",
@@ -51747,7 +52276,11 @@
         "traditional": "歹勢",
         "simplified": "歹勢",
         "romanized": "pai seh",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "paiseh",
+          "pai seh"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "expression",
@@ -51790,8 +52323,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731025",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "ebb88988-3ac9-478b-8f43-f2e83a784d1f",
@@ -52168,7 +52702,10 @@
         "traditional": "工人",
         "simplified": "工人",
         "romanized": "kang lang",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kang lang"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -52211,8 +52748,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731222",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "75235faa-9c26-4dbe-865b-93d97c8dc638",
@@ -52377,7 +52915,10 @@
         "traditional": "冇問題",
         "simplified": "冇問題",
         "romanized": "mou5 man4 tai4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "mo man tai"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "expression",
@@ -52421,8 +52962,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731727",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "d9007d1b-82f1-49b7-b062-85761403e431",
@@ -52483,7 +53025,11 @@
         "traditional": "唔該",
         "simplified": "唔該",
         "romanized": "m4 goi1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "m goi",
+          "mm goi"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "expression",
@@ -52526,8 +53072,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731758",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "e31f4087-6afc-45c0-a687-4de90fca31e3",
@@ -52535,7 +53082,11 @@
         "traditional": "對唔住",
         "simplified": "對唔住",
         "romanized": "deui3 m4 zyu6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "dui m ju",
+          "dui mm jue"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "expression",
@@ -52579,8 +53130,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731771",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "6c4a5ba5-ec43-41d5-a3fc-9225947ab01a",
@@ -52588,7 +53140,10 @@
         "traditional": "食咗飯未呀",
         "simplified": "食咗飯未呀",
         "romanized": "sik6 zo2 faan6 mei6 aa1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "sik jor fan mei ah"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "expression",
@@ -52632,8 +53187,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731783",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "2f0332fd-d1d1-4515-b49d-6e4001fd2cfd",
@@ -52641,7 +53197,11 @@
         "traditional": "恭喜",
         "simplified": "恭喜",
         "romanized": "gung1 hei2",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "gong hei",
+          "kung hei"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "expression",
@@ -52685,9 +53245,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731793",
-      "updated_at": "2026-12-20T01:12:05.753774",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (2026-12-cmo-words.csv): 喜 is tone 2 in Jyutping (hei2), not tone 3"
+      "review_notes": "2026-12-20 CLO fix (2026-12-cmo-words.csv): 喜 is tone 2 in Jyutping (hei2), not tone 3\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "8458ee98-c0f8-47ab-aa88-3a2d1ee0cdd7",
@@ -52801,7 +53361,11 @@
         "traditional": "腸粉",
         "simplified": "腸粉",
         "romanized": "coeng4 fan6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "cheong fun",
+          "chee cheong fun"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -52844,8 +53408,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731825",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "14a5b7ab-b079-4a12-8f24-654994c79d49",
@@ -52853,7 +53418,11 @@
         "traditional": "燒賣",
         "simplified": "燒賣",
         "romanized": "siu1 maai5",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "siew mai",
+          "siu mai"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -52896,8 +53465,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731836",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "1b59e028-910a-47af-82dd-f6f72f5b1bba",
@@ -52905,7 +53475,11 @@
         "traditional": "蝦餃",
         "simplified": "蝦餃",
         "romanized": "haa1 gaau3",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "har gow",
+          "ha gau"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -52948,8 +53522,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731849",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "d38040b3-3ce5-4f8f-9a04-4b500b31b43c",
@@ -52957,7 +53532,11 @@
         "traditional": "蘿蔔糕",
         "simplified": "蘿蔔糕",
         "romanized": "lo2 baak6 gau1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lo bak go",
+          "lo bak gou"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -53000,8 +53579,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731858",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "ba208141-ab51-430c-bee9-46800d96f3ec",
@@ -53009,7 +53589,12 @@
         "traditional": "雲吞",
         "simplified": "雲吞",
         "romanized": "wun4 tan1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "wanton",
+          "wonton",
+          "wan tan"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -53052,8 +53637,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731872",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "3995b3a0-1107-49ab-96af-cd00d96f9b84",
@@ -53061,7 +53647,11 @@
         "traditional": "咖啡",
         "simplified": "咖啡",
         "romanized": "gaa1 fe1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kopi",
+          "ga fe"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -53105,8 +53695,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731885",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "fbedc839-ea31-4aad-90f5-d387a3681b31",
@@ -53114,7 +53705,10 @@
         "traditional": "奶茶",
         "simplified": "奶茶",
         "romanized": "naai5 caa4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "nai cha"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -53158,8 +53752,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731895",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "1b32df5d-8e4c-4012-b656-27a1d0b69309",
@@ -53435,7 +54030,10 @@
         "traditional": "食麵",
         "simplified": "食麵",
         "romanized": "sik6 min6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "sik min"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "verb",
@@ -53479,8 +54077,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731950",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-20T20:46:36.859470",
+      "notes": null,
+      "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "06ccbafe-d78f-4676-9a4d-45e9672e809e",
@@ -58510,7 +59109,10 @@
         "traditional": "啉",
         "simplified": "啉",
         "romanized": "lim",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lim"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -58554,9 +59156,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Example uses Singapore ko-pi 咖啡 (from Malay kopi); Taiwanese says ka-pi. Dictionary already has 'hot drink'/'cold drink', not the verb.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 啉, added",
+      "review_notes": "Example uses Singapore ko-pi 咖啡 (from Malay kopi); Taiwanese says ka-pi. Dictionary already has 'hot drink'/'cold drink', not the verb.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 啉, added | Example uses Singapore ko-pi 咖啡 (from Malay kopi); Taiwanese says ka-pi. Dictionary already has 'hot drink'/'cold drink', not the verb.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -58570,7 +59172,10 @@
         "traditional": "行",
         "simplified": "行",
         "romanized": "kiâⁿ",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kia"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -58614,9 +59219,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 行, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 行, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -58750,7 +59355,11 @@
         "traditional": "坐",
         "simplified": "坐",
         "romanized": "tsē",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "che",
+          "chay"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -58794,9 +59403,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Some speakers aspirate it (tshē). Reviewer: confirm tsē vs tshē vs tser in your family.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 坐, added",
+      "review_notes": "Some speakers aspirate it (tshē). Reviewer: confirm tsē vs tshē vs tser in your family.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 坐, added | Some speakers aspirate it (tshē). Reviewer: confirm tsē vs tshē vs tser in your family.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -58870,7 +59479,11 @@
         "traditional": "聽",
         "simplified": "听",
         "romanized": "thiann",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "tia",
+          "thia"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -58914,9 +59527,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Compare the Singapore idiom lia̍h-bô-kiû in this batch.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 听, added",
+      "review_notes": "Compare the Singapore idiom lia̍h-bô-kiû in this batch.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 听, added | Compare the Singapore idiom lia̍h-bô-kiû in this batch.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -58930,7 +59543,11 @@
         "traditional": "知影",
         "simplified": "知影",
         "romanized": "tsai-iáⁿ",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chai ya",
+          "zai ya"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -58974,9 +59591,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Different from bat 捌 'to be acquainted with / have experienced'. Reviewer: check if your family says tsai-iáⁿ or just tsai.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 知影, added",
+      "review_notes": "Different from bat 捌 'to be acquainted with / have experienced'. Reviewer: check if your family says tsai-iáⁿ or just tsai.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 知影, added | Different from bat 捌 'to be acquainted with / have experienced'. Reviewer: check if your family says tsai-iáⁿ or just tsai.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -58990,7 +59607,10 @@
         "traditional": "想",
         "simplified": "想",
         "romanized": "siūnn",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "siong"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -59034,9 +59654,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Amoy/Taiwan siūnn; Quanzhou siǔnn (a tone Singapore normally lacks), Zhangzhou siōnn. Reviewer: confirm the Singapore tone/vowel.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 想, added",
+      "review_notes": "Amoy/Taiwan siūnn; Quanzhou siǔnn (a tone Singapore normally lacks), Zhangzhou siōnn. Reviewer: confirm the Singapore tone/vowel.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 想, added | Amoy/Taiwan siūnn; Quanzhou siǔnn (a tone Singapore normally lacks), Zhangzhou siōnn. Reviewer: confirm the Singapore tone/vowel.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "medium",
@@ -59050,7 +59670,10 @@
         "traditional": "愛",
         "simplified": "爱",
         "romanized": "ài",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ai"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -59094,9 +59717,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "ài still also means 'to love' in Singapore; context decides.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 爱, added",
+      "review_notes": "ài still also means 'to love' in Singapore; context decides.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 爱, added | ài still also means 'to love' in Singapore; context decides.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -59170,7 +59793,11 @@
         "traditional": "去",
         "simplified": "去",
         "romanized": "khì",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ki",
+          "khi"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -59214,9 +59841,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Dictionary has 'let's go' (lâi-khì); this is the plain verb.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 去, added",
+      "review_notes": "Dictionary has 'let's go' (lâi-khì); this is the plain verb.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 去, added | Dictionary has 'let's go' (lâi-khì); this is the plain verb.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -59230,7 +59857,10 @@
         "traditional": "來",
         "simplified": "来",
         "romanized": "lâi",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lai"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -59274,9 +59904,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 来, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 来, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -59290,7 +59920,10 @@
         "traditional": "買",
         "simplified": "买",
         "romanized": "bué",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "bue"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -59334,9 +59967,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Plain verb; dictionary already has 'buy ticket' and 'cannot buy/too expensive'.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 买, added",
+      "review_notes": "Plain verb; dictionary already has 'buy ticket' and 'cannot buy/too expensive'.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 买, added | Plain verb; dictionary already has 'buy ticket' and 'cannot buy/too expensive'.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -59410,7 +60043,11 @@
         "traditional": "提",
         "simplified": "提",
         "romanized": "the̍h",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "teh",
+          "theh"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -59454,9 +60091,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Quanzhou-type speakers say thue̍h; Amoy/Taiwan the̍h. Reviewer: confirm which your family uses.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 提, added",
+      "review_notes": "Quanzhou-type speakers say thue̍h; Amoy/Taiwan the̍h. Reviewer: confirm which your family uses.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 提, added | Quanzhou-type speakers say thue̍h; Amoy/Taiwan the̍h. Reviewer: confirm which your family uses.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "medium",
@@ -59470,7 +60107,10 @@
         "traditional": "囥",
         "simplified": "囥",
         "romanized": "khǹg",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kng"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -59514,9 +60154,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Syllabic -ng with tone 3. Mandarin 放 is not the spoken equivalent.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 囥, added",
+      "review_notes": "Syllabic -ng with tone 3. Mandarin 放 is not the spoken equivalent.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 囥, added | Syllabic -ng with tone 3. Mandarin 放 is not the spoken equivalent.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -59770,7 +60410,11 @@
         "traditional": "包",
         "simplified": "包",
         "romanized": "pau",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "pau",
+          "bao"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -59814,9 +60458,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Reviewer: check how common tá-pau is in Hokkien speech compared with plain pau.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 包, added",
+      "review_notes": "Reviewer: check how common tá-pau is in Hokkien speech compared with plain pau.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 包, added | Reviewer: check how common tá-pau is in Hokkien speech compared with plain pau.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -60010,7 +60654,11 @@
         "traditional": "開",
         "simplified": "开",
         "romanized": "khui",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kui",
+          "khui"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -60054,9 +60702,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 开, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 开, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -60070,7 +60718,11 @@
         "traditional": "關",
         "simplified": "关",
         "romanized": "kuinn",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kuai",
+          "kuain"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -60114,9 +60766,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Word and meaning are certain; the Singapore vowel is the point to check (kuinn vs kuainn). Some speakers use khàm for switching things off.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 关, added",
+      "review_notes": "Word and meaning are certain; the Singapore vowel is the point to check (kuinn vs kuainn). Some speakers use khàm for switching things off.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 关, added | Word and meaning are certain; the Singapore vowel is the point to check (kuinn vs kuainn). Some speakers use khàm for switching things off.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "medium",
@@ -60130,7 +60782,10 @@
         "traditional": "穿",
         "simplified": "穿",
         "romanized": "tshīng",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ching"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -60174,9 +60829,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Singapore shifts -ing to -eng in many syllables (生 seng, 冷 léng), so tshēng may be the local form. Reviewer to confirm tshīng vs tshēng.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 穿, added",
+      "review_notes": "Singapore shifts -ing to -eng in many syllables (生 seng, 冷 léng), so tshēng may be the local form. Reviewer to confirm tshīng vs tshēng.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 穿, added | Singapore shifts -ing to -eng in many syllables (生 seng, 冷 léng), so tshēng may be the local form. Reviewer to confirm tshīng vs tshēng.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "medium",
@@ -60190,7 +60845,10 @@
         "traditional": "學",
         "simplified": "学",
         "romanized": "o̍h",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "oh"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -60234,9 +60892,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 学, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 学, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -60430,7 +61088,10 @@
         "traditional": "招",
         "simplified": "招",
         "romanized": "tsio",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "jio"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -60474,9 +61135,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Tâi-lô form is tsio; note the popular 'jio' spelling so learners recognise it.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 招, added",
+      "review_notes": "Tâi-lô form is tsio; note the popular 'jio' spelling so learners recognise it.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 招, added | Tâi-lô form is tsio; note the popular 'jio' spelling so learners recognise it.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -60670,7 +61331,11 @@
         "traditional": "蹛",
         "simplified": "蹛",
         "romanized": "tuà",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "dua",
+          "tua"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "verb",
@@ -60714,9 +61379,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T08:48:13.058781",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 蹛, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 蹛, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -62590,7 +63255,10 @@
         "traditional": "蚊",
         "simplified": "蚊",
         "romanized": "man1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "man"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "measure word",
@@ -62634,9 +63302,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T09:03:22.951677",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Same character as 蚊 'mosquito'; the money sense is a colloquial usage. Reviewer: check how often man1 vs kau1 is heard in Singapore.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 蚊, added",
+      "review_notes": "Same character as 蚊 'mosquito'; the money sense is a colloquial usage. Reviewer: check how often man1 vs kau1 is heard in Singapore.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 蚊, added | Same character as 蚊 'mosquito'; the money sense is a colloquial usage. Reviewer: check how often man1 vs kau1 is heard in Singapore.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -63010,7 +63678,10 @@
         "traditional": "現金",
         "simplified": "现金",
         "romanized": "jin6 gam1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "yin gam"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -63054,9 +63725,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T09:03:22.951677",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 现金, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 现金, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -63130,7 +63801,10 @@
         "traditional": "平",
         "simplified": "平",
         "romanized": "peng4",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "peng"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "adjective",
@@ -63174,9 +63848,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T09:03:22.951677",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 平, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 平, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -63190,7 +63864,10 @@
         "traditional": "貴",
         "simplified": "贵",
         "romanized": "gwai3",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "gwai"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "adjective",
@@ -63234,9 +63911,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T09:03:22.951677",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 贵, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 贵, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -63370,7 +64047,10 @@
         "traditional": "減價",
         "simplified": "减价",
         "romanized": "gaam2 gaa3",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "gam ga"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "verb",
@@ -63414,9 +64094,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T09:03:22.951677",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 减价, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 减价, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -63610,7 +64290,10 @@
         "traditional": "街市",
         "simplified": "街市",
         "romanized": "gaai1 si5",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "gai si"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -63654,9 +64337,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T09:03:22.951677",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 街市, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 街市, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -63730,7 +64413,10 @@
         "traditional": "超市",
         "simplified": "超市",
         "romanized": "ciu1 si5",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chiu si"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -63774,9 +64460,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T09:03:22.951677",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 超市, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 超市, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -63850,7 +64536,10 @@
         "traditional": "排隊",
         "simplified": "排队",
         "romanized": "paai4 deoi2",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "pai dui"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "verb",
@@ -63894,9 +64583,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T09:03:22.951677",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 排队, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 排队, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -64090,7 +64779,10 @@
         "traditional": "賣",
         "simplified": "卖",
         "romanized": "maai6",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "mai"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "verb",
@@ -64134,9 +64826,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T09:03:22.951677",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 卖, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 卖, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -64450,7 +65142,10 @@
         "traditional": "人工",
         "simplified": "人工",
         "romanized": "jan4 gung1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "yan gung"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -64494,9 +65189,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T09:03:22.951677",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 人工, added",
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 人工, added | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -64570,7 +65265,10 @@
         "traditional": "慳",
         "simplified": "悭",
         "romanized": "haan1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "han"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "verb",
@@ -64614,9 +65312,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T09:03:22.951677",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Jyutping is haan1 (not haang1) — checked against Wiktionary and words.hk.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 悭, added",
+      "review_notes": "Jyutping is haan1 (not haang1) — checked against Wiktionary and words.hk.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 悭, added | Jyutping is haan1 (not haang1) — checked against Wiktionary and words.hk.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
@@ -64750,7 +65448,11 @@
         "traditional": "紅包",
         "simplified": "红包",
         "romanized": "hung4 baau1",
-        "english_pinyin": null
+        "english_pinyin": null,
+        "sg_spelling": [
+          "hung bao",
+          "ang pow"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "noun",
@@ -64794,9 +65496,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-12-13T09:03:22.951677",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
-      "review_notes": "Reviewer: check whether older Singapore Cantonese speakers still know 利是 lei6 si6 from HK media.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 红包, added",
+      "review_notes": "Reviewer: check whether older Singapore Cantonese speakers still know 利是 lei6 si6 from HK media.\n2026-12-20 CLO fix (simplified field, audit §11): simplified set to 红包, added | Reviewer: check whether older Singapore Cantonese speakers still know 利是 lei6 si6 from HK media.\n2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)",
       "draft_meta": {
         "model": "qwen",
         "confidence": "high",
