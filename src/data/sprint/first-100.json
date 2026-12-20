@@ -2,9 +2,10 @@
   "title": "First 100 Kopitiam & Family Words",
   "version": 1,
   "updated": "2026-12-21",
-  "about": "Everyday words an older speaker would say at once. \"characters\" is the common written form of the idea; each dialect has its own characters and romanisation. Teochew is filled first (Peng'im). A non-empty \"doubt\" means a speaker must confirm it before it is shown as checked. Nothing here is custodian-checked yet.",
+  "about": "Everyday words an older speaker would say at once. \"characters\" is the common written form of the idea; each dialect has its own characters and romanisation. Teochew is filled first (Peng'im); Hokkien (Tâi-lô) second. A non-empty \"doubt\" means a speaker must confirm it before it is shown as checked. Nothing here is custodian-checked yet.",
   "romanisation": {
-    "teochew": "Peng'im (Wiktionary's Teochew)"
+    "teochew": "Peng'im (Wiktionary's Teochew)",
+    "hokkien": "Tâi-lô (owner decision, 2026-12-19); Singapore readings from Wiktionary where it marks them"
   },
   "categories": {
     "family": "Family",
@@ -23,6 +24,12 @@
         "romanisation": "a1 gong1",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿公",
+        "romanisation": "a-kong",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -35,6 +42,12 @@
         "romanisation": "a1 ma2",
         "source": "wiktionary",
         "doubt": "Wiktionary gives a1 ma2 and a1 ma5; ask which your family says"
+      },
+      "hokkien": {
+        "characters": "阿嬤",
+        "romanisation": "a-má",
+        "source": "golden standard",
+        "doubt": null
       }
     },
     {
@@ -45,6 +58,12 @@
       "teochew": {
         "characters": "外公",
         "romanisation": "ghua7 gong1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "外公",
+        "romanisation": "guā-kong",
         "source": "wiktionary",
         "doubt": null
       }
@@ -59,6 +78,12 @@
         "romanisation": "ghua7 ma2",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "外嬤",
+        "romanisation": "guā-má",
+        "source": "CLO fix table #52",
+        "doubt": null
       }
     },
     {
@@ -71,6 +96,12 @@
         "romanisation": "a1 ba5",
         "source": "wiktionary",
         "doubt": "Wiktionary gives a1 ba5 and a1 ba1"
+      },
+      "hokkien": {
+        "characters": "阿爸",
+        "romanisation": "a-pâ",
+        "source": "wiktionary",
+        "doubt": "Singapore reading per Wiktionary; also a-pa, a-pā"
       }
     },
     {
@@ -81,6 +112,12 @@
       "teochew": {
         "characters": "阿母",
         "romanisation": "a1 bho2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿母",
+        "romanisation": "a-bú",
         "source": "wiktionary",
         "doubt": null
       }
@@ -95,6 +132,12 @@
         "romanisation": "a1 hian1",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿兄",
+        "romanisation": "a-hiann",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -107,6 +150,12 @@
         "romanisation": "a1 zê2",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿姊",
+        "romanisation": "a-tsí",
+        "source": "wiktionary",
+        "doubt": "Also a-tsé (other towns)"
       }
     },
     {
@@ -117,6 +166,12 @@
       "teochew": {
         "characters": "阿弟",
         "romanisation": "a1 di6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "小弟",
+        "romanisation": "sió-tī",
         "source": "wiktionary",
         "doubt": null
       }
@@ -131,6 +186,12 @@
         "romanisation": "a1 muê7",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "小妹",
+        "romanisation": "sió-bē",
+        "source": "wiktionary",
+        "doubt": "Also sió-muē; both are heard in Singapore"
       }
     },
     {
@@ -143,6 +204,12 @@
         "romanisation": "gian2",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "後生",
+        "romanisation": "hāu-senn",
+        "source": "wiktionary",
+        "doubt": "Also hāu-sinn (other towns)"
       }
     },
     {
@@ -155,6 +222,12 @@
         "romanisation": "",
         "source": null,
         "doubt": "No source; expected zu1 niê5 gian2. Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "查某囝",
+        "romanisation": "tsa-bóo-kiánn",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -167,6 +240,12 @@
         "romanisation": "sung1",
         "source": "wiktionary",
         "doubt": "Wiktionary also gives seng1 (other towns)"
+      },
+      "hokkien": {
+        "characters": "孫",
+        "romanisation": "sun",
+        "source": "wiktionary",
+        "doubt": "Also sng"
       }
     },
     {
@@ -177,6 +256,12 @@
       "teochew": {
         "characters": "翁",
         "romanisation": "ang1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "翁",
+        "romanisation": "ang",
         "source": "wiktionary",
         "doubt": null
       }
@@ -191,6 +276,12 @@
         "romanisation": "bhou2",
         "source": "wiktionary",
         "doubt": "Wiktionary lists mou2/mong2 for 某; many families say 老婆 instead. Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "某",
+        "romanisation": "bóo",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -201,6 +292,12 @@
       "teochew": {
         "characters": "阿伯",
         "romanisation": "a1 bêh4",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿伯",
+        "romanisation": "a-peh",
         "source": "wiktionary",
         "doubt": null
       }
@@ -215,6 +312,12 @@
         "romanisation": "a1 zêg4",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿叔",
+        "romanisation": "a-tsik",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -225,6 +328,12 @@
       "teochew": {
         "characters": "阿姑",
         "romanisation": "a1 gou1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿姑",
+        "romanisation": "a-koo",
         "source": "wiktionary",
         "doubt": null
       }
@@ -239,6 +348,12 @@
         "romanisation": "a1 gu6",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿舅",
+        "romanisation": "a-kū",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -249,6 +364,12 @@
       "teochew": {
         "characters": "阿姨",
         "romanisation": "a1 i5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿姨",
+        "romanisation": "a-î",
         "source": "wiktionary",
         "doubt": null
       }
@@ -263,6 +384,12 @@
         "romanisation": "nou1 gian2",
         "source": "wiktionary",
         "doubt": "Also nao1 gian2"
+      },
+      "hokkien": {
+        "characters": "囡仔",
+        "romanisation": "gín-á",
+        "source": "wiktionary",
+        "doubt": "Also kín-á; both are Singapore readings"
       }
     },
     {
@@ -273,6 +400,12 @@
       "teochew": {
         "characters": "朋友",
         "romanisation": "pêng5 iu2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "朋友",
+        "romanisation": "pîng-iú",
         "source": "wiktionary",
         "doubt": null
       }
@@ -287,6 +420,12 @@
         "romanisation": "",
         "source": null,
         "doubt": "No source, and the characters are uncertain (安囝 or 打捕人). Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "查埔人",
+        "romanisation": "tsa-poo-lâng",
+        "source": "built from parts",
+        "doubt": "No Wiktionary entry for 查埔人; built from 查埔 + 人"
       }
     },
     {
@@ -299,6 +438,12 @@
         "romanisation": "",
         "source": null,
         "doubt": "No source; expected zu1 niê5. Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "查某人",
+        "romanisation": "tsa-bóo-lâng",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -311,6 +456,12 @@
         "romanisation": "ziah8 ba2 bhuê7",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "食飽未",
+        "romanisation": "tsia̍h-pá--buē",
+        "source": "wiktionary",
+        "doubt": "Also tsia̍h-pá--bē; both are Singapore readings"
       }
     },
     {
@@ -321,6 +472,12 @@
       "teochew": {
         "characters": "多謝",
         "romanisation": "zoi7 sia7",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "多謝",
+        "romanisation": "to-siā",
         "source": "wiktionary",
         "doubt": null
       }
@@ -335,6 +492,12 @@
         "romanisation": "lu2 ho2",
         "source": "wiktionary",
         "doubt": "Also le2 ho2"
+      },
+      "hokkien": {
+        "characters": "你好",
+        "romanisation": "lí hó",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -345,6 +508,12 @@
       "teochew": {
         "characters": "歹勢",
         "romanisation": "pain2 sê3",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "歹勢",
+        "romanisation": "pháinn-sè",
         "source": "wiktionary",
         "doubt": null
       }
@@ -359,6 +528,12 @@
         "romanisation": "bho5 iou3 ging2",
         "source": "wiktionary",
         "doubt": "Also bho5 iao3 ging2"
+      },
+      "hokkien": {
+        "characters": "無要緊",
+        "romanisation": "bô-iàu-kín",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -369,6 +544,12 @@
       "teochew": {
         "characters": "是",
         "romanisation": "si6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "是",
+        "romanisation": "sī",
         "source": "wiktionary",
         "doubt": null
       }
@@ -383,6 +564,12 @@
         "romanisation": "m6",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "毋",
+        "romanisation": "m̄",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -393,6 +580,12 @@
       "teochew": {
         "characters": "有",
         "romanisation": "u6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "有",
+        "romanisation": "ū",
         "source": "wiktionary",
         "doubt": null
       }
@@ -407,6 +600,12 @@
         "romanisation": "bho5",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "無",
+        "romanisation": "bô",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -419,6 +618,12 @@
         "romanisation": "m6 zai1",
         "source": "built from single characters",
         "doubt": "Built from 唔 m6 + 知 zai1; no entry for the whole word"
+      },
+      "hokkien": {
+        "characters": "毋知",
+        "romanisation": "m̄-tsai",
+        "source": "built from parts",
+        "doubt": "Built from 毋 m̄ + 知 tsai; no entry for the whole word"
       }
     },
     {
@@ -429,6 +634,12 @@
       "teochew": {
         "characters": "好",
         "romanisation": "ho2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "好",
+        "romanisation": "hó",
         "source": "wiktionary",
         "doubt": null
       }
@@ -443,6 +654,12 @@
         "romanisation": "lai5",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "來",
+        "romanisation": "lâi",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -455,6 +672,12 @@
         "romanisation": "ke3",
         "source": "wiktionary",
         "doubt": "Wiktionary also gives ku3 (other towns)"
+      },
+      "hokkien": {
+        "characters": "去",
+        "romanisation": "khì",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -465,6 +688,12 @@
       "teochew": {
         "characters": "坐",
         "romanisation": "zo6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "坐",
+        "romanisation": "tsē",
         "source": "wiktionary",
         "doubt": null
       }
@@ -479,6 +708,12 @@
         "romanisation": "ua2",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "我",
+        "romanisation": "guá",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -491,6 +726,12 @@
         "romanisation": "lu2",
         "source": "wiktionary",
         "doubt": "Also le2"
+      },
+      "hokkien": {
+        "characters": "你",
+        "romanisation": "lí",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -501,6 +742,12 @@
       "teochew": {
         "characters": "伊",
         "romanisation": "i1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "伊",
+        "romanisation": "i",
         "source": "wiktionary",
         "doubt": null
       }
@@ -515,6 +762,12 @@
         "romanisation": "ziah8",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "食",
+        "romanisation": "tsia̍h",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -525,6 +778,12 @@
       "teochew": {
         "characters": "食茶",
         "romanisation": "ziah8 dê5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "啉茶",
+        "romanisation": "lim-tê",
         "source": "wiktionary",
         "doubt": null
       }
@@ -539,6 +798,12 @@
         "romanisation": "dê5",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "茶",
+        "romanisation": "tê",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -551,6 +816,12 @@
         "romanisation": "go1 bi1",
         "source": "wiktionary",
         "doubt": "Wiktionary gives go1 bi5 / gu1 bi5; Singapore kopitiams say \"kopi\". Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "咖啡",
+        "romanisation": "ko-pi",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -561,6 +832,12 @@
       "teochew": {
         "characters": "水",
         "romanisation": "zui2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "水",
+        "romanisation": "tsuí",
         "source": "wiktionary",
         "doubt": null
       }
@@ -575,6 +852,12 @@
         "romanisation": "bung7",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "飯",
+        "romanisation": "pn̄g",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -587,6 +870,12 @@
         "romanisation": "muê5",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "糜",
+        "romanisation": "bê",
+        "source": "wiktionary",
+        "doubt": "Also muê, bôe (other towns)"
       }
     },
     {
@@ -597,6 +886,12 @@
       "teochew": {
         "characters": "麵",
         "romanisation": "min7",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "麵",
+        "romanisation": "mī",
         "source": "wiktionary",
         "doubt": null
       }
@@ -611,6 +906,12 @@
         "romanisation": "guê2 diao5",
         "source": "wiktionary",
         "doubt": "Also guê2 diou5"
+      },
+      "hokkien": {
+        "characters": "粿條",
+        "romanisation": "kué-tiâu",
+        "source": "wiktionary",
+        "doubt": "Also ké-tiâu; both are Singapore readings"
       }
     },
     {
@@ -623,6 +924,12 @@
         "romanisation": "he5",
         "source": "wiktionary",
         "doubt": "Also hu5 (other towns)"
+      },
+      "hokkien": {
+        "characters": "魚",
+        "romanisation": "hî",
+        "source": "wiktionary",
+        "doubt": "Also hîr (Quanzhou-style), heard in Singapore"
       }
     },
     {
@@ -633,6 +940,12 @@
       "teochew": {
         "characters": "魚丸",
         "romanisation": "he5 in5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "魚丸",
+        "romanisation": "hî-uân",
         "source": "wiktionary",
         "doubt": null
       }
@@ -647,6 +960,12 @@
         "romanisation": "du1 nêg8",
         "source": "wiktionary",
         "doubt": "Also de1 nêg8"
+      },
+      "hokkien": {
+        "characters": "豬肉",
+        "romanisation": "ti-bah",
+        "source": "wiktionary",
+        "doubt": "Also tu-bah, tir-bah"
       }
     },
     {
@@ -659,6 +978,12 @@
         "romanisation": "goi1",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "雞",
+        "romanisation": "kue",
+        "source": "wiktionary",
+        "doubt": "Also ke; both are heard in Singapore"
       }
     },
     {
@@ -669,6 +994,12 @@
       "teochew": {
         "characters": "鴨",
         "romanisation": "ah4",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "鴨",
+        "romanisation": "ah",
         "source": "wiktionary",
         "doubt": null
       }
@@ -683,6 +1014,12 @@
         "romanisation": "lou2 ah4",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "滷鴨",
+        "romanisation": "lóo-ah",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -693,6 +1030,12 @@
       "teochew": {
         "characters": "卵",
         "romanisation": "neng6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "卵",
+        "romanisation": "nn̄g",
         "source": "wiktionary",
         "doubt": null
       }
@@ -707,6 +1050,12 @@
         "romanisation": "cai3",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "菜",
+        "romanisation": "tshài",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -717,6 +1066,12 @@
       "teochew": {
         "characters": "菜脯",
         "romanisation": "cai3 bou2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "菜脯",
+        "romanisation": "tshài-póo",
         "source": "wiktionary",
         "doubt": null
       }
@@ -731,6 +1086,12 @@
         "romanisation": "teng1",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "湯",
+        "romanisation": "thng",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -741,6 +1102,12 @@
       "teochew": {
         "characters": "鹽",
         "romanisation": "iam5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "鹽",
+        "romanisation": "iâm",
         "source": "wiktionary",
         "doubt": null
       }
@@ -755,6 +1122,12 @@
         "romanisation": "teng5",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "糖",
+        "romanisation": "thn̂g",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -765,6 +1138,12 @@
       "teochew": {
         "characters": "冰",
         "romanisation": "bian1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "冰",
+        "romanisation": "ping",
         "source": "wiktionary",
         "doubt": null
       }
@@ -779,6 +1158,12 @@
         "romanisation": "sio1",
         "source": "wiktionary",
         "doubt": "Also siê1"
+      },
+      "hokkien": {
+        "characters": "燒",
+        "romanisation": "sio",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -789,6 +1174,12 @@
       "teochew": {
         "characters": "甜",
         "romanisation": "diam5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "甜",
+        "romanisation": "tinn",
         "source": "wiktionary",
         "doubt": null
       }
@@ -803,6 +1194,12 @@
         "romanisation": "giam5",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "鹹",
+        "romanisation": "kiâm",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -813,6 +1210,12 @@
       "teochew": {
         "characters": "好食",
         "romanisation": "ho2 ziah8",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "好食",
+        "romanisation": "hó-tsia̍h",
         "source": "wiktionary",
         "doubt": null
       }
@@ -827,6 +1230,12 @@
         "romanisation": "ba2",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "飽",
+        "romanisation": "pá",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -839,6 +1248,12 @@
         "romanisation": "",
         "source": null,
         "doubt": "No source for 腹肚枵 as a whole (枵 is iao1). Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "腹肚枵",
+        "romanisation": "pak-tóo iau",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -851,6 +1266,12 @@
         "romanisation": "du7",
         "source": "wiktionary",
         "doubt": "Also de7"
+      },
+      "hokkien": {
+        "characters": "箸",
+        "romanisation": "tī",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -861,6 +1282,12 @@
       "teochew": {
         "characters": "碗",
         "romanisation": "uan2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "碗",
+        "romanisation": "uánn",
         "source": "wiktionary",
         "doubt": null
       }
@@ -875,6 +1302,12 @@
         "romanisation": "teng1 si5",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "湯匙",
+        "romanisation": "thng-sî",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -885,6 +1318,12 @@
       "teochew": {
         "characters": "錢",
         "romanisation": "zin5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "錢",
+        "romanisation": "tsînn",
         "source": "wiktionary",
         "doubt": null
       }
@@ -899,6 +1338,12 @@
         "romanisation": "",
         "source": null,
         "doubt": "No source for 若多錢. Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "偌濟錢",
+        "romanisation": "luā-tsē tsînn",
+        "source": "wiktionary",
+        "doubt": "Several forms (guā-tsē, luā-tsuē). Needs a speaker"
       }
     },
     {
@@ -909,6 +1354,12 @@
       "teochew": {
         "characters": "買",
         "romanisation": "bhoi2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "買",
+        "romanisation": "bué",
         "source": "wiktionary",
         "doubt": null
       }
@@ -923,6 +1374,12 @@
         "romanisation": "bhoi7",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "賣",
+        "romanisation": "buē",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -933,6 +1390,12 @@
       "teochew": {
         "characters": "俗",
         "romanisation": "sog8",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "俗",
+        "romanisation": "sio̍k",
         "source": "wiktionary",
         "doubt": null
       }
@@ -947,6 +1410,12 @@
         "romanisation": "gui3",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "貴",
+        "romanisation": "kuì",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -957,6 +1426,12 @@
       "teochew": {
         "characters": "厝",
         "romanisation": "cu3",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "厝",
+        "romanisation": "tshù",
         "source": "wiktionary",
         "doubt": null
       }
@@ -971,6 +1446,12 @@
         "romanisation": "mung5",
         "source": "wiktionary",
         "doubt": "Also meng5"
+      },
+      "hokkien": {
+        "characters": "門",
+        "romanisation": "mn̂g",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -983,6 +1464,12 @@
         "romanisation": "mêng5 ceng5",
         "source": "wiktionary",
         "doubt": "Also ming5 ceng5"
+      },
+      "hokkien": {
+        "characters": "眠床",
+        "romanisation": "bîn-tshn̂g",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -993,6 +1480,12 @@
       "teochew": {
         "characters": "睏",
         "romanisation": "kung3",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "睏",
+        "romanisation": "khùn",
         "source": "wiktionary",
         "doubt": null
       }
@@ -1007,6 +1500,12 @@
         "romanisation": "soi2 êg8",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "洗浴",
+        "romanisation": "sé-i̍k",
+        "source": "wiktionary",
+        "doubt": "Several forms (sué-i̍k, sé-e̍k). Needs a speaker"
       }
     },
     {
@@ -1017,6 +1516,12 @@
       "teochew": {
         "characters": "衫",
         "romanisation": "san1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "衫",
+        "romanisation": "sann",
         "source": "wiktionary",
         "doubt": null
       }
@@ -1031,6 +1536,12 @@
         "romanisation": "oi5",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "鞋",
+        "romanisation": "uê",
+        "source": "wiktionary",
+        "doubt": "Also ê"
       }
     },
     {
@@ -1041,6 +1552,12 @@
       "teochew": {
         "characters": "椅",
         "romanisation": "in2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "椅仔",
+        "romanisation": "í-á",
         "source": "wiktionary",
         "doubt": null
       }
@@ -1055,6 +1572,12 @@
         "romanisation": "doh4",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "桌仔",
+        "romanisation": "toh-á",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -1067,6 +1590,12 @@
         "romanisation": "gim1 rig8",
         "source": "wiktionary",
         "doubt": "Also ging1 rig8"
+      },
+      "hokkien": {
+        "characters": "今仔日",
+        "romanisation": "kin-á-ji̍t",
+        "source": "wiktionary",
+        "doubt": "Several Singapore forms (kin-ná-li̍t, kiann-li̍t). Needs a speaker"
       }
     },
     {
@@ -1079,6 +1608,12 @@
         "romanisation": "ma3 rig8",
         "source": "wiktionary",
         "doubt": "Several forms (mua3 rêg8, muan3 rig8). Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "明仔載",
+        "romanisation": "miâ-tsài",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -1091,6 +1626,12 @@
         "romanisation": "za1 rig8",
         "source": "wiktionary",
         "doubt": "Several forms (za2 rig8, zao1 rêg8). Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "昨昏",
+        "romanisation": "tsa-hng",
+        "source": "wiktionary",
+        "doubt": "Several forms (tsā-hng, tsānn-hng). Needs a speaker"
       }
     },
     {
@@ -1103,6 +1644,12 @@
         "romanisation": "",
         "source": null,
         "doubt": "No source for 早起 (早 is za2). Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "早起",
+        "romanisation": "tsá-khí",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -1115,6 +1662,12 @@
         "romanisation": "mê5 heng1",
         "source": "wiktionary",
         "doubt": "Also mê5 hen1"
+      },
+      "hokkien": {
+        "characters": "暗時",
+        "romanisation": "àm-sî",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -1125,6 +1678,12 @@
       "teochew": {
         "characters": "落雨",
         "romanisation": "loh8 hou6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "落雨",
+        "romanisation": "lo̍h-hōo",
         "source": "wiktionary",
         "doubt": null
       }
@@ -1139,6 +1698,12 @@
         "romanisation": "ruah8",
         "source": "wiktionary",
         "doubt": "Several forms (riêg8, riag8)"
+      },
+      "hokkien": {
+        "characters": "熱",
+        "romanisation": "jua̍h",
+        "source": "wiktionary",
+        "doubt": "Also lua̍h"
       }
     },
     {
@@ -1151,6 +1716,12 @@
         "romanisation": "cing3",
         "source": "wiktionary",
         "doubt": "Also cêng3"
+      },
+      "hokkien": {
+        "characters": "寒",
+        "romanisation": "kuânn",
+        "source": "wiktionary",
+        "doubt": "Colloquial kuânn; Wiktionary also lists hân"
       }
     },
     {
@@ -1161,6 +1732,12 @@
       "teochew": {
         "characters": "大",
         "romanisation": "dua7",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "大",
+        "romanisation": "tuā",
         "source": "wiktionary",
         "doubt": null
       }
@@ -1175,6 +1752,12 @@
         "romanisation": "soi3",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "細",
+        "romanisation": "suè",
+        "source": "wiktionary",
+        "doubt": "Also sè"
       }
     },
     {
@@ -1187,6 +1770,12 @@
         "romanisation": "toin2",
         "source": "wiktionary",
         "doubt": "睇 has several readings; toin2 is \"look\". Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "看",
+        "romanisation": "khuànn",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -1199,6 +1788,12 @@
         "romanisation": "dan3",
         "source": "wiktionary",
         "doubt": null
+      },
+      "hokkien": {
+        "characters": "講",
+        "romanisation": "kóng",
+        "source": "wiktionary",
+        "doubt": null
       }
     },
     {
@@ -1209,6 +1804,12 @@
       "teochew": {
         "characters": "行",
         "romanisation": "gian5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "行",
+        "romanisation": "kiânn",
         "source": "wiktionary",
         "doubt": null
       }
