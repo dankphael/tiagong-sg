@@ -1,8 +1,8 @@
 import { buildMetadata } from "@/lib/pageMetadata";
 
 export const metadata = buildMetadata({
-  title: "Search the Dictionary",
-  description: "Search Hokkien, Cantonese, Teochew, Hakka, and Hainanese words, meanings, and pronunciations — community-sourced and always growing.",
+  title: "Hokkien, Cantonese & Teochew Dictionary",
+  description: "Look up Hokkien, Teochew, Cantonese, Hakka and Hainanese words by English, Chinese or romanisation, and add how your family says them.",
   path: "/dictionary",
 });
 

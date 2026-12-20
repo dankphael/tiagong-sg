@@ -2,7 +2,8 @@
 // Only these are counted; anything else in ?from= is ignored.
 // To add a partner, add a short lowercase label here (letters, digits, -).
 // Spec: ops/marketing/channels.md, "A private referral count".
-export const REFERRAL_LABELS = ["ig", "fb", "tiktok", "yt", "wa", "reddit", "poster"];
+// "share" marks links members send with "Send to family" on a word.
+export const REFERRAL_LABELS = ["ig", "fb", "tiktok", "yt", "wa", "reddit", "poster", "share"];
 
 export function cleanReferralLabel(value) {
   const label = typeof value === "string" ? value.trim().toLowerCase() : "";

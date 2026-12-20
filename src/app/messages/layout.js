@@ -1,4 +1,4 @@
-import { buildMetadata } from "@/lib/pageMetadata";
+import { buildMetadata, NOINDEX } from "@/lib/pageMetadata";
 
 export const metadata = {
   ...buildMetadata({
@@ -6,7 +6,7 @@ export const metadata = {
     description: "Your chats, connection requests and mentorships on tiagongSG.",
     path: "/messages",
   }),
-  robots: { index: false },
+  ...NOINDEX,
 };
 
 export default function MessagesLayout({ children }) {
