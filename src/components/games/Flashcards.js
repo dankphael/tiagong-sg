@@ -3,8 +3,8 @@
 import { useState, useEffect, useMemo } from "react";
 import { useApp } from "@/components/AppProvider";
 import { ArrowLeft, ArrowRight, Repeat, Languages } from "lucide-react";
-import { lessons, categories } from "@/data/staticData";
-import { buildCardsForCategory } from "@/lib/gameDecks";
+import { categories } from "@/data/staticData";
+import { buildCardsForCategory, smallTopicIds, MIXED_TOPIC } from "@/lib/gameDecks";
 import { staticPhraseId } from "@/lib/wordId";
 import { CATEGORY_ICONS, topicLabel, MAIN_TOPICS } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
@@ -60,7 +60,10 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
       {(() => {
         const dictTags = dialectId ? [...new Set(apiWords.filter(w => w.dialect === dialectId).flatMap(w => w.tags || []))] : [];
         const staticCats = categories.map(c => c.id);
-        const dictOnlyTags = dictTags.filter(t => !staticCats.includes(t)).map(t => ({ id: t }));
+        // Topics with only a few words go together in one "More words" deck.
+        const small = smallTopicIds(apiWords, dialectId);
+        const dictOnlyTags = dictTags.filter(t => !staticCats.includes(t) && !small.has(t)).map(t => ({ id: t }));
+        if (small.size > 0) dictOnlyTags.push({ id: MIXED_TOPIC });
         const allCats = [...categories, ...dictOnlyTags].map(c => ({ ...c, label: topicLabel(c.id) }));
         // Eight everyday topics first; the long tail (some with one or two
         // words) behind "More topics", so a phone shows a short row. The
@@ -70,19 +73,16 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
         const showMore = showAllTopics || moreCats.some(c => c.id === selectedCategory);
         const shownCats = showMore ? [...mainCats, ...moreCats] : mainCats;
 
-        const getCardCount = (catId) => {
-          const staticCount = lessons[dialectId]?.[catId]?.length || 0;
-          const dictCount = apiWords.filter(w => w.dialect === dialectId && (w.tags || []).includes(catId)).length;
-          return staticCount + dictCount;
-        };
+        const deckFor = (catId) => buildCardsForCategory(apiWords, dialectId, catId);
 
         return (
           <div style={{ display: "flex", gap: 8, marginBottom: 20, overflowX: "auto", paddingBottom: 4, width: "100%", minWidth: 0 }}>
             {shownCats.map(cat => {
               const key = `${dialectId}-${cat.id}`;
               const done = progress[key];
-              const knownCount = Object.keys(knownCards).filter(k => k.startsWith(`${dialectId}-${cat.id}-`)).length;
-              const total = getCardCount(cat.id);
+              const deck = deckFor(cat.id);
+              const knownCount = deck.filter(c => knownCards[`${dialectId}-${cat.id}-${c.phrase}`]).length;
+              const total = deck.length;
               const CatIcon = CATEGORY_ICONS[cat.id] || Languages;
               return (
                 <button key={cat.id} className="tab-btn" onClick={() => { onSelectCategory(cat.id); setCardIndex(0); setFlipped(false); }}

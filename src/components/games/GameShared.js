@@ -24,6 +24,7 @@ export const CATEGORY_ICONS = {
 const TOPIC_LABELS = {
   emotions: "Feelings", interrogative: "Questions", daily_life: "Daily life",
   hawker: "Hawker", hawker_culture: "Hawker",
+  more_words: "More words",
 };
 export function topicLabel(id, fallback) {
   if (TOPIC_LABELS[id]) return TOPIC_LABELS[id];
