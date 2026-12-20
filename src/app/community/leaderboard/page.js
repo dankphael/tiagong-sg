@@ -59,7 +59,7 @@ export default function LeaderboardPage() {
   return (
     <div style={{ maxWidth: 720, margin: '0 auto' }}>
       <p style={{ textAlign: 'center', fontSize: 14, color: 'var(--color-text-muted)', margin: '0 0 20px' }}>
-        <strong>Learners</strong> earn XP from lessons and games. <strong>Builders</strong> earn points for every word, recording and example they add, and more once the community confirms it. Both boards reset at midnight every Monday, Singapore time. <Link href="/contribute">How to earn Builder points</Link>
+        <strong>Learners</strong> earn points from lessons and games. <strong>Builders</strong> earn points for every word, recording and example they add, and more once the community confirms it. Both boards reset at midnight every Monday, Singapore time. <Link href="/contribute">How to earn Builder points</Link>
       </p>
       <div className="card leaderboard-card" style={{ padding: 24 }}>
         <div className="pill-toggle" style={{ marginBottom: 16 }}>

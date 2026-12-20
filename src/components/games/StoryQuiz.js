@@ -35,7 +35,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
               setQuizIndex(0); setCueIndex(0); setSelectedAnswer(null); setShowResult(false); setScore(0); setDone(false);
             },
           },
-          { label: "Try Fill in Blank", icon: <ArrowRight size={15} />, primary: true, onClick: () => onSwitchMode("completing-sentence") },
+          { label: "Try Fill in the blank", icon: <ArrowRight size={15} />, primary: true, onClick: () => onSwitchMode("completing-sentence") },
         ]}
       />
     );

@@ -18,6 +18,23 @@ export const CATEGORY_ICONS = {
   by_pos: ScrollText,
 };
 
+// Topic names as learners read them. Dictionary tags and the static
+// category list use ids like "emotions" or "interrogative"; these are the
+// plain-English names shown on the topic tabs.
+const TOPIC_LABELS = {
+  emotions: "Feelings", interrogative: "Questions", daily_life: "Daily life",
+  hawker: "Hawker", hawker_culture: "Hawker",
+};
+export function topicLabel(id, fallback) {
+  if (TOPIC_LABELS[id]) return TOPIC_LABELS[id];
+  if (fallback) return fallback;
+  const s = String(id).replace(/[_\s]+/g, " ");
+  return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+}
+
+// The topics a beginner sees first; the rest sit behind "More topics".
+export const MAIN_TOPICS = ["greetings", "family", "food", "numbers", "daily_life", "emotions", "time", "hawker"];
+
 export function gradeFor(pct) {
   if (pct >= 80) return { label: "Excellent!", color: "#2F6B5A", bg: "#EAFAF1" };
   if (pct >= 60) return { label: "Good job!", color: "#8E44AD", bg: "#F5EEF8" };

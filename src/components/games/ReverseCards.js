@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, Repeat } from "lucide-react";
 import { categories } from "@/data/staticData";
 import { buildReverseCards } from "@/lib/gameDecks";
 import { staticPhraseId } from "@/lib/wordId";
-import { ResultsScreen } from "@/components/games/GameShared";
+import { ResultsScreen, topicLabel } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
 import HearItButton from "@/components/HearItButton";
 
@@ -40,7 +40,7 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
   if (done) {
     return (
       <ResultsScreen
-        title="Reverse Cards Complete!"
+        title="English to dialect: done"
         score={done.score}
         total={done.total}
         dialectColor={dialect.color}
@@ -62,7 +62,7 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
         </p>
         <button className="btn-hover" onClick={() => restart(selectedCategory)}
           style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: 16, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-          Start Reverse Cards <ArrowRight size={15} />
+          Start <ArrowRight size={15} />
         </button>
       </div>
     );
@@ -87,7 +87,7 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
         {categories.map(cat => (
           <button key={cat.id} className="tab-btn" onClick={() => { onSelectCategory(cat.id); restart(cat.id); }}
             style={{ flex: "0 0 auto", padding: "8px 12px", borderRadius: 12, background: selectedCategory === cat.id ? dialect.color : "white", color: selectedCategory === cat.id ? "white" : "#1B1511", fontSize: 13, fontWeight: 600, border: `2px solid ${selectedCategory === cat.id ? dialect.color : "#E3D7C3"}`, whiteSpace: "nowrap" }}>
-            {cat.icon} {cat.label}
+            {cat.icon} {topicLabel(cat.id)}
           </button>
         ))}
       </div>

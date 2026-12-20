@@ -105,7 +105,7 @@ export function AppProvider({ children }) {
     if (!amount) return;
     setXp(x => x + amount);
     const id = ++toastId;
-    setToasts(t => [...t, { id, text: `+${amount} XP${label ? ` — ${label}` : ""}`, type: "xp" }]);
+    setToasts(t => [...t, { id, text: `+${amount} points${label ? ` — ${label}` : ""}`, type: "xp" }]);
     setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 1800);
 
     // No-op for guests (no token yet) — their XP stays purely local until
@@ -119,8 +119,8 @@ export function AppProvider({ children }) {
         body: JSON.stringify({ source }),
       }).then(res => {
         if (res.status === 401) { handleSessionExpired(); return; }
-        if (!res.ok) showToast("XP earned locally but couldn't be saved to your account", "error");
-      }).catch(() => showToast("XP earned locally but couldn't be saved to your account", "error"));
+        if (!res.ok) showToast("Points earned locally but couldn't be saved to your account", "error");
+      }).catch(() => showToast("Points earned locally but couldn't be saved to your account", "error"));
     }
   }, []);
 

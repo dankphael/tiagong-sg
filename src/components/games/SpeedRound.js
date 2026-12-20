@@ -51,13 +51,13 @@ export default function SpeedRound({ dialect, dialectId }) {
     return (
       <div style={{ textAlign: "center", padding: "60px 24px" }}>
         <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Zap size={56} /></div>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", marginBottom: 12 }}>Speed Round</h2>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", marginBottom: 12 }}>Speed round</h2>
         <p style={{ color: "#5E4F3E", fontSize: 15, marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
-          Answer as many questions as you can in 60 seconds! +10 XP per correct answer, +15 for speed bonus.
+          Answer as many questions as you can in 60 seconds! +10 points for each right answer, +15 for a fast one.
         </p>
         <button className="btn-hover" onClick={start}
           style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: 16, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-          Start Speed Round <ArrowRight size={15} />
+          Start speed round <ArrowRight size={15} />
         </button>
       </div>
     );

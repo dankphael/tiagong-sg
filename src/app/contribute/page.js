@@ -187,8 +187,8 @@ export default function ContributePage({ searchParams }) {
           </div>
           <div className="art-panel-body">
             <h2>Sign in to contribute</h2>
-            <p>Record how a word sounds, add a missing word, or share an example sentence. Each one earns XP and climbs you up the weekly Builders board.</p>
-            <div><Link href="/signin?next=%2Fcontribute" className="btn-primary" style={{ textDecoration: "none" }}>Sign in</Link></div>
+            <p>Your voice, your family&apos;s words. Record how a word sounds, add a word we&apos;re missing, or share how you&apos;d use it. Everything you add is credited to you.</p>
+            <div><Link href="/signin?next=%2Fcontribute" className="btn-primary" style={{ textDecoration: "none" }}>Sign in to add your words</Link></div>
           </div>
         </div>
       ) : view === "add" ? (
@@ -215,7 +215,7 @@ export default function ContributePage({ searchParams }) {
                     <div className="standing-bar" role="progressbar" aria-label={`Progress to ${next.name}`} aria-valuenow={rankPct} aria-valuemin={0} aria-valuemax={100}>
                       <span style={{ width: `${rankPct}%` }} />
                     </div>
-                    <div className="standing-note">{next.minXp - stats.lifetimeXp} XP to <strong>{next.name}</strong> <span lang="zh">{next.chinese}</span></div>
+                    <div className="standing-note">{next.minXp - stats.lifetimeXp} points to <strong>{next.name}</strong> <span lang="zh">{next.chinese}</span></div>
                   </>
                 ) : <div className="standing-note">The highest rank. Thank you for all you&apos;ve given.</div>}
               </div>
@@ -242,7 +242,7 @@ export default function ContributePage({ searchParams }) {
                   <span className="task-text">
                     <strong>{t.title}</strong>
                     <span>{t.blurb}</span>
-                    <span className="task-xp">+{t.xp.now} XP now · +{t.xp.confirmed} when {t.when}</span>
+                    <span className="task-xp">+{t.xp.now} points now · +{t.xp.confirmed} when {t.when}</span>
                   </span>
                   <ChevronRight size={18} aria-hidden className="task-arrow" />
                 </>
@@ -268,11 +268,11 @@ export default function ContributePage({ searchParams }) {
               </tbody>
             </table>
             <ul>
-              <li>Right-away XP is capped at {DAILY_SUBMIT_XP_CAP} a day. XP for confirmed work has no cap.</li>
-              <li>If a custodian removes something, or turns a new word down, the XP it earned is taken back.</li>
-              <li>Contributing anything keeps your daily streak going, just like the daily challenge. The challenge&apos;s own XP is still there to earn.</li>
+              <li>Right-away points are capped at {DAILY_SUBMIT_XP_CAP} a day. Points for confirmed work have no cap.</li>
+              <li>If a custodian removes something, or turns a new word down, the points it earned are taken back.</li>
+              <li>Contributing anything keeps your daily streak going, just like the daily challenge. The challenge&apos;s own points are still there to earn.</li>
               <li>Builder points reset every Monday. Last week&apos;s top builder in each dialect becomes its <Link href="/community/leaderboard">Voice</Link>.</li>
-              <li>Ranks: {CONTRIB_RANKS.map(r => `${r.name} (${r.minXp} XP)`).join(", ")}.</li>
+              <li>Ranks: {CONTRIB_RANKS.map(r => `${r.name} (${r.minXp} points)`).join(", ")}.</li>
             </ul>
           </details>
 
@@ -300,7 +300,7 @@ export default function ContributePage({ searchParams }) {
                         <div className="mine-side">
                           <span className={`mine-status mine-status--${d.tone}`}>{d.label}</span>
                           <span className="mine-xp">
-                            {s.xp_earned > 0 ? `+${s.xp_earned} XP` : s.xp_earned < 0 ? `${s.xp_earned} XP` : ""}
+                            {s.xp_earned > 0 ? `+${s.xp_earned} points` : s.xp_earned < 0 ? `${s.xp_earned} points` : ""}
                             {d.more ? <span> · +{d.more} {d.when}</span> : null}
                           </span>
                         </div>

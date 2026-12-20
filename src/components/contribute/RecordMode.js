@@ -68,7 +68,7 @@ export default function RecordMode({ onExit }) {
       <div className="flow-head">
         <button type="button" className="flow-back" onClick={onExit}><ArrowLeft size={16} aria-hidden /> All tasks</button>
         <div className="record-tally" aria-live="polite">
-          {done.length > 0 ? <>{done.length} recorded{sessionXp > 0 ? ` · +${sessionXp} XP` : ""}</> : "Record mode"}
+          {done.length > 0 ? <>{done.length} recorded{sessionXp > 0 ? ` · +${sessionXp} points` : ""}</> : "Record mode"}
         </div>
       </div>
 

@@ -16,7 +16,6 @@ import { staticPhraseId, communityWordId } from "@/lib/wordId";
 import ContributionModal from "@/components/ContributionModal";
 import WordDetailModal from "@/components/WordDetailModal";
 import VariantChips from "@/components/VariantChips";
-import WordComments from "@/components/WordComments";
 import HearItButton from "@/components/HearItButton";
 import Link from "next/link";
 import Signboard from "@/components/Signboard";
@@ -38,7 +37,7 @@ const PAGE_SIZE = 60;
 // Secondary contribution actions for a dictionary card, folded into one
 // menu so "Hear it" and "Record it" are the obvious next steps. Closes on
 // outside click, Escape, or after choosing an item.
-function CardMoreMenu({ onPick }) {
+function CardMoreMenu({ onPick, onComments, commentCount = 0 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useEffect(() => {
@@ -61,6 +60,9 @@ function CardMoreMenu({ onPick }) {
       </button>
       {open && (
         <div className="card-more-menu" role="menu">
+          <button type="button" role="menuitem" onClick={() => { setOpen(false); onComments(); }}>
+            <MessageCircle size={15} aria-hidden /> {commentCount > 0 ? `Comments (${commentCount})` : "Comment"}
+          </button>
           {item("interpretation", PenLine, "Add your meaning")}
           {item("usage_example", Quote, "Add an example")}
           {item("correction", Repeat, "Suggest an edit")}
@@ -575,10 +577,9 @@ export default function DictionaryPage() {
                       <button type="button" className="card-action-primary" onClick={() => openContribution(p, "pronunciation_audio")}>
                         <Mic size={14} aria-hidden /> Record it
                       </button>
-                      <CardMoreMenu onPick={type => openContribution(p, type)} />
-                    </div>
-                    <div onClick={e => e.stopPropagation()} style={{ marginTop: 4 }}>
-                      <WordComments wordId={p.wordId} dialect={p.dialect} count={commentCounts[p.wordId] || 0} />
+                      {/* Comments open in the word's detail view, which has the
+                          full thread, so each card keeps two visible actions. */}
+                      <CardMoreMenu onPick={type => openContribution(p, type)} onComments={() => openWordModal(p)} commentCount={commentCounts[p.wordId] || 0} />
                     </div>
                   </div>
                 ))}
