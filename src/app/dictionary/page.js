@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useState, useEffect, useMemo, useRef } from "react";
+import { Fragment, useState, useEffect, useMemo, useRef, useId } from "react";
 import { useRouter } from "next/navigation";
 import {
   Search, X, ChevronUp, ChevronDown, Filter, ArrowLeft, ArrowRight,
@@ -57,8 +57,11 @@ function useIsPhone() {
 // Secondary contribution actions for a dictionary card, folded into one
 // menu so "Hear it" and "Record it" are the obvious next steps. Closes on
 // outside click, Escape, or after choosing an item.
+// A plain show/hide list of buttons (not role="menu", which promises
+// arrow-key navigation that this doesn't have).
 function CardMoreMenu({ onPick, onComments, commentCount = 0 }) {
   const [open, setOpen] = useState(false);
+  const listId = useId();
   const ref = useRef(null);
   useEffect(() => {
     if (!open) return;
@@ -69,18 +72,18 @@ function CardMoreMenu({ onPick, onComments, commentCount = 0 }) {
     return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
   }, [open]);
   const item = (type, Icon, label, cls) => (
-    <button type="button" role="menuitem" className={cls} onClick={() => { setOpen(false); onPick(type); }}>
+    <button type="button" className={cls} onClick={() => { setOpen(false); onPick(type); }}>
       <Icon size={15} aria-hidden /> {label}
     </button>
   );
   return (
     <div className="card-more" ref={ref}>
-      <button type="button" className="card-more-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+      <button type="button" className="card-more-btn" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(o => !o)}>
         <MoreHorizontal size={16} aria-hidden /> More
       </button>
       {open && (
-        <div className="card-more-menu" role="menu">
-          <button type="button" role="menuitem" onClick={() => { setOpen(false); onComments(); }}>
+        <div className="card-more-menu" id={listId}>
+          <button type="button" onClick={() => { setOpen(false); onComments(); }}>
             <MessageCircle size={15} aria-hidden /> {commentCount > 0 ? `Comments (${commentCount})` : "Comment"}
           </button>
           {item("interpretation", PenLine, "Add your meaning")}
@@ -576,13 +579,17 @@ export default function DictionaryPage() {
                   {closeIds.has(p.wordId) && (i === 0 || !closeIds.has(pageResults[i - 1].wordId)) && (
                     <h3 className="close-matches-heading">Close matches</h3>
                   )}
-                  <div className="result-card btn-hover" onClick={() => openWordModal(p)}
-                    role="button" tabIndex={0} aria-label={`View details for ${p.phrase}`}
-                    onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openWordModal(p); } }}
+                  {/* The card isn't a button itself (it held other buttons, which
+                      screen readers and keyboards can't use). The word is the
+                      "open details" button, stretched over the card by
+                      .card-open::after, so a tap anywhere still opens it; the
+                      other controls sit above that layer (.card-layer). */}
+                  <div className="result-card btn-hover"
                     style={{ background: "white", borderRadius: 14, padding: "16px", border: "1.5px solid #E3D7C3", cursor: "pointer", transition: "all 0.2s", position: "relative" }}>
-                    <button onClick={e => { e.stopPropagation(); toggleBookmark(p.wordId, p.dialect); }}
-                      aria-label={bookmarks[p.wordId] ? "Remove from saved" : "Save this entry"}
-                      style={{ position: "absolute", top: 2, right: 2, width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", color: bookmarks[p.wordId] ? "#2F6B5A" : "#8A7866", padding: 0 }}>
+                    <button type="button" className="card-layer" onClick={() => toggleBookmark(p.wordId, p.dialect)}
+                      aria-label={bookmarks[p.wordId] ? `Remove ${p.phrase} from saved` : `Save ${p.phrase}`}
+                      aria-pressed={!!bookmarks[p.wordId]}
+                      style={{ position: "absolute", top: 2, right: 2, width: 48, height: 48, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", color: bookmarks[p.wordId] ? "#2F6B5A" : "#8A7866", padding: 0 }}>
                       <Bookmark size={16} fill={bookmarks[p.wordId] ? "#2F6B5A" : "none"} />
                     </button>
                     <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap", paddingRight: 26 }}>
@@ -599,9 +606,11 @@ export default function DictionaryPage() {
                       )}
                       {isDraftEntry(p) && <DraftBadge />}
                     </div>
-                    <div className="romanized" style={{ fontSize: 22, fontWeight: 700, color: "#1B1511", marginBottom: 2 }}>
-                      {p.phrase}
-                    </div>
+                    <h3 className="romanized" style={{ fontSize: 22, fontWeight: 700, color: "#1B1511", marginBottom: 2 }}>
+                      <button type="button" className="card-open" onClick={() => openWordModal(p)}>
+                        {p.phrase}<span className="sr-only">, {p.dialectName}: view details</span>
+                      </button>
+                    </h3>
                     {p.sgSpelling?.length > 0 && (
                       <div className="often-written">Often written: {p.sgSpelling.join(", ")}</div>
                     )}
@@ -622,12 +631,12 @@ export default function DictionaryPage() {
                         You reported this — {myReports[p.wordId].status}
                       </div>
                     )}
-                    <div onClick={e => e.stopPropagation()}>
+                    <div className="card-layer">
                       <VariantChips variants={p.variants} canModerate={canModerateDialect(p.dialect)} onRemove={handleRemoveVariant} voteMap={voteMap} />
                     </div>
-                    <div onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()} className="card-actions">
+                    <div className="card-actions card-layer">
                       <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear it" hideDisclaimer
-                        style={{ fontSize: 15, padding: "0 6px", minHeight: 44 }} />
+                        style={{ fontSize: 15, padding: "0 6px", minHeight: 48 }} />
                       <button type="button" className="card-action-primary" onClick={() => openContribution(p, "pronunciation_audio")}>
                         <Mic size={14} aria-hidden /> Record it
                       </button>
