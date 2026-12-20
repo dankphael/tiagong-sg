@@ -29,7 +29,9 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
   const [isPlaying, setIsPlaying] = useState(false);
   const audioElRef = useRef(null);
 
-  const submitterName = `${submission.first_name || ''} ${submission.last_name || ''}`.trim() || 'Unknown';
+  const submitterName = submission.payload?.source === "guest"
+    ? "a guest (no account)"
+    : `${submission.first_name || ''} ${submission.last_name || ''}`.trim() || 'Unknown';
 
   useEffect(() => {
     if (audioUrl && audioElRef.current) audioElRef.current.play().catch(() => {});
@@ -119,6 +121,13 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
         </div>
       )}
 
+      {submission.payload?.source === "guest" && (
+        <div style={{ padding: "8px 12px", borderRadius: 8, background: "#FEF9E7", border: "1px solid #D4860B30", color: "#5E4F3E", fontSize: 13, marginBottom: 10, lineHeight: 1.5 }}>
+          Recorded by a guest without an account (they said they are 18 or older).
+          Reject it if you hear a child, someone else in the background, or anything that isn&apos;t this word.
+          Approving makes it public only if they said learners can hear their voice; otherwise it&apos;s kept for checking only.
+        </div>
+      )}
       {submission.payload?.source === "family_link" && (
         <div style={{ padding: "8px 12px", borderRadius: 8, background: "#FEF9E7", border: "1px solid #D4860B30", color: "#5E4F3E", fontSize: 13, marginBottom: 10, lineHeight: 1.5 }}>
           Recorded by an older family member through a family link (they said they are 18 or older).

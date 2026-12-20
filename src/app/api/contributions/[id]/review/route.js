@@ -3,7 +3,7 @@ import { requireActiveAuth } from '@/lib/auth';
 import { insertVariant, resolveContributorName } from '@/lib/variants';
 import { awardConfirmXp, clawbackXp } from '@/lib/contribXp';
 import { communityWordId } from '@/lib/wordId';
-import { creditFor } from '@/lib/familyLink';
+import { creditFor, GUEST_CREDIT } from '@/lib/familyLink';
 
 // PATCH {action: 'accept'|'reject', note} — a custodian reviews a pending
 // contribution. Only 'new_word' (mints a brand-new dictionary card) and
@@ -48,15 +48,18 @@ export async function PATCH(req, { params }) {
     // approve → public with the family credit if the speaker said learners
     // can hear it, otherwise 'review_only' (that dialect's custodians only);
     // reject → deleted with its audio.
-    if (contribution.family_link_id) {
-      const link = (await query(`SELECT * FROM family_links WHERE id = $1`, [contribution.family_link_id])).rows[0];
+    // A guest's "Record 1 word" clip works the same way, with the speaker's
+    // answer kept on the clip and no owner to pay XP to.
+    const isGuest = contribution.payload?.source === 'guest';
+    if (contribution.family_link_id || isGuest) {
+      const link = isGuest ? null : (await query(`SELECT * FROM family_links WHERE id = $1`, [contribution.family_link_id])).rows[0];
       const row = await withTransaction(async (client) => {
         if (action === 'reject') {
           await client.query(`DELETE FROM audio_clips WHERE contribution_id = $1`, [contribution.id]);
           await client.query(`DELETE FROM contributions WHERE id = $1`, [contribution.id]);
           return { id: contribution.id, status: 'deleted' };
         }
-        const isPublic = link?.voice_public === true;
+        const isPublic = isGuest ? contribution.payload?.voicePublic === true : link?.voice_public === true;
         const updated = await client.query(
           `UPDATE contributions SET status = $1, reviewer_id = $2, review_note = $3, reviewed_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
            WHERE id = $4
@@ -64,9 +67,13 @@ export async function PATCH(req, { params }) {
           [isPublic ? 'accepted' : 'review_only', decoded.userId, note || null, id]
         );
         if (isPublic) {
-          await insertVariant(contribution, await creditFor(link, client), { xpAwarded: true }, client);
+          const credit = isGuest ? GUEST_CREDIT : await creditFor(link, client);
+          // The public variant gets only the clip id: never a guest's daily
+          // key, delete hash or consent details.
+          const publicPayload = { audioClipId: contribution.payload?.audioClipId, source: contribution.payload?.source };
+          await insertVariant({ ...contribution, payload: publicPayload }, credit, { xpAwarded: true }, client);
         }
-        await awardConfirmXp(client, contribution.user_id, contribution, { hasAudio: true });
+        if (contribution.user_id) await awardConfirmXp(client, contribution.user_id, contribution, { hasAudio: true });
         return updated.rows[0];
       });
       return Response.json(row, { status: 200 });
