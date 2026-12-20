@@ -16,10 +16,9 @@ helpers can say it in the dialect or Mandarin, keeping the meaning.
       dialect. Everyday family words work best.
 - [ ] Each helper's phone: charged, signed in, sound on, family link screen
       ready. **One link per speaker**, with a private label (e.g. "Table 1
-      Mdm T"), so each speaker's clips can be deleted on their own. Credit:
-      by design it would read "[owner]'s family", which is wrong for a
-      centre; wait for the CTO's answer on a speaker alias or a "recorded at
-      [centre]" label (`review-queue-rules.md`) before the first session.
+      Mdm T"), so each speaker's clips can be deleted on their own. Credit: set the link's **"Recorded at [centre]"** option (CTO,
+      agreed); otherwise the default is "A tiagongSG family", never the
+      owner's name.
 - [ ] Print: QR sheets (CMO), the consent card below in large type (one per
       table), thank-you cards, a sign "Recording in progress, please keep
       quiet" for the corner.
@@ -62,7 +61,7 @@ are welcome.
 > 1. We record your **voice only**, saying some words. No photos, no video.
 > 2. A person **listens first**. Nobody hears it until it's checked.
 > 3. Then people learning [dialect] can hear it on the tiagongSG website.
-> 4. **We don't show your name** [or: you choose a nickname, if the CTO adds it].
+> 4. **We don't show your name.** If you like, you can choose a nickname.
 > 5. We **don't** take your phone number, IC or address.
 > 6. **You can change your mind any time,** today or later, and we delete
 >    it. Just tell me, the centre staff, or a family member.
@@ -74,7 +73,7 @@ are welcome.
 > 1. 我们只录 **声音**，请您念几个词。不拍照，不录像。
 > 2. 录音会先由 **专人听过**，检查后才公开。
 > 3. 之后，学习[方言]的人可以在 tiagongSG 网站上听到。
-> 4. **我们不会显示您的名字** [或：如网站加了化名功能，由您选择化名]。
+> 4. **我们不会显示您的名字。** 如果您愿意，可以选一个化名。
 > 5. 我们 **不会** 拿您的电话号码、身份证号码或地址。
 > 6. **您随时可以改变主意**，今天或以后都可以，我们会删除录音。告诉我、中心职员或家人就可以。
 > 7. 不参加也没关系，可以坐着听、喝茶。

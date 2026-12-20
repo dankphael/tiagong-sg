@@ -70,6 +70,54 @@ public directory (aic.sg).
   existing senior sessions for 30 minutes.
 - Constituency events around Chinese New Year draw seniors; bring sheets.
 
+## Contact list for the owner (public routes only)
+
+Organisation addresses, emails and office phones as they publish them. No
+named individuals. **Check each one before contacting**: AAC listings change,
+and some below come from directories. The official finders are AIC's Active
+Ageing Centre page ([aic.sg](https://www.aic.sg/care-services/active-ageing-centres))
+and SupportGoWhere.
+
+### The six clan associations (from /associations, `src/data/staticData.js`)
+
+| # | Association | Dialect | Public email | Office address | Website |
+|---|---|---|---|---|---|
+| 1 | Teochew Poit Ip Huay Kuan | Teochew | poitip@teochew.sg | 563A Balestier Road, S329879 (Mon–Fri 9–6) | teochew.sg |
+| 2 | Singapore Hokkien Huay Kuan | Hokkien | membership@shhk.com.sg (ask to be passed to culture/heritage) | 5 Sennett Road, S466781 | shhk.com.sg |
+| 3 | Singapore Kwangtung Hui Kuan | Cantonese | skthk@singnet.com.sg | 151 Chin Swee Road, #15-01 Manhattan House, S169876 | skthk.sg |
+| 4 | Nanyang Hakka Federation | Hakka | nykcg@singnet.com.sg | 20 Peck Seah Street, S079312 | nhf.sg |
+| 5 | Singapore Hainan Hwee Kuan | Hainanese | none on /associations; use the website's contact page or office phone | 47 Beach Road, S189683 | hainan.org.sg |
+| 6 | Singapore Foochow Association | Fuzhou | sfa@foochow.org | 21 Tyrwhitt Road, #04-01 Foochow Building, S207530 | foochow.org |
+
+Office phones are on /associations.
+
+### Active Ageing Centres in older estates (8)
+
+Chosen for estates with many older dialect speakers. Ask for the centre
+manager or programme staff by the centre's phone.
+
+| # | Centre | Area | Address | Phone | Source |
+|---|---|---|---|---|---|
+| 1 | Chinatown AAC (Banda) | Chinatown | 5 Banda Street, #03-68, S050005 | 6225 1490 | [Kreta Ayer-Kim Seng](https://kretaayer-kimseng.pa.gov.sg/our-programmes/active-ageing/) |
+| 2 | Chinatown AAC (Chin Swee) | Chinatown | 51 Chin Swee Road, #04-83, S160051 | 6533 3202 | same |
+| 3 | THK AAC (Bukit Merah View 118) | Bukit Merah | Blk 118 Bukit Merah View, #02-101, S150118 | 6276 4761 (email on THK's page) | [THK](https://www.thkmc.org.sg/for-the-seniors/thk-active-ageing-centres/) |
+| 4 | PCS AAC (Jalan Bukit Merah 105) | Bukit Merah | Blk 105 Jalan Bukit Merah, #02-1912, S160105 | 6271 2125 | [directory](https://schemes.sg/schemes/BYFbW6ZULyqkFPinMPg3); confirm |
+| 5 | THK AAC (Toa Payoh 15) | Toa Payoh | Blk 15 Toa Payoh Lorong 7, #01-579, S310015 | 6251 6504 | [THK](https://www.thkmc.org.sg/for-the-seniors/thk-active-ageing-centres/) |
+| 6 | Care Corner AAC (TP5) | Toa Payoh | 5 Lorong 7 Toa Payoh, #01-131, S310005 | 6258 7922 | [directory](https://nursinghomeguide.sg/day-care/care-corner-active-ageing-centre-tp170/); confirm |
+| 7 | NTUC Health AAC (Whampoa) | Whampoa | 116 Jalan Tenteram, #01-06, S320116 | on NTUC Health's page | [NTUC Health](https://ntuchealth.sg/active-ageing/locations/active-ageing-centre-whampoa) |
+| 8 | MWS AAC (Geylang East) | Geylang | 125 Geylang East Ave 1, #01-05, S381125 | 6842 0497 | directory; confirm |
+
+Suggested start: **#1 or #2 (Chinatown)** and **#5 (Toa Payoh)**, two
+areas with strong Cantonese / Teochew / Hokkien histories. Match the
+session's dialect to the centre: ask the staff which dialect most of their
+seniors speak.
+
+### Community centres
+
+Use the CC's public counter or the PA page for that CC (pa.gov.sg). Example:
+Kreta Ayer CC, 28A Kreta Ayer Road, S088995, 6222 3597, next to the
+Chinatown AACs.
+
 ## First message (association / centre), the owner sends
 
 ### English
@@ -134,7 +182,8 @@ call. Then wait a month. Never more than two follow-ups.
 ## What we say about privacy (if asked)
 
 - Nothing is public until a person checks it.
-- We don't show their name (a nickname option is proposed to the CTO).
+- No name is shown by default ("A tiagongSG family", or "Recorded at
+  [centre]" for centre sessions). They may choose a nickname if they want.
 - We don't take their phone number, IC, address or photo.
 - Anyone can ask us to delete a recording, any time, no reason needed:
   tell the person who made the link, the centre staff, or [project email].

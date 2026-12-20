@@ -76,16 +76,13 @@ more harm.
 
 ## Credit
 
-Following the CTO design: approved clips are credited **"{maker's name}'s
-family"** for adult makers and **"A tiagongSG family"** for makers under 18.
-The speaker's own name is never collected.
+Agreed with the CTO via the GM (2026-12-21): the default credit is
+**"A tiagongSG family"**. An adult link maker may opt in to "{name}'s
+family". Centre sessions use **"Recorded at {place}"**. The speaker may
+choose an optional **nickname** on the consent screen.
 
-**Proposal for the CTO (Community):** an optional **speaker alias** on the
-consent screen ("What name should we show? e.g. Ah Ma from Toa Payoh; leave
-empty for no name"), so elders who want credit get it, and so recordings
-made at a centre aren't credited to the owner's family. Max 30 characters,
-reviewed with the clip (reject the clip's credit, not the clip, if the alias
-holds a full name plus an address, or anything rude).
+Reviewing a nickname: reject the nickname (not the clip) if it holds a full
+name together with an address or estate, a phone number, or anything rude.
 
 ## Takedown requests
 
@@ -110,22 +107,17 @@ needed.
 Same rules, plus:
 - The same "I am 18 or older" step as the family link; under 18 saves
   nothing.
-- Guests have no account, so they **can't delete** their clip. Show a short
-  **delete code** on the thank-you screen ("Keep this code to delete your
-  recording: K7-4QX") and accept it at [project email], or a one-tap delete
-  link valid for 7 days. [CTO check]
+- Guests have no account, so they **can't delete** their clip. They get a
+  short **delete code** on the thank-you screen and send it to [project
+  email]; we delete within 3 days. (Agreed.)
 - Credit "A tiagongSG visitor", or the speaker alias if the alias option is
   built.
 - Stricter: approve only clear, single-word clips; reject anything doubtful.
 
-## Questions for the CTO
+## Agreed with the CTO (2026-12-21, via the GM)
 
-1. Add the optional **speaker alias** (above)? It also fixes credit for the
-   owner's links at recording afternoons.
-2. Can a family link carry a **public "recorded at" label** for centre
-   sessions (e.g. "Recorded at [centre] AAC"), set by an admin only?
-3. Does the reviewer screen show `consent_at` and the link's clip count, so
-   reviewers can spot a forwarded link (many voices on one link)?
-4. Your question 3 (Learners can hear my voice: Yes / No): Community agrees,
-   and suggests the "No" clips go to the CLO's checking pool only, never to
-   the public queue.
+- Optional speaker nickname, and a "Recorded at {place}" option for centre
+  sessions.
+- Reviewers see the consent time (and so can spot a forwarded link).
+- "No, checking only" clips never go public.
+- Guests get a delete code on the thank-you screen.

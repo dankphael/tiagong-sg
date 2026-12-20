@@ -47,8 +47,8 @@ before, when families are together.
 >
 > You make a link, they look at one big word at a time and say it the way
 > your family says it. A person checks each recording before anyone hears
-> it, and you can delete them any time. The words are credited to your
-> family; we never ask for their name or phone number.
+> it, and you can delete them any time. No name is shown unless they choose
+> a nickname, and we never ask for their phone number.
 >
 > Could you do it before Chinese New Year? I'll send you a 1-page guide.
 > Thank you!
@@ -61,7 +61,7 @@ before, when families are together.
 > 你可以陪长辈 **15 分钟**，用手机录 5 个词吗？
 >
 > 你先做一个链接，长辈一次看一个大字的词，照家里的说法念出来。每段录音都会先由专人听过才公开，
-> 你也可以随时删除。录音会标明是你家的贡献，我们不会问长辈的名字或电话号码。
+> 你也可以随时删除。除非长辈自己选一个化名，否则不会显示名字；我们也不会问电话号码。
 >
 > 可以在新年前帮忙吗？我会发一页说明给你。谢谢！
 
@@ -75,7 +75,7 @@ with the ask.
 | 0–2 | **Before:** the helper makes the family link on their phone, picks the dialect, and finds a quiet spot (TV and fan off). |
 | 2–4 | **Explain and ask.** The link opens on a consent screen; the helper reads it out loud, in the dialect or Mandarin if easier: "Your voice will be on the website so people can learn how we really say these words. A person listens first. No name is shown. We can delete it any time. Is that OK?" Only go on if the speaker themself gives a clear yes; then they tap "I am 18 or older and I agree". |
 | 4–12 | **Five words.** One at a time: the helper shows the word, the speaker says it **their family's way** (not the textbook way), listen back, keep or redo. If the speaker says "we don't say it like that", record their way. That's the most useful recording. |
-| 12–14 | **Credit.** Tell them the words will say "[your name]'s family" (or "A tiagongSG family" if you're under 18). [If the CTO adds a speaker alias: ask what name to show, e.g. "Ah Ma from Toa Payoh", or nothing; never a full name plus estate.] |
+| 12–14 | **Credit.** By default the words say "A tiagongSG family" (the helper can opt in to "[your name]'s family"). Ask the speaker if they'd like a nickname shown, e.g. "Ah Ma from Toa Payoh", or nothing; never a full name plus estate. |
 | 14–15 | **Thank you,** and tell them when they'll hear it on the site (after the check). |
 
 **After:** the helper sends the owner a one-line message: "Done, 5 words".
