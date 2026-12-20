@@ -145,6 +145,34 @@ html {
 
 /* ── Layout ── */
 .container { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-6); width: 100%; }
+/* "How we write dialects" (/how-we-write): long reading page in large type
+   for older readers. */
+.hww { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; font-size: 19px; line-height: 1.65; color: var(--color-text); }
+.hww h1.hww-title { font-family: var(--font-serif); font-size: clamp(32px, 6vw, 44px); line-height: 1.15; margin: 0 0 16px; }
+.hww h2 { font-family: var(--font-serif); font-size: 27px; line-height: 1.25; margin: 40px 0 12px; }
+.hww h3 { font-size: 21px; margin: 0 0 4px; }
+.hww p { margin: 0 0 16px; }
+.hww .hww-lede { font-size: 21px; background: var(--color-surface-warm); border-radius: 14px; padding: 16px 20px; }
+.hww-parts, .hww-rules { padding-left: 1.3em; margin: 0 0 16px; }
+.hww-parts li, .hww-rules li { margin-bottom: 12px; }
+.hww-systems { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 12px; }
+.hww-system { border: 1.5px solid var(--color-border); border-radius: 14px; padding: 16px 20px; background: var(--color-surface); }
+.hww-system p { margin: 0 0 6px; }
+.hww-example { font-size: 20px; }
+.hww-zh { font-family: var(--font-chinese); font-size: 24px; }
+.hww-rom { font-weight: 600; color: #2F6B5A; }
+.hww-tones { color: var(--color-text-secondary); }
+.hww-labels { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 14px 16px; align-items: baseline; }
+.hww-labels dd { margin: 0; }
+.hww-checked { display: inline-flex; border-radius: 20px; padding: 3px 10px; font-size: 13px; font-weight: 700; background: #E7F2EE; color: #2F6B5A; border: 1.5px solid #2F6B5A55; }
+.hww-record { margin-top: 40px; border-top: 1px solid var(--color-border); }
+.hww-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; font-size: 18px; text-decoration: none; }
+@media (max-width: 520px) {
+  .hww { font-size: 18px; }
+  .hww-labels { grid-template-columns: 1fr; gap: 4px; }
+  .hww-labels dd { margin-bottom: 10px; }
+}
+
 .section  { padding: var(--space-12) 0; }
 
 /* ── Card ── */

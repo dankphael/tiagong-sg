@@ -1,5 +1,6 @@
 'use client';
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { X, Mic, Bookmark, Share2, PenLine, MessageSquarePlus, Flag } from "lucide-react";
@@ -104,7 +105,10 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
         )}
         <div style={{ fontFamily: "var(--font-chinese)", fontSize: 20, color: "#6E5B46", marginBottom: 8 }}>{word.chinese}</div>
         <div style={{ fontSize: 16, color: "#2F6B5A", fontWeight: 600, marginBottom: 4 }}>{word.meaning}</div>
-        <div style={{ fontSize: 14, color: "var(--color-text-muted)", fontStyle: "italic", marginBottom: 12 }}>/{word.romanisation}/</div>
+        <div style={{ fontSize: 14, color: "var(--color-text-muted)", marginBottom: 12 }}>
+          <span style={{ fontStyle: "italic" }}>/{word.romanisation}/</span>{" "}
+          <Link href="/how-we-write" style={{ color: "var(--color-text-secondary)", textUnderlineOffset: 3, whiteSpace: "nowrap" }}>How we spell it</Link>
+        </div>
 
         {showDraft && <DraftNote onFix={() => onContribute(word, "correction")} />}
 
