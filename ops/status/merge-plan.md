@@ -1,15 +1,15 @@
 # Merge plan (rehearsed 21 Dec 2026)
 
 Engineer 2 merged every open PR except #95 (paused work in progress) into a
-local scratch branch, `test/merge-rehearsal` at `88ff324`, starting from
+local scratch branch, `test/merge-rehearsal` at `d473498`, starting from
 `main`. Engineer 2 then ran a second, shorter rehearsal of only the
 elder-first group (section 1), at `test/elder-first-min` (`206b28c`). Neither
 branch was pushed. Nothing went to `main`, to any PR branch or to the
 database.
 
 **Result of the full rehearsal:**
-- All 79 PRs merge.
-- 22 merges conflicted. Every conflict was resolved, and every fix is listed
+- All 86 PRs merge.
+- 26 merges conflicted. Every conflict was resolved, and every fix is listed
   below.
 - `npm run lint` shows 0 errors. There are 33 warnings, against 31 on `main`.
   All are hook-dependency and set-state-in-effect warnings.
@@ -181,6 +181,12 @@ then `git add public/dictionary.json`.
 | #109 | eng/one-phrase-count | clean | |
 | #111 | eng/draft-badge-explained | clean | |
 | #113 | eng/hero-honest-ask | conflict | `page.js`. Imports: keep #108's picture imports, #73's `WordOfTheDay` and #113's count imports, and drop `BookOpen`, which is no longer used. Hero copy: #113's, with 16px text on the Record button as on `main`. |
+| #114 | eng/hakka-sik-withdraw | clean | Withdraws the two Hakka 识/唔识 flashcards (sik5; Meixian is sed5), as #102 and #84 do. |
+| #116 | eng/learn-review-counts | clean | Review start screen; topic pill counts match the deck. |
+| #120 | eng/flip-card-buttons | conflict | `Flashcards.js` imports: keep #89's `UncheckedBadge` and #120's `FlipToggle`. |
+| #122 | eng/welcome-scroll-toasts | conflict | `AppProvider.js` `awardXp`: put #85's "points" text inside #122's `if (toast) { … }`. |
+| #123 | eng/answer-grid-odd | clean | |
+| #124 | eng/merge-small-topics | conflict, **retarget** (base eng/plainer-labels, so after #85) | `Flashcards.js`: #124's `gameDecks` import (`smallTopicIds`, `MIXED_TOPIC`); keep #116's comment above `deckFor`, a line both PRs add. |
 | #95 | eng/local-fonts | **do not merge** | Paused work in progress |
 
 ### 7. Word-check screen and word pages (CTO)
@@ -203,7 +209,13 @@ then `git add public/dictionary.json`.
 3. The dictionary chain #38 → #39 → #41 → #70 → #102 → #52 → #92 → #106. The
    CMO's debatable-word posts and the elder screens show these words, and
    #70 makes the simplified forms correct.
-4. #113 (the honest-ask home hero, CMO elder-first copy), #108 (alt text and
+4. The learn screens older learners use first: #116 (Review start screen,
+   matching counts), #120 (flip cards: no nested buttons, centred "Hear it",
+   examples not cut off), #122 (/welcome starts each step at the top, no
+   toast pile-up), #123 (no empty answer slot), #114 (Hakka 识) and #76
+   (Story Quiz hidden; the dark "story scenarios" banner points to Fill in
+   Blank). #74 brings that banner text to 6.8:1 contrast (from 2.29:1).
+5. #113 (the honest-ask home hero, CMO elder-first copy), #108 (alt text and
    blurred previews for the home pictures), #74 (text contrast to WCAG AA,
    slimmer banners on phones), #111 (screen readers hear what "AI draft"
    means) and #105 (dictionary cards with no nested buttons and 48px tap
@@ -214,8 +226,8 @@ then `git add public/dictionary.json`.
   #54 (delete account) is a Play requirement but not an elder-first one.
 - The static-card stack: #67, #72, #84 and #91, then #89, which needs #84.
 - #86 (Story Quiz is hidden) and #96.
-- The other dictionary and learn PRs: #71, #73, #76, #78, #81, #82, #85 and
-  #90.
+- The other dictionary and learn PRs: #71, #73, #78, #81, #82, #85, #90 and
+  #124 (after #85).
 - #80, and the word-check screen #83, #87 and #94, which needs migration 6.
   #110 (family recording link, elder-first 2) comes straight after #94, with
   migration 8.
