@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useApp } from "@/components/AppProvider";
 import { Star, Repeat } from "lucide-react";
 import { buildReviewQueue } from "@/lib/gameDecks";
@@ -43,6 +43,31 @@ export default function Review({ dialect, dialectId, autoStart }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [apiWords.length]);
 
+  // How many cards are still to review, for the start screen. Before Start
+  // the queue is empty, which used to show "All caught up!" at 0 known.
+  const toReview = useMemo(
+    () => buildReviewQueue(apiWords, dialectId, knownCards).length,
+    [apiWords, dialectId, knownCards]
+  );
+
+  if (!started || (queue.length === 0 && toReview > 0)) {
+    return (
+      <div style={{ textAlign: "center", padding: "60px 24px" }}>
+        <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Repeat size={56} aria-hidden /></div>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", marginBottom: 12 }}>Review</h2>
+        <p style={{ color: "#5E4F3E", fontSize: 16, maxWidth: 420, margin: "0 auto 32px" }}>
+          {toReview > 0
+            ? `${toReview} ${toReview === 1 ? "card" : "cards"} you haven't marked as known yet, in a mixed order. Tap "Know it!" and that card leaves the review.`
+            : "Loading the cards…"}
+        </p>
+        <button className="btn-hover" onClick={startReview} disabled={toReview === 0}
+          style={{ padding: "14px 36px", minHeight: 48, background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: 16, fontWeight: 600, cursor: toReview === 0 ? "default" : "pointer", opacity: toReview === 0 ? 0.6 : 1, fontFamily: "inherit" }}>
+          Start review <Repeat size={15} aria-hidden />
+        </button>
+      </div>
+    );
+  }
+
   if (queue.length === 0) {
     return (
       <div style={{ textAlign: "center", padding: "60px 24px" }}>
@@ -53,7 +78,7 @@ export default function Review({ dialect, dialectId, autoStart }) {
         </p>
         <button className="btn-hover" onClick={startReview}
           style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: 16, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-          {started ? "Refresh" : "Start Review"} <Repeat size={15} />
+          Refresh <Repeat size={15} />
         </button>
       </div>
     );
