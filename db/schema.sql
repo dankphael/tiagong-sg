@@ -35,6 +35,8 @@ CREATE TABLE users (
   -- Community Pulse
   heritage_story TEXT,
   leaderboard_opt_out BOOLEAN DEFAULT false,
+  credit_name_mode TEXT NOT NULL DEFAULT 'full' CHECK (credit_name_mode IN ('full', 'alias', 'none')),
+  credit_alias VARCHAR(40),
   -- Notifications (see push_subscriptions)
   notify_streak BOOLEAN NOT NULL DEFAULT true,
   notify_messages BOOLEAN NOT NULL DEFAULT true,

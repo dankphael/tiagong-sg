@@ -84,7 +84,9 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
                 <div key={c.id} style={{ fontSize: 13 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
                     <div>
-                      <Link href={`/member/${c.authorId}`} style={{ fontWeight: 700, color: "#1B1511", textDecoration: "none" }}>{c.authorName}</Link>
+                      {c.authorLinkable === false
+                        ? <span style={{ fontWeight: 700, color: "#1B1511" }}>{c.authorName}</span>
+                        : <Link href={`/member/${c.authorId}`} style={{ fontWeight: 700, color: "#1B1511", textDecoration: "none" }}>{c.authorName}</Link>}
                       <span style={{ color: "var(--color-text-muted)", marginLeft: 6 }}>{relativeTime(c.createdAt)}</span>
                     </div>
                     {(currentUser?.id === c.authorId || isCustodian) && (
