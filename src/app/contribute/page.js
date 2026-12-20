@@ -3,6 +3,7 @@
 import { use, useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import CheckWordsCard from "@/components/check/CheckWordsCard";
 import Link from "next/link";
 import { Mic, PenLine, Quote, Wrench, ChevronRight } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
@@ -179,6 +180,8 @@ export default function ContributePage({ searchParams }) {
       <Signboard className="page-signboard" chinese="一字一音" eyebrow="Add what you know" title="Contribute">
         This dictionary is written by everyone who speaks it. Every word, recording and example you add is credited to you and earns Builder points.
       </Signboard>
+
+      <CheckWordsCard />
 
       {!currentUser ? (
         <div className="art-panel">

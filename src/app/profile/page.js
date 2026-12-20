@@ -13,6 +13,7 @@ import { SealChip } from "@/components/ui";
 import MatchPreferencesFields from "@/components/MatchPreferencesFields";
 import NotificationSettings from "@/components/NotificationSettings";
 import DeleteAccount from "@/components/DeleteAccount";
+import CheckWordsCard from "@/components/check/CheckWordsCard";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -310,6 +311,8 @@ export default function ProfilePage() {
                     </div>
 
                     <ContributorCard userId={currentUser.id} />
+
+                    <CheckWordsCard />
 
                     <NotificationSettings />
 
