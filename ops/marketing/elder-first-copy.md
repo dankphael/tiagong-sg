@@ -53,6 +53,7 @@ Show it beside every Record button (short version) and on `/signin` and the firs
 **Full (on /signin and the first record screen):**
 > **Before you record**
 > - **What we do with it:** we keep your voice recording so people can hear how the word is really said. A checker listens first. Nothing is shown to anyone until it's approved.
+>   *(True for the family link. Today's signed-in recording is public straight away, so the app uses #98's wording; follow #98.)*
 > - **Your name:** you choose what we show: your name, a nickname, or nothing at all.
 > - **Deleting:** you can delete any of your recordings yourself, any time, from your profile. Or email [project email] and we'll do it for you.
 > - **We never** sell your voice, use it for adverts or share it with other companies.
@@ -100,7 +101,7 @@ Used at clan associations, Active Ageing Centres and community centres. Print on
 └──────────────────────────────────────────────┘
 ```
 
-- **QR:** placeholder. Point it at `tiagongsg.com/?from=poster` for now; switch to the family link or "Record 5 words" link once the CTO builds it. Test-scan from 1 m before printing.
+- **QR:** placeholder. Don't print it until it points at the family link or a recording path where a checker listens first (today's signed-in recording goes public straight away). For now it can point at `tiagongsg.com/?from=poster`; switch to the family link or "Record 5 words" link once the CTO builds it. Test-scan from 1 m before printing.
 - **Text:** no photos of people, no dialect words on the sheet (each would need its own CLO check).
 - **Under 18:** add "Under 18? Ask a parent first" if the venue has young visitors.
 - **中文 for the sheet:** in PR #104 (`ops/linguistics/elder-first-zh.md`). The headline stays 您的方言，值得被听见.
@@ -155,9 +156,11 @@ Shown in place of the empty leaderboards until the first 10 places fill.
 
 ## Appendix: 中文 text (by the CLO, copied from PR #104, `ops/linguistics/elder-first-zh.md`)
 
-If #104 changes, it wins.
+If #104 changes, it wins. The consent note's app version lives in #98.
 
 ## 1. Consent note (for the CTO)
+
+> **Superseded for the app (2026-12-21).** The CTO's build (#98, `src/lib/consentCopy.js`) changed the English to match what the app does today: recordings are public, the name is the profile name or a nickname, you delete with the Delete button, and "we never" covers only selling and adverts. The CLO sent the CTO matching 中文 by message, and the CTO commits it in #98. The text below matches the CMO's original draft and the review-queue version, so use it once a checker listens first.
 
 **Short (beside every Record button, one line):**
 
