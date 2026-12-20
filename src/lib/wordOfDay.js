@@ -62,7 +62,9 @@ export function toCard(word) {
     id: word.id,
     dialect: word.dialect,
     traditional: word.headword?.traditional || "",
-    simplified: simplifiedToShow(word.headword),
+    // Traditional only for now: ~290 listed entries hold a different word in
+    // `simplified`, some the same length (禮拜/星期). Use simplifiedToShow() again after #70 merges.
+    simplified: null,
     // pronunciations[0].romanization is the field; ~146 entries still use
     // "romanized" until the label fix lands, then fall back to the headword.
     romanization: pron.romanization || pron.romanized || word.headword?.romanized || "",

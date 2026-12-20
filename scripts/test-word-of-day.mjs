@@ -45,6 +45,7 @@ const base = { id: "a", dialect: "hokkien", headword: { traditional: "你好", s
 assert.equal(toCard({ ...base, pronunciations: [{ romanization: "lí-hó" }] }).romanization, "lí-hó");
 assert.equal(toCard({ ...base, pronunciations: [{ romanized: "li2-ho2" }] }).romanization, "li2-ho2");
 assert.equal(toCard({ ...base, pronunciations: [] }).romanization, "head");
+assert.equal(toCard({ ...base, headword: { traditional: "飲茶", simplified: "饮茶" } }).simplified, null);
 assert.deepEqual(toCard(base).example, { text: "Lí-hó!", english: "Hello!" });
 assert.equal(toCard({ ...base, definitions: [{ english: "Hi" }] }).example, null);
 
