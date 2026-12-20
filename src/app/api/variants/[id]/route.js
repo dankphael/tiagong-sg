@@ -1,6 +1,8 @@
 import { query, withTransaction } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
 import { clawbackXp } from '@/lib/contribXp';
+import { takeBackFamilyQuest } from '@/lib/familyLink';
+import { safely } from '@/lib/savepoint';
 
 // DELETE — an admin or a custodian of the variant's dialect removes a
 // published community contribution (audio, correction, example,
@@ -36,6 +38,15 @@ export async function DELETE(req, { params }) {
         await client.query(`UPDATE contributions SET status = 'removed', updated_at = CURRENT_TIMESTAMP WHERE id = $1`, [variant.contribution_id]);
         // Removed content keeps none of the XP it earned.
         await clawbackXp(client, variant.contribution_id);
+        // An admin's removal is the abuse case: a family-link clip that no
+        // longer counts can also cost the maker the family quest bonus.
+        if (isAdmin) {
+          const fl = await client.query(
+            `SELECT fl.maker_id FROM contributions c JOIN family_links fl ON fl.id = c.family_link_id WHERE c.id = $1`,
+            [variant.contribution_id]
+          );
+          if (fl.rows[0]) await safely(client, 'family quest clawback', () => takeBackFamilyQuest(client, fl.rows[0].maker_id));
+        }
       }
     });
 

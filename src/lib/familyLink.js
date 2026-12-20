@@ -158,8 +158,10 @@ export async function creditFor(link, client) {
 // "Record with your family" quest (elder-first plan): a one-time bonus when
 // a member's links have brought in 3 family voices. A voice is a link with
 // at least one approved recording: each link's consent is one speaker's,
-// so 3 links = 3 people. Not taken back if clips are later removed.
-export const FAMILY_QUEST = { goal: 3, xp: 100, source: 'quest_family_voices' };
+// so 3 links = 3 people. Kept when a speaker or maker deletes a clip;
+// taken back only when an admin removes a clip as abuse and that leaves
+// fewer than 3 voices (GM, 2026-12-21). It can be earned again after.
+export const FAMILY_QUEST = { goal: 3, xp: 100, source: 'quest_family_voices', back: 'quest_family_voices_clawback' };
 
 export async function familyVoices(run, makerId) {
   const { rows } = await run(
@@ -171,9 +173,25 @@ export async function familyVoices(run, makerId) {
   return rows[0].n;
 }
 
+// Paid and not taken back: the net of the bonus and its clawbacks.
 export async function questDone(run, makerId) {
-  const { rows } = await run(`SELECT 1 FROM xp_events WHERE user_id = $1 AND source = $2 LIMIT 1`, [makerId, FAMILY_QUEST.source]);
-  return rows.length > 0;
+  const { rows } = await run(
+    `SELECT COALESCE(SUM(amount), 0)::int AS net FROM xp_events WHERE user_id = $1 AND source IN ($2, $3)`,
+    [makerId, FAMILY_QUEST.source, FAMILY_QUEST.back]
+  );
+  return rows[0].net > 0;
+}
+
+// An admin removed one of this maker's family clips as abuse: if that
+// leaves fewer than 3 voices, take the bonus back. Returns XP taken.
+export async function takeBackFamilyQuest(client, makerId) {
+  await client.query(`SELECT id FROM users WHERE id = $1 FOR UPDATE`, [makerId]);
+  const run = (q, p) => client.query(q, p);
+  if (!(await questDone(run, makerId))) return 0;
+  if ((await familyVoices(run, makerId)) >= FAMILY_QUEST.goal) return 0;
+  await client.query(`UPDATE users SET xp = GREATEST(0, xp - $1) WHERE id = $2`, [FAMILY_QUEST.xp, makerId]);
+  await client.query(`INSERT INTO xp_events (user_id, amount, source) VALUES ($1, $2, $3)`, [makerId, -FAMILY_QUEST.xp, FAMILY_QUEST.back]);
+  return FAMILY_QUEST.xp;
 }
 
 // Pays the bonus once, inside the approving transaction, when the goal is
