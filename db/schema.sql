@@ -264,4 +264,4 @@ ALTER TABLE contributions ADD CONSTRAINT contributions_family_link_fk
   FOREIGN KEY (family_link_id) REFERENCES family_links(id) ON DELETE SET NULL;
 CREATE INDEX idx_contributions_family_link ON contributions(family_link_id) WHERE family_link_id IS NOT NULL;
 ALTER TABLE contributions ADD CONSTRAINT contributions_owner_or_guest
-  CHECK (user_id IS NOT NULL OR payload->>'source' = 'guest');
+  CHECK (user_id IS NOT NULL OR COALESCE(payload->>'source', '') = 'guest');

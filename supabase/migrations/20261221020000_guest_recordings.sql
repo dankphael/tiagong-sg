@@ -9,6 +9,6 @@
 ALTER TABLE contributions ALTER COLUMN user_id DROP NOT NULL;
 DO $$ BEGIN
   ALTER TABLE contributions ADD CONSTRAINT contributions_owner_or_guest
-    CHECK (user_id IS NOT NULL OR payload->>'source' = 'guest');
+    CHECK (user_id IS NOT NULL OR COALESCE(payload->>'source', '') = 'guest');
 EXCEPTION WHEN duplicate_object THEN NULL;
 END $$;
