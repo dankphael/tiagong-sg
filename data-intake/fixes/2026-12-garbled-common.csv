@@ -1,0 +1,101 @@
+id,field,old,new,reason
+601a6b79-3798-4291-a832-5d4aed6177b5,headword.romanized,sió-bé,sió-bē,小妹 is sió-bē in Singapore Hokkien (Wiktionary sg); sió-bé had the wrong tone
+601a6b79-3798-4291-a832-5d4aed6177b5,pronunciations.0.romanization,sió-bé,sió-bē,小妹 is sió-bē in Singapore Hokkien (Wiktionary sg); sió-bé had the wrong tone
+601a6b79-3798-4291-a832-5d4aed6177b5,pronunciations.0.ipa,[siò˧˥ be˧˥],,IPA was built on the wrong spelling; left empty until checked
+601a6b79-3798-4291-a832-5d4aed6177b5,definitions.0.examples.0.text_source_lang,Sió-bé.,Sió-bē.,小妹 is sió-bē in Singapore Hokkien (Wiktionary sg); sió-bé had the wrong tone
+601a6b79-3798-4291-a832-5d4aed6177b5,headword.sg_spelling,,"[""sio bey"", ""sio mui""]",Singapore spellings people type (common usage; CLO)
+35589dc8-5cd4-4543-9cde-d530a9bd55cf,headword.romanized,tshinn,tshiánn,請 is tshiánn (Wiktionary chhiáⁿ); tshinn is not this word
+35589dc8-5cd4-4543-9cde-d530a9bd55cf,pronunciations.0.romanization,tshinn,tshiánn,請 is tshiánn (Wiktionary chhiáⁿ); tshinn is not this word
+35589dc8-5cd4-4543-9cde-d530a9bd55cf,pronunciations.0.ipa,[tshinn],,IPA was built on the wrong spelling; left empty until checked
+35589dc8-5cd4-4543-9cde-d530a9bd55cf,definitions.0.examples.0.text_source_lang,Tshinn tsia̍h.,Tshiánn tsia̍h.,請 is tshiánn (Wiktionary chhiáⁿ); tshinn is not this word
+35589dc8-5cd4-4543-9cde-d530a9bd55cf,headword.sg_spelling,,"[""chia"", ""chiah""]",Singapore spellings people type (common usage; CLO)
+2d54f1a5-e0b0-495a-a3a2-6dda24573723,headword.romanized,tshinn-buan,tshiánn-mn̄g,請問 is tshiánn-mn̄g (Wiktionary sg chhiáⁿ-mn̄g)
+2d54f1a5-e0b0-495a-a3a2-6dda24573723,pronunciations.0.romanization,tshinn-buan,tshiánn-mn̄g,請問 is tshiánn-mn̄g (Wiktionary sg chhiáⁿ-mn̄g)
+2d54f1a5-e0b0-495a-a3a2-6dda24573723,pronunciations.0.ipa,[tshinn buan],,IPA was built on the wrong spelling; left empty until checked
+2d54f1a5-e0b0-495a-a3a2-6dda24573723,definitions.0.examples.0.text_source_lang,Tshinn-buan.,Tshiánn-mn̄g.,請問 is tshiánn-mn̄g (Wiktionary sg chhiáⁿ-mn̄g)
+2d54f1a5-e0b0-495a-a3a2-6dda24573723,headword.sg_spelling,,"[""chia mng""]",Singapore spellings people type (common usage; CLO)
+c0c1590e-d508-4331-a3b3-674c3557a0c0,headword.romanized,tui-put-khi,tuì-put-khí,對不起 is tuì-put-khí (Wiktionary tùi-put-khí); tones were missing
+c0c1590e-d508-4331-a3b3-674c3557a0c0,pronunciations.0.romanization,tui-put-khi,tuì-put-khí,對不起 is tuì-put-khí (Wiktionary tùi-put-khí); tones were missing
+c0c1590e-d508-4331-a3b3-674c3557a0c0,pronunciations.0.ipa,[tui put kʰi],,IPA was built on the wrong spelling; left empty until checked
+c0c1590e-d508-4331-a3b3-674c3557a0c0,definitions.0.examples.0.text_source_lang,Tui-put-khi!,Tuì-put-khí!,對不起 is tuì-put-khí (Wiktionary tùi-put-khí); tones were missing
+c0c1590e-d508-4331-a3b3-674c3557a0c0,headword.sg_spelling,,"[""dui put khi""]",Singapore spellings people type (common usage; CLO)
+4b9e54a6-c905-4ade-b2ad-02f5b4fad22b-hainanese,headword.romanized,hî-guân,hî-uân,魚丸 is hî-uân (Wiktionary hî-oân); guân is a different syllable
+4b9e54a6-c905-4ade-b2ad-02f5b4fad22b-hainanese,pronunciations.0.romanization,hî-guân,hî-uân,魚丸 is hî-uân (Wiktionary hî-oân); guân is a different syllable
+4b9e54a6-c905-4ade-b2ad-02f5b4fad22b-hainanese,pronunciations.0.ipa,[hi˧˥ guân˧˥],,IPA was built on the wrong spelling; left empty until checked
+4b9e54a6-c905-4ade-b2ad-02f5b4fad22b-hainanese,definitions.0.examples.0.text_source_lang,Hî-guân tsiok.,Hî-uân tsiok.,魚丸 is hî-uân (Wiktionary hî-oân); guân is a different syllable
+4b9e54a6-c905-4ade-b2ad-02f5b4fad22b-hainanese,headword.sg_spelling,,"[""hi wan"", ""her wan""]",Singapore spellings people type (common usage; CLO)
+b270e159-b62a-4283-9ce0-9a9bc50bdc26,headword.romanized,gu-niu,gû-ni,牛奶 is gû-ni in Singapore Hokkien (Wiktionary sg)
+b270e159-b62a-4283-9ce0-9a9bc50bdc26,pronunciations.0.romanization,gu-niu,gû-ni,牛奶 is gû-ni in Singapore Hokkien (Wiktionary sg)
+b270e159-b62a-4283-9ce0-9a9bc50bdc26,pronunciations.0.ipa,[gu niu],,IPA was built on the wrong spelling; left empty until checked
+b270e159-b62a-4283-9ce0-9a9bc50bdc26,definitions.0.examples.0.text_source_lang,Gu-niu.,Gû-ni.,牛奶 is gû-ni in Singapore Hokkien (Wiktionary sg)
+b270e159-b62a-4283-9ce0-9a9bc50bdc26,headword.sg_spelling,,"[""gu ni"", ""gu leng""]",Singapore spellings people type (common usage; CLO)
+d665a460-f2df-4a7e-abd0-6e269b9932cb,headword.romanized,buan-uan,buán-an,晚安 is buán-an (Wiktionary boán-an); uan was wrong
+d665a460-f2df-4a7e-abd0-6e269b9932cb,pronunciations.0.romanization,buan-uan,buán-an,晚安 is buán-an (Wiktionary boán-an); uan was wrong
+d665a460-f2df-4a7e-abd0-6e269b9932cb,pronunciations.0.ipa,[buan uan],,IPA was built on the wrong spelling; left empty until checked
+d665a460-f2df-4a7e-abd0-6e269b9932cb,definitions.0.examples.0.text_source_lang,Buan-uan!,Buán-an!,晚安 is buán-an (Wiktionary boán-an); uan was wrong
+d665a460-f2df-4a7e-abd0-6e269b9932cb,headword.sg_spelling,,"[""buan an""]",Singapore spellings people type (common usage; CLO)
+9c2699db-4087-41cc-9273-bc1679e4e062,headword.romanized,hue-tsiap,kó-tsiap,果汁 is kó-tsiap (Wiktionary kó-chiap)
+9c2699db-4087-41cc-9273-bc1679e4e062,pronunciations.0.romanization,hue-tsiap,kó-tsiap,果汁 is kó-tsiap (Wiktionary kó-chiap)
+9c2699db-4087-41cc-9273-bc1679e4e062,pronunciations.0.ipa,[hue tsiap],,IPA was built on the wrong spelling; left empty until checked
+9c2699db-4087-41cc-9273-bc1679e4e062,definitions.0.examples.0.text_source_lang,Hue-tsiap tshui.,Kó-tsiap tshui.,果汁 is kó-tsiap (Wiktionary kó-chiap)
+9c2699db-4087-41cc-9273-bc1679e4e062,headword.sg_spelling,,"[""ko chiap""]",Singapore spellings people type (common usage; CLO)
+05ba2c89-8dd7-42ec-8785-ebef7eaf1d65,headword.romanized,lja̍-jin,lú-jîn,女人 is lú-jîn (Wiktionary); lja̍ is not a Hokkien syllable
+05ba2c89-8dd7-42ec-8785-ebef7eaf1d65,pronunciations.0.romanization,lja̍-jin,lú-jîn,女人 is lú-jîn (Wiktionary); lja̍ is not a Hokkien syllable
+05ba2c89-8dd7-42ec-8785-ebef7eaf1d65,pronunciations.0.ipa,[lʑa̍ ʑin],,IPA was built on the wrong spelling; left empty until checked
+05ba2c89-8dd7-42ec-8785-ebef7eaf1d65,definitions.0.examples.0.text_source_lang,Lja̍-jin.,Lú-jîn.,女人 is lú-jîn (Wiktionary); lja̍ is not a Hokkien syllable
+05ba2c89-8dd7-42ec-8785-ebef7eaf1d65,headword.sg_spelling,,"[""lu jin""]",Singapore spellings people type (common usage; CLO)
+f37b637a-f457-4392-9be2-e59302bcf0ba,headword.romanized,lio-jin,lāu-lâng,老人 is lāu-lâng in Singapore Hokkien (Wiktionary sg)
+f37b637a-f457-4392-9be2-e59302bcf0ba,pronunciations.0.romanization,lio-jin,lāu-lâng,老人 is lāu-lâng in Singapore Hokkien (Wiktionary sg)
+f37b637a-f457-4392-9be2-e59302bcf0ba,pronunciations.0.ipa,[lio ʑin],,IPA was built on the wrong spelling; left empty until checked
+f37b637a-f457-4392-9be2-e59302bcf0ba,definitions.0.examples.0.text_source_lang,Lio-jin.,Lāu-lâng.,老人 is lāu-lâng in Singapore Hokkien (Wiktionary sg)
+f37b637a-f457-4392-9be2-e59302bcf0ba,headword.sg_spelling,,"[""lao lang"", ""lau lang""]",Singapore spellings people type (common usage; CLO)
+cec1faed-3200-4956-9c36-b393a5d13db9,headword.romanized,lam-jin,lâm-jîn,男人 is lâm-jîn (Wiktionary); tones were missing
+cec1faed-3200-4956-9c36-b393a5d13db9,pronunciations.0.romanization,lam-jin,lâm-jîn,男人 is lâm-jîn (Wiktionary); tones were missing
+cec1faed-3200-4956-9c36-b393a5d13db9,pronunciations.0.ipa,[lam ʑin],,IPA was built on the wrong spelling; left empty until checked
+cec1faed-3200-4956-9c36-b393a5d13db9,definitions.0.examples.0.text_source_lang,Lam-jin.,Lâm-jîn.,男人 is lâm-jîn (Wiktionary); tones were missing
+cec1faed-3200-4956-9c36-b393a5d13db9,headword.sg_spelling,,"[""lam jin""]",Singapore spellings people type (common usage; CLO)
+898e9d1a-ef24-4b0d-ac31-1991114ef67c,headword.romanized,tsiunn,phang,"'Fragrant' is phang (香, Wiktionary colloquial reading); tsiunn is not this word"
+898e9d1a-ef24-4b0d-ac31-1991114ef67c,pronunciations.0.romanization,tsiunn,phang,"'Fragrant' is phang (香, Wiktionary colloquial reading); tsiunn is not this word"
+898e9d1a-ef24-4b0d-ac31-1991114ef67c,pronunciations.0.ipa,[tsiunn],,IPA was built on the wrong spelling; left empty until checked
+898e9d1a-ef24-4b0d-ac31-1991114ef67c,definitions.0.examples.0.text_source_lang,Tsiunn-tsiok.,Phang-tsiok.,"'Fragrant' is phang (香, Wiktionary colloquial reading); tsiunn is not this word"
+898e9d1a-ef24-4b0d-ac31-1991114ef67c,headword.sg_spelling,,"[""pang""]",Singapore spellings people type (common usage; CLO)
+f96b5b79-cda8-47a2-9557-101326f6f0bc,headword.romanized,kí,káu,九 is káu (Wiktionary); kí is not this word
+f96b5b79-cda8-47a2-9557-101326f6f0bc,pronunciations.0.romanization,kí,káu,九 is káu (Wiktionary); kí is not this word
+f96b5b79-cda8-47a2-9557-101326f6f0bc,pronunciations.0.ipa,[kí],,IPA was built on the wrong spelling; left empty until checked
+f96b5b79-cda8-47a2-9557-101326f6f0bc,definitions.0.examples.0.text_source_lang,Kí e.,Káu e.,九 is káu (Wiktionary); kí is not this word
+f96b5b79-cda8-47a2-9557-101326f6f0bc,headword.sg_spelling,,"[""kau""]",Singapore spellings people type (common usage; CLO)
+55c3e013-6c02-4690-8fa8-f1b1d78d5b0b,headword.romanized,tsioo,tsiáu,鳥 is tsiáu (Wiktionary chiáu)
+55c3e013-6c02-4690-8fa8-f1b1d78d5b0b,pronunciations.0.romanization,tsioo,tsiáu,鳥 is tsiáu (Wiktionary chiáu)
+55c3e013-6c02-4690-8fa8-f1b1d78d5b0b,pronunciations.0.ipa,[tsio],,IPA was built on the wrong spelling; left empty until checked
+55c3e013-6c02-4690-8fa8-f1b1d78d5b0b,definitions.0.examples.0.text_source_lang,Tsioo tsuann.,Tsiáu tsuann.,鳥 is tsiáu (Wiktionary chiáu)
+55c3e013-6c02-4690-8fa8-f1b1d78d5b0b,headword.sg_spelling,,"[""chiao"", ""jiao""]",Singapore spellings people type (common usage; CLO)
+26699bb8-bffe-40d8-bbbe-749f29eb12b9,headword.romanized,tshuinn,oo,"黑 is oo, colloquial (Wiktionary o͘); tshuinn is not this word"
+26699bb8-bffe-40d8-bbbe-749f29eb12b9,pronunciations.0.romanization,tshuinn,oo,"黑 is oo, colloquial (Wiktionary o͘); tshuinn is not this word"
+26699bb8-bffe-40d8-bbbe-749f29eb12b9,pronunciations.0.ipa,[tshuinn],,IPA was built on the wrong spelling; left empty until checked
+26699bb8-bffe-40d8-bbbe-749f29eb12b9,definitions.0.examples.0.text_source_lang,Tshuinn bue̍.,Oo bue̍.,"黑 is oo, colloquial (Wiktionary o͘); tshuinn is not this word"
+26699bb8-bffe-40d8-bbbe-749f29eb12b9,headword.sg_spelling,,"[""oh"", ""or""]",Singapore spellings people type (common usage; CLO)
+3ce3bc02-377b-4b61-b978-aa5bd0b7e3d7,headword.romanized,nng,n̂g,黃 is n̂g (Wiktionary sg); the tone mark was missing
+3ce3bc02-377b-4b61-b978-aa5bd0b7e3d7,pronunciations.0.romanization,nng,n̂g,黃 is n̂g (Wiktionary sg); the tone mark was missing
+3ce3bc02-377b-4b61-b978-aa5bd0b7e3d7,pronunciations.0.ipa,[nŋ],,IPA was built on the wrong spelling; left empty until checked
+3ce3bc02-377b-4b61-b978-aa5bd0b7e3d7,definitions.0.examples.0.text_source_lang,Nng khui-a.,N̂g khui-a.,黃 is n̂g (Wiktionary sg); the tone mark was missing
+3ce3bc02-377b-4b61-b978-aa5bd0b7e3d7,headword.sg_spelling,,"[""ng""]",Singapore spellings people type (common usage; CLO)
+5509c6c0-ce3d-4416-b663-a91521111181,headword.romanized,bua,niau,貓 is niau in Singapore Hokkien (Wiktionary sg)
+5509c6c0-ce3d-4416-b663-a91521111181,pronunciations.0.romanization,bua,niau,貓 is niau in Singapore Hokkien (Wiktionary sg)
+5509c6c0-ce3d-4416-b663-a91521111181,pronunciations.0.ipa,[bua],,IPA was built on the wrong spelling; left empty until checked
+5509c6c0-ce3d-4416-b663-a91521111181,definitions.0.examples.0.text_source_lang,Bua tsuann.,Niau tsuann.,貓 is niau in Singapore Hokkien (Wiktionary sg)
+5509c6c0-ce3d-4416-b663-a91521111181,headword.sg_spelling,,"[""niao"", ""ngiao""]",Singapore spellings people type (common usage; CLO)
+aa7e6bff-ab16-446b-a862-86dfeb2e3002,headword.romanized,joa̍h,lua̍h,辣 is lua̍h (Wiktionary loa̍h); joa̍h is not this word
+aa7e6bff-ab16-446b-a862-86dfeb2e3002,pronunciations.0.romanization,joa̍h,lua̍h,辣 is lua̍h (Wiktionary loa̍h); joa̍h is not this word
+aa7e6bff-ab16-446b-a862-86dfeb2e3002,pronunciations.0.ipa,[dzo˥˧],,IPA was built on the wrong spelling; left empty until checked
+aa7e6bff-ab16-446b-a862-86dfeb2e3002,definitions.0.examples.0.text_source_lang,Joa̍h kuá buē.,Lua̍h kuá buē.,辣 is lua̍h (Wiktionary loa̍h); joa̍h is not this word
+aa7e6bff-ab16-446b-a862-86dfeb2e3002,headword.sg_spelling,,"[""luah""]",Singapore spellings people type (common usage; CLO)
+b9b624fb-5228-461c-a14e-946607a0ddfd,headword.romanized,zou2 soeng5 hou2,zou2 soeng6 hou2,早上好 is zou2 soeng6 hou2 (Wiktionary); soeng5 was the wrong tone
+b9b624fb-5228-461c-a14e-946607a0ddfd,pronunciations.0.romanization,zou2 soeng5 hou2,zou2 soeng6 hou2,早上好 is zou2 soeng6 hou2 (Wiktionary); soeng5 was the wrong tone
+b9b624fb-5228-461c-a14e-946607a0ddfd,pronunciations.0.ipa,[tsɔu˧˥ sœːŋ˩˧ hɔu˧˥],,IPA was built on the wrong spelling; left empty until checked
+b9b624fb-5228-461c-a14e-946607a0ddfd,definitions.0.examples.0.text_source_lang,Zou2 soeng5 hou2!,Zou2 soeng6 hou2!,早上好 is zou2 soeng6 hou2 (Wiktionary); soeng5 was the wrong tone
+b9b624fb-5228-461c-a14e-946607a0ddfd,headword.sg_spelling,,"[""jo seung ho""]",Singapore spellings people type (common usage; CLO)
+a8f32a1d-0e8b-410c-b874-2c833eca3feb,headword.romanized,deoi3 m4 hei2,deoi3 bat1 hei2,"對不起 is deoi3 bat1 hei2 (Wiktionary); 唔 m4 belongs to 對唔住, a different entry"
+a8f32a1d-0e8b-410c-b874-2c833eca3feb,pronunciations.0.romanization,deoi3 m4 hei2,deoi3 bat1 hei2,"對不起 is deoi3 bat1 hei2 (Wiktionary); 唔 m4 belongs to 對唔住, a different entry"
+a8f32a1d-0e8b-410c-b874-2c833eca3feb,pronunciations.0.ipa,[dɵi˧ m˨˩ hɛi˧˥],,IPA was built on the wrong spelling; left empty until checked
+a8f32a1d-0e8b-410c-b874-2c833eca3feb,definitions.0.examples.0.text_source_lang,Deoi3 m4 hei2!,Deoi3 bat1 hei2!,"對不起 is deoi3 bat1 hei2 (Wiktionary); 唔 m4 belongs to 對唔住, a different entry"
+a8f32a1d-0e8b-410c-b874-2c833eca3feb,headword.sg_spelling,,"[""dui bat hei""]",Singapore spellings people type (common usage; CLO)
