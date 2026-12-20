@@ -1,0 +1,148 @@
+# Elder outreach plan
+
+Owner: Community. Status: draft for the owner. Part of the elder-first plan
+(`ops/status/elder-first-plan.md`, PR #42): get older native speakers
+recording and checking words.
+
+The owner sends every message and makes every visit. Contact people's names,
+phone numbers and emails stay with the owner, **never in this repo**. Chinese
+text is marked **[CLO 中文]** until the CLO checks it.
+
+## Before anyone is approached
+
+Don't invite elders until they have something that works for them:
+
+- [ ] `/privacy` and `/terms` live (today they return 404).
+- [ ] The home page no longer says words are "recorded by native speakers".
+- [ ] The **family recording link** works: no sign-in, one big word at a
+      time, clips go to a review queue, nothing public until approved.
+- [ ] Review-queue rules agreed with the CTO (`review-queue-rules.md`).
+- [ ] The CMO's A4 QR sheet (`ops/marketing/elder-first-copy.md` §3, PR #97)
+      printed, with the QR pointing at the family link or "Record 5 words".
+
+Until then, the first messages can still go out as **introductions**: "we'd
+like to visit in January". Just don't promise a date before the link exists.
+
+## Who to approach, in order
+
+### 1. The six associations on /associations
+
+From `src/data/staticData.js`. Start with **Teochew**, so it matches the
+100-word sprint's first dialect (confirm the dialect with the CLO).
+
+| # | Association | Dialect | Public website | Who to ask for |
+|---|---|---|---|---|
+| 1 | Teochew Poit Ip Huay Kuan | Teochew | teochew.sg | Culture or education committee; whoever runs the Teochew class |
+| 2 | Singapore Hokkien Huay Kuan (SHHK) | Hokkien | shhk.com.sg | Culture academy; heritage programmes |
+| 3 | Singapore Kwangtung Hui Kuan | Cantonese | skthk.sg | Secretariat → culture committee |
+| 4 | Nanyang Hakka Federation | Hakka | nhf.sg | Secretariat → culture or youth committee |
+| 5 | Singapore Hainan Hwee Kuan | Hainanese | hainan.org.sg | Secretariat; seniors' or culture activities |
+| 6 | Singapore Foochow Association | Fuzhou | foochow.org | Secretariat. **Note:** Fuzhou isn't one of the site's five learning dialects; ask about members who also speak Hokkien, or keep for later |
+
+Contact by the association's **public email or office phone** (on
+/associations). Ask for a 20-minute visit, and to put the QR sheet on their
+notice board. Best moments: their dialect class, a seniors' tea, or the
+Lunar New Year gatherings (Chinese New Year 2027 is 6 February; January is
+busy, so ask early).
+
+### 2. Active Ageing Centres (AACs)
+
+AACs are neighbourhood drop-in centres for seniors, run by different
+charities (for example Lions Befrienders, NTUC Health, Montfort Care, TOUCH,
+Fei Yue, Thye Hua Kwan). Find them on the Agency for Integrated Care's
+public directory (aic.sg).
+
+- Pick **2 AACs** near where the owner can go regularly, ideally in older
+  estates with many dialect speakers (e.g. Toa Payoh, Ang Mo Kio, Bedok,
+  Geylang, Bukit Merah, Chinatown).
+- Ask for the **centre manager or programme executive**. Offer a 1-hour
+  "recording afternoon" as one of their activities (`recording-afternoon.md`).
+  Centres plan programmes ahead and like free, gentle, social activities.
+- Expect: they'll ask what the seniors get (a fun hour, being asked about
+  their language, a printed certificate) and about privacy (show the
+  checklist below).
+
+### 3. Community centres (CCs)
+
+- Ask at the CC's counter or via the **Senior Citizens' Executive Committee
+  (SCEC)** or a dialect / Chinese opera / getai interest group.
+- Ask to leave the QR sheet on the notice board and to join one of their
+  existing senior sessions for 30 minutes.
+- Constituency events around Chinese New Year draw seniors; bring sheets.
+
+## First message (association / centre), the owner sends
+
+### English
+
+> Dear [name / Sir or Madam],
+>
+> I run **tiagongSG** (tiagongsg.com), a free, non-profit website for
+> learning Singapore's Chinese dialects: Hokkien, Teochew, Cantonese, Hakka
+> and Hainanese. No ads, nothing to buy.
+>
+> To be honest with you: our dictionary words are drafts, written with the
+> help of computers, and **none of them have real voices yet**. We want the
+> words to be said by the people who really speak them: seniors who grew up
+> with the dialect.
+>
+> Could we visit for **one hour** with your [members / seniors]? We'd show
+> them a word on a phone, they say it the way their family says it, and a
+> person checks every recording before anyone hears it. We don't show their
+> name, and we delete any recording if they change their mind.
+>
+> We'd bring printed sheets, do all the setting up, and send everyone a
+> thank-you. Could I call or visit to explain? Thank you very much.
+>
+> [owner's first name], tiagongSG · [project email]
+
+### 中文 [CLO 中文]
+
+> [称呼] 您好：
+>
+> 我是 **tiagongSG**（tiagongsg.com）的创办人。这是一个免费、非营利的网站，帮助大家学习
+> 新加坡的华族方言：福建话、潮州话、广东话、客家话和海南话。没有广告，也不收费。
+>
+> 坦白说，我们词典里的词条都是借助电脑起草的，**目前还没有任何真人录音**。我们希望这些词
+> 能由真正会说的人来念：从小说方言长大的长辈。
+>
+> 不知道我们能否来拜访 **一个小时**，和贵会的 [会员 / 长辈] 见面？我们在手机上给他们看一个
+> 词，他们照家里的说法念出来。每段录音都会先由专人听过才公开。我们不会显示他们的名字，如果改变
+> 主意，我们会把录音删除。
+>
+> 我们会带打印好的资料，负责所有准备工作，也会向每一位表示感谢。可否让我打电话或登门说明？
+> 非常感谢！
+>
+> [名字]，tiagongSG · [project email]
+
+**Follow-up** after 7 days if no reply: one short polite line, or a phone
+call. Then wait a month. Never more than two follow-ups.
+
+## What to bring to a visit
+
+- **The CMO's A4 QR sheet** (10 copies; one for the notice board). Test the
+  QR from 1 m before printing.
+- **The CMO's picture guide** "How to help Ah Ma record in 2 minutes"
+  (`ops/marketing/guide-help-ah-ma-record.md`) for grandchildren.
+- **The press kit** in Chinese and English (`ops/marketing/press-kit.md`,
+  PR #62) for the committee.
+- **Two charged phones** with the family link ready, and a small tripod or
+  stand. Earphones for listening back in a noisy room.
+- **The consent card** read aloud (`recording-afternoon.md`), and the paper
+  consent form (`consent-form.md`, PR #33) only if photos or video are taken.
+- **Thank-you cards** (see `recording-afternoon.md`).
+
+## What we say about privacy (if asked)
+
+- Nothing is public until a person checks it.
+- We don't show their name (a nickname option is proposed to the CTO).
+- We don't take their phone number, IC, address or photo.
+- Anyone can ask us to delete a recording, any time, no reason needed:
+  tell the person who made the link, the centre staff, or [project email].
+- The recording is used only on the tiagongSG website and app. We ask before
+  using it anywhere else.
+
+## Tracking (private, not in the repo)
+
+The owner keeps a simple private list: organisation, date contacted, reply,
+visit date, number of speakers, number of recordings. A count without names
+goes into `ops/status/` each week.
