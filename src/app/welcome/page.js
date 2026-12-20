@@ -9,6 +9,7 @@ import { useApp } from "@/components/AppProvider";
 import { dialects, lessons } from "@/data/staticData";
 import { staticPhraseId } from "@/lib/wordId";
 import HearItButton from "@/components/HearItButton";
+import FlipToggle, { hiddenFaceProps } from "@/components/games/FlipToggle";
 import Image from "next/image";
 
 const STEPS = ["pick", "micro-lesson", "done"];
@@ -117,26 +118,24 @@ export default function WelcomePage() {
           <div className="progress" style={{ marginBottom: 24 }}>
             <div className="progress-fill" style={{ width: `${((cardIndex + 1) / microCards.length) * 100}%`, background: dialect.color }} />
           </div>
-          <div className="card-3d flashcard" style={{ marginBottom: 20, cursor: "pointer" }} onClick={() => setFlipped(!flipped)}
-            role="button" tabIndex={0} aria-label="Flip card"
-            onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFlipped(!flipped); } }}>
+          <div className="card-3d flashcard" style={{ marginBottom: 20, cursor: "pointer" }} onClick={() => setFlipped(!flipped)}>
             <div className={`card-inner ${flipped ? "flipped" : ""}`} style={{ height: "100%", width: "100%" }}>
-              <div className="card-face" style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", borderRadius: 20 }}>
+              <div className="card-face" {...hiddenFaceProps(flipped)} style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", borderRadius: 20 }}>
                 <div className="romanized" style={{ fontSize: 36, fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>
                   {microCards[cardIndex]?.phrase}
                 </div>
                 <div style={{ fontFamily: "var(--font-chinese)", fontSize: 22, color: "rgba(255,255,255,0.75)", marginTop: 8 }}>
                   {microCards[cardIndex]?.chinese}
                 </div>
-                <span onClick={(e) => e.stopPropagation()} style={{ marginTop: 16 }}>
-                  <HearItButton
+                <span onClick={(e) => e.stopPropagation()} style={{ display: "flex", justifyContent: "center", marginTop: 16 }}>
+                  <HearItButton align="center"
                     wordId={staticPhraseId(dialect.id, "greetings", microCards[cardIndex]?.phrase || "")}
                     dialect={dialect.id} phrase={microCards[cardIndex]?.phrase}
                     className="btn-tts" mutedColor="rgba(255,255,255,0.6)"
                     style={{ padding: "8px 20px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-pill)", color: "white" }} />
                 </span>
               </div>
-              <div className="card-face card-back" style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>
+              <div className="card-face card-back" {...hiddenFaceProps(!flipped)} style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>
                 <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, fontWeight: 700, color: "var(--color-text)", textAlign: "center" }}>
                   {microCards[cardIndex]?.meaning}
                 </div>
@@ -146,6 +145,7 @@ export default function WelcomePage() {
               </div>
             </div>
           </div>
+          <FlipToggle flipped={flipped} onToggle={() => setFlipped(!flipped)} />
           <button className="btn-primary" onClick={onKnowCard} style={{ width: "100%" }}>
             {cardIndex < microCards.length - 1 ? "Next phrase" : "Finish"} <ArrowRight size={16} />
           </button>

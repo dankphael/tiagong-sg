@@ -8,6 +8,7 @@ import { buildReverseCards } from "@/lib/gameDecks";
 import { staticPhraseId } from "@/lib/wordId";
 import { ResultsScreen, topicLabel } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
+import FlipToggle from "@/components/games/FlipToggle";
 import HearItButton from "@/components/HearItButton";
 
 export default function ReverseCards({ dialect, dialectId, selectedCategory, onSelectCategory, autoStart, onSwitchMode }) {
@@ -94,9 +95,7 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
 
       {/* Card */}
       <div style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, borderRadius: 20, padding: "30px 28px", textAlign: "center", marginBottom: 24, cursor: "pointer", position: "relative" }}
-        onClick={() => setFlipped(!flipped)}
-        role="button" tabIndex={0} aria-label="Flip card"
-        onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFlipped(!flipped); } }}>
+        onClick={() => setFlipped(!flipped)}>
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={card} gameMode="reverse-cards" category={selectedCategory} />
         </div>
@@ -114,14 +113,17 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
             {card.ipa && <div style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", marginTop: 8, fontStyle: "italic" }}>{card.ipa}</div>}
             {card.pos && <span style={{ fontSize: 13, background: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.7)", padding: "2px 8px", borderRadius: 8, marginTop: 6, display: "inline-block" }}>{card.pos}</span>}
             <div style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", marginTop: 10 }}>Tap to go back</div>
-            <span onClick={(e) => e.stopPropagation()} style={{ display: "inline-block", marginTop: 10 }}>
-              <HearItButton wordId={cardWordId} dialect={dialectId} phrase={card.phrase} label="Hear pronunciation"
+            <span onClick={(e) => e.stopPropagation()} style={{ display: "flex", justifyContent: "center", marginTop: 10 }}>
+              <HearItButton wordId={cardWordId} dialect={dialectId} phrase={card.phrase} label="Hear pronunciation" align="center"
                 className="btn-tts" mutedColor="rgba(255,255,255,0.6)"
                 style={{ padding: "8px 20px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 20, color: "white" }} />
             </span>
           </>
         )}
       </div>
+
+      <FlipToggle flipped={flipped} onToggle={() => setFlipped(!flipped)}
+        showBackLabel={`Show the ${dialect.name} word`} showFrontLabel="Show the English again" />
 
       {/* Know it / Still learning + nav */}
       {flipped ? (
