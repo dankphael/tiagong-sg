@@ -30,7 +30,7 @@ export default function DialectSwitcher({ dialect }) {
             {dialect.name}
             <ChevronDown size={20} style={{ opacity: 0.6, transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
           </div>
-          <div style={{ fontSize: 18, color: dialect.color, fontFamily: "var(--font-chinese)" }}>{dialect.chinese}</div>
+          <div style={{ fontSize: 18, color: dialect.color, fontFamily: "var(--font-chinese-display)" }}>{dialect.chinese}</div>
         </div>
       </button>
       {open && (
@@ -41,7 +41,7 @@ export default function DialectSwitcher({ dialect }) {
               <SealChip dialect={d} size="sm" />
               <div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "var(--color-text)" }}>{d.name}</div>
-                <div style={{ fontSize: 13, color: d.color, fontFamily: "var(--font-chinese)" }}>{d.chinese}</div>
+                <div style={{ fontSize: 13, color: d.color, fontFamily: "var(--font-chinese-display)" }}>{d.chinese}</div>
               </div>
             </button>
           ))}
