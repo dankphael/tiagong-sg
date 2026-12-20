@@ -58,3 +58,41 @@ Notes:
   潮州话, 广东话, 客家话, 海南话.
 - **"No adverts"** (没有广告): keep this tick only if the site really carries
   no ads, the same condition as the English.
+
+## 3. Picture guide: "How to help Ah Ma record in 2 minutes"
+
+For the CMO's `ops/marketing/guide-help-ah-ma-record.md` (PR #97), every
+**[CLO 中文]** mark. The button labels in 【 】 are the CTO's on-screen text
+(PR #100), copied exactly; if the CTO changes a label, change it here too.
+阿嬷 is used in the title because most readers know it. Families who say 阿媽
+(Teochew) or 婆婆 / 阿婆 (Cantonese, Hakka) can swap the word on their own
+copy.
+
+**Title (48 pt+):**
+> **两分钟，帮阿嬷录音**
+
+**① 打开 · Open the link and agree**
+> 按一下链接。不用登入，不用下载，也不用密码。看完三个简单的说明，再按【我已满18岁，同意】。
+
+**② 选择 · Choose who can hear you**
+> 别的学生可以听到您的声音吗？请按【可以】或【不可以】。按"不可以"，就只有审核员会听到。两个都没问题。
+
+**③ 说 · Look at the word and say it**
+> 屏幕上会出现一个大字。字太小？按【A+】。按【按一下开始说】，用您家里平时的说法讲出来，讲完按【停】。
+
+**④ 听 · Listen, then send**
+> 录音会自己播出来给您听。满意的话，按【发送】。不满意，按【再录】。不认识这个词，按【跳过】。
+
+**⑤ 完成 · Done after 5 words, or any time**
+> 想停就按【停一下】。屏幕会出现"谢谢您！"。还想多录几个，就按【再录几个】。
+
+**Small print at the bottom (16 pt):**
+> 别人听到您的声音之前，审核员会先听。除非您的家人选择显示名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
+
+Notes:
+- **Step ② wording.** "别的学生" means "other learners"; 学生 is how older
+  readers will understand it.
+- **The small print must match the family-link build.** It says a checker listens first. That's
+  true of the family link (PR #100: nothing is public until approved), but not
+  of today's signed-in recording, which the consent note in #98 describes as
+  public. Use this guide only with the family link.
