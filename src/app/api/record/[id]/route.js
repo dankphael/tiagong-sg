@@ -1,6 +1,7 @@
 import { withTransaction, query } from '@/lib/db';
 import { randomBytes, createHash } from 'node:crypto';
 import { getEntry } from '@/lib/review';
+import { isSprintId, sprintCard, SPRINT_PREFIX } from '@/lib/sprint';
 import { validateAudioFields, normalizeAudioMimeType } from '@/lib/audioUpload';
 import {
   heldCount, guestKey, HELD_CAP, CONSENT_VERSION, GUEST_PER_DAY, GUEST_SITE_PER_DAY, GUEST_PER_WORD,
@@ -18,9 +19,17 @@ export async function POST(req, { params }) {
   const headers = { 'Cache-Control': 'no-store' };
   try {
     const { id } = await params;
-    const entry = getEntry(id);
-    if (!entry) return Response.json({ error: 'Word not found' }, { status: 404, headers });
     const body = await req.json().catch(() => ({}));
+    // A dictionary word, or a sprint word ('sprint:<concept id>' + dialect).
+    const decoded = decodeURIComponent(id);
+    let entry = null;
+    if (isSprintId(decoded)) {
+      const card = sprintCard(String(body.dialect || ''), decoded.slice(SPRINT_PREFIX.length));
+      if (card) entry = { id: card.id, dialect: card.dialect };
+    } else {
+      entry = getEntry(decoded);
+    }
+    if (!entry) return Response.json({ error: 'Word not found' }, { status: 404, headers });
     if (body.adult !== true) return Response.json({ error: 'The speaker must be 18 or older' }, { status: 400, headers });
     if (typeof body.voicePublic !== 'boolean') return Response.json({ error: 'voicePublic is required' }, { status: 400, headers });
     const audioError = validateAudioFields(body.audioData, body.audioMimeType, body.durationMs);
@@ -31,11 +40,11 @@ export async function POST(req, { params }) {
     const counts = (await query(
       `SELECT
          COUNT(*) FILTER (WHERE payload->>'guestKey' = $1)::int AS mine,
-         COUNT(*) FILTER (WHERE word_id = $2 AND status = 'pending')::int AS this_word,
+         COUNT(*) FILTER (WHERE word_id = $2 AND dialect = $3 AND status = 'pending')::int AS this_word,
          COUNT(*)::int AS site
        FROM contributions
       WHERE payload->>'source' = 'guest' AND created_at > CURRENT_TIMESTAMP - INTERVAL '1 day'`,
-      [key, entry.id]
+      [key, entry.id, entry.dialect]
     )).rows[0];
     if (counts.mine >= GUEST_PER_DAY || counts.site >= GUEST_SITE_PER_DAY) {
       return Response.json({ state: 'limit' }, { status: 429, headers });

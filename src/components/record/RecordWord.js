@@ -64,7 +64,7 @@ export default function RecordWord({ word, dialect }) {
     try {
       const res = await fetch(`/api/record/${encodeURIComponent(word.id)}`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ adult: true, voicePublic, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
+        body: JSON.stringify({ adult: true, voicePublic, dialect: dialect.id, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
       });
       const d = await res.json().catch(() => ({}));
       if (res.status === 503) { setScreen("full"); return; }
@@ -167,6 +167,12 @@ export default function RecordWord({ word, dialect }) {
           <div style={{ fontSize: 24 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 10 }}>{word.english}</div>
           {word.romanisation && <div style={{ fontSize: 18, color: "#6E5B46", marginTop: 6 }}>{word.romanisation}</div>}
         </div>
+        {word.unconfirmed && (
+          <p style={{ fontSize: 18 * scale, color: "#5E4F3E", textAlign: "center", lineHeight: 1.5, margin: "0 0 14px" }}>
+            <span style={{ ...zh, display: "block" }}>这个写法我们还不确定。请照您平时的说法说。</span>
+            We&apos;re not sure of this one yet. Please say it the way you usually do.
+          </p>
+        )}
         <BigRecorder onSend={currentUser ? sendMember : sendGuest} sending={sending} />
         {currentUser && (
           <p style={{ fontSize: 16, color: "#5E4F3E", lineHeight: 1.5, marginTop: 14 }}>
