@@ -50,10 +50,10 @@ export default function AboutPage() {
         <div style={{ marginBottom: 28 }}>
           <Image src="/logo/02-vertical-cropped.png" alt="tiagongSG" width={280} height={248} priority style={{ width: "100%", height: "auto", maxWidth: 280, margin: "0 auto" }} />
         </div>
-        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 44, fontWeight: 700, color: "#1B1511", lineHeight: 1.15, marginBottom: 14 }}>
+        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2.75rem", fontWeight: 700, color: "#1B1511", lineHeight: 1.15, marginBottom: 14 }}>
           A language lost is a <em style={{ color: "#A3271F" }}>worldview lost.</em>
         </h1>
-        <p style={{ color: "#5E4F3E", fontSize: 17, lineHeight: 1.6, maxWidth: 560, margin: "0 auto" }}>
+        <p style={{ color: "#5E4F3E", fontSize: "1.0625rem", lineHeight: 1.6, maxWidth: 560, margin: "0 auto" }}>
           We&apos;re rebuilding the bridge between generations — one phrase at a time.
         </p>
       </div>
@@ -70,17 +70,17 @@ export default function AboutPage() {
           ];
         })().map(s => (
           <div key={s.label} className="about-stat-card">
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 44, fontWeight: 700, color: "#A3271F", lineHeight: 1 }}>
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: "2.75rem", fontWeight: 700, color: "#A3271F", lineHeight: 1 }}>
               {s.value > 0 ? <CountUp value={s.value} active={aboutStatsVisible} /> : "—"}
             </div>
-            <div style={{ fontSize: 13, color: "#6E5B46", letterSpacing: 2, textTransform: "uppercase", marginTop: 8, fontWeight: 600 }}>{s.label}</div>
+            <div style={{ fontSize: "0.8125rem", color: "#6E5B46", letterSpacing: 2, textTransform: "uppercase", marginTop: 8, fontWeight: 600 }}>{s.label}</div>
           </div>
         ))}
       </div>
 
       {/* 3. THE STORY */}
       <div style={{ marginBottom: 64 }}>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>The Story</h2>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "0.8125rem", fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>The Story</h2>
         {[
           {
             title: "A Heritage at Risk",
@@ -97,10 +97,10 @@ export default function AboutPage() {
           }
         ].map((s) => (
           <div key={s.title} style={{ background: "white", borderRadius: 16, padding: "28px 30px", marginBottom: 18, boxShadow: "0 2px 12px rgba(0,0,0,0.04)", border: "1px solid #EBE1CF" }}>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 26, fontWeight: 700, color: "#1B1511", marginBottom: 12 }}>{s.title}</div>
-            <p style={{ color: "#5E4F3E", lineHeight: 1.75, fontSize: 15 }}>{s.body}</p>
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", fontWeight: 700, color: "#1B1511", marginBottom: 12 }}>{s.title}</div>
+            <p style={{ color: "#5E4F3E", lineHeight: 1.75, fontSize: "0.9375rem" }}>{s.body}</p>
             {s.quote && (
-              <div style={{ marginTop: 16, paddingLeft: 16, borderLeft: "3px solid #A3271F", fontFamily: "var(--font-chinese)", fontStyle: "italic", color: "#6E5B46", fontSize: 14, lineHeight: 1.6 }}>
+              <div style={{ marginTop: 16, paddingLeft: 16, borderLeft: "3px solid #A3271F", fontFamily: "var(--font-chinese)", fontStyle: "italic", color: "#6E5B46", fontSize: "0.875rem", lineHeight: 1.6 }}>
                 {s.quote}
               </div>
             )}
@@ -110,7 +110,7 @@ export default function AboutPage() {
 
       {/* 4. HOW IT WORKS */}
       <div style={{ marginBottom: 64 }}>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>How It Works</h2>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "0.8125rem", fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>How It Works</h2>
         <div className="about-steps-grid">
           {[
             { num: "1", color: "#A3271F", title: "Choose your dialect", desc: "Five Singapore dialects to explore — pick where your roots lie, or where curiosity leads.", target: "/learn" },
@@ -120,10 +120,10 @@ export default function AboutPage() {
           ].map(s => (
             <button key={s.num} type="button" onClick={() => router.push(s.target)} className="about-step-card"
               style={{ borderTopColor: s.color, textAlign: "left", width: "100%", font: "inherit", color: "inherit" }}>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 38, fontWeight: 700, color: s.color, lineHeight: 1, marginBottom: 12 }}>0{s.num}</div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 20, fontWeight: 700, color: "#1B1511", marginBottom: 8 }}>{s.title}</div>
-              <p style={{ color: "#5E4F3E", lineHeight: 1.6, fontSize: 14 }}>{s.desc}</p>
-              <div style={{ marginTop: 14, color: s.color, fontSize: 14, fontWeight: 600, letterSpacing: 0.5 }}>Go &rarr;</div>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: "2.375rem", fontWeight: 700, color: s.color, lineHeight: 1, marginBottom: 12 }}>0{s.num}</div>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.25rem", fontWeight: 700, color: "#1B1511", marginBottom: 8 }}>{s.title}</div>
+              <p style={{ color: "#5E4F3E", lineHeight: 1.6, fontSize: "0.875rem" }}>{s.desc}</p>
+              <div style={{ marginTop: 14, color: s.color, fontSize: "0.875rem", fontWeight: 600, letterSpacing: 0.5 }}>Go &rarr;</div>
             </button>
           ))}
         </div>
@@ -131,8 +131,8 @@ export default function AboutPage() {
 
       {/* 5. FOUNDER NOTE */}
       <div style={{ background: "linear-gradient(135deg, #FDF6EE, #EFE6D6)", borderRadius: 16, padding: "32px 36px", marginBottom: 64, border: "1px solid #EDE0CC" }}>
-        <div style={{ fontFamily: "var(--font-serif)", fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 16 }}>Founder Note</div>
-        <p style={{ color: "#3D2A18", fontSize: 16, lineHeight: 1.8, fontStyle: "italic", margin: 0 }}>
+        <div style={{ fontFamily: "var(--font-serif)", fontSize: "0.8125rem", fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 16 }}>Founder Note</div>
+        <p style={{ color: "#3D2A18", fontSize: "1rem", lineHeight: 1.8, fontStyle: "italic", margin: 0 }}>
           Built by <strong style={{ fontStyle: "normal", color: "#1B1511" }}>Raphael</strong>, a Singaporean who spent much of his childhood in his grandparents&apos; Teochew-speaking household. Nostalgic for those days, he is building a platform where the social significance of culture and heritage can still shine in an increasingly monolingual Singapore.
         </p>
       </div>
@@ -140,11 +140,11 @@ export default function AboutPage() {
       {/* 6. BECOME A DIALECT CURATOR */}
       <div style={{ background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 50%, #3D1F10 100%)", borderRadius: 20, padding: "40px 36px", marginBottom: 64, border: "1px solid #3D2A18" }}>
         <div style={{ textAlign: "center", marginBottom: 28 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 14 }}>Join the Team</div>
-          <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 34, fontWeight: 700, color: "#F4EDE1", lineHeight: 1.2, marginBottom: 14 }}>
+          <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 14 }}>Join the Team</div>
+          <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "2.125rem", fontWeight: 700, color: "#F4EDE1", lineHeight: 1.2, marginBottom: 14 }}>
             Speak a dialect fluently?<br /><em style={{ color: "#E8D4A8" }}>Help validate our dictionary.</em>
           </h2>
-          <p style={{ color: "#C9B58E", fontSize: 15, lineHeight: 1.7, maxWidth: 600, margin: "0 auto" }}>
+          <p style={{ color: "#C9B58E", fontSize: "0.9375rem", lineHeight: 1.7, maxWidth: 600, margin: "0 auto" }}>
             Right now, our phrases are drafted with the help of AI (Qwen and Claude), and language is dynamic — spellings, meanings, and everyday usage shift between generations and families. That&apos;s why corrections, pronunciations, examples, and alternate meanings from fluent speakers go live immediately on the <Link href="/contribute" style={{ color: "#F4EDE1", textDecoration: "underline" }}>Contribute</Link> page — credited to you — and the community&apos;s own votes decide what rings true to how the dialect is actually spoken. Our <strong style={{ color: "#F4EDE1" }}>Language Custodians</strong> focus on the one thing that still needs a human gate: approving brand-new words before they join the dictionary, plus handling flagged issues and removing anything that shouldn&apos;t be up.
           </p>
         </div>
@@ -156,11 +156,11 @@ export default function AboutPage() {
               className="about-curator-card"
               style={{ borderColor: `${d.color}66`, background: `${d.color}11` }}
             >
-              <div style={{ fontFamily: "var(--font-chinese)", fontSize: 22, fontWeight: 700, color: d.color, marginBottom: 4 }}>{d.chinese}</div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 17, fontWeight: 700, color: "#F4EDE1", marginBottom: 8 }}>
+              <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.375rem", fontWeight: 700, color: d.color, marginBottom: 4 }}>{d.chinese}</div>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.0625rem", fontWeight: 700, color: "#F4EDE1", marginBottom: 8 }}>
                 {d.name}<br />Custodian
               </div>
-              <div style={{ fontSize: 13, color: d.color, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase" }}>Apply &rarr;</div>
+              <div style={{ fontSize: "0.8125rem", color: d.color, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase" }}>Apply &rarr;</div>
             </Link>
           ))}
         </div>
@@ -168,7 +168,7 @@ export default function AboutPage() {
 
       {/* 7. FAQ */}
       <div style={{ marginBottom: 64 }}>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>Frequently Asked</h2>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "0.8125rem", fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>Frequently Asked</h2>
         {[
           { q: "Is tiagongSG free?", a: "Yes, completely free. This is a non-commercial project for cultural preservation — no paywalls, no ads." },
           { q: "Why these five dialects?", a: "Hokkien, Cantonese, Teochew, Hakka, and Hainanese are the major Chinese dialect groups in Singapore by historical immigration. They shaped the kopitiam, the wet market, and the family table." },
@@ -184,13 +184,13 @@ export default function AboutPage() {
             <div key={i} id={item.id} className="about-faq-item" style={{ scrollMarginTop: 90, background: "white", borderRadius: 12, marginBottom: 10, border: "1px solid #EBE1CF", overflow: "hidden" }}>
               <button
                 onClick={() => setAboutFaqOpen(open ? null : i)}
-                style={{ width: "100%", textAlign: "left", padding: "18px 22px", background: "transparent", border: "none", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: "inherit", fontSize: 15, fontWeight: 600, color: "#1B1511" }}
+                style={{ width: "100%", textAlign: "left", padding: "18px 22px", background: "transparent", border: "none", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: "inherit", fontSize: "0.9375rem", fontWeight: 600, color: "#1B1511" }}
               >
                 <span>{item.q}</span>
-                <span style={{ color: "#A3271F", fontSize: 18, transform: open ? "rotate(45deg)" : "rotate(0)", transition: "transform 0.2s" }}>+</span>
+                <span style={{ color: "#A3271F", fontSize: "1.125rem", transform: open ? "rotate(45deg)" : "rotate(0)", transition: "transform 0.2s" }}>+</span>
               </button>
               {open && (
-                <div style={{ padding: "0 22px 20px", color: "#5E4F3E", lineHeight: 1.75, fontSize: 14.5 }}>
+                <div style={{ padding: "0 22px 20px", color: "#5E4F3E", lineHeight: 1.75, fontSize: "0.9063rem" }}>
                   {item.a}
                 </div>
               )}
@@ -201,7 +201,7 @@ export default function AboutPage() {
 
       {/* 8. ROADMAP */}
       <div style={{ marginBottom: 64 }}>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>What&apos;s Next</h2>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "0.8125rem", fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>What&apos;s Next</h2>
         <div style={{ background: "white", borderRadius: 16, padding: "28px 32px", border: "1px solid #EBE1CF", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
             {[
@@ -211,10 +211,10 @@ export default function AboutPage() {
               ["Community meetups", "In-person practice sessions co-hosted with clan associations (huay kuan)."],
             ].map(([title, desc]) => (
               <li key={title} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
-                <span style={{ color: "#A3271F", fontSize: 20, lineHeight: 1.2, flexShrink: 0 }}><ChevronRight size={16} /></span>
+                <span style={{ color: "#A3271F", fontSize: "1.25rem", lineHeight: 1.2, flexShrink: 0 }}><ChevronRight size={16} /></span>
                 <div>
-                  <div style={{ fontWeight: 700, color: "#1B1511", marginBottom: 2, fontSize: 15 }}>{title}</div>
-                  <div style={{ color: "#5E4F3E", lineHeight: 1.6, fontSize: 14 }}>{desc}</div>
+                  <div style={{ fontWeight: 700, color: "#1B1511", marginBottom: 2, fontSize: "0.9375rem" }}>{title}</div>
+                  <div style={{ color: "#5E4F3E", lineHeight: 1.6, fontSize: "0.875rem" }}>{desc}</div>
                 </div>
               </li>
             ))}
@@ -224,9 +224,9 @@ export default function AboutPage() {
 
       {/* 9. GET IN TOUCH */}
       <div style={{ marginBottom: 64 }}>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 13, fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>Get In Touch</h2>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "0.8125rem", fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>Get In Touch</h2>
         <div style={{ background: "white", borderRadius: 16, padding: "28px 32px", border: "1px solid #EBE1CF", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}>
-          <p style={{ color: "#5E4F3E", fontSize: 15, lineHeight: 1.7, marginBottom: 16 }}>
+          <p style={{ color: "#5E4F3E", fontSize: "0.9375rem", lineHeight: 1.7, marginBottom: 16 }}>
             Spotted a translation error? Flag it directly on the entry in the <Link href="/dictionary" style={{ color: "#A3271F", fontWeight: 700 }}>Dictionary</Link> — no email needed.
             For everything else, email us directly at{" "}
             <a href="mailto:raphaeleeingwi@gmail.com" style={{ color: "#A3271F", fontWeight: 700, textDecoration: "none" }}>raphaeleeingwi@gmail.com</a>
@@ -301,14 +301,14 @@ Best regards,
                       }).catch(() => {});
                     }
                   }}
-                  style={{ display: "inline-block", padding: "8px 14px", borderRadius: 999, background: isCopied ? "#A3271F" : "#FDF6EE", border: `1px solid ${isCopied ? "#A3271F" : "#EDE0CC"}`, color: isCopied ? "#F4EDE1" : "#5E4F3E", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "background 0.2s, color 0.2s, border-color 0.2s" }}
+                  style={{ display: "inline-block", padding: "8px 14px", borderRadius: 999, background: isCopied ? "#A3271F" : "#FDF6EE", border: `1px solid ${isCopied ? "#A3271F" : "#EDE0CC"}`, color: isCopied ? "#F4EDE1" : "#5E4F3E", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "background 0.2s, color 0.2s, border-color 0.2s" }}
                 >
                   {isCopied ? "Template copied!" : label}
                 </button>
               );
             })}
           </div>
-          <div style={{ marginTop: 12, color: "var(--color-text-muted)", fontSize: 13, fontStyle: "italic" }}>
+          <div style={{ marginTop: 12, color: "var(--color-text-muted)", fontSize: "0.8125rem", fontStyle: "italic" }}>
             Tip: clicking a button copies the full email template to your clipboard. Fill in the bracketed fields and send to raphaeleeingwi@gmail.com
           </div>
         </div>
@@ -316,16 +316,16 @@ Best regards,
 
       {/* 10. MULTI-CTA FOOTER BANNER */}
       <div style={{ background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 50%, #3D1F10 100%)", borderRadius: 20, padding: "40px 32px", textAlign: "center", border: "1px solid #3D2A18" }}>
-        <h3 style={{ fontFamily: "var(--font-serif)", fontSize: 30, fontWeight: 700, color: "#F4EDE1", marginBottom: 10 }}>
+        <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.875rem", fontWeight: 700, color: "#F4EDE1", marginBottom: 10 }}>
           Ready to <em style={{ color: "#A3271F" }}>tiagong</em>?
         </h3>
-        <p style={{ color: "#C9B58E", fontSize: 14, marginBottom: 24 }}>
+        <p style={{ color: "#C9B58E", fontSize: "0.875rem", marginBottom: 24 }}>
           Pick a path. Every phrase you learn keeps a thread of Singapore alive.
         </p>
         <div className="about-cta-buttons">
-          <button onClick={() => router.push("/")} className="btn-primary" style={{ fontSize: 15 }}>Start Learning</button>
-          <button onClick={() => router.push("/community/people?show=sinsehs")} className="btn-secondary" style={{ fontSize: 15 }}>Find a Sin Seh</button>
-          <button onClick={() => router.push("/associations")} className="btn-secondary" style={{ fontSize: 15 }}>Browse Associations</button>
+          <button onClick={() => router.push("/")} className="btn-primary" style={{ fontSize: "0.9375rem" }}>Start Learning</button>
+          <button onClick={() => router.push("/community/people?show=sinsehs")} className="btn-secondary" style={{ fontSize: "0.9375rem" }}>Find a Sin Seh</button>
+          <button onClick={() => router.push("/associations")} className="btn-secondary" style={{ fontSize: "0.9375rem" }}>Browse Associations</button>
         </div>
       </div>
     </div>

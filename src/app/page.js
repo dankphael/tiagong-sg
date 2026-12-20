@@ -26,13 +26,13 @@ function ProfileNudge() {
   if (dismissed) return null;
   return (
     <div className="card" style={{ padding: "16px 20px", marginBottom: 24, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", background: "#FEF9E7", border: "1px solid #D4860B30" }}>
-      <div style={{ fontSize: 14, color: "#5E4F3E" }}>
+      <div style={{ fontSize: "0.875rem", color: "#5E4F3E" }}>
         <strong style={{ color: "#1B1511" }}>Finish setting up your profile</strong> — add your availability and interests so Sin Sehs can find you.
       </div>
       <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-        <Link href="/profile" style={{ fontSize: 14, fontWeight: 600, color: "#7A5718", textDecoration: "none" }}>Complete profile →</Link>
+        <Link href="/profile" style={{ fontSize: "0.875rem", fontWeight: 600, color: "#7A5718", textDecoration: "none" }}>Complete profile →</Link>
         <button onClick={() => { localStorage.setItem(NUDGE_DISMISSED_KEY, '1'); setDismissed(true); }}
-          style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-text-muted)", fontSize: 14, fontFamily: "inherit" }}>
+          style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-text-muted)", fontSize: "0.875rem", fontFamily: "inherit" }}>
           Dismiss
         </button>
       </div>
@@ -48,7 +48,7 @@ function IntroPrompt() {
   const { introDismissed, markIntroSeen } = useApp();
   if (introDismissed) {
     return (
-      <Link href="/welcome" style={{ color: "var(--color-on-dark)", fontSize: 15, textDecoration: "underline", textUnderlineOffset: 3 }}>
+      <Link href="/welcome" style={{ color: "var(--color-on-dark)", fontSize: "0.9375rem", textDecoration: "underline", textUnderlineOffset: 3 }}>
         Take the 2-minute intro
       </Link>
     );
@@ -82,21 +82,21 @@ function CommunityStrip() {
   return (
     <div className="card" style={{ padding: 20, marginBottom: 24 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-        <div style={{ fontSize: 14, fontWeight: 700, color: "var(--color-text)", display: "flex", alignItems: "center", gap: 6 }}>
+        <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text)", display: "flex", alignItems: "center", gap: 6 }}>
           <Sparkles size={15} color="#A3271F" /> Just happened
         </div>
-        <Link href="/community" style={{ fontSize: 13, fontWeight: 600, color: "#7A5718", textDecoration: "none" }}>See all →</Link>
+        <Link href="/community" style={{ fontSize: "0.8125rem", fontWeight: 600, color: "#7A5718", textDecoration: "none" }}>See all →</Link>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {activity.map((item, i) => {
           const Icon = ACTIVITY_ICONS[item.kind] || Sparkles;
           return (
-            <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 14 }}>
+            <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: "0.875rem" }}>
               <Icon size={14} style={{ marginTop: 2, flexShrink: 0, color: "#6E5B46" }} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <Link href={`/member/${item.userId}`} style={{ fontWeight: 600, color: "var(--color-text)", textDecoration: "none" }}>{item.name}</Link>
                 <span style={{ color: "var(--color-text-muted)" }}> {item.label}</span>
-                <span style={{ fontSize: 13, color: "var(--color-text-faint)" }}> · {relativeTime(item.at)}</span>
+                <span style={{ fontSize: "0.8125rem", color: "var(--color-text-faint)" }}> · {relativeTime(item.at)}</span>
               </div>
             </div>
           );
@@ -147,7 +147,7 @@ function DialectPlatformContent() {
       <div style={{ maxWidth: 900, margin: "0 auto", padding: "40px 24px" }} className="fade-up">
         <div style={{ marginBottom: 32 }}>
           <div className="eyebrow" style={{ marginBottom: 6 }}>Welcome back</div>
-          <h1 className="heading" style={{ fontSize: 32 }}>{currentUser.firstName}</h1>
+          <h1 className="heading" style={{ fontSize: "2rem" }}>{currentUser.firstName}</h1>
         </div>
 
         {!currentUser.intent && <ProfileNudge />}
@@ -156,12 +156,12 @@ function DialectPlatformContent() {
           <div className="card" style={{ padding: 20, display: "flex", alignItems: "center", gap: 14 }}>
             <Flame size={28} color={dailyCompleted ? "#D9B46A" : "var(--color-text-faint)"} fill={dailyCompleted ? "#D9B46A" : "none"} />
             <div>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "var(--color-text)" }}>{streak}</div>
-              <div style={{ fontSize: 13, color: "var(--color-text-muted)" }}>day streak</div>
+              <div style={{ fontSize: "1.375rem", fontWeight: 700, color: "var(--color-text)" }}>{streak}</div>
+              <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>day streak</div>
             </div>
           </div>
           <div className="card" style={{ padding: 20 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "var(--color-text-muted)", marginBottom: 6 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.8125rem", color: "var(--color-text-muted)", marginBottom: 6 }}>
               <span>{level?.icon} {level?.name}</span>
               <span>{xp} XP</span>
             </div>
@@ -169,7 +169,7 @@ function DialectPlatformContent() {
               <div className="progress-fill" style={{ width: levelProgress + "%", background: level?.color || "var(--color-primary)" }} />
             </div>
             {nextLevel && (
-              <div style={{ fontSize: 13, color: "var(--color-text-faint)", marginTop: 6 }}>{nextLevel.minXP - xp} XP to {nextLevel.name}</div>
+              <div style={{ fontSize: "0.8125rem", color: "var(--color-text-faint)", marginTop: 6 }}>{nextLevel.minXP - xp} XP to {nextLevel.name}</div>
             )}
           </div>
         </div>
@@ -177,10 +177,10 @@ function DialectPlatformContent() {
         <Link href={`/learn/${dialect.id}?mode=daily-challenge`} style={{ textDecoration: "none" }}>
           <div className="card card-hover" style={{ padding: 28, marginBottom: 20, background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 100%)", border: "1px solid #3D2A18", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
             <div>
-              <div style={{ fontSize: 13, letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 6 }}>
+              <div style={{ fontSize: "0.8125rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 6 }}>
                 {dailyCompleted ? "Done for today" : "Today's Challenge"}
               </div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, color: "#F4EDE1" }}>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.5rem", color: "#F4EDE1" }}>
                 {dailyCompleted ? "See you tomorrow" : `10 questions in ${dialect.name}`}
               </div>
             </div>
@@ -197,19 +197,19 @@ function DialectPlatformContent() {
                 <DialectSeal dialect={dialect} size={24} />
                 <div style={{ fontWeight: 700, color: "var(--color-text)" }}>Continue {dialect.name}</div>
               </div>
-              <p style={{ fontSize: 14, color: "var(--color-text-muted)" }}>Pick up your flashcards and lesson modes where you left off.</p>
+              <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Pick up your flashcards and lesson modes where you left off.</p>
             </div>
           </Link>
           <Link href={`/learn/${dialect.id}?mode=review`} style={{ textDecoration: "none" }}>
             <div className="card card-hover" style={{ padding: 24 }}>
               <div style={{ fontWeight: 700, color: "var(--color-text)", marginBottom: 8 }}>Review weak cards</div>
-              <p style={{ fontSize: 14, color: "var(--color-text-muted)" }}>Cycle through cards you haven&apos;t marked &quot;known&quot; yet in {dialect.name}.</p>
+              <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Cycle through cards you haven&apos;t marked &quot;known&quot; yet in {dialect.name}.</p>
             </div>
           </Link>
           <Link href="/learn" style={{ textDecoration: "none" }}>
             <div className="card card-hover" style={{ padding: 24 }}>
               <div style={{ fontWeight: 700, color: "var(--color-text)", marginBottom: 8 }}>Browse all dialects</div>
-              <p style={{ fontSize: 14, color: "var(--color-text-muted)" }}>{reviewDue} categories in progress · explore Cantonese, Teochew, Hakka and Hainanese too.</p>
+              <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>{reviewDue} categories in progress · explore Cantonese, Teochew, Hakka and Hainanese too.</p>
             </div>
           </Link>
           <Link href="/contribute" style={{ textDecoration: "none" }}>
@@ -218,7 +218,7 @@ function DialectPlatformContent() {
                 <PenLine size={20} color="#A3271F" />
                 <div style={{ fontWeight: 700, color: "var(--color-text)" }}>Add what you know</div>
               </div>
-              <p style={{ fontSize: 14, color: "var(--color-text-muted)" }}>Add a missing word, or a meaning, pronunciation or correction from your own dialect.</p>
+              <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Add a missing word, or a meaning, pronunciation or correction from your own dialect.</p>
             </div>
           </Link>
         </div>
@@ -257,7 +257,7 @@ function GuestHome({ progress }) {
             Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with words recorded by native speakers across Singapore, then add your own voice.
           </p>
           <div className="home-hero-ctas">
-            <Link href="/learn" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: 15 }}>
+            <Link href="/learn" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: "0.9375rem" }}>
               Start learning <ArrowRight size={16} aria-hidden />
             </Link>
             <Link href="/dictionary" className="btn-on-dark"><BookOpen size={16} aria-hidden /> Search the dictionary</Link>

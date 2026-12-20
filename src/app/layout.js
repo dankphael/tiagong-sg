@@ -7,6 +7,8 @@ import MobileTabBar from "@/components/MobileTabBar";
 import { Footer } from "@/components/Footer";
 import { XpToastHost } from "@/components/XpToast";
 import AppInstall from "@/components/AppInstall";
+import Script from "next/script";
+import { TEXT_SCALE_BOOT } from "@/lib/textSize";
 
 // Display serif for headings: soft, slightly wonky optical sizes read as
 // hand-set signage rather than a template serif.
@@ -91,9 +93,12 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      // The text-size script below may set a font size on <html> before React loads.
+      suppressHydrationWarning
       className={`${fraunces.variable} ${sourceSans.variable} ${romanisation.variable} ${wenKai.variable} ${notoSerifSC.variable}`}
     >
       <body className="app-shell">
+        <Script id="text-size" strategy="beforeInteractive">{TEXT_SCALE_BOOT}</Script>
         <AppProvider>
           <Nav />
           {children}

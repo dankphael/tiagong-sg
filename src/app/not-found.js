@@ -11,7 +11,7 @@ export default function NotFound() {
       </div>
       <div>
         <div className="eyebrow" style={{ marginBottom: 8 }}>404 · 找不到</div>
-        <h1 className="heading" style={{ fontSize: 36, marginBottom: 12 }}>This lane is empty.</h1>
+        <h1 className="heading" style={{ fontSize: "2.25rem", marginBottom: 12 }}>This lane is empty.</h1>
         <p className="body-text" style={{ marginBottom: 24 }}>
           The page you were looking for has moved or never existed. The words are still here, though.
         </p>

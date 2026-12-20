@@ -35,7 +35,7 @@ export function Footer() {
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
             <Image src="/logo/06-seal-only-dark-bg.png" alt="" width={32} height={32} style={{ width: 32, height: 32 }} />
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, fontWeight: 600, color: "var(--color-cream)" }}>tiagongSG</div>
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", fontWeight: 600, color: "var(--color-cream)" }}>tiagongSG</div>
           </div>
           <p className="footer-blurb">
             Singapore&apos;s Chinese dialects, kept alive by the people who still speak them. Learn a word, hear it from a native speaker, record your own.
