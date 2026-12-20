@@ -91,6 +91,9 @@ export default function CustodianPage() {
   return (
     <div style={{ maxWidth: 780, margin: "0 auto", padding: "48px 24px" }} className="fade-up">
       <CheckWordsCard style={{ marginTop: 0 }} />
+      <Link href="/custodian/listen" className="card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 56, padding: "14px 18px", margin: "0 0 20px", textDecoration: "none", color: "var(--color-ink, #1B1511)", fontSize: 17, fontWeight: 600 }}>
+        <span>Listen to new recordings: family links and guests, one at a time</span><span aria-hidden="true">→</span>
+      </Link>
 
       <Signboard className="page-signboard" chinese="审核" eyebrow="Custodian console" title="Review queue" align="left">
         Reviewing {currentUser.custodianDialects?.length > 0 ? currentUser.custodianDialects.join(", ") : "all dialects (admin)"} · <strong>{queue.length} pending</strong>

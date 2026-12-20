@@ -23,11 +23,11 @@ export default function FamilyHeldNotice() {
       margin: "0 0 16px", padding: "12px 16px", borderRadius: 10, fontSize: 15, lineHeight: 1.5,
       background: warn ? "#FDEDEC" : "#F4EDE1", color: warn ? "#A3271F" : "#5E4F3E", border: `1px solid ${warn ? "#A3271F55" : "#EBE1CF"}`,
     }}>
-      <strong>Family recordings waiting for review: {s.held} of {s.cap}.</strong>{" "}
+      <strong>Recordings waiting for review (family links and guests): {s.held} of {s.cap}.</strong>{" "}
       {s.held >= s.cap
         ? "The queue is full: family links are asking speakers to try again in a few days."
         : warn ? "Nearly full. Please review some soon." : ""}
-      {" "}<Link href="/custodian" style={{ color: "inherit", fontWeight: 700 }}>Review queue →</Link>
+      {" "}<Link href="/custodian/listen" style={{ color: "inherit", fontWeight: 700, display: "inline-flex", alignItems: "center", minHeight: 44 }}>Listen and approve →</Link>
     </div>
   );
 }
