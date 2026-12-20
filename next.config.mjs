@@ -54,6 +54,12 @@ const nextConfig = {
         ],
       },
       {
+        // Family Recording Links (ops/tech/family-link.md): the token in
+        // the URL must never leave as a referrer.
+        source: '/r/:path*',
+        headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
+      },
+      {
         // The service worker (public/sw.js) must never be served stale, or
         // phones keep running an old copy. It may only load same-origin code.
         source: '/sw.js',

@@ -119,6 +119,14 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
         </div>
       )}
 
+      {submission.payload?.source === "family_link" && (
+        <div style={{ padding: "8px 12px", borderRadius: 8, background: "#FEF9E7", border: "1px solid #D4860B30", color: "#5E4F3E", fontSize: 13, marginBottom: 10, lineHeight: 1.5 }}>
+          Recorded by an older family member through a family link (they said they are 18 or older).
+          Reject it if you hear a child, someone else in the background, or anything that isn&apos;t this word.
+          Approving makes it public only if the speaker said learners can hear their voice; otherwise it&apos;s kept for checking only.
+        </div>
+      )}
+
       {/* A recording on its own, or one that came with a new word */}
       {(submission.type === "pronunciation_audio" || (submission.type === "new_word" && submission.payload?.audioClipId)) && (
         <div style={{ padding: "10px 14px", borderRadius: 8, background: "#F4EDE1", marginBottom: 10, display: "flex", alignItems: "center", gap: 10 }}>
