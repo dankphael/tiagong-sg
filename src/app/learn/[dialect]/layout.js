@@ -8,7 +8,7 @@ export async function generateMetadata({ params }) {
   if (!dialect) {
     return buildMetadata({
       title: "Learn a Dialect",
-      description: "Pick a dialect to begin flashcards, story quizzes, and fill-in-the-blank exercises.",
+      description: "Pick a dialect to begin flashcards, fill-in-the-blank exercises and a daily challenge.",
       path: "/learn",
     });
   }
