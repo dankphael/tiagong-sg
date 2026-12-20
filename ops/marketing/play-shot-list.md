@@ -8,7 +8,8 @@ For the owner (or whoever captures). This is ready to use once the fixes below h
 - [ ] **#71**: dictionary on phones; `/dictionary?q=` pre-fills the search (shot 4)
 - [ ] **#74**: home hero picture fixed on phones, slimmer banners, better contrast (shot 1, and all others)
 - [ ] A **demo account** (the CTO creates it) with about 5 days of streak and one demo recording made by the owner (shots 5, 6)
-- [ ] CLO ticks for the three items marked "CLO pick" below
+- [x] CLO picks received (20 Dec): Daily Challenge 唔該, story "At the Kopitiam", Singlish Kiasu
+- [ ] **Story Quiz switched to the CLO-checked story set** (Engineer 2; stories from PR #86). Until then the live Story Quiz shows the old stories, so don't shoot shot 7.
 
 If an Engineer label PR merges after you capture, retake any shot showing the old labels.
 
@@ -24,17 +25,17 @@ If an Engineer label PR merges after you capture, retake any shot showing the ol
 | # | Caption (≤ 6 words) | Where | Exactly what to show |
 |---|---|---|---|
 | 1 | **Learn the dialects your grandparents spoke** | `/` home | The top of the page: hero picture, headline, the "Start learning" button. *(Changed from "Hear the dialects…": our voices are synthesised for now, so "learn" is the honest verb.)* |
-| 2 | **10 questions a day** | `/learn/teochew` → Daily Challenge tile | Scroll so the question and its 4 answers fill the screen. Use a question about a CLO-approved word (阿嬤 a1 ma2 or 阿公 a1 gong1); skip ahead to it if needed. |
+| 2 | **10 questions a day** | `/learn/cantonese` → Daily Challenge tile | Scroll so the question and its 4 answers fill the screen. **CLO pick:** Cantonese 唔該 m4 goi1, "Thank you / excuse me / please" (entry `d491c4ba-f440-4da6-8835-b7e07c70e25c`). Questions come at random, so play until it appears, or shoot from that word's card. Don't use 早晨 (a wrong duplicate entry exists). |
 | 3 | **Words for the whole family** | `/learn/teochew` → Flashcards → Family | The 阿嬤 card flipped: 阿嬤 · a1 ma2 · grandma. Crop out any part-of-speech or IPA line still showing. |
 | 4 | **Look up any word** | `/dictionary?q=恭喜` | Cantonese 恭喜 gung1 hei2 at the top, with its "AI draft" label, Hear it and Record it all in view. Keep the AI-draft label. |
 | 5 | **Add your family's voice** | Record it (demo account) | The record screen for 恭喜, with the demo recording's play button. No names. |
 | 6 | **Keep your streak going** | Signed-in home (demo account) | The streak count (5 days or more) and the level bar. |
-| 7 | **From kopitiam to family dinner** | `/learn/cantonese` → tap the Story Quiz tile (the `?mode=` link doesn't open it) | One story, mid-question. **CLO pick:** the CLO picks and checks the story first. |
-| 8 | **Dialect you already speak** | `/singlish` | One flashcard, not the top banner. **CLO pick:** a phrase the CLO approves (e.g. Bo Liao 無聊, Hokkien origin to check). |
+| 7 | **From kopitiam to family dinner** | `/learn/hokkien` → tap the Story Quiz tile (the `?mode=` link doesn't open it) | **CLO pick:** "At the Kopitiam" (id 102), scene 1, "Order a coffee", with the 3 answers showing. The right one is "Guá beh tsi̍t-pue ko-pi." Only after the story-set switch. **This shot is Hokkien:** take it only once the owner confirms Tâi-lô is final; until then, leave shot 7 out and upload 7 shots. |
+| 8 | **Dialect you already speak** | `/singlish` | One flashcard, not the top banner. **CLO pick:** Kiasu 驚輸, "fear of losing out" (Hokkien kiann-su). Avoid Chio Bu, Walao Eh, Wah Piang and Gam Siah until the CLO fixes them. |
 
 Order in the listing is as numbered: 1 and 2 are what most people see without swiping.
 
-**CLO picks needed:** the Daily Challenge question (shot 2), the story (7) and the Singlish phrase (8). Everything else uses words already approved: 阿嬤 a1 ma2, 阿公 a1 gong1 (Teochew), 恭喜 gung1 hei2 (Cantonese).
+**Approved words only:** 阿嬤 a1 ma2 (Teochew), 恭喜 gung1 hei2 and 唔該 m4 goi1 (Cantonese), the Kopitiam story (Hokkien, shot 7 only) and Kiasu 驚輸 (Singlish).
 
 ## 15-second preview video (storyboard)
 Google Play takes a preview video as a **YouTube link** (public or unlisted, ads off), shown at the top of the listing. Record the screen in the installed app (phone screen recorder), then edit in CapCut. No voice-over is needed; use the app's own sounds or quiet music from CapCut's licensed library. Burn the captions in, since many people watch muted.
@@ -43,7 +44,7 @@ Google Play takes a preview video as a **YouTube link** (public or unlisted, ads
 |---|---|---|
 | 0–2 s | Home, hero and headline (shot 1) | Your grandparents' dialects |
 | 2–5 s | Tap Teochew → Flashcards → flip 阿嬤 | 阿嬤 a1 ma2 · grandma |
-| 5–8 s | Daily Challenge: tap the right answer, it turns green | 10 questions a day |
+| 5–8 s | Cantonese Daily Challenge on 唔該: tap the right answer, it turns green | 10 questions a day |
 | 8–11 s | Dictionary: type 恭喜, tap Hear it | Look up any word |
 | 11–13 s | Demo account home: streak count | Keep your streak |
 | 13–15 s | End card: logo, "tiagongSG · free, no ads" | Learn with your family |
