@@ -190,7 +190,7 @@ function SignInContent() {
           </div>
         )}
 
-        <ConsentNote kind="signin" style={{ marginTop: 20 }} />
+        <ConsentNote kind="full" style={{ marginTop: 20 }} />
 
         {authError && (
           <div style={{ marginTop: 16, padding: 12, background: "#F8E9E4", border: "1px solid #A3271F", borderRadius: 10, color: "#A3271F", fontSize: 14 }}>
