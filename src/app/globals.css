@@ -243,6 +243,9 @@ html {
 /* ── Search layout ── */
 .search-layout { display: grid; grid-template-columns: 240px 1fr; gap: var(--space-6); align-items: start; }
 .search-results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+/* Dictionary search: "Close matches" divider and Singapore spellings */
+.close-matches-heading { grid-column: 1 / -1; margin: 12px 0 0; font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--color-text-secondary); border-top: 1px solid var(--color-border); padding-top: 14px; }
+.often-written { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 4px; }
 .search-filter-panel { position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; }
 .search-input:focus { border-color: var(--color-primary) !important; box-shadow: 0 0 0 3px rgba(163,39,31,0.12); }
 .result-card { transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
