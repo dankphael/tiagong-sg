@@ -21,7 +21,7 @@ export const CATEGORY_ICONS = {
 export function gradeFor(pct) {
   if (pct >= 80) return { label: "Excellent!", color: "#2F6B5A", bg: "#EAFAF1" };
   if (pct >= 60) return { label: "Good job!", color: "#8E44AD", bg: "#F5EEF8" };
-  return { label: "Keep practising!", color: "#E67E22", bg: "#FEF9E7" };
+  return { label: "Keep practising!", color: "#9A4A0A", bg: "#FEF9E7" };
 }
 
 // Shared completion/results screen used by every scored game (Story Quiz,
