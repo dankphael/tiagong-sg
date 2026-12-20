@@ -212,3 +212,13 @@ CREATE TABLE push_subscriptions (
   last_success_at TIMESTAMPTZ
 );
 CREATE INDEX idx_push_subscriptions_user ON push_subscriptions(user_id);
+
+-- Private referral count: daily totals per link label (?from=ig etc.), no
+-- personal data. See supabase/migrations/20261219120000_referral_counts.sql.
+CREATE TABLE referral_daily (
+  day DATE NOT NULL,
+  label VARCHAR(20) NOT NULL,
+  visits INT NOT NULL DEFAULT 0,
+  signups INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, label)
+);
