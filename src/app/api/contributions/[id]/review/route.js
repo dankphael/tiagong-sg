@@ -3,7 +3,8 @@ import { requireActiveAuth } from '@/lib/auth';
 import { insertVariant, resolveContributorName } from '@/lib/variants';
 import { awardConfirmXp, clawbackXp } from '@/lib/contribXp';
 import { communityWordId } from '@/lib/wordId';
-import { creditFor, withNickname, GUEST_CREDIT } from '@/lib/familyLink';
+import { creditFor, withNickname, awardFamilyQuest, GUEST_CREDIT } from '@/lib/familyLink';
+import { safely } from '@/lib/savepoint';
 
 // PATCH {action: 'accept'|'reject', note} — a custodian reviews a pending
 // contribution. Only 'new_word' (mints a brand-new dictionary card) and
@@ -81,6 +82,7 @@ export async function PATCH(req, { params }) {
           await insertVariant({ ...contribution, payload: publicPayload }, credit, { xpAwarded: true }, client);
         }
         if (contribution.user_id) await awardConfirmXp(client, contribution.user_id, contribution, { hasAudio: true });
+        if (link) await safely(client, 'family quest', () => awardFamilyQuest(client, link.maker_id));
         return updated.rows[0];
       });
       return Response.json(row, { status: 200 });

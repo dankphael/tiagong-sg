@@ -75,7 +75,7 @@ ALTER TABLE contributions ADD COLUMN family_link_id INT REFERENCES family_links(
   - Reuses the custodian queue, which gains the held family clips.
   - Reuses account deletion (#54 deletes the maker's clips).
 - **Approve:** if the speaker said learners can hear their voice, status becomes `accepted` and a public `word_variants` row is created, as for any accepted recording, with the family credit. If they said No, status becomes `review_only`: heard by that dialect's custodians only, as on `/check`. Reject: the contribution and its audio are deleted.
-- **XP goes to the maker only when a clip is approved** (the usual confirmed-recording XP, 30), so uploading noise earns nothing. Nothing is paid when a clip is sent. The plan's "Record with your family" quest builds on this later.
+- **XP goes to the maker only when a clip is approved** (the usual confirmed-recording XP, 30), so uploading noise earns nothing. Nothing is paid when a clip is sent. **"Record with your family" quest:** a one-time **+100 XP** when the maker's links have brought in **3 family voices**, a voice being a link with at least one approved recording (public or checking only); each link's consent is one speaker's. Progress shows on the Profile card ("Quest: 3 family voices, 2 of 3"). The bonus isn't taken back if clips are later removed.
 
 ## Words on the link
 
