@@ -8,6 +8,7 @@ import { CONTRIB_XP, RECORDINGS_PER_HOUR, RECORDINGS_PER_DAY, CONTRIBUTIONS_PER_
 import { safely } from '@/lib/savepoint';
 import { keepStreak } from '@/lib/streak';
 import { requireGuidelines, guidelinesResponse } from '@/lib/safety';
+import { normalizeAudioMimeType, validateAudioFields } from '@/lib/audioUpload';
 
 const VALID_DIALECTS = dialects.map(d => d.id);
 const VALID_TYPES = ['correction', 'new_word', 'usage_example', 'error_flag', 'pronunciation_audio', 'interpretation'];
@@ -19,17 +20,6 @@ const VALID_CORRECTION_FIELDS = ['spelling', 'romanisation', 'definition', 'usag
 // 'error_flag' is a takedown report, so both still need a human at
 // api/contributions/[id]/review/route.js.
 const INSTANT_PUBLISH_TYPES = ['correction', 'usage_example', 'pronunciation_audio', 'interpretation'];
-// Base audio types accepted from either MediaRecorder or a user-picked file;
-// a `;codecs=…` parameter (as MediaRecorder produces) is stripped before
-// comparing, so e.g. "audio/webm;codecs=opus" matches "audio/webm" here.
-const VALID_AUDIO_BASE_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/aac', 'audio/x-m4a', 'audio/wav', 'audio/x-wav', 'audio/flac'];
-const MAX_AUDIO_BASE64_CHARS = 1_400_000; // ~1MB decoded — generous for a ~10s clip, recorded or uploaded
-const MAX_AUDIO_DURATION_MS = 11_000;
-
-function normalizeAudioMimeType(mimeType) {
-  return typeof mimeType === 'string' ? mimeType.split(';')[0].trim().toLowerCase() : '';
-}
-
 function validatePayload(type, payload) {
   if (!payload || typeof payload !== 'object') return 'Missing payload';
   if (type === 'correction') {
@@ -47,14 +37,6 @@ function validatePayload(type, payload) {
   // pronunciation_audio: payload only carries an optional contextNote —
   // the actual audio is validated separately in POST (audioData/
   // audioMimeType/durationMs are top-level fields, not part of payload).
-  return null;
-}
-
-function validateAudioFields(audioData, audioMimeType, durationMs) {
-  if (typeof audioData !== 'string' || audioData.length === 0) return 'audioData is required';
-  if (audioData.length > MAX_AUDIO_BASE64_CHARS) return 'Recording is too large (max ~10 seconds)';
-  if (!VALID_AUDIO_BASE_TYPES.includes(normalizeAudioMimeType(audioMimeType))) return 'Invalid audio format';
-  if (typeof durationMs !== 'number' || durationMs <= 0 || durationMs > MAX_AUDIO_DURATION_MS) return 'Invalid recording duration';
   return null;
 }
 
