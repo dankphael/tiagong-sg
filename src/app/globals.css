@@ -1218,3 +1218,11 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .switch-knob { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform 0.2s; }
 .switch[aria-checked="true"] .switch-knob { transform: translateX(24px); }
 @media (prefers-reduced-motion: reduce) { .switch, .switch-knob { transition: none; } }
+
+/* "Checked by 1 / 2 speakers" (word-check screen, lib/useCheckStatus.js) */
+.checked-badge {
+  display: inline-flex; align-items: center;
+  background: #EAFAF1; border: 1.5px solid #2F6B5A55; color: #2F6B5A;
+  border-radius: 20px; padding: 3px 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.3px;
+  cursor: help;
+}
