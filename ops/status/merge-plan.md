@@ -1,14 +1,14 @@
 # Merge plan (rehearsed 21 Dec 2026)
 
 Engineer 2 merged every open PR except #95 (paused work in progress) into a
-local scratch branch, `test/merge-rehearsal` at `d473498`, starting from
+local scratch branch, `test/merge-rehearsal` at `b2a983a`, starting from
 `main`. Engineer 2 then ran a second, shorter rehearsal of only the
 elder-first group (section 1), at `test/elder-first-min` (`206b28c`). Neither
 branch was pushed. Nothing went to `main`, to any PR branch or to the
 database.
 
 **Result of the full rehearsal:**
-- All 86 PRs merge.
+- All 93 PRs merge.
 - 26 merges conflicted. Every conflict was resolved, and every fix is listed
   below.
 - `npm run lint` shows 0 errors. There are 33 warnings, against 31 on `main`.
@@ -43,7 +43,7 @@ sign-in "I agree" step both link to them.
 
 ## Step 0: the owner applies the database migrations
 
-Eight PRs add a migration under `supabase/migrations/`. Apply them in
+Eleven PRs add a migration under `supabase/migrations/`. Apply them in
 filename (time) order, **before** merging the PR that carries each one:
 
 | Order | Migration | PR | What it does |
@@ -55,16 +55,20 @@ filename (time) order, **before** merging the PR that carries each one:
 | 5 | `20261220020000_reports_blocks_guidelines.sql` | #75 | New tables `reports` and `blocks`, plus `users.guidelines_accepted_at` |
 | 6 | `20261220030000_entry_reviews.sql` | #83 | New table `entry_reviews`, plus `users.voice_public` and `voice_consent_at` |
 | 7 | `20261220040000_terms_version.sql` | #93 | New `users.terms_version` and `terms_accepted_at` |
-| 8 | `20261221010000_family_links.sql` | #110 | New table `family_links` (with row-level security), plus `contributions.family_link_id`. Runs after 6, which adds the 'review_only' status. |
+| 8 | `20261221000000_public_credit_name.sql` | #117 | New `users.credit_name_mode` ('full', 'alias' or 'none'; default 'full') and `credit_alias` |
+| 9 | `20261221010000_family_links.sql` | #110 | New table `family_links` (with row-level security), plus `contributions.family_link_id`. Runs after 6, which adds the 'review_only' status. |
+| 10 | `20261221020000_guest_recordings.sql` | #115 | **Not only additive:** `contributions.user_id` may now be empty, and a new check says an ownerless contribution must have `payload.source = 'guest'`. Every existing row has a user, so the check passes. Code already on `main` always sets `user_id`. |
+| 11 | `20261221030000_family_link_place.sql` | #121 | New `family_links.credit_place` |
 
-All eight only add things, apart from #54's swap of one foreign key, which
-drops the constraint and re-adds it with `ON DELETE SET NULL`. Each one says
+All eleven only add things, with two exceptions. #54 swaps one foreign key: it
+drops the constraint and re-adds it with `ON DELETE SET NULL`. #115 (10)
+lets `contributions.user_id` be empty, for guest recordings. Each one says
 it is safe to run twice. The code on `main` today doesn't read any of the new
-tables or columns, so **applying all eight in one sitting, before any
+tables or columns, so **applying all eleven in one sitting, before any
 merge, is safe**. That is the simplest route. The elder-first group needs only
 migrations **5 and 7**. Apply them in that order before #75 and #93. Migration
 7 is written to run after 5. `db/schema.sql` in the merged
-result matches all eight together.
+result matches all eleven together.
 
 ## The merge order
 
@@ -187,6 +191,8 @@ then `git add public/dictionary.json`.
 | #122 | eng/welcome-scroll-toasts | conflict | `AppProvider.js` `awardXp`: put #85's "points" text inside #122's `if (toast) { … }`. |
 | #123 | eng/answer-grid-odd | clean | |
 | #124 | eng/merge-small-topics | conflict, **retarget** (base eng/plainer-labels, so after #85) | `Flashcards.js`: #124's `gameDecks` import (`smallTopicIds`, `MIXED_TOPIC`); keep #116's comment above `deckFor`, a line both PRs add. |
+| #117 | eng/founding-contributors | clean | Founding Contributors; nickname or no name for public credit. Migration 8 first. |
+| #119 | eng/how-we-write | clean, **retarget** (base clo/writing-standards, so after #104) | /how-we-write page |
 | #95 | eng/local-fonts | **do not merge** | Paused work in progress |
 
 ### 7. Word-check screen and word pages (CTO)
@@ -197,7 +203,12 @@ then `git add public/dictionary.json`.
 | #83 | cto/check-api | conflict | `schema.sql`: keep every new column and table. `api/contributions` imports: keep both (`safety` and `audioUpload`). Migration 6 first. |
 | #87 | cto/check-screen | conflict, **retarget** (base cto/check-api) | `profile/page.js` imports: keep `DeleteAccount` and `CheckWordsCard`. |
 | #94 | cto/check-labels | conflict, **retarget** (base cto/check-screen) | `WordDetailModal.js` imports: keep `romanisation` and `useCheckStatus`. |
-| #110 | cto/family-link | conflict, **retarget** (base cto/check-labels) | Family Recording Link (elder-first 2). Order: #83 → #87 → #94 → #110. Migration 8 first, after migration 6. `ops/tech/family-link.md`: take #110's (if #100 was merged). `admin/page.js`: #75's Reports tab row, with #110's `FamilyHeldNotice` above it. |
+| #110 | cto/family-link | conflict, **retarget** (base cto/check-labels) | Family Recording Link (elder-first 2). Order: #83 → #87 → #94 → #110. Migration 9 first, after migration 6. `ops/tech/family-link.md`: take #110's (if #100 was merged). `admin/page.js`: #75's Reports tab row, with #110's `FamilyHeldNotice` above it. |
+| #115 | cto/record-word | clean, **retarget** (base cto/family-link) | /record/<word id>: record one word, signed in or as a guest (elder-first 3). Migration 10 first. |
+| #118 | cto/sprint | clean, **retarget** (base cto/record-word) | 100-word sprint: progress bars, word list, /record/<dialect>/<id> (elder-first 4). No migration. |
+| #121 | cto/family-credit | clean, **retarget** (base cto/sprint) | "Recorded at {place}", speaker nickname. Migration 11 first. |
+| #125 | cto/review-fast | clean, **retarget** (base cto/family-credit) | Fast review of held recordings |
+| #126 | cto/family-quest | clean, **retarget** (base cto/review-fast) | "Record with your family" quest |
 
 ## What elder-first needs now, and what can wait
 
@@ -229,8 +240,11 @@ then `git add public/dictionary.json`.
 - The other dictionary and learn PRs: #71, #73, #78, #81, #82, #85, #90 and
   #124 (after #85).
 - #80, and the word-check screen #83, #87 and #94, which needs migration 6.
-  #110 (family recording link, elder-first 2) comes straight after #94, with
-  migration 8.
+  The family chain comes straight after #94: #110 (family recording link,
+  elder-first 2) → #115 (/record, elder-first 3) → #118 (sprint, elder-first 4)
+  → #121 → #125 → #126, with migrations 9, 10 and 11. #117 (migration 8) can
+  go any time after its migration.
+- #119 (/how-we-write), after #104.
 - #109 (one word count).
 - #46 (nightly backup): it needs about 10 minutes of owner setup, as
   `ops/tech/backups.md` describes. Merging it changes nothing on the site.
