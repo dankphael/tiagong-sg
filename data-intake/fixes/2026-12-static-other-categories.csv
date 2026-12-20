@@ -1,0 +1,395 @@
+dialect,category,phrase,action,field,old,new,reason
+hokkien,food,te̍,set,phrase,te̍,tê,Wiktionary 茶 (tone or spelling)
+hokkien,food,png-kue,set,phrase,png-kue,pn̄g-kué,Wiktionary 飯粿 (tone or spelling)
+hokkien,food,oo-ni,set,phrase,oo-ni,ōo-nî,Wiktionary 芋泥 (tone or spelling)
+hokkien,food,sun-kue,set,phrase,sun-kue,sún-kué,Wiktionary 筍粿 (tone or spelling)
+hokkien,food,ba̍h,set,phrase,ba̍h,bah,Wiktionary 肉 (tone or spelling)
+hokkien,food,khoo,set,phrase,khoo,khóo,Wiktionary 苦 (tone or spelling)
+hokkien,food,nn̂g,set,phrase,nn̂g,n̄ng,Wiktionary 卵 (tone or spelling)
+hokkien,food,he-bi,set,phrase,he-bi,hê-bí,Wiktionary 蝦米 (tone or spelling)
+hokkien,verbs,bē,set,phrase,bē,bé,Wiktionary 買 (tone or spelling)
+hokkien,verbs,tsō,set,phrase,tsō,tsò,Wiktionary 做 (tone or spelling)
+hokkien,verbs,thák,set,phrase,thák,tha̍k,Wiktionary 讀 (tone or spelling)
+hokkien,verbs,tsō-kang,set,phrase,tsō-kang,tsò-kang,Wiktionary 做工 (tone or spelling)
+hokkien,verbs,hùn,set,phrase,hùn,hun,Wiktionary 分 (tone or spelling)
+hokkien,verbs,tng,set,phrase,tng,tńg,Wiktionary 轉 (tone or spelling)
+hokkien,family,bó͘-kiánn,set,phrase,bó͘-kiánn,bó-kiánn,Wiktionary 母囝 (tone or spelling)
+hokkien,emotions,ho-sim,set,phrase,ho-sim,hó-sim,Wiktionary 好心 (tone or spelling)
+hokkien,hawker,bah-kut-te̍,set,phrase,bah-kut-te̍,bah-kut-tê,Wiktionary 肉骨茶 (tone or spelling)
+hokkien,body,āu,set,phrase,āu,âu,Wiktionary 喉 (tone or spelling)
+hokkien,body,thâu-mn̂g,set,phrase,thâu-mn̂g,thâu-m̂ng,Wiktionary 頭毛 (tone or spelling)
+hokkien,time,kúi-ji̍t,set,phrase,kúi-ji̍t,kuí-ji̍t,Wiktionary 幾日 (tone or spelling)
+hokkien,daily_life,tsia̍h-lâu,set,phrase,tsia̍h-lâu,tsia̍h-lāu,Wiktionary 食老 (tone or spelling)
+cantonese,food,dim2 sam2,set,phrase,dim2 sam2,dim2 sam1,Wiktionary 點心 (tone or spelling)
+cantonese,food,min2,set,phrase,min2,min6,Wiktionary 面 (tone or spelling)
+cantonese,food,hou6,set,phrase,hou6,hou4,Wiktionary 蠔 (tone or spelling)
+cantonese,food,daan2,set,phrase,daan2,daan6,Wiktionary 蛋 (tone or spelling)
+cantonese,family,baa4 baa1,set,phrase,baa4 baa1,baa1 baa1,Wiktionary 爸爸 (tone or spelling)
+cantonese,family,maa4 maa1,set,phrase,maa4 maa1,maa1 maa1,Wiktionary 媽媽 (tone or spelling)
+cantonese,family,mui4 mui2,set,phrase,mui4 mui2,mui6 mui6,Wiktionary 妹妹 (tone or spelling)
+cantonese,family,ze2 mui2,set,phrase,ze2 mui2,ze2 mui6,Wiktionary 姐妹 (tone or spelling)
+cantonese,emotions,taam3 sam1,set,phrase,taam3 sam1,taam1 sam1,Wiktionary 貪心 (tone or spelling)
+cantonese,emotions,m4 hou2 ji3 si6,set,phrase,m4 hou2 ji3 si6,m4 hou2 ji3 si1,Wiktionary 唔好意思 (tone or spelling)
+cantonese,hawker,aa3 suk6,set,phrase,aa3 suk6,aa3 suk1,Wiktionary 阿叔 (tone or spelling)
+cantonese,travel,wui5,set,phrase,wui5,wui4,Wiktionary 回 (tone or spelling)
+cantonese,body,bei2,set,phrase,bei2,bei6,Wiktionary 鼻 (tone or spelling)
+cantonese,body,min6 hung1,set,phrase,min6 hung1,min6 hung4,Wiktionary 面紅 (tone or spelling)
+cantonese,time,zou2 san1,set,phrase,zou2 san1,zou2 san4,Wiktionary 早晨 (tone or spelling)
+teochew,food,kuai2 tio1,withdraw,,,,no published source matches this form
+teochew,food,ou5 zian1,withdraw,,,,no published source matches this form
+teochew,food,hai5 bi2,withdraw,,,,no published source matches this form
+teochew,food,kue2,set,phrase,kue2,guê2,Wiktionary 粿
+teochew,food,hu2,set,phrase,hu2,hu5,Wiktionary 魚 (tone or spelling)
+teochew,food,bah8,withdraw,,,,no published source matches this form
+teochew,food,ke2,set,phrase,ke2,goi1,Wiktionary 雞
+teochew,food,hai5,set,phrase,hai5,hê5,Wiktionary 蝦
+teochew,food,nng5,withdraw,,,,no published source matches this form
+teochew,food,tng2,set,phrase,tng2,teng1,Wiktionary 湯
+teochew,food,dau6 fu6,set,phrase,dau6 fu6,dao7 hu7,Wiktionary 豆腐
+teochew,food,him1,set,phrase,him1,giam5,Wiktionary 鹹
+teochew,food,tin5,set,phrase,tin5,diam5,Wiktionary 甜
+teochew,food,syun1,set,phrase,syun1,seng1,Wiktionary 酸
+teochew,food,la3,withdraw,,,,no published source matches this form
+teochew,food,fu2,set,phrase,fu2,kou2,Wiktionary 苦
+teochew,food,te5,set,phrase,te5,dê5,Wiktionary 茶
+teochew,food,ba2 buan2,set,phrase,ba2 buan2,nêg8 in5,Wiktionary 肉丸
+teochew,food,bah8 lua2,withdraw,,,,no published source matches this form
+teochew,food,bi2 sua1,withdraw,,,,no published source matches this form
+teochew,food,mai5 fan2,set,phrase,mai5 fan2,bhi2 hung2,Wiktionary 米粉
+teochew,food,hai5 bi5,set,phrase,hai5 bi5,hê5 bhi2,Wiktionary 蝦米
+teochew,verbs,lim2,withdraw,,,,no published source matches this form
+teochew,verbs,khun3,set,phrase,khun3,kung3,Wiktionary 困
+teochew,verbs,khi3,withdraw,,,,no published source matches this form
+teochew,verbs,khuann3,withdraw,,,,no published source matches this form
+teochew,verbs,thian1,withdraw,,,,no published source matches this form
+teochew,verbs,kong2,withdraw,,,,no published source matches this form
+teochew,verbs,bue2,set,phrase,bue2,bhoi2,Wiktionary 買
+teochew,verbs,zoh4,set,phrase,zoh4,zo3,Wiktionary 做
+teochew,verbs,zoh4 kang1,set,phrase,zoh4 kang1,zo3 gang1,Wiktionary 做工
+teochew,verbs,m2 zai1,withdraw,,,,no published source matches this form
+teochew,verbs,ai3,set,phrase,ai3,ain3,Wiktionary 愛
+teochew,verbs,e7 sai2,set,phrase,e7 sai2,oi6 sai2,Wiktionary 會使
+teochew,verbs,bue7 sai2,withdraw,,,,no published source matches this form
+teochew,verbs,pun2,withdraw,,,,no published source matches this form
+teochew,verbs,tng2,withdraw,,,,no published source matches this form
+teochew,verbs,khui1,withdraw,,,,no published source matches this form
+teochew,family,a1 mui2,set,phrase,a1 mui2,a1 muê7,Wiktionary 阿妹
+teochew,family,a1 pa2,withdraw,,,,no published source matches this form
+teochew,family,hia1 di3,set,phrase,hia1 di3,hian1 di6,Wiktionary 兄弟
+teochew,family,ze2 mui2,set,phrase,ze2 mui2,zi2 muê7,Wiktionary 姊妹
+teochew,family,lau2 pe5,withdraw,,,,no published source matches this form
+teochew,family,lau2 ma2,set,phrase,lau2 ma2,lao6 ma2,Wiktionary 老媽
+teochew,family,bou2,withdraw,,,,no published source matches this form
+teochew,family,kian2,set,phrase,kian2,gian2,Wiktionary 囝
+teochew,family,za2 bou2 kian2,withdraw,,,,no published source matches this form
+teochew,family,sun1 a2,withdraw,,,,no published source matches this form
+teochew,family,lau2 nang5,set,phrase,lau2 nang5,lao2 nang5,Wiktionary 老人
+teochew,family,peng5 iu2,set,phrase,peng5 iu2,pêng5 iu2,Wiktionary 朋友 (tone or spelling)
+teochew,family,tong5 phuan2,set,phrase,tong5 phuan2,dang5 puan6,Wiktionary 同伴
+teochew,family,lau2 kong1,set,phrase,lau2 kong1,lao6 gong1,Wiktionary 老公
+teochew,family,lau2 po5,set,phrase,lau2 po5,lao6 pua5,Wiktionary 老婆
+teochew,family,sin1 niu5,withdraw,,,,no published source matches this form
+teochew,family,hu3 bi2,set,phrase,hu3 bi2,bê6 bho2,Wiktionary 父母
+teochew,family,ku3 pe5,withdraw,,,,no published source matches this form
+teochew,family,ku3 ma2,withdraw,,,,no published source matches this form
+teochew,family,pe5 ma2,set,phrase,pe5 ma2,bê6 bho2,Wiktionary 父母
+teochew,family,tua3 nang5,withdraw,,,,no published source matches this form
+teochew,family,se3 han3,withdraw,,,,no published source matches this form
+teochew,emotions,iu1 bun7,withdraw,,,,no published source matches this form
+teochew,emotions,kian1,set,phrase,kian1,gian1,Wiktionary 驚
+teochew,emotions,siu3 khi3,set,phrase,siu3 khi3,siu6 ki3,Wiktionary 受氣
+teochew,emotions,bo5 heng5,withdraw,,,,no published source matches this form
+teochew,emotions,thong3 kho3,set,phrase,thong3 kho3,tong3 kou2,Wiktionary 痛苦
+teochew,emotions,sio1 sim1,withdraw,,,,no published source matches this form
+teochew,emotions,phain2 sim1,withdraw,,,,no published source matches this form
+teochew,emotions,bo5 sim1,set,phrase,bo5 sim1,bho5 sim1,Wiktionary 無心
+teochew,emotions,ai3 thin1,withdraw,,,,no published source matches this form
+teochew,emotions,bo5 kong3,withdraw,,,,no published source matches this form
+teochew,emotions,hi2 iah8,set,phrase,hi2 iah8,hi2 ruag8,Wiktionary 喜悅
+teochew,emotions,lo5 so5,set,phrase,lo5 so5,lo1 so1,Wiktionary 囉嗦 (tone or spelling)
+teochew,emotions,sim1 kuann1,set,phrase,sim1 kuann1,sim1 guan1,Wiktionary 心肝
+teochew,emotions,ai3 nang5,set,phrase,ai3 nang5,ain3 ring5,Wiktionary 愛人
+teochew,emotions,siu3 thai5,set,phrase,siu3 thai5,siu6 hai7,Wiktionary 受害
+teochew,hawker,ko1 pi1,withdraw,,,,no published source matches this form
+teochew,hawker,te5,set,phrase,te5,dê5,Wiktionary 茶
+teochew,hawker,kue2,set,phrase,kue2,guê2,Wiktionary 粿
+teochew,hawker,ang1 koo1 kue2,set,phrase,ang1 koo1 kue2,ang5 gu1 guê2,Wiktionary 紅龜粿
+teochew,hawker,tio3 jioh8 bue3,withdraw,,,,no published source matches this form
+teochew,hawker,or1 ni5,set,phrase,or1 ni5,ou7 ni5,Wiktionary 芋泥
+teochew,hawker,tau5 suan3,set,phrase,tau5 suan3,dao7 suang2,Wiktionary 豆爽
+teochew,hawker,bah8 zang1,withdraw,,,,no published source matches this form
+teochew,hawker,or1 luah8,set,phrase,or1 luah8,o5 luah4,Wiktionary 蠔烙
+teochew,hawker,te3 kah4,withdraw,,,,no published source matches this form
+teochew,hawker,tau5 hu1,set,phrase,tau5 hu1,dao7 hu7,Wiktionary 豆腐
+teochew,hawker,bah8,withdraw,,,,no published source matches this form
+teochew,hawker,ke2,set,phrase,ke2,goi1,Wiktionary 雞
+teochew,hawker,hai5,set,phrase,hai5,hê5,Wiktionary 蝦
+teochew,hawker,ti5,set,phrase,ti5,diam5,Wiktionary 甜
+teochew,hawker,sng1,set,phrase,sng1,seng1,Wiktionary 酸
+teochew,hawker,lah8,withdraw,,,,no published source matches this form
+teochew,hawker,ko2,set,phrase,ko2,kou2,Wiktionary 苦
+teochew,hawker,thng2,set,phrase,thng2,teng1,Wiktionary 湯
+teochew,travel,ziah8 hoe7,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 si5,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 zai6,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 khi3,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 lai5,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 tng2,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 goe7,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 gau3,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 bo5,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 tioh8,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 bue7,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 kang1,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 hou7,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 hong1,set,phrase,ziah8 hong1,ziah8 huang1,Wiktionary 食風
+teochew,travel,ziah8 thau5,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 bue2,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 zun5,withdraw,,,,no published source matches this form
+teochew,travel,ziah8 lau5,set,phrase,ziah8 lau5,ziah8 lao6,Wiktionary 食老
+teochew,travel,ziah8 se3,withdraw,,,,no published source matches this form
+teochew,body,thau5,set,phrase,thau5,tao5,Wiktionary 頭
+teochew,body,bin6,withdraw,,,,no published source matches this form
+teochew,body,hin7,set,phrase,hin7,hin6,Wiktionary 耳 (tone or spelling)
+teochew,body,phi7,set,phrase,phi7,pin7,Wiktionary 鼻
+teochew,body,khi2,withdraw,,,,no published source matches this form
+teochew,body,kha1,set,phrase,kha1,ka1,Wiktionary 跤
+teochew,body,to2,withdraw,,,,no published source matches this form
+teochew,body,kha1 thau5,set,phrase,kha1 thau5,ka1 tao5,Wiktionary 跤頭
+teochew,body,ciu2 king1,withdraw,,,,no published source matches this form
+teochew,body,kha1 king1,withdraw,,,,no published source matches this form
+teochew,body,au5,withdraw,,,,no published source matches this form
+teochew,body,bue2,withdraw,,,,no published source matches this form
+teochew,body,bin6 phue5,withdraw,,,,no published source matches this form
+teochew,body,ciu2 puann5,withdraw,,,,no published source matches this form
+teochew,body,kha1 puann5,set,phrase,kha1 puann5,ka1 buan5,Wiktionary 跤盤
+teochew,body,sim1 tng5,withdraw,,,,no published source matches this form
+teochew,body,thau5 mong5,set,phrase,thau5 mong5,tao5 mo5,Wiktionary 頭毛
+teochew,time,di5 si5,set,phrase,di5 si5,di7 si5,Wiktionary 底時 (tone or spelling)
+teochew,time,za2 khi3,withdraw,,,,no published source matches this form
+teochew,time,tiong3 tau5,withdraw,,,,no published source matches this form
+teochew,time,e3 poo3,withdraw,,,,no published source matches this form
+teochew,time,am3 me5,withdraw,,,,no published source matches this form
+teochew,time,zai3,set,phrase,zai3,za2,Wiktionary 早
+teochew,time,uann7,withdraw,,,,no published source matches this form
+teochew,time,kin1 ni5,withdraw,,,,no published source matches this form
+teochew,time,ku3 ni5,set,phrase,ku3 ni5,gu7 ni5,Wiktionary 舊年
+teochew,daily_life,ziah8 pnng7,withdraw,,,,no published source matches this form
+teochew,daily_life,khun3,set,phrase,khun3,kung3,Wiktionary 困
+teochew,daily_life,tng2,withdraw,,,,no published source matches this form
+teochew,daily_life,khun3 zui2,withdraw,,,,no published source matches this form
+teochew,daily_life,kian3 zui2,withdraw,,,,no published source matches this form
+teochew,daily_life,se2 bin6,withdraw,,,,no published source matches this form
+teochew,daily_life,se2 sin1,set,phrase,se2 sin1,soi2 sing1,Wiktionary 洗身
+teochew,daily_life,penn7,set,phrase,penn7,bên7,Wiktionary 病
+teochew,daily_life,ho2 penn7,withdraw,,,,no published source matches this form
+teochew,daily_life,ziah8 kang1,withdraw,,,,no published source matches this form
+teochew,daily_life,ziah8 lau5,set,phrase,ziah8 lau5,ziah8 lao6,Wiktionary 食老
+teochew,daily_life,ziah8 bue7,withdraw,,,,no published source matches this form
+teochew,daily_life,ziah8 gau3,withdraw,,,,no published source matches this form
+teochew,daily_life,ziah8 nang5,withdraw,,,,no published source matches this form
+teochew,daily_life,gue7 sin1,set,phrase,gue7 sin1,guê3 sing1,Wiktionary 過身
+teochew,daily_life,sin1 bou2,set,phrase,sin1 bou2,sên1 gian2,Wiktionary 生囝
+hakka,food,fan3,set,phrase,fan3,fan4<!-- kch=fon3 -->,Wiktionary 飯
+hakka,food,suan3 pan5,withdraw,,,,no published source matches this form
+hakka,food,me5,set,phrase,me5,miên4,Wiktionary 面
+hakka,food,yung2 to2 fu3,set,phrase,yung2 to2 fu3,ngiong4 têu4 fu4,Wiktionary 釀豆腐
+hakka,food,tong1 fun3,withdraw,,,,no published source matches this form
+hakka,food,ya3 fan3,withdraw,,,,no published source matches this form
+hakka,food,ji3 fan3,withdraw,,,,no published source matches this form
+hakka,food,dau6 fu6,set,phrase,dau6 fu6,têu4 fu4,Wiktionary 豆腐
+hakka,food,gai3,set,phrase,gai3,gê1,Wiktionary 雞
+hakka,food,yu2,set,phrase,yu2,n2,Wiktionary 魚
+hakka,food,kai3 tan2,withdraw,,,,no published source matches this form
+hakka,food,ham3,set,phrase,ham3,ham2,Wiktionary 鹹 (tone or spelling)
+hakka,food,thien5,set,phrase,thien5,tiam2,Wiktionary 甜
+hakka,food,syun1,set,phrase,syun1,son1,Wiktionary 酸
+hakka,food,fu2,set,phrase,fu2,fu3,Wiktionary 苦 (tone or spelling)
+hakka,food,tha5,set,phrase,tha5,ca2,Wiktionary 茶
+hakka,food,shui2,set,phrase,shui2,sui3,Wiktionary 水
+hakka,food,pong2 pong2 tong1,withdraw,,,,no published source matches this form
+hakka,food,fong1 tong1,withdraw,,,,no published source matches this form
+hakka,food,kiu1 fun3,withdraw,,,,no published source matches this form
+hakka,food,tong1 yuan2,set,phrase,tong1 yuan2,tong1 yan2,Wiktionary 湯圓
+hakka,food,ha2 bi2,withdraw,,,,no published source matches this form
+hakka,food,lo2 hon3 guo2,withdraw,,,,no published source matches this form
+hakka,food,sam1 then1 tong1,withdraw,,,,no published source matches this form
+hakka,food,kam1 hiung1,withdraw,,,,no published source matches this form
+hakka,food,dou2 miu2,withdraw,,,,no published source matches this form
+hakka,food,fong1 gua1,set,phrase,fong1 gua1,dung1 gua1,Wiktionary 冬瓜
+hakka,verbs,lim2,set,phrase,lim2,yim3,Wiktionary 飲
+hakka,verbs,kun3,set,phrase,kun3,kun4,Wiktionary 困 (tone or spelling)
+hakka,verbs,zau2,set,phrase,zau2,zêu3,Wiktionary 走
+hakka,verbs,loi4,set,phrase,loi4,loi2,Wiktionary 來 (tone or spelling)
+hakka,verbs,hi3,set,phrase,hi3,hi4,Wiktionary 去 (tone or spelling)
+hakka,verbs,kien3,withdraw,,,,no published source matches this form
+hakka,verbs,thia1,withdraw,,,,no published source matches this form
+hakka,verbs,gong2,set,phrase,gong2,gong3,Wiktionary 講 (tone or spelling)
+hakka,verbs,mai3,set,phrase,mai3,mai1,Wiktionary 買 (tone or spelling)
+hakka,verbs,sia2,set,phrase,sia2,xia3<!-- kch=xia3 -->,Wiktionary 寫
+hakka,verbs,siau3,set,phrase,siau3,xiau4,Wiktionary 笑
+hakka,verbs,oi3,set,phrase,oi3,oi4,Wiktionary 愛 (tone or spelling)
+hakka,verbs,ho2 hi3,withdraw,,,,no published source matches this form
+hakka,verbs,m2 ho2 hi3,withdraw,,,,no published source matches this form
+hakka,verbs,ten3,withdraw,,,,no published source matches this form
+hakka,verbs,fun1,withdraw,,,,no published source matches this form
+hakka,verbs,piong3,withdraw,,,,no published source matches this form
+hakka,verbs,gi2,set,phrase,gi2,gi3,Wiktionary 舉 (tone or spelling)
+hakka,verbs,zong2,withdraw,,,,no published source matches this form
+hakka,verbs,khoi1,set,phrase,khoi1,koi1,Wiktionary 開
+hakka,family,pa4 pa1,withdraw,,,,no published source matches this form
+hakka,family,ma1 ma1,withdraw,,,,no published source matches this form
+hakka,family,go4 go1,withdraw,,,,no published source matches this form
+hakka,family,tai3 tai3,withdraw,,,,no published source matches this form
+hakka,family,moi3 moi2,set,phrase,moi3 moi2,moi4 moi4,Wiktionary 妹妹 (tone or spelling)
+hakka,family,ze2 ze2,withdraw,,,,no published source matches this form
+hakka,family,ya2 fu1,withdraw,,,,no published source matches this form
+hakka,family,ma3 ma3,withdraw,,,,no published source matches this form
+hakka,family,kung1 kung1,withdraw,,,,no published source matches this form
+hakka,family,po3 po3,withdraw,,,,no published source matches this form
+hakka,family,sai3 ngin2,withdraw,,,,no published source matches this form
+hakka,family,nga2 te3,withdraw,,,,no published source matches this form
+hakka,family,pang2 yu2,set,phrase,pang2 yu2,pên2 yu1,Wiktionary 朋友
+hakka,family,tung4 si5,withdraw,,,,no published source matches this form
+hakka,family,lo2 po3,set,phrase,lo2 po3,lau3 po2,Wiktionary 老婆
+hakka,family,lo2 gung1,set,phrase,lo2 gung1,lau3 gung1,Wiktionary 老公
+hakka,family,nu2 pang2 yu2,withdraw,,,,no published source matches this form
+hakka,family,nam2 pang2 yu2,withdraw,,,,no published source matches this form
+hakka,family,hiung1 ti3,set,phrase,hiung1 ti3,hiung1 ti4,Wiktionary 兄弟 (tone or spelling)
+hakka,family,ze2 moi3,withdraw,,,,no published source matches this form
+hakka,family,fu3 mu2,set,phrase,fu3 mu2,fu4 mu1,Wiktionary 父母 (tone or spelling)
+hakka,emotions,su2 sim1,withdraw,,,,no published source matches this form
+hakka,emotions,zung1 yi3,set,phrase,zung1 yi3,zung4 yi4,Wiktionary 中意 (tone or spelling)
+hakka,emotions,tham1 sim1,set,phrase,tham1 sim1,tam1 xim1,Wiktionary 貪心
+hakka,emotions,gwaai1,set,phrase,gwaai1,guai1,Wiktionary 乖
+hakka,emotions,m4 gwaai1,withdraw,,,,no published source matches this form
+hakka,emotions,m4 ho2 yi3 si5,set,phrase,m4 ho2 yi3 si5,m2 hau3 yi4 si1,Wiktionary 唔好意思
+hakka,emotions,on1 zin3,withdraw,,,,no published source matches this form
+hakka,emotions,ngaam1,set,phrase,ngaam1,ngam1,Wiktionary 啱
+hakka,emotions,m4 ngaam1,set,phrase,m4 ngaam1,m2 ngam1,Wiktionary 唔啱
+hakka,emotions,zung1 sim1,withdraw,,,,no published source matches this form
+hakka,emotions,m4 zung1 yi3,withdraw,,,,no published source matches this form
+hakka,emotions,su2 ngan2,withdraw,,,,no published source matches this form
+hakka,emotions,ho2 zu3,withdraw,,,,no published source matches this form
+hakka,emotions,tai3 sim1,withdraw,,,,no published source matches this form
+hakka,hawker,ka1 fe1,set,phrase,ka1 fe1,ga1 fi1,Wiktionary 咖啡
+hakka,hawker,tha5,set,phrase,tha5,ca2,Wiktionary 茶
+hakka,hawker,kue2,withdraw,,,,no published source matches this form
+hakka,hawker,ang1 ku1 kue2,withdraw,,,,no published source matches this form
+hakka,hawker,yung2 to2 fu3,set,phrase,yung2 to2 fu3,ngiong4 têu4 fu4,Wiktionary 釀豆腐
+hakka,hawker,ban3 min2,withdraw,,,,no published source matches this form
+hakka,hawker,tong1 fun3,withdraw,,,,no published source matches this form
+hakka,hawker,ya3 fan3,withdraw,,,,no published source matches this form
+hakka,hawker,ji3 fan3,withdraw,,,,no published source matches this form
+hakka,hawker,tau5 fu2,set,phrase,tau5 fu2,têu4 fu4,Wiktionary 豆腐
+hakka,hawker,tau5 kua1,set,phrase,tau5 kua1,têu4 gon1,Wiktionary 豆乾
+hakka,hawker,gai3,set,phrase,gai3,gê1,Wiktionary 雞
+hakka,hawker,yu2,set,phrase,yu2,n2,Wiktionary 魚
+hakka,hawker,kai3 tan2,withdraw,,,,no published source matches this form
+hakka,hawker,ham3,set,phrase,ham3,ham2,Wiktionary 鹹 (tone or spelling)
+hakka,hawker,thien5,set,phrase,thien5,tiam2,Wiktionary 甜
+hakka,hawker,syun1,set,phrase,syun1,son1,Wiktionary 酸
+hakka,hawker,fu2,set,phrase,fu2,fu3,Wiktionary 苦 (tone or spelling)
+hakka,travel,zau2 lu3,withdraw,,,,no published source matches this form
+hakka,body,thau2,withdraw,,,,no published source matches this form
+hakka,body,min3,set,phrase,min3,miên4,Wiktionary 面
+hakka,body,ngi2,set,phrase,ngi2,ngi3,Wiktionary 耳 (tone or spelling)
+hakka,body,phi3,set,phrase,phi3,pi4<!-- kch=pi3 -->,Wiktionary 鼻
+hakka,body,su2,set,phrase,su2,su3,Wiktionary 手 (tone or spelling)
+hakka,body,sim1,set,phrase,sim1,xim1,Wiktionary 心
+hakka,body,pu2,withdraw,,,,no published source matches this form
+hakka,body,tu2,withdraw,,,,no published source matches this form
+hakka,body,su2 kin1,withdraw,,,,no published source matches this form
+hakka,body,heu2,set,phrase,heu2,hêu2,Wiktionary 喉 (tone or spelling)
+hakka,body,moi2,set,phrase,moi2,mi1,Wiktionary 尾
+hakka,body,min3 phi2,withdraw,,,,no published source matches this form
+hakka,body,su2 pan2,set,phrase,su2 pan2,su3 pan2,Wiktionary 手盤 (tone or spelling)
+hakka,body,sim1 tiong2,withdraw,,,,no published source matches this form
+hakka,body,thau2 mong2,withdraw,,,,no published source matches this form
+hakka,time,gin1 si4,withdraw,,,,no published source matches this form
+hakka,time,di2 si4,withdraw,,,,no published source matches this form
+hakka,time,zo2 hi3,withdraw,,,,no published source matches this form
+hakka,time,zung1 tau3,withdraw,,,,no published source matches this form
+hakka,time,ha3 po3,withdraw,,,,no published source matches this form
+hakka,time,am3 me2,withdraw,,,,no published source matches this form
+hakka,time,zo2 san1,withdraw,,,,no published source matches this form
+hakka,time,maan3 on1,withdraw,,,,no published source matches this form
+hakka,time,kin1 ngien2,withdraw,,,,no published source matches this form
+hakka,time,ku3 ngien2,set,phrase,ku3 ngien2,kiu4 ngian2,Wiktionary 舊年
+hakka,daily_life,kun3,set,phrase,kun3,kun4,Wiktionary 困 (tone or spelling)
+hakka,daily_life,zau2,set,phrase,zau2,zêu3,Wiktionary 走
+hakka,daily_life,zong2,withdraw,,,,no published source matches this form
+hakka,daily_life,kun3 zui2,withdraw,,,,no published source matches this form
+hakka,daily_life,kian3 zui2,withdraw,,,,no published source matches this form
+hakka,daily_life,se2 min3,set,phrase,se2 min3,sê3 mian4,Wiktionary 洗面
+hakka,daily_life,se2 sin1,set,phrase,se2 sin1,sê3 sen1,Wiktionary 洗身
+hakka,daily_life,pen3,set,phrase,pen3,piang4,Wiktionary 病
+hakka,daily_life,ho2 pen3,withdraw,,,,no published source matches this form
+hakka,daily_life,fong1 sim1,withdraw,,,,no published source matches this form
+hokkien,food,puann-bi,set,phrase,puann-bi,pán-mī,"Wiktionary 板面, reading chosen by the CLO"
+hokkien,food,tshia-kue-tio,set,phrase,tshia-kue-tio,tshá-kué-tiâu,"Wiktionary 炒粿條, reading chosen by the CLO"
+hokkien,food,tshue-tho-kue,set,phrase,tshue-tho-kue,tshài-thâu-kué,"Wiktionary 菜頭粿, reading chosen by the CLO"
+hokkien,food,pho-pia,set,phrase,pho-pia,po̍h-piánn,"Wiktionary 薄餅, reading chosen by the CLO"
+hokkien,food,ang-koo-kue,set,phrase,ang-koo-kue,âng-ku-kué,"Wiktionary 紅龜粿, reading chosen by the CLO"
+hokkien,food,tua-suan,set,phrase,tua-suan,tāu-suàn,"Wiktionary 豆爽, reading chosen by the CLO"
+hokkien,food,khiam-tshue,set,phrase,khiam-tshue,kiâm-tshài,"Wiktionary 鹹菜, reading chosen by the CLO"
+hokkien,food,tāu-hoo,set,phrase,tāu-hoo,tāu-hū,"Wiktionary 豆腐, reading chosen by the CLO"
+hokkien,food,tau-kua,set,phrase,tau-kua,tāu-kuann,"Wiktionary 豆乾, reading chosen by the CLO"
+hokkien,food,oo-ah,set,phrase,oo-ah,oo-hî,"Wiktionary 烏魚, reading chosen by the CLO"
+hokkien,food,khiam,set,phrase,khiam,kiâm,"Wiktionary 鹹, reading chosen by the CLO"
+hokkien,food,joa̍h,set,phrase,joa̍h,lua̍h,"Wiktionary 辣, reading chosen by the CLO"
+hokkien,food,thinn,set,phrase,thinn,thng,"Wiktionary 湯, reading chosen by the CLO"
+hokkien,food,Beh,withdraw,,,,CLO check: meaning or word wrong for the characters
+hokkien,verbs,tsiàu,set,phrase,tsiàu,tshiò,"Wiktionary 笑, reading chosen by the CLO"
+hokkien,verbs,thang,set,phrase,thang,tán,"Wiktionary 等, reading chosen by the CLO"
+hokkien,verbs,giú,withdraw,,,,CLO check: meaning or word wrong for the characters
+hokkien,verbs,tsah,set,phrase,tsah,tshah,"Wiktionary 插, reading chosen by the CLO"
+hokkien,family,a-mōe,withdraw,,,,CLO check: meaning or word wrong for the characters
+hokkien,family,tsí-mōe,set,phrase,tsí-mōe,tsí-muē,"Wiktionary 姊妹, reading chosen by the CLO"
+hokkien,family,lāu-bú,withdraw,,,,CLO check: meaning or word wrong for the characters
+hokkien,family,bó͘,set,phrase,bó͘,bóo,"Wiktionary 某, reading chosen by the CLO"
+hokkien,family,sūn-á,set,phrase,sūn-á,sun-á,"Wiktionary 孫仔, reading chosen by the CLO"
+hokkien,family,pêng-iú,set,phrase,pêng-iú,pîng-iú,"Wiktionary 朋友, reading chosen by the CLO"
+hokkien,family,tōa-lâng,set,phrase,tōa-lâng,tuā-lâng,"Wiktionary 大人, reading chosen by the CLO"
+hokkien,emotions,hí-hok,set,phrase,hí-hok,huann-hí,"Wiktionary 歡喜, reading chosen by the CLO"
+hokkien,emotions,bô-hêng,withdraw,,,,CLO check: meaning or word wrong for the characters
+hokkien,emotions,thòng-khò͘,set,phrase,thòng-khò͘,thòng-khóo,"Wiktionary 痛苦, reading chosen by the CLO"
+hokkien,emotions,hí-ia̍h,set,phrase,hí-ia̍h,hí-ua̍t,"Wiktionary 喜悅, reading chosen by the CLO"
+hokkien,emotions,sim-kam,set,phrase,sim-kam,sim-kuann,"Wiktionary 心肝, reading chosen by the CLO"
+hokkien,emotions,ài-lâng,set,phrase,ài-lâng,ài-jîn,"Wiktionary 愛人, reading chosen by the CLO"
+hokkien,emotions,siū-thâi,set,phrase,siū-thâi,siū-hāi,"Wiktionary 受害, reading chosen by the CLO"
+hokkien,emotions,kong-kò͘,set,phrase,kong-kò͘,kong-khai,"Wiktionary 公開, reading chosen by the CLO"
+hokkien,emotions,kò͘-i,set,phrase,kò͘-i,kòo-ì,"Wiktionary 故意, reading chosen by the CLO"
+hokkien,hawker,kopi-tsiū,set,phrase,kopi-tsiū,ko-pi-tiàm,"Wiktionary 咖啡店, reading chosen by the CLO"
+hokkien,hawker,tsúi-kó͘,set,phrase,tsúi-kó͘,tsuí-kué,"Wiktionary 水粿, reading chosen by the CLO"
+hokkien,hawker,kue-tiô,set,phrase,kue-tiô,kué-tiâu,"Wiktionary 粿條, reading chosen by the CLO"
+hokkien,hawker,kiâm-tshài,set,phrase,kiâm-tshài,kiâm-tshài,"Wiktionary 鹹菜, reading chosen by the CLO"
+hokkien,hawker,tshài-pó͘,set,phrase,tshài-pó͘,tshài-póo,"Wiktionary 菜脯, reading chosen by the CLO"
+hokkien,hawker,tāu-kò͘,set,phrase,tāu-kò͘,tāu-kuann,"Wiktionary 豆乾, reading chosen by the CLO"
+hokkien,travel,tsáu-lō͘,set,phrase,tsáu-lō͘,tsáu-lōo,"Wiktionary 走路, reading chosen by the CLO"
+hokkien,travel,hōe-thâu,set,phrase,hōe-thâu,hué-tshia-thâu,"Wiktionary 火車頭, reading chosen by the CLO"
+hokkien,travel,peh,set,phrase,peh,pê,"Wiktionary 爬, reading chosen by the CLO"
+hokkien,body,tó,withdraw,,,,CLO check: meaning or word wrong for the characters
+hokkien,body,bóe,set,phrase,bóe,bué,"Wiktionary 尾, reading chosen by the CLO"
+hokkien,time,tsi̍t-goe̍h,withdraw,,,,CLO check: meaning or word wrong for the characters
+hokkien,daily_life,sé-bī,set,phrase,sé-bī,sé-bīn,"Wiktionary 洗面, reading chosen by the CLO"
+hokkien,daily_life,soé-sin,set,phrase,soé-sin,sué-sin,"Wiktionary 洗身, reading chosen by the CLO"
+hokkien,daily_life,hoân-lo̍k,set,phrase,hoân-lo̍k,huan-lo̍k,"Wiktionary 歡樂, reading chosen by the CLO"
+hokkien,daily_life,sin-bó͘,set,phrase,sin-bó͘,senn-kiánn,"Wiktionary 生囝, reading chosen by the CLO"
+hokkien,daily_life,khui-gia̍h,set,phrase,khui-gia̍h,khui-kè,"Wiktionary 開價, reading chosen by the CLO"
+cantonese,food,coeng4 fan6,set,phrase,coeng4 fan6,coeng4 fan2,"Wiktionary 腸粉, reading chosen by the CLO"
+cantonese,food,siu2 maai5,set,phrase,siu2 maai5,siu1 maai2,"Wiktionary 燒賣, reading chosen by the CLO"
+cantonese,food,lo2 baak6 gau1,set,phrase,lo2 baak6 gau1,lo4 baak6 gou1,"Wiktionary 蘿蔔糕, reading chosen by the CLO"
+cantonese,food,jyu4 juk6,set,phrase,jyu4 juk6,zyu1 juk6,"Wiktionary 豬肉, reading chosen by the CLO"
+cantonese,food,tan4 na4,set,phrase,tan4 na4,tong4,"Wiktionary 糖, reading chosen by the CLO"
+cantonese,family,je4 je2,set,phrase,je4 je2,ze4 ze1,"Wiktionary 姐姐, reading chosen by the CLO"
+cantonese,family,jau4 fu2,set,phrase,jau4 fu2,je4 je2,"Wiktionary 爺爺, reading chosen by the CLO"
+cantonese,family,pok3 pok3,set,phrase,pok3 pok3,po4 po2,"Wiktionary 婆婆, reading chosen by the CLO"
+cantonese,emotions,on1 zing6,set,phrase,on1 zing6,on1 wan2,"Wiktionary 安穩, reading chosen by the CLO"
+cantonese,hawker,aa3 je2,set,phrase,aa3 je2,aa3 ze1,"Wiktionary 阿姐, reading chosen by the CLO"
+cantonese,travel,paai4 dou6,set,phrase,paai4 dou6,paai4 deoi2,"Wiktionary 排隊, reading chosen by the CLO"
+cantonese,travel,gin3 dou3,set,phrase,gin3 dou3,gin3 dou2,"Wiktionary 見到, reading chosen by the CLO"
+cantonese,time,heoi3 nin4,set,phrase,heoi3 nin4,gau6 nin2,"Wiktionary 舊年, reading chosen by the CLO"
+cantonese,time,lai4 nin4,set,phrase,lai4 nin4,haa6 nin2,"Wiktionary 下年, reading chosen by the CLO"
+cantonese,daily_life,gung1 zou6,set,phrase,gung1 zou6,gung1 zok3,"Wiktionary 工作, reading chosen by the CLO"
+cantonese,daily_life,ga3 fe1,set,phrase,ga3 fe1,gaa3 fe1,"Wiktionary 咖啡, reading chosen by the CLO"

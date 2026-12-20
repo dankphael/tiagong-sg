@@ -1,0 +1,229 @@
+dialect,category,phrase,action,field,old,new,reason
+hainanese,greetings,ni2 hau2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,gong1 hi2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,zin1 ho2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,bueh8 suei1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,do1 sia6,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,m2 sai2 ke1 ki2,withdraw,,,,"copied card: Cantonese word, not Hainanese"
+hainanese,greetings,pai2 she6,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,greetings,wa2 ai3 hi3,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,kin1 lai1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,sio2 sim1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,greetings,ho3 un2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,greetings,peng5 an1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,bue1 khong1,withdraw,,,,copied card: Hokkien spelling (aspirated kh/th/ph/tsh)
+hainanese,greetings,tua3 jin1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,sio2 nang5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,hia1 di3,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,ka1 ni2 kong1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,kim1 suei1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,ho3 leng3,withdraw,,,,"copied card: Cantonese word, not Hainanese"
+hainanese,greetings,lo5 kong1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,lo5 bho5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,wa2 ai3 lim2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,zou2 san1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,greetings,am1 on1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,kim1 ngiok8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,kam1 jit8,withdraw,,,,"copied card: Cantonese word, not Hainanese"
+hainanese,greetings,ting1 jit8,withdraw,,,,"copied card: Cantonese word, not Hainanese"
+hainanese,greetings,fong1 sim1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,kuah8 lit8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,tin1 huan5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,tio5 lio1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,ka1 ni2 kong1 sua1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,ho2 boo?,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,hia1 mui3,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,greetings,a1 kong1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,greetings,a1 ma2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,greetings,lua2 nang5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,ji7,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,numbers,sam1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,numbers,si3,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,numbers,go6,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,lag8,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,numbers,peh8,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,numbers,kau2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,numbers,zap8 yat8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,zap8 yi7,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,zap8 lam1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,yi7 zap8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,lam1 zap8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,si3 zap8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,ngau6 zap8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,lak8 zap8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,puak8 zap8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,kau2 zap8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,yat8 zeng1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,yat8 ban2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,bun3,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,numbers,di6 yat8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,di6 yi7,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,di6 lam1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,yat8 pai3,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,yi7 pai3,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,yat8 diam2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,yi7 diam2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,lam1 diam2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,yat8 le2 pai3,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,yi7 le2 pai3,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,numbers,jat1 jyut6,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,numbers,ji6 jyut6,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,numbers,yat8 ni2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,ji7 faan2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,me5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,wan2 ton3,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,te8,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,food,hai5 nan5 ga1 li2 faan2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,sa1 te1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,wan2 ton3 bi2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,bah8 kut8 te5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,food,juk8,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,food,ji7 juk8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,yu2 juk8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,fan3,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,nng5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,food,bah8,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,food,ji7,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,hai5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,hu2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,food,tng2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,food,him1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,thien5,withdraw,,,,copied card: Hokkien spelling (aspirated kh/th/ph/tsh)
+hainanese,food,syun1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,food,lot4,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,dau6 fu6,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,food,mi1 lo2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,ko1 pi1 o1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,te1 o1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,bi2 siam1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,zui2 kue2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,kue2 pi1 ti1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,hai5 bi2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,bak8 nuo2 bi2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,ba8 kua1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,hai5 bi5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,food,on1 de2 on1 de2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,verbs,lim2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,khun3,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,zao2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,lai2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,hi3,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,verbs,khuann3,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,thian1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,kong2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,bue2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,zoh4,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,thak8,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,sia2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,zoh4 kang1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,verbs,kao3,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,ai3,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,e7 sai2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,bue7 sai2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,verbs,ten3,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,verbs,pun2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,pang3,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,giu2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,verbs,tng2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,verbs,khui1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,a1 hian1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,a1 mui2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,family,a1 pa2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,a1 ma2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,a1 gong1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,a1 ma2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,hia1 ti3,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,family,lau2 pe5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,lau2 ma2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,ang1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,bo2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,family,kian2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,sun1 a2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,lau2 nang5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,family,peng5 iu2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,tong5 phuan2,withdraw,,,,copied card: Hokkien spelling (aspirated kh/th/ph/tsh)
+hainanese,family,lau2 kong1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,lau2 po2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,sin1 niu5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,hu3 bi2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,family,ku3 pe5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,family,ku3 ma2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,family,pe5 ma2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,family,tua3 nang5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,family,se3 han3,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,emotions,hi2 hok8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,emotions,iu1 bun7,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,emotions,khiap4 si3,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,emotions,kian1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,emotions,siu3 khi3,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,emotions,bo5 heng5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,emotions,thong3 kho3,withdraw,,,,copied card: Hokkien spelling (aspirated kh/th/ph/tsh)
+hainanese,emotions,sio1 sim1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,emotions,ho2 sim1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,emotions,phain2 sim1,withdraw,,,,copied card: Hokkien spelling (aspirated kh/th/ph/tsh)
+hainanese,emotions,bo5 sim1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,emotions,ai3 thin1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,emotions,bo5 kong3,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,emotions,hi2 iah8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,emotions,lo5 so5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,emotions,sim1 kuann1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,emotions,ai3 nang5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,emotions,siu3 thai5,withdraw,,,,copied card: Hokkien spelling (aspirated kh/th/ph/tsh)
+hainanese,hawker,ko1 pi1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,hawker,te5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,hawker,kue2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,hawker,ang1 koo1 kue2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,hawker,or1 ni5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,hawker,tau5 suan3,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,hawker,or1 luah8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,hawker,te3 kah4,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,hawker,tau5 hu1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,hawker,hu2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,hawker,bah8,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,hawker,ke2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,hawker,hai5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,hawker,ti5,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,hawker,sng1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,hawker,lah8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,hawker,ko2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,hawker,thng2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,travel,zao2 lou7,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,thau5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,bin6,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,bak8 ziu1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,body,hi7,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,phi7,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,khi2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,kha1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,sim1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,pak4,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,to2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,body,kha1 thau5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,kha1 king1,withdraw,,,,copied card: Hokkien spelling (aspirated kh/th/ph/tsh)
+hainanese,body,au5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,bue2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,thau5 khak4,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,bin6 phue5,withdraw,,,,copied card: Hokkien spelling (aspirated kh/th/ph/tsh)
+hainanese,body,kha1 puann5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,sim1 tng5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,body,thau5 mong5,withdraw,,,,copied card: Hokkien spelling (aspirated kh/th/ph/tsh)
+hainanese,time,ti5 si5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,time,tiong3 tau5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,time,e3 poo3,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,time,am3 me5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,time,uann7,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,time,kin1 ni5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,time,ku3 ni5,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,time,kui2 jit8,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,daily_life,khun3,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,daily_life,zao2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,daily_life,tng2,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,daily_life,khun3 zui2,withdraw,,,,copied card: Hokkien spelling (aspirated kh/th/ph/tsh)
+hainanese,daily_life,kian3 zui2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,daily_life,se2 bin6,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,daily_life,se2 sin1,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,daily_life,penn7,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,daily_life,ho2 penn7,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,daily_life,hoan3 lok8,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)
+hainanese,daily_life,kue7 sin1,withdraw,,,,"copied card: same syllables as the Hokkien, Teochew or Cantonese reading"
+hainanese,daily_life,sin1 bo2,mark_unchecked,,,,no Hainanese reference yet (Golden Standard §5)

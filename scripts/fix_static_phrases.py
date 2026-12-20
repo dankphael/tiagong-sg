@@ -11,6 +11,8 @@ nothing is written unless every row applies.
 TABLE.csv columns: dialect,category,phrase,action,field,old,new,reason
   action = set       -> change `field` (phrase|chinese|meaning|romanisation)
                         from `old` to `new` (old must match exactly)
+  action = mark_unchecked -> add `checked: false` to the card (the site labels
+                        it "Unchecked"); field/old/new empty
   action = withdraw  -> remove the card; field/old/new empty. The card is kept
                         in data-intake/withdrawn/static-lessons-<YYYY-MM>.jsonl
 `phrase` is the card's current phrase (its id is built from it). Rows for the
@@ -93,6 +95,10 @@ def main():
                 if not idx[key]:
                     del idx[key]
                 idx.setdefault((key[0], key[1], r["new"]), []).insert(0, i)
+        elif r["action"] == "mark_unchecked":
+            if "checked: false" not in lines[i]:
+                lines[i] = re.sub(r"\s*\}(,?)\s*$", r", checked: false }\1", lines[i])
+                sets += 1
         else:
             errors.append(f"row {n}: unknown action {r['action']!r}")
     if errors:
