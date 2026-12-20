@@ -1,0 +1,223 @@
+'use client';
+
+import { useEffect, useRef, useState } from "react";
+import { Mic, Play, Copy, Send, X } from "lucide-react";
+import { useApp } from "@/components/AppProvider";
+import { dialects } from "@/data/staticData";
+
+// Profile → "录音 Record with your family" (ops/tech/family-link.md).
+// A member makes a link for an older relative, sends it on WhatsApp, and
+// sees, plays and deletes every recording made through it. The token is
+// shown once by the server; this browser keeps a copy so it can be copied
+// again here while the link is open.
+const TOKENS_KEY = "tg_family_tokens";
+const NEUTRAL = "A tiagongSG family";
+// DRAFT for the CMO to replace.
+const whatsappText = (url, dialectName) =>
+  `Can you help me? Tap this link and say a few words in ${dialectName} for tiagongSG. It only takes a few minutes: ${url}`;
+
+function readTokens() {
+  try { return JSON.parse(localStorage.getItem(TOKENS_KEY) || "{}") || {}; } catch { return {}; }
+}
+function saveToken(id, token) {
+  try { localStorage.setItem(TOKENS_KEY, JSON.stringify({ ...readTokens(), [id]: token })); } catch {}
+}
+function auth(json) {
+  const h = { Authorization: `Bearer ${localStorage.getItem("auth_token")}` };
+  if (json) h["Content-Type"] = "application/json";
+  return h;
+}
+const STATUS = {
+  pending: "Waiting for a check",
+  accepted: "Public",
+  published: "Public",
+  review_only: "For checking only",
+};
+const btn = { minHeight: 44, padding: "0 14px", borderRadius: 10, fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "center" };
+const dark = { ...btn, background: "#1B1511", color: "#F4EDE1", border: "none" };
+const light = { ...btn, background: "white", color: "#1B1511", border: "1.5px solid #CDBFA8" };
+
+export default function FamilyLinksCard() {
+  const { currentUser, showToast } = useApp();
+  const [links, setLinks] = useState(null);
+  const [making, setMaking] = useState(false);
+  const [dialect, setDialect] = useState(null);
+  const [label, setLabel] = useState("");
+  const [credit, setCredit] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [ready, setReady] = useState(null); // { url, dialectName, credit }
+  const [confirmDelete, setConfirmDelete] = useState(null);
+  const [reload, setReload] = useState(0);
+  const audioRef = useRef(null);
+
+  useEffect(() => {
+    if (!currentUser) return;
+    let live = true;
+    fetch("/api/family-links", { headers: auth() })
+      .then(r => (r.ok ? r.json() : []))
+      .then(d => { if (live) setLinks(Array.isArray(d) ? d : []); })
+      .catch(() => { if (live) setLinks([]); });
+    return () => { live = false; };
+  }, [currentUser, reload]);
+
+  if (!currentUser) return null;
+  const dName = id => dialects.find(d => d.id === id)?.name || id;
+
+  async function make() {
+    setBusy(true);
+    try {
+      const res = await fetch("/api/family-links", {
+        method: "POST", headers: auth(true),
+        body: JSON.stringify({ dialect, label: label.trim() || null, creditMaker: credit }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) { showToast(d.error || "Couldn't make the link", "error"); return; }
+      saveToken(d.id, d.token);
+      setReady({ url: `${window.location.origin}${d.path}`, dialectName: dName(d.dialect), credited: d.credit_maker });
+      setMaking(false); setDialect(null); setLabel(""); setCredit(false);
+      setReload(n => n + 1);
+    } catch {
+      showToast("Network error. Please try again.", "error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function copy(url) {
+    try { await navigator.clipboard.writeText(url); showToast("Link copied", "success"); }
+    catch { showToast("Couldn't copy. Press and hold the link to copy it.", "error"); }
+  }
+
+  async function play(clipId) {
+    try {
+      const res = await fetch(`/api/audio/${clipId}`, { headers: auth() });
+      if (!res.ok) throw new Error();
+      const url = URL.createObjectURL(await res.blob());
+      audioRef.current?.pause();
+      audioRef.current = new Audio(url);
+      audioRef.current.onended = () => URL.revokeObjectURL(url);
+      await audioRef.current.play();
+    } catch {
+      showToast("Couldn't play it", "error");
+    }
+  }
+
+  async function closeLink(id) {
+    const res = await fetch(`/api/family-links/${id}`, { method: "DELETE", headers: auth() });
+    if (res.ok) { showToast("Link closed", "success"); setReload(n => n + 1); }
+    else showToast("Couldn't close it", "error");
+  }
+
+  async function deleteClip(id) {
+    const res = await fetch(`/api/contributions/${id}`, { method: "DELETE", headers: auth() });
+    if (res.ok) { showToast("Deleted", "success"); setConfirmDelete(null); setReload(n => n + 1); }
+    else showToast("Couldn't delete it", "error");
+  }
+
+  const tokens = typeof window !== "undefined" ? readTokens() : {};
+
+  return (
+    <section className="card" style={{ padding: 20, marginTop: 16 }} aria-labelledby="family-links-title">
+      <h2 id="family-links-title" style={{ fontSize: 20, color: "#1B1511", margin: "0 0 6px", display: "flex", alignItems: "center", gap: 8 }}>
+        <Mic size={20} color="#A3271F" aria-hidden="true" /><span style={{ fontFamily: "var(--font-chinese)" }}>录音</span> Record with your family
+      </h2>
+      <p style={{ fontSize: 15, color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.55 }}>
+        Help an older family member record words in their dialect. Make a link and send it to them on WhatsApp.
+      </p>
+
+      {ready && (
+        <div style={{ background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: 12, padding: 14, marginBottom: 14 }}>
+          <div style={{ fontWeight: 700, fontSize: 16, color: "#1B1511", marginBottom: 6 }}>Your link is ready</div>
+          <div style={{ fontSize: 14, wordBreak: "break-all", color: "#1B1511", marginBottom: 10 }}>{ready.url}</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            <a href={`https://wa.me/?text=${encodeURIComponent(whatsappText(ready.url, ready.dialectName))}`} target="_blank" rel="noopener noreferrer" style={{ ...dark, background: "#2F6B5A", textDecoration: "none" }}>
+              <Send size={16} aria-hidden="true" /> Send on WhatsApp
+            </a>
+            <button type="button" onClick={() => copy(ready.url)} style={light}><Copy size={16} aria-hidden="true" /> Copy link</button>
+            <a href={ready.url} rel="noreferrer" style={{ ...light, textDecoration: "none" }}>Open on this phone</a>
+          </div>
+          <p style={{ fontSize: 14, color: "#5E4F3E", margin: "10px 0 0", lineHeight: 1.5 }}>
+            It works for 14 days or 40 recordings. Nothing is public until a checker approves it.
+            The credit will say &quot;{ready.credited ? "your name's family" : NEUTRAL}&quot;.
+          </p>
+        </div>
+      )}
+
+      {!making ? (
+        <button type="button" onClick={() => { setMaking(true); setReady(null); }} style={dark}>Make a family link</button>
+      ) : (
+        <div style={{ border: "1px solid #EBE1CF", borderRadius: 12, padding: 14 }}>
+          <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 8 }}>Which dialect?</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+            {dialects.map(d => (
+              <button key={d.id} type="button" onClick={() => setDialect(d.id)} aria-pressed={dialect === d.id}
+                style={{ ...light, ...(dialect === d.id ? { background: "#1B1511", color: "#F4EDE1", borderColor: "#1B1511" } : {}) }}>
+                <span style={{ fontFamily: "var(--font-chinese)" }}>{d.chinese}</span> {d.name}
+              </button>
+            ))}
+          </div>
+          <label style={{ display: "block", fontSize: 15, fontWeight: 600, marginBottom: 6 }} htmlFor="family-label">
+            Who is it for? <span style={{ fontWeight: 400, color: "#5E4F3E" }}>(only you see this)</span>
+          </label>
+          <input id="family-label" value={label} onChange={e => setLabel(e.target.value)} maxLength={40} placeholder="e.g. Ah Ma"
+            style={{ width: "100%", minHeight: 44, fontSize: 16, padding: "8px 12px", borderRadius: 10, border: "1.5px solid #CDBFA8", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box" }} />
+          <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 15, lineHeight: 1.5, marginBottom: 14, minHeight: 44, cursor: "pointer" }}>
+            <input type="checkbox" checked={credit} onChange={e => setCredit(e.target.checked)} style={{ width: 22, height: 22, marginTop: 2, flexShrink: 0 }} />
+            <span>Credit them as &quot;{[currentUser.firstName, currentUser.lastName].filter(Boolean).join(" ") || "your name"}&apos;s family&quot; <span style={{ color: "#5E4F3E" }}>(18 and over only; otherwise &quot;{NEUTRAL}&quot;)</span></span>
+          </label>
+          <div style={{ display: "flex", gap: 8 }}>
+            <button type="button" onClick={make} disabled={!dialect || busy} style={{ ...dark, opacity: !dialect || busy ? 0.5 : 1 }}>Make link</button>
+            <button type="button" onClick={() => setMaking(false)} style={light}>Cancel</button>
+          </div>
+        </div>
+      )}
+
+      {links && links.length > 0 && (
+        <div style={{ marginTop: 18, display: "flex", flexDirection: "column", gap: 14 }}>
+          {links.map(l => {
+            const token = tokens[l.id];
+            const url = token && typeof window !== "undefined" ? `${window.location.origin}/r/${token}` : null;
+            const ends = new Date(l.expires_at).toLocaleDateString("en-SG", { day: "numeric", month: "short" });
+            return (
+              <div key={l.id} style={{ borderTop: "1px solid #EBE1CF", paddingTop: 12 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                  <div style={{ fontSize: 15, color: "#1B1511" }}>
+                    <strong>{l.label || "Family link"}</strong> · {dName(l.dialect)} · {l.recorded} of {l.max_clips} recorded · {l.open ? `ends ${ends}` : "closed"}
+                  </div>
+                  {l.open && (
+                    <div style={{ display: "flex", gap: 6 }}>
+                      {url && <button type="button" onClick={() => copy(url)} style={light}><Copy size={15} aria-hidden="true" /> Copy</button>}
+                      <button type="button" onClick={() => closeLink(l.id)} style={light}><X size={15} aria-hidden="true" /> Close link</button>
+                    </div>
+                  )}
+                </div>
+                {l.clips.length > 0 && (
+                  <ul style={{ listStyle: "none", padding: 0, margin: "8px 0 0", display: "flex", flexDirection: "column", gap: 6 }}>
+                    {l.clips.map(c => (
+                      <li key={c.id} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", fontSize: 15 }}>
+                        <span style={{ fontFamily: "var(--font-chinese)", fontWeight: 700 }}>{c.characters}</span>
+                        <span style={{ color: "#5E4F3E", flex: 1, minWidth: 80 }}>{c.english}</span>
+                        <span style={{ fontSize: 13, color: "#7A5718" }}>{STATUS[c.status] || c.status}</span>
+                        {c.clipId && <button type="button" onClick={() => play(c.clipId)} style={light} aria-label={`Play ${c.english}`}><Play size={15} aria-hidden="true" /> Play</button>}
+                        {confirmDelete === c.id ? (
+                          <>
+                            <button type="button" onClick={() => deleteClip(c.id)} style={{ ...dark, background: "#A3271F" }}>Delete it</button>
+                            <button type="button" onClick={() => setConfirmDelete(null)} style={light}>Keep</button>
+                          </>
+                        ) : (
+                          <button type="button" onClick={() => setConfirmDelete(c.id)} style={{ ...light, color: "#A3271F" }}>
+                            <span lang="zh-Hans">删除</span> Delete
+                          </button>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}

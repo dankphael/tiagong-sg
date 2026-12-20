@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import FamilyHeldNotice from "@/components/admin/FamilyHeldNotice";
 import { useApp } from "@/components/AppProvider";
 import Signboard from "@/components/Signboard";
 
@@ -161,6 +162,8 @@ export default function AdminPage() {
         <br />
         <Link href="/admin/fixes" style={{ color: "var(--color-gold-light)", fontWeight: 600 }}>Words checkers said need a fix →</Link>
       </Signboard>
+
+      <FamilyHeldNotice />
 
       <div className="pill-toggle" style={{ display: "flex", gap: 8, marginBottom: 28 }}>
         {[["applications", `Applications (${applications.length})`], ["users", "Users"]].map(([id, label]) => (

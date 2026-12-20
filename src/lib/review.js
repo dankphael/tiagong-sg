@@ -52,7 +52,7 @@ export function entryCard(entry) {
 
 // A CLO-kept list of ids to check first: data-intake/review-priority/<dialect>.json
 // (a JSON array of ids). Optional.
-async function priorityList(dialect) {
+export async function priorityList(dialect) {
   try {
     const raw = await readFile(join(process.cwd(), 'data-intake', 'review-priority', `${dialect}.json`), 'utf8');
     const ids = JSON.parse(raw);
@@ -91,7 +91,7 @@ export function labelFor(check) {
   return check.speakers >= 2 ? 'checked_2' : 'checked_1';
 }
 
-const GROUP_TAGS = [['family', 'relationship'], ['food', 'drink', 'taste']];
+export const GROUP_TAGS = [['family', 'relationship'], ['food', 'drink', 'taste']];
 
 // The next words for this member to check (plan section 6).
 export async function buildQueue(userId, dialect) {
