@@ -83,6 +83,8 @@ CREATE TABLE contributions (
   reviewer_id INT REFERENCES users(id),
   review_note TEXT,
   reviewed_at TIMESTAMP,
+  -- Set for a clip recorded through a Family Recording Link (family_links)
+  family_link_id INT,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -237,3 +239,26 @@ CREATE TABLE entry_reviews (
 CREATE INDEX idx_entry_reviews_entry ON entry_reviews (entry_id, dialect);
 CREATE INDEX idx_entry_reviews_reviewer_time ON entry_reviews (reviewer_id, created_at DESC);
 ALTER TABLE entry_reviews ENABLE ROW LEVEL SECURITY;
+
+-- Family Recording Links (ops/tech/family-link.md): a member makes a link,
+-- an older relative records with no sign-in, clips held for review.
+CREATE TABLE family_links (
+  id SERIAL PRIMARY KEY,
+  token_hash CHAR(64) NOT NULL UNIQUE,
+  maker_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  dialect VARCHAR(50) NOT NULL,
+  label VARCHAR(40),
+  word_ids TEXT[] NOT NULL,
+  max_clips INT NOT NULL DEFAULT 40,
+  credit_maker BOOLEAN NOT NULL DEFAULT false,
+  voice_public BOOLEAN,
+  consent_version VARCHAR(20),
+  consent_at TIMESTAMP,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  expires_at TIMESTAMP NOT NULL,
+  closed_at TIMESTAMP
+);
+CREATE INDEX idx_family_links_maker ON family_links(maker_id);
+ALTER TABLE contributions ADD CONSTRAINT contributions_family_link_fk
+  FOREIGN KEY (family_link_id) REFERENCES family_links(id) ON DELETE SET NULL;
+CREATE INDEX idx_contributions_family_link ON contributions(family_link_id) WHERE family_link_id IS NOT NULL;

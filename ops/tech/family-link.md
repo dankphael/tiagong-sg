@@ -1,6 +1,6 @@
 # Family Recording Link: design
 
-Owner: CTO. Status: **design for the GM to approve before building.** Source: `ops/status/elder-first-plan.md` and the 2026-12-21 line in `ops/decisions.md` (it replaces the 2026-12-20 "no invite links" line).
+Owner: CTO. Status: **approved by the GM on 2026-12-21 (owner can reverse); built in this PR.** Source: `ops/status/elder-first-plan.md` and the 2026-12-21 line in `ops/decisions.md` (it replaces the 2026-12-20 "no invite links" line).
 
 ## What it does
 
@@ -24,21 +24,22 @@ Owner: CTO. Status: **design for the GM to approve before building.** Source: `o
 ## Children
 
 - **The speaker must be an adult.** The consent screen has a separate "I am 18 or older" button. If someone taps "I'm under 18", the page stops with "Please ask an adult in your family to record. Thank you!" and nothing is saved. We can't verify this, as with the age question at sign-up; the review step is the backstop: a reviewer who hears a child rejects the clip.
-- **The link maker can be any member 13+.** A teen recording a grandparent is the main use. To keep teens out of sight of adults, **public credit never shows a teen maker's name**: approved clips from a maker under 18 are credited "A tiagongSG family". Adult makers get "{display name}'s family", or their alias once the alias option exists (plan item 5).
+- **The link maker can be any member 13+.** A teen recording a grandparent is the main use.
+- **Credit:** the default is the neutral **"A tiagongSG family"**. An adult maker (18+) can opt in to **"{display name}'s family"** when making the link; teens can't, so a teen is never named. The private label is never shown.
 - **No personal data about the speaker is collected:** no name, age or phone number. The maker may add a private label for their own list (e.g. "Ah Ma"), which only they and the reviewers see. It is never public and never in the URL.
 
 ## The link
 
 - **URL:** `https://tiagongsg.com/r/<token>`. The token is 22 characters of base64url (128 random bits), from `crypto.randomBytes`.
 - **No personal data in the URL:** no user id, name or dialect. The database stores **only the SHA-256 hash** of the token, so a database leak doesn't yield working links. The server can't show the token again. The maker's browser keeps a copy, so they can copy it again on that device while the link is open; on another device they make a new link.
-- **Expiry:** 7 days after it's made, or after 40 clips, whichever comes first. The maker can close it early.
+- **Expiry:** 14 days after it's made (grandchildren often visit weekly), or after 40 clips, whichever comes first. The maker can close it early.
 - **Not public:** `/r/*` is noindex, disallowed in robots.txt, and sent with `Referrer-Policy: no-referrer`, so the token doesn't leak through links on the page. Nothing on the page links off-site.
 
 ## Abuse, and the limits that stop it
 
 | Risk | Stopped by |
 |---|---|
-| A link forwarded to a big WhatsApp group, or posted publicly | 7-day expiry, 40 clips max, and the maker can close it. Nothing is public until reviewed. |
+| A link forwarded to a big WhatsApp group, or posted publicly | 14-day expiry, 40 clips max, and the maker can close it. Nothing is public until reviewed. |
 | Filling the database (Supabase Free: 500 MB; clips are base64 in Postgres) | Existing caps of 10 seconds and ~1 MB per clip. At most 40 clips per link, 3 open links per maker and 10 links a day. A **site-wide cap of 300 held family clips** waiting for review: above that the page says "We're catching up, please try again in a few days" and saves nothing. Rejected clips are deleted at once. |
 | Guessing tokens | 128 random bits. Unknown, closed and expired tokens all return the same "This link has ended" page. |
 | Abusive or off-topic audio | Never public until a custodian or admin approves. A reviewer can reject the clip and use Report (#75) on the maker; an admin can deactivate them, which closes all their links. |
@@ -56,6 +57,8 @@ CREATE TABLE family_links (
   label VARCHAR(40),                            -- maker's private note ("Ah Ma"); never public
   word_ids TEXT[] NOT NULL,                     -- the words to record, fixed when made
   max_clips INT NOT NULL DEFAULT 40,
+  credit_maker BOOLEAN NOT NULL DEFAULT false,  -- adult maker opted in to "{name}'s family"
+  voice_public BOOLEAN,                          -- speaker's answer: can learners hear it?
   consent_version VARCHAR(20),                  -- set when the speaker agrees
   consent_at TIMESTAMP,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -69,8 +72,8 @@ ALTER TABLE contributions ADD COLUMN family_link_id INT REFERENCES family_links(
   - Reuses the existing audio route, which already plays pending clips only to the submitter, custodians of that dialect and admins.
   - Reuses the custodian queue, which gains the held family clips.
   - Reuses account deletion (#54 deletes the maker's clips).
-- **Approve:** status becomes `accepted` and a public `word_variants` row is created, as for any accepted recording, with the credit described under Children. Reject: the contribution and its audio are deleted.
-- **XP goes to the maker only when a clip is approved** (5 XP each), so uploading noise earns nothing. The plan's "Record with your family" quest builds on this later.
+- **Approve:** if the speaker said learners can hear their voice, status becomes `accepted` and a public `word_variants` row is created, as for any accepted recording, with the family credit. If they said No, status becomes `review_only`: heard by that dialect's custodians only, as on `/check`. Reject: the contribution and its audio are deleted.
+- **XP goes to the maker only when a clip is approved** (the usual confirmed-recording XP, 30), so uploading noise earns nothing. Nothing is paid when a clip is sent. The plan's "Record with your family" quest builds on this later.
 
 ## Words on the link
 
@@ -123,7 +126,41 @@ Words that already have an approved recording are skipped, and there are at most
   - account deletion removes the links and clips.
 - **Browser at 320–414px:** the speaker screens with large system text; the microphone on Android Chrome and iPhone Safari; WhatsApp's in-app browser (it opens links in its own webview; recording there must work or show "Open in Chrome / Safari").
 
-## Questions for the GM / owner
+## Decisions (GM, 2026-12-21; owner can reverse)
+
+1. 14 days, 40 clips and 3 open links.
+2. Credit "A tiagongSG family" by default; an adult maker can opt in to "{display name}'s family". Never the private label.
+3. The speaker gets "Can learners hear your voice?" Yes / No, worded as on `/check`. No means review-only.
+4. 300 held clips is the cap. `/admin` shows the count and warns at 80%. A full queue shows the speaker a kind "please try again in a few days", not an error.
+
+## Screen labels (as built)
+
+**Member: Profile → "录音 Record with your family"**
+1. The card: "Help an older family member record words in their dialect. Make a link and send it to them on WhatsApp." Button **Make a family link**.
+2. Make: **Which dialect?** (one button per dialect) → "Who is it for? (only you see this)", e.g. Ah Ma → adults only: a checkbox **Credit them as "{name}'s family"** (otherwise "A tiagongSG family") → **Make link** / **Cancel**.
+3. Ready: "Your link is ready", the link, then **Send on WhatsApp**, **Copy link**, **Open on this phone**. Under them: "It works for 14 days or 40 recordings. Nothing is public until a checker approves it."
+4. The list, one row per link: "Ah Ma · Teochew · 12 of 40 recorded · ends 4 Jan", **Close link**. Under it, each recording: the word, **▶ Play**, its status (Waiting for a check / Public / For checking only), **Delete** → **Delete it** / **Keep**.
+
+**Older speaker: the link (`/r/…`)**
+1. Hello: "你好！Hello!", "Your family member made this link so you can record words in 潮州话 Teochew." Three points, then two buttons:
+   - "Your family member and our checkers hear it first. Learners hear it only after a checker approves it, and only if you say yes."
+   - "No name is shown. It says 'A tiagongSG family'." (or "{name}'s family")
+   - "Your family member can delete these recordings for you, any time."
+   - **我已满18岁，同意 I'm 18 or older and I agree** / **我未满18岁 I'm under 18**. Under 18 → "请让家里的大人来录音。Please ask an adult in your family to record. Thank you!" (nothing saved).
+2. "可以让其他学习的人听到您的声音吗？ Can learners hear your voice?" with "如果不可以，您的录音只给检查的人听。If not, only the people checking words hear your recordings." → **可以 Yes** / **不可以 No**.
+3. One word per screen:
+   - The top bar shows **A−** / **A+** and "3 / 40". Then the characters (very big), the English meaning, and the romanisation small.
+   - **按一下开始说 Tap and speak** → **停 Stop** (it also stops itself at 10 seconds).
+   - **Listen back:** the recording plays back by itself, with a player to hear it again. Then **发送 Send** / **再录 Again**.
+   - Also **跳过 Skip**, and **停一下 Stop for now** at the bottom.
+4. After Send: "收到了 Got it", then the next word.
+5. The end, or after Stop for now: "谢谢您！Thank you!", "You recorded 5 words. A checker listens before anyone else hears them." **再录几个 Record more** if words are left.
+
+**Other screens**
+- **Ended link:** "这个链接已经结束了。This link has ended. Please ask your family member for a new one."
+- **Queue full:** "我们正在听大家的录音，请过几天再试。谢谢！We're catching up on recordings. Please try again in a few days. Thank you!"
+
+## Questions for the GM / owner (answered above)
 
 1. **Expiry and size:** 7 days and 40 clips per link, 3 open links per maker. Is that right?
 2. **Credit:** "{name}'s family" for adult makers and "A tiagongSG family" for under-18 makers. Or always the neutral one?
