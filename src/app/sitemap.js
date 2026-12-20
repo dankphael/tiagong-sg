@@ -16,6 +16,7 @@ export default function sitemap() {
     { path: "/welcome", priority: 0.5 },
     { path: "/privacy", priority: 0.3 },
     { path: "/delete-account", priority: 0.2 },
+    { path: "/terms", priority: 0.3 },
   ];
 
   const dialectRoutes = dialects.map(d => ({ path: `/learn/${d.id}`, priority: 0.8 }));

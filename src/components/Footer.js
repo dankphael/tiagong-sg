@@ -16,6 +16,7 @@ const MORE = [
   ["/welcome", "2-minute intro"],
   ["/about", "About tiagongSG"],
   ["/privacy", "Privacy"],
+  ["/terms", "Terms of use"],
 ];
 
 function Column({ title, links }) {

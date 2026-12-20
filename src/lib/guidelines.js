@@ -12,8 +12,11 @@
 // device), false if they close the panel. <GuidelinesPrompt /> in the root
 // layout shows the panel.
 
+import { TERMS_VERSION } from "@/lib/terms";
+
 export const GUIDELINES_EVENT = "tg:guidelines";
-const key = (userId) => `tg_guidelines_ok_${userId}`;
+// Per account and terms version, so a new version asks again.
+const key = (userId) => `tg_terms_ok_${userId}_${TERMS_VERSION}`;
 
 export function markGuidelinesAccepted(userId) {
   try { localStorage.setItem(key(userId), "1"); } catch { /* private mode */ }
