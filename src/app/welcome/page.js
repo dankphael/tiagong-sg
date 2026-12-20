@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { GoogleLogin } from "@react-oauth/google";
+import { AgeGatedSignIn } from "@/components/AgeGate";
 import { ArrowRight } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { dialects, lessons } from "@/data/staticData";
@@ -169,13 +170,15 @@ export default function WelcomePage() {
             <p style={{ color: "var(--color-text-muted)", fontSize: 14, marginBottom: 14 }}>
               Want to save this progress across devices? Sign in — totally optional.
             </p>
-            <div style={{ display: "flex", justifyContent: "center" }}>
-              <GoogleLogin
-                onSuccess={onSignIn}
-                onError={() => setAuthError("Google sign-in failed")}
-                text="signup_with"
-              />
-            </div>
+            <AgeGatedSignIn>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <GoogleLogin
+                  onSuccess={onSignIn}
+                  onError={() => setAuthError("Google sign-in failed")}
+                  text="signup_with"
+                />
+              </div>
+            </AgeGatedSignIn>
           </div>
         </div>
       )}

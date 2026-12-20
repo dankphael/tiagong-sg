@@ -2,6 +2,7 @@ import { query } from '@/lib/db';
 import jwt from 'jsonwebtoken';
 import { getAvatar } from '@/lib/avatar';
 import { countReferral } from '@/lib/referral';
+import { ageFromBirth, validBirth, MIN_ACCOUNT_AGE } from '@/lib/age';
 
 // Verify the Google ID token against Google's tokeninfo endpoint rather than
 // trusting a local base64 decode — an unverified credential is forgeable by
@@ -48,6 +49,7 @@ function userResponse(row, picture) {
     firstName: row.first_name,
     lastName: row.last_name,
     age: row.age,
+    birthYear: row.birth_year,
     occupation: row.occupation,
     role: row.role || 'mentee',
     gender: row.gender,
@@ -73,6 +75,14 @@ export async function POST(req) {
   try {
     const body = await req.json();
     const { credential, profileData, from } = body;
+    // The neutral age screen's answer (month + year). The sign-in button is
+    // only shown after a 13+ answer; the server checks again.
+    const birth = validBirth(body.birth?.birthYear, body.birth?.birthMonth)
+      ? { year: Number(body.birth.birthYear), month: Number(body.birth.birthMonth) }
+      : null;
+    if (birth && ageFromBirth(birth.year, birth.month) < MIN_ACCOUNT_AGE) {
+      return Response.json({ error: 'too_young' }, { status: 403 });
+    }
 
     if (!credential) {
       return Response.json({ error: 'Missing Google credential' }, { status: 400 });
@@ -89,7 +99,7 @@ export async function POST(req) {
     }
 
     const existing = await query(
-      `SELECT id, email, username, first_name, last_name, age, occupation, dialect_group, role, gender, dialects_known,
+      `SELECT id, email, username, first_name, last_name, age, birth_year, occupation, dialect_group, role, gender, dialects_known,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified,
        custodian_dialects, account_type, deactivated
        FROM users WHERE email = $1`,
@@ -101,8 +111,18 @@ export async function POST(req) {
       if (row.deactivated) {
         return Response.json({ error: 'This account has been deactivated' }, { status: 403 });
       }
+      // A member from before the age screen: keep the answer they just gave.
+      if (row.birth_year == null && birth) {
+        await query('UPDATE users SET birth_year = $1, birth_month = $2 WHERE id = $3', [birth.year, birth.month, row.id]);
+        row.birth_year = birth.year;
+      }
       const token = signToken(row.id, row.email);
       return Response.json({ token, user: userResponse(row, googleData.picture) }, { status: 200 });
+    }
+
+    // New accounts need the age screen's answer (13 and over, checked above).
+    if (!birth) {
+      return Response.json({ error: 'Please answer the age question first, then sign in again.' }, { status: 400 });
     }
 
     if (!profileData) {
@@ -115,9 +135,9 @@ export async function POST(req) {
     } = profileData;
     const result = await query(
       `INSERT INTO users (email, username, first_name, last_name, age, occupation, dialect_group, role, gender, dialects_known, password_hash,
-       intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)
-       RETURNING id, email, username, first_name, last_name, age, occupation, dialect_group, role, gender, dialects_known,
+       intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified, birth_year, birth_month)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)
+       RETURNING id, email, username, first_name, last_name, age, birth_year, occupation, dialect_group, role, gender, dialects_known,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified,
        custodian_dialects, account_type`,
       [
@@ -142,6 +162,8 @@ export async function POST(req) {
         bio || null,
         huayKuan || null,
         false,
+        birth.year,
+        birth.month,
       ]
     );
 

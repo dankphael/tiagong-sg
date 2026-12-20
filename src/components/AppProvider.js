@@ -8,6 +8,7 @@ import { XP_REWARDS } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
 import { forgetDevice } from "@/lib/pushClient";
 import { REFERRAL_SESSION_KEY } from "@/lib/referralLabels";
+import { readAgeAnswer } from "@/lib/age";
 
 // Fired when today's streak is kept for the first time (contribution or
 // daily challenge). AppInstall listens for it to offer reminders.
@@ -213,7 +214,8 @@ export function AppProvider({ children }) {
     return fetch("/api/auth/google", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ credential }),
+      // The age-screen answer from this tab (see components/AgeGate.js).
+      body: JSON.stringify({ credential, birth: readAgeAnswer() }),
     })
       .then(res => res.json().then(data => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
@@ -261,7 +263,7 @@ export function AppProvider({ children }) {
       // The ?from= label this tab arrived with (if any), so the new
       // account counts toward that link's daily sign-up total. It is not
       // saved with the account.
-      body: JSON.stringify({ credential: pendingGoogle.credential, profileData, from: readReferralLabel() }),
+      body: JSON.stringify({ credential: pendingGoogle.credential, profileData, from: readReferralLabel(), birth: readAgeAnswer() }),
     })
       .then(res => res.json().then(data => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
