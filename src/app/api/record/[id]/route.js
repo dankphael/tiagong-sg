@@ -4,7 +4,7 @@ import { getEntry } from '@/lib/review';
 import { isSprintId, sprintCard, SPRINT_PREFIX } from '@/lib/sprint';
 import { validateAudioFields, normalizeAudioMimeType } from '@/lib/audioUpload';
 import {
-  heldCount, guestKey, HELD_CAP, CONSENT_VERSION, GUEST_PER_DAY, GUEST_SITE_PER_DAY, GUEST_PER_WORD,
+  heldCount, guestKey, cleanNickname, HELD_CAP, CONSENT_VERSION, GUEST_PER_DAY, GUEST_SITE_PER_DAY, GUEST_PER_WORD,
 } from '@/lib/familyLink';
 
 // POST — "Record 1 word" without signing in (elder-first plan item 3;
@@ -57,7 +57,7 @@ export async function POST(req, { params }) {
         `INSERT INTO contributions (user_id, type, word_id, dialect, payload, status)
          VALUES (NULL, 'pronunciation_audio', $1, $2, $3, 'pending') RETURNING id`,
         [entry.id, entry.dialect, JSON.stringify({
-          source: 'guest', voicePublic: body.voicePublic, consentVersion: CONSENT_VERSION,
+          source: 'guest', voicePublic: body.voicePublic, nickname: cleanNickname(body.nickname), consentVersion: CONSENT_VERSION,
           consentAt: new Date().toISOString(), guestKey: key,
           deleteHash: createHash('sha256').update(deleteToken).digest('hex'),
         })]

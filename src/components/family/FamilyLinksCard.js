@@ -43,7 +43,8 @@ export default function FamilyLinksCard() {
   const [making, setMaking] = useState(false);
   const [dialect, setDialect] = useState(null);
   const [label, setLabel] = useState("");
-  const [credit, setCredit] = useState(false);
+  const [credit, setCredit] = useState("family"); // family | name | place
+  const [place, setPlace] = useState("");
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(null); // { url, dialectName, credit }
   const [confirmDelete, setConfirmDelete] = useState(null);
@@ -68,13 +69,20 @@ export default function FamilyLinksCard() {
     try {
       const res = await fetch("/api/family-links", {
         method: "POST", headers: auth(true),
-        body: JSON.stringify({ dialect, label: label.trim() || null, creditMaker: credit }),
+        body: JSON.stringify({
+          dialect, label: label.trim() || null,
+          creditMaker: credit === "name",
+          place: credit === "place" ? place.trim() || null : null,
+        }),
       });
       const d = await res.json().catch(() => ({}));
       if (!res.ok) { showToast(d.error || "Couldn't make the link", "error"); return; }
       saveToken(d.id, d.token);
-      setReady({ url: `${window.location.origin}${d.path}`, dialectName: dName(d.dialect), credited: d.credit_maker });
-      setMaking(false); setDialect(null); setLabel(""); setCredit(false);
+      setReady({
+        url: `${window.location.origin}${d.path}`, dialectName: dName(d.dialect),
+        credit: d.credit_place ? `Recorded at ${d.credit_place}` : d.credit_maker ? `${[currentUser.firstName, currentUser.lastName].filter(Boolean).join(" ")}'s family` : NEUTRAL,
+      });
+      setMaking(false); setDialect(null); setLabel(""); setCredit("family"); setPlace("");
       setReload(n => n + 1);
     } catch {
       showToast("Network error. Please try again.", "error");
@@ -138,7 +146,7 @@ export default function FamilyLinksCard() {
           </div>
           <p style={{ fontSize: 14, color: "#5E4F3E", margin: "10px 0 0", lineHeight: 1.5 }}>
             It works for 14 days or 40 recordings. Nothing is public until a checker approves it.
-            The credit will say &quot;{ready.credited ? "your name's family" : NEUTRAL}&quot;.
+            The credit will say &quot;{ready.credit}&quot;. The speaker can add their own nickname.
           </p>
         </div>
       )}
@@ -161,12 +169,25 @@ export default function FamilyLinksCard() {
           </label>
           <input id="family-label" value={label} onChange={e => setLabel(e.target.value)} maxLength={40} placeholder="e.g. Ah Ma"
             style={{ width: "100%", minHeight: 44, fontSize: 16, padding: "8px 12px", borderRadius: 10, border: "1.5px solid #CDBFA8", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box" }} />
-          <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 15, lineHeight: 1.5, marginBottom: 14, minHeight: 44, cursor: "pointer" }}>
-            <input type="checkbox" checked={credit} onChange={e => setCredit(e.target.checked)} style={{ width: 22, height: 22, marginTop: 2, flexShrink: 0 }} />
-            <span>Credit them as &quot;{[currentUser.firstName, currentUser.lastName].filter(Boolean).join(" ") || "your name"}&apos;s family&quot; <span style={{ color: "#5E4F3E" }}>(18 and over only; otherwise &quot;{NEUTRAL}&quot;)</span></span>
-          </label>
+          <fieldset style={{ border: "none", padding: 0, margin: "0 0 14px" }}>
+            <legend style={{ fontSize: 15, fontWeight: 600, marginBottom: 6 }}>Credit on the recordings</legend>
+            {[
+              ["family", `"${NEUTRAL}"`],
+              ["name", `"${[currentUser.firstName, currentUser.lastName].filter(Boolean).join(" ") || "Your name"}'s family" (18 and over)`],
+              ["place", `"Recorded at …" a centre or event (18 and over)`],
+            ].map(([v, text]) => (
+              <label key={v} style={{ display: "flex", gap: 10, alignItems: "center", fontSize: 15, lineHeight: 1.45, minHeight: 44, cursor: "pointer" }}>
+                <input type="radio" name="family-credit" value={v} checked={credit === v} onChange={() => setCredit(v)} style={{ width: 22, height: 22, flexShrink: 0 }} />
+                <span>{text}</span>
+              </label>
+            ))}
+            {credit === "place" && (
+              <input aria-label="Place name" value={place} onChange={e => setPlace(e.target.value)} maxLength={60} placeholder="e.g. Bedok Active Ageing Centre"
+                style={{ width: "100%", minHeight: 44, fontSize: 16, padding: "8px 12px", borderRadius: 10, border: "1.5px solid #CDBFA8", marginTop: 6, fontFamily: "inherit", boxSizing: "border-box" }} />
+            )}
+          </fieldset>
           <div style={{ display: "flex", gap: 8 }}>
-            <button type="button" onClick={make} disabled={!dialect || busy} style={{ ...dark, opacity: !dialect || busy ? 0.5 : 1 }}>Make link</button>
+            <button type="button" onClick={make} disabled={!dialect || busy || (credit === "place" && !place.trim())} style={{ ...dark, opacity: !dialect || busy || (credit === "place" && !place.trim()) ? 0.5 : 1 }}>Make link</button>
             <button type="button" onClick={() => setMaking(false)} style={light}>Cancel</button>
           </div>
         </div>

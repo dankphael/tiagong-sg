@@ -252,6 +252,7 @@ CREATE TABLE family_links (
   word_ids TEXT[] NOT NULL,
   max_clips INT NOT NULL DEFAULT 40,
   credit_maker BOOLEAN NOT NULL DEFAULT false,
+  credit_place VARCHAR(60),
   voice_public BOOLEAN,
   consent_version VARCHAR(20),
   consent_at TIMESTAMP,

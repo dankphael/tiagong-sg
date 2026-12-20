@@ -1,7 +1,7 @@
 import { query } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
 import {
-  newToken, hashToken, pickWords, wordCard, LINK_DAYS, MAX_CLIPS, OPEN_LINKS_PER_MAKER, LINKS_PER_DAY,
+  newToken, hashToken, pickWords, wordCard, PLACE_MAX, LINK_DAYS, MAX_CLIPS, OPEN_LINKS_PER_MAKER, LINKS_PER_DAY,
 } from '@/lib/familyLink';
 
 // Family Recording Links (ops/tech/family-link.md).
@@ -25,8 +25,11 @@ export async function POST(req) {
     if (Number.isFinite(age) && age > 0 && age < 13) {
       return Response.json({ error: 'Accounts are for people 13 and over.' }, { status: 403 });
     }
-    // Only an adult maker can be named in the credit.
-    const creditMaker = body.creditMaker === true && age >= 18;
+    // Only an adult maker can be named, or credit a place (centre sessions).
+    const place = age >= 18 && typeof body.place === 'string'
+      ? body.place.replace(/\s+/g, ' ').trim().slice(0, PLACE_MAX) || null
+      : null;
+    const creditMaker = !place && body.creditMaker === true && age >= 18;
 
     const counts = (await query(
       `SELECT
@@ -50,10 +53,10 @@ export async function POST(req) {
 
     const token = newToken();
     const { rows } = await query(
-      `INSERT INTO family_links (token_hash, maker_id, dialect, label, word_ids, max_clips, credit_maker, expires_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, NOW() + ($8 || ' days')::interval)
-       RETURNING id, dialect, label, credit_maker, expires_at, max_clips`,
-      [hashToken(token), decoded.userId, dialect, label, words, Math.min(MAX_CLIPS, words.length), creditMaker, String(LINK_DAYS)]
+      `INSERT INTO family_links (token_hash, maker_id, dialect, label, word_ids, max_clips, credit_maker, credit_place, expires_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW() + ($9 || ' days')::interval)
+       RETURNING id, dialect, label, credit_maker, credit_place, expires_at, max_clips`,
+      [hashToken(token), decoded.userId, dialect, label, words, Math.min(MAX_CLIPS, words.length), creditMaker, place, String(LINK_DAYS)]
     );
     return Response.json({ ...rows[0], token, path: `/r/${token}`, words: words.length }, { status: 201 });
   } catch (err) {
@@ -67,7 +70,7 @@ export async function GET(req) {
   if (error) return Response.json({ error }, { status });
   try {
     const links = (await query(
-      `SELECT id, dialect, label, credit_maker, max_clips, created_at, expires_at, closed_at, voice_public
+      `SELECT id, dialect, label, credit_maker, credit_place, max_clips, created_at, expires_at, closed_at, voice_public
          FROM family_links WHERE maker_id = $1 ORDER BY created_at DESC LIMIT 50`,
       [decoded.userId]
     )).rows;
