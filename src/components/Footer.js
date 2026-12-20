@@ -38,7 +38,7 @@ export function Footer() {
             <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, fontWeight: 600, color: "var(--color-cream)" }}>tiagongSG</div>
           </div>
           <p className="footer-blurb">
-            Singapore&apos;s Chinese dialects, kept alive by the people who still speak them. Learn a word, hear it from a native speaker, record your own.
+            Singapore&apos;s Chinese dialects, kept alive by the people who still speak them. Learn a word, help check it, record your own.
           </p>
         </div>
         <Column title="Explore" links={EXPLORE} />
