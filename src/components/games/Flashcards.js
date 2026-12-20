@@ -8,6 +8,7 @@ import { buildCardsForCategory } from "@/lib/gameDecks";
 import { staticPhraseId } from "@/lib/wordId";
 import { CATEGORY_ICONS } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
+import { UncheckedBadge, isUncheckedCard } from "@/components/ui";
 import HearItButton from "@/components/HearItButton";
 
 export default function Flashcards({ dialect, dialectId, selectedCategory, onSelectCategory, onSwitchMode }) {
@@ -109,6 +110,9 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
             <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
               <ReportButton dialectId={dialectId} card={currentCard} gameMode="flashcards" category={selectedCategory} />
             </div>
+            {isUncheckedCard(currentCard) && (
+              <div style={{ position: "absolute", top: 14, left: 14, zIndex: 2 }}><UncheckedBadge /></div>
+            )}
             <div className={`card-inner ${flipped ? "flipped" : ""}`} style={{ height: "100%", width: "100%" }}>
               <div className="card-face" style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", borderRadius: 20 }}>
                 <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", marginBottom: 14 }}>Tap to reveal meaning</div>
