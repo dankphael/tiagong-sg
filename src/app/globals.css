@@ -641,6 +641,8 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 }
 .home-hero-lede { margin-top: 18px; max-width: 560px; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.6; color: var(--color-on-dark); }
 .home-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
+.home-hero-count { color: #fff; font-weight: 700; white-space: nowrap; }
+.home-hero-note { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--color-on-dark); }
 .btn-on-dark {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 15px;

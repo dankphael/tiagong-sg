@@ -23,13 +23,15 @@ const DIALECT_PICTURES = {
   hakka: { src: hakkaImg, alt: "Illustration: Hakka thunder tea rice with a mortar and pestle, in front of a round earthen house." },
   hainanese: { src: hainaneseImg, alt: "Illustration: Hainanese chicken rice with chilli and dark soy sauce, and a cup of kopi from a coffee pot." },
 };
-import { Flame, ArrowRight, BookOpen, X, Sparkles, Mic, UserPlus, PenLine } from "lucide-react";
+import { Flame, ArrowRight, X, Sparkles, Mic, UserPlus, PenLine } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
 import { relativeTime } from "@/lib/time";
 import DialectSeal from "@/components/DialectSeal";
 import WordOfTheDay from "@/components/WordOfTheDay";
+import { recordedDictionaryWordCount, DICTIONARY_WORD_COUNT } from "@/lib/recordedCount";
+import { formatCount } from "@/lib/wordCount";
 
 const ACTIVITY_ICONS = { contribution: PenLine, pronunciation: Mic, new_member: UserPlus };
 
@@ -271,23 +273,28 @@ function HeroImage() {
 }
 
 function GuestHome({ progress }) {
+  const { overlay } = useApp();
+  const recorded = recordedDictionaryWordCount(overlay);
   return (
     <main>
       <section className="home-hero" aria-labelledby="home-title">
         <HeroImage />
         <div className="home-hero-inner">
           <div className="home-hero-cn" lang="zh">乡音无改 · 方言长存</div>
-          <h1 id="home-title" className="home-hero-title">Hear the dialects your grandparents spoke.</h1>
+          {/* Honest ask (CMO elder-first copy, option A). */}
+          <h1 id="home-title" className="home-hero-title">Our dialects, in real Singaporean voices</h1>
           <p className="home-hero-lede">
-            Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese from a growing dictionary that speakers across Singapore check and record. Add your own voice.
+            Every word here is an AI draft for now. Help us replace them with real voices:{" "}
+            <strong className="home-hero-count">{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)} words recorded.</strong>
           </p>
           <div className="home-hero-ctas">
-            <Link href="/learn" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: 16 }}>
-              Start learning <ArrowRight size={16} aria-hidden />
+            <Link href="/contribute?mode=record" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: 16 }}>
+              <Mic size={16} aria-hidden /> Record a word
             </Link>
-            <Link href="/dictionary" className="btn-on-dark"><BookOpen size={16} aria-hidden /> Search the dictionary</Link>
+            <Link href="/learn" className="btn-on-dark">Start learning <ArrowRight size={16} aria-hidden /></Link>
             <IntroPrompt />
           </div>
+          <p className="home-hero-note">Speak Hokkien, Teochew, Cantonese, Hakka or Hainanese? Five words is enough to help.</p>
         </div>
       </section>
 
