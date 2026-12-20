@@ -2,8 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import dictionary from '../../public/dictionary.json';
 import { query } from '@/lib/db';
 import { getEntry, entryCard, priorityList, GROUP_TAGS } from '@/lib/review';
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { isSprintId, sprintCard, sprintCards, SPRINT_PREFIX } from '@/lib/sprint';
 
 // Family Recording Link: server helpers. Design: ops/tech/family-link.md.
 
@@ -78,20 +77,11 @@ export async function doneWordIds(linkId) {
   return new Set(rows.map(r => r.word_id));
 }
 
-// A CLO list for the 100-word sprint: data-intake/sprint/<dialect>.json
-// (a JSON array of ids). Optional; elder-first plan item 4.
-async function sprintList(dialect) {
-  try {
-    const ids = JSON.parse(await readFile(join(process.cwd(), 'data-intake', 'sprint', `${dialect}.json`), 'utf8'));
-    return Array.isArray(ids) ? ids : [];
-  } catch {
-    return [];
-  }
-}
 
-// The words a new link asks for: the sprint list, then the check-priority
-// list, then family and food words. Words that already have a public
-// recording are left out.
+// The words a new link asks for: the 100-word sprint for this dialect
+// (unconfirmed words first: those most need a speaker), then the
+// check-priority list, then family and food words. Words that already
+// have a public recording are left out.
 export async function pickWords(dialect, max = MAX_CLIPS) {
   const recorded = await query(
     `SELECT DISTINCT word_id FROM word_variants WHERE dialect = $1 AND variant_type = 'pronunciation'`,
@@ -103,7 +93,10 @@ export async function pickWords(dialect, max = MAX_CLIPS) {
   const out = [];
   const seen = new Set();
   const add = w => { if (ok(w) && !seen.has(w.id)) { seen.add(w.id); out.push(w.id); } };
-  for (const id of await sprintList(dialect)) add(getEntry(id));
+  const sprint = sprintCards(dialect).filter(c => !skip.has(c.id));
+  for (const c of [...sprint.filter(c => c.unconfirmed), ...sprint.filter(c => !c.unconfirmed)]) {
+    if (!seen.has(c.id)) { seen.add(c.id); out.push(c.id); }
+  }
   for (const id of await priorityList(dialect)) add(getEntry(id));
   const words = dictionary.words || [];
   for (const tags of GROUP_TAGS) {
@@ -115,8 +108,15 @@ export async function pickWords(dialect, max = MAX_CLIPS) {
   return out.slice(0, max);
 }
 
-export function wordCards(ids) {
-  return ids.map(getEntry).filter(Boolean).map(entryCard);
+// Cards for a link's words: sprint ids ('sprint:<concept>') use that
+// dialect's own characters from the sprint list; others are dictionary ids.
+export function wordCard(id, dialect) {
+  if (isSprintId(id)) return sprintCard(dialect, id.slice(SPRINT_PREFIX.length));
+  const e = getEntry(id);
+  return e ? entryCard(e) : null;
+}
+export function wordCards(ids, dialect) {
+  return ids.map(id => wordCard(id, dialect)).filter(Boolean);
 }
 
 // What the public credit says for a link's approved clips.

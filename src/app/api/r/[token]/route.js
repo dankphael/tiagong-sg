@@ -24,7 +24,7 @@ export async function GET(req, { params }) {
       voicePublic: link.voice_public,
       done: link.clips,
       max: link.max_clips,
-      words: wordCards(remaining).slice(0, link.max_clips - link.clips),
+      words: wordCards(remaining, link.dialect).slice(0, link.max_clips - link.clips),
     }, { headers: HEADERS });
   } catch (err) {
     console.error('Error reading family link:', err);

@@ -229,6 +229,12 @@ export default function FamilyRecordPage() {
           <div style={{ fontSize: 24 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 10 }}>{w.english}</div>
           {w.romanisation && <div style={{ fontSize: 18, color: "#6E5B46", marginTop: 6 }}>{w.romanisation}</div>}
         </div>
+        {w.unconfirmed && (
+          <p style={{ fontSize: 18 * scale, color: "#5E4F3E", textAlign: "center", lineHeight: 1.5, margin: "0 0 14px" }}>
+            <span style={{ ...zh, display: "block" }}>这个写法我们还不确定。请照您平时的说法说。</span>
+            We&apos;re not sure of this one yet. Please say it the way you usually do.
+          </p>
+        )}
         {note === "got" ? (
           <div role="status" style={{ ...bigButton, minHeight: 96, background: "#EAFAF1", color: "#2F6B5A", cursor: "default" }}>
             <span><span style={zh}>收到了</span> Got it</span>

@@ -4,6 +4,7 @@ import { use, useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import CheckWordsCard from "@/components/check/CheckWordsCard";
+import SprintProgress from "@/components/sprint/SprintProgress";
 import Link from "next/link";
 import { Mic, PenLine, Quote, Wrench, ChevronRight } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
@@ -183,6 +184,7 @@ export default function ContributePage({ searchParams }) {
       </Signboard>
 
       <CheckWordsCard />
+      <SprintProgress />
 
       {!currentUser ? (
         <div className="art-panel">
