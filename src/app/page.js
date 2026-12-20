@@ -10,6 +10,7 @@ import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
 import { relativeTime } from "@/lib/time";
 import DialectSeal from "@/components/DialectSeal";
+import WordOfTheDay from "@/components/WordOfTheDay";
 
 const ACTIVITY_ICONS = { contribution: PenLine, pronunciation: Mic, new_member: UserPlus };
 
@@ -174,6 +175,8 @@ function DialectPlatformContent() {
           </div>
         </div>
 
+        <div className="wotd-inline"><WordOfTheDay /></div>
+
         <Link href={`/learn/${dialect.id}?mode=daily-challenge`} style={{ textDecoration: "none" }}>
           <div className="card card-hover" style={{ padding: 28, marginBottom: 20, background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 100%)", border: "1px solid #3D2A18", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
             <div>
@@ -265,6 +268,8 @@ function GuestHome({ progress }) {
           </div>
         </div>
       </section>
+
+      <WordOfTheDay />
 
       <section className="home-section" aria-labelledby="dialects-title">
         <div className="home-section-head">
