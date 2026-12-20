@@ -1,0 +1,149 @@
+# Elder-first copy (drafts)
+
+For the new focus in `ops/status/elder-first-plan.md` (PR #42): get older native speakers recording and checking words. These are drafts only. The owner approves anything public, and nothing here is posted.
+
+Rules used throughout:
+- Plain words, short sentences, large type.
+- No claim that any word is recorded or checked until it is.
+- Never ask anyone to share more than their voice and, if they want, a name or alias.
+- Chinese text is marked **[CLO 中文]** for the CLO to write or check.
+
+The Play listing, the shot list (#77) and the social launch kit (#43) are paused, as the plan says.
+
+---
+
+## 1. Home hero (for the Engineer)
+
+Replaces "…with words recorded by native speakers across Singapore, then add your own voice." (`src/app/page.js:257`).
+
+**N** is the one phrase count the Engineer is settling (3,011, 2,789 or 1,377 today). The **0** must come live from the database: the number of words with at least one approved real recording. Never hard-code it.
+
+### Option A: the honest ask (recommended)
+> **Our dialects, in real Singaporean voices**
+> Every word here is an AI draft for now. Help us replace them with real voices: **0 of N words recorded.**
+> [ 🎙 Record a word ]  [ Start learning ]
+
+Small line under the buttons: *Speak Hokkien, Teochew, Cantonese, Hakka or Hainanese? Five words is enough to help.*
+
+### Option B: the grandparent ask
+> **Your grandparents' words, in their own voices**
+> We've drafted N words with AI. Now we need the people who really speak them. **0 recorded so far.**
+> [ 🎙 Add your voice ]  [ Learn a dialect ]
+
+Small line: *Record with your parents or grandparents. It takes 2 minutes.*
+
+**Buttons**
+- **Record** is the main button (filled, first). Learn is secondary (outline).
+- On phones both buttons sit above the bottom tab bar; the plan lists this fix.
+- Main button labels to choose from: "Record a word" (A), "Add your voice" (B), or "Record 5 words" (goes with the sprint and the QR sheet).
+- Secondary: "Start learning" or "Learn a dialect".
+- Record leads to sign-in today, and to the family link or guest path once the CTO builds them.
+
+**Progress line once recordings exist:** "**12 of N words** recorded by real speakers. Thank you, Founding Contributors." Change "0" to "only 3" style wording at 1–9 only if the owner wants it.
+
+---
+
+## 2. Consent note (for the CTO; 中文 by the CLO)
+
+Show it beside every Record button (short version) and on `/signin` and the first record screen (full version). It must match `/privacy` and the voice consent in #83/#87; if they differ, those win and this changes.
+
+**Short (beside Record, one line):**
+> Your recording helps teach the dialect. You choose the name shown, and you can delete it any time. [How we use it]
+
+**Full (on /signin and the first record screen):**
+> **Before you record**
+> - **What we do with it:** we keep your voice recording so people can hear how the word is really said. A checker listens first. Nothing is shown to anyone until it's approved.
+> - **Your name:** you choose what we show: your name, a nickname, or nothing at all.
+> - **Deleting:** you can delete any of your recordings yourself, any time, from your profile. Or email [project email] and we'll do it for you.
+> - **We never** sell your voice, use it for adverts or share it with other companies.
+> - Under 18? Ask a parent first.
+>
+> [ I understand, start recording ]
+
+- **"We never" line:** the CTO and the privacy page must confirm it is true before it is used; if not, drop it.
+- **"From your profile":** this needs a working delete button. Until one exists, say "email us and we'll delete it within 7 days".
+- **Family link:** when the family link exists, the member who made it reads this note to or with the older speaker. Add a line to the link screen: "Your grandchild made this link. They can delete these recordings for you."
+
+**中文 (short and full): [CLO 中文].** Please write it plainly enough for a reader in their 70s, and keep 录音 / 删除 / 名字 or 化名 in the text.
+
+---
+
+## 3. A4 QR sheet (Community gives it out)
+
+Used at clan associations, Active Ageing Centres and community centres. Print one sided, A4 portrait, black on white with one deep-red accent, so it photocopies well. Chinese first, because most readers will read Chinese first.
+
+**Type sizes:** headline 48 pt or more, body 20 pt or more, nothing under 16 pt. A sans-serif font (e.g. Noto Sans SC). Lots of white space.
+
+```
+┌──────────────────────────────────────────────┐
+│  [CLO 中文] 您的方言，值得被听见              │  ← headline, 48pt+
+│  Your dialect deserves to be heard            │  ← 32pt
+│                                               │
+│  [CLO 中文 for the paragraph below]           │  ← 22pt
+│  tiagongSG is a free website for learning     │
+│  Hokkien, Teochew, Cantonese, Hakka and       │
+│  Hainanese. Right now our words are computer  │
+│  drafts. We need real voices like yours.      │
+│                                               │
+│  ┌─────────────┐   1. Scan with your phone    │
+│  │             │   2. Say 5 words             │
+│  │  [QR CODE]  │   3. Done! About 2 minutes   │
+│  │  4 × 4 cm+  │   [CLO 中文 for the 3 steps] │
+│  └─────────────┘                              │
+│  tiagongsg.com/?from=poster                   │  ← printed URL for typing
+│                                               │
+│  ✓ Free  ✓ No adverts  ✓ Use a nickname       │
+│  ✓ Delete any time  [CLO 中文]                │
+│                                               │
+│  Need help? Ask a grandchild, or:             │
+│  [venue/host name] · [project email]          │  ← blank box to fill in
+└──────────────────────────────────────────────┘
+```
+
+- **QR:** placeholder. Point it at `tiagongsg.com/?from=poster` for now; switch to the family link or "Record 5 words" link once the CTO builds it. Test-scan from 1 m before printing.
+- **Text:** no photos of people, no dialect words on the sheet (each would need its own CLO check).
+- **Under 18:** add "Under 18? Ask a parent first" if the venue has young visitors.
+- Pairs with the earlier "Record our elders" event poster (PR #62); this sheet is the standing one for a notice board.
+
+---
+
+## 4. Founding Contributors (for the CTO)
+
+Shown in place of the empty leaderboards until the first 10 places fill.
+
+**Card:**
+> **Founding Contributors**
+> **10 places open**
+> The first 10 people whose recordings are approved become Founding Contributors. Your name (or nickname) stays here for good.
+> [ 🎙 Record a word ]
+
+**Count:** as places fill, "**7 places open**" over a row of 10 circles, with filled ones showing the chosen name or nickname, or "A contributor" if they chose no name. When full: "**Our first 10 Founding Contributors.** Thank you." The real leaderboard returns underneath.
+
+**Rules to show on a small "How it works" line:**
+> A place goes to anyone with at least one recording approved by a checker. One place per person.
+
+**Owner to confirm:** "stays here for good" is permanent, so the owner must approve it. The fallback is "Your name stays here while the site runs."
+
+---
+
+## 5. Six "one debatable word" posts (Teochew)
+
+**The idea:** show a word, admit our AI draft might be wrong, and ask Teochew speakers to record how their family says it.
+
+- **No romanisation in the posts:** we show the characters and English only, so we never publish a spelling we haven't checked. **[CLO check]** on each word and caption before posting.
+- **Link:** each post links straight to recording that word: `tiagongsg.com/record/{id}?from={platform}`. **CTO:** this per-word record link doesn't exist yet (today's routes are `/contribute` and the dictionary). Until it does, use `tiagongsg.com/dictionary?q={characters}&from={platform}` (needs #71 for `?q=`).
+- **When to post:** once the owner restarts posting. A card in the brand template (big characters, English, "How does your family say it?"), plus the caption.
+- **Platform tag:** in each link, `{platform}` is ig, fb, tiktok or wa.
+
+| # | Word (entry id) | Why it's debatable | Caption |
+|---|---|---|---|
+| 1 | 阿嬤 Grandma (`de7945f4-7f51-4c80-8c0b-9e53557485e8`) | Paternal vs maternal grandma: many families use different words | **What did you call your grandma in Teochew?** Our dictionary has 阿嬤, but lots of families had a different word for Mum's mum. Record how *your* family said it 👇 [link] |
+| 2 | 爸爸 Father (`fbcd4019-863b-4e00-8d8d-109f280dc667`) | Our draft looks like Mandarin; families say many different things | **How did you call your father in Teochew?** Our draft says 爸爸, and we're not sure that's how Teochew families talk. Show us 👇 [link] |
+| 3 | 媽媽 Mother (`67191a41-d980-401c-b030-f022c833ee4b`) | Same as above | **And Mum?** Every Teochew family seems to say it a bit differently. Record yours, in your own voice 👇 [link] |
+| 4 | 今仔日 Today (`8b61636e-6dd6-4ede-9a87-36ea7eacf766`) | The draft's form may be Hokkien, not Teochew | **"Today" in Teochew: help us get it right.** Our AI draft might have mixed it up with Hokkien. Teochew speakers, how do you say it? 👇 [link] |
+| 5 | 計程車 Taxi (`97d93fee-44b0-40cd-91e8-d94661f2a8ae`) | Singapore families may use a loanword (e.g. from English "taxi") rather than this | **How does your family say "taxi" in Teochew?** The textbook word, or something very Singapore? Record it 👇 [link] |
+| 6 | 公車 Bus (`5e31ea92-bcc1-4b32-ac39-34a2d7d11d8b`) | Same: textbook vs Singapore everyday | **Last one: "bus".** Did your ah ma say the textbook word or the Singapore one? Tell us in your own voice 👇 [link] |
+
+**The CLO decides:** whether each "why it's debatable" note is right, and whether to swap any word for a better one (the 100-word sprint list may give stronger picks). Hashtags, if any: #Teochew #潮州话 #SGdialects.
+
+**After each post:** add a line in the comments the next day, e.g. "3 of you recorded it. Thank you! A checker is listening now." Use real numbers only.
