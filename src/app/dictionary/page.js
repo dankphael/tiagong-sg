@@ -18,6 +18,7 @@ import WordDetailModal from "@/components/WordDetailModal";
 import VariantChips from "@/components/VariantChips";
 import HearItButton from "@/components/HearItButton";
 import Link from "next/link";
+import { formatCount } from "@/lib/wordCount";
 import Signboard from "@/components/Signboard";
 import EmptyState from "@/components/EmptyState";
 import { buildKeys, spellingSearch } from "@/lib/spellingSearch";
@@ -520,7 +521,7 @@ export default function DictionaryPage() {
             <span>
               {filteredPhrases.length === 0
                 ? "Not in the dictionary yet"
-                : <><strong style={{ color: "#1B1511" }}>{start + 1}–{end}</strong> of <strong style={{ color: "#1B1511" }}>{filteredPhrases.length}</strong> phrase{filteredPhrases.length !== 1 ? "s" : ""}</>
+                : <><strong style={{ color: "#1B1511" }}>{start + 1}–{end}</strong> of <strong style={{ color: "#1B1511" }}>{formatCount(filteredPhrases.length)}</strong>{filteredPhrases.length === 1 ? " phrase" : " phrases"}</>
               }
               {q && <> for &quot;<em>{q}</em>&quot;</>}
             </span>

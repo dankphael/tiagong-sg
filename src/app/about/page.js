@@ -7,7 +7,8 @@ import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 import { CountUp } from "@/components/ui";
 import { useApp } from "@/components/AppProvider";
-import { dialects, huayKuan, lessons } from "@/data/staticData";
+import { dialects, huayKuan } from "@/data/staticData";
+import { dictionaryWordCount } from "@/lib/wordCount";
 
 export default function AboutPage() {
   const router = useRouter();
@@ -61,10 +62,10 @@ export default function AboutPage() {
       {/* 2. LIVE IMPACT STATS */}
       <div id="about-stats" className="about-stats-grid" style={{ marginBottom: 64 }}>
         {(() => {
-          const lessonEntries = Object.values(lessons).reduce((sum, dialectData) => sum + Object.values(dialectData).reduce((s, arr) => s + arr.length, 0), 0);
           return [
             { label: "Learners", value: learnerCount },
-            { label: "Phrases", value: lessonEntries + apiWords.length },
+            // Same count as /community and /dictionary (see lib/wordCount).
+            { label: "Dictionary words", value: dictionaryWordCount(apiWords) },
             { label: "Dialects", value: dialects.length },
             { label: "Associations", value: huayKuan.length },
           ];

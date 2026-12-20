@@ -8,6 +8,7 @@ import DialectSeal from "@/components/DialectSeal";
 import { relativeTime } from "@/lib/time";
 import { Sparkles, Mic, UserPlus, PenLine, Users, ArrowRight, Hammer } from "lucide-react";
 import EmptyState from "@/components/EmptyState";
+import { dictionaryWordCount, formatCount } from "@/lib/wordCount";
 
 const KIND_ICONS = {
   contribution: PenLine,
@@ -41,6 +42,7 @@ export default function HappeningPage() {
   }, []);
 
   const coverage = useMemo(() => dialects.map(d => {
+    // Same words /about and /dictionary count (see lib/wordCount).
     const words = apiWords.filter(w => w.dialect === d.id);
     const withAudio = words.filter(w => hasRecording(overlay, w.id)).length;
     return { ...d, total: words.length, withAudio, pct: words.length > 0 ? Math.round((withAudio / words.length) * 100) : 0 };
@@ -148,12 +150,17 @@ export default function HappeningPage() {
           <h2 id="coverage-title" className="community-section-title">
             <Mic size={15} color="#2F6B5A" aria-hidden /> Real audio coverage
           </h2>
+          {apiWords.length > 0 && (
+            <p style={{ fontSize: 14, color: 'var(--color-text-muted)', margin: '-4px 0 12px' }}>
+              {formatCount(coverage.reduce((n, d) => n + d.withAudio, 0))} of {formatCount(dictionaryWordCount(apiWords))} dictionary words have a real recording.
+            </p>
+          )}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {coverage.map(d => (
               <div key={d.id}>
                 <div style={{ fontSize: 13, display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                   <span style={{ fontWeight: 600, color: 'var(--color-text)' }}><DialectSeal dialect={d} size={20} /> {d.name}</span>
-                  <span style={{ color: 'var(--color-text-muted)' }}>{d.pct}% · {d.withAudio}/{d.total}</span>
+                  <span style={{ color: 'var(--color-text-muted)' }}>{d.pct}% · {formatCount(d.withAudio)}/{formatCount(d.total)}</span>
                 </div>
                 <div role="progressbar" aria-label={`${d.name} words with a recording`} aria-valuenow={d.pct} aria-valuemin={0} aria-valuemax={100}
                   style={{ height: 6, borderRadius: 3, background: 'var(--color-border)', overflow: 'hidden' }}>
