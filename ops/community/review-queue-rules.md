@@ -108,16 +108,22 @@ Same rules, plus:
 - The same "I am 18 or older" step as the family link; under 18 saves
   nothing.
 - Guests have no account, so they **can't delete** their clip. They get a
-  short **delete code** on the thank-you screen and send it to [project
-  email]; we delete within 3 days. (Agreed.)
+  short **delete code** on the thank-you screen (send it to [project email];
+  we delete within 3 days) and a "Delete it" button on that phone. (Agreed.)
 - Credit "A tiagongSG visitor", or the speaker alias if the alias option is
   built.
 - Stricter: approve only clear, single-word clips; reject anything doubtful.
 
-## Agreed with the CTO (2026-12-21, via the GM)
+## Agreed with the CTO (2026-12-21; build in #110, guests on `cto/record-word`)
 
-- Optional speaker nickname, and a "Recorded at {place}" option for centre
-  sessions.
-- Reviewers see the consent time (and so can spot a forwarded link).
-- "No, checking only" clips never go public.
-- Guests get a delete code on the thank-you screen.
+- Credit: "A tiagongSG family" by default; adult makers may opt in to
+  "{name}'s family"; "Recorded at {place}" for centre sessions; optional
+  speaker nickname (max 30 characters, off by default), reviewed with the clip.
+- Reviewers see the consent time, the 18+ answer and the link's clip count,
+  so a forwarded link (many voices) stands out.
+- "No, checking only" clips are stored as `review_only`: only that dialect's
+  custodians hear them, never public.
+- Guests get a delete code once on the thank-you screen, plus a "Delete it"
+  button on that phone.
+- Takedowns within 3 days, including from a speaker's family. Makers delete
+  any clip from Profile at once; admins can delete anything.
