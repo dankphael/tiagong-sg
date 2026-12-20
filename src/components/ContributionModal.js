@@ -1,5 +1,6 @@
 'use client';
 
+import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/components/AppProvider";
@@ -173,7 +174,12 @@ export default function ContributionModal({ word, type, onClose }) {
         )}
 
         {type === "pronunciation_audio" && (
-          <AudioRecorder onAudioReady={setAudioClip} onClear={() => setAudioClip(null)} />
+          <>
+            <AudioRecorder onAudioReady={setAudioClip} onClear={() => setAudioClip(null)} />
+            <p style={{ fontSize: 14, color: "var(--color-text-muted)", margin: "10px 0 0" }}>
+              Say it the way your family does. <Link href="/how-we-write" target="_blank">How we write dialects</Link>
+            </p>
+          </>
         )}
 
         {type === "error_flag" && (

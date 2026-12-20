@@ -1,5 +1,6 @@
 'use client';
 
+import Link from "next/link";
 import { useState, useMemo, useEffect } from "react";
 import { ArrowLeft, SkipForward, Send } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
@@ -111,6 +112,9 @@ export default function RecordMode({ onExit }) {
         </div>
       )}
 
+      <p className="flow-hint">
+        Not sure how it&apos;s spelled? That&apos;s fine: your voice matters most. <Link href="/how-we-write">How we write dialects</Link>
+      </p>
       <p className="flow-xp">
         Each recording earns <strong>+{XP.now} XP</strong> now and <strong>+{XP.confirmed}</strong> when someone upvotes it. Your first contribution each day keeps your streak going.
       </p>

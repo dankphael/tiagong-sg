@@ -12,6 +12,7 @@ export default function sitemap() {
     { path: "/community/leaderboard", priority: 0.5 },
     { path: "/associations", priority: 0.7 },
     { path: "/about", priority: 0.6 },
+    { path: "/how-we-write", priority: 0.5 },
     { path: "/contribute", priority: 0.6 },
     { path: "/welcome", priority: 0.5 },
   ];
