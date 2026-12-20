@@ -18,7 +18,7 @@ export async function GET(req) {
     if (!isAdmin && !mine.length) return Response.json({ error: 'Not a Language Custodian' }, { status: 403 });
 
     const { rows } = await query(
-      `SELECT c.id, c.word_id, c.dialect, c.created_at, c.payload,
+      `SELECT c.id, c.word_id, c.dialect, c.created_at, c.payload, c.family_link_id, fl.maker_id,
               (c.payload->>'audioClipId')::int AS clip_id,
               ac.duration_ms,
               fl.consent_at AS link_consent_at, fl.voice_public AS link_voice_public,
@@ -38,6 +38,32 @@ export async function GET(req) {
         WHERE status = 'pending' AND (family_link_id IS NOT NULL OR payload->>'source' = 'guest')`
     )).rows[0].n;
 
+    // Up to 3 approved clips from the same maker's OTHER links, so the
+    // reviewer can hear whether a "new" family voice is the maker again.
+    const makers = [...new Set(rows.map(r => r.maker_id).filter(Boolean))];
+    const earlier = {};
+    if (makers.length) {
+      const prev = await query(
+        `SELECT fl.maker_id, c.family_link_id, (c.payload->>'audioClipId')::int AS clip_id
+           FROM contributions c JOIN family_links fl ON fl.id = c.family_link_id
+          WHERE fl.maker_id = ANY($1::int[]) AND c.status IN ('accepted', 'published', 'review_only')
+          ORDER BY c.reviewed_at DESC NULLS LAST`,
+        [makers]
+      );
+      for (const p of prev.rows) (earlier[p.maker_id] ||= []).push(p);
+    }
+    const otherLinkClips = r => {
+      const seen = new Set();
+      const out = [];
+      for (const p of earlier[r.maker_id] || []) {
+        if (p.family_link_id === r.family_link_id || seen.has(p.family_link_id) || !p.clip_id) continue;
+        seen.add(p.family_link_id); // one per link: one per voice
+        out.push(p.clip_id);
+        if (out.length === 3) break;
+      }
+      return out;
+    };
+
     const items = rows.map(r => {
       const guest = r.payload?.source === 'guest';
       const card = wordCard(r.word_id, r.dialect);
@@ -53,6 +79,7 @@ export async function GET(req) {
         voicePublic: guest ? r.payload?.voicePublic === true : r.link_voice_public === true,
         nickname: r.payload?.nickname || null,
         linkClips: guest ? null : r.link_clips,
+        otherVoices: guest ? [] : otherLinkClips(r),
         word: card ? { characters: card.characters, english: card.english, romanisation: card.romanisation, unconfirmed: !!card.unconfirmed } : { characters: r.word_id, english: '', romanisation: '' },
       };
     });

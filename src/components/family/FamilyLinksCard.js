@@ -49,6 +49,7 @@ export default function FamilyLinksCard() {
   const [ready, setReady] = useState(null); // { url, dialectName, credit }
   const [confirmDelete, setConfirmDelete] = useState(null);
   const [reload, setReload] = useState(0);
+  const [quest, setQuest] = useState(null);
   const audioRef = useRef(null);
 
   useEffect(() => {
@@ -58,6 +59,10 @@ export default function FamilyLinksCard() {
       .then(r => (r.ok ? r.json() : []))
       .then(d => { if (live) setLinks(Array.isArray(d) ? d : []); })
       .catch(() => { if (live) setLinks([]); });
+    fetch("/api/family-links/quest", { headers: auth() })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { if (live) setQuest(d); })
+      .catch(() => {});
     return () => { live = false; };
   }, [currentUser, reload]);
 
@@ -132,6 +137,24 @@ export default function FamilyLinksCard() {
       <p style={{ fontSize: 15, color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.55 }}>
         Help an older family member record words in their dialect. Make a link and send it to them on WhatsApp.
       </p>
+
+      {quest && (
+        <div style={{ background: quest.done ? "#EAFAF1" : "#FEF9E7", border: `1px solid ${quest.done ? "#2F6B5A40" : "#B7791F40"}`, borderRadius: 12, padding: "12px 14px", marginBottom: 14 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, fontSize: 15, color: "#1B1511" }}>
+            <strong>Quest: 3 family voices</strong>
+            <span>{quest.done ? `Done · +${quest.xp} XP` : `${Math.min(quest.voices, quest.goal)} of ${quest.goal} · +${quest.xp} XP`}</span>
+          </div>
+          <div role="progressbar" aria-valuemin={0} aria-valuemax={quest.goal} aria-valuenow={Math.min(quest.voices, quest.goal)} aria-label="Family voices"
+            style={{ height: 10, borderRadius: 999, background: "#EBE1CF", overflow: "hidden", margin: "8px 0 6px" }}>
+            <div style={{ width: `${(Math.min(quest.voices, quest.goal) / quest.goal) * 100}%`, height: "100%", background: quest.done ? "#2F6B5A" : "#B7791F" }} />
+          </div>
+          <div style={{ fontSize: 14, color: "#5E4F3E", lineHeight: 1.5 }}>
+            {quest.done
+              ? "Thank you for bringing your family's voices to tiagongSG."
+              : "A voice counts once one of their recordings is approved. Make a separate link for each person."}
+          </div>
+        </div>
+      )}
 
       {ready && (
         <div style={{ background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: 12, padding: 14, marginBottom: 14 }}>

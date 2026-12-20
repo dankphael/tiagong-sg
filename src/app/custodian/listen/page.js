@@ -106,6 +106,23 @@ export default function ListenPage() {
     a.play().catch(() => {});
   }, []);
 
+  // Play an earlier approved clip from another of the maker's links, then
+  // put the current clip back so Play again still plays it.
+  const playOther = useCallback(async (clipId) => {
+    const a = audioRef.current;
+    if (!a) return;
+    try {
+      const r = await fetch(`/api/audio/${clipId}`, { headers: auth() });
+      if (!r.ok) throw new Error();
+      const url = URL.createObjectURL(await r.blob());
+      a.src = url;
+      a.onended = () => { a.onended = null; URL.revokeObjectURL(url); if (currentUrl) a.src = currentUrl; };
+      a.play().catch(() => {});
+    } catch {
+      showToast("Couldn't play that one.", "error");
+    }
+  }, [currentUrl, showToast]);
+
   const decide = useCallback((kind) => {
     if (!current) return;
     if (pendingRef.current) flush();
@@ -118,6 +135,7 @@ export default function ListenPage() {
     setDropNick(false);
     // Start the next clip inside this tap, so the browser allows it.
     const a = audioRef.current;
+    if (a) a.onended = null;
     if (a && next && urls[next.clipId]) {
       a.src = urls[next.clipId];
       a.play().catch(() => {});
@@ -133,6 +151,7 @@ export default function ListenPage() {
     setQueue(q => [p.item, ...q]);
     setDropNick(p.body.dropNickname === true);
     const a = audioRef.current;
+    if (a) a.onended = null;
     if (a && urls[p.item.clipId]) { a.src = urls[p.item.clipId]; a.play().catch(() => {}); }
   }, [urls]);
 
@@ -204,6 +223,22 @@ export default function ListenPage() {
             <li>Said 18 or older · agreed {current.consentAt ? new Date(current.consentAt).toLocaleString("en-SG", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "(no consent time: reject)"}</li>
             <li>{current.voicePublic ? "Learners may hear it" : "Checking only (they said No)"}</li>
           </ul>
+
+          {current.otherVoices?.length > 0 && (
+            <div style={{ margin: "0 0 14px" }}>
+              <div style={{ fontSize: 15, color: "#5E4F3E", marginBottom: 6 }}>
+                Approved voices from this maker&apos;s other links. Is this the same person?
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {current.otherVoices.map((clipId, i) => (
+                  <button key={clipId} type="button" onClick={() => playOther(clipId)}
+                    style={{ minHeight: 44, padding: "0 14px", borderRadius: 10, border: "1.5px solid #CDBFA8", background: "white", fontSize: 16, cursor: "pointer", fontFamily: "inherit" }}>
+                    ▶ Other voice {i + 1}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {current.nickname && (
             <label style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 16, minHeight: 44, marginBottom: 12, padding: "6px 10px", borderRadius: 10, background: dropNick ? "#FDEDEC" : "#FEF9E7", cursor: "pointer" }}>
