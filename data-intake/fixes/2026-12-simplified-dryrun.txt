@@ -1,0 +1,308 @@
+cantonese  一月       1月         -> 一月        was 1月
+cantonese  下晝       下午         -> 下昼        was 下午
+cantonese  二月       2月         -> 二月        was 2月
+cantonese  人工       —          -> 人工        added
+cantonese  今日       今天         -> 今日        was 今天
+cantonese  仔        儿子         -> 仔         was 儿子
+cantonese  信用卡      —          -> 信用卡       added
+cantonese  做嘢       工作         -> 做嘢        was 工作
+cantonese  傾偈       说话         -> 倾偈        was 说话
+cantonese  儲錢       —          -> 储钱        added
+cantonese  免費       —          -> 免费        added
+cantonese  凍飲       冷饮         -> 冻饮        was 冷饮
+cantonese  出糧       —          -> 出粮        added
+cantonese  去去       走走         -> 去去        was 走走
+cantonese  唔使客氣     不用客气       -> 唔使客气      was 不用客气
+cantonese  唔塞車      没有堵车       -> 唔塞车       was 没有堵车
+cantonese  唔滿足      不满足        -> 唔满足       was 不满足
+cantonese  喊        哭          -> 喊         was 哭
+cantonese  埋單       —          -> 埋单        added
+cantonese  堂食       —          -> 堂食        added
+cantonese  塞車       堵车         -> 塞车        was 堵车
+cantonese  士多       —          -> 士多        added
+cantonese  夜晚       晚上         -> 夜晚        was 晚上
+cantonese  好耐冇見     好久不见       -> 好耐冇见      was 好久不见
+cantonese  好食       好吃         -> 好食        was 好吃
+cantonese  嬲        生气         -> 嬲         was 生气
+cantonese  家姐       姐姐         -> 家姐        was 姐姐
+cantonese  尋日       昨天         -> 寻日        was 昨天
+cantonese  對唔住      对不起        -> 对唔住       was 对不起
+cantonese  巴仙       —          -> 巴仙        added
+cantonese  巴刹       —          -> 巴刹        added
+cantonese  巴士       公交车        -> 巴士        was 公交车
+cantonese  平        —          -> 平         added
+cantonese  幾多錢      —          -> 几多钱       added
+cantonese  慳        —          -> 悭         added
+cantonese  打包       —          -> 打包        added
+cantonese  找錢       —          -> 找钱        added
+cantonese  折扣       —          -> 折扣        added
+cantonese  抵        —          -> 抵         added
+cantonese  排隊       —          -> 排队        added
+cantonese  掛住       想念         -> 挂住        was 想念
+cantonese  換衫       换衣服        -> 换衫        was 换衣服
+cantonese  揸車       开车         -> 揸车        was 开车
+cantonese  揾工作      找工作        -> 揾工作       was 找工作
+cantonese  搬屋       搬家         -> 搬屋        was 搬家
+cantonese  撳錢       —          -> 揿钱        added
+cantonese  收據       —          -> 收据        added
+cantonese  散紙       —          -> 散纸        added
+cantonese  服務費      —          -> 服务费       added
+cantonese  朝早       早上         -> 朝早        was 早上
+cantonese  死囗囗      无聊         -> 死囗囗       was 无聊
+cantonese  沖涼       洗澡         -> 冲凉        was 洗澡
+cantonese  減價       —          -> 减价        added
+cantonese  炒貴刁      炒粿条        -> 炒贵刁       was 炒粿条
+cantonese  熟食中心     小吃中心       -> 熟食中心      was 小吃中心
+cantonese  現金       —          -> 现金        added
+cantonese  的士       出租车        -> 的士        was 出租车
+cantonese  睇書       看书         -> 睇书        was 看书
+cantonese  睇電視      看电视        -> 睇电视       was 看电视
+cantonese  睏覺       睡觉         -> 睏觉        was 睡觉
+cantonese  瞓身       睡觉         -> 瞓身        was 睡觉
+cantonese  禮拜       星期         -> 礼拜        was 星期
+cantonese  禮拜一      星期一        -> 礼拜一       was 星期一
+cantonese  禮拜二      星期二        -> 礼拜二       was 星期二
+cantonese  紅包       —          -> 红包        added
+cantonese  細佬       弟弟         -> 细佬        was 弟弟
+cantonese  細妹       妹妹         -> 细妹        was 妹妹
+cantonese  而家       现在         -> 而家        was 现在
+cantonese  聽日       明天         -> 听日        was 明天
+cantonese  膠袋       —          -> 胶袋        added
+cantonese  落車       下车         -> 落车        was 下车
+cantonese  蚊        —          -> 蚊         added
+cantonese  蚵仔煎      蚝仔煎        -> 蚵仔煎       was 蚝仔煎
+cantonese  行        走          -> 行         was 走
+cantonese  街市       —          -> 街市        added
+cantonese  講價       —          -> 讲价        added
+cantonese  貴        —          -> 贵         added
+cantonese  買嘢       购物         -> 买嘢        was 购物
+cantonese  買飛       买票         -> 买飞        was 买票
+cantonese  買餸       —          -> 买𩠌        added
+cantonese  貼士       —          -> 贴士        added
+cantonese  賣        —          -> 卖         added
+cantonese  起身       起床         -> 起身        was 起床
+cantonese  超市       —          -> 超市        added
+cantonese  返回       回来         -> 返回        was 回来
+cantonese  返工       上班         -> 返工        was 上班
+cantonese  銀包       —          -> 银包        added
+cantonese  銀行       —          -> 银行        added
+cantonese  錢        —          -> 钱         added
+cantonese  鍾意       喜欢         -> 钟意        was 喜欢
+cantonese  阿公       外公         -> 阿公        was 外公
+cantonese  阿婆       外婆         -> 阿婆        was 外婆
+cantonese  阿嫲       奶奶         -> 阿嫲        was 奶奶
+cantonese  阿爺       爷爷         -> 阿爷        was 爷爷
+cantonese  靚        漂亮         -> 靓         was 漂亮
+cantonese  靚仔       帅哥         -> 靓仔        was 帅哥
+cantonese  靚女       漂亮女孩       -> 靓女        was 漂亮女孩
+cantonese  食午飯      吃午饭        -> 食午饭       was 吃午饭
+cantonese  食咗飯未     吃了饭吗       -> 食咗饭未      was 吃了饭吗 (Mandarin meaning kept as 你吃饱了吗)
+cantonese  食嘢       吃饭         -> 食嘢        was 吃饭
+cantonese  食早餐      吃早饭        -> 食早餐       was 吃早饭
+cantonese  食晚飯      吃晚饭        -> 食晚饭       was 吃晚饭
+cantonese  飢        饿          -> 饥         was 饿
+cantonese  餸        —          -> 𩠌         added
+cantonese  驚        害怕         -> 惊         was 害怕
+cantonese  驚嚇       害怕         -> 惊吓        was 害怕
+cantonese  驚驚       有点害怕       -> 惊惊        was 有点害怕
+hainanese  下晡       下午         -> 下晡        was 下午
+hainanese  公車       公交车        -> 公车        was 公交车
+hainanese  屋企       家          -> 屋企        was 家
+hainanese  日        天          -> 日         was 天
+hainanese  早起       早上         -> 早起        was 早上
+hainanese  暗時       晚上         -> 暗时        was 晚上
+hainanese  睏        睡觉         -> 睏         was 睡觉
+hainanese  行        走          -> 行         was 走
+hainanese  食        吃          -> 食         was 吃
+hainanese  食飽未      吃饱了吗       -> 食饱未       was 吃饱了吗 (Mandarin meaning kept as 你吃饱了吗)
+hakka      下晡       下午         -> 下晡        was 下午
+hakka      今日       今天         -> 今日        was 今天
+hakka      免客氣      不用客气       -> 免客气       was 不用客气
+hakka      公車       公交车        -> 公车        was 公交车
+hakka      天光       天亮         -> 天光        was 天亮
+hakka      屋企       家          -> 屋企        was 家
+hakka      日頭       白天         -> 日头        was 白天
+hakka      早起       早上         -> 早起        was 早上
+hakka      明日       明天         -> 明日        was 明天
+hakka      昨日       昨天         -> 昨日        was 昨天
+hakka      暗時       晚上         -> 暗时        was 晚上
+hakka      暗暝       黑夜         -> 暗暝        was 黑夜
+hakka      睏        睡觉         -> 睏         was 睡觉
+hakka      行        走          -> 行         was 走
+hakka      食        吃          -> 食         was 吃
+hakka      食飽未      吃饱了吗       -> 食饱未       was 吃饱了吗 (Mandarin meaning kept as 你吃饱了吗)
+hokkien    下底       下面         -> 下底        was 下面
+hokkien    你叫啥名     你叫什么名字     -> 你叫啥名      was 你叫什么名字
+hokkien    佮意       满意         -> 佮意        was 满意
+hokkien    來        —          -> 来         added
+hokkien    倒爿       左边         -> 倒爿        was 左边
+hokkien    偌濟       多少         -> 偌济        was 多少
+hokkien    免客氣      不用客气       -> 免客气       was 不用客气
+hokkien    共        给          -> 共         was 给
+hokkien    包        —          -> 包         added
+hokkien    去        —          -> 去         added
+hokkien    去去       走走         -> 去去        was 走走
+hokkien    吃中飯      吃午饭        -> 吃中饭       was 吃午饭
+hokkien    吃早餐      吃早饭        -> 吃早餐       was 吃早饭
+hokkien    咖哩       咖喱         -> 咖哩        was 咖喱
+hokkien    啉        —          -> 啉         added
+hokkien    囝        儿子         -> 囝         was 儿子
+hokkien    囡        女儿         -> 囡         was 女儿
+hokkien    囥        —          -> 囥         added
+hokkien    坐        —          -> 坐         added
+hokkien    坐位       座位         -> 坐位        was 座位
+hokkien    塞車       堵车         -> 塞车        was 堵车
+hokkien    外嬤       外婆         -> 外嬷        was 外婆
+hokkien    好食       好吃         -> 好食        was 好吃
+hokkien    學        —          -> 学         added
+hokkien    小妹       妹妹         -> 小妹        was 妹妹
+hokkien    小弟       弟弟         -> 小弟        was 弟弟
+hokkien    徛        —          -> 徛         added
+hokkien    恁好       你们好        -> 恁好        was 你们好
+hokkien    惜        舍不得        -> 惜         was 舍不得
+hokkien    想        —          -> 想         added
+hokkien    愛        —          -> 爱         added
+hokkien    拍        —          -> 拍         added
+hokkien    招        —          -> 招         added
+hokkien    拭        —          -> 拭         added
+hokkien    拾        —          -> 拾         added
+hokkien    掃塵       扫地         -> 扫尘        was 扫地
+hokkien    掠無球      —          -> 掠无球       added
+hokkien    提        —          -> 提         added
+hokkien    換        —          -> 换         added
+hokkien    搜        找          -> 搜         was 找
+hokkien    教        —          -> 教         added
+hokkien    敬重       尊重         -> 敬重        was 尊重
+hokkien    晡時好      下午好        -> 晡时好       was 下午好
+hokkien    樂        快乐         -> 乐         was 快乐
+hokkien    欲        —          -> 欲         added
+hokkien    正爿       右边         -> 正爿        was 右边
+hokkien    洗        —          -> 洗         added
+hokkien    洗身軀      洗澡         -> 洗身躯       was 洗澡
+hokkien    浦        老          -> 浦         was 老
+hokkien    炒        —          -> 炒         added
+hokkien    無塞車      没有堵车       -> 无塞车       was 没有堵车
+hokkien    甜酸       酸甜         -> 甜酸        was 酸甜
+hokkien    當中       中间         -> 当中        was 中间
+hokkien    疼        —          -> 疼         added
+hokkien    目        眼          -> 目         was 眼 (Mandarin meaning kept as 眼睛)
+hokkien    看冊       看书         -> 看册        was 看书
+hokkien    看戲       看电视        -> 看戏        was 看电视
+hokkien    睏床       睡床         -> 睏床        was 睡床
+hokkien    知影       —          -> 知影        added
+hokkien    禮拜一      星期一        -> 礼拜一       was 星期一
+hokkien    禮拜三      星期三        -> 礼拜三       was 星期三
+hokkien    禮拜二      星期二        -> 礼拜二       was 星期二
+hokkien    禮拜五      星期五        -> 礼拜五       was 星期五
+hokkien    禮拜六      星期六        -> 礼拜六       was 星期六
+hokkien    禮拜四      星期四        -> 礼拜四       was 星期四
+hokkien    禮拜日      星期日        -> 礼拜日       was 星期日
+hokkien    穿        —          -> 穿         added
+hokkien    笑        —          -> 笑         added
+hokkien    聽        —          -> 听         added
+hokkien    腹肚       肚子         -> 腹肚        was 肚子
+hokkien    莎娘       小姐         -> 莎娘        was 小姐
+hokkien    著惶       害怕         -> 著惶        was 害怕
+hokkien    蚵仔煎      蚝仔煎        -> 蚵仔煎       was 蚝仔煎
+hokkien    行        —          -> 行         added
+hokkien    街路       街道         -> 街路        was 街道
+hokkien    袂滿足      不满足        -> 袂满足       was 不满足
+hokkien    誠誠       老实         -> 诚诚        was 老实
+hokkien    講        —          -> 讲         added
+hokkien    講感謝      表示感谢       -> 讲感谢       was 表示感谢
+hokkien    買        —          -> 买         added
+hokkien    賣        —          -> 卖         added
+hokkien    走        —          -> 走         added
+hokkien    趁錢       —          -> 趁钱        added
+hokkien    蹛        —          -> 蹛         added
+hokkien    較        比较         -> 较         was 比较
+hokkien    返來       回来         -> 返来        was 回来
+hokkien    遘        —          -> 遘         added
+hokkien    開        —          -> 开         added
+hokkien    閣        再          -> 阁         was 再
+hokkien    關        —          -> 关         added
+hokkien    阿兄       哥哥         -> 阿兄        was 哥哥
+hokkien    阿公       爷爷         -> 阿公        was 爷爷
+hokkien    阿姊       姐姐         -> 阿姊        was 姐姐
+hokkien    阿姑       姑姑         -> 阿姑        was 姑姑
+hokkien    阿嬤       奶奶         -> 阿嬷        was 奶奶
+hokkien    靠        靠近         -> 靠         was 靠近
+hokkien    靠海邊      靠近海边       -> 靠海边       was 靠近海边
+hokkien    頂懸       上面         -> 顶悬        was 上面
+hokkien    頭毛       头发         -> 头毛        was 头发
+hokkien    頸        脖子         -> 颈         was 脖子
+hokkien    食        —          -> 食         added
+hokkien    食飽未      吃饱了吗       -> 食饱未       was 吃饱了吗 (Mandarin meaning kept as 你吃饱了吗)
+hokkien    駛        —          -> 驶         added
+hokkien    鬥跤手      —          -> 斗跤手       added
+hokkien    齒        牙          -> 齿         was 牙 (Mandarin meaning kept as 牙齿)
+hokkien    𨑨迌       —          -> 𨑨迌        added
+teochew    下晡       下午         -> 下晡        was 下午
+teochew    今仔日      今天         -> 今仔日       was 今天
+teochew    做工       工作         -> 做工        was 工作
+teochew    免客氣      不用客气       -> 免客气       was 不用客气
+teochew    公車       公交车        -> 公车        was 公交车
+teochew    刀        —          -> 刀         added
+teochew    受氣       生气         -> 受气        was 生气
+teochew    囝        儿子         -> 囝         was 儿子
+teochew    塗下       —          -> 涂下        added
+teochew    天光       天亮         -> 天光        was 天亮
+teochew    好久無見     好久不见       -> 好久无见      was 好久不见
+teochew    小妹       妹妹         -> 小妹        was 妹妹
+teochew    小弟       弟弟         -> 小弟        was 弟弟
+teochew    屋企       家          -> 屋企        was 家
+teochew    悲傷       伤心         -> 悲伤        was 伤心
+teochew    想        想念         -> 想         was 想念
+teochew    扇        —          -> 扇         added
+teochew    日頭       白天         -> 日头        was 白天
+teochew    日頸       黄昏         -> 日颈        was 黄昏
+teochew    早起       早上         -> 早起        was 早上
+teochew    早起       早上         -> 早起        was 早上
+teochew    明仔載      明天         -> 明仔载       was 明天
+teochew    昨日       昨天         -> 昨日        was 昨天
+teochew    暗時       晚上         -> 暗时        was 晚上
+teochew    暗暝       黑夜         -> 暗暝        was 黑夜
+teochew    杯        —          -> 杯         added
+teochew    枕頭       —          -> 枕头        added
+teochew    桌        —          -> 桌         added
+teochew    桶        —          -> 桶         added
+teochew    椅        —          -> 椅         added
+teochew    樓梯       —          -> 楼梯        added
+teochew    樹        —          -> 树         added
+teochew    樽        —          -> 樽         added
+teochew    歡喜       开心         -> 欢喜        was 开心
+teochew    湯匙       —          -> 汤匙        added
+teochew    熟食中心     小吃中心       -> 熟食中心      was 小吃中心
+teochew    燈        —          -> 灯         added
+teochew    目        眼          -> 目         was 眼 (Mandarin meaning kept as 眼睛)
+teochew    眠床       —          -> 眠床        added
+teochew    睏        睡觉         -> 睏         was 睡觉
+teochew    禮拜       星期         -> 礼拜        was 星期
+teochew    窗        —          -> 窗         added
+teochew    箸        —          -> 箸         added
+teochew    腹肚       肚子         -> 腹肚        was 肚子
+teochew    花        —          -> 花         added
+teochew    蚊帳       —          -> 蚊帐        added
+teochew    行        走          -> 行         was 走
+teochew    袋        —          -> 袋         added
+teochew    被        —          -> 被         added
+teochew    計程車      出租车        -> 计程车       was 出租车
+teochew    講話       说话         -> 讲话        was 说话
+teochew    讀冊       读书         -> 读册        was 读书
+teochew    買物       购物         -> 买物        was 购物
+teochew    鎖匙       —          -> 锁匙        added
+teochew    鏡        —          -> 镜         added
+teochew    鐘        —          -> 钟         added
+teochew    門        —          -> 门         added
+teochew    阿兄       哥哥         -> 阿兄        was 哥哥
+teochew    阿公       爷爷         -> 阿公        was 爷爷
+teochew    阿姊       姐姐         -> 阿姊        was 姐姐
+teochew    阿嬤       奶奶         -> 阿嬷        was 奶奶
+teochew    電話       —          -> 电话        added
+teochew    風扇       —          -> 风扇        added
+teochew    食        吃          -> 食         was 吃
+teochew    食飽未      吃饱了吗       -> 食饱未       was 吃饱了吗 (Mandarin meaning kept as 你吃饱了吗)
+teochew    驚        害怕         -> 惊         was 害怕
+teochew    鼎        —          -> 鼎         added
+306 entries: {'missing': 105, 'different_word': 201, 'moved_to_mandarin': 0, 'kept_in_notes': 8}
+dry run: add --write to save
