@@ -222,7 +222,7 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap 
           ) : (
             <button onClick={() => setConfirmDelete(v.id)} title="Delete what you added"
               style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, color: "#A3271F", fontWeight: 600, padding: "2px 4px", minHeight: 32, fontFamily: "inherit", flexShrink: 0 }}>
-              Delete
+              <span lang="zh-Hans">删除</span> Delete
             </button>
           )
         )}
