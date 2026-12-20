@@ -1,15 +1,15 @@
 # Merge plan (rehearsed 21 Dec 2026)
 
 Engineer 2 merged every open PR except #95 (paused work in progress) into a
-local scratch branch, `test/merge-rehearsal` at `c562ee9`, starting from
+local scratch branch, `test/merge-rehearsal` at `88ff324`, starting from
 `main`. Engineer 2 then ran a second, shorter rehearsal of only the
 elder-first group (section 1), at `test/elder-first-min` (`206b28c`). Neither
 branch was pushed. Nothing went to `main`, to any PR branch or to the
 database.
 
 **Result of the full rehearsal:**
-- All 73 PRs merge.
-- 18 merges conflicted. Every conflict was resolved, and every fix is listed
+- All 79 PRs merge.
+- 22 merges conflicted. Every conflict was resolved, and every fix is listed
   below.
 - `npm run lint` shows 0 errors. There are 33 warnings, against 31 on `main`.
   All are hook-dependency and set-state-in-effect warnings.
@@ -43,7 +43,7 @@ sign-in "I agree" step both link to them.
 
 ## Step 0: the owner applies the database migrations
 
-Seven PRs add a migration under `supabase/migrations/`. Apply them in
+Eight PRs add a migration under `supabase/migrations/`. Apply them in
 filename (time) order, **before** merging the PR that carries each one:
 
 | Order | Migration | PR | What it does |
@@ -55,15 +55,16 @@ filename (time) order, **before** merging the PR that carries each one:
 | 5 | `20261220020000_reports_blocks_guidelines.sql` | #75 | New tables `reports` and `blocks`, plus `users.guidelines_accepted_at` |
 | 6 | `20261220030000_entry_reviews.sql` | #83 | New table `entry_reviews`, plus `users.voice_public` and `voice_consent_at` |
 | 7 | `20261220040000_terms_version.sql` | #93 | New `users.terms_version` and `terms_accepted_at` |
+| 8 | `20261221010000_family_links.sql` | #110 | New table `family_links` (with row-level security), plus `contributions.family_link_id`. Runs after 6, which adds the 'review_only' status. |
 
-All seven only add things, apart from #54's swap of one foreign key, which
+All eight only add things, apart from #54's swap of one foreign key, which
 drops the constraint and re-adds it with `ON DELETE SET NULL`. Each one says
 it is safe to run twice. The code on `main` today doesn't read any of the new
-tables or columns, so **applying all seven in one sitting, before any
+tables or columns, so **applying all eight in one sitting, before any
 merge, is safe**. That is the simplest route. The elder-first group needs only
 migrations **5 and 7**. Apply them in that order before #75 and #93. Migration
 7 is written to run after 5. `db/schema.sql` in the merged
-result matches all seven together.
+result matches all eight together.
 
 ## The merge order
 
@@ -95,11 +96,13 @@ order. Migrations 5 and 7 must be applied before #75 and #93.
 ### 2. Documents only (any order, no code)
 
 #30, #33, #40, #42, #43, #45, #46, #47, #48, #50, #51, #53, #55, #56, #58,
-#59, #60, #62, #64, #68, #77, #79, #88, #97, #100, #101, #103, #104. All
-clean. Elder-first refers to these: #97 (CMO elder-first copy), #100 (family
-recording link design), #101 (first 100 words), #103 (community elder-first
+#59, #60, #62, #64, #68, #77, #79, #88, #97, #101, #103, #104. All
+clean. Elder-first refers to these: #97 (CMO elder-first copy), #101 (first 100 words), #103 (community elder-first
 outreach) and #104 (CLO "How we write dialects", plus 中文 for the consent
 note and the QR sheet).
+
+**#100 (family recording link design): close, don't merge.** #110 carries the
+same `ops/tech/family-link.md`, updated with what was built.
 
 ### 3. The rest of the CTO's account and safety PRs
 
@@ -174,6 +177,10 @@ then `git add public/dictionary.json`.
 | #85 | eng/plainer-labels | conflict | `globals.css`: #76's `.learn-mode-hint` and #85's `.learn-first-step` were added on the same line. Keep both. |
 | #89 | eng/unchecked-label | clean | Needs #84 (it reads `checked: false`) |
 | #105 | eng/dictionary-card-a11y | conflict | `dictionary/page.js`, 6 blocks. Imports: `Fragment` and `useId`. More list: keep #85's Comment item, as a plain button, since #105 drops `role="menu"`. Results: keep #78's `Fragment` and "Close matches" heading around #105's card, which is no longer a button itself. Word heading: #105's `card-open` button, with #92's "Often written" line under it. Actions: Comments stay in More (#85), so leave out #105's `WordComments` row. The Engineer rebases whichever of #78, #85 and #105 merges later. |
+| #108 | eng/images-contrast | conflict | `page.js` `HeroImage`: #74 and #108 both fixed the phone `srcSet` and eager loading. Take #108's version (static imports, alt text, blurred preview). |
+| #109 | eng/one-phrase-count | clean | |
+| #111 | eng/draft-badge-explained | clean | |
+| #113 | eng/hero-honest-ask | conflict | `page.js`. Imports: keep #108's picture imports, #73's `WordOfTheDay` and #113's count imports, and drop `BookOpen`, which is no longer used. Hero copy: #113's, with 16px text on the Record button as on `main`. |
 | #95 | eng/local-fonts | **do not merge** | Paused work in progress |
 
 ### 7. Word-check screen and word pages (CTO)
@@ -184,6 +191,7 @@ then `git add public/dictionary.json`.
 | #83 | cto/check-api | conflict | `schema.sql`: keep every new column and table. `api/contributions` imports: keep both (`safety` and `audioUpload`). Migration 6 first. |
 | #87 | cto/check-screen | conflict, **retarget** (base cto/check-api) | `profile/page.js` imports: keep `DeleteAccount` and `CheckWordsCard`. |
 | #94 | cto/check-labels | conflict, **retarget** (base cto/check-screen) | `WordDetailModal.js` imports: keep `romanisation` and `useCheckStatus`. |
+| #110 | cto/family-link | conflict, **retarget** (base cto/check-labels) | Family Recording Link (elder-first 2). Order: #83 → #87 → #94 → #110. Migration 8 first, after migration 6. `ops/tech/family-link.md`: take #110's (if #100 was merged). `admin/page.js`: #75's Reports tab row, with #110's `FamilyHeldNotice` above it. |
 
 ## What elder-first needs now, and what can wait
 
@@ -195,8 +203,10 @@ then `git add public/dictionary.json`.
 3. The dictionary chain #38 → #39 → #41 → #70 → #102 → #52 → #92 → #106. The
    CMO's debatable-word posts and the elder screens show these words, and
    #70 makes the simplified forms correct.
-4. #74 (text contrast to WCAG AA, home picture and slimmer banners on
-   phones) and #105 (dictionary cards with no nested buttons and 48px tap
+4. #113 (the honest-ask home hero, CMO elder-first copy), #108 (alt text and
+   blurred previews for the home pictures), #74 (text contrast to WCAG AA,
+   slimmer banners on phones), #111 (screen readers hear what "AI draft"
+   means) and #105 (dictionary cards with no nested buttons and 48px tap
    targets). Older eyes and screen readers need both.
 
 **Can wait:**
@@ -207,6 +217,9 @@ then `git add public/dictionary.json`.
 - The other dictionary and learn PRs: #71, #73, #76, #78, #81, #82, #85 and
   #90.
 - #80, and the word-check screen #83, #87 and #94, which needs migration 6.
+  #110 (family recording link, elder-first 2) comes straight after #94, with
+  migration 8.
+- #109 (one word count).
 - #46 (nightly backup): it needs about 10 minutes of owner setup, as
   `ops/tech/backups.md` describes. Merging it changes nothing on the site.
 
