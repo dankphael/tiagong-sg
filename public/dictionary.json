@@ -444,59 +444,6 @@
       "notes": null
     },
     {
-      "id": "e632ea09-22b3-428b-85e4-860deefdd51d",
-      "headword": {
-        "traditional": "對不起",
-        "simplified": "对不起",
-        "romanized": "tùi-m̄-khí",
-        "english_pinyin": null
-      },
-      "dialect": "hokkien",
-      "part_of_speech": "expression",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "I'm sorry",
-          "mandarin": "对不起",
-          "examples": [
-            {
-              "text_source_lang": "Tùi-m̄-khí guán!",
-              "text_target_lang": "I'm sorry!",
-              "source_dialect": "hokkien",
-              "context": "apologizing",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "tai-lo",
-          "romanization": "tùi-m̄-khí",
-          "ipa": "[tuē˧˥ m̄ kʰí˧˥]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "greetings",
-        "politeness"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-04-26T07:30:08.133509",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
-    },
-    {
       "id": "2a0a2088-4740-4f19-bab3-f72c1e6cf7d2",
       "headword": {
         "traditional": "你叫啥名",
@@ -1603,8 +1550,11 @@
       "headword": {
         "traditional": "辣",
         "simplified": "辣",
-        "romanized": "joa̍h",
-        "english_pinyin": null
+        "romanized": "lua̍h",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "luah"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "adjective",
@@ -1615,7 +1565,7 @@
           "mandarin": "辣",
           "examples": [
             {
-              "text_source_lang": "Joa̍h kuá buē.",
+              "text_source_lang": "Lua̍h kuá buē.",
               "text_target_lang": "Very spicy.",
               "source_dialect": "hokkien",
               "context": "taste",
@@ -1629,8 +1579,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "joa̍h",
-          "ipa": "[dzo˥˧]",
+          "romanization": "lua̍h",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -1647,8 +1597,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133701",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 辣 is lua̍h (Wiktionary loa̍h); joa̍h is not this word; IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "0c9234c6-4772-4e07-81cc-fc8c16d6e0e3",
@@ -2733,8 +2684,12 @@
       "headword": {
         "traditional": "小妹",
         "simplified": "小妹",
-        "romanized": "sió-bé",
-        "english_pinyin": null
+        "romanized": "sió-bē",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "sio bey",
+          "sio mui"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -2745,7 +2700,7 @@
           "mandarin": "妹妹",
           "examples": [
             {
-              "text_source_lang": "Sió-bé.",
+              "text_source_lang": "Sió-bē.",
               "text_target_lang": "Younger sister.",
               "source_dialect": "hokkien",
               "context": "family",
@@ -2759,8 +2714,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "sió-bé",
-          "ipa": "[siò˧˥ be˧˥]",
+          "romanization": "sió-bē",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -2777,9 +2732,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133851",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-21T01:41:30.511007",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 小妹, was 妹妹"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 小妹, was 妹妹 | 2026-12-21 CLO fix (2026-12-garbled-common.csv): 小妹 is sió-bē in Singapore Hokkien (Wiktionary sg); sió-bé had the wrong tone; IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "bc6b7a37-9c5c-4507-a8e9-94eaf2880f71",
@@ -37984,8 +37939,11 @@
       "headword": {
         "traditional": "黃",
         "simplified": "黃",
-        "romanized": "nng",
-        "english_pinyin": null
+        "romanized": "n̂g",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ng"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "adjective",
@@ -37996,7 +37954,7 @@
           "mandarin": "黄",
           "examples": [
             {
-              "text_source_lang": "Nng khui-a.",
+              "text_source_lang": "N̂g khui-a.",
               "text_target_lang": "Yellow flower.",
               "source_dialect": "hokkien",
               "context": "color",
@@ -38010,8 +37968,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "nng",
-          "ipa": "[nŋ]",
+          "romanization": "n̂g",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -38028,8 +37986,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 黃 is n̂g (Wiktionary sg); the tone mark was missing; IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "f951467d-7c06-4505-a5d9-41bc7c50777c",
@@ -38509,8 +38468,12 @@
       "headword": {
         "traditional": "黑",
         "simplified": "黑",
-        "romanized": "tshuinn",
-        "english_pinyin": null
+        "romanized": "oo",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "oh",
+          "or"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "adjective",
@@ -38521,7 +38484,7 @@
           "mandarin": "黑",
           "examples": [
             {
-              "text_source_lang": "Tshuinn bue̍.",
+              "text_source_lang": "Oo bue̍.",
               "text_target_lang": "Black cloth.",
               "source_dialect": "hokkien",
               "context": "color",
@@ -38535,8 +38498,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "tshuinn",
-          "ipa": "[tshuinn]",
+          "romanization": "oo",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -38553,8 +38516,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 黑 is oo, colloquial (Wiktionary o͘); tshuinn is not this word; IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "eb37bc11-429a-47e5-bae7-e61a37bc6cd9",
@@ -39549,64 +39513,15 @@
       "notes": null
     },
     {
-      "id": "ba48f623-ce70-4e16-a44e-f1b994966a53",
-      "headword": {
-        "traditional": "早上好",
-        "simplified": "早上好",
-        "romanized": "tsa-tsiunn-hoo",
-        "english_pinyin": null
-      },
-      "dialect": "hokkien",
-      "part_of_speech": "interjection",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "Good morning",
-          "mandarin": "早上好",
-          "examples": [
-            {
-              "text_source_lang": "Tsa-tsiunn hoo!",
-              "text_target_lang": "Good morning!",
-              "source_dialect": "hokkien",
-              "context": "greetings",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "tai-lo",
-          "romanization": "tsa-tsiunn-hoo",
-          "ipa": "[tsa tsiunn ho]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "greetings"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
-    },
-    {
       "id": "b9b624fb-5228-461c-a14e-946607a0ddfd",
       "headword": {
         "traditional": "早上好",
         "simplified": "早上好",
-        "romanized": "zou2 soeng5 hou2",
-        "english_pinyin": null
+        "romanized": "zou2 soeng6 hou2",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "jo seung ho"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "interjection",
@@ -39617,7 +39532,7 @@
           "mandarin": "早上好",
           "examples": [
             {
-              "text_source_lang": "Zou2 soeng5 hou2!",
+              "text_source_lang": "Zou2 soeng6 hou2!",
               "text_target_lang": "Good morning!",
               "source_dialect": "cantonese",
               "context": "greetings",
@@ -39631,8 +39546,8 @@
         {
           "type": "colloquial",
           "romanization_system": "jyutping",
-          "romanization": "zou2 soeng5 hou2",
-          "ipa": "[tsɔu˧˥ sœːŋ˩˧ hɔu˧˥]",
+          "romanization": "zou2 soeng6 hou2",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -39649,8 +39564,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 早上好 is zou2 soeng6 hou2 (Wiktionary); soeng5 was the wrong tone; IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "f7e8db93-0f5c-4471-98af-70019dcaa7fc",
@@ -39813,8 +39729,11 @@
       "headword": {
         "traditional": "晚安",
         "simplified": "晚安",
-        "romanized": "buan-uan",
-        "english_pinyin": null
+        "romanized": "buán-an",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "buan an"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "interjection",
@@ -39825,7 +39744,7 @@
           "mandarin": "晚安",
           "examples": [
             {
-              "text_source_lang": "Buan-uan!",
+              "text_source_lang": "Buán-an!",
               "text_target_lang": "Good night!",
               "source_dialect": "hokkien",
               "context": "greetings",
@@ -39839,8 +39758,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "buan-uan",
-          "ipa": "[buan uan]",
+          "romanization": "buán-an",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -39857,8 +39776,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 晚安 is buán-an (Wiktionary boán-an); uan was wrong; IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "67ac4be1-bfe6-4ecd-aea9-8eee4de49542",
@@ -40073,58 +39993,6 @@
       "notes": null
     },
     {
-      "id": "dfe6b4be-f6b3-4d58-8da8-d2205383ba54",
-      "headword": {
-        "traditional": "回頭見",
-        "simplified": "回頭見",
-        "romanized": "hui-thoo-kinn",
-        "english_pinyin": null
-      },
-      "dialect": "hokkien",
-      "part_of_speech": "interjection",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "See you later",
-          "mandarin": "回头见",
-          "examples": [
-            {
-              "text_source_lang": "Hui-thoo kinn!",
-              "text_target_lang": "See you later!",
-              "source_dialect": "hokkien",
-              "context": "greetings",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "tai-lo",
-          "romanization": "hui-thoo-kinn",
-          "ipa": "[hui tʰo kinn]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "greetings"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
-    },
-    {
       "id": "8aa81ab5-b2d1-4f42-9f15-450411cc1a1c",
       "headword": {
         "traditional": "回頭見",
@@ -40334,58 +40202,6 @@
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
       "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
-    },
-    {
-      "id": "b6803d83-30e6-47b3-9c9e-e09de1f8272e",
-      "headword": {
-        "traditional": "你好嗎",
-        "simplified": "你好嗎",
-        "romanized": "li-ho-buē",
-        "english_pinyin": null
-      },
-      "dialect": "hokkien",
-      "part_of_speech": "expression",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "How are you?",
-          "mandarin": "你好吗",
-          "examples": [
-            {
-              "text_source_lang": "Lí-hó-buē?",
-              "text_target_lang": "How are you?",
-              "source_dialect": "hokkien",
-              "context": "greetings",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "tai-lo",
-          "romanization": "li-ho-buē",
-          "ipa": "[li ho buē]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "greetings"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
       "notes": null
     },
     {
@@ -40862,58 +40678,6 @@
       "notes": null
     },
     {
-      "id": "0c6db77b-b4f8-48a0-9884-77482a80129c",
-      "headword": {
-        "traditional": "六",
-        "simplified": "六",
-        "romanized": "lo̍k",
-        "english_pinyin": null
-      },
-      "dialect": "hokkien",
-      "part_of_speech": "numeral",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "Six",
-          "mandarin": "六",
-          "examples": [
-            {
-              "text_source_lang": "Lo̍k e.",
-              "text_target_lang": "Six.",
-              "source_dialect": "hokkien",
-              "context": "numbers",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "tai-lo",
-          "romanization": "lo̍k",
-          "ipa": "[lo̍k]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "numbers"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
-    },
-    {
       "id": "0bed0206-9b3e-4d8f-a4b9-0d8cd0841829",
       "headword": {
         "traditional": "七",
@@ -41067,58 +40831,6 @@
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
       "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
-    },
-    {
-      "id": "b6d61c0c-6c44-4c57-8f9c-bfb7553038dd",
-      "headword": {
-        "traditional": "八",
-        "simplified": "八",
-        "romanized": "pa̍t",
-        "english_pinyin": null
-      },
-      "dialect": "hokkien",
-      "part_of_speech": "numeral",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "Eight",
-          "mandarin": "八",
-          "examples": [
-            {
-              "text_source_lang": "Pa̍t e.",
-              "text_target_lang": "Eight.",
-              "source_dialect": "hokkien",
-              "context": "numbers",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "tai-lo",
-          "romanization": "pa̍t",
-          "ipa": "[pa̍t]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "numbers"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
       "notes": null
     },
     {
@@ -41282,8 +40994,11 @@
       "headword": {
         "traditional": "九",
         "simplified": "九",
-        "romanized": "kí",
-        "english_pinyin": null
+        "romanized": "káu",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "kau"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "numeral",
@@ -41294,7 +41009,7 @@
           "mandarin": "九",
           "examples": [
             {
-              "text_source_lang": "Kí e.",
+              "text_source_lang": "Káu e.",
               "text_target_lang": "Nine.",
               "source_dialect": "hokkien",
               "context": "numbers",
@@ -41308,8 +41023,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "kí",
-          "ipa": "[kí]",
+          "romanization": "káu",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -41326,8 +41041,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 九 is káu (Wiktionary); kí is not this word; IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "fffe5561-408c-46fc-aaee-188690c30607",
@@ -43878,59 +43594,6 @@
       "notes": null
     },
     {
-      "id": "a7d4de88-c250-461e-8cd3-9eedba8bb27a",
-      "headword": {
-        "traditional": "茶",
-        "simplified": "茶",
-        "romanized": "tsuann",
-        "english_pinyin": null
-      },
-      "dialect": "hokkien",
-      "part_of_speech": "noun",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "Tea",
-          "mandarin": "茶",
-          "examples": [
-            {
-              "text_source_lang": "Tsuann tshui.",
-              "text_target_lang": "Tea water.",
-              "source_dialect": "hokkien",
-              "context": "beverage",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "tai-lo",
-          "romanization": "tsuann",
-          "ipa": "[tsuann]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "food",
-        "drink"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
-    },
-    {
       "id": "f1871077-46f2-4f18-b2b7-f0a8ec611d1e",
       "headword": {
         "traditional": "茶",
@@ -44425,8 +44088,11 @@
       "headword": {
         "traditional": "果汁",
         "simplified": "果汁",
-        "romanized": "hue-tsiap",
-        "english_pinyin": null
+        "romanized": "kó-tsiap",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "ko chiap"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -44437,7 +44103,7 @@
           "mandarin": "果汁",
           "examples": [
             {
-              "text_source_lang": "Hue-tsiap tshui.",
+              "text_source_lang": "Kó-tsiap tshui.",
               "text_target_lang": "Juice.",
               "source_dialect": "hokkien",
               "context": "beverage",
@@ -44451,8 +44117,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "hue-tsiap",
-          "ipa": "[hue tsiap]",
+          "romanization": "kó-tsiap",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -44470,8 +44136,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 果汁 is kó-tsiap (Wiktionary kó-chiap); IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "3e9becf4-9ed2-4ab0-9ed2-374e3f4471be",
@@ -44695,8 +44362,12 @@
       "headword": {
         "traditional": "牛奶",
         "simplified": "牛奶",
-        "romanized": "gu-niu",
-        "english_pinyin": null
+        "romanized": "gû-ni",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "gu ni",
+          "gu leng"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -44707,7 +44378,7 @@
           "mandarin": "牛奶",
           "examples": [
             {
-              "text_source_lang": "Gu-niu.",
+              "text_source_lang": "Gû-ni.",
               "text_target_lang": "Milk.",
               "source_dialect": "hokkien",
               "context": "beverage",
@@ -44721,8 +44392,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "gu-niu",
-          "ipa": "[gu niu]",
+          "romanization": "gû-ni",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -44740,8 +44411,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 牛奶 is gû-ni in Singapore Hokkien (Wiktionary sg); IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "5b2f2419-f300-4b14-b3d7-08c17ff6e1b7",
@@ -45600,8 +45272,11 @@
       "headword": {
         "traditional": "女人",
         "simplified": "女人",
-        "romanized": "lja̍-jin",
-        "english_pinyin": null
+        "romanized": "lú-jîn",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lu jin"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -45612,7 +45287,7 @@
           "mandarin": "女人",
           "examples": [
             {
-              "text_source_lang": "Lja̍-jin.",
+              "text_source_lang": "Lú-jîn.",
               "text_target_lang": "Woman.",
               "source_dialect": "hokkien",
               "context": "person",
@@ -45626,8 +45301,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "lja̍-jin",
-          "ipa": "[lʑa̍ ʑin]",
+          "romanization": "lú-jîn",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -45644,8 +45319,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 女人 is lú-jîn (Wiktionary); lja̍ is not a Hokkien syllable; IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "b1a397a6-f730-4b3e-955d-83e2877e37e4",
@@ -45865,8 +45541,11 @@
       "headword": {
         "traditional": "男人",
         "simplified": "男人",
-        "romanized": "lam-jin",
-        "english_pinyin": null
+        "romanized": "lâm-jîn",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lam jin"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -45877,7 +45556,7 @@
           "mandarin": "男人",
           "examples": [
             {
-              "text_source_lang": "Lam-jin.",
+              "text_source_lang": "Lâm-jîn.",
               "text_target_lang": "Man.",
               "source_dialect": "hokkien",
               "context": "person",
@@ -45891,8 +45570,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "lam-jin",
-          "ipa": "[lam ʑin]",
+          "romanization": "lâm-jîn",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -45909,8 +45588,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 男人 is lâm-jîn (Wiktionary); tones were missing; IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "2634da08-579d-4757-8c56-515f6e743332",
@@ -46122,58 +45802,6 @@
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
       "updated_at": "2026-04-30T07:38:09.538608",
-      "notes": null
-    },
-    {
-      "id": "53dc1c32-16f8-48b9-9abd-c2838c935efd",
-      "headword": {
-        "traditional": "小孩",
-        "simplified": "小孩",
-        "romanized": "tsioi-hinn",
-        "english_pinyin": null
-      },
-      "dialect": "hokkien",
-      "part_of_speech": "noun",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "Child",
-          "mandarin": "小孩",
-          "examples": [
-            {
-              "text_source_lang": "Tsioi-hinn.",
-              "text_target_lang": "Child.",
-              "source_dialect": "hokkien",
-              "context": "person",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "tai-lo",
-          "romanization": "tsioi-hinn",
-          "ipa": "[tsioi hinn]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "person"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-12-19T21:33:01.983987",
       "notes": null
     },
     {
@@ -46389,8 +46017,12 @@
       "headword": {
         "traditional": "老人",
         "simplified": "老人",
-        "romanized": "lio-jin",
-        "english_pinyin": null
+        "romanized": "lāu-lâng",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "lao lang",
+          "lau lang"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -46401,7 +46033,7 @@
           "mandarin": "老人",
           "examples": [
             {
-              "text_source_lang": "Lio-jin.",
+              "text_source_lang": "Lāu-lâng.",
               "text_target_lang": "Old person.",
               "source_dialect": "hokkien",
               "context": "person",
@@ -46415,8 +46047,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "lio-jin",
-          "ipa": "[lio ʑin]",
+          "romanization": "lāu-lâng",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -46433,8 +46065,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 老人 is lāu-lâng in Singapore Hokkien (Wiktionary sg); IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "a588835c-4732-4edb-86bd-6a02317dd1b2",
@@ -48317,8 +47950,11 @@
       "headword": {
         "traditional": "香",
         "simplified": "香",
-        "romanized": "tsiunn",
-        "english_pinyin": null
+        "romanized": "phang",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "pang"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "adjective",
@@ -48329,7 +47965,7 @@
           "mandarin": "香",
           "examples": [
             {
-              "text_source_lang": "Tsiunn-tsiok.",
+              "text_source_lang": "Phang-tsiok.",
               "text_target_lang": "Fragrant food.",
               "source_dialect": "hokkien",
               "context": "taste",
@@ -48343,8 +47979,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "tsiunn",
-          "ipa": "[tsiunn]",
+          "romanization": "phang",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -48361,8 +47997,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 'Fragrant' is phang (香, Wiktionary colloquial reading); tsiunn is not this word; IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "77ea5c85-a321-4c87-a69c-41669aad1a3e",
@@ -48945,8 +48582,12 @@
       "headword": {
         "traditional": "貓",
         "simplified": "貓",
-        "romanized": "bua",
-        "english_pinyin": null
+        "romanized": "niau",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "niao",
+          "ngiao"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -48957,7 +48598,7 @@
           "mandarin": "猫",
           "examples": [
             {
-              "text_source_lang": "Bua tsuann.",
+              "text_source_lang": "Niau tsuann.",
               "text_target_lang": "Cat sound.",
               "source_dialect": "hokkien",
               "context": "animal",
@@ -48971,8 +48612,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "bua",
-          "ipa": "[bua]",
+          "romanization": "niau",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -48989,8 +48630,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 貓 is niau in Singapore Hokkien (Wiktionary sg); IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "a81f3d7f-32c5-476b-986f-dd974fb8ec41",
@@ -49210,8 +48852,12 @@
       "headword": {
         "traditional": "鳥",
         "simplified": "鳥",
-        "romanized": "tsioo",
-        "english_pinyin": null
+        "romanized": "tsiáu",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chiao",
+          "jiao"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "noun",
@@ -49222,7 +48868,7 @@
           "mandarin": "鸟",
           "examples": [
             {
-              "text_source_lang": "Tsioo tsuann.",
+              "text_source_lang": "Tsiáu tsuann.",
               "text_target_lang": "Bird sound.",
               "source_dialect": "hokkien",
               "context": "animal",
@@ -49236,8 +48882,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "tsioo",
-          "ipa": "[tsio]",
+          "romanization": "tsiáu",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -49254,8 +48900,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 鳥 is tsiáu (Wiktionary chiáu); IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "d5645d85-ebce-4fb3-a57f-dd2013d9dd31",
@@ -49942,8 +49589,12 @@
       "headword": {
         "traditional": "請",
         "simplified": "請",
-        "romanized": "tshinn",
-        "english_pinyin": null
+        "romanized": "tshiánn",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chia",
+          "chiah"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "adverb",
@@ -49954,7 +49605,7 @@
           "mandarin": "请",
           "examples": [
             {
-              "text_source_lang": "Tshinn tsia̍h.",
+              "text_source_lang": "Tshiánn tsia̍h.",
               "text_target_lang": "Please eat.",
               "source_dialect": "hokkien",
               "context": "politeness",
@@ -49968,8 +49619,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "tshinn",
-          "ipa": "[tshinn]",
+          "romanization": "tshiánn",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -49986,8 +49637,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 請 is tshiánn (Wiktionary chhiáⁿ); tshinn is not this word; IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "c932f5f3-859c-4f6a-abcc-066426d889bf",
@@ -50206,8 +49858,11 @@
       "headword": {
         "traditional": "對不起",
         "simplified": "對不起",
-        "romanized": "tui-put-khi",
-        "english_pinyin": null
+        "romanized": "tuì-put-khí",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "dui put khi"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "interjection",
@@ -50218,7 +49873,7 @@
           "mandarin": "对不起",
           "examples": [
             {
-              "text_source_lang": "Tui-put-khi!",
+              "text_source_lang": "Tuì-put-khí!",
               "text_target_lang": "Sorry!",
               "source_dialect": "hokkien",
               "context": "politeness",
@@ -50232,8 +49887,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "tui-put-khi",
-          "ipa": "[tui put kʰi]",
+          "romanization": "tuì-put-khí",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -50250,16 +49905,20 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 對不起 is tuì-put-khí (Wiktionary tùi-put-khí); tones were missing; IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "a8f32a1d-0e8b-410c-b874-2c833eca3feb",
       "headword": {
         "traditional": "對不起",
         "simplified": "對不起",
-        "romanized": "deoi3 m4 hei2",
-        "english_pinyin": null
+        "romanized": "deoi3 bat1 hei2",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "dui bat hei"
+        ]
       },
       "dialect": "cantonese",
       "part_of_speech": "interjection",
@@ -50270,7 +49929,7 @@
           "mandarin": "对不起",
           "examples": [
             {
-              "text_source_lang": "Deoi3 m4 hei2!",
+              "text_source_lang": "Deoi3 bat1 hei2!",
               "text_target_lang": "Sorry!",
               "source_dialect": "cantonese",
               "context": "politeness",
@@ -50284,8 +49943,8 @@
         {
           "type": "colloquial",
           "romanization_system": "jyutping",
-          "romanization": "deoi3 m4 hei2",
-          "ipa": "[dɵi˧ m˨˩ hɛi˧˥]",
+          "romanization": "deoi3 bat1 hei2",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -50302,8 +49961,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-04-30T07:38:09.538608",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 對不起 is deoi3 bat1 hei2 (Wiktionary); 唔 m4 belongs to 對唔住, a different entry; IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "d7cffc4a-b022-47e2-ab88-8b38a16d9674",
@@ -50466,8 +50126,11 @@
       "headword": {
         "traditional": "請問",
         "simplified": "請問",
-        "romanized": "tshinn-buan",
-        "english_pinyin": null
+        "romanized": "tshiánn-mn̄g",
+        "english_pinyin": null,
+        "sg_spelling": [
+          "chia mng"
+        ]
       },
       "dialect": "hokkien",
       "part_of_speech": "expression",
@@ -50478,7 +50141,7 @@
           "mandarin": "请问",
           "examples": [
             {
-              "text_source_lang": "Tshinn-buan.",
+              "text_source_lang": "Tshiánn-mn̄g.",
               "text_target_lang": "May I ask.",
               "source_dialect": "hokkien",
               "context": "politeness",
@@ -50492,8 +50155,8 @@
         {
           "type": "colloquial",
           "romanization_system": "tai-lo",
-          "romanization": "tshinn-buan",
-          "ipa": "[tshinn buan]",
+          "romanization": "tshiánn-mn̄g",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -50510,8 +50173,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-30T07:38:09.538608",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-21T01:41:30.511007",
+      "notes": null,
+      "review_notes": "2026-12-21 CLO fix (2026-12-garbled-common.csv): 請問 is tshiánn-mn̄g (Wiktionary sg chhiáⁿ-mn̄g); IPA was built on the wrong spelling; left empty until checked; Singapore spellings people type (common usage; CLO)"
     },
     {
       "id": "cdd79e9c-4ed7-47cc-b8d4-f75ce6831544",
@@ -52913,59 +52577,6 @@
       "updated_at": "2026-12-20T20:46:36.859470",
       "notes": null,
       "review_notes": "2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
-    },
-    {
-      "id": "d9007d1b-82f1-49b7-b062-85761403e431",
-      "headword": {
-        "traditional": "早晨",
-        "simplified": "早晨",
-        "romanized": "zou6 san1",
-        "english_pinyin": null
-      },
-      "dialect": "cantonese",
-      "part_of_speech": "expression",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "Good morning",
-          "mandarin": "早上好",
-          "examples": [
-            {
-              "text_source_lang": "zou6 san1!",
-              "text_target_lang": "Good morning",
-              "source_dialect": "cantonese",
-              "context": "daily",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "jyutping",
-          "romanization": "zou6 san1",
-          "ipa": "[tsɔu˨ sɐn˥]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "greetings",
-        "politeness"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-06-09T12:13:30.731744",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
     },
     {
       "id": "d491c4ba-f440-4da6-8835-b7e07c70e25c",
@@ -65353,7 +64964,7 @@
   ],
   "metadata": {
     "version": "1.0",
-    "total_words": 1219,
+    "total_words": 1210,
     "last_updated": "2026-12-21T01:39:04.222876",
     "languages_included": [],
     "created_date": "2026-04-26T04:11:52.321720"
