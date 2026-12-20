@@ -38,6 +38,9 @@ CREATE TABLE users (
   -- Notifications (see push_subscriptions)
   notify_streak BOOLEAN NOT NULL DEFAULT true,
   notify_messages BOOLEAN NOT NULL DEFAULT true,
+  -- Word-check screen: "Can learners hear your voice?" (null = not asked)
+  voice_public BOOLEAN,
+  voice_consent_at TIMESTAMPTZ,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -212,3 +215,25 @@ CREATE TABLE push_subscriptions (
   last_success_at TIMESTAMPTZ
 );
 CREATE INDEX idx_push_subscriptions_user ON push_subscriptions(user_id);
+
+-- Word-check answers (see migration 20261220030000_entry_reviews.sql)
+CREATE TABLE entry_reviews (
+  id SERIAL PRIMARY KEY,
+  entry_id VARCHAR(64) NOT NULL,              -- dictionary.json "id"
+  entry_hash CHAR(16) NOT NULL,               -- fingerprint of characters + spelling + meaning when answered
+  dialect VARCHAR(50) NOT NULL,
+  reviewer_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  screen VARCHAR(10) NOT NULL DEFAULT 'family' CHECK (screen IN ('family', 'full')),
+  counted BOOLEAN NOT NULL,                   -- reviewer was a custodian of this dialect when answering
+  heard_contribution_id INT REFERENCES contributions(id) ON DELETE SET NULL, -- the recording they listened to
+  heard_other BOOLEAN NOT NULL DEFAULT false, -- ...and it was someone else's
+  answer VARCHAR(12) NOT NULL CHECK (answer IN ('correct', 'not_quite', 'dont_know')),
+  problem VARCHAR(10) CHECK (problem IN ('word', 'sound', 'meaning')),
+  others_say_it_too BOOLEAN,
+  recording_id INT REFERENCES contributions(id) ON DELETE SET NULL,
+  covers TEXT[] NOT NULL DEFAULT '{}',        -- word, meaning, sound, spelling
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+CREATE INDEX idx_entry_reviews_entry ON entry_reviews (entry_id, dialect);
+CREATE INDEX idx_entry_reviews_reviewer_time ON entry_reviews (reviewer_id, created_at DESC);
+ALTER TABLE entry_reviews ENABLE ROW LEVEL SECURITY;
