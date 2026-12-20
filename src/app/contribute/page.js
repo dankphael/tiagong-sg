@@ -50,6 +50,7 @@ function describe(s) {
       : { label: `Live${s.score ? ` · score ${s.score > 0 ? "+" : ""}${s.score}` : ""}`, tone: "live", more, when: "with its first upvote" };
     case "rejected": return { label: "Not added", tone: "no" };
     case "removed": return { label: "Removed by a custodian", tone: "no" };
+    case "review_only": return { label: "Kept for checking only (not public)", tone: "ok" };
     default: return { label: s.status, tone: "wait" };
   }
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import SubmissionReviewCard from "@/components/SubmissionReviewCard";
 import Signboard from "@/components/Signboard";
+import CheckWordsCard from "@/components/check/CheckWordsCard";
 import Image from "next/image";
 
 export default function CustodianPage() {
@@ -89,6 +90,8 @@ export default function CustodianPage() {
 
   return (
     <div style={{ maxWidth: 780, margin: "0 auto", padding: "48px 24px" }} className="fade-up">
+      <CheckWordsCard style={{ marginTop: 0 }} />
+
       <Signboard className="page-signboard" chinese="审核" eyebrow="Custodian console" title="Review queue" align="left">
         Reviewing {currentUser.custodianDialects?.length > 0 ? currentUser.custodianDialects.join(", ") : "all dialects (admin)"} · <strong>{queue.length} pending</strong>
         <div style={{ fontSize: 14, marginTop: 6, color: "var(--color-on-dark-muted)" }}>

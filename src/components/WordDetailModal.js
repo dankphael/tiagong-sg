@@ -10,6 +10,7 @@ import WordComments from "@/components/WordComments";
 import HearItButton from "@/components/HearItButton";
 import { DraftBadge, DraftNote, isDraftEntry } from "@/components/ui";
 import { romanisationSystemName } from "@/lib/romanisation";
+import { useCheckStatus, CheckedBadge } from "@/lib/useCheckStatus";
 
 const FREQUENCY_LABELS = { very_common: "Very common", common: "Common", uncommon: "Uncommon", rare: "Rare" };
 const REPORT_STATUS_COLORS = { pending: "#7A5718", accepted: "#2F6B5A", rejected: "#A3271F" };
@@ -22,6 +23,9 @@ const REPORT_STATUS_COLORS = { pending: "#7A5718", accepted: "#2F6B5A", rejected
 // etymology, and synonyms.
 export default function WordDetailModal({ word, fullWord, onClose, onContribute, onRemoveVariant, commentCount, isSaved, onToggleSave, reportStatus }) {
   const { showToast, currentUser } = useApp();
+  // Checked by native speakers on /check: replaces the "AI draft" label.
+  const checkStatus = useCheckStatus(word?.wordId);
+  const showDraft = isDraftEntry(word) && !checkStatus;
   const canModerate = !!currentUser && (currentUser.accountType === 'admin' || (currentUser.custodianDialects || []).includes(word?.dialect));
 
   function handleShare() {
@@ -78,7 +82,8 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
           {word.isCommunity && (
             <span style={{ background: "#EAFAF1", border: "1.5px solid #2F6B5A50", borderRadius: 20, padding: "3px 10px", fontSize: 13, color: "#2F6B5A", fontWeight: 700 }}>Community</span>
           )}
-          {isDraftEntry(word) && <DraftBadge />}
+          {showDraft && <DraftBadge />}
+          <CheckedBadge status={checkStatus} />
         </div>
 
         <div id={titleId} className="romanized" style={{ fontSize: 32, fontWeight: 700, color: "#1B1511", marginBottom: 4 }}>{word.phrase}</div>
@@ -86,7 +91,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
         <div style={{ fontSize: 16, color: "#2F6B5A", fontWeight: 600, marginBottom: 4 }}>{word.meaning}</div>
         <div style={{ fontSize: 14, color: "var(--color-text-muted)", fontStyle: "italic", marginBottom: 12 }}>/{word.romanisation}/</div>
 
-        {isDraftEntry(word) && <DraftNote onFix={() => onContribute(word, "correction")} />}
+        {showDraft && <DraftNote onFix={() => onContribute(word, "correction")} />}
 
         {(fullWord?.part_of_speech || fullWord?.frequency || fullWord?.register) && (
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 16 }}>
