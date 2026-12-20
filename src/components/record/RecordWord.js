@@ -1,0 +1,240 @@
+'use client';
+
+import { useState } from "react";
+import Link from "next/link";
+import { useApp } from "@/components/AppProvider";
+import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
+
+// One word to record, for /record/<word id> (elder-first plan item 3).
+// - Signed in: record and send as a normal recording (POST /api/contributions).
+// - Guest: hello and 18+ consent → "Can learners hear your voice?" →
+//   record → thank you, with a one-time delete code and a Delete button
+//   (POST /api/record/[id]; held for review, never public until approved).
+// 中文 lines are CTO drafts for the CLO to check.
+
+const CREAM = "#FFF8EE";
+const INK = "#1B1511";
+const SCALES = [1, 1.2, 1.45];
+const SCALE_KEY = "tg_text_scale";
+const GUEST_KEY = "tg_guest_recordings"; // { [contributionId]: deleteToken }
+const zh = { fontFamily: "var(--font-chinese)" };
+const outline = { ...bigButton, background: "white", color: INK, border: "2px solid #CDBFA8" };
+
+function readGuest() { try { return JSON.parse(localStorage.getItem(GUEST_KEY) || "{}") || {}; } catch { return {}; } }
+function writeGuest(m) { try { localStorage.setItem(GUEST_KEY, JSON.stringify(m)); } catch {} }
+
+export default function RecordWord({ word, dialect }) {
+  const { currentUser, ready } = useApp();
+  const [screen, setScreen] = useState(null); // null → chosen from sign-in state
+  const [voicePublic, setVoicePublic] = useState(null);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(null);
+  const [saved, setSaved] = useState(null); // { id, deleteToken } for guests; { member: true } otherwise
+  const [deleted, setDeleted] = useState(false);
+  const [scale, setScaleState] = useState(() => {
+    try { const v = Number(localStorage.getItem(SCALE_KEY)); return SCALES.includes(v) ? v : 1; } catch { return 1; }
+  });
+  const setScale = v => { setScaleState(v); try { localStorage.setItem(SCALE_KEY, String(v)); } catch {} };
+  const t20 = { fontSize: 20 * scale, color: INK, lineHeight: 1.5, margin: "0 0 12px" };
+  const sizeBtn = { minWidth: 56, minHeight: 48, borderRadius: 12, border: "2px solid #CDBFA8", background: "white", color: INK, fontSize: 20, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" };
+
+  const current = screen || (currentUser ? "word" : "hello");
+
+  async function sendMember(clip) {
+    setSending(true); setError(null);
+    try {
+      const res = await fetch("/api/contributions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${localStorage.getItem("auth_token")}` },
+        body: JSON.stringify({ type: "pronunciation_audio", wordId: word.id, dialect: dialect.id, payload: {}, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) { setError(d.error || "没有保存。Not saved. Please try again."); return; }
+      setSaved({ member: true });
+      setScreen("thanks");
+    } catch {
+      setError("没有保存。Not saved. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  async function sendGuest(clip) {
+    setSending(true); setError(null);
+    try {
+      const res = await fetch(`/api/record/${encodeURIComponent(word.id)}`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ adult: true, voicePublic, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (res.status === 503) { setScreen("full"); return; }
+      if (res.status === 429) { setScreen("limit"); return; }
+      if (res.status === 409) { setScreen("enough"); return; }
+      if (!res.ok) throw new Error();
+      writeGuest({ ...readGuest(), [d.id]: d.deleteToken });
+      setSaved({ id: d.id, deleteToken: d.deleteToken });
+      setScreen("thanks");
+    } catch {
+      setError("没有保存。Not saved. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  async function deleteGuest() {
+    setSending(true); setError(null);
+    try {
+      const res = await fetch(`/api/record/guest/${saved.id}`, {
+        method: "DELETE", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: saved.deleteToken }),
+      });
+      if (!res.ok) throw new Error();
+      const m = readGuest(); delete m[saved.id]; writeGuest(m);
+      setDeleted(true);
+    } catch {
+      setError("没有删除。Not deleted. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  let body;
+  if (!ready) {
+    body = <p style={t20}>请稍等… Loading…</p>;
+  } else if (current === "hello") {
+    body = (
+      <>
+        <h1 style={{ ...t20, fontSize: 28 * scale, fontWeight: 700 }}><span style={zh}>请您说一遍</span> Say this word for us</h1>
+        <p style={t20}>
+          <span style={{ ...zh, display: "block" }}>请用{dialect.chinese}说这个词，帮大家学方言。</span>
+          Say this word in {dialect.chinese} {dialect.name} to help people learn the dialect.
+        </p>
+        <ul style={{ ...t20, paddingLeft: 24, display: "flex", flexDirection: "column", gap: 10 }}>
+          <li>
+            <span style={{ ...zh, display: "block" }}>审核员会先听。审核员通过后，而且您同意，学习的人才能听到。</span>
+            A checker listens first. Learners hear it only after a checker approves it, and only if you say yes.
+          </li>
+          <li>
+            <span style={{ ...zh, display: "block" }}>不会显示您的名字，只写「A tiagongSG speaker」。</span>
+            No name is shown. It says &quot;A tiagongSG speaker&quot;.
+          </li>
+          <li>
+            <span style={{ ...zh, display: "block" }}>录完以后，您可以马上删除，也会拿到一个删除码。</span>
+            You can delete it straight after, and you get a delete code.
+          </li>
+        </ul>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 8 }}>
+          <button type="button" onClick={() => setScreen("voice")} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>
+            <span><span style={zh}>我已满18岁，同意</span><br />I&apos;m 18 or older and I agree</span>
+          </button>
+          <button type="button" onClick={() => setScreen("child")} style={{ ...outline, fontSize: 22 * scale }}>
+            <span><span style={zh}>我未满18岁</span><br />I&apos;m under 18</span>
+          </button>
+          <Link href={`/signin?next=${encodeURIComponent(`/record/${word.id}`)}`} style={{ ...outline, minHeight: 56, fontSize: 18, textDecoration: "none" }}>
+            登录 Sign in instead
+          </Link>
+        </div>
+      </>
+    );
+  } else if (current === "child") {
+    body = (
+      <>
+        <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>请让家里的大人来录音。谢谢！</h1>
+        <p style={t20}>Please ask an adult in your family to record. Thank you!</p>
+        <button type="button" onClick={() => setScreen("hello")} style={outline}>返回 Back</button>
+      </>
+    );
+  } else if (current === "voice") {
+    body = (
+      <>
+        <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>可以让其他学习的人听到您的声音吗？</h1>
+        <p style={t20}>Can learners hear your voice?</p>
+        <p style={{ ...t20, color: "#5E4F3E" }}>
+          <span style={{ ...zh, display: "block" }}>如果不可以，您的录音只给检查的人听。</span>
+          If not, only the people checking words hear your recordings.
+        </p>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <button type="button" onClick={() => { setVoicePublic(true); setScreen("word"); }} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>可以 Yes</button>
+          <button type="button" onClick={() => { setVoicePublic(false); setScreen("word"); }} style={{ ...outline, fontSize: 22 * scale }}>不可以 No</button>
+        </div>
+      </>
+    );
+  } else if (current === "word") {
+    body = (
+      <>
+        <div style={{ textAlign: "center", margin: "8px 0 18px" }}>
+          <div lang="zh-Hant" style={{ ...zh, fontSize: Math.round(64 * scale), fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{word.characters}</div>
+          <div style={{ fontSize: 24 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 10 }}>{word.english}</div>
+          {word.romanisation && <div style={{ fontSize: 18, color: "#6E5B46", marginTop: 6 }}>{word.romanisation}</div>}
+        </div>
+        <BigRecorder onSend={currentUser ? sendMember : sendGuest} sending={sending} />
+        {currentUser && (
+          <p style={{ fontSize: 16, color: "#5E4F3E", lineHeight: 1.5, marginTop: 14 }}>
+            Your recording is public with your profile name or nickname, and you can delete it any time.
+          </p>
+        )}
+        {error && <p role="alert" style={{ ...t20, color: "#A3271F", textAlign: "center", marginTop: 12 }}>{error}</p>}
+      </>
+    );
+  } else if (current === "thanks") {
+    body = (
+      <>
+        <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>谢谢您！</span> Thank you!</h1>
+        {saved?.member ? (
+          <p style={t20}>Your recording of {word.characters} is on tiagongSG now. You can delete it from the word any time.</p>
+        ) : deleted ? (
+          <p style={t20}><span style={{ ...zh, display: "block" }}>已经删除了。</span>It&apos;s deleted.</p>
+        ) : (
+          <>
+            <p style={t20}>
+              <span style={{ ...zh, display: "block" }}>别人听到之前，审核员会先听。</span>
+              A checker listens before anyone else hears it.
+            </p>
+            <div style={{ background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: 12, padding: 14, marginBottom: 14 }}>
+              <p style={{ ...t20, margin: "0 0 6px" }}><span style={zh}>删除码</span> Your delete code:</p>
+              <p style={{ fontSize: 20, fontWeight: 700, fontFamily: "monospace", wordBreak: "break-all", margin: "0 0 8px", color: INK }}>{saved.id}-{saved.deleteToken}</p>
+              <p style={{ fontSize: 16, color: "#5E4F3E", margin: 0, lineHeight: 1.5 }}>
+                Keep it if you might want this recording removed later: email it to us and we&apos;ll delete it. It&apos;s shown only once.
+              </p>
+            </div>
+            <button type="button" onClick={deleteGuest} disabled={sending} style={{ ...outline, color: "#A3271F" }}>
+              <span><span style={zh}>删除</span> Delete it now</span>
+            </button>
+          </>
+        )}
+        {error && <p role="alert" style={{ ...t20, color: "#A3271F" }}>{error}</p>}
+        <Link href="/dictionary" style={{ ...bigButton, marginTop: 14, background: INK, color: CREAM, textDecoration: "none" }}>
+          <span><span style={zh}>看更多词</span> See more words</span>
+        </Link>
+      </>
+    );
+  } else {
+    const msg = {
+      full: ["我们正在听大家的录音，请过几天再试。谢谢！", "We're catching up on recordings. Please try again in a few days. Thank you!"],
+      limit: ["今天录够了，谢谢！请明天再来。", "That's all for today, thank you! Please come back tomorrow."],
+      enough: ["这个词已经有人录了，正在等审核。谢谢！", "Someone has already recorded this word and it's waiting for a check. Thank you!"],
+    }[current] || ["", ""];
+    body = (
+      <>
+        <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>{msg[0]}</h1>
+        <p style={t20}>{msg[1]}</p>
+        <Link href="/dictionary" style={{ ...outline, textDecoration: "none" }}>看更多词 See more words</Link>
+      </>
+    );
+  }
+
+  return (
+    <div style={{ position: "fixed", inset: 0, zIndex: 160, background: CREAM, overflowY: "auto" }}>
+      <main style={{ maxWidth: 520, margin: "0 auto", padding: "16px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, minHeight: 48, marginBottom: 10 }}>
+          <div style={{ fontSize: 20, fontWeight: 700, color: INK }}><span style={zh}>{dialect.chinese}</span> {dialect.name}</div>
+          <div style={{ display: "flex", gap: 8 }}>
+            <button type="button" aria-label="Smaller text" style={sizeBtn} disabled={scale === SCALES[0]} onClick={() => setScale(SCALES[Math.max(0, SCALES.indexOf(scale) - 1)])}>A−</button>
+            <button type="button" aria-label="Bigger text" style={sizeBtn} disabled={scale === SCALES[SCALES.length - 1]} onClick={() => setScale(SCALES[Math.min(SCALES.length - 1, SCALES.indexOf(scale) + 1)])}>A+</button>
+          </div>
+        </div>
+        {body}
+      </main>
+    </div>
+  );
+}

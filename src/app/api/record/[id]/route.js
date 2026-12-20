@@ -1,0 +1,70 @@
+import { withTransaction, query } from '@/lib/db';
+import { randomBytes, createHash } from 'node:crypto';
+import { getEntry } from '@/lib/review';
+import { validateAudioFields, normalizeAudioMimeType } from '@/lib/audioUpload';
+import {
+  heldCount, guestKey, HELD_CAP, CONSENT_VERSION, GUEST_PER_DAY, GUEST_SITE_PER_DAY, GUEST_PER_WORD,
+} from '@/lib/familyLink';
+
+// POST — "Record 1 word" without signing in (elder-first plan item 3;
+// ops/tech/family-link.md "Guest recordings"). Body: {adult: true,
+// voicePublic, audioData, audioMimeType, durationMs}. Saved as a held
+// ('pending') recording with no owner; public only after an admin or that
+// dialect's custodian approves it, and only if voicePublic. Returns a
+// one-time delete token, which only the guest's phone keeps.
+// Limits: 5 a day per phone/network, 100 a day site-wide, 3 held guest
+// clips per word, and the shared 300 held-clip cap.
+export async function POST(req, { params }) {
+  const headers = { 'Cache-Control': 'no-store' };
+  try {
+    const { id } = await params;
+    const entry = getEntry(id);
+    if (!entry) return Response.json({ error: 'Word not found' }, { status: 404, headers });
+    const body = await req.json().catch(() => ({}));
+    if (body.adult !== true) return Response.json({ error: 'The speaker must be 18 or older' }, { status: 400, headers });
+    if (typeof body.voicePublic !== 'boolean') return Response.json({ error: 'voicePublic is required' }, { status: 400, headers });
+    const audioError = validateAudioFields(body.audioData, body.audioMimeType, body.durationMs);
+    if (audioError) return Response.json({ error: audioError }, { status: 400, headers });
+
+    if (await heldCount() >= HELD_CAP) return Response.json({ state: 'full' }, { status: 503, headers });
+    const key = guestKey(req);
+    const counts = (await query(
+      `SELECT
+         COUNT(*) FILTER (WHERE payload->>'guestKey' = $1)::int AS mine,
+         COUNT(*) FILTER (WHERE word_id = $2 AND status = 'pending')::int AS this_word,
+         COUNT(*)::int AS site
+       FROM contributions
+      WHERE payload->>'source' = 'guest' AND created_at > CURRENT_TIMESTAMP - INTERVAL '1 day'`,
+      [key, entry.id]
+    )).rows[0];
+    if (counts.mine >= GUEST_PER_DAY || counts.site >= GUEST_SITE_PER_DAY) {
+      return Response.json({ state: 'limit' }, { status: 429, headers });
+    }
+    if (counts.this_word >= GUEST_PER_WORD) return Response.json({ state: 'enough' }, { status: 409, headers });
+
+    const deleteToken = randomBytes(16).toString('base64url');
+    const contributionId = await withTransaction(async (client) => {
+      const c = await client.query(
+        `INSERT INTO contributions (user_id, type, word_id, dialect, payload, status)
+         VALUES (NULL, 'pronunciation_audio', $1, $2, $3, 'pending') RETURNING id`,
+        [entry.id, entry.dialect, JSON.stringify({
+          source: 'guest', voicePublic: body.voicePublic, consentVersion: CONSENT_VERSION,
+          consentAt: new Date().toISOString(), guestKey: key,
+          deleteHash: createHash('sha256').update(deleteToken).digest('hex'),
+        })]
+      );
+      const cid = c.rows[0].id;
+      const clip = await client.query(
+        `INSERT INTO audio_clips (contribution_id, mime_type, data, duration_ms) VALUES ($1, $2, $3, $4) RETURNING id`,
+        [cid, normalizeAudioMimeType(body.audioMimeType), body.audioData, Math.round(body.durationMs)]
+      );
+      await client.query(`UPDATE contributions SET payload = payload || $1::jsonb WHERE id = $2`,
+        [JSON.stringify({ audioClipId: clip.rows[0].id }), cid]);
+      return cid;
+    });
+    return Response.json({ id: contributionId, deleteToken }, { status: 201, headers });
+  } catch (err) {
+    console.error('Error saving guest recording:', err);
+    return Response.json({ error: 'Not saved' }, { status: 500, headers });
+  }
+}
