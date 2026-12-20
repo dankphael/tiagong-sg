@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
+import NicknameField from "@/components/record/NicknameField";
 
 // One word to record, for /record/<word id> (elder-first plan item 3).
 // - Signed in: record and send as a normal recording (POST /api/contributions).
@@ -27,6 +28,7 @@ export default function RecordWord({ word, dialect }) {
   const { currentUser, ready } = useApp();
   const [screen, setScreen] = useState(null); // null → chosen from sign-in state
   const [voicePublic, setVoicePublic] = useState(null);
+  const [nickname, setNickname] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(null);
   const [saved, setSaved] = useState(null); // { id, deleteToken } for guests; { member: true } otherwise
@@ -64,7 +66,7 @@ export default function RecordWord({ word, dialect }) {
     try {
       const res = await fetch(`/api/record/${encodeURIComponent(word.id)}`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ adult: true, voicePublic, dialect: dialect.id, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
+        body: JSON.stringify({ adult: true, voicePublic, dialect: dialect.id, nickname: nickname.trim() || null, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
       });
       const d = await res.json().catch(() => ({}));
       if (res.status === 503) { setScreen("full"); return; }
@@ -115,14 +117,15 @@ export default function RecordWord({ word, dialect }) {
             A checker listens first. Learners hear it only after a checker approves it, and only if you say yes.
           </li>
           <li>
-            <span style={{ ...zh, display: "block" }}>不会显示您的名字，只写「A tiagongSG speaker」。</span>
-            No name is shown. It says &quot;A tiagongSG speaker&quot;.
+            <span style={{ ...zh, display: "block" }}>不会显示您的名字，只写「A tiagongSG visitor」。您也可以在下面加一个名字。</span>
+            Your name isn&apos;t shown. It says &quot;A tiagongSG visitor&quot;. You can add a name below if you like.
           </li>
           <li>
             <span style={{ ...zh, display: "block" }}>录完以后，您可以马上删除，也会拿到一个删除码。</span>
             You can delete it straight after, and you get a delete code.
           </li>
         </ul>
+        <NicknameField value={nickname} onChange={setNickname} scale={scale} />
         <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 8 }}>
           <button type="button" onClick={() => setScreen("voice")} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>
             <span><span style={zh}>我已满18岁，同意</span><br />I&apos;m 18 or older and I agree</span>

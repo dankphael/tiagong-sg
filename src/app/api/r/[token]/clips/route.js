@@ -1,6 +1,6 @@
 import { withTransaction } from '@/lib/db';
 import { validateAudioFields, normalizeAudioMimeType } from '@/lib/audioUpload';
-import { findLink, heldCount, HELD_CAP, UPLOAD_GAP_MS } from '@/lib/familyLink';
+import { findLink, heldCount, cleanNickname, HELD_CAP, UPLOAD_GAP_MS } from '@/lib/familyLink';
 
 // POST {wordId, audioData, audioMimeType, durationMs} — public, no sign-in:
 // one recording for one word on the link. Saved as a held ('pending')
@@ -45,7 +45,7 @@ export async function POST(req, { params }) {
       const c = await client.query(
         `INSERT INTO contributions (user_id, type, word_id, dialect, payload, status, family_link_id)
          VALUES ($1, 'pronunciation_audio', $2, $3, $4, 'pending', $5) RETURNING id`,
-        [link.maker_id, wordId, link.dialect, JSON.stringify({ source: 'family_link' }), link.id]
+        [link.maker_id, wordId, link.dialect, JSON.stringify({ source: 'family_link', nickname: cleanNickname(body.nickname) }), link.id]
       );
       const contributionId = c.rows[0].id;
       const clip = await client.query(

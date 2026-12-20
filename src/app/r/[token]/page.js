@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
+import NicknameField from "@/components/record/NicknameField";
 
 // Family Recording Link: the older speaker's screens, no sign-in
 // (ops/tech/family-link.md). Hello and consent (18+), "Can learners hear
@@ -15,7 +16,6 @@ const CREAM = "#FFF8EE";
 const INK = "#1B1511";
 const SCALES = [1, 1.2, 1.45];
 const SCALE_KEY = "tg_text_scale";
-const NEUTRAL = "A tiagongSG family";
 
 function Shell({ children, scale, setScale, progress, title }) {
   const t = { fontSize: 20 * scale, color: INK, lineHeight: 1.45 };
@@ -61,6 +61,7 @@ export default function FamilyRecordPage() {
   const [recorded, setRecorded] = useState(0);
   const [sending, setSending] = useState(false);
   const [note, setNote] = useState(null); // "got" | error text
+  const [nickname, setNickname] = useState("");
   const [scale, setScaleState] = useState(() => {
     try { const v = Number(localStorage.getItem(SCALE_KEY)); return SCALES.includes(v) ? v : 1; } catch { return 1; }
   });
@@ -110,7 +111,7 @@ export default function FamilyRecordPage() {
   const dialectLabel = `${data.dialect.chinese} ${data.dialect.name}`;
 
   if (screen === "hello") {
-    const named = data.credit !== NEUTRAL;
+
     return (
       <Shell scale={scale} setScale={setScale}>
         <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>你好！</span> Hello!</h1>
@@ -124,14 +125,15 @@ export default function FamilyRecordPage() {
             Your family member and our checkers hear it first. Learners hear it only after a checker approves it, and only if you say yes.
           </li>
           <li>
-            <span style={{ ...zh, display: "block" }}>{named ? `不会显示您的名字，只写「${data.credit}」。` : "不会显示您的名字，只写「A tiagongSG family」。"}</span>
-            No name is shown. It says &quot;{data.credit}&quot;.
+            <span style={{ ...zh, display: "block" }}>{`不会显示您的名字，只写「${data.credit}」。您也可以在下面加一个名字。`}</span>
+            Your name isn&apos;t shown. It says &quot;{data.credit}&quot;. You can add a name below if you like.
           </li>
           <li>
             <span style={{ ...zh, display: "block" }}>您的家人随时可以帮您删除这些录音。</span>
             Your family member can delete these recordings for you, any time.
           </li>
         </ul>
+        <NicknameField value={nickname} onChange={setNickname} scale={scale} />
         <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 8 }}>
           <button type="button" onClick={() => setScreen("voice")} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>
             <span><span style={zh}>我已满18岁，同意</span><br />I&apos;m 18 or older and I agree</span>
@@ -196,7 +198,7 @@ export default function FamilyRecordPage() {
       try {
         const res = await fetch(`/api/r/${encodeURIComponent(token)}/clips`, {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ wordId: w.id, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
+          body: JSON.stringify({ wordId: w.id, nickname: nickname.trim() || null, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
         });
         if (res.status === 410) { setData({ state: "ended" }); return; }
         if (res.status === 503) { setData({ state: "full" }); return; }

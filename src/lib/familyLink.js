@@ -14,7 +14,9 @@ export const HELD_CAP = 300;             // family clips waiting for review, sit
 export const UPLOAD_GAP_MS = 3000;       // one clip every 3 seconds per link
 export const CONSENT_VERSION = '2026-12-21';
 export const NEUTRAL_CREDIT = 'A tiagongSG family';
-export const GUEST_CREDIT = 'A tiagongSG speaker';
+export const GUEST_CREDIT = 'A tiagongSG visitor';
+export const NICKNAME_MAX = 30;
+export const PLACE_MAX = 60;
 export const GUEST_PER_DAY = 5;          // per phone/network, see guestKey()
 export const GUEST_SITE_PER_DAY = 100;   // all guests together
 export const GUEST_PER_WORD = 3;         // held guest clips per word
@@ -119,9 +121,27 @@ export function wordCards(ids, dialect) {
   return ids.map(id => wordCard(id, dialect)).filter(Boolean);
 }
 
-// What the public credit says for a link's approved clips.
+// A speaker's optional nickname (ops/community/review-queue-rules.md):
+// up to 30 characters, no line breaks or control characters, and nothing
+// that looks like a phone number. Returns the cleaned nickname or null.
+export function cleanNickname(raw) {
+  if (typeof raw !== 'string') return null;
+  const s = raw.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!s || s.length > NICKNAME_MAX) return null;
+  if ((s.match(/\d/g) || []).length >= 6) return null;
+  return s;
+}
+
+// The public credit line: the speaker's approved nickname (if any) with the
+// base credit in brackets, e.g. "Ah Huat (Recorded at Bedok AAC)".
+export function withNickname(base, nickname) {
+  return nickname ? `${nickname} (${base})` : base;
+}
+
+// The base credit for a link's approved clips: "Recorded at {place}", then
+// "{name}'s family" (both adult makers only), else "A tiagongSG family".
 export async function creditFor(link, client) {
-  if (!link?.credit_maker) return NEUTRAL_CREDIT;
+  if (!link?.credit_maker && !link?.credit_place) return NEUTRAL_CREDIT;
   const run = client ? client.query.bind(client) : query;
   const { rows } = await run(
     `SELECT first_name, last_name, age FROM users WHERE id = $1`,
@@ -130,6 +150,7 @@ export async function creditFor(link, client) {
   const u = rows[0];
   // Only adults can be named; check again at approval time.
   if (!u || !(Number(u.age) >= 18)) return NEUTRAL_CREDIT;
+  if (link.credit_place) return `Recorded at ${link.credit_place}`;
   const name = [u.first_name, u.last_name].filter(Boolean).join(' ').trim();
   return name ? `${name}'s family` : NEUTRAL_CREDIT;
 }
