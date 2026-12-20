@@ -133,21 +133,35 @@ Shown in place of the empty leaderboards until the first 10 places fill.
 **The idea:** show a word, admit our AI draft might be wrong, and ask Teochew speakers to record how their family says it.
 
 - **No romanisation in the posts:** we show the characters and English only, so we never publish a spelling we haven't checked. **[CLO check]** on each word and caption before posting.
-- **Link:** each post links straight to recording that word: `tiagongsg.com/record/{id}?from={platform}`. **CTO:** this per-word record link doesn't exist yet (today's routes are `/contribute` and the dictionary). Until it does, use `tiagongsg.com/dictionary?q={characters}&from={platform}` (needs #71 for `?q=`).
+- **Link:** each post links straight to recording that word (CTO formats, 21 Dec). These links only work once the owner merges #110, then #115 and #118, so don't post before that.
+
+| # | Link |
+|---|---|
+| 1 | `tiagongsg.com/record/teochew/grandmother-paternal?from={platform}` |
+| 2 | `tiagongsg.com/record/teochew/father?from={platform}` |
+| 3 | `tiagongsg.com/record/teochew/mother?from={platform}` |
+| 4 | `tiagongsg.com/record/teochew/yesterday?from={platform}` |
+| 5 | `tiagongsg.com/record/97d93fee-44b0-40cd-91e8-d94661f2a8ae?from={platform}` (not in the sprint list, so it uses the dictionary id) |
+| 6 | `tiagongsg.com/record/5e31ea92-bcc1-4b32-ac39-34a2d7d11d8b?from={platform}` (same) |
+| spare | `tiagongsg.com/record/teochew/fish?from={platform}` |
+
+**CTO check:** does `?from=` pass through the record page to the referral count? If not, drop it from these links.
+
+Visitors with no account see "请您说一遍 Say this word for us". They can record as a guest, credited "A tiagongSG speaker", and get a delete code. For words the CLO isn't sure of, the page adds "We're not sure of this one yet…", which suits these posts.
 - **When to post:** once the owner restarts posting. A card in the brand template (big characters, English, "How does your family say it?"), plus the caption.
 - **Platform tag:** in each link, `{platform}` is ig, fb, tiktok or wa.
 
 | # | Word (entry id) | Why it's debatable | Caption |
 |---|---|---|---|
 | 1 | 阿媽 Grandma (`de7945f4-7f51-4c80-8c0b-9e53557485e8`) | Teochew usually writes 阿媽 (CLO; our entry shows 阿嬤); and mum's mum is often different (外媽) | **What did you call your grandma in Teochew?** Teochew usually writes it 阿媽, but lots of families had a different word for Mum's mum. Record how *your* family said it 👇 [link] |
-| 2 | 爸爸 Father (`fbcd4019-863b-4e00-8d8d-109f280dc667`) | The draft looks like Mandarin; Teochew is usually 阿爸 (CLO) | **How did you call your father in Teochew?** Our draft says 爸爸, and we're not sure that's how Teochew families talk. Show us 👇 [link] |
-| 3 | 媽媽 Mother (`67191a41-d980-401c-b030-f022c833ee4b`) | The draft looks like Mandarin; Teochew is usually 阿母 (CLO) | **And Mum?** Every Teochew family seems to say it a bit differently. Record yours, in your own voice 👇 [link] |
+| 2 | 爸爸 Father (`fbcd4019-863b-4e00-8d8d-109f280dc667`) | The draft looks like Mandarin; Teochew is usually 阿爸 (CLO) | **What did you call your father in Teochew?** Our first draft said 爸爸, which is Mandarin. We now think 阿爸. Is that what your family said? Show us 👇 [link] |
+| 3 | 媽媽 Mother (`67191a41-d980-401c-b030-f022c833ee4b`) | The draft looks like Mandarin; Teochew is usually 阿母 (CLO) | **And Mum?** Our first draft said 媽媽; we now think 阿母. Every Teochew family seems to say it a bit differently. Record yours, in your own voice 👇 [link] |
 | 4 | 昨日 Yesterday (`45e7b18d-30a2-4ee9-a77b-28d41864973e`) | Wiktionary gives three Teochew forms (CLO); replaces 今仔日, whose draft is a Hokkien form | **How do you say "yesterday" in Teochew?** There are at least three ways. Which one did your family use? Record it 👇 [link] |
 | 5 | 計程車 Taxi (`97d93fee-44b0-40cd-91e8-d94661f2a8ae`) | Singapore families may use a loanword (e.g. from English "taxi") rather than this | **How does your family say "taxi" in Teochew?** The textbook word, or something very Singapore? Record it 👇 [link] |
 | 6 | 公車 Bus (`5e31ea92-bcc1-4b32-ac39-34a2d7d11d8b`) | Same: textbook vs Singapore everyday | **Last one: "bus".** Did your ah ma say the textbook word or the Singapore one? Tell us in your own voice 👇 [link] |
 
 **CLO checked (21 Dec, #104 message):** all six are fine as questions, with the fixes above.
-- **Cards 2 and 3:** show the draft word, since the post asks whether it's right.
+- **Cards 2 and 3:** show 爸爸 → 阿爸 and 媽媽 → 阿母. The record page shows the Teochew form (阿爸, 阿母), so the card and the page match.
 - **Spares if any post falls through:** 魚 Fish (CLO's pick, he5/hu5 by town), then 去 Go and 明日 Tomorrow from the sprint list (#101). Same format, characters and English only. Hashtags, if any: #Teochew #潮州话 #SGdialects.
 
 **After each post:** add a line in the comments the next day, e.g. "3 of you recorded it. Thank you! A checker is listening now." Use real numbers only.
