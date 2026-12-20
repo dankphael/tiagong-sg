@@ -23,6 +23,11 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+try:  # optional: traditional -> simplified conversion for the simplified-field check
+    import opencc
+    T2S = opencc.OpenCC("t2s").convert
+except ImportError:  # pip install opencc-python-reimplemented (or opencc)
+    T2S = None
 STD = {"hokkien": "tai-lo", "cantonese": "jyutping", "teochew": "peng'im",
        "hakka": "hakka_pinyin", "hainanese": "hainan_pinyin"}
 
@@ -116,6 +121,17 @@ def audit(words):
             add("structure.headword_differs_from_pronunciation", w, prom(w))
         if not w["headword"].get("traditional"):
             add("missing.characters", w)
+        # headword.simplified must be the same word in simplified characters,
+        # not a Mandarin equivalent (e.g. 吃饱了吗 for 食飽未)
+        t, simp = w["headword"].get("traditional") or "", w["headword"].get("simplified")
+        if t and not simp:
+            add("simplified.missing", w)
+        elif t and simp and len(simp) != len(t):
+            add("simplified.different_word", w, simp)
+        elif t and simp and T2S:
+            same = all(a == b or a == T2S(b) or T2S(a) == T2S(b) for a, b in zip(simp, t))
+            if not same:
+                add("simplified.different_word", w, simp)
         m = re.fullmatch(r"(\d+)月", w["headword"].get("traditional") or "")
         if m and re.search(rf"(^|\s|[^\d]){m.group(1)}$", r):
             add(f"format.month_number_as_digit.{d}", w)
@@ -182,8 +198,10 @@ def main():
     print(f"{len(words)} entries")
     for k in sorted(out):
         print(f"{len(out[k]):5d}  {k}")
-    content = {f["id"] for k, v in out.items() if not k.startswith(("label.", "structure.")) for f in v}
-    print(f"{len(content)} entries with at least one content problem (labels and structure not counted)")
+    if not T2S:
+        print("(opencc not installed: the simplified check only compares lengths)")
+    content = {f["id"] for k, v in out.items() if not k.startswith(("label.", "structure.", "simplified.")) for f in v}
+    print(f"{len(content)} entries with at least one content problem (labels, structure and the simplified field not counted)")
 
 
 if __name__ == "__main__":
