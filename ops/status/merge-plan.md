@@ -85,6 +85,7 @@ order. Migrations 5 and 7 must be applied before #75 and #93.
 | # | Branch | Result | Fix if it conflicts |
 |---|---|---|---|
 | #49 | cto/privacy-page | clean | Fixes the /privacy 404. No database change. |
+| #112 | eng/terms-page | conflict with #49 | /terms page only, no database: fixes the /terms 404 today. `sitemap.js` and `Footer.js`: keep both the /privacy and /terms lines. **#93 replaces it later:** when #93 merges, take #93's whole `terms/page.js` (`terms.js` is the same). |
 | #69 | community-terms | clean | The terms text that /terms uses (documents only) |
 | #99 | eng/home-hero-phone | clean | Home title and main buttons above the phone tab bar |
 | #75 | cto/report-block | clean | Migration 5 first |
@@ -141,8 +142,11 @@ useless on this file, so do a three-way merge by entry `id` and field:
 - When both sides changed the same field, merge inside `headword`, take the
   later `updated_at` and join `review_notes`.
 
-The only real decisions were the 5 entries above. Engineer 2 has the script
-used here and can redo any of these on the PR branch.
+The only real decisions were the 5 entries above. The script is
+`scripts/merge_dictionary_json.py`. During a conflicted merge, run
+`python3 scripts/merge_dictionary_json.py origin/<their-branch>` (add
+`--theirs` to prefer their side on a real clash). Check the clashes it prints,
+then `git add public/dictionary.json`.
 
 ### 5. Static lesson cards and other CLO work
 
