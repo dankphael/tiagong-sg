@@ -1,5 +1,6 @@
 import { buildMetadata } from "@/lib/pageMetadata";
 import { dialects } from "@/data/staticData";
+import { preloadDictionary } from "@/lib/dictionaryUrl";
 
 export async function generateMetadata({ params }) {
   const { dialect: dialectId } = await params;
@@ -19,5 +20,6 @@ export async function generateMetadata({ params }) {
 }
 
 export default function LearnDialectLayout({ children }) {
+  preloadDictionary();
   return children;
 }
