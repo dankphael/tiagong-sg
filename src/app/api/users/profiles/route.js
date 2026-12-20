@@ -2,6 +2,7 @@ import { query } from '@/lib/db';
 import { getAvatar } from '@/lib/avatar';
 import { requireAuth } from '@/lib/auth';
 import { ageSql, ADULT_AGE } from '@/lib/age';
+import { notBlockedSql } from '@/lib/safety';
 
 function ageBand(age) {
   const n = Number(age);
@@ -35,9 +36,10 @@ export async function GET(req) {
       (SELECT COUNT(*) FROM connections c WHERE (c.requester_id = users.id OR c.receiver_id = users.id) AND c.status = 'accepted') AS mentee_count,
       (SELECT COALESCE(SUM(xe.amount), 0) FROM xp_events xe WHERE xe.user_id = users.id AND xe.source LIKE 'contrib%') AS contrib_xp
       FROM users WHERE 1=1 AND NOT COALESCE(deactivated, false)
-      AND ${ageSql()} >= ${ADULT_AGE}`; // under-18s and unknown ages are never listed
-    const params = [];
-    let paramCount = 1;
+      AND ${ageSql()} >= ${ADULT_AGE}
+        AND ${notBlockedSql('users.id', '$1')}`; // under-18s, unknown ages and blocked members are never listed
+    const params = [auth.decoded.userId];
+    let paramCount = 2;
 
     if (role && role !== 'All') {
       sql += ` AND role = $${paramCount}`;

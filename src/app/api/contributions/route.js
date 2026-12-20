@@ -7,6 +7,7 @@ import { awardSubmitXp, xpByContribution } from '@/lib/contribXp';
 import { CONTRIB_XP, RECORDINGS_PER_HOUR, RECORDINGS_PER_DAY, CONTRIBUTIONS_PER_HOUR } from '@/data/contribRules';
 import { safely } from '@/lib/savepoint';
 import { keepStreak } from '@/lib/streak';
+import { requireGuidelines, guidelinesResponse } from '@/lib/safety';
 
 const VALID_DIALECTS = dialects.map(d => d.id);
 const VALID_TYPES = ['correction', 'new_word', 'usage_example', 'error_flag', 'pronunciation_audio', 'interpretation'];
@@ -79,6 +80,12 @@ export async function POST(req) {
 
     if (!VALID_TYPES.includes(type)) {
       return Response.json({ error: 'Invalid contribution type' }, { status: 400 });
+    }
+    // Anything that can go public needs the guidelines first. A flag on a
+    // word only reaches custodians, so it doesn't.
+    if (type !== 'error_flag') {
+      const g = await requireGuidelines(decoded.userId);
+      if (g) return guidelinesResponse(g);
     }
     if (!VALID_DIALECTS.includes(dialect)) {
       return Response.json({ error: 'Invalid dialect' }, { status: 400 });

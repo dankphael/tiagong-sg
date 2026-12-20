@@ -9,6 +9,7 @@ import { XpToastHost } from "@/components/XpToast";
 import AppInstall from "@/components/AppInstall";
 import ReferralCounter from "@/components/ReferralCounter";
 import BirthdatePrompt from "@/components/BirthdatePrompt";
+import GuidelinesPrompt from "@/components/GuidelinesPrompt";
 
 // Display serif for headings: soft, slightly wonky optical sizes read as
 // hand-set signage rather than a template serif.
@@ -105,6 +106,7 @@ export default function RootLayout({ children }) {
           <AppInstall />
           <ReferralCounter />
           <BirthdatePrompt />
+          <GuidelinesPrompt />
         </AppProvider>
       </body>
     </html>

@@ -11,6 +11,7 @@ import DialectSeal from "@/components/DialectSeal";
 import { computeBadges } from "@/lib/badges";
 import ContribRank from "@/components/ContribRank";
 import Badge from "@/components/Badge";
+import { ReportButton, BlockButton } from "@/components/SafetyActions";
 import { Flame, PenLine, Calendar } from "lucide-react";
 
 const CONTRIB_LABELS = {
@@ -90,6 +91,12 @@ export default function MemberPage() {
         {memberSince && (
           <div style={{ fontSize: 13, color: 'var(--color-text-faint)', marginTop: 14, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
             <Calendar size={12} /> Member since {memberSince}
+          </div>
+        )}
+        {!isOwn && (
+          <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', marginTop: 8 }}>
+            <ReportButton targetType="user" targetId={profile.id} what={profile.firstName || 'this member'} />
+            <BlockButton userId={profile.id} name={profile.firstName} />
           </div>
         )}
         {isOwn && (

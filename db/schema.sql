@@ -41,6 +41,9 @@ CREATE TABLE users (
   -- neutral age screen: month and year only (migration 20261220010000)
   birth_year SMALLINT,
   birth_month SMALLINT CHECK (birth_month BETWEEN 1 AND 12),
+  -- Agreed to the community guidelines + safety reminder (asked once,
+  -- before the first comment, contribution, request or message)
+  guidelines_accepted_at TIMESTAMP,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -66,7 +69,8 @@ CREATE TABLE messages (
   body TEXT,
   metadata JSONB DEFAULT '{}',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  read_at TIMESTAMP
+  read_at TIMESTAMP,
+  removed_at TIMESTAMP -- taken down by an admin after a report
 );
 
 -- Contributions Table (Language Custodian program — corrections, new words,
@@ -225,3 +229,35 @@ CREATE TABLE referral_daily (
   signups INT NOT NULL DEFAULT 0,
   PRIMARY KEY (day, label)
 );
+-- A member reports a comment, a published contribution (variant), a chat
+-- or another member. snapshot keeps the reported text as it was, so the
+-- admin still sees it if the author edits or deletes it.
+CREATE TABLE reports (
+  id SERIAL PRIMARY KEY,
+  reporter_id INT REFERENCES users(id) ON DELETE SET NULL,
+  target_type VARCHAR(20) NOT NULL CHECK (target_type IN ('comment', 'variant', 'chat', 'user')),
+  target_id INT NOT NULL,
+  target_user_id INT REFERENCES users(id) ON DELETE SET NULL,
+  reason VARCHAR(30) NOT NULL CHECK (reason IN ('child_safety', 'harassment', 'inappropriate', 'personal_info', 'spam', 'other')),
+  note TEXT,
+  snapshot TEXT,
+  status VARCHAR(20) NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'dismissed', 'actioned')),
+  resolved_by INT REFERENCES users(id) ON DELETE SET NULL,
+  resolved_at TIMESTAMP,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX idx_reports_open ON reports(status, created_at DESC);
+CREATE INDEX idx_reports_reporter_time ON reports(reporter_id, created_at);
+ALTER TABLE reports ENABLE ROW LEVEL SECURITY;
+
+-- blocker_id has blocked blocked_id. Either direction stops requests,
+-- messages and Find people between the two.
+CREATE TABLE blocks (
+  blocker_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  blocked_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (blocker_id, blocked_id),
+  CHECK (blocker_id <> blocked_id)
+);
+CREATE INDEX idx_blocks_blocked ON blocks(blocked_id);
+ALTER TABLE blocks ENABLE ROW LEVEL SECURITY;

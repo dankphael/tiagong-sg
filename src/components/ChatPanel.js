@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import { MessageCircle, Send, Calendar, Check, X, ArrowLeft } from "lucide-react";
 import { getIcebreakers } from "@/lib/matching";
 import { useApp } from "@/components/AppProvider";
+import { ensureGuidelines } from "@/lib/guidelines";
+import { ReportButton, BlockButton } from "@/components/SafetyActions";
 
 const POLL_MS = 5000;
 
@@ -86,6 +88,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
   async function sendMessage(type, body, metadata) {
     const token = localStorage.getItem("auth_token");
     if (!token || !activeId) return;
+    if (!(await ensureGuidelines(currentUser?.id))) return;
     setError(null);
     const optimistic = { id: `pending-${Date.now()}`, connection_id: activeId, sender_id: currentUser.id, type, body, metadata: metadata || {}, created_at: new Date().toISOString(), _pending: true };
     setMessages(prev => [...prev, optimistic]);
@@ -185,7 +188,12 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                 style={{ alignItems: "center", justifyContent: "center", width: 44, height: 44, borderRadius: 8, background: "#F4EDE1", border: "1px solid #E3D7C3", color: "#5E4F3E", cursor: "pointer", flexShrink: 0 }}>
                 <ArrowLeft size={16} />
               </button>
-              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{active.connected_user_name}</span>
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0 }}>{active.connected_user_name}</span>
+              <div style={{ display: "flex", alignItems: "center", flexShrink: 0, fontWeight: 400 }}>
+                <ReportButton targetType="chat" targetId={active.id} what="this chat" />
+                <BlockButton userId={active.connected_user_id} name={active.connected_user_name}
+                  onChange={b => { if (b) setActiveId(null); }} />
+              </div>
             </div>
             <div style={{ flex: 1, padding: 20, overflowY: "auto", display: "flex", flexDirection: "column", gap: 10, maxHeight: "min(380px, 55vh)" }}>
               {threadLoading ? (
@@ -209,6 +217,13 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
               )}
               {messages.map(m => {
                 const isMe = m.sender_id === currentUser?.id;
+                if (m.removed) {
+                  return (
+                    <div key={m.id} style={{ alignSelf: isMe ? "flex-end" : "flex-start", fontSize: 13, fontStyle: "italic", color: "var(--color-text-muted)", padding: "6px 2px" }}>
+                      Message removed by tiagongSG
+                    </div>
+                  );
+                }
                 if (m.type === "meetup_proposal") {
                   const st = m.metadata?.status || "proposed";
                   return (

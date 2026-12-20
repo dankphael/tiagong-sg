@@ -2,9 +2,13 @@
 
 import { useCallback } from "react";
 import { useApp } from "@/components/AppProvider";
+import { ensureGuidelines } from "@/lib/guidelines";
 
 // POSTs a contribution. Resolves to { ok, data } or { ok: false, error }.
 export async function postContribution(body) {
+  if (body?.type !== "error_flag" && !(await ensureGuidelines())) {
+    return { ok: false, error: "Please agree to the community guidelines to share this." };
+  }
   const token = localStorage.getItem("auth_token");
   try {
     const res = await fetch("/api/contributions", {

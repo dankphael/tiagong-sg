@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useApp } from "@/components/AppProvider";
+import { ensureGuidelines } from "@/lib/guidelines";
 
 // Connections, connection requests and unread-message counts for the
 // signed-in member, plus the actions that change them. Shared by the People
@@ -88,8 +89,9 @@ export function useConnections() {
     }
   }
 
-  const sendRequest = (targetUserId, message = "", targetName = "") => {
-    if (!userId || userId === targetUserId) return Promise.resolve(false);
+  const sendRequest = async (targetUserId, message = "", targetName = "") => {
+    if (!userId || userId === targetUserId) return false;
+    if (!(await ensureGuidelines(userId))) return false;
     return act("/api/connections", { method: "POST", body: JSON.stringify({ receiverId: targetUserId, message }) },
       { success: targetName ? `Request sent to ${targetName}` : "Request sent", fallback: "Request failed" });
   };
