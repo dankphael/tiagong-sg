@@ -5,6 +5,7 @@ import { Mic, Square, Play, Pause, RotateCcw, Upload } from "lucide-react";
 import ConsentNote from "@/components/ConsentNote";
 
 const MAX_DURATION_MS = 10_000;
+const CONSENT_KEY = "tg_record_consent_v1";
 const MAX_BASE64_CHARS = 1_400_000; // keep in sync with server's MAX_AUDIO_BASE64_CHARS
 const MIME_CANDIDATES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
 const EXTENSION_MIME_TYPES = {
@@ -52,6 +53,11 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
   // Starts false to match server-rendered markup (recording needs browser
   // APIs unavailable during SSR), then flips after mount once we can check.
   const [recordSupported, setRecordSupported] = useState(false);
+  // The full "Before you record" note is shown once per device before the
+  // first recording; after that, the short line sits beside the button.
+  const [consentOk, setConsentOk] = useState(() => {
+    try { return typeof window === "undefined" || localStorage.getItem(CONSENT_KEY) === "1"; } catch { return true; }
+  });
   const [permissionError, setPermissionError] = useState(null);
   const [uploadError, setUploadError] = useState(null);
   const [recording, setRecording] = useState(false);
@@ -205,10 +211,21 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
     }
   }
 
+  if (!consentOk) {
+    return (
+      <div style={{ marginBottom: 16 }}>
+        <ConsentNote kind="full" onAccept={() => {
+          try { localStorage.setItem(CONSENT_KEY, "1"); } catch {}
+          setConsentOk(true);
+        }} />
+      </div>
+    );
+  }
+
   return (
     <div style={{ marginBottom: 16 }}>
       <input ref={fileInputRef} type="file" accept="audio/*" onChange={handleFileChange} style={{ display: "none" }} />
-      <ConsentNote kind="record" style={{ marginBottom: 10 }} />
+      <ConsentNote kind="short" style={{ marginBottom: 10 }} />
 
       {permissionError && (
         <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", fontSize: 13, marginBottom: 10 }}>
