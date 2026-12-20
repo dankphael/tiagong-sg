@@ -2,10 +2,18 @@
 // links. The Story Quiz's internal id is "situational-quiz", but links
 // (posts, the CMO's copy, the game's own report tag) say "story-quiz";
 // before this map those links fell through to Flashcards.
-export const LEARN_MODE_IDS = [
+
+// Story Quiz is switched off until the CLO rewrites its content (some of
+// the "correct" answers are garbled). While false it is left out of every
+// menu and link, and ?mode=story-quiz / situational-quiz opens the default
+// game. Set to true to bring it back; nothing else needs to change.
+export const STORY_QUIZ_ENABLED = false;
+
+const ALL_MODE_IDS = [
   "flashcards", "situational-quiz", "completing-sentence", "speed-round",
   "daily-challenge", "reverse-cards", "review",
 ];
+export const LEARN_MODE_IDS = ALL_MODE_IDS.filter(m => STORY_QUIZ_ENABLED || m !== "situational-quiz");
 
 const MODE_ALIASES = {
   "story-quiz": "situational-quiz",
@@ -24,8 +32,8 @@ const MODE_ALIASES = {
 export function resolveLearnMode(raw) {
   if (!raw) return null;
   const key = String(raw).trim().toLowerCase().replace(/[\s_]+/g, "-");
-  if (LEARN_MODE_IDS.includes(key)) return key;
-  return MODE_ALIASES[key] || null;
+  const mode = MODE_ALIASES[key] || key;
+  return LEARN_MODE_IDS.includes(mode) ? mode : null;
 }
 
 export const LEARN_MODE_LABELS = {

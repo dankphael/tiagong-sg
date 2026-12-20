@@ -7,7 +7,7 @@ import Image from "next/image";
 import { useApp } from "@/components/AppProvider";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
-import { resolveLearnMode } from "@/lib/learnModes";
+import { resolveLearnMode, LEARN_MODE_IDS, STORY_QUIZ_ENABLED } from "@/lib/learnModes";
 import { ContributeCallout } from "@/components/ui";
 import DialectSwitcher from "@/components/DialectSwitcher";
 import Flashcards from "@/components/games/Flashcards";
@@ -19,7 +19,7 @@ import ReverseCards from "@/components/games/ReverseCards";
 import Review from "@/components/games/Review";
 import { ArrowLeft, ArrowUp, Flame } from "lucide-react";
 
-const MODES = [
+const ALL_MODES = [
   { mode: "flashcards", art: "game-flashcards", label: "Flashcards", desc: "Tap to flip & learn" },
   { mode: "situational-quiz", art: "game-story-quiz", label: "Story Quiz", desc: "Real-life scenarios" },
   { mode: "completing-sentence", art: "game-fill-blank", label: "Fill in Blank", desc: "Complete sentences" },
@@ -28,6 +28,8 @@ const MODES = [
   { mode: "reverse-cards", art: "game-reverse", label: "Reverse Cards", desc: "English → dialect" },
   { mode: "review", art: "game-review", label: "Review", desc: "Cards you don't know yet" },
 ];
+// Modes switched off in src/lib/learnModes.js (Story Quiz, for now) drop out here.
+const MODES = ALL_MODES.filter(m => LEARN_MODE_IDS.includes(m.mode));
 
 
 function LearnDialectContent() {
@@ -75,8 +77,8 @@ function LearnDialectContent() {
   }
 
   useEffect(() => {
-    // Accepts the names used in links too: ?mode=story-quiz opens the
-    // Story Quiz (its id is "situational-quiz"), not the Flashcards default.
+    // Accepts the names used in links too (?mode=fill-in-blank and so on).
+    // A switched-off mode resolves to null, so the default game opens.
     const mode = resolveLearnMode(searchParams.get('mode'));
     if (mode && MODES.some(m => m.mode === mode)) {
       setLessonMode(mode);
@@ -128,7 +130,7 @@ function LearnDialectContent() {
       {lessonMode === "flashcards" && (
         <Flashcards dialect={dialect} dialectId={dialectId} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} onSwitchMode={pickMode} />
       )}
-      {lessonMode === "situational-quiz" && (
+      {STORY_QUIZ_ENABLED && lessonMode === "situational-quiz" && (
         <StoryQuiz dialect={dialect} dialectId={dialectId} onSwitchMode={pickMode} />
       )}
       {lessonMode === "completing-sentence" && (

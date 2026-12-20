@@ -10,7 +10,7 @@ import { resolveLearnMode, LEARN_MODE_LABELS } from "@/lib/learnModes";
 
 export default function LearnIndexPage() {
   const { progress } = useApp();
-  // /learn?mode=story-quiz (and the other modes) has no dialect yet: carry
+  // /learn?mode=fill-in-blank (and the other modes) has no dialect yet: carry
   // the mode into each dialect's link so picking one opens that game rather
   // than the Flashcards default. Read after mount so the page stays static.
   const [mode, setMode] = useState(null);
@@ -22,7 +22,7 @@ export default function LearnIndexPage() {
   return (
     <div style={{ maxWidth: 960, margin: "0 auto", padding: "40px 20px 0" }} className="fade-up">
       <Signboard chinese="学方言" title="Choose a dialect" eyebrow="Start learning">
-        Flashcards, story quizzes and a daily challenge for each one. Pick the dialect your family speaks, or the one you&apos;re curious about.
+        Flashcards, fill-in-the-blank and a daily challenge for each one. Pick the dialect your family speaks, or the one you&apos;re curious about.
       </Signboard>
       {mode && (
         <p className="learn-mode-hint" role="status">
