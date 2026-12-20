@@ -11,6 +11,11 @@ const DICTIONARY_VERSION = createHash('sha256')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: {
+    // No 2048/3840 widths: the largest picture is 2400px wide and phones
+    // never need more than ~1200. The live hero was fetched at w=3840.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+  },
   env: {
     DICTIONARY_VERSION,
   },

@@ -912,6 +912,9 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 }
 
 /* Visually hidden, still read by screen readers */
+/* Plain links inside running text (no class or inline style of their own)
+   were browser-default blue. :where() keeps this easy to override. */
+:where(p, li, dd, td) > a:where(:not([class]):not([style])) { color: var(--color-primary); font-weight: 600; text-underline-offset: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ── Community hub ───────────────────────────────────────── */
