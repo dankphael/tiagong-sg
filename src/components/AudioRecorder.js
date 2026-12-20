@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Mic, Square, Play, Pause, RotateCcw, Upload } from "lucide-react";
+import ConsentNote from "@/components/ConsentNote";
 
 const MAX_DURATION_MS = 10_000;
 const MAX_BASE64_CHARS = 1_400_000; // keep in sync with server's MAX_AUDIO_BASE64_CHARS
@@ -207,6 +208,7 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
   return (
     <div style={{ marginBottom: 16 }}>
       <input ref={fileInputRef} type="file" accept="audio/*" onChange={handleFileChange} style={{ display: "none" }} />
+      <ConsentNote kind="record" style={{ marginBottom: 10 }} />
 
       {permissionError && (
         <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", fontSize: 13, marginBottom: 10 }}>
