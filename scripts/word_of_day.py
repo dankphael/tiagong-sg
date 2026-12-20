@@ -26,6 +26,20 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from audit_dictionary import audit  # noqa: E402
 
 OUT = ROOT / "public" / "word-of-the-day.json"
+try:
+    import opencc
+    T2S = opencc.OpenCC("t2s").convert
+except ImportError:
+    sys.exit("needs OpenCC: pip install opencc-python-reimplemented")
+
+
+def simplified_ok(w):
+    """simplified must be the same word as traditional (empty is fine): not a
+    Mandarin equivalent, even one of the same length (禮拜 -> 星期)."""
+    t, s = w["headword"].get("traditional") or "", w["headword"].get("simplified")
+    if not s:
+        return True
+    return len(s) == len(t) and all(a == b or a == T2S(b) or T2S(a) == T2S(b) for a, b in zip(s, t))
 START = "2027-01-01"
 FIRST_TAGS = {"family", "food", "greetings", "politeness", "drink"}
 # Days that should show a particular word (CNY 2027 = 6 Feb). Ids must pass the rules.
@@ -38,6 +52,7 @@ def eligible(w, flagged):
     d = (w.get("definitions") or [{}])[0]
     return (
         w["id"] not in flagged
+        and simplified_ok(w)
         and w["headword"].get("traditional")
         and w["headword"].get("romanized")
         and d.get("english")
