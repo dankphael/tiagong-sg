@@ -26,11 +26,11 @@ export default function DialectSwitcher({ dialect }) {
         aria-label={`${dialect.name}: switch dialect`}
         style={{ display: "flex", alignItems: "center", gap: 8, background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", padding: 0, textAlign: "left" }}>
         <div>
-          <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 700, color: "var(--color-text)", display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", fontWeight: 700, color: "var(--color-text)", display: "flex", alignItems: "center", gap: 8 }}>
             {dialect.name}
             <ChevronDown size={20} style={{ opacity: 0.6, transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
           </div>
-          <div style={{ fontSize: 18, color: dialect.color, fontFamily: "var(--font-chinese)" }}>{dialect.chinese}</div>
+          <div style={{ fontSize: "1.125rem", color: dialect.color, fontFamily: "var(--font-chinese)" }}>{dialect.chinese}</div>
         </div>
       </button>
       {open && (
@@ -40,13 +40,13 @@ export default function DialectSwitcher({ dialect }) {
               style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "10px 14px", background: d.id === dialect.id ? `${d.color}12` : "white", border: "none", borderBottom: "1px solid var(--color-border)", cursor: "pointer", fontFamily: "inherit", textAlign: "left" }}>
               <SealChip dialect={d} size="sm" />
               <div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: "var(--color-text)" }}>{d.name}</div>
-                <div style={{ fontSize: 13, color: d.color, fontFamily: "var(--font-chinese)" }}>{d.chinese}</div>
+                <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text)" }}>{d.name}</div>
+                <div style={{ fontSize: "0.8125rem", color: d.color, fontFamily: "var(--font-chinese)" }}>{d.chinese}</div>
               </div>
             </button>
           ))}
           <button onClick={() => { setOpen(false); router.push('/learn'); }}
-            style={{ display: "block", width: "100%", padding: "10px 14px", background: "var(--color-surface)", border: "none", cursor: "pointer", fontFamily: "inherit", textAlign: "left", fontSize: 14, color: "var(--color-text-secondary)", fontWeight: 600 }}>
+            style={{ display: "block", width: "100%", padding: "10px 14px", background: "var(--color-surface)", border: "none", cursor: "pointer", fontFamily: "inherit", textAlign: "left", fontSize: "0.875rem", color: "var(--color-text-secondary)", fontWeight: 600 }}>
             All dialects →
           </button>
         </div>
