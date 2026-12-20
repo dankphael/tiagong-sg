@@ -10,23 +10,23 @@ Next = this quarter, Later = when the numbers justify it.
 - [ ] **CLO** Decide the Hokkien romanisation: `Golden_Standard.md` says POJ, but its own examples and the Qwen importer use Tâi-lô spellings (`tsia̍h`). Pick one, then plan the conversion.
 - [ ] **CLO** Fix known errors: 你好 stored as `nei5 hou3` (should be `nei5 hou2`); ~226 Cantonese entries labelled `poj` instead of `jyutping`; Hakka entry "chit4 po3 mi5" looks like Hokkien.
 - [ ] **CLO** Write the vetting workflow: how an AI draft or member submission becomes "verified" (who, how many checks, what custodians see).
-- [ ] **Community** Recruit 12+ Android testers for the Play Store closed test (they keep the app 14 days). Draft the invitation.
-- [ ] **Community** List clan associations / community groups to approach for native-speaker reviewers (custodians).
+- [ ] **Community** Recruit 12+ Android testers for the Play Store closed test (they keep the app 14 days). Draft the invitation. Invitation, join steps and 14-day plan drafted: `ops/community/play-testers.md`; owner sends once the CTO has the opt-in link.
+- [x] **Community** List clan associations / community groups to approach for native-speaker reviewers (custodians): `ops/community/partners.md`.
 - [x] **CMO** Brand voice guide for three audiences (grandparents, parents, students) and a first 4-week content calendar (drafts in `marketing/`; phrases await CLO sign-off).
 
 ## Next
 - [ ] **CTO** Search that ignores spelling system + optional "Singapore spelling" field.
 - [ ] **CLO** Dictionary fixes as PRs: relabel spelling systems → archive 155 broken entries → redraft batches.
 - [ ] **CTO** Private `?from=` referral count (spec in `ops/marketing/channels.md`).
-- [ ] **CTO + Community** All-ages Play listing: Families policy requirements, age check, what children can and can't do (messages, mentor matching, recordings), parental consent; plan before submitting.
+- [ ] **CTO + Community** All-ages Play listing: Families policy requirements, age check, what children can and can't do (messages, mentor matching, recordings), parental consent; plan before submitting. Community policy drafted: `ops/community/child-safety.md`, `consent-form.md`; children's privacy wording in `privacy-policy-children.md` (PR #45) and the CTO's `/privacy` (PR #49).
 - [ ] **Owner** Create the project contact email; open Instagram, Facebook Page, TikTok.
 - [ ] **CTO** App Phase 2: Play Store package (Bubblewrap TWA), `/.well-known/assetlinks.json`, privacy policy page, data-safety form answers.
 - [ ] **CMO** Play Store listing: name, short + long description, screenshots brief (drafted: `marketing/play-listing.md`), launch campaign.
 - [ ] **CTO** Remaining mobile audit items: shorter dictionary pages (15 at a time + "Show more"), slimmer page banners, faint text, plainer labels.
 - [ ] **CLO** Weekly Qwen batch per dialect (rotate Hokkien, Cantonese, Teochew, Hakka, Hainanese); topics chosen from search terms with no results.
 - [ ] **CLO** Game ideas backlog: Word of the day, listening quiz from real recordings, family-phrase challenges for grandparent + grandchild.
-- [ ] **Community** Moderation guidelines for comments and messages; support inbox process.
-- [ ] **Community** Grants and sponsorship shortlist (heritage, arts and community funds), with deadlines.
+- [ ] **Community** Moderation guidelines for comments and messages; support inbox process. Draft: `ops/community/guidelines.md` (support contact: [project email]).
+- [x] **Community** Grants and sponsorship shortlist (heritage, arts and community funds), with deadlines: `ops/community/grants.md`.
 - [ ] **CTO** Error alerts, database backups check, uptime check.
 
 ## Later
