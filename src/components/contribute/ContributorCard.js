@@ -24,7 +24,7 @@ export default function ContributorCard({ userId }) {
   const next = getNextContribRank(xp);
   return (
     <div className="card" style={{ padding: 24 }}>
-      <div style={{ fontSize: "0.8125rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 12 }}>Contributor</div>
+      <div style={{ fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 12 }}>Contributor</div>
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
         {rank && <span lang="zh" style={{ fontFamily: "var(--font-chinese-display)", fontSize: "1.625rem", color: "var(--color-primary)", lineHeight: 1 }}>{rank.chinese}</span>}
         <div>

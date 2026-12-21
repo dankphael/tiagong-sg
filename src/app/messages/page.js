@@ -89,7 +89,7 @@ export default function MessagesPage({ searchParams }) {
         {conn.unreadCounts[c.id] > 0 && <span className="inbox-count">{conn.unreadCounts[c.id]}</span>}
       </Link>
       <button type="button" onClick={() => setRemoveConfirm({ id: c.id, name: c.connected_user_name })}
-        style={{ width: "100%", padding: 8, borderRadius: 8, background: "transparent", color: "#A3271F", border: "1px solid #A3271F40", fontSize: "0.8125rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+        style={{ width: "100%", padding: 8, borderRadius: 8, background: "transparent", color: "#A3271F", border: "1px solid #A3271F40", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
         Remove connection
       </button>
     </div>

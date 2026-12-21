@@ -97,7 +97,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={{ phrase: q.options[q.correctIndex], chinese: q.chinese, meaning: q.english, romanisation: q.romanisation, staticSource: q.staticSource, wordId: q.wordId }} gameMode="daily-challenge" />
         </div>
-        <div style={{ fontSize: "0.8125rem", letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Translate</div>
+        <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Translate</div>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", fontWeight: 700, color: "white" }}>{q.english}</div>
         {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.125rem", color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{q.chinese}</div>}
       </div>

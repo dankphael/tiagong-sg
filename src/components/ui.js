@@ -92,7 +92,7 @@ export function DialectTooltip({ phrase, meaning, romanization, color = "#A3271F
             {meaning}
           </div>
           {romanization && (
-            <div style={{ fontSize: "0.8125rem", color: "var(--color-text-faint)", fontStyle: "italic" }}>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-faint)", fontStyle: "italic" }}>
               {romanization}
             </div>
           )}

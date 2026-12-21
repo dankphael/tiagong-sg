@@ -9,7 +9,7 @@ import { REPORT_REASONS } from "@/lib/reportReasons";
 
 const linkButton = {
   background: "none", border: "none", cursor: "pointer", fontFamily: "inherit",
-  fontSize: "0.8125rem", fontWeight: 600, color: "#6E5B46", padding: "0 6px", minHeight: 44,
+  fontSize: "0.875rem", fontWeight: 600, color: "#6E5B46", padding: "0 6px", minHeight: 44,
   display: "inline-flex", alignItems: "center", gap: 4,
 };
 

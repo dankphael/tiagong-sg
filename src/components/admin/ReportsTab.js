@@ -88,7 +88,7 @@ export default function ReportsTab({ onCount }) {
                   <div style={{ fontWeight: 700, fontSize: "0.9375rem", color: child ? "#A3271F" : "#1B1511" }}>
                     {REASON_LABEL[r.reason] || r.reason} · {TARGET_LABEL[r.targetType] || r.targetType}
                   </div>
-                  <div style={{ fontSize: "0.8125rem", color: "#6E5B46" }}>
+                  <div style={{ fontSize: "0.875rem", color: "#6E5B46" }}>
                     {relativeTime(r.createdAt)}{!open && ` · ${r.status}`}
                   </div>
                 </div>

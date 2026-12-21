@@ -140,7 +140,7 @@ export default function ContributionModal({ word, type, onClose }) {
         <div id={titleId} style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "#1B1511", marginBottom: 4 }}>{title}</div>
         <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 8 }}>{word.phrase} · {word.meaning}</div>
         {type !== "error_flag" && (
-          <div style={{ fontSize: "0.8125rem", color: "#6E5B46", background: "#F4EDE1", border: "1px solid #EBE1CF", borderRadius: 8, padding: "8px 12px", marginBottom: 16 }}>
+          <div style={{ fontSize: "0.875rem", color: "#6E5B46", background: "#F4EDE1", border: "1px solid #EBE1CF", borderRadius: 8, padding: "8px 12px", marginBottom: 16 }}>
             This goes live right away, added alongside the existing entry — it doesn&apos;t replace it. The community votes on it from there; a custodian can still remove anything that shouldn&apos;t be up.
           </div>
         )}
@@ -215,7 +215,7 @@ export default function ContributionModal({ word, type, onClose }) {
         </details>
 
         {CONTRIB_XP[type] && (
-          <p style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", margin: "0 0 16px" }}>
+          <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", margin: "0 0 16px" }}>
             {CONTRIB_XP[type].now > 0 && <>Earns <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].now} points</strong> now and </>}
             <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].confirmed} points</strong> {type === "error_flag" ? "if a custodian confirms the problem" : "when someone upvotes it"}.
           </p>

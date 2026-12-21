@@ -75,7 +75,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={{ phrase: exercise.sentence, meaning: exercise.meaning, staticSource: exercise.staticSource, wordId: exercise.wordId }} gameMode="fill-in-blank" />
         </div>
-        <div style={{ fontSize: "0.8125rem", letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Fill in the blank</div>
+        <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Fill in the blank</div>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: "2.25rem", fontWeight: 700, color: "white", lineHeight: 1.8, flexWrap: "wrap" }}>
           {parts.map((part, idx) => (
             <span key={idx}>
@@ -120,7 +120,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
               {selectedAnswer === exercise.correctIndex ? "Correct!" : "Not quite."}
             </div>
             {selectedAnswer !== exercise.correctIndex && (
-              <div style={{ fontSize: "0.8125rem", color: "#5E4F3E", marginTop: 2 }}>
+              <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginTop: 2 }}>
                 Answer: <strong>{exercise.options[exercise.correctIndex]}</strong>
               </div>
             )}

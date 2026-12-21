@@ -41,7 +41,7 @@ export default function DialectSwitcher({ dialect }) {
               <SealChip dialect={d} size="sm" />
               <div>
                 <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text)" }}>{d.name}</div>
-                <div style={{ fontSize: "0.8125rem", color: d.color, fontFamily: "var(--font-chinese)" }}>{d.chinese}</div>
+                <div style={{ fontSize: "0.875rem", color: d.color, fontFamily: "var(--font-chinese)" }}>{d.chinese}</div>
               </div>
             </button>
           ))}

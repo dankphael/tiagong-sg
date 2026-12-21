@@ -175,9 +175,9 @@ function LearnDialectContent() {
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ fontSize: "1.25rem" }}>{getLevel(xp).icon}</span>
             <span style={{ fontWeight: 700, fontSize: "0.875rem", color: "#1B1511" }}>{getLevel(xp).name}</span>
-            <span style={{ fontSize: "0.8125rem", color: "#6E5B46" }}>• {xp} points</span>
+            <span style={{ fontSize: "0.875rem", color: "#6E5B46" }}>• {xp} points</span>
           </div>
-          <div style={{ fontSize: "0.8125rem", color: "#6E5B46" }}>
+          <div style={{ fontSize: "0.875rem", color: "#6E5B46" }}>
             {getNextLevel(xp) ? `${getNextLevel(xp).minXP - xp} points to ${getNextLevel(xp).name}` : "Max Level!"}
           </div>
         </div>
@@ -185,7 +185,7 @@ function LearnDialectContent() {
           <div style={{ width: `${getLevelProgress(xp)}%`, height: "100%", background: getLevel(xp).color, borderRadius: 4, transition: "width 0.5s ease" }} />
         </div>
         {streak > 0 && (
-          <div style={{ marginTop: 8, fontSize: "0.8125rem", color: "#7A5718", fontWeight: 600 }}>
+          <div style={{ marginTop: 8, fontSize: "0.875rem", color: "#7A5718", fontWeight: 600 }}>
             <Flame size={16} /> {streak} day streak
           </div>
         )}

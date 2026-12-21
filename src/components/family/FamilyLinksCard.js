@@ -251,7 +251,7 @@ export default function FamilyLinksCard() {
                       <li key={c.id} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", fontSize: "0.9375rem" }}>
                         <span style={{ fontFamily: "var(--font-chinese)", fontWeight: 700 }}>{c.characters}</span>
                         <span style={{ color: "#5E4F3E", flex: 1, minWidth: 80 }}>{c.english}</span>
-                        <span style={{ fontSize: "0.8125rem", color: "#7A5718" }}>{STATUS[c.status] || c.status}</span>
+                        <span style={{ fontSize: "0.875rem", color: "#7A5718" }}>{STATUS[c.status] || c.status}</span>
                         {c.clipId && <button type="button" onClick={() => play(c.clipId)} style={light} aria-label={`Play ${c.english}`}><Play size={15} aria-hidden="true" /> Play</button>}
                         {confirmDelete === c.id ? (
                           <>

@@ -85,7 +85,7 @@ function CommunityStrip() {
         <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text)", display: "flex", alignItems: "center", gap: 6 }}>
           <Sparkles size={15} color="#A3271F" /> Just happened
         </div>
-        <Link href="/community" style={{ fontSize: "0.8125rem", fontWeight: 600, color: "#7A5718", textDecoration: "none" }}>See all →</Link>
+        <Link href="/community" style={{ fontSize: "0.875rem", fontWeight: 600, color: "#7A5718", textDecoration: "none" }}>See all →</Link>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {activity.map((item, i) => {
@@ -98,7 +98,7 @@ function CommunityStrip() {
                   ? <Link href={`/member/${item.userId}`} prefetch={false} style={{ fontWeight: 600, color: "var(--color-text)", textDecoration: "none" }}>{item.name}</Link>
                   : <span style={{ fontWeight: 600 }}>{item.name}</span>}
                 <span style={{ color: "var(--color-text-muted)" }}> {item.label}</span>
-                <span style={{ fontSize: "0.8125rem", color: "var(--color-text-faint)" }}> · {relativeTime(item.at)}</span>
+                <span style={{ fontSize: "0.875rem", color: "var(--color-text-faint)" }}> · {relativeTime(item.at)}</span>
               </div>
             </div>
           );
@@ -159,11 +159,11 @@ function DialectPlatformContent() {
             <Flame size={28} color={dailyCompleted ? "#D9B46A" : "var(--color-text-faint)"} fill={dailyCompleted ? "#D9B46A" : "none"} />
             <div>
               <div style={{ fontSize: "1.375rem", fontWeight: 700, color: "var(--color-text)" }}>{streak}</div>
-              <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>day streak</div>
+              <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>day streak</div>
             </div>
           </div>
           <div className="card" style={{ padding: 20 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.8125rem", color: "var(--color-text-muted)", marginBottom: 6 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 6 }}>
               <span>{level?.icon} {level?.name}</span>
               <span>{xp} points</span>
             </div>
@@ -171,7 +171,7 @@ function DialectPlatformContent() {
               <div className="progress-fill" style={{ width: levelProgress + "%", background: level?.color || "var(--color-primary)" }} />
             </div>
             {nextLevel && (
-              <div style={{ fontSize: "0.8125rem", color: "var(--color-text-faint)", marginTop: 6 }}>{nextLevel.minXP - xp} points to {nextLevel.name}</div>
+              <div style={{ fontSize: "0.875rem", color: "var(--color-text-faint)", marginTop: 6 }}>{nextLevel.minXP - xp} points to {nextLevel.name}</div>
             )}
           </div>
         </div>
@@ -181,7 +181,7 @@ function DialectPlatformContent() {
         <Link href={`/learn/${dialect.id}?mode=daily-challenge`} style={{ textDecoration: "none" }}>
           <div className="card card-hover" style={{ padding: 28, marginBottom: 20, background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 100%)", border: "1px solid #3D2A18", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
             <div>
-              <div style={{ fontSize: "0.8125rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 6 }}>
+              <div style={{ fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 6 }}>
                 {dailyCompleted ? "Done for today" : "Today's Challenge"}
               </div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.5rem", color: "#F4EDE1" }}>

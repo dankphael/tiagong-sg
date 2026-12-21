@@ -163,7 +163,7 @@ export default function MatchPreferencesFields({ form, setForm }) {
         <textarea value={form.bio || ""} onChange={e => setForm(f => ({ ...f, bio: e.target.value.slice(0, 500) }))} className="input"
           placeholder="Share a bit about your dialect journey or what you're hoping to find here..."
           style={{ minHeight: 90, resize: "vertical", fontFamily: "inherit", padding: 12 }} />
-        <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginTop: 4, textAlign: "right" }}>{(form.bio || "").length}/500</div>
+        <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 4, textAlign: "right" }}>{(form.bio || "").length}/500</div>
       </Field>
     </div>
   );

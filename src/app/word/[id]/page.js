@@ -47,7 +47,7 @@ export default async function WordPage({ params }) {
   const w = getWord(id);
   if (!w) notFound();
 
-  const label = { fontSize: "0.8125rem", fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "#6E5B46", marginBottom: 8 };
+  const label = { fontSize: "0.875rem", fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "#6E5B46", marginBottom: 8 };
   return (
     <div style={{ maxWidth: 640, margin: "0 auto", padding: "32px 20px 48px" }}>
       <nav style={{ fontSize: "0.9375rem", marginBottom: 8 }}>

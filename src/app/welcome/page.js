@@ -115,7 +115,7 @@ export default function WelcomePage() {
                 onClick={() => pickDialect(d)}>
                 <Image src={`/images/emblem-${d.id}.webp`} alt="" width={72} height={72} style={{ display: "block", margin: "0 auto 10px" }} />
                 <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.125rem", fontWeight: 700 }}>{d.name}</div>
-                <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginTop: 4 }}>{d.speakers}</div>
+                <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 4 }}>{d.speakers}</div>
               </button>
             ))}
           </div>

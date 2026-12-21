@@ -146,7 +146,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
   return (
     <div className="chat-layout" style={{ gap: 20, minHeight: 480 }}>
       <div className={`card${active ? " chat-list-col-hidden-mobile" : ""}`} style={{ padding: 0, overflow: "hidden" }}>
-        <div style={{ padding: "16px 18px", borderBottom: "1px solid #E3D7C3", fontSize: "0.8125rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700 }}>Chats</div>
+        <div style={{ padding: "16px 18px", borderBottom: "1px solid #E3D7C3", fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700 }}>Chats</div>
         {connectionsLoading ? (
           <div style={{ padding: "10px 18px" }}>
             {[0, 1, 2].map(i => (
@@ -164,9 +164,9 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                 style={{ width: "100%", textAlign: "left", padding: "14px 18px", border: "none", borderBottom: "1px solid #EBE1CF", background: activeId === c.id ? "#F4EDE1" : "white", cursor: "pointer", fontFamily: "inherit" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
                   <div style={{ fontWeight: 700, fontSize: "0.875rem", color: "#1B1511" }}>{c.connected_user_name}</div>
-                  {c.connected_user_verified && <span style={{ fontSize: "0.8125rem", color: "#7A5718" }}>✓</span>}
+                  {c.connected_user_verified && <span style={{ fontSize: "0.875rem", color: "#7A5718" }}>✓</span>}
                 </div>
-                <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                   {c.last_message_body || "Say hello 👋"}
                 </div>
               </button>
@@ -204,7 +204,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                 </div>
               ) : messages.length === 0 && (
                 <div style={{ marginBottom: 8 }}>
-                  <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginBottom: 8 }}>Not sure how to start? Try:</div>
+                  <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 8 }}>Not sure how to start? Try:</div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                     {icebreakers.map((text, i) => (
                       <button key={i} onClick={() => sendMessage("text", text)}
@@ -219,7 +219,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                 const isMe = m.sender_id === currentUser?.id;
                 if (m.removed) {
                   return (
-                    <div key={m.id} style={{ alignSelf: isMe ? "flex-end" : "flex-start", fontSize: "0.8125rem", fontStyle: "italic", color: "var(--color-text-muted)", padding: "6px 2px" }}>
+                    <div key={m.id} style={{ alignSelf: isMe ? "flex-end" : "flex-start", fontSize: "0.875rem", fontStyle: "italic", color: "var(--color-text-muted)", padding: "6px 2px" }}>
                       Message removed by tiagongSG
                     </div>
                   );
@@ -238,15 +238,15 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                       ) : st === "declined" ? (
                         <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#A3271F" }}>Declined</div>
                       ) : isMe ? (
-                        <div style={{ fontSize: "0.8125rem", color: "#7A5718", fontWeight: 600 }}>Waiting for response…</div>
+                        <div style={{ fontSize: "0.875rem", color: "#7A5718", fontWeight: 600 }}>Waiting for response…</div>
                       ) : (
                         <div style={{ display: "flex", gap: 8 }}>
                           <button onClick={() => respondToProposal(m.id, "decline_meetup")}
-                            style={{ flex: 1, padding: "8px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", border: "1px solid #A3271F40", fontSize: "0.8125rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                            style={{ flex: 1, padding: "8px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", border: "1px solid #A3271F40", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                             <X size={13} /> Decline
                           </button>
                           <button onClick={() => respondToProposal(m.id, "accept_meetup")}
-                            style={{ flex: 1, padding: "8px", borderRadius: 8, background: "#2F6B5A", color: "white", border: "none", fontSize: "0.8125rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                            style={{ flex: 1, padding: "8px", borderRadius: 8, background: "#2F6B5A", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                             <Check size={13} /> Accept
                           </button>
                         </div>
@@ -259,7 +259,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                     <div style={{ padding: "10px 14px", borderRadius: 14, background: isMe ? "#1B1511" : "#F4EDE1", color: isMe ? "#F4EDE1" : "#1B1511", fontSize: "0.875rem", opacity: m._pending ? 0.6 : 1 }}>
                       {m.body}
                     </div>
-                    <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginTop: 3, textAlign: isMe ? "right" : "left" }}>{fmtTime(m.created_at)}</div>
+                    <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 3, textAlign: isMe ? "right" : "left" }}>{fmtTime(m.created_at)}</div>
                   </div>
                 );
               })}
@@ -267,7 +267,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
             </div>
 
             {error && (
-              <div style={{ padding: "8px 20px", fontSize: "0.8125rem", color: "#A3271F" }}>{error}</div>
+              <div style={{ padding: "8px 20px", fontSize: "0.875rem", color: "#A3271F" }}>{error}</div>
             )}
 
             {proposing && (
@@ -278,13 +278,13 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                 </div>
                 <input type="text" value={proposal.place} onChange={e => setProposal(p => ({ ...p, place: e.target.value }))} placeholder="Where? e.g. Toa Payoh Kopitiam" className="input" style={{ width: "100%", height: 38, marginBottom: 8 }} />
                 <div style={{ display: "flex", gap: 8 }}>
-                  <button onClick={() => setProposing(false)} style={{ flex: 1, padding: "8px", borderRadius: 8, background: "white", border: "1px solid #E3D7C3", fontSize: "0.8125rem", cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>Cancel</button>
+                  <button onClick={() => setProposing(false)} style={{ flex: 1, padding: "8px", borderRadius: 8, background: "white", border: "1px solid #E3D7C3", fontSize: "0.875rem", cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>Cancel</button>
                   <button onClick={() => {
                     if (!proposal.date || !proposal.place) { setError("Date and place are required"); return; }
                     sendMessage("meetup_proposal", null, proposal);
                     setProposing(false);
                     setProposal({ date: "", time: "", place: "" });
-                  }} style={{ flex: 1, padding: "8px", borderRadius: 8, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.8125rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>Propose Meetup</button>
+                  }} style={{ flex: 1, padding: "8px", borderRadius: 8, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>Propose Meetup</button>
                 </div>
               </div>
             )}

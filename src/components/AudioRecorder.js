@@ -228,12 +228,12 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
       <ConsentNote kind="short" style={{ marginBottom: 10 }} />
 
       {permissionError && (
-        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", fontSize: "0.8125rem", marginBottom: 10 }}>
+        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", fontSize: "0.875rem", marginBottom: 10 }}>
           {permissionError}
         </div>
       )}
       {uploadError && (
-        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", fontSize: "0.8125rem", marginBottom: 10 }}>
+        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", fontSize: "0.875rem", marginBottom: 10 }}>
           {uploadError}
         </div>
       )}
@@ -247,7 +247,7 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
             </button>
           )}
           {!recordSupported && (
-            <div style={{ fontSize: "0.8125rem", color: "#6E5B46" }}>
+            <div style={{ fontSize: "0.875rem", color: "#6E5B46" }}>
               Recording isn&apos;t available in this browser — you can still upload a clip.
             </div>
           )}

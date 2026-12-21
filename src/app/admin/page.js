@@ -190,13 +190,13 @@ export default function AdminPage() {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10, flexWrap: "wrap", gap: 8 }}>
                   <div>
                     <div style={{ fontWeight: 700, fontSize: "0.9375rem", color: "#1B1511" }}>{app.first_name} {app.last_name}</div>
-                    <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>{app.email}</div>
+                    <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>{app.email}</div>
                   </div>
-                  <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>{new Date(app.created_at).toLocaleDateString()}</div>
+                  <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>{new Date(app.created_at).toLocaleDateString()}</div>
                 </div>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
                   {(Array.isArray(app.dialects) ? app.dialects : []).map(d => (
-                    <span key={d} style={{ fontSize: "0.8125rem", background: "#F5F0EA", color: "#5E4F3E", padding: "3px 10px", borderRadius: 8, fontWeight: 600, textTransform: "capitalize" }}>{d}</span>
+                    <span key={d} style={{ fontSize: "0.875rem", background: "#F5F0EA", color: "#5E4F3E", padding: "3px 10px", borderRadius: 8, fontWeight: 600, textTransform: "capitalize" }}>{d}</span>
                   ))}
                 </div>
                 {app.background && (
@@ -258,33 +258,33 @@ export default function AdminPage() {
                   <div>
                     <div style={{ fontWeight: 700, fontSize: "0.875rem", color: "#1B1511" }}>
                       {u.first_name} {u.last_name}
-                      {u.account_type === "admin" && <span style={{ marginLeft: 8, fontSize: "0.8125rem", background: "#1B1511", color: "#F4EDE1", padding: "2px 8px", borderRadius: 6, fontWeight: 700 }}>ADMIN</span>}
-                      {u.deactivated && <span style={{ marginLeft: 8, fontSize: "0.8125rem", background: "#FDEDEC", color: "#A3271F", padding: "2px 8px", borderRadius: 6, fontWeight: 700 }}>DEACTIVATED</span>}
+                      {u.account_type === "admin" && <span style={{ marginLeft: 8, fontSize: "0.875rem", background: "#1B1511", color: "#F4EDE1", padding: "2px 8px", borderRadius: 6, fontWeight: 700 }}>ADMIN</span>}
+                      {u.deactivated && <span style={{ marginLeft: 8, fontSize: "0.875rem", background: "#FDEDEC", color: "#A3271F", padding: "2px 8px", borderRadius: 6, fontWeight: 700 }}>DEACTIVATED</span>}
                     </div>
-                    <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>{u.email} · {u.role}</div>
+                    <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>{u.email} · {u.role}</div>
                     {Array.isArray(u.custodian_dialects) && u.custodian_dialects.length > 0 && (
-                      <div style={{ fontSize: "0.8125rem", color: "#5E4F3E", marginTop: 2 }}>Custodian: {u.custodian_dialects.join(", ")}</div>
+                      <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginTop: 2 }}>Custodian: {u.custodian_dialects.join(", ")}</div>
                     )}
                   </div>
                   <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                     <button onClick={() => toggleVerified(u)}
-                      style={{ padding: "7px 14px", borderRadius: 8, background: u.verified ? "#EAFAF1" : "#F5F0EA", color: u.verified ? "#2F6B5A" : "#5E4F3E", border: "1px solid " + (u.verified ? "#2F6B5A40" : "#E3D7C3"), fontSize: "0.8125rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                      style={{ padding: "7px 14px", borderRadius: 8, background: u.verified ? "#EAFAF1" : "#F5F0EA", color: u.verified ? "#2F6B5A" : "#5E4F3E", border: "1px solid " + (u.verified ? "#2F6B5A40" : "#E3D7C3"), fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                       {u.verified ? "✓ Verified" : "Verify"}
                     </button>
                     {confirmDeactivate === u.id ? (
                       <div style={{ display: "flex", gap: 6 }}>
                         <button onClick={() => setConfirmDeactivate(null)}
-                          style={{ padding: "7px 10px", borderRadius: 8, background: "#F5F0EA", border: "none", fontSize: "0.8125rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
+                          style={{ padding: "7px 10px", borderRadius: 8, background: "#F5F0EA", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
                           Cancel
                         </button>
                         <button onClick={() => toggleDeactivated(u)}
-                          style={{ padding: "7px 10px", borderRadius: 8, background: "#A3271F", color: "white", border: "none", fontSize: "0.8125rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                          style={{ padding: "7px 10px", borderRadius: 8, background: "#A3271F", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                           Confirm
                         </button>
                       </div>
                     ) : (
                       <button onClick={() => u.deactivated ? toggleDeactivated(u) : setConfirmDeactivate(u.id)}
-                        style={{ padding: "7px 14px", borderRadius: 8, background: u.deactivated ? "#EAFAF1" : "#FDEDEC", color: u.deactivated ? "#2F6B5A" : "#A3271F", border: "1px solid " + (u.deactivated ? "#2F6B5A40" : "#A3271F40"), fontSize: "0.8125rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                        style={{ padding: "7px 14px", borderRadius: 8, background: u.deactivated ? "#EAFAF1" : "#FDEDEC", color: u.deactivated ? "#2F6B5A" : "#A3271F", border: "1px solid " + (u.deactivated ? "#2F6B5A40" : "#A3271F40"), fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                         {u.deactivated ? "Reactivate" : "Deactivate"}
                       </button>
                     )}

@@ -84,7 +84,7 @@ export default function HappeningPage() {
                       ? <Link prefetch={false} href={`/member/${item.userId}`} style={{ fontWeight: 600, color: 'var(--color-text)', textDecoration: 'none' }}>{item.name}</Link>
                       : <span style={{ fontWeight: 600, color: 'var(--color-text)' }}>{item.name}</span>}
                     <span style={{ color: 'var(--color-text-muted)' }}> {item.label}</span>
-                    <div style={{ fontSize: "0.8125rem", color: 'var(--color-text-faint)', marginTop: 1 }}>{relativeTime(item.at)}</div>
+                    <div style={{ fontSize: "0.875rem", color: 'var(--color-text-faint)', marginTop: 1 }}>{relativeTime(item.at)}</div>
                   </div>
                 </li>
               );
@@ -132,7 +132,7 @@ export default function HappeningPage() {
                 </li>
               ))}
             </ul>
-            <p style={{ fontSize: "0.8125rem", color: 'var(--color-text-faint)', margin: '12px 0 0', textAlign: 'center' }}>
+            <p style={{ fontSize: "0.875rem", color: 'var(--color-text-faint)', margin: '12px 0 0', textAlign: 'center' }}>
               Know how one sounds? Open it and tap <strong>Record it</strong>.
             </p>
           </section>
@@ -150,7 +150,7 @@ export default function HappeningPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {coverage.map(d => (
               <div key={d.id}>
-                <div style={{ fontSize: "0.8125rem", display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                <div style={{ fontSize: "0.875rem", display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                   <span style={{ fontWeight: 600, color: 'var(--color-text)' }}><DialectSeal dialect={d} size={20} /> {d.name}</span>
                   <span style={{ color: 'var(--color-text-muted)' }}>{d.pct}% · {formatCount(d.withAudio)}/{formatCount(d.total)}</span>
                 </div>

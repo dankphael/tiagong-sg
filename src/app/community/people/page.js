@@ -271,7 +271,7 @@ export default function PeoplePage({ searchParams }) {
             {conn.error && (
               <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: "0.875rem", marginBottom: 16 }}>{conn.error}</div>
             )}
-            <p style={{ fontSize: "0.8125rem", color: "var(--color-text-faint)", margin: "0 0 16px" }}>
+            <p style={{ fontSize: "0.875rem", color: "var(--color-text-faint)", margin: "0 0 16px" }}>
               Once they accept, a private chat opens in your Messages.
             </p>
             <div style={{ display: "flex", gap: 12 }}>

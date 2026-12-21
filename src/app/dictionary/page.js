@@ -255,9 +255,6 @@ export default function DictionaryPage() {
     setContributionModal({ word, type });
   }, [currentUser, allPhrases]);
 
-  // The open entry as it is now: recordings can load, or be added, after it
-  // was opened.
-  const openWord = wordModal && (allPhrases.find(p => p.wordId === wordModal.wordId) || wordModal);
 
   const q = searchDebouncedQuery.toLowerCase().trim();
 

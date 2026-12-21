@@ -111,13 +111,13 @@ export default function SpeedRound({ dialect, dialectId }) {
         {isUncheckedCard(q) && (
           <div style={{ position: "absolute", top: 14, left: 14, zIndex: 2 }}><UncheckedBadge /></div>
         )}
-        <div style={{ fontSize: "0.8125rem", letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>What is this in {dialect.name}?</div>
+        <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>What is this in {dialect.name}?</div>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", fontWeight: 700, color: "white" }}>{q.english}</div>
         {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.25rem", color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{q.chinese}</div>}
         {(q.ipa || q.pos) && (
           <div style={{ display: "flex", gap: 6, justifyContent: "center", marginTop: 10 }}>
-            {q.ipa && <span style={{ fontSize: "0.8125rem", color: "rgba(255,255,255,0.6)", fontStyle: "italic" }}>{q.ipa}</span>}
-            {q.pos && <span style={{ fontSize: "0.8125rem", background: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.7)", padding: "2px 8px", borderRadius: 8 }}>{q.pos}</span>}
+            {q.ipa && <span style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.6)", fontStyle: "italic" }}>{q.ipa}</span>}
+            {q.pos && <span style={{ fontSize: "0.875rem", background: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.7)", padding: "2px 8px", borderRadius: 8 }}>{q.pos}</span>}
           </div>
         )}
       </div>

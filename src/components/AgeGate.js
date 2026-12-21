@@ -71,7 +71,7 @@ export function AgeQuestion({ onAnswer, title = "Before you sign in", busy = fal
       <button type="submit" className="btn-primary" disabled={!ok || busy} style={{ width: "100%", minHeight: 48, opacity: ok && !busy ? 1 : 0.6 }}>
         {busy ? "Saving…" : "Continue"}
       </button>
-      <p style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", margin: "10px 0 0" }}>
+      <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", margin: "10px 0 0" }}>
         We keep only the month and year, never show them to anyone, and use them to keep younger learners safe.{" "}
         <Link href="/privacy">Privacy</Link>
       </p>

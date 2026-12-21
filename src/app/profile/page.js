@@ -67,7 +67,7 @@ export default function ProfilePage() {
                   <input id="profile-username" className="input" type="text" value={profileForm.username} onChange={e => setProfileForm(f => ({ ...f, username: e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 30) }))} placeholder="pick a username"
                     style={{ paddingLeft: 28 }} />
                 </div>
-                <div style={{ fontSize: "0.8125rem", color: "#6E5B46", marginTop: 4 }}>Lowercase letters, numbers and underscores. 3–30 characters.</div>
+                <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginTop: 4 }}>Lowercase letters, numbers and underscores. 3–30 characters.</div>
               </div>
 
               {[["Age", "number", "profile-age", profileForm.age, v => setProfileForm(f => ({ ...f, age: v }))],
@@ -132,7 +132,7 @@ export default function ProfilePage() {
                         style={{ flex: 1, minWidth: 120, padding: "14px 12px", borderRadius: 12, border: "2px solid " + (profileForm.role === val ? "#A3271F" : "#E3D7C3"), background: profileForm.role === val ? "#F8E9E4" : "white", cursor: "pointer", fontFamily: "inherit", textAlign: "center", transition: "all 0.2s" }}>
                         <div style={{ fontSize: "1.5rem", marginBottom: 4 }}>{emoji}</div>
                         <div style={{ fontWeight: 700, fontSize: "0.875rem", color: profileForm.role === val ? "#A3271F" : "#1B1511" }}>{label}</div>
-                        <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginTop: 2 }}>{sub}</div>
+                        <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 2 }}>{sub}</div>
                       </button>
                     );
                   })}
@@ -140,17 +140,17 @@ export default function ProfilePage() {
               </div>
 
               <div style={{ borderTop: "1px solid #E3D7C3", paddingTop: 20, marginBottom: 20 }}>
-                <div style={{ fontSize: "0.8125rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 16 }}>Matchmaking Preferences</div>
+                <div style={{ fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 16 }}>Matchmaking Preferences</div>
                 <MatchPreferencesFields form={profileForm} setForm={setProfileForm} />
               </div>
 
               <div style={{ borderTop: "1px solid #E3D7C3", paddingTop: 20, marginBottom: 20 }}>
-                <div style={{ fontSize: "0.8125rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 16 }}>Community Profile</div>
+                <div style={{ fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 16 }}>Community Profile</div>
                 <label htmlFor="profile-heritage-story" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>My Dialect Journey</label>
                 <textarea id="profile-heritage-story" value={profileForm.heritageStory || ""} onChange={e => setProfileForm(f => ({ ...f, heritageStory: e.target.value.slice(0, 1000) }))}
                   placeholder="Which dialect did your family speak? Why are you learning it? Share your story — it'll show on your public community profile."
                   className="input" style={{ minHeight: 100, resize: "vertical", marginBottom: 4 }} />
-                <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", textAlign: "right", marginBottom: 16 }}>{(profileForm.heritageStory || "").length}/1000</div>
+                <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", textAlign: "right", marginBottom: 16 }}>{(profileForm.heritageStory || "").length}/1000</div>
                 <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.875rem", color: "#5E4F3E", cursor: "pointer" }}>
                   <input type="checkbox" checked={!!profileForm.leaderboardOptOut}
                     onChange={e => setProfileForm(f => ({ ...f, leaderboardOptOut: e.target.checked }))} />
@@ -187,15 +187,15 @@ export default function ProfilePage() {
                         </div>
                         <div style={{ flex: 1 }}>
                           <div style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", color: "#1B1511", marginBottom: 2 }}>{currentUser.firstName} {currentUser.lastName}</div>
-                          {currentUser.username && <div style={{ fontSize: "0.8125rem", color: "#6E5B46", marginBottom: 2 }}>@{currentUser.username}</div>}
+                          {currentUser.username && <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 2 }}>@{currentUser.username}</div>}
                           <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 12 }}>{currentUser.occupation}{currentUser.age ? ` · Age ${currentUser.age}` : ""}</div>
                           <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 16, flexWrap: "wrap" }}>
                             {level && (
-                              <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 10, background: level.color + "20", color: level.color, fontWeight: 700, fontSize: "0.8125rem" }}>
+                              <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 10, background: level.color + "20", color: level.color, fontWeight: 700, fontSize: "0.875rem" }}>
                                 <span>{level.icon}</span>{level.name}
                               </div>
                             )}
-                            <div style={{ fontSize: "0.8125rem", background: currentUser.role === "mentor" ? "#FEF3E2" : currentUser.role === "both" ? "#E8D5F2" : currentUser.role === "none" ? "#EBE1CF" : "#EEF2FF", color: currentUser.role === "mentor" ? "#7A5718" : currentUser.role === "both" ? "#6B21A8" : currentUser.role === "none" ? "#5E4F3E" : "#5B21B6", padding: "4px 10px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize" }}>{currentUser.role}</div>
+                            <div style={{ fontSize: "0.875rem", background: currentUser.role === "mentor" ? "#FEF3E2" : currentUser.role === "both" ? "#E8D5F2" : currentUser.role === "none" ? "#EBE1CF" : "#EEF2FF", color: currentUser.role === "mentor" ? "#7A5718" : currentUser.role === "both" ? "#6B21A8" : currentUser.role === "none" ? "#5E4F3E" : "#5B21B6", padding: "4px 10px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize" }}>{currentUser.role}</div>
                           </div>
                         </div>
                       </div>
@@ -245,7 +245,7 @@ export default function ProfilePage() {
                     {/* Learning Journey */}
                     {currentUser.languageInterest && (
                       <div className="card" style={{ padding: 24, marginBottom: 20 }}>
-                        <div style={{ fontSize: "0.8125rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 16 }}>Learning Journey</div>
+                        <div style={{ fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 16 }}>Learning Journey</div>
                         {nextLevel ? (
                           <>
                             <div style={{ marginBottom: 12 }}>
@@ -255,27 +255,27 @@ export default function ProfilePage() {
                               <div className="progress" style={{ height: 8 }}>
                                 <div className="progress-fill" style={{ width: progress + "%", background: level?.color || "#A3271F" }}></div>
                               </div>
-                              <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginTop: 6 }}>
+                              <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 6 }}>
                                 {xp} points · {nextLevel.minXP - xp} points to {nextLevel.name}
                               </div>
                             </div>
                           </>
                         ) : (
-                          <div style={{ fontSize: "0.8125rem", color: "#2F6B5A", fontWeight: 600 }}>Max level reached!</div>
+                          <div style={{ fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 600 }}>Max level reached!</div>
                         )}
                         <div className="form-grid-3" style={{ display: "grid", gap: 12, marginTop: 16 }}>
                           <div style={{ background: "#F4EDE1", borderRadius: 10, padding: 12, textAlign: "center" }}>
-                            <div style={{ fontSize: "0.8125rem", color: "#5E4F3E", marginBottom: 4 }}>Streak</div>
+                            <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginBottom: 4 }}>Streak</div>
                             <div style={{ fontSize: "1.25rem", fontWeight: 700, color: "#A3271F" }}>
                               🔥 {streak}
                             </div>
                           </div>
                           <div style={{ background: "#F4EDE1", borderRadius: 10, padding: 12, textAlign: "center" }}>
-                            <div style={{ fontSize: "0.8125rem", color: "#5E4F3E", marginBottom: 4 }}>Total points</div>
+                            <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginBottom: 4 }}>Total points</div>
                             <div style={{ fontSize: "1.25rem", fontWeight: 700, color: "#1B1511" }}>{xp}</div>
                           </div>
                           <div style={{ background: "#F4EDE1", borderRadius: 10, padding: 12, textAlign: "center" }}>
-                            <div style={{ fontSize: "0.8125rem", color: "#5E4F3E", marginBottom: 4 }}>Dialects</div>
+                            <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginBottom: 4 }}>Dialects</div>
                             <div style={{ fontSize: "1.25rem", fontWeight: 700, color: "#1B1511" }}>{(currentUser.dialectsKnown || []).length}</div>
                           </div>
                         </div>
@@ -284,11 +284,11 @@ export default function ProfilePage() {
 
                     {/* My Dialects */}
                     <div className="card" style={{ padding: 24, marginBottom: 20 }}>
-                      <div style={{ fontSize: "0.8125rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 16 }}>My Dialects</div>
+                      <div style={{ fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 16 }}>My Dialects</div>
 
                       {currentUser.languageInterest && (
                         <div style={{ marginBottom: 20 }}>
-                          <div style={{ fontSize: "0.8125rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>Currently Learning</div>
+                          <div style={{ fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>Currently Learning</div>
                           {dialectObj && <SealChip dialect={dialectObj} size="md" />}
                           <button className="btn-primary" onClick={() => continueLearning(dialectObj?.id)} style={{ marginTop: 12, width: "100%", fontSize: "0.875rem" }}>
                             Continue Learning
@@ -297,7 +297,7 @@ export default function ProfilePage() {
                       )}
 
                       <div>
-                        <div style={{ fontSize: "0.8125rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>Heritage — Dialects I Know</div>
+                        <div style={{ fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>Heritage — Dialects I Know</div>
                         {(currentUser.dialectsKnown || []).length > 0 ? (
                           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                             {currentUser.dialectsKnown.map(d => {
@@ -322,7 +322,7 @@ export default function ProfilePage() {
 
                     {/* Community Role */}
                     <div className="card" style={{ padding: 24 }}>
-                      <div style={{ fontSize: "0.8125rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 12 }}>Community Role</div>
+                      <div style={{ fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 12 }}>Community Role</div>
                       <div style={{ fontSize: "0.875rem", color: "#1B1511", marginBottom: 8 }}>
                         {currentUser.role === "mentor" && "You are a Sin Seh (先生) — an experienced mentor. Learners can find you in the People directory under Community."}
                         {currentUser.role === "mentee" && "You are a learner. Browse Sin Sehs under Community to find a mentor for your dialect journey."}

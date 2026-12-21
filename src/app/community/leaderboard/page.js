@@ -85,12 +85,12 @@ export default function LeaderboardPage() {
 
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 18 }}>
           <button onClick={() => setDialectFilter(null)} aria-pressed={!dialectFilter} className="tab-btn"
-            style={{ padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: "0.8125rem", fontWeight: 600, border: `2px solid ${!dialectFilter ? 'var(--color-primary)' : 'var(--color-border)'}`, background: !dialectFilter ? 'var(--color-primary)' : 'var(--color-surface)', color: !dialectFilter ? 'white' : 'var(--color-text)' }}>
+            style={{ padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: "0.875rem", fontWeight: 600, border: `2px solid ${!dialectFilter ? 'var(--color-primary)' : 'var(--color-border)'}`, background: !dialectFilter ? 'var(--color-primary)' : 'var(--color-surface)', color: !dialectFilter ? 'white' : 'var(--color-text)' }}>
             All
           </button>
           {dialects.map(d => (
             <button key={d.id} onClick={() => setDialectFilter(d.name)} aria-pressed={dialectFilter === d.name} className="tab-btn"
-              style={{ padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: "0.8125rem", fontWeight: 600, border: `2px solid ${dialectFilter === d.name ? d.color : 'var(--color-border)'}`, background: dialectFilter === d.name ? d.color : 'var(--color-surface)', color: dialectFilter === d.name ? 'white' : 'var(--color-text)' }}>
+              style={{ padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: "0.875rem", fontWeight: 600, border: `2px solid ${dialectFilter === d.name ? d.color : 'var(--color-border)'}`, background: dialectFilter === d.name ? d.color : 'var(--color-surface)', color: dialectFilter === d.name ? 'white' : 'var(--color-text)' }}>
               <DialectSeal dialect={d} size={20} /> {d.name}
             </button>
           ))}
@@ -128,7 +128,7 @@ export default function LeaderboardPage() {
 
             {leaderboard?.champions?.length > 0 && (
               <div style={{ background: 'linear-gradient(135deg, #FEF3E2, #FEF9E7)', border: '1px solid #D4860B30', borderRadius: 12, padding: '12px 14px', marginBottom: 16 }}>
-                <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: '#8B6020', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 5 }}>
+                <div style={{ fontSize: "0.875rem", fontWeight: 700, color: '#8B6020', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 5 }}>
                   <Crown size={13} />{" "}Last week&apos;s champions
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
