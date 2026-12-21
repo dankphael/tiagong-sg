@@ -8,11 +8,11 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 
 > ⛔ **Don't hand this out yet (21 Dec).** Engineer 2 found two privacy bugs that must be fixed and live first:
 > - [ ] recordings could go public unchecked (fix: #130);
-> - [ ] the link maker's full name shows whatever credit was chosen (no fix yet).
+> - [ ] the link maker's full name shows whatever credit was chosen (fix: #134, needs #117 and its stack first).
 
 **Status:**
 - **Chinese:** the CLO's text is in the appendix below (from PR #104 §3; #104 wins if it changes). The [CLO 中文] marks show where each line goes. Families who say 阿媽 or 阿婆 can swap that word on their own copy.
-- **Screenshots:** in `guide-images/`, made from Engineer 2's screens (PR #133) with the red outlines added and the test web address covered. "Mei Tan" is a made-up person. Largest-text versions are in #133. Retake `01` if the split "录音" on the card is fixed.
+- **Screenshots:** in `guide-images/`, made from Engineer 2's screens (PR #133) with the red outlines added and the test web address covered. "Mei Tan" is a made-up person. Largest-text versions are in #133. Retake after #134: see `print/README.md`.
 - **Dialect words:** none appear in the guide itself.
 
 **Format:**

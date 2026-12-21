@@ -6,8 +6,12 @@
 | `qr-sheet-DRAFT.pdf` | A4 notice-board sheet with a QR placeholder. |
 
 **Before printing, all of these must be done:**
-- [ ] #130 and the link maker's full-name fix are live.
-- [ ] Screenshots are retaken after the CTO's `/r` changes (setup in #132), at least 05 and 11, which still show 审核员; the text now says 检查的人. Replace the files in `../guide-images/`.
+- [ ] #130 and #134 (the link maker's full-name fix) are live.
+- [ ] Screenshots are retaken with #134 (setup in #132), once the CLO confirms #134's Chinese and the setup's seed works on this stack. Replace the files in `../guide-images/`:
+  - `01`: "录音" now stays on one line.
+  - `05` and `11`: they still show 审核员; the text says 检查的人.
+  - `07`, `08`, `09`, `10`: check the A−/A+ look, and retake if it changed.
+  - The new "已发送，谢谢！ Sent, thank you!" message shows for 1.8 seconds after Send. Decide then if step 4 should mention it.
 - [ ] The real QR code is in, pointing at a path where a checker listens first, and test-scanned from 1 m.
 - [ ] [project email] is filled in on both sheets, and the venue's name on the QR sheet.
 - [ ] The owner has approved both, and the red "draft" box is removed.
