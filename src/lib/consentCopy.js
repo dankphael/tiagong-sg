@@ -27,7 +27,7 @@ export const CONSENT_COPY = {
     items: [
       {
         label: { en: "What we do with it:", zh: "录音做什么用：" },
-        text: { en: "we keep your voice recording so people can hear how the word is really said. It's public: anyone using tiagongSG can hear it. A checker can remove it if something is wrong.", zh: "我们会保存您的录音，让大家听到这个词真正怎么说。录音是公开的：所有用 tiagongSG 的人都可以听到。如果有问题，审核员可以把它删掉。" },
+        text: { en: "we keep your voice recording so people can hear how the word is really said. It's public: anyone using tiagongSG can hear it. A checker can remove it if something is wrong.", zh: "我们会保存您的录音，让大家听到这个词真正怎么说。录音是公开的：所有用 tiagongSG 的人都可以听到。如果有问题，检查的人可以把它删掉。" },
       },
       {
         label: { en: "Your name:", zh: "您的名字：" },
