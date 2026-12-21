@@ -34,13 +34,14 @@ export async function PATCH(req) {
       }
     }
 
-    if (intent != null && !VALID_INTENTS.includes(intent)) {
+    // The form sends "" for anything left unanswered; that's saved as NULL.
+    if (intent && !VALID_INTENTS.includes(intent)) {
       return Response.json({ error: 'Invalid intent' }, { status: 400 });
     }
-    if (region != null && !VALID_REGIONS.includes(region)) {
+    if (region && !VALID_REGIONS.includes(region)) {
       return Response.json({ error: 'Invalid region' }, { status: 400 });
     }
-    if (proficiency != null && !VALID_PROFICIENCY.includes(proficiency)) {
+    if (proficiency && !VALID_PROFICIENCY.includes(proficiency)) {
       return Response.json({ error: 'Invalid proficiency' }, { status: 400 });
     }
     for (const o of offerings || []) {
