@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from "react";
 import { Play, Volume2 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { playClip, playSynthetic } from "@/lib/audioPlayback";
@@ -43,11 +44,18 @@ export default function HearItButton({ wordId, dialect, phrase, label = "Hear it
   const { overlay, showToast } = useApp();
   const clip = wordId ? topPronunciation(overlay.variants[wordId]) : null;
 
+  // The word that made no sound when tapped, so the message goes away on the next card.
+  const [silentFor, setSilentFor] = useState(null);
+  const noSound = "No sound: this phone or browser has no voice for this word. Try opening the page in Safari or Chrome.";
+
   function handleClick() {
     if (clip) {
       playClip(`/api/audio/${clip.payload.audioClipId}`).catch(() => showToast("Couldn't play this recording", "error"));
     } else {
-      playSynthetic(phrase, dialect);
+      playSynthetic(phrase, dialect, {
+        onStart: () => setSilentFor(null),
+        onSilent: () => { setSilentFor(phrase); if (hideDisclaimer) showToast(noSound, "error"); },
+      });
     }
   }
 
@@ -64,6 +72,9 @@ export default function HearItButton({ wordId, dialect, phrase, label = "Hear it
         {clip ? <Play size={iconSize} fill="currentColor" /> : <Volume2 size={iconSize} />}
         {clip ? `${label} — ${clip.contributor_name || "a contributor"}` : label}
       </Trigger>
+      {!clip && !hideDisclaimer && silentFor === phrase && (
+        <span role="status" style={{ fontSize: 14, lineHeight: 1.5, color: "#A3271F", background: "#FFF7EC", border: "1px solid #E3C9A8", borderRadius: 10, padding: "8px 12px", maxWidth: 320, textAlign: "left" }}>{noSound}</span>
+      )}
       {!clip && !hideDisclaimer && (
         <span style={{ fontSize: 13, color: mutedColor, fontStyle: "italic" }}>
           Synthesised voice — no community recording yet

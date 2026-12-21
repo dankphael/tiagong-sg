@@ -15,7 +15,7 @@ let cachedVoices = null;
 
 function getVoices() {
   if (typeof window === "undefined" || !window.speechSynthesis) return [];
-  if (cachedVoices) return cachedVoices;
+  if (cachedVoices?.length) return cachedVoices; // an empty list may just not have loaded yet
   cachedVoices = window.speechSynthesis.getVoices();
   // Voices may load asynchronously
   if (cachedVoices.length === 0) {
@@ -55,15 +55,20 @@ function pickVoice(langCode) {
  * @param {object} options - Optional settings
  * @param {number} options.rate - Speech rate (0.1 to 10, default 0.8 for dialects)
  * @param {number} options.pitch - Pitch (0 to 2, default 1)
+ * @param {function} options.onSilent - Called when nothing was spoken: no speech
+ *   support (many in-app browsers), no voice installed, or the browser refused.
+ *   A browser with no voices reports "end" without ever reporting "start".
+ * @param {function} options.onStart - Called when speech really begins
  */
 export function speak(text, dialect = "hokkien", options = {}) {
   if (typeof window === "undefined" || !window.speechSynthesis) {
-    console.warn("TTS not supported in this browser");
+    options.onSilent?.();
     return;
   }
 
-  // Cancel any ongoing speech
-  window.speechSynthesis.cancel();
+  // Cancel any ongoing speech (only then: some browsers drop a phrase that
+  // is queued right after a cancel)
+  if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
   const langCode = DIALECT_LANG_CODES[dialect] || "zh-CN";
@@ -76,6 +81,17 @@ export function speak(text, dialect = "hokkien", options = {}) {
   if (voice) {
     utterance.voice = voice;
   }
+
+  let settled = false; // started, stopped by another sound, or reported silent
+  const silent = () => { if (!settled) { settled = true; options.onSilent?.(); } };
+  const timer = setTimeout(silent, 4000);
+  utterance.onstart = () => { settled = true; clearTimeout(timer); options.onStart?.(); };
+  utterance.onend = () => { clearTimeout(timer); silent(); };
+  utterance.onerror = (e) => {
+    clearTimeout(timer);
+    if (e.error === "canceled" || e.error === "interrupted") settled = true;
+    silent();
+  };
 
   window.speechSynthesis.speak(utterance);
 }
