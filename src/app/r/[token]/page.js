@@ -171,7 +171,7 @@ export default function FamilyRecordPage() {
         <p style={t20}>Can learners hear your voice?</p>
         <p style={{ ...t20, color: "#5E4F3E" }}>
           <span style={{ ...zh, display: "block" }}>可以的话，录音一发送，大家就能听到。不可以的话，只有您的家人和检查的人能听到。</span>
-          If yes, anyone can hear your recordings as soon as you send them. If no, only your family member and our checkers can.
+          If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only your family member and the people checking words hear it.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <button type="button" disabled={sending} onClick={() => answer(true)} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>可以 Yes</button>
