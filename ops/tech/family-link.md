@@ -105,7 +105,7 @@ Words that already have an approved recording are skipped, and there are at most
 
 - **Make a link:** choose the dialect, add an optional private label, then Make. It shows the link with **Copy** and **Send on WhatsApp** (`https://wa.me/?text=…`, with a message the CMO writes).
 - **Each link** shows "open · 12 of 40 recorded · ends 28 Dec" and **Close link**.
-- **Each clip** shows the word, ▶ Play, its status (Public / Waiting for a check / For checking only) and **Delete**.
+- **Each clip** shows the word, ▶ Play, its status (Public / Not public, waiting for a check / Not public, for checking only) and **Delete**.
 
 ## API (all new)
 
@@ -145,7 +145,7 @@ Words that already have an approved recording are skipped, and there are at most
 1. The card: "Help an older family member record words in their dialect. Make a link and send it to them on WhatsApp." Button **Make a family link**.
 2. Make: **Which dialect?** (one button per dialect) → "Who is it for? (only you see this)", e.g. Ah Ma → adults only: a checkbox **Credit them as "{name}'s family"** (otherwise "A tiagongSG family") → **Make link** / **Cancel**.
 3. Ready: "Your link is ready", the link, then **Send on WhatsApp**, **Copy link**, **Open on this phone**. Under them: "It works for 14 days or 40 recordings. If the speaker says yes, their recordings are public as soon as they send them. If they say no, only you and our checkers can hear them."
-4. The list, one row per link: "Ah Ma · Teochew · 12 of 40 recorded · ends 4 Jan", **Close link**. Under it, each recording: the word, **▶ Play**, its status (Waiting for a check / Public / For checking only), **Delete** → **Delete it** / **Keep**.
+4. The list, one row per link: "Ah Ma · Teochew · 12 of 40 recorded · ends 4 Jan", **Close link**. Under it, each recording: the word, **▶ Play**, its status (Public / Not public, waiting for a check / Not public, for checking only), **Delete** → **Delete it** / **Keep**.
 
 **Older speaker: the link (`/r/…`)**
 1. Hello: "您好！Hello!", "Your family member made this link so you can record words in 潮州话 Teochew." Three points, then two buttons:

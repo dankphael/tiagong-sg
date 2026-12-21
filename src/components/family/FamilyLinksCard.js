@@ -29,10 +29,10 @@ function auth(json) {
   return h;
 }
 const STATUS = {
-  pending: "Waiting for a check",
+  pending: "Not public, waiting for a check",
   accepted: "Public",
   published: "Public",
-  review_only: "For checking only",
+  review_only: "Not public, for checking only",
 };
 const btn = { minHeight: 44, padding: "0 14px", borderRadius: 10, fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "center" };
 const dark = { ...btn, background: "#1B1511", color: "#F4EDE1", border: "none" };

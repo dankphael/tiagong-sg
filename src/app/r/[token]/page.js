@@ -258,7 +258,9 @@ export default function FamilyRecordPage() {
       {recorded > 0 ? (
         <p style={t20}>
           <span style={{ ...zh, display: "block" }}>您录了 {recorded} 个词。{voicePublic ? "现在大家都可以听到了。" : "只有您的家人和检查的人能听到。"}</span>
-          You recorded {recorded} {recorded === 1 ? "word" : "words"}. {voicePublic ? "Everyone can hear them on tiagongSG now." : "Only your family member and our checkers can hear them."}
+          You recorded {recorded} {recorded === 1 ? "word" : "words"}. {voicePublic
+            ? `Everyone can hear ${recorded === 1 ? "it" : "them"} on tiagongSG now.`
+            : `Only your family member and our checkers can hear ${recorded === 1 ? "it" : "them"}.`}
         </p>
       ) : (
         <p style={t20}>
