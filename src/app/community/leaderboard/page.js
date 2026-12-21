@@ -33,18 +33,20 @@ function LeaderboardRow({ entry, highlight }) {
 }
 
 export default function LeaderboardPage() {
-  const { currentUser } = useApp();
+  const { currentUser, ready } = useApp();
   const [board, setBoard] = useState('learners');
   const [dialectFilter, setDialectFilter] = useState(null);
   // The board is "loading" until a response for the current board and
   // dialect arrives, derived from the key rather than set in the effect.
-  const key = `${board}|${dialectFilter || ''}`;
+  // Signing in or out also changes what the server sends.
+  const key = `${board}|${dialectFilter || ''}|${currentUser?.id || ''}`;
   const [result, setResult] = useState({ key: null, data: null, error: false });
   const lbLoading = result.key !== key;
   const lbError = !lbLoading && result.error;
   const leaderboard = lbLoading ? null : result.data;
 
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
     const token = localStorage.getItem('auth_token');
     const params = new URLSearchParams({ board });
@@ -54,7 +56,7 @@ export default function LeaderboardPage() {
       .then(data => { if (!cancelled) setResult({ key, data, error: false }); })
       .catch(() => { if (!cancelled) setResult({ key, data: null, error: true }); });
     return () => { cancelled = true; };
-  }, [board, dialectFilter, key]);
+  }, [board, dialectFilter, key, ready]);
 
   return (
     <div style={{ maxWidth: 720, margin: '0 auto' }}>

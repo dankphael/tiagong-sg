@@ -314,6 +314,9 @@ export function AppProvider({ children }) {
     setProgress({});
     setSelectedDialect(null);
     setBookmarks({});
+    // The member directory is for signed-in members only.
+    setRegisteredUsers([]);
+    profilesRequestedRef.current = false;
   }
 
   // The JWT is valid for 30 days with no refresh; nothing else in the app
