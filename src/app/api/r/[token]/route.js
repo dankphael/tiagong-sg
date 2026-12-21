@@ -1,4 +1,4 @@
-import { findLink, heldCount, doneWordIds, wordCards, creditFor, HELD_CAP } from '@/lib/familyLink';
+import { findLink, doneWordIds, wordCards, creditFor } from '@/lib/familyLink';
 import { dialects } from '@/data/staticData';
 
 // GET — public, no sign-in: what the speaker's screen needs for a family
@@ -11,7 +11,6 @@ export async function GET(req, { params }) {
     const { token } = await params;
     const link = await findLink(token);
     if (!link || link.state !== 'open') return Response.json({ state: 'ended' }, { headers: HEADERS });
-    if (await heldCount() >= HELD_CAP) return Response.json({ state: 'full' }, { headers: HEADERS });
 
     const done = await doneWordIds(link.id);
     const remaining = link.word_ids.filter(id => !done.has(id));
