@@ -67,6 +67,15 @@ export default function FamilyLinksCard() {
     return () => { live = false; };
   }, [currentUser, reload]);
 
+  // /profile#family-link (from /contribute): the card appears after the
+  // page loads, so the browser can't jump to it by itself.
+  const loaded = links !== null;
+  useEffect(() => {
+    if (!loaded || window.location.hash !== "#family-link") return;
+    const t = setTimeout(() => document.getElementById("family-link")?.scrollIntoView({ block: "start", behavior: "instant" }), 300);
+    return () => clearTimeout(t);
+  }, [loaded]);
+
   if (!currentUser) return null;
   const dName = id => dialects.find(d => d.id === id)?.name || id;
 
@@ -131,7 +140,7 @@ export default function FamilyLinksCard() {
   const tokens = typeof window !== "undefined" ? readTokens() : {};
 
   return (
-    <section className="card" style={{ padding: 20, marginTop: 16 }} aria-labelledby="family-links-title">
+    <section id="family-link" className="card" style={{ padding: 20, marginTop: 16, scrollMarginTop: 80 }} aria-labelledby="family-links-title">
       <h2 id="family-links-title" style={{ fontSize: "1.25rem", color: "#1B1511", margin: "0 0 6px", display: "flex", alignItems: "center", gap: 8 }}>
         <Mic size={20} color="#A3271F" aria-hidden="true" /><span style={{ fontFamily: "var(--font-chinese)", whiteSpace: "nowrap" }}>录音</span> Record with your family
       </h2>

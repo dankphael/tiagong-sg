@@ -2,7 +2,6 @@
 
 import { use, useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import CheckWordsCard from "@/components/check/CheckWordsCard";
 import SprintProgress from "@/components/sprint/SprintProgress";
 import Link from "next/link";
@@ -16,6 +15,7 @@ import {
 import Signboard from "@/components/Signboard";
 import ContributionModal from "@/components/ContributionModal";
 import AddWordFlow from "@/components/contribute/AddWordFlow";
+import SignedOutStudio from "@/components/contribute/SignedOutStudio";
 import RecordMode from "@/components/contribute/RecordMode";
 
 const TYPE_LABELS = {
@@ -160,6 +160,9 @@ export default function ContributePage({ searchParams }) {
     }
   }
 
+  // This address with its ?type=, ?q= or ?mode=, to come back to after signing in.
+  const kept = new URLSearchParams(["type", "q", "mode"].filter(k => typeof params?.[k] === "string").map(k => [k, params[k]])).toString();
+  const here = kept ? `/contribute?${kept}` : "/contribute";
   const isCustodian = currentUser?.custodianDialects?.length > 0;
   const stats = mine.stats;
   const rank = stats ? getContribRank(stats.lifetimeXp) : null;
@@ -183,20 +186,15 @@ export default function ContributePage({ searchParams }) {
         This dictionary is written by everyone who speaks it. Every word, recording and example you add is credited to you and earns Builder points.
       </Signboard>
 
-      <CheckWordsCard />
-      <SprintProgress />
+      {/* Signed out, how to record comes first; these follow it. */}
+      {currentUser && <CheckWordsCard />}
+      {currentUser && <SprintProgress />}
 
       {!currentUser ? (
-        <div className="art-panel">
-          <div className="art-panel-img">
-            <Image src="/images/onboard-record.webp" alt="" fill sizes="(max-width: 640px) 100vw, 390px" />
-          </div>
-          <div className="art-panel-body">
-            <h2>Sign in to contribute</h2>
-            <p>Your voice, your family&apos;s words. Record how a word sounds, add a word we&apos;re missing, or share how you&apos;d use it. Everything you add is credited to you.</p>
-            <div><Link href="/signin?next=%2Fcontribute" className="btn-primary" style={{ textDecoration: "none" }}>Sign in to add your words</Link></div>
-          </div>
-        </div>
+        <>
+          <SignedOutStudio next={here} />
+          <SprintProgress />
+        </>
       ) : view === "add" ? (
         <AddWordFlow initialQuery={params?.q || ""} onCancel={() => setView("menu")} onDone={refresh} onRecordMode={() => setView("record")} />
       ) : view === "record" ? (

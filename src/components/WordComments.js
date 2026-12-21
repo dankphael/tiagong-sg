@@ -123,7 +123,7 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
             </div>
           ) : (
             <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>
-              <Link href={`/signin?next=${encodeURIComponent("/dictionary")}`} style={{ color: "#A3271F", fontWeight: 600, textDecoration: "none" }}>
+              <Link href={`/signin?next=${encodeURIComponent(`/dictionary?word=${encodeURIComponent(wordId)}`)}`} style={{ color: "#A3271F", fontWeight: 600, textDecoration: "none" }}>
                 Sign in
               </Link> to join the conversation.
             </div>

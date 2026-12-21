@@ -97,6 +97,8 @@ function CardMoreMenu({ onPick, onComments, commentCount = 0 }) {
   );
 }
 
+const RETURN_FORMS = ["correction", "usage_example", "interpretation", "error_flag", "pronunciation_audio"];
+
 export default function DictionaryPage() {
   const router = useRouter();
   const { apiWords, wordsLoading, wordsError, loadDictionary, overlay, currentUser, showToast, bookmarks, toggleBookmark, refreshOverlay, selectedDialect } = useApp();
@@ -232,6 +234,18 @@ export default function DictionaryPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allPhrases.length]);
 
+  // Back from sign-in with ?word=<id>&add=<type>: open that form, once.
+  useEffect(() => {
+    if (!currentUser || allPhrases.length === 0) return;
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('add');
+    if (!RETURN_FORMS.includes(type)) return;
+    const word = allPhrases.find(p => p.wordId === params.get('word'));
+    if (!word) return; // community words arrive a little later
+    window.history.replaceState(null, '', `?word=${encodeURIComponent(word.wordId)}`);
+    setContributionModal({ word, type });
+  }, [currentUser, allPhrases]);
+
   const q = searchDebouncedQuery.toLowerCase().trim();
 
   // Search keys for every card, built once per dictionary load (see
@@ -299,8 +313,15 @@ export default function DictionaryPage() {
 
   function openContribution(word, type) {
     if (!currentUser) {
+      // Keep the word. "Record it" goes to the word's own recorder, which
+      // works without an account and offers sign-in. Everything else signs
+      // in, then comes back to this word with the same form open.
+      if (type === "pronunciation_audio" && !word.wordId.startsWith("n_")) {
+        router.push(`/record/${encodeURIComponent(word.wordId)}`);
+        return;
+      }
       showToast("Sign in to contribute", "error");
-      router.push("/signin?next=" + encodeURIComponent("/dictionary"));
+      router.push("/signin?next=" + encodeURIComponent(`/dictionary?word=${encodeURIComponent(word.wordId)}&add=${type}`));
       return;
     }
     setContributionModal({ word, type });

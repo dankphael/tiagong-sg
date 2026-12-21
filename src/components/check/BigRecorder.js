@@ -7,6 +7,8 @@ import { Mic, Square, RotateCcw, Send } from "lucide-react";
 // One big button: tap to start, tap to stop, stops by itself at 10 seconds.
 // It plays back automatically, then "发送 Send" or "再录 Again".
 // onSend({ base64, mimeType, durationMs }).
+// `local`: a microphone test. The sound stays in this page's memory: there's
+// no Send button and nothing is prepared for upload.
 
 const MAX_MS = 10_000;
 const MIME_CANDIDATES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
@@ -22,7 +24,7 @@ export const bigButton = {
   gap: 12, cursor: "pointer", lineHeight: 1.25, padding: "10px 16px", textAlign: "center",
 };
 
-export default function BigRecorder({ prompt, onSend, sending }) {
+export default function BigRecorder({ prompt, onSend, sending, local = false, maxMs = MAX_MS }) {
   const [state, setState] = useState("idle"); // idle | recording | review | error
   const [clip, setClip] = useState(null);
   const [error, setError] = useState(null);
@@ -55,23 +57,24 @@ export default function BigRecorder({ prompt, onSend, sending }) {
       rec.ondataavailable = e => { if (e.data.size) chunksRef.current.push(e.data); };
       rec.onstop = () => {
         stream.getTracks().forEach(t => t.stop());
-        const durationMs = Math.min(Date.now() - startRef.current, MAX_MS);
+        const durationMs = Math.min(Date.now() - startRef.current, maxMs);
         const blob = new Blob(chunksRef.current, { type: rec.mimeType || mimeType || "audio/webm" });
         const url = URL.createObjectURL(blob);
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const base64 = String(reader.result).split(",")[1] || "";
+        const review = base64 => {
           setClip({ base64, mimeType: blob.type, durationMs, url });
           setState("review");
           setTimeout(() => audioRef.current?.play().catch(() => {}), 50);
         };
+        if (local) { review(null); return; }
+        const reader = new FileReader();
+        reader.onloadend = () => review(String(reader.result).split(",")[1] || "");
         reader.readAsDataURL(blob);
       };
       recRef.current = rec;
       startRef.current = Date.now();
       rec.start();
       setState("recording");
-      timerRef.current = setTimeout(stop, MAX_MS);
+      timerRef.current = setTimeout(stop, maxMs);
     } catch {
       setState("error");
       setError("请允许使用麦克风。/ Please allow the microphone.");
@@ -108,10 +111,12 @@ export default function BigRecorder({ prompt, onSend, sending }) {
       {state === "review" && clip && (
         <>
           <audio ref={audioRef} src={clip.url} controls style={{ width: "100%", height: 48 }} />
-          <button type="button" onClick={() => onSend(clip)} disabled={sending}
-            style={{ ...bigButton, background: "#2F6B5A", color: "white", opacity: sending ? 0.6 : 1 }}>
-            <Send size={24} aria-hidden="true" /> 发送 Send
-          </button>
+          {!local && (
+            <button type="button" onClick={() => onSend(clip)} disabled={sending}
+              style={{ ...bigButton, background: "#2F6B5A", color: "white", opacity: sending ? 0.6 : 1 }}>
+              <Send size={24} aria-hidden="true" /> 发送 Send
+            </button>
+          )}
           <button type="button" onClick={again} disabled={sending}
             style={{ ...bigButton, background: "white", color: "#1B1511", border: "2px solid #CDBFA8" }}>
             <RotateCcw size={24} aria-hidden="true" /> 再录 Again

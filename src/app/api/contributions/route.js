@@ -58,7 +58,10 @@ export async function POST(req) {
     // audioClipId is only ever set by the server, after it stores the clip;
     // never accept one from the client (it could point at someone else's).
     const payload = body.payload && typeof body.payload === 'object' ? { ...body.payload } : body.payload;
-    if (payload && typeof payload === 'object') delete payload.audioClipId;
+    if (payload && typeof payload === 'object') {
+      delete payload.audioClipId;
+      delete payload.fix; // only api/review/fix may mark a custodian's fix
+    }
 
     if (!VALID_TYPES.includes(type)) {
       return Response.json({ error: 'Invalid contribution type' }, { status: 400 });

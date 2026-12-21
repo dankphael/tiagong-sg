@@ -1,6 +1,6 @@
 import { withTransaction, query } from '@/lib/db';
 import { randomBytes, createHash } from 'node:crypto';
-import { getEntry } from '@/lib/review';
+import { recordableEntry } from '@/lib/recordable';
 import { isSprintId, sprintCard, SPRINT_PREFIX } from '@/lib/sprint';
 import { validateAudioFields, normalizeAudioMimeType } from '@/lib/audioUpload';
 import {
@@ -20,14 +20,14 @@ export async function POST(req, { params }) {
   try {
     const { id } = await params;
     const body = await req.json().catch(() => ({}));
-    // A dictionary word, or a sprint word ('sprint:<concept id>' + dialect).
+    // A dictionary word, a lesson phrase, or a sprint word ('sprint:<concept id>' + dialect).
     const decoded = decodeURIComponent(id);
     let entry = null;
     if (isSprintId(decoded)) {
       const card = sprintCard(String(body.dialect || ''), decoded.slice(SPRINT_PREFIX.length));
       if (card) entry = { id: card.id, dialect: card.dialect };
     } else {
-      entry = getEntry(decoded);
+      entry = recordableEntry(decoded);
     }
     if (!entry) return Response.json({ error: 'Word not found' }, { status: 404, headers });
     if (body.adult !== true) return Response.json({ error: 'The speaker must be 18 or older' }, { status: 400, headers });

@@ -18,6 +18,13 @@ const VARIANT_LABELS = {
   interpretation: "Community interpretation",
 };
 
+// A custodian's "Fix this word" (api/review/fix).
+const FIX_LABELS = {
+  spelling: "Custodian's fix, characters",
+  romanisation: "Custodian's fix, romanisation",
+  definition: "Custodian's fix, meaning",
+};
+
 // Variants at or below this net score are collapsed behind a "show hidden"
 // toggle rather than deleted — reversible, so a good entry that gets
 // brigaded is one click from visible again. Custodians can still remove a
@@ -195,7 +202,7 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap 
             </>
           ) : (
             <div style={{ fontSize: "0.8125rem", color: "#1B1511" }}>
-              <span style={{ fontWeight: 600, color: "#2F6B5A" }}>{VARIANT_LABELS[v.variant_type] || v.variant_type}:</span>{" "}
+              <span style={{ fontWeight: 600, color: "#2F6B5A" }}>{(v.payload?.fix && FIX_LABELS[v.variant_type]) || VARIANT_LABELS[v.variant_type] || v.variant_type}:</span>{" "}
               {variantValue(v)}
               {v.context_note && <span style={{ color: "#6E5B46", fontStyle: "italic" }}> — &quot;{v.context_note}&quot;</span>}
               {v.contributor_name && <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>Contributed by <Credit v={v} /></div>}

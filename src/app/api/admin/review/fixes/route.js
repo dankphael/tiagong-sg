@@ -17,6 +17,22 @@ export async function GET(req) {
         WHERE er.answer = 'not_quite'
         ORDER BY er.created_at DESC`
     );
+    // What custodians typed in "Fix this word" (api/review/fix), unless it
+    // was removed since. Newest first.
+    const fixes = await query(
+      `SELECT c.word_id, c.payload FROM contributions c
+        WHERE c.type = 'correction' AND c.status = 'published' AND c.payload->>'fix' = 'true'
+        ORDER BY c.created_at DESC`
+    );
+    const proposed = new Map();
+    for (const { word_id, payload } of fixes.rows) {
+      const entry = getEntry(word_id);
+      if (!entry || payload.entryHash !== entryHash(entry)) continue;
+      const cur = proposed.get(word_id) || { spelling: [], romanisation: [], definition: [], notes: [] };
+      if (cur[payload.field] && !cur[payload.field].includes(payload.proposedValue)) cur[payload.field].push(payload.proposedValue);
+      if (payload.contextNote && !cur.notes.includes(payload.contextNote)) cur.notes.push(payload.contextNote);
+      proposed.set(word_id, cur);
+    }
     const byEntry = new Map();
     for (const r of rows) {
       const entry = getEntry(r.entry_id);
@@ -29,6 +45,7 @@ export async function GET(req) {
         english: entry.definitions?.[0]?.english || '',
         notQuite: 0, byCustodians: 0, word: 0, sound: 0, meaning: 0, alsoSaid: 0,
         recordings: [], latest: r.created_at,
+        proposed: proposed.get(r.entry_id) || null,
       };
       cur.notQuite += 1;
       if (r.counted) cur.byCustodians += 1;
@@ -41,8 +58,9 @@ export async function GET(req) {
 
     if (new URL(req.url).searchParams.get('format') === 'csv') {
       const cols = ['entryId', 'dialect', 'characters', 'romanisation', 'english', 'notQuite', 'byCustodians', 'word', 'sound', 'meaning', 'alsoSaid', 'recordings'];
+      const fixCols = { proposedCharacters: 'spelling', proposedRomanisation: 'romanisation', proposedMeaning: 'definition', fixNotes: 'notes' };
       const esc = v => `"${String(Array.isArray(v) ? v.join(' ') : v ?? '').replace(/"/g, '""')}"`;
-      const csv = [cols.join(','), ...list.map(r => cols.map(c => esc(r[c])).join(','))].join('\n');
+      const csv = [[...cols, ...Object.keys(fixCols)].join(','), ...list.map(r => [...cols.map(c => esc(r[c])), ...Object.values(fixCols).map(f => esc((r.proposed?.[f] || []).join(' | ')))].join(','))].join('\n');
       return new Response(csv, {
         headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="needs-a-fix.csv"' },
       });
