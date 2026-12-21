@@ -137,7 +137,7 @@ export default function RecordWord({ word, dialect }) {
         </p>
         <ul style={{ ...t20, paddingLeft: 24, display: "flex", flexDirection: "column", gap: 10 }}>
           <li>
-            <span style={{ ...zh, display: "block" }}>审核员会先听。审核员通过后，而且您同意，学习的人才能听到。</span>
+            <span style={{ ...zh, display: "block" }}>检查的人会先听。检查的人通过后，而且您同意，学习的人才能听到。</span>
             A checker listens first. Learners hear it only after a checker approves it, and only if you say yes.
           </li>
           <li>
@@ -220,7 +220,7 @@ export default function RecordWord({ word, dialect }) {
         ) : (
           <>
             <p style={t20}>
-              <span style={{ ...zh, display: "block" }}>别人听到之前，审核员会先听。</span>
+              <span style={{ ...zh, display: "block" }}>别人听到之前，检查的人会先听。</span>
               A checker listens before anyone else hears it.
             </p>
             <div style={{ background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: 12, padding: 14, marginBottom: 14 }}>
@@ -250,7 +250,7 @@ export default function RecordWord({ word, dialect }) {
     const msg = {
       full: ["我们正在听大家的录音，请过几天再试。谢谢！", "We're catching up on recordings. Please try again in a few days. Thank you!"],
       limit: ["今天录够了，谢谢！请明天再来。", "That's all for today, thank you! Please come back tomorrow."],
-      enough: ["这个词已经有人录了，正在等审核。谢谢！", "Someone has already recorded this word and it's waiting for a check. Thank you!"],
+      enough: ["这个词已经有人录了，正在等检查。谢谢！", "Someone has already recorded this word and it's waiting for a check. Thank you!"],
     }[current] || ["", ""];
     body = (
       <>

@@ -111,7 +111,7 @@ export default function FamilyRecordPage() {
         </p>
         <ul style={{ ...t20, paddingLeft: 24, display: "flex", flexDirection: "column", gap: 10 }}>
           <li>
-            <span style={{ ...zh, display: "block" }}>先由您的家人和我们的审核员听。审核员通过后，而且您同意，学习的人才能听到。</span>
+            <span style={{ ...zh, display: "block" }}>您的家人和检查的人会先听。检查的人通过后，而且您同意，学习的人才能听到。</span>
             Your family member and our checkers hear it first. Learners hear it only after a checker approves it, and only if you say yes.
           </li>
           <li>
@@ -251,7 +251,7 @@ export default function FamilyRecordPage() {
       <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>谢谢您！</span> Thank you!</h1>
       {recorded > 0 ? (
         <p style={t20}>
-          <span style={{ ...zh, display: "block" }}>您录了 {recorded} 个词。别人听到之前，审核员会先听。</span>
+          <span style={{ ...zh, display: "block" }}>您录了 {recorded} 个词。别人听到之前，检查的人会先听。</span>
           You recorded {recorded} {recorded === 1 ? "word" : "words"}. A checker listens before anyone else hears them.
         </p>
       ) : (
