@@ -1,7 +1,7 @@
 # Merge plan (rehearsed 21 Dec 2026)
 
-Engineer 2 merged every open PR up to #130 except #95 (paused work in
-progress) into a local scratch branch, `test/merge-rehearsal-127` at `5bf0a5d`, starting from
+Engineer 2 merged every open PR up to #130 except #95 (then
+paused) into a local scratch branch, `test/merge-rehearsal-127` at `5bf0a5d`, starting from
 `main`. Engineer 2 then ran a second, shorter rehearsal of only the
 elder-first group (section 1), at `test/elder-first-min` (`206b28c`). Neither
 branch was pushed. Nothing went to `main`, to any PR branch or to the
@@ -11,7 +11,8 @@ database.
 - All 97 PRs merge (#130 was cherry-picked). #131 was then rehearsed on the
   same merge without #127 (`844082e`): 3 conflicts, lint 0 errors, build
   passes, and the schema and all 16 migrations apply to an empty database.
-  #127 was not re-run on top of #131.
+  #127 was not re-run on top of #131. #95 was checked against the same merge
+  afterwards: no conflicts.
 - 28 merges conflicted. Every conflict was resolved, and every fix is listed
   below.
 - `npm run lint` shows 0 errors. There are 33 warnings, against 31 on `main`.
@@ -77,6 +78,7 @@ order. Migrations 5 and 7 must be applied before #75 and #93.
 | # | Branch | Result | Fix if it conflicts |
 |---|---|---|---|
 | #130 | eng/no-startup-publish | clean | Safe on today's `main`, no database change. Without it, every server restart makes held family and guest recordings public, unchecked. |
+| #95 | eng/local-fonts | clean | **Merge early, once the owner is happy with the look (before and after pictures in the PR).** Builds stop downloading Google Fonts, so they stop failing at random on merge day. No database change. |
 | #49 | cto/privacy-page | clean | Fixes the /privacy 404. No database change. Any sentence the CTO moves out of #49 because its feature isn't live yet goes live with the PR that adds that feature. |
 | #112 | eng/terms-page | conflict with #49 | /terms page only, no database: fixes the /terms 404 today. `sitemap.js` and `Footer.js`: keep both the /privacy and /terms lines. **#93 replaces it later:** when #93 merges, take #93's whole `terms/page.js` (`terms.js` is the same). |
 | #69 | community-terms | clean | The terms text that /terms uses (documents only) |
@@ -182,7 +184,6 @@ then `git add public/dictionary.json`.
 | #117 | eng/founding-contributors | clean | Founding Contributors; nickname or no name for public credit. Migration 8 first. |
 | #119 | eng/how-we-write | clean, **retarget** (base clo/writing-standards, so after #104) | /how-we-write page |
 | #128 | eng/record-to-sprint | conflict, **retarget** (base cto/sprint) | **HOLD (see the top of section 7).** "Record a word" opens /sprint/teochew. After #101, #113, #117 and #118. `page.js`: take #128's link, keep 16px text. |
-| #95 | eng/local-fonts | **do not merge** | Paused work in progress |
 
 ### 7. Word-check screen and word pages (CTO)
 
@@ -213,7 +214,7 @@ then `git add public/dictionary.json`.
 
 | # | Branch | Result | Fix if it conflicts |
 |---|---|---|---|
-| #127 | eng/text-size | conflict in 20 files | **Merge after everything else.** Nearly all conflicts are font sizes. On its branch, run `git merge -X theirs origin/main` (keeps `main`'s side of each conflict), then `node scripts/px-to-rem.mjs`, which converts every remaining size (about 50 files). In `layout.js`, put back #127's two imports, `Script` from `next/script` and `TEXT_SCALE_BOOT` from `@/lib/textSize`. Lint and build pass after that. |
+| #127 | eng/text-size | conflict in 20 files | **Merge after everything else.** Nearly all conflicts are font sizes. On its branch, run `git merge -X theirs origin/main` (keeps `main`'s side of each conflict), then `node scripts/px-to-rem.mjs`, which converts every remaining size (about 50 files). In `layout.js`, put back #127's two imports, `Script` from `next/script` and `TEXT_SCALE_BOOT` from `@/lib/textSize`. Lint and build pass after that. #95 (fonts) adds conflicts with #127 in `about/page.js`, `globals.css`, `layout.js` and `ContributorCard.js`; the same steps fix them (tried: lint and build pass). |
 
 ### Any time (no app code)
 
