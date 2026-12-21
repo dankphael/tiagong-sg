@@ -276,7 +276,7 @@ function GuestHome({ progress }) {
   const { overlay } = useApp();
   const recorded = recordedDictionaryWordCount(overlay);
   return (
-    <main>
+    <div>
       <section className="home-hero" aria-labelledby="home-title">
         <HeroImage />
         <div className="home-hero-inner">
@@ -361,7 +361,7 @@ function GuestHome({ progress }) {
       <section className="home-section">
         <CommunityStrip />
       </section>
-    </main>
+    </div>
   );
 }
 

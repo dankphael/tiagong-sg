@@ -5,8 +5,8 @@ export const metadata = { title: "First 100 Kopitiam & Family Words — tiagongS
 
 export default function SprintIndexPage() {
   return (
-    <main style={{ maxWidth: 720, margin: "0 auto", padding: "32px 20px 56px" }}>
+    <div style={{ maxWidth: 720, margin: "0 auto", padding: "32px 20px 56px" }}>
       <SprintProgress />
-    </main>
+    </div>
   );
 }

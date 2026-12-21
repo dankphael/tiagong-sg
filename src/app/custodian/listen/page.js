@@ -175,15 +175,15 @@ export default function ListenPage() {
   if (!ready) return null;
   if (!allowed) {
     return (
-      <main style={{ maxWidth: 560, margin: "0 auto", padding: "80px 24px", textAlign: "center" }}>
+      <div style={{ maxWidth: 560, margin: "0 auto", padding: "80px 24px", textAlign: "center" }}>
         <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: INK }}>For custodians and admins</h1>
-      </main>
+      </div>
     );
   }
 
   const left = queue.length;
   return (
-    <main style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 160px", minHeight: "100vh", boxSizing: "border-box" }}>
+    <div style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 160px", minHeight: "100vh", boxSizing: "border-box" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, minHeight: 44 }}>
         <Link href="/custodian" style={{ color: "#A3271F", fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: 44 }}>← Queue</Link>
         {data && !data.failed && <span style={{ fontSize: "0.9375rem", color: "#5E4F3E" }}>{left} left · {done} done · {Math.max(0, data.held - done)} of {data.cap} held</span>}
@@ -272,6 +272,6 @@ export default function ListenPage() {
           <button type="button" onClick={undo} style={{ minHeight: 44, padding: "0 16px", borderRadius: 10, border: "none", background: "#FFF8EE", color: INK, fontSize: "1rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Undo<span className="key-hint">&nbsp;(U)</span></button>
         </div>
       )}
-    </main>
+    </div>
   );
 }

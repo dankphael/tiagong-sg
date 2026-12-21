@@ -5,7 +5,7 @@ export const metadata = { title: "Page not found · tiagongSG" };
 
 export default function NotFound() {
   return (
-    <main className="not-found fade-up">
+    <div className="not-found fade-up">
       <div className="not-found-img">
         <Image src="/images/page-404.webp" alt="" fill sizes="(max-width: 768px) 100vw, 520px" />
       </div>
@@ -20,6 +20,6 @@ export default function NotFound() {
           <Link href="/dictionary" className="btn-secondary" style={{ textDecoration: "none" }}>Search the dictionary</Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

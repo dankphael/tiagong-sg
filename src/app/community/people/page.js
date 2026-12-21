@@ -126,7 +126,7 @@ export default function PeoplePage({ searchParams }) {
           <div className="person-avatar" aria-hidden>{m.avatar}</div>
           <div style={{ minWidth: 0 }}>
             <div className="person-name">
-              <Link href={`/member/${m.id}`}>{m.firstName} {m.lastName}</Link>
+              <Link prefetch={false} href={`/member/${m.id}`}>{m.firstName} {m.lastName}</Link>
               {m.verified && <span title="Verified Sin Seh" style={{ display: "inline-flex", color: "#7A5718" }}><BadgeCheck size={16} aria-label="Verified" /></span>}
             </div>
             {m.username && <div className="person-meta">@{m.username}</div>}

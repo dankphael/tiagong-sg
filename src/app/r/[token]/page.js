@@ -21,7 +21,7 @@ function Shell({ children, scale, setScale, progress, title }) {
   const t = { fontSize: 20 * scale, color: INK, lineHeight: 1.45 };
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 160, background: CREAM, overflowY: "auto" }}>
-      <main style={{ maxWidth: 520, margin: "0 auto", padding: "16px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
+      <div style={{ maxWidth: 520, margin: "0 auto", padding: "16px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, minHeight: 48, marginBottom: 10 }}>
           <div style={{ ...t, fontSize: "1.25rem", fontWeight: 700 }}>{title || "录音 Record words"}</div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -30,7 +30,7 @@ function Shell({ children, scale, setScale, progress, title }) {
           </div>
         </div>
         {children}
-      </main>
+      </div>
     </div>
   );
 }
