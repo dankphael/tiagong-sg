@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
-import SprintRecordings from "@/components/sprint/SprintRecordings";
+import SprintRecordings, { JumpToRecordings } from "@/components/sprint/SprintRecordings";
 import TextSizeButtons from "@/components/record/TextSizeButtons";
 import { useTextScale } from "@/lib/useTextScale";
 import { CONTACT_EMAIL } from "@/lib/contact";
@@ -132,6 +132,7 @@ export default function RecordWord({ word, dialect }) {
           <div lang="zh-Hant" style={{ ...zh, fontSize: 48 * scale, fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{word.characters}</div>
           <div style={{ fontSize: 20 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 4 }}>{word.english}</div>
         </div>
+        {word.conceptId && <JumpToRecordings wordId={word.id} dialect={dialect.id} style={{ fontSize: 18 * scale, marginBottom: 14 }} />}
         <p style={t20}>
           <span style={{ ...zh, display: "block" }}>请用{dialect.chinese}说这个词，帮大家学方言。</span>
           Say this word in {dialect.chinese} {dialect.name} to help people learn the dialect.
