@@ -21,7 +21,7 @@ something different, those win and this text changes with them. CLO,
 **Full (on /signin and the first record screen):**
 
 > **录音之前，请先看一看**
-> - **录音做什么用：** 我们会保存您的录音，让大家听到这个词真正怎么说。审核员会先听，批准以后才会给别人听到。
+> - **录音做什么用：** 我们会保存您的录音，让大家听到这个词真正怎么说。检查的人会先听，批准以后才会给别人听到。
 > - **您的名字：** 显示什么由您决定：真名、化名，或者不显示名字。
 > - **删除：** 您随时可以在"我的资料"里自己删除录音，也可以写电邮到［项目电邮］，我们帮您删除。
 > - **我们绝不** 出售您的声音，不拿来做广告，也不交给其他公司。
@@ -53,7 +53,8 @@ Two conditions carried over from the English:
 | Step 3 | 3. 完成！大约 2 分钟 | Done! About 2 minutes |
 | Ticks | ✓ 免费　✓ 没有广告　✓ 可以用化名　✓ 随时可以删除 | Free · No adverts · Use a nickname · Delete any time |
 | Help | 需要帮忙？可以请孙儿帮忙，或者联系： | Need help? Ask a grandchild, or: |
-| Under 18 (optional) | 未满 18 岁？请先问父母。 | Under 18? Ask a parent first. |
+| No account needed | 不用登入也可以录音。不登入的录音，别人听到之前，检查的人会先听。 | No account needed: we check those recordings before anyone else hears them. |
+| Under 18 | 未满 18 岁？请让家里的大人来录音。 | Under 18? Please ask an adult in your family to record. |
 
 Notes:
 - **The dialect names** are the everyday ones Singapore readers use: 福建话,
@@ -74,13 +75,13 @@ copy.
 > **两分钟，帮阿嬷录音**
 
 **① 打开 · Open the link and agree**
-> 按一下链接。不用登入，不用下载，也不用密码。看完三个简单的说明，再按【我已满18岁，同意】。
+> 按一下链接。不用登入，不用下载，也不用密码。看完三个简单的说明，往下滑，再按【我已满18岁，同意】。
 
 **② 选择 · Choose who can hear you**
-> 别的学生可以听到您的声音吗？请按【可以】或【不可以】。按"不可以"，就只有审核员会听到。两个都没问题。
+> 可以让大家听到您的声音吗？按【可以】，录音一发送，大家就能听到。按【不可以】，只有您的家人和检查的人能听到。两个都没问题。
 
 **③ 说 · Look at the word and say it**
-> 屏幕上会出现一个大字。字太小？按【A+】。按【按一下开始说】，用您家里平时的说法讲出来，讲完按【停】。
+> 屏幕上会出现一个大字。字太小？按【A+】。按黑色的【按一下开始说】。按钮变红，就是在录音了。用您家里平时的说法讲出来，讲完按【停】。
 
 **④ 听 · Listen, then send**
 > 录音会自己播出来给您听。满意的话，按【发送】。不满意，按【再录】。不认识这个词，按【跳过】。
@@ -89,12 +90,14 @@ copy.
 > 想停就按【停一下】。屏幕会出现"谢谢您！"。还想多录几个，就按【再录几个】。
 
 **Small print at the bottom (16 pt):**
-> 别人听到您的声音之前，审核员会先听。除非您的家人选择显示名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
+> 如果您按了"可以"，录音一发送就会公开。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
 
 Notes:
-- **Step ② wording.** "别的学生" means "other learners"; 学生 is how older
-  readers will understand it.
-- **The small print must match the family-link build.** It says a checker listens first. That's
-  true of the family link (PR #100: nothing is public until approved), but not
-  of today's signed-in recording, which the consent note in #98 describes as
-  public. Use this guide only with the family link.
+- **"Checker" is 检查的人** everywhere an older speaker reads it, on the app
+  screens and on paper. 审核员 is an office word. (CLO, 2026-12-21)
+- **Step ② wording.** It asks about 大家 (everyone), not 学生 (learners),
+  because a Yes makes the recording public to anyone. It matches the app (#135).
+- **Family-link recordings are public at once after a Yes** (owner's decision,
+  2026-12-21, passed on by the GM). Step ② and the small print now say so; the
+  earlier "a checker listens first" line is gone. Use this version only when
+  the app works this way.
