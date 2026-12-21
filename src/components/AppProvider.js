@@ -1,5 +1,6 @@
 'use client';
 
+import { canonicalWordId, shareMergedVariants } from "@/lib/mergedWords";
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { getAvatar } from "@/lib/avatar";
@@ -175,7 +176,7 @@ export function AppProvider({ children }) {
       .then(r => r.ok ? r.json() : [])
       .then(rows => {
         const map = {};
-        for (const row of rows) map[row.word_id] = true;
+        for (const row of rows) map[canonicalWordId(row.word_id)] = true;
         setBookmarks(map);
       })
       .catch(() => {});
@@ -388,7 +389,7 @@ export function AppProvider({ children }) {
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data && data.variants) {
-          setOverlay({ variants: data.variants || {}, newWords: Array.isArray(data.newWords) ? data.newWords : [] });
+          setOverlay({ variants: shareMergedVariants(data.variants || {}), newWords: Array.isArray(data.newWords) ? data.newWords : [] });
         }
       })
       .catch(() => {});

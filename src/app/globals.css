@@ -796,16 +796,16 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 
 /* ── Dictionary card ── */
 .result-romanized { font-family: var(--font-roman); font-size: 0.875rem; color: var(--color-text-muted); }
-.card-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--color-border); padding-top: 10px; margin-top: 4px; }
+.card-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border-top: 1px solid var(--color-border); padding-top: 10px; margin-top: 4px; }
 .card-action-primary {
-  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border-radius: 999px;
   border: 1.5px solid var(--color-primary); background: transparent; color: var(--color-primary);
   font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
 }
 .card-action-primary:hover { background: var(--color-primary); color: #fff; }
 .card-more { position: relative; margin-left: auto; }
 .card-more-btn {
-  display: inline-flex; align-items: center; gap: 4px; padding: 7px 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 7px 10px; border-radius: 999px;
   border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-secondary);
   font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
 }
@@ -816,8 +816,8 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   box-shadow: var(--shadow-lg); padding: 6px; display: flex; flex-direction: column;
 }
 .card-more-menu button {
-  display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px;
-  background: none; border: none; font: inherit; font-size: 0.875rem; color: var(--color-text); cursor: pointer; text-align: left;
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 10px; border-radius: 8px;
+  background: none; border: none; font: inherit; font-size: 1rem; color: var(--color-text); cursor: pointer; text-align: left;
 }
 .card-more-menu button:hover { background: var(--color-surface-warm); }
 .card-more-menu .danger { color: var(--color-primary); }
@@ -1225,20 +1225,54 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 
 /* "AI draft" label on unverified dictionary entries (components/ui.js) */
 .draft-badge {
-  display: inline-flex; align-items: center;
+  display: inline-flex; align-items: center; gap: 4px;
   background: #FEF9E7; border: 1.5px solid #D4860B55; color: #7A5718;
-  border-radius: 20px; padding: 3px 10px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.3px;
+  border-radius: 20px; padding: 3px 10px; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.3px;
   cursor: help;
 }
 .draft-note {
   background: #FEF9E7; border: 1px solid #D4860B30; border-radius: 10px;
-  padding: 10px 14px; margin-bottom: 16px; font-size: 0.875rem; line-height: 1.55; color: #5E4F3E;
+  padding: 10px 14px; margin-bottom: 16px; font-size: 1rem; line-height: 1.55; color: #5E4F3E;
 }
 .draft-note strong { color: #7A5718; }
 .draft-note button, .draft-note a {
+  display: inline-flex; align-items: center; min-height: 44px;
   background: none; border: none; padding: 0; font: inherit; font-weight: 600;
   color: #7A5718; text-decoration: underline; cursor: pointer;
 }
+
+/* ── Word details (WordDetailModal) ── */
+.word-modal {
+  display: flex; flex-direction: column; width: 100%; max-width: 560px; max-height: calc(100dvh - 48px);
+  background: #fff; border-radius: 20px; box-shadow: 0 8px 40px rgba(0,0,0,0.25); outline: none; overflow: hidden;
+}
+.word-modal-head { flex: none; display: flex; align-items: flex-start; gap: 8px; padding: 16px 14px 12px clamp(18px, 5vw, 28px); border-bottom: 1px solid var(--color-border); }
+.word-modal-title { flex: 1; min-width: 0; margin: 0; padding-top: 2px; font-size: min(1.875rem, 9vw); line-height: 1.3; font-weight: 700; color: var(--color-text); overflow-wrap: anywhere; }
+.word-modal-tools { display: flex; gap: 4px; }
+.word-modal-tools > button {
+  width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border: none; border-radius: 50%; background: var(--color-surface-warm); color: var(--color-text-secondary); cursor: pointer;
+}
+/* The shadow at the bottom shows only while there is more to scroll to. */
+.word-modal-body {
+  flex: 1; min-height: 0; overflow-y: auto; padding: 16px clamp(18px, 5vw, 28px) 24px; font-size: 1.0625rem; line-height: 1.5;
+  background:
+    linear-gradient(rgba(255,255,255,0), #fff 75%) 0 100% / 100% 48px no-repeat local,
+    linear-gradient(rgba(27,21,17,0), rgba(27,21,17,0.14)) 0 100% / 100% 12px no-repeat scroll,
+    #fff;
+}
+.word-modal-body:focus-visible { outline-offset: -2px; }
+.word-modal-actions { flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; padding: 12px clamp(18px, 5vw, 28px); border-top: 1px solid var(--color-border); background: var(--color-surface); }
+.word-modal-actions > p { grid-column: 1 / -1; font-size: 0.875rem; color: var(--color-text-muted); }
+.word-modal-actions .word-modal-hear { width: 100%; min-height: 48px; border: 1.5px solid var(--color-border-medium) !important; border-radius: 10px; background: #fff !important; }
+.word-modal-record { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 8px; font-size: 1.0625rem; white-space: nowrap; }
+
+/* ── Dictionary filters ── */
+.quick-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.quick-filters .filter-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 1rem; }
+.search-filter-panel button, .search-filter-panel label { min-height: 44px; }
+.active-filters button { min-width: 44px; min-height: 44px; }
+.active-filters span:has(> button) { padding-top: 0 !important; padding-bottom: 0 !important; padding-right: 0 !important; }
 
 /* ---------- Mobile pass (Dec 2026) ---------- */
 
@@ -1400,11 +1434,10 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 @media (prefers-reduced-motion: reduce) { .switch, .switch-knob { transition: none; } }
 
 /* "Checked by 1 / 2 speakers" (word-check screen, lib/useCheckStatus.js) */
-.checked-badge {
-  display: inline-flex; align-items: center;
+.checked-badge, .voice-badge {
+  display: inline-flex; align-items: center; gap: 4px;
   background: #EAFAF1; border: 1.5px solid #2F6B5A55; color: #2F6B5A;
-  border-radius: 20px; padding: 3px 10px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.3px;
-  cursor: help;
+  border-radius: 20px; padding: 3px 10px; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.3px;
 }
 
 /* ── Word of the day (home) ── */

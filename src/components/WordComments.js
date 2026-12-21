@@ -36,7 +36,7 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
   async function post() {
     const trimmed = draft.trim();
     if (trimmed.length < 3) { showToast("Comment is too short", "error"); return; }
-    if (!currentUser) { showToast("Sign in to join the conversation", "error"); return; }
+    if (!currentUser) { showToast("Sign in to leave a comment", "error"); return; }
     if (!(await ensureGuidelines(currentUser.id))) return;
     const token = localStorage.getItem("auth_token");
     setPosting(true);
@@ -74,17 +74,17 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
     <div>
       <button type="button" onClick={toggleOpen} aria-expanded={open}
         style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.875rem", color: "#6E5B46", fontWeight: 600, padding: "0 8px", minHeight: 48, fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 4 }}>
-        <MessageSquare size={11} /> {localCount > 0 ? `${localCount} comment${localCount === 1 ? '' : 's'}` : 'Comment'}
+        <MessageSquare size={16} aria-hidden /> {localCount > 0 ? `${localCount} comment${localCount === 1 ? '' : 's'}` : 'Comment'}
       </button>
 
       {open && (
         <div style={{ marginTop: 8, padding: "12px 14px", background: "#F4EDE1", borderRadius: 10, border: "1px solid #EBE1CF" }}>
           {loading ? (
-            <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>Loading…</div>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Loading…</div>
           ) : comments && comments.length > 0 ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 10 }}>
               {comments.map(c => (
-                <div key={c.id} style={{ fontSize: "0.8125rem" }}>
+                <div key={c.id} style={{ fontSize: "0.875rem" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
                     <div>
                       {c.authorLinkable === false
@@ -94,10 +94,10 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
                     </div>
                     <div style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
                       {currentUser?.id !== c.authorId && (
-                        <ReportButton targetType="comment" targetId={c.id} what="this comment" style={{ minHeight: 32 }} />
+                        <ReportButton targetType="comment" targetId={c.id} what="this comment" style={{ minHeight: 44 }} />
                       )}
                       {(currentUser?.id === c.authorId || isCustodian) && (
-                        <button onClick={() => remove(c.id)} style={{ background: "none", border: "none", cursor: "pointer", color: "#A3271F", fontSize: "0.8125rem", fontFamily: "inherit", padding: "0 6px", minHeight: 32 }}>
+                        <button onClick={() => remove(c.id)} style={{ background: "none", border: "none", cursor: "pointer", color: "#A3271F", fontSize: "0.875rem", fontFamily: "inherit", padding: "0 8px", minHeight: 44 }}>
                           Delete
                         </button>
                       )}
@@ -108,24 +108,24 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
               ))}
             </div>
           ) : (
-            <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginBottom: 10 }}>No comments yet — start the conversation.</div>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 10 }}>No comments yet.</div>
           )}
 
           {currentUser ? (
             <div style={{ display: "flex", gap: 8 }}>
               <input value={draft} onChange={e => setDraft(e.target.value)}
                 onKeyDown={e => { if (e.key === "Enter" && !posting) post(); }}
-                placeholder="Share a memory, correction, or usage note…" className="input" style={{ flex: 1, height: 36, fontSize: "0.875rem" }} />
+                placeholder="Share a memory, correction, or usage note…" aria-label="Your comment" className="input" style={{ flex: 1, minWidth: 0, minHeight: 44, fontSize: "1rem" }} />
               <button onClick={post} disabled={posting}
-                style={{ padding: "0 14px", borderRadius: 8, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.8125rem", fontWeight: 600, cursor: posting ? "default" : "pointer", fontFamily: "inherit", opacity: posting ? 0.6 : 1 }}>
+                style={{ padding: "0 14px", minHeight: 44, borderRadius: 8, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: posting ? "default" : "pointer", fontFamily: "inherit", opacity: posting ? 0.6 : 1 }}>
                 Post
               </button>
             </div>
           ) : (
-            <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>
-              <Link href={`/signin?next=${encodeURIComponent(`/dictionary?word=${encodeURIComponent(wordId)}`)}`} style={{ color: "#A3271F", fontWeight: 600, textDecoration: "none" }}>
-                Sign in
-              </Link> to join the conversation.
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
+              <Link href={`/signin?next=${encodeURIComponent(`/dictionary?word=${encodeURIComponent(wordId)}`)}`} style={{ color: "#A3271F", fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: 44 }}>
+                Sign in to leave a comment
+              </Link>
             </div>
           )}
         </div>

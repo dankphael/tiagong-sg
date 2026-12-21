@@ -1,5 +1,6 @@
 import { query } from '@/lib/db';
 import { requireAuth, requireActiveAuth } from '@/lib/auth';
+import { sameWordIds } from '@/lib/mergedWords';
 
 // GET — the caller's saved word ids (dictionary entries, static lesson
 // phrases, and community new-words alike — all addressed by the same
@@ -54,7 +55,7 @@ export async function DELETE(req) {
     const wordId = searchParams.get('wordId');
     if (!wordId) return Response.json({ error: 'wordId is required' }, { status: 400 });
 
-    await query(`DELETE FROM bookmarks WHERE user_id = $1 AND word_id = $2`, [decoded.userId, wordId]);
+    await query(`DELETE FROM bookmarks WHERE user_id = $1 AND word_id = ANY($2)`, [decoded.userId, sameWordIds(wordId)]);
     return Response.json({ wordId }, { status: 200 });
   } catch (err) {
     console.error('Error removing bookmark:', err);

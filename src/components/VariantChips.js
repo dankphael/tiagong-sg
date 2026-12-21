@@ -172,70 +172,70 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
     const vs = voteState[v.id] || { up: v.up || 0, down: v.down || 0, score: v.score || 0, myVote: 0 };
     const isPronunciation = v.variant_type === "pronunciation";
     return (
-      <div key={v.id} className="variant-row" style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "4px 0" }}>
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 2, flexShrink: 0, paddingTop: isPronunciation ? 0 : 1 }}>
+      <div key={v.id} className="variant-row" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 4, padding: "4px 0" }}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 0, flexShrink: 0, paddingTop: isPronunciation ? 0 : 1 }}>
           <button onClick={() => castVote(v.id, 1)} aria-label="Upvote this contribution"
-            style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 2, color: vs.myVote === 1 ? "#2F6B5A" : "#8A7866" }}>
+            style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 36, minHeight: 44, justifyContent: "center", color: vs.myVote === 1 ? "#2F6B5A" : "var(--color-text-muted)" }}>
             <ChevronUp size={16} />
           </button>
-          <span style={{ fontSize: "0.8125rem", fontWeight: 700, color: vs.score > 0 ? "#2F6B5A" : vs.score < 0 ? "#A3271F" : "var(--color-text-muted)", minWidth: 14, textAlign: "center" }}>
+          <span style={{ fontSize: "0.875rem", fontWeight: 700, color: vs.score > 0 ? "#2F6B5A" : vs.score < 0 ? "#A3271F" : "var(--color-text-muted)", minWidth: 14, textAlign: "center" }}>
             {vs.score}
           </span>
           <button onClick={() => castVote(v.id, -1)} aria-label="Downvote this contribution"
-            style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 2, color: vs.myVote === -1 ? "#A3271F" : "#8A7866" }}>
+            style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 36, minHeight: 44, justifyContent: "center", color: vs.myVote === -1 ? "#A3271F" : "var(--color-text-muted)" }}>
             <ChevronDown size={16} />
           </button>
         </div>
 
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ flex: "1 1 140px", minWidth: 0 }}>
           {isPronunciation ? (
             <>
               <button onClick={() => playClip(v.payload?.audioClipId)}
-                style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: 20, padding: "4px 10px", fontSize: "0.8125rem", color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-                <Play size={10} fill="currentColor" /> {v.contributor_name ? "Play" : "Recording"}
+                style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: 22, minHeight: 44, padding: "4px 14px", fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                <Play size={14} fill="currentColor" /> {v.contributor_name ? "Play" : "Recording"}
               </button>
               {v.contributor_name && (
-                <span style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginLeft: 6 }}>
+                <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginLeft: 6 }}>
                   Voice by <Credit v={v} />
                 </span>
               )}
             </>
           ) : (
-            <div style={{ fontSize: "0.8125rem", color: "#1B1511" }}>
+            <div style={{ fontSize: "0.875rem", color: "#1B1511" }}>
               <span style={{ fontWeight: 600, color: "#2F6B5A" }}>{(v.payload?.fix && FIX_LABELS[v.variant_type]) || VARIANT_LABELS[v.variant_type] || v.variant_type}:</span>{" "}
               {variantValue(v)}
               {v.context_note && <span style={{ color: "#6E5B46", fontStyle: "italic" }}> — &quot;{v.context_note}&quot;</span>}
-              {v.contributor_name && <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>Contributed by <Credit v={v} /></div>}
+              {v.contributor_name && <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Contributed by <Credit v={v} /></div>}
             </div>
           )}
         </div>
 
         {currentUser?.id !== v.contributor_id && (
           <ReportButton targetType="variant" targetId={v.id} what={v.variant_type === "pronunciation" ? "this recording" : "this contribution"}
-            style={{ minHeight: 32, padding: "2px 4px", flexShrink: 0 }} />
+            style={{ minHeight: 44, padding: "2px 4px", flexShrink: 0 }} />
         )}
         {currentUser && currentUser.id === v.contributor_id && (
           confirmDelete === v.id ? (
             <span style={{ display: "inline-flex", alignItems: "center", gap: 2, flexShrink: 0 }}>
               <button onClick={() => deleteOwn(v)} disabled={deletingId === v.id}
-                style={{ background: "#A3271F", color: "white", border: "none", borderRadius: 8, cursor: "pointer", fontSize: "0.8125rem", fontWeight: 700, padding: "0 10px", minHeight: 32, fontFamily: "inherit" }}>
+                style={{ background: "#A3271F", color: "white", border: "none", borderRadius: 8, cursor: "pointer", fontSize: "0.875rem", fontWeight: 700, padding: "0 10px", minHeight: 44, fontFamily: "inherit" }}>
                 Delete it
               </button>
               <button onClick={() => setConfirmDelete(null)}
-                style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.8125rem", color: "#6E5B46", padding: "0 6px", minHeight: 32, fontFamily: "inherit" }}>
+                style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.875rem", color: "#6E5B46", padding: "0 6px", minHeight: 44, fontFamily: "inherit" }}>
                 Keep
               </button>
             </span>
           ) : (
             <button onClick={() => setConfirmDelete(v.id)} title="Delete what you added"
-              style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.8125rem", color: "#A3271F", fontWeight: 600, padding: "2px 4px", minHeight: 32, fontFamily: "inherit", flexShrink: 0 }}>
+              style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.875rem", color: "#A3271F", fontWeight: 600, padding: "2px 4px", minHeight: 44, fontFamily: "inherit", flexShrink: 0 }}>
               <span lang="zh-Hans">删除</span> Delete
             </button>
           )
         )}
         {canModerate && currentUser?.id !== v.contributor_id && (
           <button onClick={() => onRemove?.(v)} title="Remove this contribution"
-            style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.8125rem", color: "#A3271F", fontWeight: 600, padding: "2px 4px", fontFamily: "inherit", flexShrink: 0 }}>
+            style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.875rem", color: "#A3271F", fontWeight: 600, padding: "2px 8px", minHeight: 44, fontFamily: "inherit", flexShrink: 0 }}>
             Remove
           </button>
         )}
@@ -245,7 +245,7 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
 
   return (
     <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid #EBE1CF" }}>
-      <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: "#6E5B46", textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 6 }}>
+      <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#6E5B46", textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 6 }}>
         {heading || <>Community Contributions ({list.length})</>}
       </div>
 
@@ -256,7 +256,7 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
       {hidden.length > 0 && (
         <div style={{ marginTop: 4 }}>
           <button onClick={() => setShowHidden(s => !s)}
-            style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "none", border: "none", cursor: "pointer", fontSize: "0.8125rem", color: "var(--color-text-muted)", fontWeight: 600, padding: "4px 0", fontFamily: "inherit" }}>
+            style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "none", border: "none", cursor: "pointer", fontSize: "0.875rem", color: "var(--color-text-muted)", fontWeight: 600, padding: "4px 0", minHeight: 44, fontFamily: "inherit" }}>
             <ChevronsDown size={12} />
             {showHidden ? "Hide" : `Show ${hidden.length} hidden contribution${hidden.length !== 1 ? "s" : ""}`}
           </button>
