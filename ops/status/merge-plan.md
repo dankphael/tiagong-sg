@@ -8,7 +8,10 @@ branch was pushed. Nothing went to `main`, to any PR branch or to the
 database.
 
 **Result of the full rehearsal:**
-- All 97 PRs merge (#130 was cherry-picked).
+- All 97 PRs merge (#130 was cherry-picked). #131 was then rehearsed on the
+  same merge without #127 (`844082e`): 3 conflicts, lint 0 errors, build
+  passes, and the schema and all 16 migrations apply to an empty database.
+  #127 was not re-run on top of #131.
 - 28 merges conflicted. Every conflict was resolved, and every fix is listed
   below.
 - `npm run lint` shows 0 errors. There are 33 warnings, against 31 on `main`.
@@ -52,7 +55,7 @@ undo it. Follow that file.
 
 "Migration N" in the tables below is #129's "merge-plan number". Its groups:
 group 1 = migrations 5 and 7 (elder-first), group 2 = 1 to 4, group 3 = 6,
-group 4 = 8, group 5 = 9, 10 and 11. Apply a PR's group before merging it.
+group 4 = 8, group 5 = 9, 10 and 11, group 6 = 12 (needs group 2 first). Apply a PR's group before merging it.
 
 ## The merge order
 
@@ -73,7 +76,7 @@ order. Migrations 5 and 7 must be applied before #75 and #93.
 
 | # | Branch | Result | Fix if it conflicts |
 |---|---|---|---|
-| #49 | cto/privacy-page | clean | Fixes the /privacy 404. No database change. |
+| #49 | cto/privacy-page | clean | Fixes the /privacy 404. No database change. Any sentence the CTO moves out of #49 because its feature isn't live yet goes live with the PR that adds that feature. |
 | #112 | eng/terms-page | conflict with #49 | /terms page only, no database: fixes the /terms 404 today. `sitemap.js` and `Footer.js`: keep both the /privacy and /terms lines. **#93 replaces it later:** when #93 merges, take #93's whole `terms/page.js` (`terms.js` is the same). |
 | #69 | community-terms | clean | The terms text that /terms uses (documents only) |
 | #99 | eng/home-hero-phone | clean | Home title and main buttons above the phone tab bar |
@@ -195,6 +198,7 @@ then `git add public/dictionary.json`.
 | #121 | cto/family-credit | clean, **retarget** (base cto/sprint) | "Recorded at {place}", speaker nickname. Migration 11 first. |
 | #125 | cto/review-fast | clean, **retarget** (base cto/family-credit) | Fast review of held recordings |
 | #126 | cto/family-quest | clean, **retarget** (base cto/review-fast) | "Record with your family" quest |
+| #131 | cto/referral-recordings | conflict, **retarget** (base cto/family-quest) | Recordings per `?from=` label. After #36 and #126. Migration 12 (`20261221040000`, group 6) first; it needs group 2. `schema.sql`: #36 and #131 both add the `referral_daily` table. Keep every other line from both, but **only one `referral_daily`: #131's, which has `recordings`**. Two copies break the file. `ContributionModal.js` and `lib/contribute.js`: keep both imports (`ensureGuidelines` and `countRecording`). |
 
 ### 8. Last: site-wide text size
 
@@ -248,6 +252,7 @@ before the second of the two merges (`ops/status/e2e-walkthrough.md`, item 2).
   go any time after its migration.
 - #119 (/how-we-write), after #104.
 - #128 (record buttons open the sprint), after #101, #113, #117 and #118.
+- #131 (recordings per link label), after #36 and #126.
 - #127 (site-wide text size), last of all.
 - #109 (one word count).
 - #46 (nightly backup): it needs about 10 minutes of owner setup, as
