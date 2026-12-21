@@ -4,10 +4,12 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import Signboard from "@/components/Signboard";
+import ReportsTab from "@/components/admin/ReportsTab";
 
 export default function AdminPage() {
   const { currentUser, ready, showToast, setRegisteredUsers } = useApp();
-  const [tab, setTab] = useState("applications");
+  const [tab, setTab] = useState("reports");
+  const [openReports, setOpenReports] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const [applications, setApplications] = useState([]);
@@ -160,14 +162,16 @@ export default function AdminPage() {
         <Link href="/custodian" style={{ color: "var(--color-gold-light)", fontWeight: 600 }}>Review the contribution queue for all dialects →</Link>
       </Signboard>
 
-      <div className="pill-toggle" style={{ display: "flex", gap: 8, marginBottom: 28 }}>
-        {[["applications", `Applications (${applications.length})`], ["users", "Users"]].map(([id, label]) => (
+      <div className="pill-toggle" style={{ display: "flex", gap: 8, marginBottom: 28, flexWrap: "wrap" }}>
+        {[["reports", openReports == null ? "Reports" : `Reports (${openReports})`], ["applications", `Applications (${applications.length})`], ["users", "Users"]].map(([id, label]) => (
           <button key={id} onClick={() => setTab(id)} className={tab === id ? "active" : ""}
             style={{ padding: "9px 18px", borderRadius: 10, background: tab === id ? "#A3271F" : "white", color: tab === id ? "white" : "#5E4F3E", fontSize: 14, border: "2px solid " + (tab === id ? "#A3271F" : "#E3D7C3"), fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
             {label}
           </button>
         ))}
       </div>
+
+      {tab === "reports" && <ReportsTab onCount={setOpenReports} />}
 
       {tab === "applications" && (
         applications.length === 0 ? (

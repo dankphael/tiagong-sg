@@ -7,6 +7,7 @@ import MobileTabBar from "@/components/MobileTabBar";
 import { Footer } from "@/components/Footer";
 import { XpToastHost } from "@/components/XpToast";
 import AppInstall from "@/components/AppInstall";
+import GuidelinesPrompt from "@/components/GuidelinesPrompt";
 
 // Display serif for headings: soft, slightly wonky optical sizes read as
 // hand-set signage rather than a template serif.
@@ -101,6 +102,7 @@ export default function RootLayout({ children }) {
           <MobileTabBar />
           <XpToastHost />
           <AppInstall />
+          <GuidelinesPrompt />
         </AppProvider>
       </body>
     </html>

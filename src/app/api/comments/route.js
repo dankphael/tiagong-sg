@@ -1,6 +1,7 @@
 import { query } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
 import { assertUnderLimit } from '@/lib/rateLimit';
+import { requireGuidelines, guidelinesResponse } from '@/lib/safety';
 
 const RATE_LIMIT_MS = 10_000;
 
@@ -30,7 +31,7 @@ export async function GET(req) {
       `SELECT wc.id, wc.body, wc.created_at, wc.user_id, u.first_name, u.last_name
        FROM word_comments wc
        JOIN users u ON u.id = wc.user_id
-       WHERE wc.word_id = $1 AND NOT wc.deleted
+       WHERE wc.word_id = $1 AND NOT wc.deleted AND NOT COALESCE(u.deactivated, false)
        ORDER BY wc.created_at ASC`,
       [wordId]
     );
@@ -65,6 +66,9 @@ export async function POST(req) {
     if (trimmed.length < 3 || trimmed.length > 500) {
       return Response.json({ error: 'Comment must be between 3 and 500 characters' }, { status: 400 });
     }
+
+    const g = await requireGuidelines(decoded.userId);
+    if (g) return guidelinesResponse(g);
 
     const rateLimited = await assertUnderLimit({
       userId: decoded.userId, table: 'word_comments', windowMs: RATE_LIMIT_MS, max: 1,

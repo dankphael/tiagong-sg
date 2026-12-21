@@ -3,6 +3,7 @@ import { requireAuth, requireActiveAuth } from '@/lib/auth';
 import { assertUnderLimit } from '@/lib/rateLimit';
 import { after } from 'next/server';
 import { sendToUser } from '@/lib/push';
+import { blockedEitherWay, requireGuidelines, guidelinesResponse } from '@/lib/safety';
 
 const VALID_TYPES = ['text', 'meetup_proposal'];
 
@@ -40,8 +41,16 @@ export async function GET(req) {
     if (connection.status !== 'accepted') {
       return Response.json({ error: 'Chat is only available for accepted connections' }, { status: 403 });
     }
+    if (await blockedEitherWay(connection.requester_id, connection.receiver_id)) {
+      return Response.json({ error: 'This chat is closed' }, { status: 403 });
+    }
 
-    let sql = `SELECT id, connection_id, sender_id, type, body, metadata, created_at, read_at
+    // A message an admin removed after a report keeps its place in the
+    // thread but loses its text.
+    let sql = `SELECT id, connection_id, sender_id, type,
+      CASE WHEN removed_at IS NULL THEN body END AS body,
+      CASE WHEN removed_at IS NULL THEN metadata ELSE '{}'::jsonb END AS metadata,
+      created_at, read_at, removed_at IS NOT NULL AS removed
       FROM messages WHERE connection_id = $1`;
     const params = [connectionId];
     if (sinceId) {
@@ -83,6 +92,9 @@ export async function POST(req) {
       return Response.json({ error: 'Message body too long (max 1000 characters)' }, { status: 400 });
     }
 
+    const g = await requireGuidelines(decoded.userId);
+    if (g) return guidelinesResponse(g);
+
     const rateLimited = await assertUnderLimit({
       userId: decoded.userId, table: 'messages', windowMs: 60 * 60 * 1000, max: 200, userColumn: 'sender_id',
     });
@@ -94,6 +106,9 @@ export async function POST(req) {
     }
     if (connection.status !== 'accepted') {
       return Response.json({ error: 'Chat is only available for accepted connections' }, { status: 403 });
+    }
+    if (await blockedEitherWay(connection.requester_id, connection.receiver_id)) {
+      return Response.json({ error: 'This chat is closed' }, { status: 403 });
     }
 
     let finalMetadata = metadata || {};
@@ -118,9 +133,11 @@ export async function POST(req) {
       try {
         const { rows } = await query(`SELECT first_name FROM users WHERE id = $1`, [decoded.userId]);
         const name = rows[0]?.first_name || 'Someone';
+        // Never the message text: it would show on a lock screen, which
+        // could be a child's phone or carry something abusive.
         const text = type === 'meetup_proposal'
-          ? `${name} suggested meeting up${metadata?.place ? ` at ${String(metadata.place).slice(0, 60)}` : ''}.`
-          : (body || '').length > 120 ? `${body.slice(0, 117)}…` : (body || 'Sent you a message');
+          ? `${name} suggested meeting up. Open the chat to see where.`
+          : `${name} sent you a message.`;
         await sendToUser(recipientId, 'message', {
           title: type === 'meetup_proposal' ? 'Meetup suggestion' : `Message from ${name}`,
           body: text,
