@@ -1,0 +1,201 @@
+# UX handoff: final English for the new lines
+
+For the Engineers and the CTO, building from `ops/design/ux-handoff-plan.md` (PR #137). Each line was checked against `integration/next` (e3829c3) and #135 (32c763d) on 22 Dec 2026. Owner's wording is kept unless it isn't true or breaks `brand-voice.md`; every change has a reason.
+
+- **X** and **N** are live numbers. Never hard-code them.
+- **[中文]** means the line is shown in both languages. The CLO writes the Chinese; it goes in section 7.
+- A line marked **only if** must not ship before the thing it describes works.
+
+## Fix these first, or the words aren't true
+
+| # | What | Where | Who |
+|---|---|---|---|
+| 1 | The hero counts 100-word-list recordings as dictionary words. They're saved as `sprint:<word>`, and `isSyntheticWordId` only excludes `s_` and `n_`. Most aren't dictionary entries, and one word recorded in two dialects counts once. Count only ids that are in the dictionary, as `/community` does. If list recordings should move the hero number too, the line and N both have to change. | `src/lib/recordedCount.js` | Engineer |
+| 2 | "Record a word" opens `/sprint/teochew`. The 100-word list has only Teochew and Hokkien, so the other three dialects reach a page they can't use. I suggest sending it to `/contribute` once section 2 is built. Until then, use the small line given in section 1. | `src/app/page.js` | Engineer, GM to confirm |
+| 3 | The spec's example word, `s_15ema1b`, is a lesson phrase. `/record/<id>` only finds dictionary words, so `/record/s_15ema1b` would be a 404. "Record it" on lesson phrases needs another route or must be hidden. | `src/app/record/[id]/page.js` | CTO |
+
+---
+
+## 1. Home hero
+
+Headline stays: **Our dialects, in real Singaporean voices**
+
+> Help build a community-recorded archive of Singapore's dialects: Hokkien, Teochew, Cantonese, Hakka and Hainanese. So far, **X of N** dictionary words have a real voice.
+>
+> **[ Record a word ]**  [ Learn a dialect ]
+> New here? Take the 2-minute intro
+
+Progress line: **X of N words recorded. Pick a dialect to add the next one.**
+When X is 0: **0 of N words recorded. Pick a dialect to add the first.**
+
+Small line, once "Record a word" works for all five: *Speak one of these dialects? Five words is enough to help.*
+While it opens the Teochew list: *Speak Teochew? Five words is enough to help.*
+
+| Owner's wording | Changed to | Why |
+|---|---|---|
+| "Singapore's first community-recorded dialect archive" | "a community-recorded archive of Singapore's dialects" | We can't show it's the first. "Singapore's … archive" still sounds like the only one. |
+| "1,377 priority words" | "N dictionary words" | 1,377 was the whole dictionary, not a priority list, and it has shrunk as wrong entries are removed. |
+| "have real native voices" | "have a real voice" | Any member can record, and we don't check that they're native speakers. |
+| "Pick a dialect to add the first" | Two versions | "First" stops being true after one recording. |
+
+"Pick a dialect" must lead somewhere that dialect can be recorded. If it only opens lessons, end the line after "recorded."
+
+English only, like the rest of the hero.
+
+---
+
+## 2. Signed-out /contribute
+
+> # Your voice keeps a dialect alive. **[中文]**
+> Record one word on your phone. You don't need an account. **[中文]**
+
+*Second sentence only if guest recording (#115) is live.*
+
+**Three steps [中文]**
+1. **Pick a word you know.** You'll see it in Chinese characters and English.
+2. **Tap the big button and say it.** Say it the way you do at home. Tap again to stop.
+3. **Listen, then send.** Not happy with it? Record it again.
+
+> **[ Pick a word ]** **[中文]**
+> [ Sign in ] **[中文]**
+
+Under the buttons **[中文]**:
+> **No account:** a checker listens before anyone else hears it.
+> **Signed in:** your recording is public straight away, with your name or nickname. You can delete it any time.
+> You must be 18 or older to record without an account.
+
+**Mic test: only if the clip never leaves the phone [中文]**
+> ### Try your microphone
+> Record up to 5 seconds and hear yourself. This test stays on your phone. We don't save it or send it anywhere.
+> [ Try it ] → [ Stop ] → [ Listen ]  [ Try again ]
+>
+> Worked: *That's all there is to it. Ready to record a real word?* [ Pick a word ]
+> Microphone blocked: *Your phone didn't let us use the microphone. Allow it in your browser's settings, then try again.*
+> No sound: *We couldn't hear anything. Hold the phone closer and try again.*
+
+| Owner's wording | Changed to | Why |
+|---|---|---|
+| "Press the big red button" | "Tap the big button" | The button is dark until recording starts, then it turns red. If the CTO makes it red from the start, "big red button" is fine. |
+| "(3–5 seconds)" | Left out | The recorder allows 10 seconds. A time limit makes people rush. |
+| "Play it back & send — done!" | "Listen, then send." | Guest recordings aren't done: a checker listens first. |
+| "Pending review queue" | "a checker listens before anyone else hears it" | Plain words, and the same line the recorder uses. |
+| "before creating an account" | Left out | They may never need one. |
+
+"Pick a word" should open the 100-word list for Teochew and Hokkien, and dictionary words that need a voice for the others.
+
+---
+
+## 3. Family link card (on /contribute)
+
+> ### Have a parent or grandparent who speaks dialect? **[中文]**
+> Make a link and send it on WhatsApp. They tap it and record, one big word at a time. They don't need an account. **[中文]**
+>
+> **[ Make a family link ]** **[中文]**
+>
+> Signed out, under the button: *You'll sign in first. They won't need to.*
+> Small line: *For speakers aged 18 and over. They choose who can hear their recordings.* **[中文]**
+
+After sign-in, land on the family link card in Profile, not the top of the page.
+
+| Owner's wording | Changed to | Why |
+|---|---|---|
+| "a simple 3-word WhatsApp link" | "a link" | A link holds up to 40 words. |
+| "to record them in 60 seconds" | Left out | We haven't timed it, and older speakers shouldn't feel timed. |
+| "Create" | "Make" | Matches the button already in Profile. |
+
+**Picture shown when the link is shared.** The same for every link, with no names:
+> Title: **Record a few words in your dialect** **[中文]**
+> Description: **Someone in your family made this link for you. No account needed.** **[中文]**
+
+---
+
+## 4. /welcome, step 3
+
+> **Nice work!**
+> # You earned 30 XP
+> You're ready to keep going in {dialect}.
+>
+> **[ Start learning {dialect} ]**
+> [ Now record 1 greeting with your family ]
+>
+> Small line: *Ask someone at home how they say "thank you". You don't need an account, but the speaker must be 18 or older.*
+
+- Keep "30" live: it's the points earned on this screen.
+- *"You don't need an account" only if #115 is live.*
+- Owner's wording is kept. The "→" can be an icon hidden from screen readers.
+
+The button must open one word. "Thank you" exists in all five dialects:
+
+| Dialect | Opens |
+|---|---|
+| Teochew | `/record/teochew/thank-you` |
+| Hokkien | `/record/hokkien/thank-you` |
+| Cantonese | `/record/da33c4ff-4a57-4ff2-907d-01ad6fd1a72b` |
+| Hakka | `/record/3f520bd5-de3d-4628-a1c2-3e1b21e23000` **or** `/record/e6e76839-6d07-4160-8469-83bbb28f90e9`: CLO to choose |
+| Hainanese | `/record/536f5cc3-3e08-4393-802f-471eaa752d6b` **or** `/record/4b86c5ba-1233-43cd-9a1c-97514d991ff0`: CLO to choose |
+
+Picture alt text: *A grandparent and grandchild recording a word together on a phone.* (Check it against the final picture.)
+
+English only.
+
+---
+
+## 5. Signed-out Sin Seh preview
+
+Page: `/community/people?show=sinsehs`
+
+> ## Meet a Sin Seh
+> A **Sin Seh** (先生) is a fluent speaker who mentors learners for free. Sign in to see who's here and ask one to mentor you.
+> **[ Sign in to see who's here ]**
+>
+> ### Speak a dialect well? We're looking for Sin Sehs.
+> Sign in, then choose "Mentor" in your profile. Learners can then find you and send you a request. You decide whether to accept.
+> [ Become a Sin Seh ]
+>
+> Small line: *Only members can see the list, to keep people's details private.*
+
+| Owner's wording | Changed to | Why |
+|---|---|---|
+| "3 Sin Seh mentors available across Hokkien & Cantonese" | Not used | The page can't see the member list when signed out, so there's no real number to show. |
+| "Recruiting our first Sin Seh mentors" | "We're looking for Sin Sehs" | We can't say "first" without knowing whether anyone has already chosen the role. |
+| "fluent speakers can apply here" | "choose 'Mentor' in your profile" | There's no application. People choose the role themselves. (Custodians do apply.) |
+
+If a live count is added later, show it only from 3 up: **{n} Sin Sehs are here, in {dialects}.** Don't say "available": we don't know who has time.
+
+English only.
+
+---
+
+## 6. "Know the real voice? Record it"
+
+Beside "Hear it" on flashcards, **only when there's no real recording**:
+
+> Computer voice. No real recording yet.
+> **Know the real voice? Record it**
+
+| Wording | Changed to | Why |
+|---|---|---|
+| "Synthesised voice — no community recording yet" (on the site now) | "Computer voice. No real recording yet." | "Synthesised" is jargon, and the voice guide says "computer voice". |
+| "Know the real voice? Record it →" (owner) | Kept, without the typed arrow | Screen readers read the arrow aloud. |
+
+- With a real recording, show neither line. "Hear it" already names the speaker.
+- Hide the link on lesson phrases (`s_…`) until fix 3 is done.
+- The word page's "Record the real thing" should become **Record it**, so the same action has one name.
+
+English only, like the rest of the flashcard.
+
+---
+
+## Badges (already settled, for reference)
+
+- **AI draft:** nobody has checked it.
+- **Real voice** (jade): it has a recording. This doesn't mean the word was checked.
+- **Checked:** two custodians agreed. Use "Checked" on screen: the voice guide avoids "verified", and the plan's filter is already called "Checked".
+
+Filters: **Needs a voice** · **Checked**. The spec's "Verified / Real audio" mixes two different things.
+
+---
+
+## 7. 中文 (CLO)
+
+*Waiting for the CLO: sections 2 and 3 only.*
