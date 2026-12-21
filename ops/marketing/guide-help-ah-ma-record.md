@@ -4,10 +4,10 @@ One page for grandchildren (or any younger relative) to show an older speaker on
 
 It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family-link.md`, "Screen labels"). Button labels below are copied from there: if the CTO changes them, this changes too.
 
-> ⚠️ **Hand this out only together with a family link.** "A checker listens first" is true for the family link (#100). Today's signed-in recording goes public straight away (#98).
+> ⛔ **Wording out of date (owner decision, 21 Dec).** On a family link, a **Yes** recording now goes public straight away, and community votes hide poor ones over time. **No** stays private. So every "a checker listens first" / 检查的人会先听 line below is wrong for a Yes. **Don't use this text** until it's replaced with the CTO's new wording and the CLO's Chinese. Whether guest recordings work the same way is still open with the owner. Lines to change here: "Nothing is public until a checker approves it" (part 1), step ② and the small print, in both languages.
 
 > ⛔ **Don't hand this out yet (21 Dec).** Engineer 2 found two privacy bugs that must be fixed and live first:
-> - [ ] recordings could go public unchecked (fix: #130);
+> - [ ] recordings the speaker has **not** said Yes to must never go public (#130 stopped waiting clips being published; recheck it against the new rule);
 > - [ ] the link maker's full name shows whatever credit was chosen (fix: #134, needs #117 and its stack first).
 
 **Status:**

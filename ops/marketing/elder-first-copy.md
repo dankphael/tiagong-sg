@@ -1,5 +1,7 @@
 # Elder-first copy (drafts)
 
+> ⛔ **Wording out of date (owner decision, 21 Dec).** On a family link, a **Yes** recording now goes public straight away, and community votes hide poor ones over time. **No** stays private. So every "a checker listens first" / 检查的人会先听 line below is wrong for a Yes. **Don't use this text** until it's replaced with the CTO's new wording and the CLO's Chinese. Whether guest recordings work the same way is still open with the owner.
+
 For the new focus in `ops/status/elder-first-plan.md` (PR #42): get older native speakers recording and checking words. These are drafts only. The owner approves anything public, and nothing here is posted.
 
 Rules used throughout:
@@ -101,7 +103,7 @@ Used at clan associations, Active Ageing Centres and community centres. Print on
 └──────────────────────────────────────────────┘
 ```
 
-- **QR:** placeholder. Don't print it until it points at the family link or a recording path where a checker listens first (today's signed-in recording goes public straight away). For now it can point at `tiagongsg.com/?from=poster`; switch to the family link or "Record 5 words" link once the CTO builds it. Test-scan from 1 m before printing.
+- **QR:** placeholder. Don't print it until the owner decides how guest recordings work and the page it opens says so clearly. For now it can point at `tiagongsg.com/?from=poster`; switch to the family link or "Record 5 words" link once the CTO builds it. Test-scan from 1 m before printing.
 - **Text:** no photos of people, no dialect words on the sheet (each would need its own CLO check).
 - **Under 18:** add "Under 18? Ask a parent first" if the venue has young visitors.
 - **中文 for the sheet:** in PR #104 (`ops/linguistics/elder-first-zh.md`). The headline stays 您的方言，值得被听见.
