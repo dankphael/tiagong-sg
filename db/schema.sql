@@ -266,3 +266,14 @@ ALTER TABLE contributions ADD CONSTRAINT contributions_family_link_fk
 CREATE INDEX idx_contributions_family_link ON contributions(family_link_id) WHERE family_link_id IS NOT NULL;
 ALTER TABLE contributions ADD CONSTRAINT contributions_owner_or_guest
   CHECK (user_id IS NOT NULL OR COALESCE(payload->>'source', '') = 'guest');
+
+-- Private referral count: daily totals per link label (?from=ig etc.), no
+-- personal data. See supabase/migrations/20261219120000_referral_counts.sql.
+CREATE TABLE referral_daily (
+  day DATE NOT NULL,
+  label VARCHAR(20) NOT NULL,
+  visits INT NOT NULL DEFAULT 0,
+  signups INT NOT NULL DEFAULT 0,
+  recordings INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, label)
+);

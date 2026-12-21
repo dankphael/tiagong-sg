@@ -6,6 +6,7 @@ import { Check, X, HelpCircle, Play } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
+import { countRecording } from "@/lib/referralClient";
 
 // 帮忙看字 / Check words: one word per screen for native speakers, many of
 // them older (spec: ops/linguistics/review-screen.md; plan: PR #40).
@@ -193,6 +194,7 @@ export default function CheckPage() {
       const res = await fetch("/api/review/answer", { method: "POST", headers: authHeaders(true), body: JSON.stringify(body) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error);
+      if (clip) countRecording();
       setHistory(h => [...h, data.id]);
       setCheckedCount(c => c + 1);
       next();

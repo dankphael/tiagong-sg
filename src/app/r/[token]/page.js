@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
+import { countRecording } from "@/lib/referralClient";
 
 // Family Recording Link: the older speaker's screens, no sign-in
 // (ops/tech/family-link.md). Hello and consent (18+), "Can learners hear
@@ -204,7 +205,7 @@ export default function FamilyRecordPage() {
         if (res.status === 503) { setData({ state: "full" }); return; }
         if (res.status === 429) { setNote("请等一下再按发送。Please wait a moment, then tap Send again."); return; }
         if (!res.ok && res.status !== 409) throw new Error();
-        if (res.ok) setRecorded(n => n + 1);
+        if (res.ok) { setRecorded(n => n + 1); countRecording(); }
         setNote("got");
         setTimeout(() => {
           setNote(null);

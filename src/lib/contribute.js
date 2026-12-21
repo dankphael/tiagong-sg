@@ -2,6 +2,7 @@
 
 import { useCallback } from "react";
 import { useApp } from "@/components/AppProvider";
+import { countRecording } from "@/lib/referralClient";
 
 // POSTs a contribution. Resolves to { ok, data } or { ok: false, error }.
 export async function postContribution(body) {
@@ -14,6 +15,7 @@ export async function postContribution(body) {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) return { ok: false, error: data.error || `Couldn't submit (${res.status})` };
+    if (body.audioData) countRecording();
     return { ok: true, data };
   } catch {
     return { ok: false, error: "Network error. Please try again." };

@@ -8,6 +8,7 @@ import AudioRecorder from "@/components/AudioRecorder";
 import { isSyntheticWordId } from "@/lib/wordId";
 import { CONTRIB_XP } from "@/data/contribRules";
 import { useContribXpFeedback } from "@/lib/contribute";
+import { countRecording } from "@/lib/referralClient";
 
 const CORRECTION_FIELDS = [
   ["spelling", "Spelling / Chinese characters"],
@@ -101,6 +102,7 @@ export default function ContributionModal({ word, type, onClose }) {
       if (!res.ok) {
         showToast(data.error || "Failed to submit", "error");
       } else {
+        if (audioFields.audioData) countRecording();
         if (INSTANT_PUBLISH_TYPES.includes(type)) {
           showToast("Published! The community can now see and vote on it.", "success");
           refreshOverlay();
