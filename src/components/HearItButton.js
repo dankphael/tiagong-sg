@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from "react";
+import Link from "next/link";
 import { Play, Volume2 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { playClip, playSynthetic } from "@/lib/audioPlayback";
@@ -32,15 +33,17 @@ const COMPACT_STYLE = { display: "inline-flex", alignItems: "center", gap: 5, ba
 // disclaimer so the nudge leads straight into a contribution — omit it where
 // there's no reachable submission flow (e.g. mid-game).
 //
+// `recordHref` renders the same nudge as a link to the word's recording page.
+//
 // `as="span"` renders the trigger as a `span[role="button"]` instead of a
 // real `<button>`, for the one call site (StoryQuiz) that nests this inside
 // another button — a real nested <button> would be invalid HTML.
 //
-// `hideDisclaimer` suppresses the "Computer voice for now" line — use it only
+// `hideDisclaimer` suppresses the "Computer voice" line — use it only
 // where several of these render side by side (e.g. StoryQuiz's dialogue
 // options) so the same disclaimer doesn't repeat three or four times on one
 // screen; the Volume2 icon still marks each one as synthetic.
-export default function HearItButton({ wordId, dialect, phrase, label = "Hear it", compact = false, style, className, onRecord, mutedColor = "var(--color-text-muted)", as = "button", hideDisclaimer = false, align = "flex-start" }) {
+export default function HearItButton({ wordId, dialect, phrase, label = "Hear it", compact = false, style, className, onRecord, recordHref, mutedColor = "var(--color-text-muted)", as = "button", hideDisclaimer = false, align = "flex-start" }) {
   const { overlay, showToast } = useApp();
   const clip = wordId ? topPronunciation(overlay.variants[wordId]) : null;
 
@@ -76,8 +79,11 @@ export default function HearItButton({ wordId, dialect, phrase, label = "Hear it
         <span role="status" style={{ fontSize: "0.875rem", lineHeight: 1.5, color: "#A3271F", background: "#FFF7EC", border: "1px solid #E3C9A8", borderRadius: 10, padding: "8px 12px", maxWidth: 320, textAlign: "left" }}>{noSound}</span>
       )}
       {!clip && !hideDisclaimer && (
-        <span style={{ fontSize: "0.8125rem", color: mutedColor, fontStyle: "italic" }}>
-          Computer voice for now.
+        <span style={{ fontSize: "0.875rem", color: mutedColor, fontStyle: "italic" }}>
+          Computer voice. No real recording yet.
+          {recordHref && (
+            <Link href={recordHref} className="hear-record-link">Know the real voice? Record it</Link>
+          )}
           {onRecord && (
             <>
               {" Know how it sounds? "}

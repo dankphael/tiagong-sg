@@ -52,7 +52,6 @@ export default function SpeedRound({ dialect, dialectId }) {
     return (
       <div style={{ textAlign: "center", padding: "60px 24px" }}>
         <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Zap size={56} /></div>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", color: "#1B1511", marginBottom: 12 }}>Speed round</h2>
         <p style={{ color: "#5E4F3E", fontSize: "0.9375rem", marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
           Answer as many questions as you can in 60 seconds! +10 points for each right answer, +15 for a fast one.
         </p>

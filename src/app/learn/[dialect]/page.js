@@ -7,7 +7,7 @@ import Image from "next/image";
 import { useApp } from "@/components/AppProvider";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
-import { resolveLearnMode, LEARN_MODE_IDS, STORY_QUIZ_ENABLED } from "@/lib/learnModes";
+import { resolveLearnMode, hasLearnMode } from "@/lib/learnModes";
 import { ContributeCallout } from "@/components/ui";
 import DialectSwitcher from "@/components/DialectSwitcher";
 import Flashcards from "@/components/games/Flashcards";
@@ -28,9 +28,6 @@ const ALL_MODES = [
   { mode: "reverse-cards", art: "game-reverse", label: "English to dialect", desc: "See English, pick the dialect" },
   { mode: "review", art: "game-review", label: "Review", desc: "Cards you don't know yet" },
 ];
-// Modes switched off in src/lib/learnModes.js (Story Quiz, for now) drop out here.
-const MODES = ALL_MODES.filter(m => LEARN_MODE_IDS.includes(m.mode));
-
 
 function LearnDialectContent() {
   const params = useParams();
@@ -38,6 +35,9 @@ function LearnDialectContent() {
   const searchParams = useSearchParams();
   const dialectId = params.dialect;
   const dialect = dialects.find(d => d.id === dialectId);
+
+  // Story Quiz only shows where there are checked stories (learnModes.js).
+  const MODES = ALL_MODES.filter(m => hasLearnMode(m.mode, dialectId));
 
   const { xp, streak, setSelectedDialect, loadDictionary, currentUser } = useApp();
 
@@ -78,9 +78,9 @@ function LearnDialectContent() {
 
   useEffect(() => {
     // Accepts the names used in links too (?mode=fill-in-blank and so on).
-    // A switched-off mode resolves to null, so the default game opens.
+    // A mode this dialect does not have (Story Quiz) opens the default game.
     const mode = resolveLearnMode(searchParams.get('mode'));
-    if (mode && MODES.some(m => m.mode === mode)) {
+    if (hasLearnMode(mode, dialectId)) {
       setLessonMode(mode);
       setAutoStartMode(mode);
     }
@@ -92,7 +92,7 @@ function LearnDialectContent() {
   }
 
   return (
-    <div style={{ maxWidth: 760, margin: "0 auto", padding: "32px 20px" }} className="fade-up">
+    <div style={{ maxWidth: 760, margin: "0 auto", padding: "32px 20px" }}>
 
       {/* Dialect header */}
       <h1 className="sr-only">Learn {dialect.name}</h1>
@@ -142,7 +142,7 @@ function LearnDialectContent() {
       {lessonMode === "flashcards" && (
         <Flashcards dialect={dialect} dialectId={dialectId} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} onSwitchMode={pickMode} />
       )}
-      {STORY_QUIZ_ENABLED && lessonMode === "situational-quiz" && (
+      {lessonMode === "situational-quiz" && hasLearnMode(lessonMode, dialectId) && (
         <StoryQuiz dialect={dialect} dialectId={dialectId} onSwitchMode={pickMode} />
       )}
       {lessonMode === "completing-sentence" && (
