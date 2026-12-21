@@ -80,7 +80,7 @@ export default function NotificationSettings() {
 
   return (
     <section className="card" style={{ padding: 24, marginBottom: 20 }} aria-labelledby="notif-title">
-      <h2 id="notif-title" style={{ fontSize: 13, letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, margin: "0 0 14px" }}>
+      <h2 id="notif-title" style={{ fontSize: "0.8125rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, margin: "0 0 14px" }}>
         Notifications
       </h2>
 

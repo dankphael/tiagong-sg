@@ -77,14 +77,14 @@ export default function HappeningPage() {
             {activity.slice(0, 20).map((item, i) => {
               const Icon = KIND_ICONS[item.kind] || Sparkles;
               return (
-                <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14 }}>
+                <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: "0.875rem" }}>
                   <Icon size={15} style={{ marginTop: 3, flexShrink: 0, color: '#6E5B46' }} aria-hidden />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     {item.userId
                       ? <Link href={`/member/${item.userId}`} style={{ fontWeight: 600, color: 'var(--color-text)', textDecoration: 'none' }}>{item.name}</Link>
                       : <span style={{ fontWeight: 600, color: 'var(--color-text)' }}>{item.name}</span>}
                     <span style={{ color: 'var(--color-text-muted)' }}> {item.label}</span>
-                    <div style={{ fontSize: 13, color: 'var(--color-text-faint)', marginTop: 1 }}>{relativeTime(item.at)}</div>
+                    <div style={{ fontSize: "0.8125rem", color: 'var(--color-text-faint)', marginTop: 1 }}>{relativeTime(item.at)}</div>
                   </div>
                 </li>
               );
@@ -132,7 +132,7 @@ export default function HappeningPage() {
                 </li>
               ))}
             </ul>
-            <p style={{ fontSize: 13, color: 'var(--color-text-faint)', margin: '12px 0 0', textAlign: 'center' }}>
+            <p style={{ fontSize: "0.8125rem", color: 'var(--color-text-faint)', margin: '12px 0 0', textAlign: 'center' }}>
               Know how one sounds? Open it and tap <strong>Record it</strong>.
             </p>
           </section>
@@ -150,7 +150,7 @@ export default function HappeningPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {coverage.map(d => (
               <div key={d.id}>
-                <div style={{ fontSize: 13, display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                <div style={{ fontSize: "0.8125rem", display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                   <span style={{ fontWeight: 600, color: 'var(--color-text)' }}><DialectSeal dialect={d} size={20} /> {d.name}</span>
                   <span style={{ color: 'var(--color-text-muted)' }}>{d.pct}% · {formatCount(d.withAudio)}/{formatCount(d.total)}</span>
                 </div>
@@ -167,7 +167,7 @@ export default function HappeningPage() {
           <Users size={22} color="#A3271F" aria-hidden />
           <span style={{ flex: 1 }}>
             <strong style={{ display: 'block', color: 'var(--color-text)' }}>Looking for a Sin Seh?</strong>
-            <span style={{ fontSize: 14, color: 'var(--color-text-muted)' }}>Find a dialect mentor or a fellow learner.</span>
+            <span style={{ fontSize: "0.875rem", color: 'var(--color-text-muted)' }}>Find a dialect mentor or a fellow learner.</span>
           </span>
           <ArrowRight size={18} aria-hidden />
         </Link>

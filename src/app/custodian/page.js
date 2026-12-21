@@ -77,7 +77,7 @@ export default function CustodianPage() {
           </div>
           <div className="art-panel-body">
             <div className="eyebrow">Language Custodians</div>
-            <h1 style={{ fontFamily: "var(--font-serif)", fontWeight: 600, fontSize: 28, lineHeight: 1.15 }}>Custodian access required</h1>
+            <h1 style={{ fontFamily: "var(--font-serif)", fontWeight: 600, fontSize: "1.75rem", lineHeight: 1.15 }}>Custodian access required</h1>
             <p>
               Custodians are fluent speakers who approve new words and handle flagged problems for their dialect. If that&apos;s you, apply on the Contribute page.
             </p>
@@ -97,15 +97,15 @@ export default function CustodianPage() {
 
       <Signboard className="page-signboard" chinese="审核" eyebrow="Custodian console" title="Review queue" align="left">
         Reviewing {currentUser.custodianDialects?.length > 0 ? currentUser.custodianDialects.join(", ") : "all dialects (admin)"} · <strong>{queue.length} pending</strong>
-        <div style={{ fontSize: 14, marginTop: 6, color: "var(--color-on-dark-muted)" }}>
+        <div style={{ fontSize: "0.875rem", marginTop: 6, color: "var(--color-on-dark-muted)" }}>
           Pronunciations, meanings, examples and corrections publish instantly and are settled by community votes. This queue is just new-word submissions (which create a new dictionary card) and flagged problems. You can also remove any published contribution from its entry in the Dictionary.
         </div>
       </Signboard>
 
       {queue.length === 0 ? (
         <div style={{ textAlign: "center", padding: "60px 24px", color: "var(--color-text-muted)" }}>
-          <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, color: "#1B1511", marginBottom: 8 }}>All caught up</div>
-          <p style={{ fontSize: 14 }}>No new words or flagged issues waiting for your dialects right now.</p>
+          <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.5rem", color: "#1B1511", marginBottom: 8 }}>All caught up</div>
+          <p style={{ fontSize: "0.875rem" }}>No new words or flagged issues waiting for your dialects right now.</p>
         </div>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>

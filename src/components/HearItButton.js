@@ -18,8 +18,8 @@ function topPronunciation(variants) {
   return clips.reduce((best, v) => ((v.score || 0) > (best.score || 0) ? v : best), clips[0]);
 }
 
-const DEFAULT_STYLE = { display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 14, fontWeight: 600 };
-const COMPACT_STYLE = { display: "inline-flex", alignItems: "center", gap: 5, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 13, fontWeight: 600 };
+const DEFAULT_STYLE = { display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: "0.875rem", fontWeight: 600 };
+const COMPACT_STYLE = { display: "inline-flex", alignItems: "center", gap: 5, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: "0.8125rem", fontWeight: 600 };
 
 // "Hear it" button used across the dictionary and every learning game. Plays
 // the community's top-voted recording for `wordId` when one exists; falls

@@ -51,19 +51,19 @@ export function ResultsScreen({ title, subtitle, score, total, extraLine, dialec
   return (
     <div style={{ textAlign: "center" }} className="fade-up">
       <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Trophy size={56} /></div>
-      <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(26px, 7vw, 36px)", color: "#1B1511", marginBottom: 8 }}>{title}</h2>
-      {subtitle && <p style={{ color: "#5E4F3E", fontSize: 15, marginBottom: 32 }}>{subtitle}</p>}
+      <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(1.625rem, 7vw, 2.25rem)", color: "#1B1511", marginBottom: 8 }}>{title}</h2>
+      {subtitle && <p style={{ color: "#5E4F3E", fontSize: "0.9375rem", marginBottom: 32 }}>{subtitle}</p>}
       <div style={{ background: grade.bg, border: `2px solid ${grade.color}40`, borderRadius: 20, padding: "32px 24px", marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
-        <div style={{ fontSize: 56, fontWeight: 800, color: grade.color, fontFamily: "var(--font-serif)" }}>{score}<span style={{ fontSize: 28 }}>/{total}</span></div>
-        <div style={{ fontSize: 20, color: grade.color, fontWeight: 700, marginTop: 4 }}>{grade.label}</div>
-        <div style={{ fontSize: 14, color: "#5E4F3E", marginTop: 8 }}>{pct}% correct</div>
-        {extraLine && <div style={{ fontSize: 14, color: grade.color, fontWeight: 600, marginTop: 8 }}>{extraLine}</div>}
+        <div style={{ fontSize: "3.5rem", fontWeight: 800, color: grade.color, fontFamily: "var(--font-serif)" }}>{score}<span style={{ fontSize: "1.75rem" }}>/{total}</span></div>
+        <div style={{ fontSize: "1.25rem", color: grade.color, fontWeight: 700, marginTop: 4 }}>{grade.label}</div>
+        <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginTop: 8 }}>{pct}% correct</div>
+        {extraLine && <div style={{ fontSize: "0.875rem", color: grade.color, fontWeight: 600, marginTop: 8 }}>{extraLine}</div>}
       </div>
       <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
         {actions.map((a, i) => (
           <button key={i} className="btn-hover" onClick={a.onClick}
             style={{
-              padding: "12px 24px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
+              padding: "12px 24px", borderRadius: 10, fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
               display: "inline-flex", alignItems: "center", gap: 6,
               background: a.primary ? dialectColor : "white",
               color: a.primary ? "white" : dialectColor,

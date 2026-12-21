@@ -24,16 +24,16 @@ function LeaderboardRow({ entry, highlight }) {
         display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 10,
         background: highlight ? 'var(--color-surface-warm)' : 'transparent',
       }}>
-        <div style={{ width: 24, textAlign: 'center', fontWeight: 700, fontSize: 14, color: entry.rank <= 3 ? '#7A5718' : 'var(--color-text-muted)' }}>
+        <div style={{ width: 24, textAlign: 'center', fontWeight: 700, fontSize: "0.875rem", color: entry.rank <= 3 ? '#7A5718' : 'var(--color-text-muted)' }}>
           {entry.rank}
         </div>
         <AvatarDot gender={entry.gender} role={entry.role} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontSize: "0.875rem", fontWeight: 600, color: 'var(--color-text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {entry.name}{entry.verified && <span style={{ color: '#7A5718', marginLeft: 4 }}>✓</span>}
           </div>
         </div>
-        <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-primary)' }}>{entry.score}</div>
+        <div style={{ fontSize: "0.875rem", fontWeight: 700, color: 'var(--color-primary)' }}>{entry.score}</div>
       </div>
     </MaybeLink>
   );
@@ -82,12 +82,12 @@ export default function LeaderboardPage() {
 
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 18 }}>
           <button onClick={() => setDialectFilter(null)} aria-pressed={!dialectFilter} className="tab-btn"
-            style={{ padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: 13, fontWeight: 600, border: `2px solid ${!dialectFilter ? 'var(--color-primary)' : 'var(--color-border)'}`, background: !dialectFilter ? 'var(--color-primary)' : 'var(--color-surface)', color: !dialectFilter ? 'white' : 'var(--color-text)' }}>
+            style={{ padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: "0.8125rem", fontWeight: 600, border: `2px solid ${!dialectFilter ? 'var(--color-primary)' : 'var(--color-border)'}`, background: !dialectFilter ? 'var(--color-primary)' : 'var(--color-surface)', color: !dialectFilter ? 'white' : 'var(--color-text)' }}>
             All
           </button>
           {dialects.map(d => (
             <button key={d.id} onClick={() => setDialectFilter(d.name)} aria-pressed={dialectFilter === d.name} className="tab-btn"
-              style={{ padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: 13, fontWeight: 600, border: `2px solid ${dialectFilter === d.name ? d.color : 'var(--color-border)'}`, background: dialectFilter === d.name ? d.color : 'var(--color-surface)', color: dialectFilter === d.name ? 'white' : 'var(--color-text)' }}>
+              style={{ padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: "0.8125rem", fontWeight: 600, border: `2px solid ${dialectFilter === d.name ? d.color : 'var(--color-border)'}`, background: dialectFilter === d.name ? d.color : 'var(--color-surface)', color: dialectFilter === d.name ? 'white' : 'var(--color-text)' }}>
               <DialectSeal dialect={d} size={20} /> {d.name}
             </button>
           ))}
@@ -98,7 +98,7 @@ export default function LeaderboardPage() {
             {[0, 1, 2, 3].map(i => <div key={i} className="shimmer" style={{ height: 44, borderRadius: 10, background: '#EBE1CF' }} />)}
           </div>
         ) : lbError ? (
-          <div style={{ textAlign: 'center', padding: '32px 12px', color: 'var(--color-text-muted)', fontSize: 14 }}>
+          <div style={{ textAlign: 'center', padding: '32px 12px', color: 'var(--color-text-muted)', fontSize: "0.875rem" }}>
             Couldn&apos;t load the leaderboard right now — check back soon.
           </div>
         ) : (

@@ -198,8 +198,8 @@ export default function PeoplePage({ searchParams }) {
         </div>
       ) : profilesError ? (
         <div style={{ textAlign: "center", padding: "48px 24px", color: "var(--color-text-muted)" }}>
-          <div style={{ fontFamily: "var(--font-serif)", fontSize: 26, color: "var(--color-text)", marginBottom: 8 }}>Couldn&apos;t load the directory</div>
-          <p style={{ fontSize: 14, marginBottom: 20 }}>Something went wrong on our end. Please try again.</p>
+          <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "var(--color-text)", marginBottom: 8 }}>Couldn&apos;t load the directory</div>
+          <p style={{ fontSize: "0.875rem", marginBottom: 20 }}>Something went wrong on our end. Please try again.</p>
           <button type="button" className="btn-primary" onClick={loadProfiles}>Retry</button>
         </div>
       ) : total === 0 ? (
@@ -236,22 +236,22 @@ export default function PeoplePage({ searchParams }) {
             <div style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: 20 }}>
               <div className="person-avatar" aria-hidden>{requestTo.avatar}</div>
               <div>
-                <h2 id={requestTitleId} style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "var(--color-text)", margin: 0 }}>
+                <h2 id={requestTitleId} style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "var(--color-text)", margin: 0 }}>
                   {isSinSeh(requestTo) ? `Ask ${requestTo.firstName} to be your Sin Seh` : `Connect with ${requestTo.firstName}`}
                 </h2>
                 <div className="person-meta">{[ROLE_LABEL[requestTo.role], requestTo.languageInterest].filter(Boolean).join(" · ")}</div>
               </div>
             </div>
-            <label htmlFor="request-message" style={{ display: "block", fontSize: 14, color: "var(--color-text-muted)", fontWeight: 600, marginBottom: 8 }}>
+            <label htmlFor="request-message" style={{ display: "block", fontSize: "0.875rem", color: "var(--color-text-muted)", fontWeight: 600, marginBottom: 8 }}>
               Say hello (optional)
             </label>
             <textarea id="request-message" value={requestMessage} onChange={e => setRequestMessage(e.target.value)} maxLength={500} rows={4}
               placeholder={isSinSeh(requestTo) ? "A little about you, and what you'd like to learn" : "Why you'd like to connect"}
               className="input" style={{ width: "100%", resize: "vertical", marginBottom: 16 }} />
             {conn.error && (
-              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: 14, marginBottom: 16 }}>{conn.error}</div>
+              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: "0.875rem", marginBottom: 16 }}>{conn.error}</div>
             )}
-            <p style={{ fontSize: 13, color: "var(--color-text-faint)", margin: "0 0 16px" }}>
+            <p style={{ fontSize: "0.8125rem", color: "var(--color-text-faint)", margin: "0 0 16px" }}>
               Once they accept, a private chat opens in your Messages.
             </p>
             <div style={{ display: "flex", gap: 12 }}>

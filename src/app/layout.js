@@ -100,6 +100,7 @@ export default function RootLayout({ children }) {
       className={`${fraunces.variable} ${sourceSans.variable} ${romanisation.variable} ${wenKaiDisplay.variable}`}
     >
       <body className="app-shell">
+        <Script id="text-size" strategy="beforeInteractive">{TEXT_SCALE_BOOT}</Script>
         <AppProvider>
           <Nav />
           {children}

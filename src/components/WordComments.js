@@ -80,11 +80,11 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
       {open && (
         <div style={{ marginTop: 8, padding: "12px 14px", background: "#F4EDE1", borderRadius: 10, border: "1px solid #EBE1CF" }}>
           {loading ? (
-            <div style={{ fontSize: 13, color: "var(--color-text-muted)" }}>Loading…</div>
+            <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>Loading…</div>
           ) : comments && comments.length > 0 ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 10 }}>
               {comments.map(c => (
-                <div key={c.id} style={{ fontSize: 13 }}>
+                <div key={c.id} style={{ fontSize: "0.8125rem" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
                     <div>
                       {c.authorLinkable === false
@@ -108,21 +108,21 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
               ))}
             </div>
           ) : (
-            <div style={{ fontSize: 13, color: "var(--color-text-muted)", marginBottom: 10 }}>No comments yet — start the conversation.</div>
+            <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginBottom: 10 }}>No comments yet — start the conversation.</div>
           )}
 
           {currentUser ? (
             <div style={{ display: "flex", gap: 8 }}>
               <input value={draft} onChange={e => setDraft(e.target.value)}
                 onKeyDown={e => { if (e.key === "Enter" && !posting) post(); }}
-                placeholder="Share a memory, correction, or usage note…" className="input" style={{ flex: 1, height: 36, fontSize: 14 }} />
+                placeholder="Share a memory, correction, or usage note…" className="input" style={{ flex: 1, height: 36, fontSize: "0.875rem" }} />
               <button onClick={post} disabled={posting}
-                style={{ padding: "0 14px", borderRadius: 8, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: 13, fontWeight: 600, cursor: posting ? "default" : "pointer", fontFamily: "inherit", opacity: posting ? 0.6 : 1 }}>
+                style={{ padding: "0 14px", borderRadius: 8, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.8125rem", fontWeight: 600, cursor: posting ? "default" : "pointer", fontFamily: "inherit", opacity: posting ? 0.6 : 1 }}>
                 Post
               </button>
             </div>
           ) : (
-            <div style={{ fontSize: 13, color: "var(--color-text-muted)" }}>
+            <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)" }}>
               <Link href={`/signin?next=${encodeURIComponent("/dictionary")}`} style={{ color: "#A3271F", fontWeight: 600, textDecoration: "none" }}>
                 Sign in
               </Link> to join the conversation.
