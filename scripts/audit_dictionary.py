@@ -101,15 +101,16 @@ def tone_problem(dialect, syl):
 
 
 # --- UX spec 4.2 ---------------------------------------------------------
-# Characters used to write one dialect's own words. Hakka shares 唔, 佢 and 睇
-# with Cantonese, so those three aren't leaks there.
+# Characters used to write one dialect's own words. Hakka shares 唔, 佢, 睇, 冇
+# and 乜 with Cantonese, and Teochew shares 唔 and 乜 (Wiktionary), so those
+# aren't leaks there.
 CANTONESE_ONLY = set("唔咗喺嘅哋嗰冇佢睇嘢啲咁噉乜嚟攞畀")
 HOKKIEN_ONLY = set("袂阮恁𪜶囝佮")
 LEAKS = {
     "hokkien": CANTONESE_ONLY,
-    "teochew": CANTONESE_ONLY,
+    "teochew": CANTONESE_ONLY - set("唔乜"),
     "hainanese": CANTONESE_ONLY,
-    "hakka": CANTONESE_ONLY - set("唔佢睇"),
+    "hakka": CANTONESE_ONLY - set("唔佢睇冇乜"),
     "cantonese": HOKKIEN_ONLY,
 }
 PINYIN_TONES = {"\u0304": "1", "\u0301": "2", "\u030c": "3", "\u0300": "4"}

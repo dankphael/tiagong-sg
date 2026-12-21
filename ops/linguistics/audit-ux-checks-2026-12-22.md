@@ -19,8 +19,8 @@ dictionary entries and 797 lesson phrases, against 1,377 and 1,634 live).
 | Marks in a dialect that uses numbers, lessons | 81 | 0 |
 | Numbers in Hokkien, lessons | 12 | 0 |
 | **2. Another dialect's characters** | | |
-| Dictionary | 8 | 8 |
-| Lessons | 10 | 1 |
+| Dictionary | 3 | 3 |
+| Lessons | 5 | 1 |
 | **3. Duplicate headwords** | | |
 | Dictionary entries with the same characters as another entry | 131 | 100 |
 | Lesson phrases that repeat a dictionary entry | 188 | 118 |
@@ -35,9 +35,9 @@ dictionary entries and 797 lesson phrases, against 1,377 and 1,634 live).
 1. **Tones: nearly fixed by our drafts.** Three Hakka school words are left: 學校 `o̍k4 hau5`,
    同學 `tiung5 o̍k4`, 學生 `o̍k4 sang1`.
 2. **Characters.** The spec's 我唔识 `guán m tsia̍t` is gone in our drafts. Left: Hokkien lesson
-   唔知 `bue-tsai`; 唔 and 食乜 in Teochew and Hainanese; 冇 in Hakka. Some may be a choice of
-   character, so a speaker or a source should decide. Hakka really does use 唔, 佢 and 睇, so the
-   check allows them there.
+   唔知 `bue-tsai`, and three Hainanese entries (唔使客氣, 我唔知, 食乜). The first version of this
+   check also flagged 唔 and 乜 in Teochew and 冇 in Hakka. Wiktionary lists those as real
+   characters there, so the check now allows them.
 3. **Duplicates.** Lesson phrases are shown beside the dictionary entry for the same word. That is
    why a-hiann, a-kong and a-má appear twice; the dictionary file has each once. Inside the
    dictionary, some repeats are real (the literary and everyday readings of 八), so they need
@@ -45,6 +45,9 @@ dictionary entries and 797 lesson phrases, against 1,377 and 1,634 live).
 4. **Mandarin pinyin.** The Hainanese dictionary entry 你好 `ni2 hau2` is withdrawn in our drafts,
    but the Hainanese lesson still has it, and 你好嗎 `ni2 hau3 ma1` is still in the dictionary.
    Short words can match by chance: Cantonese 冰 `bing1` is correct.
+
+**Update, same day:** `clo/leftover-readings` clears everything left in checks 1 and 2, and the
+two Hainanese 你好 cases in check 4.
 
 ## Limits
 - The Mandarin list (`scripts/data/mandarin-readings.json`) has one common reading for each
