@@ -42,6 +42,22 @@ database.
   links.
 - Lint shows 0 errors, and the build passes with /privacy and /terms.
 
+**Update, 22 Dec 2026:**
+- **Merged to `main` and live:** #130, #136, #108, #99 and #109. Skip their
+  rows below. `main` was at `8a613ec`.
+- **`integration/next`** holds every open PR up to #143, plus #148 and #154,
+  merged with that `main`. Lint 0 errors, build passes, the Engineer's 78
+  privacy checks pass. It is for testing and as a base for the UX PRs. It
+  never merges to `main` itself.
+- **Next: #95 (local fonts).** The builds of #99 and #109 both failed on the
+  Google Fonts download. Tried on this `main`: no conflicts, lint 0 errors,
+  build passes, no Google Fonts download left. Needs only the owner's OK on
+  the look.
+
+**Decision needed before #65 merges:** existing members have no birth year, so
+#65 would hide them from the People page until they answer the age question.
+The GM and the owner decide: accept it, or ask members for it first.
+
 ## Why this is urgent
 
 On the live site, /privacy and /terms return 404. The Play listing and the
@@ -82,13 +98,13 @@ order. Migrations 5 and 7 must be applied before #75 and #93.
 
 | # | Branch | Result | Fix if it conflicts |
 |---|---|---|---|
-| #130 | eng/no-startup-publish | clean | Safe on today's `main`, no database change. Without it, every server restart makes held family and guest recordings public, unchecked. |
-| #136 | eng/private-profile-fields | clean on `main` | **Closes a privacy gap on the live site now:** bio, gender and family story become signed-in members only. No database change. Must go in before #117, #128 and #134. Those and #135 conflict in `api/community/leaderboard`, `api/users/[id]/public` and `community/leaderboard/page.js`; #75 conflicts in `api/users/profiles`. **Engineer rebases and re-runs #136's 78 tests; nobody else resolves it.** A careless merge puts the fields back in public. |
+| #130 | eng/no-startup-publish | clean | **MERGED to `main`, live.** Safe on today's `main`, no database change. Without it, every server restart makes held family and guest recordings public, unchecked. |
+| #136 | eng/private-profile-fields | clean on `main` | **MERGED to `main`, live.** **Closes a privacy gap on the live site now:** bio, gender and family story become signed-in members only. No database change. Must go in before #117, #128 and #134. Those and #135 conflict in `api/community/leaderboard`, `api/users/[id]/public` and `community/leaderboard/page.js`; #75 conflicts in `api/users/profiles`. **Engineer rebases and re-runs #136's 78 tests; nobody else resolves it.** A careless merge puts the fields back in public. |
 | #95 | eng/local-fonts | clean | **Merge early, once the owner is happy with the look (before and after pictures in the PR).** Builds stop downloading Google Fonts, so they stop failing at random on merge day. No database change. |
 | #49 | cto/privacy-page | clean | Fixes the /privacy 404. No database change. Any sentence the CTO moves out of #49 because its feature isn't live yet goes live with the PR that adds that feature. |
 | #112 | eng/terms-page | conflict with #49 | /terms page only, no database: fixes the /terms 404 today. `sitemap.js` and `Footer.js`: keep both the /privacy and /terms lines. **#93 replaces it later:** when #93 merges, take #93's whole `terms/page.js` (`terms.js` is the same). |
 | #69 | community-terms | clean | The terms text that /terms uses (documents only) |
-| #99 | eng/home-hero-phone | clean | Home title and main buttons above the phone tab bar |
+| #99 | eng/home-hero-phone | clean | **MERGED to `main`, live.** Home title and main buttons above the phone tab bar |
 | #75 | cto/report-block | conflict with #136 | Migration 5 first. `api/users/profiles`: **Engineer rebases and re-runs #136's 78 tests; nobody else resolves it.** |
 | #93 | cto/terms | conflict, **retarget** (base cto/report-block) | `sitemap.js` and `Footer.js`: #49 added /privacy and #93 adds /terms on the same line. Keep both. Migration 7 first. Fixes the /terms 404. |
 | #98 | cto/consent-note | clean, **retarget** (base cto/terms) | Consent note on /signin and beside every Record button (elder-first 1) |
@@ -151,7 +167,30 @@ The only real decisions were the 5 entries above. The script is
 `--theirs` to prefer their side on a real clash). Check the clashes it prints,
 then `git add public/dictionary.json`.
 
+**After the PRs above, in this order:**
+
+| # | Branch | Result |
+|---|---|---|
+| #143 | clo/thank-you | clean, **retarget** (base integration/next). Merge before #141, whose /welcome button opens its Hakka and Hainanese "thank you". |
+| #148 | clo/leftover-readings | clean, **retarget** (base clo/thank-you) |
+
+#143 and #148 withdraw 8 dictionary entries. Before merging, run the same
+saved-items count as in section 5 on the ids in
+`data-intake/fixes/withdraw-2026-12-thank-you.txt` and
+`withdraw-2026-12-leftover-readings.txt`.
+
+#139 (clo/audit-checks) and #140 (clo/merge-family) are clean, **retarget**
+(base integration/next), and can go in any order.
+
 ### 5. Static lesson cards and other CLO work
+
+**Check right before #67, #72 and #84 merge.** They change or remove 1,167 of
+the 1,631 lesson-phrase ids on the live site, because each id is made from the
+spelling. Anything saved on an old id would lose its card. The GM counted on
+22 Dec and found no saved item using one, but that can change.
+1. The GM or the owner repeats the read-only count. The SQL is in the body of each of the
+   three PRs.
+2. All zero: merge. Otherwise stop and send the CLO the ids.
 
 | # | Branch | Result |
 |---|---|---|
@@ -177,8 +216,8 @@ then `git add public/dictionary.json`.
 | #85 | eng/plainer-labels | conflict | `globals.css`: #76's `.learn-mode-hint` and #85's `.learn-first-step` were added on the same line. Keep both. |
 | #89 | eng/unchecked-label | clean | Needs #84 (it reads `checked: false`) |
 | #105 | eng/dictionary-card-a11y | conflict | `dictionary/page.js`, 6 blocks. Imports: `Fragment` and `useId`. More list: keep #85's Comment item, as a plain button, since #105 drops `role="menu"`. Results: keep #78's `Fragment` and "Close matches" heading around #105's card, which is no longer a button itself. Word heading: #105's `card-open` button, with #92's "Often written" line under it. Actions: Comments stay in More (#85), so leave out #105's `WordComments` row. The Engineer rebases whichever of #78, #85 and #105 merges later. |
-| #108 | eng/images-contrast | conflict | `page.js` `HeroImage`: #74 and #108 both fixed the phone `srcSet` and eager loading. Take #108's version (static imports, alt text, blurred preview). |
-| #109 | eng/one-phrase-count | clean | |
+| #108 | eng/images-contrast | conflict | **MERGED to `main`, live.** `page.js` `HeroImage`: #74 and #108 both fixed the phone `srcSet` and eager loading. Take #108's version (static imports, alt text, blurred preview). |
+| #109 | eng/one-phrase-count | clean | **MERGED to `main`, live.** |
 | #111 | eng/draft-badge-explained | clean | |
 | #113 | eng/hero-honest-ask | conflict | `page.js`. Imports: keep #108's picture imports, #73's `WordOfTheDay` and #113's count imports, and drop `BookOpen`, which is no longer used. Hero copy: #113's, with 16px text on the Record button as on `main`. |
 | #114 | eng/hakka-sik-withdraw | clean | Withdraws the two Hakka 识/唔识 flashcards (sik5; Meixian is sed5), as #102 and #84 do. |
@@ -186,6 +225,8 @@ then `git add public/dictionary.json`.
 | #120 | eng/flip-card-buttons | conflict | `Flashcards.js` imports: keep #89's `UncheckedBadge` and #120's `FlipToggle`. |
 | #122 | eng/welcome-scroll-toasts | conflict | `AppProvider.js` `awardXp`: put #85's "points" text inside #122's `if (toast) { … }`. |
 | #123 | eng/answer-grid-odd | clean | |
+| #142 | eng/public-names | clean, **retarget** (base integration/next) | First name is the public default. After #117. Migration group 4 (#129, at `70defa5` or later) already uses this default. |
+| #154 | eng/no-sound-message | clean | Hear it says so when the phone makes no sound (member report, 5 Dec). No database change. |
 | #124 | eng/merge-small-topics | conflict, **retarget** (base eng/plainer-labels, so after #85) | `Flashcards.js`: #124's `gameDecks` import (`smallTopicIds`, `MIXED_TOPIC`); keep #116's comment above `deckFor`, a line both PRs add. |
 | #117 | eng/founding-contributors | clean | Founding Contributors; nickname or no name for public credit. Migration 8 first. After #136: **Engineer rebases and re-runs #136's 78 tests; nobody else resolves it.** |
 | #119 | eng/how-we-write | clean, **retarget** (base clo/writing-standards, so after #104) | /how-we-write page |
@@ -221,7 +262,8 @@ then `git add public/dictionary.json`.
 | #126 | cto/family-quest | clean, **retarget** (base cto/review-fast) | **HOLD (see the top of section 7).** "Record with your family" quest |
 | #131 | cto/referral-recordings | conflict, **retarget** (base cto/family-quest) | **HOLD (see the top of section 7).** Recordings per `?from=` label. After #36 and #126. Migration 12 (`20261221040000`, group 6) first; it needs group 2. `schema.sql`: #36 and #131 both add the `referral_daily` table. Keep every other line from both, but **only one `referral_daily`: #131's, which has `recordings`**. Two copies break the file. `ContributionModal.js` and `lib/contribute.js`: keep both imports (`ensureGuidelines` and `countRecording`). |
 | #134 | cto/family-credit-fix | conflict, **retarget** (base cto/referral-recordings) | **Same sitting as the stack above.** After #117 and #131. No migration of its own, but it carries #117, so **group 4 (migration 8) must be applied first**, or the word overlay and activity feed fail. `globals.css`: keep both #73's `.wotd` rules and #134's `.key-hint` rules. Still open: the builders leaderboard names the maker for points from a neutral-credit clip, and "{name}'s family" stays as saved if the maker later hides their name or closes the account. The delete-code screen says "[project email]" until `src/lib/contact.js` has the real address. |
-| #135 | cto/family-instant | clean, **retarget** (base cto/family-credit-fix) | **Same sitting, straight after #134.** Needs **#130 and #75 first**: old startup code could publish a No recording, and #75 adds Report. No migration. Passed: Yes public at once, No never public, guests held, and every kind of removal. **Fix before launch:** sprint-word recordings can't be played, voted on, reported or removed on any screen, and every family link tested was made up only of sprint words. When two phones mix answers, the thank-you page can say "They won't be public" when one is. |
+| #135 | cto/family-instant | clean, **retarget** (base cto/family-credit-fix) | **Same sitting, straight after #134.** Needs **#130 and #75 first**: old startup code could publish a No recording, and #75 adds Report. No migration. Passed: Yes public at once, No never public, guests held, and every kind of removal. **Re-checked 22 Dec at `dfe8b06`, with #138 and #75 merged: passed.** Each sprint word's page now plays its public recordings, with votes, Report, and Remove for admins and that dialect's custodians. The thank-you page counts public and private recordings apart. Conflicts with #127 and #138 in `VariantChips.js` and `SprintList.js`: keep both, with #135's wording. |
+| #138 | cto/shared-word-controls | clean | Shared word links show recordings, votes and Remove, and a removed recording disappears at once. Merge with #135. |
 
 ### 8. Last: site-wide text size
 
