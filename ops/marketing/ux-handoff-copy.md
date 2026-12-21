@@ -112,7 +112,7 @@ After sign-in, land on the family link card in Profile, not the top of the page.
 ## 4. /welcome, step 3
 
 > **Nice work!**
-> # You earned 30 XP
+> # You earned 30 points
 > You're ready to keep going in {dialect}.
 >
 > **[ Start learning {dialect} ]**
@@ -120,7 +120,7 @@ After sign-in, land on the family link card in Profile, not the top of the page.
 >
 > Small line: *Ask someone at home how they say "thank you". You don't need an account, but the speaker must be 18 or older.*
 
-- Keep "30" live: it's the points earned on this screen.
+- Keep "30" live: it's the points earned on this screen. "Points", not "XP", like the rest of the site.
 - *"You don't need an account" only if #115 is live.*
 - Owner's wording is kept. The "→" can be an icon hidden from screen readers.
 
@@ -156,11 +156,11 @@ Page: `/community/people?show=sinsehs`
 
 | Owner's wording | Changed to | Why |
 |---|---|---|
-| "3 Sin Seh mentors available across Hokkien & Cantonese" | Not used | The page can't see the member list when signed out, so there's no real number to show. |
+| "3 Sin Seh mentors available across Hokkien & Cantonese" | Not used | The number was made up. #150 now adds a real count, shown from 3 up. |
 | "Recruiting our first Sin Seh mentors" | "We're looking for Sin Sehs" | We can't say "first" without knowing whether anyone has already chosen the role. |
 | "fluent speakers can apply here" | "choose 'Mentor' in your profile" | There's no application. People choose the role themselves. (Custodians do apply.) |
 
-If a live count is added later, show it only from 3 up: **{n} Sin Sehs are here, in {dialects}.** Don't say "available": we don't know who has time.
+#150 adds a live public count. Show it only from 3 up: **{n} Sin Sehs are here, for {dialects}.** Don't say "available": we don't know who has time.
 
 English only.
 
