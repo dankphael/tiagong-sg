@@ -236,3 +236,21 @@ From the CLO, 22 Dec 2026. Sections 2 and 3 only.
 | For speakers aged 18 and over. They choose who can hear their recordings. | 录音的人必须年满 18 岁。谁可以听到录音，由他们自己决定。 |
 | Share title: Record a few words in your dialect | 用您的方言录几个词 |
 | Share description: Someone in your family made this link for you. No account needed. | 这是您的家人为您做的链接。不用登入。 |
+
+---
+
+## 8. Name lines for /terms and the consent text (go live with #142, not before)
+
+#142 shows a member's **first name** by default. In their profile they can choose their **full name**, a **nickname** or **no name** ("A community member") instead. The choice also applies to recordings they've already made. These lines are true for all four. Until #142 is live, keep the current lines.
+
+| Where | Now | Replace with |
+|---|---|---|
+| `/terms`, section 3 (`src/app/terms/page.js`, #93 and #112) | **Your name goes with your recordings.** Recordings show the name on your profile. You can change it to a nickname any time. | **You choose the name on your recordings.** Recordings show your first name, unless you choose your full name, a nickname or no name in your profile. You can change this any time. |
+| Consent, short (`src/lib/consentCopy.js`, #98) | Your recording helps teach the dialect. It shows with your profile name or a nickname, and you can delete it any time. | Your recording helps teach the dialect. It shows your first name, unless you choose another name or no name in your profile. You can delete it any time. |
+| Consent, full, "Your name:" (same file) | we show the name on your profile. You can change it to a nickname any time. | we show your first name. In your profile, you can choose your full name, a nickname or no name instead. You can change this any time. |
+| Signed-in recorder (`src/components/record/RecordWord.js`, #115) | Your recording is public with your profile name or nickname, and you can delete it any time. | Your recording is public. It shows your first name, unless you choose another name or no name in your profile. You can delete it any time. |
+
+- `/terms` is English only. The recorder line is English only today. The two consent lines need **[中文]** (waiting for the CLO).
+- These lines are about members' own recordings. Family link and guest recordings keep their own wording.
+- `/privacy` on `integration/next` already has the right wording.
+- Set the "Last updated" date on `/terms` to the day this goes live. If members have already agreed to the old text by then, the CTO decides whether to ask them again (`TERMS_VERSION`).
