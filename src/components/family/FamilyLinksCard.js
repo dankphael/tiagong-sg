@@ -86,7 +86,7 @@ export default function FamilyLinksCard() {
       saveToken(d.id, d.token);
       setReady({
         url: withVia(`${window.location.origin}${d.path}`), dialectName: dName(d.dialect),
-        credit: d.credit_place ? `Recorded at ${d.credit_place}` : d.credit_maker ? `${[currentUser.firstName, currentUser.lastName].filter(Boolean).join(" ")}'s family` : NEUTRAL,
+        credit: d.credit || NEUTRAL,
       });
       setMaking(false); setDialect(null); setLabel(""); setCredit("family"); setPlace("");
       setReload(n => n + 1);
@@ -133,7 +133,7 @@ export default function FamilyLinksCard() {
   return (
     <section className="card" style={{ padding: 20, marginTop: 16 }} aria-labelledby="family-links-title">
       <h2 id="family-links-title" style={{ fontSize: 20, color: "#1B1511", margin: "0 0 6px", display: "flex", alignItems: "center", gap: 8 }}>
-        <Mic size={20} color="#A3271F" aria-hidden="true" /><span style={{ fontFamily: "var(--font-chinese)" }}>录音</span> Record with your family
+        <Mic size={20} color="#A3271F" aria-hidden="true" /><span style={{ fontFamily: "var(--font-chinese)", whiteSpace: "nowrap" }}>录音</span> Record with your family
       </h2>
       <p style={{ fontSize: 15, color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.55 }}>
         Help an older family member record words in their dialect. Make a link and send it to them on WhatsApp.
@@ -191,7 +191,7 @@ export default function FamilyLinksCard() {
           <label style={{ display: "block", fontSize: 15, fontWeight: 600, marginBottom: 6 }} htmlFor="family-label">
             Who is it for? <span style={{ fontWeight: 400, color: "#5E4F3E" }}>(only you see this)</span>
           </label>
-          <input id="family-label" value={label} onChange={e => setLabel(e.target.value)} maxLength={40} placeholder="e.g. Ah Ma"
+          <input id="family-label" aria-label="Who is it for? Only you see this. For example, Ah Ma" value={label} onChange={e => setLabel(e.target.value)} maxLength={40} placeholder="e.g. Ah Ma"
             style={{ width: "100%", minHeight: 44, fontSize: 16, padding: "8px 12px", borderRadius: 10, border: "1.5px solid #CDBFA8", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box" }} />
           <fieldset style={{ border: "none", padding: 0, margin: "0 0 14px" }}>
             <legend style={{ fontSize: 15, fontWeight: 600, marginBottom: 6 }}>Credit on the recordings</legend>

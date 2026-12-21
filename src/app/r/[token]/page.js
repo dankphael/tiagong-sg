@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
+import TextSizeButtons from "@/components/record/TextSizeButtons";
+import { useTextScale } from "@/lib/useTextScale";
 import { countRecording } from "@/lib/referralClient";
 
 // Family Recording Link: the older speaker's screens, no sign-in
@@ -11,16 +13,12 @@ import { countRecording } from "@/lib/referralClient";
 // your voice?", then one word per screen with a big recorder, then thank
 // you. Every clip is held for review; nothing is public until a checker
 // approves it. Consent is asked each time the link is opened.
-// 中文 lines here are CTO drafts for the CLO to check.
 
 const CREAM = "#FFF8EE";
 const INK = "#1B1511";
-const SCALES = [1, 1.2, 1.45];
-const SCALE_KEY = "tg_text_scale";
 
 function Shell({ children, scale, setScale, progress, title }) {
   const t = { fontSize: 20 * scale, color: INK, lineHeight: 1.45 };
-  const sizeBtn = { minWidth: 56, minHeight: 48, borderRadius: 12, border: "2px solid #CDBFA8", background: "white", color: INK, fontSize: 20, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" };
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 160, background: CREAM, overflowY: "auto" }}>
       <main style={{ maxWidth: 520, margin: "0 auto", padding: "16px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
@@ -28,14 +26,7 @@ function Shell({ children, scale, setScale, progress, title }) {
           <div style={{ ...t, fontSize: 20, fontWeight: 700 }}>{title || "录音 Record words"}</div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             {progress && <div style={{ fontSize: 20, color: "#5E4F3E", marginRight: 4 }}>{progress}</div>}
-            {setScale && (
-              <>
-                <button type="button" aria-label="Smaller text" style={sizeBtn} disabled={scale === SCALES[0]}
-                  onClick={() => setScale(SCALES[Math.max(0, SCALES.indexOf(scale) - 1)])}>A−</button>
-                <button type="button" aria-label="Bigger text" style={sizeBtn} disabled={scale === SCALES[SCALES.length - 1]}
-                  onClick={() => setScale(SCALES[Math.min(SCALES.length - 1, SCALES.indexOf(scale) + 1)])}>A+</button>
-              </>
-            )}
+            {setScale && <TextSizeButtons scale={scale} setScale={setScale} />}
           </div>
         </div>
         {children}
@@ -63,10 +54,7 @@ export default function FamilyRecordPage() {
   const [sending, setSending] = useState(false);
   const [note, setNote] = useState(null); // "got" | error text
   const [nickname, setNickname] = useState("");
-  const [scale, setScaleState] = useState(() => {
-    try { const v = Number(localStorage.getItem(SCALE_KEY)); return SCALES.includes(v) ? v : 1; } catch { return 1; }
-  });
-  const setScale = v => { setScaleState(v); try { localStorage.setItem(SCALE_KEY, String(v)); } catch {} };
+  const [scale, setScale] = useTextScale();
 
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -115,14 +103,14 @@ export default function FamilyRecordPage() {
 
     return (
       <Shell scale={scale} setScale={setScale}>
-        <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>你好！</span> Hello!</h1>
+        <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>您好！</span> Hello!</h1>
         <p style={t20}>
           <span style={{ ...zh, display: "block" }}>您的家人做了这个链接，请您用{data.dialect.chinese}录几个词。</span>
           Your family member made this link so you can record words in {dialectLabel}.
         </p>
         <ul style={{ ...t20, paddingLeft: 24, display: "flex", flexDirection: "column", gap: 10 }}>
           <li>
-            <span style={{ ...zh, display: "block" }}>先由您的家人和我们的审核员听。审核员通过后，而且您同意，学习的人才能听到。</span>
+            <span style={{ ...zh, display: "block" }}>您的家人和检查的人会先听。检查的人通过后，而且您同意，学习的人才能听到。</span>
             Your family member and our checkers hear it first. Learners hear it only after a checker approves it, and only if you say yes.
           </li>
           <li>
@@ -214,7 +202,7 @@ export default function FamilyRecordPage() {
             if (!rest.length) setScreen("thanks");
             return rest;
           });
-        }, 900);
+        }, 1800);
       } catch {
         setNote("没有保存。Not saved. Please try again.");
       } finally {
@@ -240,14 +228,14 @@ export default function FamilyRecordPage() {
         )}
         {note === "got" ? (
           <div role="status" style={{ ...bigButton, minHeight: 96, background: "#EAFAF1", color: "#2F6B5A", cursor: "default" }}>
-            <span><span style={zh}>收到了</span> Got it</span>
+            <span style={{ fontSize: 24 * scale }}>✓ <span style={zh}>已发送，谢谢！</span> Sent, thank you!</span>
           </div>
         ) : (
           <BigRecorder key={w.id} onSend={send} sending={sending} />
         )}
         {note && note !== "got" && <p role="alert" style={{ ...t20, color: "#A3271F", textAlign: "center", marginTop: 12 }}>{note}</p>}
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: "auto", paddingTop: 24, gap: 12 }}>
-          <button type="button" onClick={skip} disabled={sending || words.length < 2}
+          <button type="button" onClick={skip} disabled={sending || note === "got" || words.length < 2}
             style={{ ...bigButton, minHeight: 56, fontSize: 20, background: "white", color: INK, border: "2px solid #CDBFA8" }}>跳过 Skip</button>
           <button type="button" onClick={() => setScreen("thanks")} disabled={sending}
             style={{ ...bigButton, minHeight: 56, fontSize: 20, background: "white", color: INK, border: "2px solid #CDBFA8" }}>停一下 Stop for now</button>
@@ -262,7 +250,7 @@ export default function FamilyRecordPage() {
       <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>谢谢您！</span> Thank you!</h1>
       {recorded > 0 ? (
         <p style={t20}>
-          <span style={{ ...zh, display: "block" }}>您录了 {recorded} 个词。别人听到之前，审核员会先听。</span>
+          <span style={{ ...zh, display: "block" }}>您录了 {recorded} 个词。别人听到之前，检查的人会先听。</span>
           You recorded {recorded} {recorded === 1 ? "word" : "words"}. A checker listens before anyone else hears them.
         </p>
       ) : (

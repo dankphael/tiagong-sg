@@ -1356,3 +1356,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   .wotd { padding-top: 28px; }
   .wotd-card { padding: 18px 18px; }
 }
+/* Keyboard letters on buttons (/custodian/listen): only where there's a
+   mouse, so not on phones and tablets. */
+.key-hint { display: none; }
+@media (hover: hover) and (pointer: fine) { .key-hint { display: inline; } }

@@ -7,7 +7,8 @@ const FOUNDING_PLACES = 10;
 // approved recording (word_variants rows only exist for accepted or
 // published contributions), in the order their first recording landed.
 // One place per person; the place is permanent, the name shown follows the
-// member's public-credit setting.
+// member's public-credit setting. A family-link recording counts for the
+// link maker only if they chose "{name}'s family" as its credit.
 export async function GET() {
   try {
     const result = await query(
@@ -15,7 +16,9 @@ export async function GET() {
        FROM word_variants wv
        JOIN contributions c ON c.id = wv.contribution_id
        JOIN users u ON u.id = c.user_id
+       LEFT JOIN family_links fl ON fl.id = c.family_link_id
        WHERE wv.variant_type = 'pronunciation'
+         AND (COALESCE(c.payload->>'source', '') <> 'family_link' OR fl.credit_maker)
        GROUP BY u.id
        ORDER BY first_at ASC
        LIMIT ${FOUNDING_PLACES}`
