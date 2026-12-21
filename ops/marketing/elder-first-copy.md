@@ -54,7 +54,7 @@ Show it beside every Record button (short version) and on `/signin` and the firs
 
 **Full (on /signin and the first record screen):**
 > **Before you record**
-> - **What we do with it:** we keep your voice recording so people can hear how the word is really said. If you tap Yes, anyone can hear your recordings as soon as you send them. If you tap No, only your family member and our checkers can.
+> - **What we do with it:** we keep your voice recording so people can hear how the word is really said. If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only the family member who sent you this link and the people checking words can hear it.
 >   *(True for the family link. Today's signed-in recording is public straight away, so the app uses #98's wording; follow #98.)*
 > - **Your name:** you choose what we show: your name, a nickname, or nothing at all.
 > - **Deleting:** you can delete any of your recordings yourself, any time, from your profile. Or email [project email] and we'll do it for you.

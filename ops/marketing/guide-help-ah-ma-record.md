@@ -12,7 +12,7 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 
 **Status:**
 - **Chinese:** the CLO's text is in the appendix below (from PR #104 §3; #104 wins if it changes). The [CLO 中文] marks show where each line goes. Families who say 阿媽 or 阿婆 can swap that word on their own copy.
-- **Screenshots:** in `guide-images/`, made from Engineer 2's screens (PR #133) with the red outlines added and the test web address covered. "Mei Tan" is a made-up person. Largest-text versions are in #133. Retake after #134: see `print/README.md`.
+- **Screenshots:** in `guide-images/`, taken on 21 Dec from a local copy of #135 (`32c763d`) with red outlines added and the test web address replaced. "Mei Tan" is a made-up person.
 - **Dialect words:** none appear in the guide itself.
 
 **Format:**
@@ -110,5 +110,5 @@ copy.
 > 如果您按了"可以"，录音一发送就会公开。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
 
 Notes:
-- **Step ② wording** matches the app's screens in #135, with 大家 / "everyone" in the question (the CLO has asked the CTO to change it there too).
+- **Step ② wording** matches the app's screens in #135, with 大家 / "everyone" in the question.
 - **The small print must match the family-link build.** It now says a Yes recording is public straight away. Don't use it before the CTO's screens say the same.
