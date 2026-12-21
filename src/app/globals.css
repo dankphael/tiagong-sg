@@ -58,9 +58,9 @@
   --shadow-lg: 0 4px 8px rgba(27,21,17,0.08), 0 16px 40px rgba(27,21,17,0.12);
 
   /* ── Type scale ── */
-  --text-xs: 0.8125rem;
+  --text-xs: 0.875rem;
   --text-sm: 0.875rem;
-  --text-base: 0.9375rem;
+  --text-base: 1rem;
   --text-md: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
@@ -250,13 +250,13 @@ html {
   border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
   padding: 12px 14px; transition: border-color 0.2s, box-shadow 0.2s;
 }
+/* 16px at every width: easier to read, and iOS Safari zooms the page in on
+   anything smaller. !important beats the inline sizes some fields carry. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+textarea, select { font-size: 1rem !important; }
 .input::placeholder { color: var(--color-text-faint); }
 .input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(163,39,31,0.12); }
 
-/* Mobile inputs need >=16px font-size, or iOS Safari auto-zooms on focus. */
-@media (max-width: 768px) {
-  .input { font-size: 1rem; }
-}
 
 /* ── Pill toggle group ── */
 .pill-toggle {
@@ -598,7 +598,7 @@ html {
 @media (max-width: 720px) {
   .about-stats-grid { grid-template-columns: repeat(2, 1fr); }
   .about-steps-grid { grid-template-columns: 1fr; }
-  .about-curator-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-curator-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
 }
 /* ── TTS Button ── */
 @keyframes tts-pulse {
@@ -789,7 +789,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .nav-menu hr { border: none; border-top: 1px solid var(--color-border); margin: 4px 6px; }
 .nav-count {
   min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
-  background: var(--color-primary); color: #fff; font-size: 0.6875rem; font-weight: 700;
+  background: var(--color-primary); color: #fff; font-size: 0.6875rem; font-weight: 700; /* small ok */
   display: inline-flex; align-items: center; justify-content: center;
 }
 .nav-mobile-only { display: none; }
@@ -1094,7 +1094,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 /* Messages inbox */
 .messages-page { max-width: 1100px; margin: 0 auto; padding: 32px 20px 56px; }
 .inbox-tabs { margin-bottom: 28px; }
-.inbox-count { margin-left: 8px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.6875rem; font-weight: 700; background: var(--color-primary); color: #fff; }
+.inbox-count { margin-left: 8px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.6875rem; font-weight: 700; background: var(--color-primary); color: #fff; } /* small ok */
 .request-card { padding: 20px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .request-actions { display: flex; gap: 8px; }
 
@@ -1116,7 +1116,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .builders-strip { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .builders-strip li { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; }
 .builders-strip a { flex: 1; min-width: 0; font-weight: 600; color: var(--color-text); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.builders-rank { width: 22px; height: 22px; border-radius: 50%; background: #F6E9CF; color: #7A5718; font-size: 0.8125rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.builders-rank { width: 22px; height: 22px; border-radius: 50%; background: #F6E9CF; color: #7A5718; font-size: 0.8125rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; } /* small ok */
 .builders-score { font-size: 0.875rem; font-weight: 700; color: var(--color-primary); }
 
 /* ── Contribute ──────────────────────────────────────────── */
@@ -1185,7 +1185,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .flow-back:hover { color: var(--color-primary); }
 .flow-steps { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
 .flow-steps li { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 600; color: var(--color-text-faint); padding: 4px 10px; border-radius: 999px; }
-.flow-steps li > span { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-size: 0.625rem; }
+.flow-steps li > span { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-size: 0.625rem; } /* small ok */
 .flow-steps li.current { background: #F8E9E4; color: var(--color-primary); }
 .flow-steps li.done { color: #2F6B5A; }
 .flow-title { font-family: var(--font-serif); font-size: clamp(1.375rem, 5vw, 1.75rem); color: var(--color-text); margin: 0 0 16px; }
@@ -1307,7 +1307,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
     color: #CDB898; font-weight: 600; letter-spacing: 0;
     /* Grows with the text-size setting, but five labels must still fit
        across a 375px phone. */
-    font-size: min(0.8125rem, 3.6vw);
+    font-size: min(0.875rem, 3.75vw);
   }
   .tabbar-item.active { color: var(--color-gold-light); }
   .tabbar-item.active .tabbar-icon::after {
@@ -1319,7 +1319,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   .tabbar-badge {
     position: absolute; top: -6px; right: -12px; min-width: 18px; height: 18px; padding: 0 5px;
     border-radius: 9px; background: var(--color-primary); color: white;
-    font-size: 0.6875rem; font-weight: 700; line-height: 18px; text-align: center;
+    font-size: 0.6875rem; font-weight: 700; line-height: 18px; text-align: center; /* small ok */
   }
   /* Room for the bar so it never covers the end of a page. */
   body.app-shell { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
@@ -1327,12 +1327,8 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 @media (max-width: 340px) { .tabbar-item { font-size: 0.75rem; } }
 
 /* Phones: every control at least 44px tall (Apple/Google guidance; much
-   easier for older hands), and every text field at 16px so iOS Safari
-   doesn't zoom the page in when it's tapped. !important beats the inline
-   font sizes some fields still carry. */
+   easier for older hands). */
 @media (max-width: 768px) {
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
-  textarea, select { font-size: 1rem !important; }
 
   .card-action-primary, .card-more-btn, .filter-chip,
   .pill-toggle > button, .community-tabs > a { min-height: 44px; }
