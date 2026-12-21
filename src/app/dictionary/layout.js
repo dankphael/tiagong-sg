@@ -1,4 +1,5 @@
 import { buildMetadata } from "@/lib/pageMetadata";
+import { preloadDictionary } from "@/lib/dictionaryUrl";
 
 export const metadata = buildMetadata({
   title: "Search the Dictionary",
@@ -7,5 +8,6 @@ export const metadata = buildMetadata({
 });
 
 export default function DictionaryLayout({ children }) {
+  preloadDictionary();
   return children;
 }
