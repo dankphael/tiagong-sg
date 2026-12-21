@@ -111,8 +111,8 @@ export default function FamilyRecordPage() {
         </p>
         <ul style={{ ...t20, paddingLeft: 24, display: "flex", flexDirection: "column", gap: 10 }}>
           <li>
-            <span style={{ ...zh, display: "block" }}>如果您同意，录音一发送，学习的人就能听到。如果不同意，只有您的家人和检查的人能听到。</span>
-            If you say yes, learners can hear your recordings as soon as you send them. If you say no, only your family member and our checkers can.
+            <span style={{ ...zh, display: "block" }}>谁可以听到您的录音，由您决定。下一页会问您。</span>
+            You decide who can hear your recordings. We ask on the next screen.
           </li>
           <li>
             <span style={{ ...zh, display: "block" }}>{`不会显示您的名字，只写「${data.credit}」。您也可以在下面加一个名字。`}</span>
@@ -170,8 +170,8 @@ export default function FamilyRecordPage() {
         <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>可以让其他学习的人听到您的声音吗？</h1>
         <p style={t20}>Can learners hear your voice?</p>
         <p style={{ ...t20, color: "#5E4F3E" }}>
-          <span style={{ ...zh, display: "block" }}>可以的话，录音一发送，大家就能听到。不可以的话，只有您的家人和检查的人能听到。</span>
-          If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only your family member and the people checking words hear it.
+          <span style={{ ...zh, display: "block" }}>如果您按“可以”，所有用 tiagongSG 的人马上就能听到您的录音。如果按“不可以”，只有您的家人和检查的人会听到。</span>
+          If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only the family member who sent you this link and the people checking words can hear it.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <button type="button" disabled={sending} onClick={() => answer(true)} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>可以 Yes</button>
@@ -257,10 +257,10 @@ export default function FamilyRecordPage() {
       <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>谢谢您！</span> Thank you!</h1>
       {recorded > 0 ? (
         <p style={t20}>
-          <span style={{ ...zh, display: "block" }}>您录了 {recorded} 个词。{voicePublic ? "现在大家都可以听到了。" : "只有您的家人和检查的人能听到。"}</span>
+          <span style={{ ...zh, display: "block" }}>您录了 {recorded} 个词。{voicePublic ? "大家现在就可以听到。" : "这些录音不会公开。"}</span>
           You recorded {recorded} {recorded === 1 ? "word" : "words"}. {voicePublic
-            ? `Everyone can hear ${recorded === 1 ? "it" : "them"} on tiagongSG now.`
-            : `Only your family member and our checkers can hear ${recorded === 1 ? "it" : "them"}.`}
+            ? `Everyone can hear ${recorded === 1 ? "it" : "them"} now.`
+            : `${recorded === 1 ? "It" : "They"} won't be public.`}
         </p>
       ) : (
         <p style={t20}>

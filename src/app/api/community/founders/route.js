@@ -4,7 +4,7 @@ import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
 const FOUNDING_PLACES = 10;
 
 // GET — the Founding Contributors: the first 10 members with at least one
-// approved recording (word_variants rows only exist for accepted or
+// public recording (word_variants rows only exist for accepted or
 // published contributions), in the order their first recording landed.
 // One place per person; the place is permanent, the name shown follows the
 // member's public-credit setting. A family-link recording counts for the

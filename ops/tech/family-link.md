@@ -149,18 +149,18 @@ Words that already have an approved recording are skipped, and there are at most
 
 **Older speaker: the link (`/r/…`)**
 1. Hello: "您好！Hello!", "Your family member made this link so you can record words in 潮州话 Teochew." Three points, then two buttons:
-   - "If you say yes, learners can hear your recordings as soon as you send them. If you say no, only your family member and our checkers can."
+   - "You decide who can hear your recordings. We ask on the next screen."
    - "No name is shown. It says 'A tiagongSG family'." (or "{name}'s family")
    - "Your family member can delete these recordings for you, any time."
    - **我已满18岁，同意 I'm 18 or older and I agree** / **我未满18岁 I'm under 18**. Under 18 → "请让家里的大人来录音。Please ask an adult in your family to record. Thank you!" (nothing saved).
-2. "可以让其他学习的人听到您的声音吗？ Can learners hear your voice?" with "可以的话，录音一发送，大家就能听到。不可以的话，只有您的家人和检查的人能听到。If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only your family member and the people checking words hear it." → **可以 Yes** / **不可以 No**.
+2. "可以让其他学习的人听到您的声音吗？ Can learners hear your voice?" with "如果您按“可以”，所有用 tiagongSG 的人马上就能听到您的录音。如果按“不可以”，只有您的家人和检查的人会听到。If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only the family member who sent you this link and the people checking words can hear it." → **可以 Yes** / **不可以 No**.
 3. One word per screen:
    - The top bar shows **A−** / **A+** and "3 / 40". Then the characters (very big), the English meaning, and the romanisation small.
    - **按一下开始说 Tap and speak** → **停 Stop** (it also stops itself at 10 seconds).
    - **Listen back:** the recording plays back by itself, with a player to hear it again. Then **发送 Send** / **再录 Again**.
    - Also **跳过 Skip**, and **停一下 Stop for now** at the bottom.
 4. After Send: "已发送，谢谢！Sent, thank you!", then the next word.
-5. The end, or after Stop for now: "谢谢您！Thank you!", "You recorded 5 words." then Yes: "Everyone can hear them on tiagongSG now." or No: "Only your family member and our checkers can hear them." **再录几个 Record more** if words are left.
+5. The end, or after Stop for now: "谢谢您！Thank you!", "You recorded 5 words." then Yes: "Everyone can hear them now." or No: "They won't be public." **再录几个 Record more** if words are left.
 
 **Other screens**
 - **Ended link:** "这个链接已经结束了。This link has ended. Please ask your family member for a new one."
