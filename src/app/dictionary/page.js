@@ -1,22 +1,24 @@
 'use client';
 
-import { Fragment, useState, useEffect, useMemo, useRef, useId } from "react";
+import { Fragment, useState, useEffect, useMemo, useRef, useId, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import {
   Search, X, ChevronUp, ChevronDown, Filter, ArrowLeft, ArrowRight,
   Users, Heart, Home, Smile, Plane, Clock, Utensils, Briefcase, MapPin,
   PawPrint, Coffee, Languages, BookOpen, User, CupSoda, Handshake, Hash,
   Waves, Car, Palette, Ruler, Flag, PersonStanding, Package, Sparkles,
-  Repeat, MessageCircle, ScrollText, Mic, Bookmark, MoreHorizontal, PenLine, Quote, AlertTriangle,
+  Repeat, MessageCircle, ScrollText, Mic, Bookmark, MoreHorizontal, PenLine, Quote, AlertTriangle, SquareCheck,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
-import { SealChip, ContributeCallout, DraftBadge, isDraftEntry } from "@/components/ui";
+import { SealChip, ContributeCallout, DraftBadge, RealVoiceBadge, isDraftEntry } from "@/components/ui";
 import { dialects } from "@/data/staticData";
 import { communityWordId } from "@/lib/wordId";
 import ContributionModal from "@/components/ContributionModal";
 import WordDetailModal from "@/components/WordDetailModal";
 import VariantChips from "@/components/VariantChips";
-import HearItButton from "@/components/HearItButton";
+import HearItButton, { topPronunciation } from "@/components/HearItButton";
+import { useCheckMap, isChecked, CheckedBadge } from "@/lib/useCheckStatus";
+import { canonicalWordId } from "@/lib/mergedWords";
 import Link from "next/link";
 import { formatCount } from "@/lib/wordCount";
 import Signboard from "@/components/Signboard";
@@ -111,16 +113,22 @@ export default function DictionaryPage() {
   const [searchDialects, setSearchDialects] = useState(["hokkien", "cantonese", "teochew", "hakka", "hainanese"]);
   const [searchCategory, setSearchCategory] = useState("all");
   const [savedOnly, setSavedOnly] = useState(false);
+  const [needsVoiceOnly, setNeedsVoiceOnly] = useState(false);
+  const [checkedOnly, setCheckedOnly] = useState(false);
+  const checks = useCheckMap();
   const [searchFilterOpen, setSearchFilterOpen] = useState(false);
   const [searchPage, setSearchPage] = useState(1);
   const [searchSort, setSearchSort] = useState("relevance");
   const isPhone = useIsPhone();
   const [phoneVisible, setPhoneVisible] = useState(PHONE_BATCH);
 
-  // /dictionary?q=<word> opens with that search already typed and applied.
+  // /dictionary?q=<word> opens with that search already typed and applied;
+  // ?show=needs-voice opens on the words nobody has recorded yet.
   useEffect(() => {
-    const initial = new URLSearchParams(window.location.search).get("q");
+    const params = new URLSearchParams(window.location.search);
+    const initial = params.get("q");
     if (initial) { setSearchQuery(initial); setSearchDebouncedQuery(initial); }
+    if (params.get("show") === "needs-voice") setNeedsVoiceOnly(true);
   }, []);
 
   useEffect(() => {
@@ -128,7 +136,7 @@ export default function DictionaryPage() {
     return () => clearTimeout(t);
   }, [searchQuery]);
 
-  useEffect(() => { setSearchPage(1); setPhoneVisible(PHONE_BATCH); }, [searchDebouncedQuery, searchDialects, searchCategory, searchSort, savedOnly]);
+  useEffect(() => { setSearchPage(1); setPhoneVisible(PHONE_BATCH); }, [searchDebouncedQuery, searchDialects, searchCategory, searchSort, savedOnly, needsVoiceOnly, checkedOnly]);
 
   // The signed-in caller's own error-flag reports, so a card can show
   // "You reported this — pending/accepted/rejected" rather than the reporter
@@ -143,9 +151,10 @@ export default function DictionaryPage() {
         const map = {};
         for (const row of Array.isArray(rows) ? rows : []) {
           if (row.type !== "error_flag" || !row.word_id) continue;
-          const existing = map[row.word_id];
+          const id = canonicalWordId(row.word_id);
+          const existing = map[id];
           if (!existing || new Date(row.created_at) > new Date(existing.createdAt)) {
-            map[row.word_id] = { status: row.status, reviewNote: row.review_note, createdAt: row.created_at };
+            map[id] = { status: row.status, reviewNote: row.review_note, createdAt: row.created_at };
           }
         }
         setMyReports(map);
@@ -220,17 +229,21 @@ export default function DictionaryPage() {
 
   // Deep-link support: /dictionary?word=<id> opens that entry's detail modal
   // once the dictionary has loaded — resolves against dictionary entries and
-  // community new-words. Old share links to a static lesson phrase no longer
-  // match anything and just open the dictionary.
+  // community new-words. An old link to a lesson phrase opens its dictionary
+  // entry if the two were merged; otherwise it just opens the dictionary.
   useEffect(() => {
     if (allPhrases.length === 0) return;
     const id = new URLSearchParams(window.location.search).get('word');
     if (!id) return;
-    const match = allPhrases.find(p => p.wordId === id);
+    const match = allPhrases.find(p => p.wordId === canonicalWordId(id));
     if (!match) return;
     setWordModal(match);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allPhrases.length]);
+
+  // The open entry as it is now: recordings can load, or be added, after it
+  // was opened.
+  const openWord = wordModal && (allPhrases.find(p => p.wordId === wordModal.wordId) || wordModal);
 
   const q = searchDebouncedQuery.toLowerCase().trim();
 
@@ -247,6 +260,8 @@ export default function DictionaryPage() {
       if (!searchDialects.includes(p.dialect)) return false;
       if (searchCategory !== "all" && p.category !== searchCategory) return false;
       if (savedOnly && !bookmarks[p.wordId]) return false;
+      if (needsVoiceOnly && topPronunciation(p.variants)) return false;
+      if (checkedOnly && !isChecked(checks[p.wordId])) return false;
       return true;
     });
 
@@ -265,7 +280,7 @@ export default function DictionaryPage() {
     if (searchSort === "a-z") result.sort((a, b) => a.phrase.localeCompare(b.phrase));
     else if (searchSort === "z-a") result.sort((a, b) => b.phrase.localeCompare(a.phrase));
     return { filteredPhrases: result, closeIds: close };
-  }, [searchIndex, searchDialects, searchCategory, savedOnly, bookmarks, q, searchDebouncedQuery, searchSort, selectedDialect]);
+  }, [searchIndex, searchDialects, searchCategory, savedOnly, bookmarks, needsVoiceOnly, checkedOnly, checks, q, searchDebouncedQuery, searchSort, selectedDialect]);
 
   const totalPages = isPhone ? 1 : Math.ceil(filteredPhrases.length / PAGE_SIZE);
   const start = isPhone ? 0 : (searchPage - 1) * PAGE_SIZE;
@@ -333,12 +348,13 @@ export default function DictionaryPage() {
     }
   }
 
-  function closeWordModal() {
+  // Stable, so the modal doesn't reset its focus each time this page renders.
+  const closeWordModal = useCallback(() => {
     setWordModal(null);
     // Keep a ?q= search in the address so a reload or share still shows it.
     const q = new URLSearchParams(window.location.search).get('q');
     window.history.replaceState(null, '', q ? `${window.location.pathname}?q=${encodeURIComponent(q)}` : window.location.pathname);
-  }
+  }, []);
 
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px" }} className="fade-up">
@@ -351,17 +367,17 @@ export default function DictionaryPage() {
         </div>
       </Signboard>
 
-      {wordModal && (
+      {openWord && (
         <WordDetailModal
-          word={wordModal}
-          fullWord={apiWords.find(w => w.id === wordModal.wordId) || null}
+          word={openWord}
+          fullWord={apiWords.find(w => w.id === openWord.wordId) || null}
           onClose={closeWordModal}
           onContribute={openContribution}
           onRemoveVariant={handleRemoveVariant}
-          commentCount={commentCounts[wordModal.wordId] || 0}
-          isSaved={!!bookmarks[wordModal.wordId]}
-          onToggleSave={() => toggleBookmark(wordModal.wordId, wordModal.dialect)}
-          reportStatus={myReports[wordModal.wordId] || null}
+          commentCount={commentCounts[openWord.wordId] || 0}
+          isSaved={!!bookmarks[openWord.wordId]}
+          onToggleSave={() => toggleBookmark(openWord.wordId, openWord.dialect)}
+          reportStatus={myReports[openWord.wordId] || null}
         />
       )}
 
@@ -379,25 +395,35 @@ export default function DictionaryPage() {
           onChange={e => setSearchQuery(e.target.value)}
           placeholder="Search meanings, romanisation, or Chinese characters in any dialect…"
           aria-label="Search all dialects"
-          style={{ width: "100%", padding: "15px 48px", borderRadius: "var(--radius-md)", border: "2px solid var(--color-border)", fontSize: "0.9375rem", fontFamily: "inherit", background: "var(--color-surface)", outline: "none", transition: "border-color 0.2s, box-shadow 0.2s" }}
+          style={{ width: "100%", padding: "15px 52px 15px 48px", borderRadius: "var(--radius-md)", border: "2px solid var(--color-border)", fontSize: "1rem", fontFamily: "inherit", background: "var(--color-surface)", outline: "none", transition: "border-color 0.2s, box-shadow 0.2s" }}
         />
         {searchQuery && (
           <button onClick={() => { setSearchQuery(""); setSearchDebouncedQuery(""); }}
             aria-label="Clear search"
-            style={{ position: "absolute", right: 14, top: "50%", transform: "translateY(-50%)", background: "var(--color-border)", border: "none", borderRadius: "50%", width: 28, height: 28, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--color-text-secondary)" }}>
-            <X size={14} />
+            style={{ position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", width: 44, height: 44, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--color-text-secondary)" }}>
+            <X size={20} />
           </button>
         )}
       </div>
 
+      {/* What the list needs most, and what's most trusted */}
+      <div className="quick-filters" role="group" aria-label="Show only">
+        <button type="button" className="filter-chip" aria-pressed={needsVoiceOnly} onClick={() => setNeedsVoiceOnly(v => !v)}>
+          <Mic size={16} aria-hidden /> Needs a voice
+        </button>
+        <button type="button" className="filter-chip" aria-pressed={checkedOnly} onClick={() => setCheckedOnly(v => !v)}>
+          <SquareCheck size={16} aria-hidden /> Checked
+        </button>
+      </div>
+
       {/* Active filter chips */}
       {(searchDialects.length < 5 || searchCategory !== "all" || searchSort !== "relevance") && (
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 16 }}>
-          <span style={{ fontSize: "0.8125rem", color: "#6E5B46", fontWeight: 600 }}>Active:</span>
+        <div className="active-filters" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 16 }}>
+          <span style={{ fontSize: "0.875rem", color: "#6E5B46", fontWeight: 600 }}>Active:</span>
           {searchDialects.length < 5 && searchDialects.map(id => {
             const info = dialects.find(d => d.id === id);
             return (
-              <span key={id} style={{ background: `${info.color}18`, border: `1.5px solid ${info.color}55`, borderRadius: 20, padding: "3px 10px 3px 8px", fontSize: "0.8125rem", color: info.color, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <span key={id} style={{ background: `${info.color}18`, border: `1.5px solid ${info.color}55`, borderRadius: 20, padding: "3px 10px 3px 8px", fontSize: "0.875rem", color: info.color, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6 }}>
                 <SealChip dialect={info} size="sm" /> {info.name}
                 <button onClick={() => setSearchDialects(prev => prev.filter(x => x !== id))}
                   aria-label={`Remove ${info.name} filter`}
@@ -406,19 +432,19 @@ export default function DictionaryPage() {
             );
           })}
           {searchCategory !== "all" && (
-            <span style={{ background: "#EFE6D6", border: "1.5px solid #CDB894", borderRadius: 20, padding: "3px 10px 3px 10px", fontSize: "0.8125rem", color: "#5E4F3E", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
+            <span style={{ background: "#EFE6D6", border: "1.5px solid #CDB894", borderRadius: 20, padding: "3px 10px 3px 10px", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
               {searchCategory.split(/[_\s]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(" ")}
-              <button onClick={() => setSearchCategory("all")} style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.875rem", padding: 0 }}>×</button>
+              <button onClick={() => setSearchCategory("all")} aria-label="Remove category filter" style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.875rem", padding: 0 }}>×</button>
             </span>
           )}
           {searchSort !== "relevance" && (
-            <span style={{ background: "#EFE6D6", border: "1.5px solid #CDB894", borderRadius: 20, padding: "3px 10px 3px 10px", fontSize: "0.8125rem", color: "#5E4F3E", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
+            <span style={{ background: "#EFE6D6", border: "1.5px solid #CDB894", borderRadius: 20, padding: "3px 10px 3px 10px", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
               Sort: {searchSort === "a-z" ? "A – Z" : "Z – A"}
-              <button onClick={() => setSearchSort("relevance")} style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.875rem", padding: 0 }}>×</button>
+              <button onClick={() => setSearchSort("relevance")} aria-label="Remove sorting" style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.875rem", padding: 0 }}>×</button>
             </span>
           )}
           <button onClick={() => { setSearchDialects(["hokkien", "cantonese", "teochew", "hakka", "hainanese"]); setSearchCategory("all"); setSearchSort("relevance"); }}
-            style={{ background: "none", border: "1.5px solid #E3D7C3", borderRadius: 20, padding: "3px 12px", fontSize: "0.8125rem", color: "#6E5B46", cursor: "pointer", fontFamily: "inherit" }}>
+            style={{ background: "none", border: "1.5px solid #E3D7C3", borderRadius: 20, padding: "3px 12px", fontSize: "0.875rem", color: "#6E5B46", cursor: "pointer", fontFamily: "inherit" }}>
             Clear all
           </button>
         </div>
@@ -437,18 +463,18 @@ export default function DictionaryPage() {
         {/* ── Filter sidebar ── */}
         <div className={`search-filter-panel${searchFilterOpen ? " open" : " search-filter-hidden"}`}
           style={{ background: "white", borderRadius: 16, padding: "20px", border: "1.5px solid #E3D7C3" }}>
-          <div style={{ fontWeight: 700, fontSize: "0.8125rem", color: "#1B1511", marginBottom: 18, letterSpacing: 1, textTransform: "uppercase" }}>Filters</div>
+          <div style={{ fontWeight: 700, fontSize: "0.875rem", color: "#1B1511", marginBottom: 18, letterSpacing: 1, textTransform: "uppercase" }}>Filters</div>
 
           {/* Dialect checkboxes */}
           <div style={{ marginBottom: 22 }}>
-            <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Dialect</div>
+            <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Dialect</div>
             <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
                 <button onClick={() => setSearchDialects(["hokkien", "cantonese", "teochew", "hakka", "hainanese"])}
-                  style={{ fontSize: "0.8125rem", color: "#A3271F", background: "none", border: "none", cursor: "pointer", padding: 0, fontFamily: "inherit" }}>All</button>
+                  style={{ fontSize: "0.875rem", color: "#A3271F", background: "none", border: "none", cursor: "pointer", padding: 0, fontFamily: "inherit" }}>All</button>
                 <span style={{ color: "#E3D7C3" }}>|</span>
                 <button onClick={() => setSearchDialects([])}
-                  style={{ fontSize: "0.8125rem", color: "#6E5B46", background: "none", border: "none", cursor: "pointer", padding: 0, fontFamily: "inherit" }}>None</button>
+                  style={{ fontSize: "0.875rem", color: "#6E5B46", background: "none", border: "none", cursor: "pointer", padding: 0, fontFamily: "inherit" }}>None</button>
               </div>
               {dialects.map(d => (
                 <label key={d.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", borderRadius: 8, cursor: "pointer", background: searchDialects.includes(d.id) ? `${d.color}0d` : "transparent", transition: "background 0.15s" }}>
@@ -457,11 +483,11 @@ export default function DictionaryPage() {
                     checked={searchDialects.includes(d.id)}
                     onChange={() => setSearchDialects(prev => prev.includes(d.id) ? prev.filter(x => x !== d.id) : [...prev, d.id])}
                     aria-label={`Filter by ${d.name}`}
-                    style={{ accentColor: d.color, width: 15, height: 15, cursor: "pointer" }}
+                    style={{ accentColor: d.color, width: 20, height: 20, cursor: "pointer" }}
                   />
                   <SealChip dialect={d} size="sm" active={searchDialects.includes(d.id)} />
                   <span style={{ fontSize: "0.875rem", color: "var(--color-text)", fontWeight: searchDialects.includes(d.id) ? 600 : 400 }}>{d.name}</span>
-                  {!searchDialects.includes(d.id) && <span style={{ fontSize: "0.8125rem", color: "#6E5B46", marginLeft: "auto" }}>off</span>}
+                  {!searchDialects.includes(d.id) && <span style={{ fontSize: "0.875rem", color: "#6E5B46", marginLeft: "auto" }}>off</span>}
                 </label>
               ))}
             </div>
@@ -469,7 +495,7 @@ export default function DictionaryPage() {
 
           {/* Category filter */}
           <div style={{ marginBottom: 22 }}>
-            <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Category</div>
+            <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Category</div>
             {(() => {
               const capitalize = s => s.split(/[_\s]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(" ");
               const apiCats = [...new Set(apiWords.map(w => w.tags?.[0] || "other"))].filter(c => !["greetings", "food", "numbers"].includes(c));
@@ -490,7 +516,7 @@ export default function DictionaryPage() {
 
           {/* Sort */}
           <div style={{ marginBottom: 22 }}>
-            <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Sort By</div>
+            <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Sort By</div>
             {[["relevance", "Relevance"], ["a-z", "A – Z"], ["z-a", "Z – A"]].map(([v, label]) => (
               <button key={v} onClick={() => setSearchSort(v)}
                 role="radio" aria-checked={searchSort === v}
@@ -503,11 +529,11 @@ export default function DictionaryPage() {
           {/* Saved */}
           {currentUser && (
             <div>
-              <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Saved</div>
+              <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Saved</div>
               <label style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", borderRadius: 8, cursor: "pointer", background: savedOnly ? "#2F6B5A0d" : "transparent" }}>
                 <input type="checkbox" checked={savedOnly} onChange={() => setSavedOnly(v => !v)}
                   aria-label="Show only saved entries"
-                  style={{ accentColor: "#2F6B5A", width: 15, height: 15, cursor: "pointer" }} />
+                  style={{ accentColor: "#2F6B5A", width: 20, height: 20, cursor: "pointer" }} />
                 <Bookmark size={15} color="#2F6B5A" fill={savedOnly ? "#2F6B5A" : "none"} />
                 <span style={{ fontSize: "0.875rem", color: "var(--color-text)", fontWeight: savedOnly ? 600 : 400 }}>Show saved only</span>
               </label>
@@ -525,8 +551,8 @@ export default function DictionaryPage() {
               }
               {q && <> for &quot;<em>{q}</em>&quot;</>}
             </span>
-            {filteredPhrases.length > 0 && !q && searchCategory === "all" && searchDialects.length === 5 && (
-              <span style={{ fontSize: "0.8125rem", color: "#6E5B46" }}>Showing all · use search or filters to narrow</span>
+            {filteredPhrases.length > 0 && !q && !savedOnly && !needsVoiceOnly && !checkedOnly && searchCategory === "all" && searchDialects.length === 5 && (
+              <span style={{ fontSize: "0.875rem", color: "#6E5B46" }}>Showing all · use search or filters to narrow</span>
             )}
           </div>
 
@@ -550,9 +576,15 @@ export default function DictionaryPage() {
             </div>
           ) : filteredPhrases.length === 0 ? (
             <div style={{ background: "var(--color-surface)", borderRadius: "var(--radius-lg)", border: "1.5px solid var(--color-border)", paddingBottom: 32 }}>
-              <EmptyState image="birdcage" title="No matches found">
-                Try a different word or broaden your dialect and category filters.
-              </EmptyState>
+              {checkedOnly ? (
+                <EmptyState image="birdcage" title="Nothing checked here yet">
+                  A word counts as checked once two dialect speakers agree on it. Turn off &quot;Checked&quot; to see the rest.
+                </EmptyState>
+              ) : (
+                <EmptyState image="birdcage" title="No matches found">
+                  Try a different word or broaden your dialect and category filters.
+                </EmptyState>
+              )}
               <div style={{ fontSize: "0.875rem", color: "#6E5B46" }}>
                 Try: <em>&quot;rice&quot;</em>, <em>&quot;hello&quot;</em>, <em>&quot;thank you&quot;</em>, <em>&quot;morning&quot;</em>, <em>&quot;eat&quot;</em>
               </div>
@@ -590,22 +622,23 @@ export default function DictionaryPage() {
                     <button type="button" className="card-layer" onClick={() => toggleBookmark(p.wordId, p.dialect)}
                       aria-label={bookmarks[p.wordId] ? `Remove ${p.phrase} from saved` : `Save ${p.phrase}`}
                       aria-pressed={!!bookmarks[p.wordId]}
-                      style={{ position: "absolute", top: 2, right: 2, width: 48, height: 48, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", color: bookmarks[p.wordId] ? "#2F6B5A" : "#8A7866", padding: 0 }}>
-                      <Bookmark size={16} fill={bookmarks[p.wordId] ? "#2F6B5A" : "none"} />
+                      style={{ position: "absolute", top: 2, right: 2, width: 48, height: 48, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", color: bookmarks[p.wordId] ? "#2F6B5A" : "var(--color-text-muted)", padding: 0 }}>
+                      <Bookmark size={20} fill={bookmarks[p.wordId] ? "#2F6B5A" : "none"} />
                     </button>
-                    <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap", paddingRight: 26 }}>
-                      <span style={{ background: `${p.dialectColor}16`, border: `1.5px solid ${p.dialectColor}50`, borderRadius: 20, padding: "3px 10px", fontSize: "0.8125rem", color: p.dialectColor, fontWeight: 700, letterSpacing: 0.3 }}>
+                    <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap", paddingRight: 40 }}>
+                      <span style={{ background: `${p.dialectColor}16`, border: `1.5px solid ${p.dialectColor}50`, borderRadius: 20, padding: "3px 10px", fontSize: "0.875rem", color: p.dialectColor, fontWeight: 700, letterSpacing: 0.3 }}>
                         {p.dialectName}
                       </span>
-                      <span style={{ background: "#EFE6D6", borderRadius: 20, padding: "3px 10px", fontSize: "0.8125rem", color: "#6E5B46" }}>
+                      <span style={{ background: "#EFE6D6", borderRadius: 20, padding: "3px 10px", fontSize: "0.875rem", color: "#6E5B46" }}>
                         {p.category}
                       </span>
                       {p.isCommunity && (
-                        <span style={{ background: "#EAFAF1", border: "1.5px solid #2F6B5A50", borderRadius: 20, padding: "3px 10px", fontSize: "0.8125rem", color: "#2F6B5A", fontWeight: 700 }}>
+                        <span style={{ background: "#EAFAF1", border: "1.5px solid #2F6B5A50", borderRadius: 20, padding: "3px 10px", fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 700 }}>
                           Community
                         </span>
                       )}
-                      {isDraftEntry(p) && <DraftBadge />}
+                      {topPronunciation(p.variants) && <RealVoiceBadge />}
+                      {checks[p.wordId] ? <CheckedBadge status={checks[p.wordId]} /> : isDraftEntry(p) && <DraftBadge />}
                     </div>
                     <h3 className="romanized" style={{ fontSize: "1.375rem", fontWeight: 700, color: "#1B1511", marginBottom: 2 }}>
                       <button type="button" className="card-open" onClick={() => openWordModal(p)}>
@@ -625,10 +658,10 @@ export default function DictionaryPage() {
                       /{p.romanisation}/
                     </div>
                     {p.isCommunity && p.contributorName && (
-                      <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginBottom: 10 }}>Contributed by {p.contributorName}</div>
+                      <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 10 }}>Contributed by {p.contributorName}</div>
                     )}
                     {myReports[p.wordId] && (
-                      <div style={{ fontSize: "0.8125rem", color: myReports[p.wordId].status === "rejected" ? "#A3271F" : myReports[p.wordId].status === "accepted" ? "#2F6B5A" : "#7A5718", marginBottom: 10, fontWeight: 600 }}>
+                      <div style={{ fontSize: "0.875rem", color: myReports[p.wordId].status === "rejected" ? "#A3271F" : myReports[p.wordId].status === "accepted" ? "#2F6B5A" : "#7A5718", marginBottom: 10, fontWeight: 600 }}>
                         You reported this — {myReports[p.wordId].status}
                       </div>
                     )}
@@ -636,10 +669,10 @@ export default function DictionaryPage() {
                       <VariantChips variants={p.variants} canModerate={canModerateDialect(p.dialect)} onRemove={handleRemoveVariant} voteMap={voteMap} />
                     </div>
                     <div className="card-actions card-layer">
-                      <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear it" hideDisclaimer
-                        style={{ fontSize: "0.9375rem", padding: "0 6px", minHeight: 48 }} />
+                      <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear it" hideDisclaimer hideName
+                        style={{ fontSize: "0.9375rem", padding: "0 4px", minHeight: 48 }} />
                       <button type="button" className="card-action-primary" onClick={() => openContribution(p, "pronunciation_audio")}>
-                        <Mic size={14} aria-hidden /> Record it
+                        <Mic size={16} aria-hidden /> Record it
                       </button>
                       {/* Comments open in the word's detail view, which has the
                           full thread, so each card keeps two visible actions. */}
@@ -661,7 +694,7 @@ export default function DictionaryPage() {
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, marginTop: 24 }}>
                   <button onClick={() => { setSearchPage(p => p - 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                     disabled={searchPage === 1}
-                    style={{ padding: "9px 20px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, borderRadius: 10, border: "1.5px solid #E3D7C3", background: searchPage === 1 ? "#EFE6D6" : "white", color: searchPage === 1 ? "#8A7866" : "#1B1511", fontWeight: 600, fontSize: "0.875rem", cursor: searchPage === 1 ? "default" : "pointer", fontFamily: "inherit" }}>
+                    style={{ padding: "9px 20px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, borderRadius: 10, border: "1.5px solid #E3D7C3", background: searchPage === 1 ? "#EFE6D6" : "white", color: searchPage === 1 ? "var(--color-text-muted)" : "#1B1511", fontWeight: 600, fontSize: "0.875rem", cursor: searchPage === 1 ? "default" : "pointer", fontFamily: "inherit" }}>
                     <ArrowLeft size={15} /> Previous
                   </button>
                   <span style={{ fontSize: "0.875rem", color: "#5E4F3E" }}>
@@ -669,7 +702,7 @@ export default function DictionaryPage() {
                   </span>
                   <button onClick={() => { setSearchPage(p => p + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                     disabled={searchPage === totalPages}
-                    style={{ padding: "9px 20px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, borderRadius: 10, border: "1.5px solid #E3D7C3", background: searchPage === totalPages ? "#EFE6D6" : "white", color: searchPage === totalPages ? "#8A7866" : "#1B1511", fontWeight: 600, fontSize: "0.875rem", cursor: searchPage === totalPages ? "default" : "pointer", fontFamily: "inherit" }}>
+                    style={{ padding: "9px 20px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, borderRadius: 10, border: "1.5px solid #E3D7C3", background: searchPage === totalPages ? "#EFE6D6" : "white", color: searchPage === totalPages ? "var(--color-text-muted)" : "#1B1511", fontWeight: 600, fontSize: "0.875rem", cursor: searchPage === totalPages ? "default" : "pointer", fontFamily: "inherit" }}>
                     Next <ArrowRight size={15} />
                   </button>
                 </div>

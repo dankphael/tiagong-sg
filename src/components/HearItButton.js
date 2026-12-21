@@ -12,14 +12,14 @@ import { HIDDEN_SCORE_THRESHOLD } from "@/components/VariantChips";
 // score descending (api/contributions/overlay/route.js), so the first
 // surviving one is normally enough — the max-by-score fallback just keeps
 // this safe if it's ever handed an unsorted list.
-function topPronunciation(variants) {
+export function topPronunciation(variants) {
   const clips = (variants || []).filter(v => v.variant_type === "pronunciation" && v.payload?.audioClipId && (v.score || 0) > HIDDEN_SCORE_THRESHOLD);
   if (clips.length === 0) return null;
   return clips.reduce((best, v) => ((v.score || 0) > (best.score || 0) ? v : best), clips[0]);
 }
 
 const DEFAULT_STYLE = { display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: "0.875rem", fontWeight: 600 };
-const COMPACT_STYLE = { display: "inline-flex", alignItems: "center", gap: 5, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: "0.8125rem", fontWeight: 600 };
+const COMPACT_STYLE = { display: "inline-flex", alignItems: "center", gap: 5, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: "0.875rem", fontWeight: 600 };
 
 // "Hear it" button used across the dictionary and every learning game. Plays
 // the community's top-voted recording for `wordId` when one exists; falls
@@ -27,19 +27,22 @@ const COMPACT_STYLE = { display: "inline-flex", alignItems: "center", gap: 5, ba
 // per-word audio yet for most of the dictionary — see src/lib/tts.js for
 // why that voice is only an approximation of the real dialect.
 //
-// `onRecord`, when passed, renders a "Record the real thing" link under the
-// disclaimer so the nudge leads straight into a contribution — omit it where
+// `onRecord`, when passed, renders a "Know the real voice? Record it" link
+// under the disclaimer so the nudge leads straight into a contribution — omit it where
 // there's no reachable submission flow (e.g. mid-game).
 //
 // `as="span"` renders the trigger as a `span[role="button"]` instead of a
 // real `<button>`, for the one call site (StoryQuiz) that nests this inside
 // another button — a real nested <button> would be invalid HTML.
 //
-// `hideDisclaimer` suppresses the "Computer voice for now" line — use it only
+// `hideDisclaimer` suppresses the "Computer voice" line — use it only
 // where several of these render side by side (e.g. StoryQuiz's dialogue
 // options) so the same disclaimer doesn't repeat three or four times on one
 // screen; the Volume2 icon still marks each one as synthetic.
-export default function HearItButton({ wordId, dialect, phrase, label = "Hear it", compact = false, style, className, onRecord, mutedColor = "var(--color-text-muted)", as = "button", hideDisclaimer = false, align = "flex-start" }) {
+//
+// `hideName` keeps the speaker's name for screen readers only, where the
+// name is already shown nearby (dictionary cards).
+export default function HearItButton({ wordId, dialect, phrase, label = "Hear it", compact = false, style, className, onRecord, mutedColor = "var(--color-text-muted)", as = "button", hideDisclaimer = false, hideName = false, align = "flex-start" }) {
   const { overlay, showToast } = useApp();
   const clip = wordId ? topPronunciation(overlay.variants[wordId]) : null;
 
@@ -62,19 +65,17 @@ export default function HearItButton({ wordId, dialect, phrase, label = "Hear it
     <span style={{ display: "inline-flex", flexDirection: "column", alignItems: align, textAlign: align === "center" ? "center" : undefined, gap: 4 }}>
       <Trigger onClick={handleClick} className={className} style={buttonStyle} {...triggerProps}>
         {clip ? <Play size={iconSize} fill="currentColor" /> : <Volume2 size={iconSize} />}
-        {clip ? `${label} — ${clip.contributor_name || "a contributor"}` : label}
+        {label}
+        {clip && <span className={hideName ? "sr-only" : undefined}> — {clip.contributor_name || "a contributor"}</span>}
       </Trigger>
       {!clip && !hideDisclaimer && (
-        <span style={{ fontSize: "0.8125rem", color: mutedColor, fontStyle: "italic" }}>
-          Computer voice for now.
+        <span style={{ fontSize: "0.875rem", color: mutedColor, fontStyle: "italic" }}>
+          Computer voice. No real recording yet.
           {onRecord && (
-            <>
-              {" Know how it sounds? "}
-              <button type="button" onClick={onRecord}
-                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: "0.8125rem", color: "#A3271F", fontWeight: 600, textDecoration: "underline" }}>
-                Record it
-              </button>
-            </>
+            <button type="button" onClick={onRecord}
+              style={{ display: "block", minHeight: 44, background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: "0.9375rem", color: "#A3271F", fontWeight: 600, textDecoration: "underline" }}>
+              Know the real voice? Record it
+            </button>
           )}
         </span>
       )}

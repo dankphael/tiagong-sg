@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { PenLine, Volume2 } from "lucide-react";
 
 // SealChip lives in DialectSeal.js (hook-free, so server components can use it too).
 export { SealChip } from "./DialectSeal";
@@ -134,7 +135,13 @@ export function DraftBadge() {
   // The explainer is also in the text (screen-reader only), not just the
   // title tooltip, which phones and most screen readers never show. Sighted
   // phone users get the full note when they open the word (DraftNote).
-  return <span className="draft-badge" title={DRAFT_EXPLAINER}>AI draft<span className="sr-only">: {DRAFT_EXPLAINER}</span></span>;
+  return <span className="draft-badge" title={DRAFT_EXPLAINER}><PenLine size={14} aria-hidden /> AI draft<span className="sr-only">: {DRAFT_EXPLAINER}</span></span>;
+}
+
+// The word has a real recording. It doesn't mean anyone checked the entry,
+// so it has a sound icon: the tick belongs to "Checked".
+export function RealVoiceBadge() {
+  return <span className="voice-badge"><Volume2 size={14} aria-hidden /> Real voice</span>;
 }
 
 // The longer version, for an entry's detail view.
