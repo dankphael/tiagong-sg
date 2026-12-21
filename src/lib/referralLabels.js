@@ -12,3 +12,7 @@ export function cleanReferralLabel(value) {
 // Where the label waits, in this browser tab only, until the visitor signs
 // up (then it's dropped) or closes the tab (then the browser drops it).
 export const REFERRAL_SESSION_KEY = "tg_from";
+
+// A second copy that stays after sign-up, so recordings made later in the
+// same tab still count. The browser drops it when the tab closes.
+export const REFERRAL_RECORDING_KEY = "tg_from_rec";

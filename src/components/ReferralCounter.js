@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from "react";
-import { cleanReferralLabel, REFERRAL_SESSION_KEY } from "@/lib/referralLabels";
+import { cleanReferralLabel, REFERRAL_SESSION_KEY, REFERRAL_RECORDING_KEY } from "@/lib/referralLabels";
 
 // When someone arrives on one of our own links (tiagongsg.com/?from=ig),
 // count the visit once, keep the label in this tab only so a sign-up in the
@@ -16,7 +16,7 @@ export default function ReferralCounter() {
     url.searchParams.delete("from");
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
     if (!label) return;
-    try { sessionStorage.setItem(REFERRAL_SESSION_KEY, label); } catch { /* private mode */ }
+    try { sessionStorage.setItem(REFERRAL_SESSION_KEY, label); sessionStorage.setItem(REFERRAL_RECORDING_KEY, label); } catch { /* private mode */ }
     fetch("/api/referral", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

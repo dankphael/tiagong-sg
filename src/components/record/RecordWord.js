@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
+import { countRecording } from "@/lib/referralClient";
 
 // One word to record, for /record/<word id> (elder-first plan item 3).
 // - Signed in: record and send as a normal recording (POST /api/contributions).
@@ -52,6 +53,7 @@ export default function RecordWord({ word, dialect }) {
       });
       const d = await res.json().catch(() => ({}));
       if (!res.ok) { setError(d.error || "没有保存。Not saved. Please try again."); return; }
+      countRecording();
       setSaved({ member: true });
       setScreen("thanks");
     } catch {
@@ -73,6 +75,7 @@ export default function RecordWord({ word, dialect }) {
       if (res.status === 429) { setScreen("limit"); return; }
       if (res.status === 409) { setScreen("enough"); return; }
       if (!res.ok) throw new Error();
+      countRecording();
       writeGuest({ ...readGuest(), [d.id]: d.deleteToken });
       setSaved({ id: d.id, deleteToken: d.deleteToken });
       setScreen("thanks");
