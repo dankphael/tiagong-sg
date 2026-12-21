@@ -19,8 +19,9 @@ export async function PATCH(req) {
       heritageStory, leaderboardOptOut,
     } = await req.json();
 
-    if (!gender || !['male', 'female'].includes(gender)) {
-      return Response.json({ error: 'Gender is required and must be male or female' }, { status: 400 });
+    // Optional: empty means not given.
+    if (gender && !['male', 'female'].includes(gender)) {
+      return Response.json({ error: 'Invalid gender' }, { status: 400 });
     }
 
     if (username) {
@@ -67,7 +68,7 @@ export async function PATCH(req) {
         occupation || null,
         languageInterest || null,
         role || 'mentee',
-        gender,
+        gender || null,
         JSON.stringify(dialectsKnown || []),
         intent || null,
         JSON.stringify(offerings || []),

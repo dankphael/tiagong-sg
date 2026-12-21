@@ -261,10 +261,6 @@ export function AppProvider({ children }) {
       intent, offerings, availability, formats, region, interests, proficiency, bio, huayKuan,
       heritageStory, leaderboardOptOut,
     } = profileForm;
-    if (!gender) {
-      setAuthError("Please select your gender");
-      return Promise.resolve(false);
-    }
     setAuthError(null);
     return fetch("/api/users/profile", {
       method: "PATCH",
