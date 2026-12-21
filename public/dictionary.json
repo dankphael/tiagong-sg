@@ -15936,59 +15936,6 @@
       "notes": null
     },
     {
-      "id": "e6e76839-6d07-4160-8469-83bbb28f90e9",
-      "headword": {
-        "traditional": "多謝",
-        "simplified": "多谢",
-        "romanized": "to1 tsia6",
-        "english_pinyin": null
-      },
-      "dialect": "hakka",
-      "part_of_speech": "verb",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "Thank you",
-          "mandarin": "谢谢",
-          "examples": [
-            {
-              "text_source_lang": "To1 tsia6!",
-              "text_target_lang": "Thank you!",
-              "source_dialect": "hakka",
-              "context": "gratitude",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "hakka_pinyin",
-          "romanization": "to1 tsia6",
-          "ipa": "[to1 tsia6]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "greetings",
-        "politeness"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-04-26T07:32:12.711764",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
-    },
-    {
       "id": "01ad281a-15fe-44e1-ae01-cde7e918f5b8",
       "headword": {
         "traditional": "再見",
@@ -55599,8 +55546,8 @@
       "id": "3f520bd5-de3d-4628-a1c2-3e1b21e23000",
       "headword": {
         "traditional": "多謝",
-        "simplified": "多謝",
-        "romanized": "do1 jia6",
+        "simplified": "多谢",
+        "romanized": "do1 qia4",
         "english_pinyin": null
       },
       "dialect": "hakka",
@@ -55612,7 +55559,7 @@
           "mandarin": "谢谢",
           "examples": [
             {
-              "text_source_lang": "do1 jia6!",
+              "text_source_lang": "do1 qia4!",
               "text_target_lang": "Thank you",
               "source_dialect": "hakka",
               "context": "daily",
@@ -55626,8 +55573,8 @@
         {
           "type": "colloquial",
           "romanization_system": "hakka_pinyin",
-          "romanization": "do1 jia6",
-          "ipa": "[do˥˧ ʑia˧˩]",
+          "romanization": "do1 qia4",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -55644,8 +55591,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.732404",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-22T06:03:27.215128",
+      "notes": null,
+      "review_notes": "2026-12-22 CLO fix (2026-12-thank-you.csv): the simplified form is 多谢; 多謝 is do1 qia4 in Meixian Hakka (Wiktionary 多謝); do1 jia6 was wrong; IPA was built on the wrong spelling; left empty until checked"
     },
     {
       "id": "8bcd7a0f-8e1f-4bf0-8a43-8a9fcabfa39b",
@@ -57017,58 +56965,6 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.732848",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
-    },
-    {
-      "id": "4b86c5ba-1233-43cd-9a1c-97514d991ff0",
-      "headword": {
-        "traditional": "多謝",
-        "simplified": "多謝",
-        "romanized": "do1 jia6",
-        "english_pinyin": null
-      },
-      "dialect": "hainanese",
-      "part_of_speech": "expression",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "Thank you",
-          "mandarin": "谢谢",
-          "examples": [
-            {
-              "text_source_lang": "do1 jia6!",
-              "text_target_lang": "Thank you",
-              "source_dialect": "hainanese",
-              "context": "daily",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "hainan_pinyin",
-          "romanization": "do1 jia6",
-          "ipa": "[do˥˧ ʑia˧˩]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "politeness"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-06-09T12:13:30.732866",
       "updated_at": "2026-12-19T21:33:01.983987",
       "notes": null
     },
@@ -64964,8 +64860,8 @@
   ],
   "metadata": {
     "version": "1.0",
-    "total_words": 1210,
-    "last_updated": "2026-12-21T01:39:04.222876",
+    "total_words": 1208,
+    "last_updated": "2026-12-22T06:03:27.273847",
     "languages_included": [],
     "created_date": "2026-04-26T04:11:52.321720"
   }

@@ -1,0 +1,3 @@
+# Second 多謝 entries in Hakka and Hainanese. One entry per dialect is kept.
+e6e76839-6d07-4160-8469-83bbb28f90e9	Hakka 多謝 is kept once, as 3f520bd5 (do1 qia4); to1 tsia6 is not a Meixian spelling
+4b86c5ba-1233-43cd-9a1c-97514d991ff0	Hainanese 多謝 do1 jia6 is a copy of the Hakka entry, IPA included; 536f5cc3 is kept
