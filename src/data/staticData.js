@@ -320,7 +320,7 @@ export const lessons = {
     { phrase: "tshiò", chinese: "笑", meaning: "To laugh / smile", romanisation: "chiao" },
     { phrase: "khàu", chinese: "哭", meaning: "To cry", romanisation: "khao" },
     { phrase: "tsai", chinese: "知", meaning: "To know", romanisation: "chai" },
-    { phrase: "bue-tsai", chinese: "唔知", meaning: "Don't know", romanisation: "m bat" },
+    { phrase: "m̄-tsai", chinese: "毋知", meaning: "Don't know", romanisation: "m zai" },
     { phrase: "ài", chinese: "爱", meaning: "To want / need / love", romanisation: "ai" },
     { phrase: "ē-sái", chinese: "会使", meaning: "Can / may / possible", romanisation: "eh sai" },
     { phrase: "bē-sái", chinese: "袂使", meaning: "Cannot / not allowed", romanisation: "beh sai" },
@@ -985,7 +985,6 @@ export const lessons = {
   ],},
   hainanese: {
     greetings: [
-      { phrase: "ni2 hau2", chinese: "你好", meaning: "Hello", romanisation: "nee hoh", checked: false },
       { phrase: "gong1 hi2", chinese: "恭喜", meaning: "Congratulations", romanisation: "gong hi", checked: false },
       { phrase: "zin1 ho2", chinese: "真好", meaning: "Very good", romanisation: "zin ho", checked: false },
       { phrase: "bueh8 suei1", chinese: "袂使", meaning: "Cannot", romanisation: "beh sai", checked: false },

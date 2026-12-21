@@ -81,6 +81,11 @@ ALTER TABLE contributions ADD COLUMN family_link_id INT REFERENCES family_links(
 - **XP: 30 to the maker when another member first upvotes a Yes clip**, the same first-upvote rule as members' recordings. Nothing is paid for sending, unlike a member's own recording (+10), so a forwarded link can't earn by volume. The maker can't vote on their own links' clips. A No clip still pays 30 when a checker keeps it.
 - **"Record with your family" quest:** a one-time **+100 XP** at **3 family voices**, a voice being a link with at least one public recording that another member has upvoted. No clips don't count. The bonus is kept when a maker deletes a clip or a custodian takes one down. It's taken back only when an **admin** removes a clip and that leaves fewer than 3 voices; it can be earned again after. Nobody now checks that the 3 voices are 3 people: "Other voice 1–3" shows only for held clips.
 
+## Where public recordings are heard
+
+- **Dictionary words:** on the word's card and pop-up, as for members' recordings.
+- **Sprint words** (most links): on the word's own page, `/record/<dialect>/<word>`, with Play, votes and, for admins and that dialect's custodians, Remove. Report appears there once #75 is merged. All dialects share a sprint word's id, so the page lists only its own dialect. It shows only the saved credit.
+
 ## Words on the link
 
 The link is fixed to one dialect and a list made when it's created:
@@ -160,7 +165,7 @@ Words that already have an approved recording are skipped, and there are at most
    - **Listen back:** the recording plays back by itself, with a player to hear it again. Then **发送 Send** / **再录 Again**.
    - Also **跳过 Skip**, and **停一下 Stop for now** at the bottom.
 4. After Send: "已发送，谢谢！Sent, thank you!", then the next word.
-5. The end, or after Stop for now: "谢谢您！Thank you!", "You recorded 5 words." then Yes: "Everyone can hear them now." or No: "They won't be public." **再录几个 Record more** if words are left.
+5. The end, or after Stop for now: "谢谢您！Thank you!", "You recorded 5 words." then Yes: "Everyone can hear them now." or No: "They won't be public." If both happened (another phone on the link said No in between): "Everyone can hear 1 of them now. The other 1 won't be public." **再录几个 Record more** if words are left.
 
 **Other screens**
 - **Ended link:** "这个链接已经结束了。This link has ended. Please ask your family member for a new one."

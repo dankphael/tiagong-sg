@@ -1,14 +1,15 @@
-// The name a member chooses to show in public credits: their full name, a
-// nickname, or no name. Used everywhere a member's name is shown publicly
+// The name a member chooses to show in public credits: their first name
+// (the default for anyone who hasn't chosen), full name, a nickname, or no
+// name. Used everywhere a member's name is shown publicly
 // (activity feed, leaderboards, Founding Contributors, recording and
 // comment credits, member page). See the 20261221 migration.
 
-export const CREDIT_MODES = ["full", "alias", "none"];
+export const CREDIT_MODES = ["first", "full", "alias", "none"];
 export const ALIAS_MAX = 40;
 
 // Selects the two columns through to_jsonb(), so a query still works on a
 // database where the migration hasn't been applied yet (they read as NULL,
-// which means "full", today's behaviour). `t` is the users table alias.
+// which means "first", the default). `t` is the users table alias.
 // In a GROUP BY query pass { grouped: true }: the values are wrapped in
 // MAX() (one value per member anyway) so no grouping rule can reject them.
 export function creditColumns(t = "u", { grouped = false } = {}) {
@@ -20,7 +21,7 @@ export function creditMode(row) {
   const m = row?.credit_name_mode;
   if (m === "none") return "none";
   if (m === "alias" && (row.credit_alias || "").trim()) return "alias";
-  return "full";
+  return m === "full" ? "full" : "first";
 }
 
 export function publicName(row, fallback = "A community member") {
@@ -28,13 +29,14 @@ export function publicName(row, fallback = "A community member") {
   const mode = creditMode(row);
   if (mode === "none") return fallback;
   if (mode === "alias") return row.credit_alias.trim();
-  return `${row.first_name || ""} ${row.last_name || ""}`.trim() || fallback;
+  const last = mode === "full" ? row.last_name || "" : "";
+  return `${row.first_name || ""} ${last}`.trim() || fallback;
 }
 
-// A member page would show the real name, so only link a credit to it when
-// the member shows their full name.
+// Credits link to the member page for a first or full name. The page itself
+// follows the same choice; a nickname or no name isn't linked at all.
 export function linksToProfile(row) {
-  return creditMode(row) === "full";
+  return ["first", "full"].includes(creditMode(row));
 }
 
 // Tidy a nickname from the profile form; null if it's unusable.

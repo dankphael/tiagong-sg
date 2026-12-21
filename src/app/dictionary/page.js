@@ -325,6 +325,14 @@ export default function DictionaryPage() {
     }
   }
 
+  // The pop-up shows the current copy of its word. A shared link opens it
+  // before the community recordings have loaded; a copy kept from then had
+  // no vote or Remove controls, and didn't change after a removal.
+  const openWord = useMemo(
+    () => wordModal && (allPhrases.find(p => p.wordId === wordModal.wordId) || wordModal),
+    [wordModal, allPhrases]
+  );
+
   function openWordModal(word) {
     setWordModal(word);
     if (word.wordId) {
@@ -351,17 +359,17 @@ export default function DictionaryPage() {
         </div>
       </Signboard>
 
-      {wordModal && (
+      {openWord && (
         <WordDetailModal
-          word={wordModal}
-          fullWord={apiWords.find(w => w.id === wordModal.wordId) || null}
+          word={openWord}
+          fullWord={apiWords.find(w => w.id === openWord.wordId) || null}
           onClose={closeWordModal}
           onContribute={openContribution}
           onRemoveVariant={handleRemoveVariant}
-          commentCount={commentCounts[wordModal.wordId] || 0}
-          isSaved={!!bookmarks[wordModal.wordId]}
-          onToggleSave={() => toggleBookmark(wordModal.wordId, wordModal.dialect)}
-          reportStatus={myReports[wordModal.wordId] || null}
+          commentCount={commentCounts[openWord.wordId] || 0}
+          isSaved={!!bookmarks[openWord.wordId]}
+          onToggleSave={() => toggleBookmark(openWord.wordId, openWord.dialect)}
+          reportStatus={myReports[openWord.wordId] || null}
         />
       )}
 

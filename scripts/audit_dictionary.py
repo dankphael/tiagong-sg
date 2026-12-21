@@ -7,6 +7,9 @@ Read-only audit of public/dictionary.json. Changes nothing.
     python3 scripts/audit_dictionary.py --json out.json   # all findings, with ids
 
 Checks are named <area>.<what>. See ops/linguistics/audit-2026-12.md.
+The four ux.* checks come from the owner's UX spec, section 4.2 (22 Dec 2026).
+A ux.* finding is a reason to look, not proof of an error.
+
 Rules per dialect (standard systems):
   cantonese  Jyutping: tone 1-6 after every syllable; -p/-t/-k syllables take 1, 3 or 6
   teochew    Peng'im: tone 1-8; stop endings written -b/-g/-h and take 4 or 8
@@ -97,7 +100,134 @@ def tone_problem(dialect, syl):
     return None
 
 
-def audit(words):
+# --- UX spec 4.2 ---------------------------------------------------------
+# Characters used to write one dialect's own words. Hakka shares 唔, 佢, 睇, 冇
+# and 乜 with Cantonese, and Teochew shares 唔 and 乜 (Wiktionary), so those
+# aren't leaks there.
+CANTONESE_ONLY = set("唔咗喺嘅哋嗰冇佢睇嘢啲咁噉乜嚟攞畀")
+HOKKIEN_ONLY = set("袂阮恁𪜶囝佮")
+LEAKS = {
+    "hokkien": CANTONESE_ONLY,
+    "teochew": CANTONESE_ONLY - set("唔乜"),
+    "hainanese": CANTONESE_ONLY,
+    "hakka": CANTONESE_ONLY - set("唔佢睇冇乜"),
+    "cantonese": HOKKIEN_ONLY,
+}
+PINYIN_TONES = {"\u0304": "1", "\u0301": "2", "\u030c": "3", "\u0300": "4"}
+
+
+def pinyin_number(s):
+    """nǐ -> ni3; a neutral tone has no number."""
+    tone, out = "", ""
+    for c in unicodedata.normalize("NFD", s):
+        if c in PINYIN_TONES:
+            tone = PINYIN_TONES[c]
+        else:
+            out += c
+    return unicodedata.normalize("NFC", out).replace("ü", "v") + tone
+
+
+def load_mandarin():
+    """One common Mandarin reading per character. Characters missing from the
+    file are skipped, so new words may need it extended."""
+    f = ROOT / "scripts" / "data" / "mandarin-readings.json"
+    return {c: pinyin_number(p) for c, p in json.loads(f.read_text(encoding="utf-8")).items()}
+
+
+def load_lessons():
+    """[(dialect, category, spelling, characters, meaning)] from the lesson
+    phrases in staticData.js, which the dictionary page lists beside the
+    dictionary entries."""
+    text = (ROOT / "src" / "data" / "staticData.js").read_text(encoding="utf-8")
+    block = text[text.index("export const lessons"):text.index("export const singlishPhrases")]
+    out, d, cat = [], None, None
+    for line in block.splitlines():
+        if m := re.match(r"  (\w+): \{", line):
+            d = m.group(1)
+        elif m := re.match(r"\s+\"?(\w+)\"?: \[", line):
+            cat = m.group(1)
+        elif m := re.search(r'phrase: "([^"]*)", chinese: "([^"]*)", meaning: "([^"]*)"', line):
+            out.append((d, cat, *m.groups()))
+    return out
+
+
+def spelling_key(s):
+    """Same key for POJ and Tâi-lô spellings of one word (a-hiaⁿ = a-hiann)."""
+    s = unicodedata.normalize("NFC", (s or "").lower()).replace("ⁿ", "nn").replace("o͘", "oo")
+    s = re.sub(r"\bchh", "tsh", s)
+    return fold(re.sub(r"\bch", "ts", s))
+
+
+def spellings(w):
+    """Every place an entry's own spelling is shown."""
+    yield rom(w)
+    for p in w.get("pronunciations") or []:
+        yield p.get("romanization", p.get("romanized")) or ""
+    for d in w.get("definitions") or []:
+        for e in d.get("examples") or []:
+            yield e.get("text_source_lang") or ""
+
+
+def loose(syllable):
+    """Drops the tone and spelling habits, so ni2 hau2 matches nǐ hǎo."""
+    return re.sub(r"\d", "", syllable).replace("au", "ao").replace("yu", "v")
+
+
+def ux_checks(words, add, lessons, mandarin):
+    # Lesson phrases get the same per-entry checks, reported as ux.lessons.*
+    phrases = [{"id": f"lesson:{cat}", "dialect": d, "headword": {"traditional": chars, "romanized": p},
+                "definitions": [{"english": meaning}]} for d, cat, p, chars, meaning in lessons]
+    entry_checks(words, add, mandarin, "ux")
+    entry_checks(phrases, add, mandarin, "ux.lessons")
+    duplicate_checks(words, add, lessons)
+
+
+def entry_checks(words, add, mandarin, ux):
+    for w in words:
+        d, chars = w["dialect"], w["headword"].get("traditional") or ""
+        # (a) tone numbers and tone marks mixed
+        texts = [t for t in spellings(w) if t]
+        digits = [t for t in texts if re.search(r"[a-zêü]\d", t.lower())]
+        marks = [t for t in texts if has_marks(t.replace("ê", "e").replace("ü", "u").replace("Ê", "E"))]
+        if digits and marks:
+            add(f"{ux}.mixed_tones_in_entry.{d}", w, f"{digits[0]} / {marks[0]}")
+        elif d == "hokkien" and digits:
+            add(f"{ux}.numbers_in_a_marks_dialect.{d}", w, digits[0])
+        elif d != "hokkien" and marks:
+            add(f"{ux}.marks_in_a_numbers_dialect.{d}", w, marks[0])
+        # (b) characters that belong to another dialect
+        text = chars + "".join(e.get("text_source_lang") or "" for x in w.get("definitions") or []
+                               for e in x.get("examples") or [])
+        if leak := sorted(LEAKS[d] & set(text)):
+            add(f"{ux}.other_dialect_characters.{d}", w, " ".join(leak))
+        # (d) the spelling is simply the Mandarin pinyin
+        ys, zh = sylls(rom(w)), [mandarin.get(c) for c in chars]
+        if ys and len(ys) == len(zh) and all(zh):
+            if ys == zh:
+                add(f"{ux}.same_as_mandarin_pinyin.{d}", w, " ".join(zh))
+            elif len(ys) > 1 and not has_marks(rom(w)) and [loose(y) for y in ys] == [loose(z) for z in zh]:
+                add(f"{ux}.close_to_mandarin_pinyin.{d}", w, " ".join(zh))
+
+
+def duplicate_checks(words, add, lessons):
+    # (c) duplicate headwords: inside the dictionary, and against the lessons
+    by_key, by_chars = collections.defaultdict(list), collections.defaultdict(list)
+    for w in words:
+        by_key[(w["dialect"], spelling_key(rom(w)))].append(w)
+        if w["headword"].get("traditional"):
+            by_chars[(w["dialect"], w["headword"]["traditional"])].append(w)
+    for ws in by_chars.values():
+        if len(ws) > 1:
+            for x in ws:
+                add("ux.duplicate_headword", x, " / ".join(f"{rom(y)} ({english(y)})" for y in ws))
+    for d, cat, phrase, chars, meaning in lessons:
+        for w in by_key.get((d, spelling_key(phrase)), []):
+            a, b = fold_en(meaning), fold_en(english(w))
+            if chars in (w["headword"].get("traditional"), w["headword"].get("simplified")) or a == b:
+                add(f"ux.lesson_and_dictionary_duplicate.{d}", w, f"lesson {cat}: {phrase} {chars} {meaning}")
+
+
+def audit(words, lessons=None, mandarin=None):
     out = collections.defaultdict(list)
 
     def add(check, w, detail=""):
@@ -108,6 +238,12 @@ def audit(words):
     for w in words:
         if w["dialect"] == "hokkien":
             hok.setdefault(fold(rom(w)), w)
+
+    # One id must mean one entry: comments, saves and recordings hang off it.
+    ids = collections.Counter(w["id"] for w in words)
+    for w in words:
+        if ids[w["id"]] > 1:
+            add("structure.id_used_more_than_once", w, f"{ids[w['id']]} entries")
 
     for w in words:
         d, r = w["dialect"], rom(w)
@@ -179,6 +315,8 @@ def audit(words):
         if len(ws) > 1 and len({fold(rom(x)) for x in ws}) > 1:
             for x in ws:
                 add("duplicate.same_chars_different_spelling", x, " / ".join(rom(y) for y in ws))
+    ux_checks(words, add, load_lessons() if lessons is None else lessons,
+              load_mandarin() if mandarin is None else mandarin)
     return out
 
 

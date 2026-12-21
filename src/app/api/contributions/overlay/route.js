@@ -29,9 +29,9 @@ export async function GET() {
     const variants = {};
     const newWords = [];
     for (const row of result.rows) {
-      // Credit shows the member's current choice (full name, nickname or no
-      // name), not the name saved at the time; no member link unless it's
-      // their full name. Family and guest recordings keep their saved
+      // Credit shows the member's current choice (first name, full name,
+      // nickname or no name), not the name saved at the time; no member link
+      // for a nickname or no name. Family and guest recordings keep their saved
       // credit. The raw name fields don't leave the server.
       const credit = publicCredit(row, 'a contributor');
       row.contributor_name = credit.name;

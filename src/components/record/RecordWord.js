@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
+import SprintRecordings, { JumpToRecordings } from "@/components/sprint/SprintRecordings";
 import TextSizeButtons from "@/components/record/TextSizeButtons";
 import { useTextScale } from "@/lib/useTextScale";
 import { CONTACT_EMAIL } from "@/lib/contact";
@@ -26,7 +27,7 @@ function readGuest() { try { return JSON.parse(localStorage.getItem(GUEST_KEY) |
 function writeGuest(m) { try { localStorage.setItem(GUEST_KEY, JSON.stringify(m)); } catch {} }
 
 export default function RecordWord({ word, dialect }) {
-  const { currentUser, ready } = useApp();
+  const { currentUser, ready, refreshOverlay } = useApp();
   const [screen, setScreen] = useState(null); // null → chosen from sign-in state
   const [voicePublic, setVoicePublic] = useState(null);
   const [nickname, setNickname] = useState("");
@@ -52,6 +53,7 @@ export default function RecordWord({ word, dialect }) {
       if (!res.ok) { setError(d.error || "没有保存。Not saved. Please try again."); return; }
       countRecording();
       setSaved({ member: true });
+      refreshOverlay();
       setScreen("thanks");
     } catch {
       setError("没有保存。Not saved. Please try again.");
@@ -130,6 +132,7 @@ export default function RecordWord({ word, dialect }) {
           <div lang="zh-Hant" style={{ ...zh, fontSize: 48 * scale, fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{word.characters}</div>
           <div style={{ fontSize: 20 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 4 }}>{word.english}</div>
         </div>
+        {word.conceptId && <JumpToRecordings wordId={word.id} dialect={dialect.id} style={{ fontSize: 18 * scale, marginBottom: 14 }} />}
         <p style={t20}>
           <span style={{ ...zh, display: "block" }}>请用{dialect.chinese}说这个词，帮大家学方言。</span>
           Say this word in {dialect.chinese} {dialect.name} to help people learn the dialect.
@@ -270,6 +273,7 @@ export default function RecordWord({ word, dialect }) {
           </div>
         </div>
         {body}
+        {word.conceptId && ["hello", "word", "thanks"].includes(current) && <SprintRecordings wordId={word.id} dialect={dialect.id} />}
       </div>
     </div>
   );
