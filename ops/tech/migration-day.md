@@ -13,7 +13,7 @@ Apply in this order. Each group is one file in `ops/tech/migration-day/`: the PR
 | 1 | `group-1-elder-first.sql` | #75, #93 | 5, 7 | New tables `reports` and `blocks`; `users.guidelines_accepted_at`, `terms_version`, `terms_accepted_at`; `messages.removed_at` |
 | 2 | `group-2-account-safety.sql` | #37, #36, #54, #65 | 1, 2, 3, 4 | Row-level security on `push_subscriptions`; new table `referral_daily`; the reviewer foreign key becomes `ON DELETE SET NULL`; `users.birth_year`, `birth_month` |
 | 3 | `group-3-check-screen.sql` | #83 | 6 | New table `entry_reviews`; `users.voice_public`, `voice_consent_at` |
-| 4 | `group-4-credit-name.sql` | #117 (same file in #128) | 8 | `users.credit_name_mode` (default 'full') and `credit_alias`, with a check |
+| 4 | `group-4-credit-name.sql` | #117 (same file in #128) | 8 | `users.credit_name_mode` (default 'first': first name only) and `credit_alias`, with a check |
 | 5 | `group-5-family.sql` | #110, #115, #121 | 9, 10, 11 | New table `family_links`; `contributions.family_link_id`; **`contributions.user_id` may be empty** (guest recordings), with a check that an ownerless row is a guest's; `family_links.credit_place` |
 | 6 | `group-6-referral-recordings.sql` | #131 | 12 | `referral_daily.recordings`. Needs group 2 first. |
 
@@ -35,7 +35,7 @@ Each group has an undo file in `ops/tech/migration-day/undo/`. **Undo in reverse
 |---|---|
 | `undo-group-6-referral-recordings.sql` | The recording counts per link label |
 | `undo-group-5-family.sql` | Every family link and every guest recording, approved ones and their public copies too. Family clips stay, as the maker's own. |
-| `undo-group-4-credit-name.sql` | Members' credit choices and aliases (everyone goes back to full name) |
+| `undo-group-4-credit-name.sql` | Members' credit choices and aliases (everyone shows as their first name) |
 | `undo-group-3-check-screen.sql` | Every word-check answer and members' voice choices. Clips at `review_only` go back to `pending`. Undo group 5 first. |
 | `undo-group-2-account-safety.sql` | Referral counts, birth month and year. The reviewer foreign key goes back to the original (a reviewer can't then delete their account). |
 | `undo-group-1-elder-first.sql` | Every report and block, and the guidelines and terms acceptance times |
@@ -61,6 +61,8 @@ For each copy, in the merge-plan order and in date order:
   - a bad `credit_name_mode` is refused;
 - with a family link, a family clip, an approved guest clip with audio, a report and filled-in new columns in place, the six undo files run in reverse, each twice. The schema then **exactly matches the start** (every column, type, null rule, constraint and row-level security flag), and the member's own contribution survives;
 - all six groups apply again after the undo.
+
+**Rehearsed again on 22 Dec 2026** after #117 changed group 4 (first name is now the default public name, and `first` is an allowed value): all three copies passed again. Check 4 now also confirms the new default, so the old version of the file fails it.
 
 **Found and fixed while rehearsing:** the undo for group 5 failed on a second run (`ALTER TABLE` on a table it had just dropped). All undo files now use `ALTER TABLE IF EXISTS`.
 
