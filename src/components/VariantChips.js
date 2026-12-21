@@ -238,7 +238,7 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
 
   return (
     <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid #EBE1CF" }}>
-      <div style={{ fontSize: 13, fontWeight: 700, color: "#6E5B46", textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 6 }}>
+      <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: "#6E5B46", textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 6 }}>
         {heading || <>Community Contributions ({list.length})</>}
       </div>
 

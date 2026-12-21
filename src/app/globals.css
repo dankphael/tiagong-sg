@@ -1383,7 +1383,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 @media (hover: hover) and (pointer: fine) { .key-hint { display: inline; } }
 
 /* Recordings on a sprint word's page: thumb-sized controls. */
-.big-chips button { min-height: 44px !important; min-width: 44px !important; font-size: 16px !important; justify-content: center; }
+.big-chips button { min-height: 44px !important; min-width: 44px !important; font-size: 1rem !important; justify-content: center; }
 .big-chips .variant-row { flex-wrap: wrap; align-items: center !important; }
 .big-chips .variant-row > div:nth-child(2) { flex: 1 1 200px !important; }
-.big-chips .variant-row span { font-size: 16px !important; }
+.big-chips .variant-row span { font-size: 1rem !important; }
