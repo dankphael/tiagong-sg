@@ -1,0 +1,51 @@
+// The consent note (elder-first plan, 2026-12-21): how recordings are used,
+// which name shows, and how to delete.
+// - short: one line beside every Record button.
+// - full: on /signin, and once before a member's first recording.
+//
+// English: the CMO's text (PR #97, ops/marketing/elder-first-copy.md §2),
+// changed only where it promised something the app doesn't do yet:
+//   - recordings go public straight away today (a checker can remove
+//     them); "a checker listens first" comes with the review queue;
+//   - the name shown is the profile name or a nickname; "nothing at all"
+//     comes with the alias option (plan item 5);
+//   - delete is "tap Delete on it" (#93), not "from your profile";
+//   - "We never" keeps only what /privacy says: no selling, no adverts.
+//     Vercel and Supabase host the data, so "never share it with other
+//     companies" is not used.
+// Update each line when its feature goes live.
+//
+// 中文: the CLO's (2026-12-21), matching the English above. Ask the CLO
+// for the matching 中文 whenever an English line changes.
+export const CONSENT_COPY = {
+  short: {
+    en: "Your recording helps teach the dialect. It shows with your profile name or a nickname, and you can delete it any time.",
+    zh: "您的录音会用来教大家说方言。录音会显示您资料里的名字或化名，您随时可以删除。",
+  },
+  full: {
+    title: { en: "Before you record", zh: "录音之前，请先看一看" },
+    items: [
+      {
+        label: { en: "What we do with it:", zh: "录音做什么用：" },
+        text: { en: "we keep your voice recording so people can hear how the word is really said. It's public: anyone using tiagongSG can hear it. A checker can remove it if something is wrong.", zh: "我们会保存您的录音，让大家听到这个词真正怎么说。录音是公开的：所有用 tiagongSG 的人都可以听到。如果有问题，检查的人可以把它删掉。" },
+      },
+      {
+        label: { en: "Your name:", zh: "您的名字：" },
+        text: { en: "we show the name on your profile. You can change it to a nickname any time.", zh: "我们会显示您资料里的名字。您随时可以改成化名。" },
+      },
+      {
+        label: { en: "Deleting:", zh: "删除：" },
+        text: { en: "you can delete any of your recordings yourself, any time: tap Delete on it. Or email [project email] and we'll do it for you.", zh: "您随时可以自己删除任何一个录音：在录音上按「删除」就可以。也可以写电邮到 [project email]，我们帮您删除。" },
+      },
+      {
+        label: { en: "We never", zh: "我们绝不" },
+        text: { en: "sell your voice or use it for adverts.", zh: "出售您的声音，也不会拿来做广告。" },
+      },
+      {
+        label: { en: "Under 18?", zh: "未满 18 岁？" },
+        text: { en: "Ask a parent first.", zh: "请先问父母。" },
+      },
+    ],
+    button: { en: "I understand, start recording", zh: "我明白了，开始录音" },
+  },
+};

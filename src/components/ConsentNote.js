@@ -1,0 +1,54 @@
+import Link from "next/link";
+import { CONSENT_COPY } from "@/lib/consentCopy";
+
+// The consent note (lib/consentCopy.js).
+// - kind "short": one line beside a Record button, with a "How we use it" link.
+// - kind "full": the "Before you record" list. With onAccept, it ends in the
+//   "I understand, start recording" button (shown once before a first recording).
+const link = { color: "#7A5718", fontWeight: 600, textDecoration: "underline", display: "inline-flex", alignItems: "center", minHeight: 44 };
+const box = { background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: 10, padding: "10px 14px", fontSize: 14, lineHeight: 1.55, color: "#5E4F3E", textAlign: "left" };
+const zhStyle = { fontFamily: "var(--font-chinese)" };
+
+export default function ConsentNote({ kind = "short", onAccept, style }) {
+  if (kind === "short") {
+    const c = CONSENT_COPY.short;
+    return (
+      <div className="consent-note" style={{ ...box, ...style }}>
+        {c.zh && <p lang="zh-Hans" style={{ margin: "0 0 4px", ...zhStyle, fontSize: 15 }}>{c.zh}</p>}
+        <p style={{ margin: 0 }}>{c.en}</p>
+        <Link href="/privacy" target="_blank" style={link}>How we use it</Link>
+      </div>
+    );
+  }
+
+  const c = CONSENT_COPY.full;
+  return (
+    <div className="consent-note" style={{ ...box, fontSize: 15, padding: "14px 16px", ...style }}>
+      <p style={{ margin: "0 0 8px", fontWeight: 700, color: "#1B1511", fontSize: 16 }}>
+        {c.title.zh && <span lang="zh-Hans" style={{ ...zhStyle, marginRight: 8 }}>{c.title.zh}</span>}
+        {c.title.en}
+      </p>
+      <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 6 }}>
+        {c.items.map((it, i) => (
+          <li key={i}>
+            {it.label.zh && it.text.zh && (
+              <span lang="zh-Hans" style={{ display: "block", ...zhStyle }}><strong>{it.label.zh}</strong>{it.text.zh}</span>
+            )}
+            <strong>{it.label.en}</strong>{" "}{it.text.en}
+          </li>
+        ))}
+      </ul>
+      <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+        <Link href="/terms" target="_blank" style={link}>Terms of use</Link>
+        <Link href="/privacy" target="_blank" style={link}>Privacy</Link>
+      </div>
+      {onAccept && (
+        <button type="button" onClick={onAccept}
+          style={{ width: "100%", minHeight: 52, marginTop: 6, borderRadius: 10, border: "none", background: "#A3271F", color: "white", fontSize: 16, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
+          {c.button.zh && <span lang="zh-Hans" style={{ ...zhStyle, marginRight: 8 }}>{c.button.zh}</span>}
+          {c.button.en}
+        </button>
+      )}
+    </div>
+  );
+}

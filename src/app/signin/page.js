@@ -4,6 +4,7 @@ import { Suspense, useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { GoogleLogin } from "@react-oauth/google";
 import Image from "next/image";
+import ConsentNote from "@/components/ConsentNote";
 import { Mars, Venus, BookOpen, PenLine, Handshake } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
@@ -188,6 +189,8 @@ function SignInContent() {
             Sign-in is temporarily unavailable — please check back soon.
           </div>
         )}
+
+        <ConsentNote kind="full" style={{ marginTop: 20 }} />
 
         {authError && (
           <div style={{ marginTop: 16, padding: 12, background: "#F8E9E4", border: "1px solid #A3271F", borderRadius: 10, color: "#A3271F", fontSize: 14 }}>
