@@ -5,4 +5,4 @@
 cd "$(dirname "$0")"
 [ -d node_modules ] || npm install --no-audit --no-fund
 mkdir -p .data
-exec npx pglite-server --db=.data/pgdata --host=127.0.0.1 --port=54329 --max-connections=10
+exec npx pglite-server --db=.data/pgdata --host=127.0.0.1 --port="${E2E_DB_PORT:-54329}" --max-connections=10

@@ -3,4 +3,4 @@
 cd "$(dirname "$0")"
 . ./env.sh
 cd ../..
-exec npx next dev -p 3124
+exec npx next dev -p "${E2E_PORT:-3124}"

@@ -44,6 +44,9 @@ navigator.mediaDevices.getUserMedia = async () => {
 
 ## Good to know
 
+- **Two people or sessions on one machine:** set `E2E_DB_PORT` and `E2E_PORT` (for
+  example 54330 and 3125) for every command, so you don't share a database.
+
 - `schema-fixes.sql` holds places where `db/schema.sql` differs from what the
   app expects (now one: `users.last_daily_date` must be a DATE).
 - Restart `app.sh` at least once while clips are waiting: work done on server
