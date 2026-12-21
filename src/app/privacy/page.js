@@ -52,7 +52,8 @@ export default function PrivacyPage() {
       <p style={p}>
         The dictionary, lessons and games work without signing in. Your progress is kept on your own phone or computer,
         not sent to us. We count how many visitors arrive from each of our own links, as daily totals; we don&apos;t
-        record who they are.
+        record who they are. For each link we also count how many recordings were made after
+        opening it, again only as a daily total.
       </p>
 
       <h2 style={h2}>What we keep when you make an account</h2>
