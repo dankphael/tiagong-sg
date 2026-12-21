@@ -1,4 +1,5 @@
 import { query } from '@/lib/db';
+import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
 import { requireActiveAuth } from '@/lib/auth';
 import { assertUnderLimit } from '@/lib/rateLimit';
 
@@ -27,7 +28,7 @@ export async function GET(req) {
     if (!wordId) return Response.json({ error: 'wordId is required' }, { status: 400 });
 
     const result = await query(
-      `SELECT wc.id, wc.body, wc.created_at, wc.user_id, u.first_name, u.last_name
+      `SELECT wc.id, wc.body, wc.created_at, wc.user_id, u.first_name, u.last_name, ${creditColumns('u')}
        FROM word_comments wc
        JOIN users u ON u.id = wc.user_id
        WHERE wc.word_id = $1 AND NOT wc.deleted
@@ -40,7 +41,8 @@ export async function GET(req) {
       body: r.body,
       createdAt: r.created_at,
       authorId: r.user_id,
-      authorName: `${r.first_name || ''} ${r.last_name || ''}`.trim() || 'A community member',
+      authorName: publicName(r),
+      authorLinkable: linksToProfile(r),
     }));
 
     return Response.json(comments, { status: 200, headers: { 'Cache-Control': 'public, max-age=30' } });
@@ -71,7 +73,7 @@ export async function POST(req) {
     });
     if (rateLimited) return Response.json({ error: 'You are posting too quickly — please wait a moment' }, { status: 429 });
 
-    const userResult = await query(`SELECT first_name, last_name FROM users WHERE id = $1`, [decoded.userId]);
+    const userResult = await query(`SELECT u.first_name, u.last_name, ${creditColumns('u')} FROM users u WHERE u.id = $1`, [decoded.userId]);
     const user = userResult.rows[0];
 
     const inserted = await query(
@@ -86,7 +88,8 @@ export async function POST(req) {
       body: row.body,
       createdAt: row.created_at,
       authorId: decoded.userId,
-      authorName: `${user.first_name || ''} ${user.last_name || ''}`.trim() || 'A community member',
+      authorName: publicName(user),
+      authorLinkable: linksToProfile(user),
     }, { status: 201 });
   } catch (error) {
     console.error('Error posting comment:', error);

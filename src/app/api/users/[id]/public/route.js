@@ -1,4 +1,5 @@
 import { query } from '@/lib/db';
+import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
 
 // GET — public member profile. Deliberately excludes contact/private fields
 // (email, age, occupation) that the network directory cards already keep
@@ -12,9 +13,10 @@ export async function GET(req, { params }) {
     }
 
     const result = await query(
-      `SELECT id, first_name, last_name, gender, role, dialect_group, verified,
-              custodian_dialects, heritage_story, bio, xp, streak, created_at, deactivated
-       FROM users WHERE id = $1`,
+      `SELECT u.id, u.first_name, u.last_name, u.gender, u.role, u.dialect_group, u.verified,
+              u.custodian_dialects, u.heritage_story, u.bio, u.xp, u.streak, u.created_at, u.deactivated,
+              ${creditColumns('u')}
+       FROM users u WHERE u.id = $1`,
       [userId]
     );
     if (result.rows.length === 0 || result.rows[0].deactivated) {
@@ -40,8 +42,10 @@ export async function GET(req, { params }) {
 
     return Response.json({
       id: u.id,
-      firstName: u.first_name,
-      lastName: u.last_name,
+      // The public page follows the member's credit-name choice: a
+      // nickname, or "A community member" if they chose no name.
+      firstName: linksToProfile(u) ? u.first_name : publicName(u),
+      lastName: linksToProfile(u) ? u.last_name : '',
       gender: u.gender,
       role: u.role || 'mentee',
       languageInterest: u.dialect_group,
