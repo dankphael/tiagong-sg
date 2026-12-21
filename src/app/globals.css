@@ -1003,6 +1003,17 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   .art-panel-img { min-height: 200px; }
 }
 
+/* ── Clan associations ── */
+.assoc-facts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; font-size: 0.9375rem; line-height: 1.5; color: var(--color-text-secondary); }
+.assoc-facts > div { display: flex; gap: 8px; align-items: flex-start; }
+.assoc-facts svg { flex: none; margin-top: 3px; }
+.assoc-contacts { display: flex; flex-direction: column; gap: 8px; }
+.assoc-contact { display: flex; align-items: center; gap: 4px 10px; min-height: 48px; box-sizing: border-box; padding: 8px 14px; border: 1.5px solid var(--color-border-medium); border-radius: 12px; background: var(--color-surface); color: var(--color-text); font-size: 1rem; text-decoration: none; }
+.assoc-contact:hover { border-color: var(--color-primary); }
+.assoc-contact svg { flex: none; color: var(--color-primary); }
+.assoc-contact-label { font-weight: 700; }
+.assoc-contact-detail { margin-left: auto; text-align: right; color: var(--color-text-secondary); font-size: 0.9375rem; overflow-wrap: anywhere; min-width: 0; }
+
 /* Visually hidden, still read by screen readers */
 /* Plain links inside running text (no class or inline style of their own)
    were browser-default blue. :where() keeps this easy to override. */
