@@ -1,6 +1,7 @@
 import { query } from '@/lib/db';
 import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
 import { requireActiveAuth } from '@/lib/auth';
+import { canonicalWordId, sameWordIds } from '@/lib/mergedWords';
 import { assertUnderLimit } from '@/lib/rateLimit';
 import { requireGuidelines, guidelinesResponse } from '@/lib/safety';
 
@@ -18,10 +19,13 @@ export async function GET(req) {
       if (ids.length === 0) return Response.json({}, { status: 200 });
       const result = await query(
         `SELECT word_id, COUNT(*) AS n FROM word_comments WHERE word_id = ANY($1) AND NOT deleted GROUP BY word_id`,
-        [ids]
+        [ids.flatMap(sameWordIds)]
       );
       const map = {};
-      for (const row of result.rows) map[row.word_id] = Number(row.n);
+      for (const row of result.rows) {
+        const id = canonicalWordId(row.word_id);
+        map[id] = (map[id] || 0) + Number(row.n);
+      }
       return Response.json(map, { status: 200, headers: { 'Cache-Control': 'public, max-age=60' } });
     }
 
@@ -32,9 +36,9 @@ export async function GET(req) {
       `SELECT wc.id, wc.body, wc.created_at, wc.user_id, u.first_name, u.last_name, ${creditColumns('u')}
        FROM word_comments wc
        JOIN users u ON u.id = wc.user_id
-       WHERE wc.word_id = $1 AND NOT wc.deleted AND NOT COALESCE(u.deactivated, false)
+       WHERE wc.word_id = ANY($1) AND NOT wc.deleted AND NOT COALESCE(u.deactivated, false)
        ORDER BY wc.created_at ASC`,
-      [wordId]
+      [sameWordIds(wordId)]
     );
 
     const comments = result.rows.map(r => ({
