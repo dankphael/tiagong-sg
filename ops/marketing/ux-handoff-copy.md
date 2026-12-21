@@ -233,6 +233,7 @@ From the CLO, 22 Dec 2026. Sections 2 and 3 only.
 | Have a parent or grandparent who speaks dialect? | 您家里有会说方言的长辈吗？ |
 | Make a link and send it on WhatsApp. They tap it and record, one big word at a time. They don't need an account. | 做一个链接，用 WhatsApp 发给他们。他们按一下链接就可以录音。屏幕上一次只有一个词，字很大。他们不用登入。 |
 | Make a family link | 做一个家人录音链接 |
+| You'll sign in first. They won't need to. | 您要先登入，他们不用。 |
 | For speakers aged 18 and over. They choose who can hear their recordings. | 录音的人必须年满 18 岁。谁可以听到录音，由他们自己决定。 |
 | Share title: Record a few words in your dialect | 用您的方言录几个词 |
 | Share description: Someone in your family made this link for you. No account needed. | 这是您的家人为您做的链接。不用登入。 |
@@ -263,3 +264,9 @@ From the CLO, 22 Dec 2026. Sections 2 and 3 only.
 | Consent, full, after 您的名字： | 我们会显示您的名字，不显示姓氏。您可以在个人资料里改成全名、化名，或者不显示名字，随时都可以改。 |
 
 The signed-in line in sections 2 and 7 follows the same rule, so it also goes live with #142.
+
+**Hint under "First name" at sign-up (in #151)**
+
+| English | 中文 |
+|---|---|
+| This is the name others see. Leave out your family name if you'd rather not show it. | 别人会看到这个名字。如果不想让人看到您的姓氏，这里就不要写。 |
