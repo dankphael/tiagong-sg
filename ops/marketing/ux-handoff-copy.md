@@ -61,7 +61,7 @@ English only, like the rest of the hero.
 
 Under the buttons **[中文]**:
 > **No account:** a checker listens before anyone else hears it.
-> **Signed in:** your recording is public straight away, with your name or nickname. You can delete it any time.
+> **Signed in:** your recording is public straight away. You choose the name shown: your name, a nickname, or none. You can delete it any time.
 > You must be 18 or older to record without an account.
 
 **Mic test: only if the clip never leaves the phone [中文]**
@@ -131,8 +131,8 @@ The button must open one word. "Thank you" exists in all five dialects:
 | Teochew | `/record/teochew/thank-you` |
 | Hokkien | `/record/hokkien/thank-you` |
 | Cantonese | `/record/da33c4ff-4a57-4ff2-907d-01ad6fd1a72b` |
-| Hakka | `/record/3f520bd5-de3d-4628-a1c2-3e1b21e23000` **or** `/record/e6e76839-6d07-4160-8469-83bbb28f90e9`: CLO to choose |
-| Hainanese | `/record/536f5cc3-3e08-4393-802f-471eaa752d6b` **or** `/record/4b86c5ba-1233-43cd-9a1c-97514d991ff0`: CLO to choose |
+| Hakka | `/record/3f520bd5-de3d-4628-a1c2-3e1b21e23000` (spelling corrected to do1 qia4 in #143) |
+| Hainanese | `/record/536f5cc3-3e08-4393-802f-471eaa752d6b` (still an unchecked draft) |
 
 Picture alt text: *A grandparent and grandchild recording a word together on a phone.* (Check it against the final picture.)
 
@@ -198,4 +198,41 @@ Filters: **Needs a voice** · **Checked**. The spec's "Verified / Real audio" mi
 
 ## 7. 中文 (CLO)
 
-*Waiting for the CLO: sections 2 and 3 only.*
+From the CLO, 22 Dec 2026. Sections 2 and 3 only.
+
+### Section 2: signed-out /contribute
+
+| English | 中文 |
+|---|---|
+| Your voice keeps a dialect alive. | 您的声音，能让方言传下去。 |
+| Record one word on your phone. You don't need an account. | 用手机录一个词就行，不用登入。 |
+| 1. Pick a word you know. You'll see it in Chinese characters and English. | 选一个您会说的词。屏幕上会有中文字和英文。 |
+| 2. Tap the big button and say it. Say it the way you do at home. Tap again to stop. | 按一下大按钮，用您家里平时的说法说。说完再按一下，就停了。 |
+| 3. Listen, then send. Not happy with it? Record it again. | 听一听，再发送。不满意？可以再录。 |
+| Pick a word | 选一个词 |
+| Sign in | 登入 |
+| No account: a checker listens before anyone else hears it. | 不登入：别人听到之前，检查的人会先听。 |
+| Signed in: your recording is public straight away. You choose the name shown: your name, a nickname, or none. You can delete it any time. | 登入后：录音一发送，大家就能听到。显示什么名字由您决定：真名、化名，或者不显示名字。您随时可以删除录音。 |
+| You must be 18 or older to record without an account. | 不登入录音的人，必须年满 18 岁。 |
+
+**Mic test**
+
+| English | 中文 |
+|---|---|
+| Try your microphone | 试一试麦克风 |
+| Record up to 5 seconds and hear yourself. This test stays on your phone. We don't save it or send it anywhere. | 最多录 5 秒，听听自己的声音。这个测试只留在您的手机里，我们不会保存，也不会发送出去。 |
+| Try it / Stop / Listen / Try again | 试一试 / 停 / 听一听 / 再试一次 |
+| That's all there is to it. Ready to record a real word? | 就是这么简单。现在录一个真正的词，好吗？ |
+| Your phone didn't let us use the microphone. Allow it in your browser's settings, then try again. | 手机没有让我们使用麦克风。请在浏览器的设置里允许使用麦克风，再试一次。 |
+| We couldn't hear anything. Hold the phone closer and try again. | 我们听不到声音。请把手机拿近一点，再试一次。 |
+
+### Section 3: family link card
+
+| English | 中文 |
+|---|---|
+| Have a parent or grandparent who speaks dialect? | 您家里有会说方言的长辈吗？ |
+| Make a link and send it on WhatsApp. They tap it and record, one big word at a time. They don't need an account. | 做一个链接，用 WhatsApp 发给他们。他们按一下链接就可以录音。屏幕上一次只有一个词，字很大。他们不用登入。 |
+| Make a family link | 做一个家人录音链接 |
+| For speakers aged 18 and over. They choose who can hear their recordings. | 录音的人必须年满 18 岁。谁可以听到录音，由他们自己决定。 |
+| Share title: Record a few words in your dialect | 用您的方言录几个词 |
+| Share description: Someone in your family made this link for you. No account needed. | 这是您的家人为您做的链接。不用登入。 |
