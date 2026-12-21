@@ -47,10 +47,11 @@ export async function PATCH(req, { params }) {
       return Response.json({ error: 'Not authorized to review this dialect' }, { status: 403 });
     }
 
-    // A recording made through a Family Recording Link (ops/tech/family-link.md):
-    // approve → public with the family credit if the speaker said learners
-    // can hear it, otherwise 'review_only' (that dialect's custodians only);
-    // reject → deleted with its audio.
+    // A held recording from a Family Recording Link (ops/tech/family-link.md):
+    // the speaker said No to learners hearing it, so approve → 'review_only'
+    // (that dialect's custodians only); reject → deleted with its audio.
+    // The answer kept on the clip decides: a later Yes on the same link
+    // never makes an earlier No clip public.
     // A guest's "Record 1 word" clip works the same way, with the speaker's
     // answer kept on the clip and no owner to pay XP to.
     const isGuest = contribution.payload?.source === 'guest';
@@ -63,7 +64,7 @@ export async function PATCH(req, { params }) {
           return { id: contribution.id, status: 'deleted' };
         }
         const isPublic = checkingOnly !== true &&
-          (isGuest ? contribution.payload?.voicePublic === true : link?.voice_public === true);
+          (isGuest ? contribution.payload?.voicePublic === true : contribution.payload?.voicePublic !== false && link?.voice_public === true);
         if (dropNickname === true && contribution.payload?.nickname) {
           await client.query(`UPDATE contributions SET payload = payload - 'nickname' WHERE id = $1`, [contribution.id]);
         }

@@ -29,10 +29,10 @@ function auth(json) {
   return h;
 }
 const STATUS = {
-  pending: "Waiting for a check",
+  pending: "Not public, waiting for a check",
   accepted: "Public",
   published: "Public",
-  review_only: "For checking only",
+  review_only: "Not public, for checking only",
 };
 const btn = { minHeight: 44, padding: "0 14px", borderRadius: 10, fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "center" };
 const dark = { ...btn, background: "#1B1511", color: "#F4EDE1", border: "none" };
@@ -152,7 +152,7 @@ export default function FamilyLinksCard() {
           <div style={{ fontSize: 14, color: "#5E4F3E", lineHeight: 1.5 }}>
             {quest.done
               ? "Thank you for bringing your family's voices to tiagongSG."
-              : "A voice counts once one of their recordings is approved. Make a separate link for each person."}
+              : "A voice counts once another member upvotes one of their public recordings. Make a separate link for each person."}
           </div>
         </div>
       )}
@@ -169,7 +169,7 @@ export default function FamilyLinksCard() {
             <a href={ready.url} rel="noreferrer" style={{ ...light, textDecoration: "none" }}>Open on this phone</a>
           </div>
           <p style={{ fontSize: 14, color: "#5E4F3E", margin: "10px 0 0", lineHeight: 1.5 }}>
-            It works for 14 days or 40 recordings. Nothing is public until a checker approves it.
+            It works for 14 days or 40 recordings. If the speaker says yes, their recordings are public as soon as they send them. If they say no, only you and our checkers can hear them.
             The credit will say &quot;{ready.credit}&quot;. The speaker can add their own nickname.
           </p>
         </div>

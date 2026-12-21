@@ -11,8 +11,8 @@ import { countRecording } from "@/lib/referralClient";
 // Family Recording Link: the older speaker's screens, no sign-in
 // (ops/tech/family-link.md). Hello and consent (18+), "Can learners hear
 // your voice?", then one word per screen with a big recorder, then thank
-// you. Every clip is held for review; nothing is public until a checker
-// approves it. Consent is asked each time the link is opened.
+// you. Yes: each clip is public as soon as it's sent. No: only the family
+// member and our checkers ever hear it. Consent is asked each time the link is opened.
 
 const CREAM = "#FFF8EE";
 const INK = "#1B1511";
@@ -54,6 +54,7 @@ export default function FamilyRecordPage() {
   const [sending, setSending] = useState(false);
   const [note, setNote] = useState(null); // "got" | error text
   const [nickname, setNickname] = useState("");
+  const [voicePublic, setVoicePublic] = useState(null); // the speaker's answer
   const [scale, setScale] = useTextScale();
 
   const [attempt, setAttempt] = useState(0);
@@ -110,8 +111,8 @@ export default function FamilyRecordPage() {
         </p>
         <ul style={{ ...t20, paddingLeft: 24, display: "flex", flexDirection: "column", gap: 10 }}>
           <li>
-            <span style={{ ...zh, display: "block" }}>您的家人和检查的人会先听。检查的人通过后，而且您同意，学习的人才能听到。</span>
-            Your family member and our checkers hear it first. Learners hear it only after a checker approves it, and only if you say yes.
+            <span style={{ ...zh, display: "block" }}>谁可以听到您的录音，由您决定。下一页会问您。如果您说“可以”，录音一发送，大家就能听到。如果您说“不可以”，只有您的家人和检查的人能听到。</span>
+            You decide who can hear your recordings. We ask on the next screen. If you say Yes, anyone can hear them as soon as you send them. If you say No, only your family member and our checkers can.
           </li>
           <li>
             <span style={{ ...zh, display: "block" }}>{`不会显示您的名字，只写「${data.credit}」。您也可以在下面加一个名字。`}</span>
@@ -122,7 +123,7 @@ export default function FamilyRecordPage() {
             Your family member can delete these recordings for you, any time.
           </li>
         </ul>
-        <NicknameField value={nickname} onChange={setNickname} scale={scale} />
+        <NicknameField value={nickname} onChange={setNickname} scale={scale} instant />
         <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 8 }}>
           <button type="button" onClick={() => setScreen("voice")} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>
             <span><span style={zh}>我已满18岁，同意</span><br />I&apos;m 18 or older and I agree</span>
@@ -146,15 +147,17 @@ export default function FamilyRecordPage() {
   }
 
   if (screen === "voice") {
-    async function answer(voicePublic) {
+    async function answer(yes) {
       setSending(true); setNote(null);
       try {
         const res = await fetch(`/api/r/${encodeURIComponent(token)}/consent`, {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ adult: true, voicePublic }),
+          body: JSON.stringify({ adult: true, voicePublic: yes }),
         });
         if (res.status === 410) { setData({ state: "ended" }); return; }
+        if (res.status === 503) { setData({ state: "full" }); return; }
         if (!res.ok) throw new Error();
+        setVoicePublic(yes);
         setScreen(words.length ? "word" : "thanks");
       } catch {
         setNote("没有保存。Not saved. Please try again.");
@@ -164,11 +167,11 @@ export default function FamilyRecordPage() {
     }
     return (
       <Shell scale={scale} setScale={setScale}>
-        <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>可以让其他学习的人听到您的声音吗？</h1>
-        <p style={t20}>Can learners hear your voice?</p>
+        <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>可以让大家听到您的声音吗？</h1>
+        <p style={t20}>Can everyone hear your voice?</p>
         <p style={{ ...t20, color: "#5E4F3E" }}>
-          <span style={{ ...zh, display: "block" }}>如果不可以，您的录音只给检查的人听。</span>
-          If not, only the people checking words hear your recordings.
+          <span style={{ ...zh, display: "block" }}>按“可以”，录音一发送，大家就能听到。按“不可以”，只有您的家人和检查的人能听到。</span>
+          If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only the family member who sent you this link and the people checking words can hear it.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <button type="button" disabled={sending} onClick={() => answer(true)} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>可以 Yes</button>
@@ -187,13 +190,17 @@ export default function FamilyRecordPage() {
       try {
         const res = await fetch(`/api/r/${encodeURIComponent(token)}/clips`, {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ wordId: w.id, nickname: nickname.trim() || null, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
+          body: JSON.stringify({ wordId: w.id, voicePublic: voicePublic === true, nickname: nickname.trim() || null, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
         });
         if (res.status === 410) { setData({ state: "ended" }); return; }
         if (res.status === 503) { setData({ state: "full" }); return; }
         if (res.status === 429) { setNote("请等一下再按发送。Please wait a moment, then tap Send again."); return; }
         if (!res.ok && res.status !== 409) throw new Error();
-        if (res.ok) { setRecorded(n => n + 1); countRecording(); }
+        if (res.ok) {
+          setRecorded(n => n + 1); countRecording();
+          const d = await res.json().catch(() => ({}));
+          if (!d.public) setVoicePublic(false); // kept for checkers: say so at the end
+        }
         setNote("got");
         setTimeout(() => {
           setNote(null);
@@ -250,8 +257,10 @@ export default function FamilyRecordPage() {
       <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>谢谢您！</span> Thank you!</h1>
       {recorded > 0 ? (
         <p style={t20}>
-          <span style={{ ...zh, display: "block" }}>您录了 {recorded} 个词。别人听到之前，检查的人会先听。</span>
-          You recorded {recorded} {recorded === 1 ? "word" : "words"}. A checker listens before anyone else hears them.
+          <span style={{ ...zh, display: "block" }}>您录了 {recorded} 个词。{voicePublic ? "大家现在就可以听到。" : "这些录音不会公开。"}</span>
+          You recorded {recorded} {recorded === 1 ? "word" : "words"}. {voicePublic
+            ? `Everyone can hear ${recorded === 1 ? "it" : "them"} now.`
+            : `${recorded === 1 ? "It" : "They"} won't be public.`}
         </p>
       ) : (
         <p style={t20}>

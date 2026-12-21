@@ -1,7 +1,8 @@
 // Fails if a link maker's name or member id shows publicly on a family
-// recording with the neutral credit, or anything but the saved credit shows.
+// recording with the neutral credit, if anything but the saved credit shows,
+// or if a recording from a speaker who said No is public anywhere.
 // Walks the real API of a site on this machine: make link → consent →
-// record → approve → read every public feed signed out.
+// record (public at once on Yes) → read every public feed signed out.
 //
 //   . scripts/local-e2e/env.sh && node scripts/check-family-credit.mjs
 //
@@ -38,19 +39,18 @@ const audioData = Buffer.from('test tone'.repeat(40)).toString('base64');
 const mode = m => db.query('UPDATE users SET credit_name_mode = $2, credit_alias = $3, age = 30 WHERE id = $1', [maker.id, m, m === 'alias' ? 'Kopi Kaki' : null]);
 
 const made = { links: [], clips: [] };
-async function approvedClip(options, nickname) {
+async function clip(options, nickname, { yes = true, phoneSays = yes } = {}) {
   const link = await call('POST', '/api/family-links', { as: maker, body: { dialect: 'teochew', ...options } });
   made.links.push(link.id);
   const page = await call('GET', `/api/r/${link.token}`);
   ok(!JSON.stringify(page).includes(fullName) || options.creditMaker, 'speaker page does not name the maker');
-  await call('POST', `/api/r/${link.token}/consent`, { body: { adult: true, voicePublic: true } });
-  await call('POST', `/api/r/${link.token}/clips`, { body: { wordId: page.words[0].id, nickname, audioData, audioMimeType: 'audio/webm', durationMs: 1500 } });
-  const { rows } = await db.query('SELECT id FROM contributions WHERE family_link_id = $1', [link.id]);
+  await call('POST', `/api/r/${link.token}/consent`, { body: { adult: true, voicePublic: yes } });
+  await call('POST', `/api/r/${link.token}/clips`, { body: { wordId: page.words[0].id, nickname, voicePublic: phoneSays, audioData, audioMimeType: 'audio/webm', durationMs: 1500 } });
+  const { rows } = await db.query('SELECT id, word_id, status, payload FROM contributions WHERE family_link_id = $1', [link.id]);
   made.clips.push(rows[0].id);
-  await call('PATCH', `/api/contributions/${rows[0].id}/review`, { as: checker, body: { action: 'accept' } });
   const v = (await db.query('SELECT id, word_id FROM word_variants WHERE contribution_id = $1', [rows[0].id])).rows[0];
   await call('DELETE', `/api/family-links/${link.id}`, { as: maker });
-  return v;
+  return { ...v, contribution: rows[0] };
 }
 async function seen(v) {
   const overlay = await call('GET', `/api/contributions/overlay?t=${Date.now()}`);
@@ -65,23 +65,39 @@ async function expectCredit(what, v, credit) {
   ok(item.name === credit && item.userId === null, `${what}: activity shows "${item.name}", member id ${item.userId}`);
   if (!credit.includes(fullName)) ok(!JSON.stringify([chip, item]).includes(maker.last_name), `${what}: maker's name is nowhere in either`);
 }
+const audioStatus = async c => (await fetch(`${SITE}/api/audio/${c.contribution.payload.audioClipId}`)).status;
+// A clip that must never be public, before and after a checker approves it.
+async function expectPrivate(what, c) {
+  const { word_id: word, payload } = c.contribution;
+  for (const when of ['sent', 'approved by a checker']) {
+    if (when !== 'sent') await call('PATCH', `/api/contributions/${c.contribution.id}/review`, { as: checker, body: { action: 'accept' } });
+    const overlay = await call('GET', `/api/contributions/overlay?t=${Date.now()}`);
+    const activity = await call('GET', `/api/community/activity?t=${Date.now()}`);
+    const shown = (overlay.variants[word] || []).some(x => x.payload?.audioClipId === payload.audioClipId) || activity.some(x => x.wordId === word && x.kind === 'pronunciation');
+    ok(!shown && [401, 403].includes(await audioStatus(c)), `${what}, ${when}: not in any feed, audio refused`);
+  }
+}
 const isFounder = f => f.some(x => x.userId === maker.id || x.name === fullName);
 
 try {
   await mode('full');
   const already = isFounder((await call('GET', '/api/community/founders')).founders);
-  const neutral = await approvedClip({});
+  const neutral = await clip({});
+  ok(neutral.contribution.status === 'published' && await audioStatus(neutral) === 200, 'speaker said Yes: public at once, audio plays');
   await expectCredit('neutral credit', neutral, 'A tiagongSG family');
   if (!already) ok(!isFounder((await seen(neutral)).founders), 'neutral credit: maker is not a Founding Contributor');
-  await expectCredit('place credit', await approvedClip({ place: 'Bedok AAC' }), 'Recorded at Bedok AAC');
-  await expectCredit('nickname', await approvedClip({}, 'Ah Huat'), 'Ah Huat (A tiagongSG family)');
-  const named = await approvedClip({ creditMaker: true });
+  await expectCredit('place credit', await clip({ place: 'Bedok AAC' }), 'Recorded at Bedok AAC');
+  await expectCredit('nickname', await clip({}, 'Ah Huat'), 'Ah Huat (A tiagongSG family)');
+  const named = await clip({ creditMaker: true });
   await expectCredit("maker's family credit", named, `${fullName}'s family`);
   ok(isFounder((await seen(named)).founders), "maker's family credit: counts for Founding Contributors");
   await mode('alias');
-  await expectCredit('maker uses a nickname', await approvedClip({ creditMaker: true }), "Kopi Kaki's family");
+  await expectCredit('maker uses a nickname', await clip({ creditMaker: true }), "Kopi Kaki's family");
   await mode('none');
-  await expectCredit('maker shows no name', await approvedClip({ creditMaker: true }), 'A tiagongSG family');
+  await expectCredit('maker shows no name', await clip({ creditMaker: true }), 'A tiagongSG family');
+  await mode('full');
+  await expectPrivate('speaker said No', await clip({ creditMaker: true }, 'Ah Huat', { yes: false }));
+  await expectPrivate('this phone said No, another said Yes', await clip({}, null, { phoneSays: false }));
 } finally {
   await db.query('DELETE FROM word_variants WHERE contribution_id = ANY($1::int[])', [made.clips]);
   await db.query('DELETE FROM contributions WHERE id = ANY($1::int[])', [made.clips]);
