@@ -15,3 +15,5 @@ SELECT COALESCE(((SELECT COUNT(*) FROM information_schema.columns WHERE table_sc
 
 -- Group 5: family link and guest recording (#110, #115, #121)
 SELECT COALESCE((to_regclass('public.family_links') IS NOT NULL AND COALESCE((SELECT relrowsecurity FROM pg_class WHERE oid=to_regclass('public.family_links')), false) AND (SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='public' AND ((table_name='contributions' AND column_name='family_link_id') OR (table_name='family_links' AND column_name='credit_place'))) = 2 AND (SELECT is_nullable FROM information_schema.columns WHERE table_schema='public' AND table_name='contributions' AND column_name='user_id') = 'YES' AND EXISTS (SELECT 1 FROM pg_constraint WHERE conname='contributions_owner_or_guest')), false) AS ok;
+-- Group 6: recordings per link label
+SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='referral_daily' AND column_name='recordings') AS ok;
