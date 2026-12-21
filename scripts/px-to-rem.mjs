@@ -11,6 +11,9 @@
 //   - globals.css: `font-size: 14px`, px inside font-size clamp()/calc(), and
 //     the --text-* / --display-* size tokens
 //   - JS inline styles: `fontSize: 14` (a bare number) -> fontSize: "0.875rem"
+// It also raises any text under 14px (0.875rem) to 14px, the smallest size
+// older readers manage. Count bubbles that must stay tiny say so with
+// /* small ok */ on the same line of globals.css.
 // It leaves alone expressions such as `fontSize: 20 * scale` (screens with
 // their own scale) and every non-font size (padding, widths, icons).
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
@@ -20,6 +23,9 @@ const ROOT = new URL("..", import.meta.url).pathname;
 const check = process.argv.includes("--check");
 const rem = px => `${+(px / 16).toFixed(4)}rem`;
 let changed = [];
+
+const MIN = 0.875;
+const atLeastMin = value => value.replace(/^(0?\.\d+)rem$/, (m, n) => (parseFloat(n) < MIN ? `${MIN}rem` : m));
 
 function cssPxToRem(value) {
   // Already in rem (converted before, or a deliberate cap like
@@ -31,6 +37,8 @@ function cssPxToRem(value) {
 function convertCss(src) {
   let out = src.replace(/(font-size\s*:\s*)([^;}]+)/g, (m, pre, val) => pre + cssPxToRem(val));
   out = out.replace(/(--(?:text|display)-[\w-]+\s*:\s*)([^;]+)/g, (m, pre, val) => pre + cssPxToRem(val));
+  out = out.split("\n").map(line => line.includes("/* small ok */") ? line
+    : line.replace(/((?:font-size|--text-[\w-]+)\s*:\s*)([^;}]+)/g, (m, pre, val) => pre + atLeastMin(val.trim()))).join("\n");
   // font shorthand isn't used for sizes in this codebase; leave it.
   return out;
 }
@@ -40,6 +48,7 @@ function convertJs(src) {
   let out = src.replace(/(\bfontSize\s*:\s*)(\d+(?:\.\d+)?)(?=\s*(?:[,}\n]|$))/g, (m, pre, n) => `${pre}"${rem(parseFloat(n))}"`);
   // fontSize: "clamp(28px, 5vw, 40px)" -> px inside the string
   out = out.replace(/(\bfontSize\s*:\s*)(["'`])([^"'`]*?\d+(?:\.\d+)?px[^"'`]*)\2/g, (m, pre, q, val) => `${pre}${q}${cssPxToRem(val)}${q}`);
+  out = out.replace(/(\bfontSize\s*:\s*)(["'`])(0?\.\d+rem)\2/g, (m, pre, q, val) => `${pre}${q}${atLeastMin(val)}${q}`);
   return out;
 }
 
