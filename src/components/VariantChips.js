@@ -54,7 +54,7 @@ function Credit({ v }) {
   );
 }
 
-export default function VariantChips({ variants, canModerate, onRemove, voteMap }) {
+export default function VariantChips({ variants, canModerate, onRemove, voteMap, heading }) {
   const { currentUser, showToast } = useApp();
   const [voteState, setVoteState] = useState({}); // { [variantId]: {up, down, score, myVote} }
   const [showHidden, setShowHidden] = useState(false);
@@ -141,7 +141,7 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap 
     const vs = voteState[v.id] || { up: v.up || 0, down: v.down || 0, score: v.score || 0, myVote: 0 };
     const isPronunciation = v.variant_type === "pronunciation";
     return (
-      <div key={v.id} style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "4px 0" }}>
+      <div key={v.id} className="variant-row" style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "4px 0" }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 2, flexShrink: 0, paddingTop: isPronunciation ? 0 : 1 }}>
           <button onClick={() => castVote(v.id, 1)} aria-label="Upvote this contribution"
             style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 2, color: vs.myVote === 1 ? "#2F6B5A" : "#8A7866" }}>
@@ -192,7 +192,7 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap 
   return (
     <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid #EBE1CF" }}>
       <div style={{ fontSize: 13, fontWeight: 700, color: "#6E5B46", textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 6 }}>
-        Community Contributions ({list.length})
+        {heading || <>Community Contributions ({list.length})</>}
       </div>
 
       <div style={{ display: "flex", flexDirection: "column" }}>

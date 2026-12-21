@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
+import SprintRecordings from "@/components/sprint/SprintRecordings";
 import TextSizeButtons from "@/components/record/TextSizeButtons";
 import { useTextScale } from "@/lib/useTextScale";
 import { CONTACT_EMAIL } from "@/lib/contact";
@@ -26,7 +27,7 @@ function readGuest() { try { return JSON.parse(localStorage.getItem(GUEST_KEY) |
 function writeGuest(m) { try { localStorage.setItem(GUEST_KEY, JSON.stringify(m)); } catch {} }
 
 export default function RecordWord({ word, dialect }) {
-  const { currentUser, ready } = useApp();
+  const { currentUser, ready, refreshOverlay } = useApp();
   const [screen, setScreen] = useState(null); // null → chosen from sign-in state
   const [voicePublic, setVoicePublic] = useState(null);
   const [nickname, setNickname] = useState("");
@@ -52,6 +53,7 @@ export default function RecordWord({ word, dialect }) {
       if (!res.ok) { setError(d.error || "没有保存。Not saved. Please try again."); return; }
       countRecording();
       setSaved({ member: true });
+      refreshOverlay();
       setScreen("thanks");
     } catch {
       setError("没有保存。Not saved. Please try again.");
@@ -270,6 +272,7 @@ export default function RecordWord({ word, dialect }) {
           </div>
         </div>
         {body}
+        {word.conceptId && ["hello", "word", "thanks"].includes(current) && <SprintRecordings wordId={word.id} dialect={dialect.id} />}
       </main>
     </div>
   );
