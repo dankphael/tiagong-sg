@@ -49,7 +49,7 @@ function variantValue(v) {
 function Credit({ v }) {
   if (!v.contributor_id) return <>{v.contributor_name}</>;
   return (
-    <Link href={`/member/${v.contributor_id}`} onClick={e => e.stopPropagation()} style={{ color: "inherit", fontWeight: 600 }}>
+    <Link prefetch={false} href={`/member/${v.contributor_id}`} onClick={e => e.stopPropagation()} style={{ color: "inherit", fontWeight: 600 }}>
       {v.contributor_name}
     </Link>
   );

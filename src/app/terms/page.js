@@ -23,7 +23,7 @@ const a = { color: "#A3271F", fontWeight: 600 };
 
 export default function TermsPage() {
   return (
-    <main style={{ maxWidth: 720, margin: "0 auto", padding: "40px 20px 56px" }}>
+    <div style={{ maxWidth: 720, margin: "0 auto", padding: "40px 20px 56px" }}>
       <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", color: "#1B1511", margin: "0 0 6px" }}>Terms of use</h1>
       <p style={{ ...p, color: "#5E4F3E" }}>Last updated: {TERMS_UPDATED}</p>
       <p style={p}>
@@ -126,6 +126,6 @@ export default function TermsPage() {
 
       <h2 style={h2}>11. Contact</h2>
       <p style={p}>Questions, reports or requests: <strong>{CONTACT_EMAIL}</strong>.</p>
-    </main>
+    </div>
   );
 }

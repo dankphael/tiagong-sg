@@ -81,7 +81,7 @@ export default function HappeningPage() {
                   <Icon size={15} style={{ marginTop: 3, flexShrink: 0, color: '#6E5B46' }} aria-hidden />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     {item.userId
-                      ? <Link href={`/member/${item.userId}`} style={{ fontWeight: 600, color: 'var(--color-text)', textDecoration: 'none' }}>{item.name}</Link>
+                      ? <Link prefetch={false} href={`/member/${item.userId}`} style={{ fontWeight: 600, color: 'var(--color-text)', textDecoration: 'none' }}>{item.name}</Link>
                       : <span style={{ fontWeight: 600, color: 'var(--color-text)' }}>{item.name}</span>}
                     <span style={{ color: 'var(--color-text-muted)' }}> {item.label}</span>
                     <div style={{ fontSize: "0.8125rem", color: 'var(--color-text-faint)', marginTop: 1 }}>{relativeTime(item.at)}</div>
@@ -107,7 +107,7 @@ export default function HappeningPage() {
               {builders.map(b => (
                 <li key={b.userId}>
                   <span className="builders-rank">{b.rank}</span>
-                  {b.linkable === false ? <span>{b.name}</span> : <Link href={`/member/${b.userId}`}>{b.name}</Link>}
+                  {b.linkable === false ? <span>{b.name}</span> : <Link prefetch={false} href={`/member/${b.userId}`}>{b.name}</Link>}
                   <span className="builders-score">{b.score} pts</span>
                 </li>
               ))}
@@ -124,7 +124,7 @@ export default function HappeningPage() {
             <ul className="needs-voice-list">
               {needsVoice.map(w => (
                 <li key={w.id}>
-                  <Link href={`/dictionary?word=${encodeURIComponent(w.id)}`}>
+                  <Link prefetch={false} href={`/dictionary?word=${encodeURIComponent(w.id)}`}>
                     <DialectSeal dialect={DIALECT_BY_ID[w.dialect] || w.dialect} size={20} />
                     <span className="romanized">{w.headword.romanized}</span>
                     <span className="meaning">{w.definitions?.[0]?.english || ''}</span>

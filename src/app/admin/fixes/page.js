@@ -38,15 +38,15 @@ export default function NeedsAFixPage() {
   if (!ready) return null;
   if (!isAdmin) {
     return (
-      <main style={{ maxWidth: 560, margin: "0 auto", padding: "80px 24px", textAlign: "center" }}>
+      <div style={{ maxWidth: 560, margin: "0 auto", padding: "80px 24px", textAlign: "center" }}>
         <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "#1B1511" }}>Admin access required</h1>
-      </main>
+      </div>
     );
   }
 
   const cell = { padding: "10px 8px", borderBottom: "1px solid #EBE1CF", fontSize: "0.875rem", verticalAlign: "top", textAlign: "left" };
   return (
-    <main style={{ maxWidth: 960, margin: "0 auto", padding: "40px 20px" }}>
+    <div style={{ maxWidth: 960, margin: "0 auto", padding: "40px 20px" }}>
       <Link href="/admin" style={{ color: "#A3271F", fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: 44 }}>← Admin</Link>
       <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", color: "#1B1511", margin: "4px 0 8px" }}>Needs a fix</h1>
       <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", lineHeight: 1.55, margin: "0 0 16px" }}>
@@ -95,6 +95,6 @@ export default function NeedsAFixPage() {
           </table>
         </div>
       )}
-    </main>
+    </div>
   );
 }

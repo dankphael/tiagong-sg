@@ -12,7 +12,7 @@ import { useInboxCount } from "@/lib/useConnections";
 // each with an icon AND a word. The ☰ menu keeps the rest.
 export default function MobileTabBar() {
   const pathname = usePathname();
-  const { currentUser, selectedDialect } = useApp();
+  const { currentUser } = useApp();
   const inboxCount = useInboxCount(currentUser?.id, pathname);
   const screen = pathname === "/" ? "home" : pathname.split("/")[1];
 
@@ -31,7 +31,7 @@ export default function MobileTabBar() {
 
   const meHref = currentUser ? "/profile" : `/signin?next=${encodeURIComponent(pathname)}`;
   const tabs = [
-    { href: selectedDialect ? `/learn/${selectedDialect}` : "/learn", label: "Learn", Icon: BookOpen, active: screen === "learn" },
+    { href: "/learn", label: "Learn", Icon: BookOpen, active: screen === "learn" },
     { href: "/dictionary", label: "Dictionary", Icon: Search, active: screen === "dictionary" },
     { href: "/contribute", label: "Contribute", Icon: Mic, active: screen === "contribute" },
     { href: "/community", label: "Community", Icon: Users, active: screen === "community" || screen === "messages" || screen === "member",
