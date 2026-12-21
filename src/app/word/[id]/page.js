@@ -49,7 +49,7 @@ export default async function WordPage({ params }) {
 
   const label = { fontSize: "0.8125rem", fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "#6E5B46", marginBottom: 8 };
   return (
-    <main style={{ maxWidth: 640, margin: "0 auto", padding: "32px 20px 48px" }}>
+    <div style={{ maxWidth: 640, margin: "0 auto", padding: "32px 20px 48px" }}>
       <nav style={{ fontSize: "0.9375rem", marginBottom: 8 }}>
         <Link href="/dictionary" style={{ color: "#A3271F", fontWeight: 600, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>← Dictionary</Link>
       </nav>
@@ -110,6 +110,6 @@ export default async function WordPage({ params }) {
       <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", marginTop: 20, textAlign: "center" }}>
         <Link href={`/learn/${w.dialectId}`} style={{ color: "#A3271F", fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: 44 }}>Learn more {w.dialectName}</Link> with games and flashcards. Free, no ads.
       </p>
-    </main>
+    </div>
   );
 }

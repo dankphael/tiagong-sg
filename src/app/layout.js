@@ -74,7 +74,7 @@ export const metadata = {
   title: "Learn Hokkien, Teochew & Cantonese | tiagongSG",
   description: "Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with your family: games, a dictionary of 1,000 words, and your own recordings. Free, no ads.",
   icons: {
-    icon: { url: "/logo/08-app-icon-large.png", type: "image/png" },
+    icon: { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
     apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
   // Home-screen app on iPhone: full-screen, with its own name under the icon.
@@ -99,13 +99,16 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning /* the text-size script sets its font size before React starts */
       className={`${fraunces.variable} ${sourceSans.variable} ${romanisation.variable} ${wenKaiDisplay.variable}`}
     >
       <body className="app-shell">
         <Script id="text-size" strategy="beforeInteractive">{TEXT_SCALE_BOOT}</Script>
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <AppProvider>
           <Nav />
-          {children}
+          {/* The only <main> on the site: pages use a plain wrapper. */}
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
           <MobileTabBar />
           <XpToastHost />

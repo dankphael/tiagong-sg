@@ -18,7 +18,7 @@ const li = { fontSize: "1.0625rem", lineHeight: 1.65, marginBottom: 8 };
 
 export default function DeleteAccountPage() {
   return (
-    <main style={{ maxWidth: 640, margin: "0 auto", padding: "48px 20px 72px" }}>
+    <div style={{ maxWidth: 640, margin: "0 auto", padding: "48px 20px 72px" }}>
       <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", margin: "0 0 16px" }}>Delete your tiagongSG account</h1>
 
       <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", margin: "28px 0 10px" }}>On the website or in the app</h2>
@@ -47,6 +47,6 @@ export default function DeleteAccountPage() {
         people&apos;s words as a language custodian, those decisions stay, without your name. See our{" "}
         <Link href="/privacy">privacy policy</Link>.
       </p>
-    </main>
+    </div>
   );
 }

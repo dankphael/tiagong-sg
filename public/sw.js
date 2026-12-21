@@ -11,7 +11,7 @@
  * API calls and React Server Component requests always go to the network.
  * Bump VERSION when this file's caching rules change.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `pages-${VERSION}`;
 const STATIC = `static-${VERSION}`;
 const OFFLINE_URL = "/offline";

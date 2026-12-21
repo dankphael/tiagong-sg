@@ -14,7 +14,7 @@ const DIALECT_BY_ID = Object.fromEntries(dialects.map(d => [d.id, d]));
 // A member who shows a nickname or no name isn't linked to their page.
 function MaybeLink({ entry, children, ...props }) {
   if (entry.linkable === false) return <div {...props}>{children}</div>;
-  return <Link href={`/member/${entry.userId}`} {...props}>{children}</Link>;
+  return <Link prefetch={false} href={`/member/${entry.userId}`} {...props}>{children}</Link>;
 }
 
 function LeaderboardRow({ entry, highlight }) {

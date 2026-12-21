@@ -34,7 +34,7 @@ const KEPT = [
 
 export default function PrivacyPage() {
   return (
-    <main style={{ maxWidth: 720, margin: "0 auto", padding: "48px 20px 72px", color: "var(--color-text, #2B2118)" }}>
+    <div style={{ maxWidth: 720, margin: "0 auto", padding: "48px 20px 72px", color: "var(--color-text, #2B2118)" }}>
       <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2.125rem", margin: "0 0 8px" }}>Privacy policy</h1>
       <p style={{ ...p, color: "var(--color-text-muted)" }}>Last updated {LAST_UPDATED}</p>
 
@@ -144,6 +144,6 @@ export default function PrivacyPage() {
         Questions, or a request about your data: {CONTACT_EMAIL}. This address is also our data protection contact under
         Singapore&apos;s Personal Data Protection Act. We reply within 3 working days, and act on safety concerns the same day.
       </p>
-    </main>
+    </div>
   );
 }

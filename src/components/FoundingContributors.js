@@ -50,7 +50,7 @@ export default function FoundingContributors({ data, compact = false }) {
             <li key={i} className={f ? "founders-place is-taken" : "founders-place"}>
               <span className="founders-dot" aria-hidden>{f ? i + 1 : ""}</span>
               {f ? (
-                f.userId ? <Link href={`/member/${f.userId}`}>{f.name}</Link> : <span>{f.name}</span>
+                f.userId ? <Link prefetch={false} href={`/member/${f.userId}`}>{f.name}</Link> : <span>{f.name}</span>
               ) : (
                 <span className="sr-only">Open place</span>
               )}

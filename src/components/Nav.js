@@ -31,10 +31,7 @@ export function Nav() {
   const [queueCount, setQueueCount] = useState(0);
   const accountRef = useRef(null);
   const pathname = usePathname();
-  const { currentUser, handleLogout, streak, dailyCompleted, streakKeptToday, selectedDialect } = useApp();
-  // Once a learner has a dialect in progress, "Learn" jumps straight back
-  // into it instead of the dialect-chooser grid.
-  const learnHref = selectedDialect ? `/learn/${selectedDialect}` : "/learn";
+  const { currentUser, handleLogout, streak, dailyCompleted, streakKeptToday } = useApp();
   const isAdmin = currentUser?.accountType === 'admin';
   const isCustodian = currentUser?.custodianDialects?.length > 0 || isAdmin;
   const activeScreen = pathname === "/" ? "home" : pathname.replace(/^\//, "").split("/")[0];
@@ -78,8 +75,8 @@ export function Nav() {
 
   return (
     <nav aria-label="Main" style={{ background: "var(--color-dark)", padding: "0 clamp(16px, 3vw, 32px)", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, position: "sticky", top: 0, zIndex: 100, borderBottom: "3px solid var(--color-primary)" }}>
-      <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", flexShrink: 0 }}>
-        <Image src="/logo/06-seal-only-dark-bg.png" alt="" width={40} height={40} preload style={{ width: 40, height: 40 }} />
+      <Link href="/" style={{ minHeight: 44, display: "flex", alignItems: "center", gap: 10, textDecoration: "none", flexShrink: 0 }}>
+        <Image src="/icons/ui/brand-seal.svg" alt="" width={40} height={40} preload style={{ width: 40, height: 40 }} />
         <div style={{ lineHeight: 1.1 }}>
           <div style={{ fontFamily: "var(--font-serif)", fontSize: "min(1.25rem, 22px)", fontWeight: 600, color: "var(--color-cream)" }}>tiagongSG</div>
           <div className="nav-brand-cn" lang="zh">听讲方言</div>
@@ -87,7 +84,7 @@ export function Nav() {
       </Link>
 
       <div id="nav-links" className={`nav-links${open ? " open" : ""}`}>
-        {link(learnHref, "Learn", "learn")}
+        {link("/learn", "Learn", "learn")}
         {PRIMARY.map(([href, label, screen]) => link(href, label, screen))}
         <div className="nav-mobile-only" style={{ width: "100%" }}>
           <TextSizeControl className="text-size--menu" showTitle />

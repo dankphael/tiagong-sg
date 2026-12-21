@@ -18,7 +18,7 @@ export function XpToastHost() {
         return (
           <div
             key={t.id}
-            className="fade-up"
+            className="toast-in"
             role={t.type === "error" || t.type === "success" ? "status" : undefined}
             style={{
               background: "var(--color-dark)", color: "var(--color-cream)",

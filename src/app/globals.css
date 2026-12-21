@@ -90,8 +90,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--color-bg);
-  background-image: url("/images/paper-texture.webp");
-  background-size: 512px 512px;
+  background-image: url("/textures/paper-grain.svg");
+  background-size: 256px 256px;
   color: var(--color-text);
 }
 
@@ -120,6 +120,14 @@ html {
   width: 100%;
   min-width: 0;
 }
+#main-content:focus { outline: none; }
+/* First thing a keyboard reaches; off screen until then. */
+.app-shell > .skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 400; width: auto;
+  padding: 12px 18px; border-radius: 8px; background: var(--color-surface);
+  color: var(--color-primary); font-weight: 700; transform: translateY(-200%);
+}
+.app-shell > .skip-link:focus { transform: none; }
 
 :focus-visible {
   outline: 2px solid var(--color-primary);
@@ -407,17 +415,19 @@ html {
 }
 .site-footer { background: var(--color-dark); padding: 56px 24px 28px; border-top: 3px solid var(--color-primary); margin-top: 80px; }
 .footer-heading { font-size: 0.8125rem; font-weight: 700; color: var(--color-gold-light); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px; }
-.footer-link { display: block; color: var(--color-on-dark-muted); font-size: 0.9375rem; margin-bottom: 10px; text-decoration: none; transition: color 0.15s; }
+.footer-link { display: flex; align-items: center; min-height: 44px; color: var(--color-on-dark-muted); font-size: 1rem; text-decoration: none; transition: color 0.15s; }
 .footer-link:hover { color: var(--color-cream); }
 .footer-blurb { color: var(--color-on-dark-muted); font-size: 0.9375rem; line-height: 1.65; max-width: 340px; }
 .footer-base { max-width: 1120px; margin: 0 auto; padding-top: 22px; border-top: 1px solid rgba(244,237,225,0.1); text-align: center; color: var(--color-on-dark-muted); font-size: 0.875rem; }
 
 /* ── Responsive: Hero ── */
-@keyframes fade-up {
+/* Pages don't fade in: content is readable at once. (.fade-up on page
+   wrappers no longer does anything.) Toasts still slide in. */
+@keyframes toast-in {
   from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.fade-up { animation: fade-up 0.6s ease both; }
+.toast-in { animation: toast-in 0.25s ease both; }
 
 
 /* ── Responsive: Lesson ── */
@@ -445,9 +455,9 @@ html {
 .nav-link {
   color: var(--color-on-dark-muted); font-family: var(--font-sans); font-size: 0.9375rem;
   letter-spacing: 0.2px; cursor: pointer; font-weight: 500;
-  padding: 7px 14px; border-radius: 20px;
+  min-height: 44px; padding: 7px 14px; border-radius: 20px;
   border: 1px solid transparent; background: transparent;
-  text-decoration: none; display: inline-block;
+  text-decoration: none; display: inline-flex; align-items: center;
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 .nav-link:hover { color: var(--color-cream); background: rgba(244,237,225,0.07); }
@@ -976,7 +986,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 /* ── Community hub ───────────────────────────────────────── */
 .community-page { max-width: 1100px; margin: 0 auto; padding: 32px 20px 56px; }
 .community-tabs { display: flex; width: fit-content; max-width: 100%; margin: 0 auto 32px; overflow-x: auto; }
-.community-tabs > a {
+.community-tabs > a { min-height: 44px; display: inline-flex; align-items: center;
   padding: 9px 20px; border-radius: inherit; font-size: 0.875rem; font-weight: 600;
   color: var(--color-text-muted); text-decoration: none; white-space: nowrap;
 }
@@ -1249,7 +1259,6 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
   textarea, select { font-size: 1rem !important; }
 
-  .footer-link { padding: 10px 0; margin-bottom: 0; }
   .card-action-primary, .card-more-btn, .filter-chip,
   .pill-toggle > button, .community-tabs > a { min-height: 44px; }
   .card-action-primary, .card-more-btn, .filter-chip, .community-tabs > a { display: inline-flex; align-items: center; }

@@ -26,7 +26,7 @@ export default function SprintList({ dialect, title, categories }) {
   }, [dialect.id]);
 
   return (
-    <main style={{ maxWidth: 720, margin: "0 auto", padding: "32px 20px 56px" }}>
+    <div style={{ maxWidth: 720, margin: "0 auto", padding: "32px 20px 56px" }}>
       <Link href="/sprint" style={{ color: "#A3271F", fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: 44 }}>← All dialects</Link>
       <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", color: "#1B1511", margin: "4px 0 6px" }}>{title}</h1>
       <p style={{ fontSize: "1rem", color: "#5E4F3E", margin: "0 0 16px", lineHeight: 1.55 }}>
@@ -50,7 +50,7 @@ export default function SprintList({ dialect, title, categories }) {
                     const s = STATE[w.state];
                     return (
                       <li key={w.id}>
-                        <Link href={`/record/${dialect.id}/${w.conceptId}`}
+                        <Link prefetch={false} href={`/record/${dialect.id}/${w.conceptId}`}
                           style={{ display: "block", minHeight: 44, padding: "12px 12px", borderRadius: 12, background: "white", border: "1px solid #EBE1CF", textDecoration: "none", color: "#1B1511" }}>
                           <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.625rem", fontWeight: 700, lineHeight: 1.2 }}>{w.characters}</div>
                           <div style={{ fontSize: "0.9375rem", color: "#2F6B5A", fontWeight: 600, marginTop: 4 }}>{w.english}</div>
@@ -69,6 +69,6 @@ export default function SprintList({ dialect, title, categories }) {
           })}
         </>
       )}
-    </main>
+    </div>
   );
 }
