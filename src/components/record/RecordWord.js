@@ -5,6 +5,9 @@ import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
+import TextSizeButtons from "@/components/record/TextSizeButtons";
+import { useTextScale } from "@/lib/useTextScale";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { countRecording } from "@/lib/referralClient";
 
 // One word to record, for /record/<word id> (elder-first plan item 3).
@@ -12,12 +15,9 @@ import { countRecording } from "@/lib/referralClient";
 // - Guest: hello and 18+ consent → "Can learners hear your voice?" →
 //   record → thank you, with a one-time delete code and a Delete button
 //   (POST /api/record/[id]; held for review, never public until approved).
-// 中文 lines are CTO drafts for the CLO to check.
 
 const CREAM = "#FFF8EE";
 const INK = "#1B1511";
-const SCALES = [1, 1.2, 1.45];
-const SCALE_KEY = "tg_text_scale";
 const GUEST_KEY = "tg_guest_recordings"; // { [contributionId]: deleteToken }
 const zh = { fontFamily: "var(--font-chinese)" };
 const outline = { ...bigButton, background: "white", color: INK, border: "2px solid #CDBFA8" };
@@ -34,12 +34,9 @@ export default function RecordWord({ word, dialect }) {
   const [error, setError] = useState(null);
   const [saved, setSaved] = useState(null); // { id, deleteToken } for guests; { member: true } otherwise
   const [deleted, setDeleted] = useState(false);
-  const [scale, setScaleState] = useState(() => {
-    try { const v = Number(localStorage.getItem(SCALE_KEY)); return SCALES.includes(v) ? v : 1; } catch { return 1; }
-  });
-  const setScale = v => { setScaleState(v); try { localStorage.setItem(SCALE_KEY, String(v)); } catch {} };
+  const [scale, setScale] = useTextScale();
+  const [copied, setCopied] = useState(null); // true | false (couldn't copy)
   const t20 = { fontSize: 20 * scale, color: INK, lineHeight: 1.5, margin: "0 0 12px" };
-  const sizeBtn = { minWidth: 56, minHeight: 48, borderRadius: 12, border: "2px solid #CDBFA8", background: "white", color: INK, fontSize: 20, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" };
 
   const current = screen || (currentUser ? "word" : "hello");
 
@@ -86,6 +83,25 @@ export default function RecordWord({ word, dialect }) {
     }
   }
 
+  async function copyCode() {
+    const code = `${saved.id}-${saved.deleteToken}`;
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+    } catch {
+      // Some in-app browsers block the clipboard API: select and copy.
+      const box = document.createElement("textarea");
+      box.value = code; box.readOnly = true;
+      box.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+      document.body.appendChild(box);
+      box.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch {}
+      box.remove();
+      setCopied(ok);
+    }
+  }
+
   async function deleteGuest() {
     setSending(true); setError(null);
     try {
@@ -110,13 +126,17 @@ export default function RecordWord({ word, dialect }) {
     body = (
       <>
         <h1 style={{ ...t20, fontSize: 28 * scale, fontWeight: 700 }}><span style={zh}>请您说一遍</span> Say this word for us</h1>
+        <div style={{ textAlign: "center", background: "white", border: "2px solid #EBE1CF", borderRadius: 16, padding: "12px 14px", marginBottom: 14 }}>
+          <div lang="zh-Hant" style={{ ...zh, fontSize: 48 * scale, fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{word.characters}</div>
+          <div style={{ fontSize: 20 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 4 }}>{word.english}</div>
+        </div>
         <p style={t20}>
           <span style={{ ...zh, display: "block" }}>请用{dialect.chinese}说这个词，帮大家学方言。</span>
           Say this word in {dialect.chinese} {dialect.name} to help people learn the dialect.
         </p>
         <ul style={{ ...t20, paddingLeft: 24, display: "flex", flexDirection: "column", gap: 10 }}>
           <li>
-            <span style={{ ...zh, display: "block" }}>审核员会先听。审核员通过后，而且您同意，学习的人才能听到。</span>
+            <span style={{ ...zh, display: "block" }}>检查的人会先听。检查的人通过后，而且您同意，学习的人才能听到。</span>
             A checker listens first. Learners hear it only after a checker approves it, and only if you say yes.
           </li>
           <li>
@@ -136,8 +156,8 @@ export default function RecordWord({ word, dialect }) {
           <button type="button" onClick={() => setScreen("child")} style={{ ...outline, fontSize: 22 * scale }}>
             <span><span style={zh}>我未满18岁</span><br />I&apos;m under 18</span>
           </button>
-          <Link href={`/signin?next=${encodeURIComponent(`/record/${word.id}`)}`} style={{ ...outline, minHeight: 56, fontSize: 18, textDecoration: "none" }}>
-            登录 Sign in instead
+          <Link href={`/signin?next=${encodeURIComponent(word.conceptId ? `/record/${dialect.id}/${word.conceptId}` : `/record/${word.id}`)}`} style={{ ...outline, minHeight: 56, fontSize: 18, textDecoration: "none" }}>
+            登入 Sign in instead
           </Link>
         </div>
       </>
@@ -199,14 +219,19 @@ export default function RecordWord({ word, dialect }) {
         ) : (
           <>
             <p style={t20}>
-              <span style={{ ...zh, display: "block" }}>别人听到之前，审核员会先听。</span>
+              <span style={{ ...zh, display: "block" }}>别人听到之前，检查的人会先听。</span>
               A checker listens before anyone else hears it.
             </p>
             <div style={{ background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: 12, padding: 14, marginBottom: 14 }}>
               <p style={{ ...t20, margin: "0 0 6px" }}><span style={zh}>删除码</span> Your delete code:</p>
               <p style={{ fontSize: 20, fontWeight: 700, fontFamily: "monospace", wordBreak: "break-all", margin: "0 0 8px", color: INK }}>{saved.id}-{saved.deleteToken}</p>
-              <p style={{ fontSize: 16, color: "#5E4F3E", margin: 0, lineHeight: 1.5 }}>
-                Keep it if you might want this recording removed later: email it to us and we&apos;ll delete it. It&apos;s shown only once.
+              <button type="button" onClick={copyCode} style={{ ...outline, minHeight: 56, fontSize: 20, marginBottom: 10 }}>
+                {copied ? "✓ 已复制 Copied" : "复制 Copy code"}
+              </button>
+              {copied === false && <p role="alert" style={{ ...t20, color: "#A3271F" }}>没有复制成功，请把删除码抄下来。Couldn&apos;t copy. Please write it down.</p>}
+              <p style={{ ...t20, color: "#5E4F3E", margin: 0 }}>
+                <span style={{ ...zh, display: "block" }}>请留着这个删除码，它只会显示一次。以后想删除录音，请把删除码用电邮发到 {CONTACT_EMAIL}，我们会帮您删除。</span>
+                Keep this code. If you want the recording removed later, email it to {CONTACT_EMAIL}{" "}and we&apos;ll delete it. It&apos;s shown only once.
               </p>
             </div>
             <button type="button" onClick={deleteGuest} disabled={sending} style={{ ...outline, color: "#A3271F" }}>
@@ -224,7 +249,7 @@ export default function RecordWord({ word, dialect }) {
     const msg = {
       full: ["我们正在听大家的录音，请过几天再试。谢谢！", "We're catching up on recordings. Please try again in a few days. Thank you!"],
       limit: ["今天录够了，谢谢！请明天再来。", "That's all for today, thank you! Please come back tomorrow."],
-      enough: ["这个词已经有人录了，正在等审核。谢谢！", "Someone has already recorded this word and it's waiting for a check. Thank you!"],
+      enough: ["这个词已经有人录了，正在等检查。谢谢！", "Someone has already recorded this word and it's waiting for a check. Thank you!"],
     }[current] || ["", ""];
     body = (
       <>
@@ -241,8 +266,7 @@ export default function RecordWord({ word, dialect }) {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, minHeight: 48, marginBottom: 10 }}>
           <div style={{ fontSize: 20, fontWeight: 700, color: INK }}><span style={zh}>{dialect.chinese}</span> {dialect.name}</div>
           <div style={{ display: "flex", gap: 8 }}>
-            <button type="button" aria-label="Smaller text" style={sizeBtn} disabled={scale === SCALES[0]} onClick={() => setScale(SCALES[Math.max(0, SCALES.indexOf(scale) - 1)])}>A−</button>
-            <button type="button" aria-label="Bigger text" style={sizeBtn} disabled={scale === SCALES[SCALES.length - 1]} onClick={() => setScale(SCALES[Math.min(SCALES.length - 1, SCALES.indexOf(scale) + 1)])}>A+</button>
+            <TextSizeButtons scale={scale} setScale={setScale} />
           </div>
         </div>
         {body}

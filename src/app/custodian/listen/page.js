@@ -183,7 +183,7 @@ export default function ListenPage() {
 
   const left = queue.length;
   return (
-    <main style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 120px" }}>
+    <main style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 160px", minHeight: "100vh", boxSizing: "border-box" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, minHeight: 44 }}>
         <Link href="/custodian" style={{ color: "#A3271F", fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: 44 }}>← Queue</Link>
         {data && !data.failed && <span style={{ fontSize: 15, color: "#5E4F3E" }}>{left} left · {done} done · {Math.max(0, data.held - done)} of {data.cap} held</span>}
@@ -243,21 +243,21 @@ export default function ListenPage() {
           {current.nickname && (
             <label style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 16, minHeight: 44, marginBottom: 12, padding: "6px 10px", borderRadius: 10, background: dropNick ? "#FDEDEC" : "#FEF9E7", cursor: "pointer" }}>
               <input type="checkbox" checked={dropNick} onChange={e => setDropNick(e.target.checked)} style={{ width: 22, height: 22 }} />
-              <span>Nickname &quot;<strong>{current.nickname}</strong>&quot;: drop it (keep the clip) <span style={{ color: "#6E5B46" }}>(N)</span></span>
+              <span>Nickname &quot;<strong>{current.nickname}</strong>&quot;: drop it (keep the clip) <span className="key-hint" style={{ color: "#6E5B46" }}>(N)</span></span>
             </label>
           )}
 
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <button type="button" onClick={() => decide("approve")} style={{ ...big, background: "#2F6B5A", color: "white" }}>
-              Approve{!current.voicePublic ? " (checking only)" : ""} <span style={{ fontSize: 15, opacity: 0.8 }}>A</span>
+              Approve{!current.voicePublic ? " (checking only)" : ""} <span className="key-hint" style={{ fontSize: 15, opacity: 0.8 }}>A</span>
             </button>
             {current.voicePublic && (
               <button type="button" onClick={() => decide("checking")} style={{ ...big, background: "#B7791F", color: "white" }}>
-                Checking only <span style={{ fontSize: 15, opacity: 0.8 }}>C</span>
+                Checking only <span className="key-hint" style={{ fontSize: 15, opacity: 0.8 }}>C</span>
               </button>
             )}
             <button type="button" onClick={() => decide("reject")} style={{ ...big, background: "white", color: "#A3271F", border: "2px solid #A3271F" }}>
-              Reject (deletes it) <span style={{ fontSize: 15, opacity: 0.8 }}>R</span>
+              Reject (deletes it) <span className="key-hint" style={{ fontSize: 15, opacity: 0.8 }}>R</span>
             </button>
           </div>
           <p style={{ fontSize: 14, color: "#6E5B46", margin: "12px 0 0", lineHeight: 1.5 }}>
@@ -269,7 +269,7 @@ export default function ListenPage() {
       {pending && (
         <div role="status" style={{ position: "fixed", left: 12, right: 12, bottom: 84, maxWidth: 536, margin: "0 auto", background: INK, color: "#FFF8EE", borderRadius: 14, padding: "10px 12px 10px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, zIndex: 50, fontSize: 16 }}>
           <span>{LABEL[pending.kind]}: {pending.item.word.characters}</span>
-          <button type="button" onClick={undo} style={{ minHeight: 44, padding: "0 16px", borderRadius: 10, border: "none", background: "#FFF8EE", color: INK, fontSize: 16, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Undo (U)</button>
+          <button type="button" onClick={undo} style={{ minHeight: 44, padding: "0 16px", borderRadius: 10, border: "none", background: "#FFF8EE", color: INK, fontSize: 16, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Undo<span className="key-hint">&nbsp;(U)</span></button>
         </div>
       )}
     </main>

@@ -1,7 +1,7 @@
 import { query } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
 import {
-  newToken, hashToken, pickWords, wordCard, PLACE_MAX, LINK_DAYS, MAX_CLIPS, OPEN_LINKS_PER_MAKER, LINKS_PER_DAY,
+  newToken, hashToken, pickWords, wordCard, PLACE_MAX, creditFor, LINK_DAYS, MAX_CLIPS, OPEN_LINKS_PER_MAKER, LINKS_PER_DAY,
 } from '@/lib/familyLink';
 
 // Family Recording Links (ops/tech/family-link.md).
@@ -58,7 +58,8 @@ export async function POST(req) {
        RETURNING id, dialect, label, credit_maker, credit_place, expires_at, max_clips`,
       [hashToken(token), decoded.userId, dialect, label, words, Math.min(MAX_CLIPS, words.length), creditMaker, place, String(LINK_DAYS)]
     );
-    return Response.json({ ...rows[0], token, path: `/r/${token}`, words: words.length }, { status: 201 });
+    const credit = await creditFor({ ...rows[0], maker_id: decoded.userId });
+    return Response.json({ ...rows[0], credit, token, path: `/r/${token}`, words: words.length }, { status: 201 });
   } catch (err) {
     console.error('Error making family link:', err);
     return Response.json({ error: 'Failed to make the link' }, { status: 500 });

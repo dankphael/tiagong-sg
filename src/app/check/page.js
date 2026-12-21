@@ -82,8 +82,8 @@ export default function CheckPage() {
   if (!currentUser) {
     return (
       <Shell>
-        <p style={{ ...text20, fontSize: 22 }}>请先登录。<br />Please sign in first.</p>
-        <Link href="/signin?next=/check" style={{ ...bigButton, background: INK, color: CREAM, textDecoration: "none", marginTop: 16 }}>登录 Sign in</Link>
+        <p style={{ ...text20, fontSize: 22 }}>请先登入。<br />Please sign in first.</p>
+        <Link href="/signin?next=/check" style={{ ...bigButton, background: INK, color: CREAM, textDecoration: "none", marginTop: 16 }}>登入 Sign in</Link>
       </Shell>
     );
   }
