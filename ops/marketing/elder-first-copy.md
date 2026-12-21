@@ -1,6 +1,6 @@
 # Elder-first copy (drafts)
 
-> ⛔ **Wording out of date (owner decision, 21 Dec).** On a family link, a **Yes** recording now goes public straight away, and community votes hide poor ones over time. **No** stays private. So every "a checker listens first" / 检查的人会先听 line below is wrong for a Yes. **Don't use this text** until it's replaced with the CTO's new wording and the CLO's Chinese. Whether guest recordings work the same way is still open with the owner.
+> ⚠️ **Family links (owner decision, 21 Dec):** a Yes recording is public straight away; No stays private. The consent text below says this. Guest recordings are still open with the owner, so don't use it for guests. For signed-in recording, the app's wording (#98) wins.
 
 For the new focus in `ops/status/elder-first-plan.md` (PR #42): get older native speakers recording and checking words. These are drafts only. The owner approves anything public, and nothing here is posted.
 
@@ -54,7 +54,7 @@ Show it beside every Record button (short version) and on `/signin` and the firs
 
 **Full (on /signin and the first record screen):**
 > **Before you record**
-> - **What we do with it:** we keep your voice recording so people can hear how the word is really said. A checker listens first. Nothing is shown to anyone until it's approved.
+> - **What we do with it:** we keep your voice recording so people can hear how the word is really said. If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only the people checking words hear it.
 >   *(True for the family link. Today's signed-in recording is public straight away, so the app uses #98's wording; follow #98.)*
 > - **Your name:** you choose what we show: your name, a nickname, or nothing at all.
 > - **Deleting:** you can delete any of your recordings yourself, any time, from your profile. Or email [project email] and we'll do it for you.
@@ -185,7 +185,7 @@ If #104 changes, it wins. The consent note's app version lives in #98.
 **Full (on /signin and the first record screen):**
 
 > **录音之前，请先看一看**
-> - **录音做什么用：** 我们会保存您的录音，让大家听到这个词真正怎么说。检查的人会先听，批准以后才会给别人听到。
+> - **录音做什么用：** 我们会保存您的录音，让大家听到这个词真正怎么说。如果您按"可以"，所有用 tiagongSG 的人马上就能听到您的录音。如果按"不可以"，只有检查的人会听到。
 > - **您的名字：** 显示什么由您决定：真名、化名，或者不显示名字。
 > - **删除：** 您随时可以在"我的资料"里自己删除录音，也可以写电邮到［项目电邮］，我们帮您删除。
 > - **我们绝不** 出售您的声音，不拿来做广告，也不交给其他公司。

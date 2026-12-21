@@ -4,7 +4,7 @@ One page for grandchildren (or any younger relative) to show an older speaker on
 
 It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family-link.md`, "Screen labels"). Button labels below are copied from there: if the CTO changes them, this changes too.
 
-> ⛔ **Wording out of date (owner decision, 21 Dec).** On a family link, a **Yes** recording now goes public straight away, and community votes hide poor ones over time. **No** stays private. So every "a checker listens first" / 检查的人会先听 line below is wrong for a Yes. **Don't use this text** until it's replaced with the CTO's new wording and the CLO's Chinese. Whether guest recordings work the same way is still open with the owner. Lines to change here: "Nothing is public until a checker approves it" (part 1), step ② and the small print, in both languages.
+> ⚠️ **Matches the owner's 21 Dec decision:** on a family link, a Yes recording is public straight away and No stays private (CLO 中文: #104, 7c27ea2). **Not final:** the CTO still has to confirm whether the family member can play a "No" recording. If they can, step ② ends 只有您的家人和检查的人会听到 / "only your family member and the people checking words hear it".
 
 > ⛔ **Don't hand this out yet (21 Dec).** Engineer 2 found two privacy bugs that must be fixed and live first:
 > - [ ] recordings the speaker has **not** said Yes to must never go public (#130 stopped waiting clips being published; recheck it against the new rule);
@@ -30,7 +30,7 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 >
 > Pictures: ![](guide-images/01-profile-card.jpg) ![](guide-images/03-make-link-form.jpg) ![](guide-images/04-link-ready.jpg)
 >
-> The link works for 14 days or 40 recordings. Nothing is public until a checker approves it. You can play, check and **[Delete]** every recording from the same Profile card.
+> The link works for 14 days or 40 recordings. If they say Yes, anyone on tiagongSG can hear the recording straight away. If they say No, it stays private. You can play, check and **[Delete]** every recording from the same Profile card.
 
 ---
 
@@ -44,7 +44,7 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 ![](guide-images/05-r-welcome-top.jpg) ![](guide-images/06-r-agree.jpg)
 
 **② 选择 · Choose who can hear you**
-[CLO 中文] Can other learners hear your voice? Tap **[可以 Yes]** or **[不可以 No]**. "No" means only the checkers hear it. Both are fine.
+[CLO 中文] Can other learners hear your voice? Tap **[可以 Yes]** or **[不可以 No]**. Yes: anyone on tiagongSG can hear your recording straight away. No: only the people checking words hear it. Both are fine.
 ![](guide-images/07-r-who-can-hear.jpg)
 
 **③ 说 · Look at the word and say it**
@@ -62,7 +62,7 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 ---
 
 **Small print at the bottom (both languages, 16 pt): [CLO 中文]**
-> A checker listens before anyone else hears your voice. No name is shown unless your family chose one or you added one. Your family member can delete these recordings for you, any time. tiagongsg.com · [project email]
+> If you say Yes, your recording is public straight away. No name is shown unless your family chose one or you added one. Your family member can delete these recordings for you, any time. tiagongsg.com · [project email]
 
 ---
 
@@ -94,7 +94,7 @@ copy.
 > 按一下链接。不用登入，不用下载，也不用密码。看完三个简单的说明，往下滑，再按【我已满18岁，同意】。
 
 **② 选择 · Choose who can hear you**
-> 别的学生可以听到您的声音吗？请按【可以】或【不可以】。按"不可以"，就只有检查的人会听到。两个都没问题。
+> 别的学生可以听到您的声音吗？按【可以】，所有用 tiagongSG 的人马上就能听到您的录音。按【不可以】，只有检查的人会听到。两个都没问题。
 
 **③ 说 · Look at the word and say it**
 > 屏幕上会出现一个大字。字太小？按【A+】。按黑色的【按一下开始说】。按钮变红，就是在录音了。用您家里平时的说法讲出来，讲完按【停】。
@@ -106,12 +106,9 @@ copy.
 > 想停就按【停一下】。屏幕会出现"谢谢您！"。还想多录几个，就按【再录几个】。
 
 **Small print at the bottom (16 pt):**
-> 别人听到您的声音之前，检查的人会先听。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
+> 如果您按了"可以"，录音会马上公开。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
 
 Notes:
 - **Step ② wording.** "别的学生" means "other learners"; 学生 is how older
   readers will understand it.
-- **The small print must match the family-link build.** It says a checker listens first. That's
-  true of the family link (PR #100: nothing is public until approved), but not
-  of today's signed-in recording, which the consent note in #98 describes as
-  public. Use this guide only with the family link.
+- **The small print must match the family-link build.** It now says a Yes recording is public straight away. Don't use it before the CTO's screens say the same.
