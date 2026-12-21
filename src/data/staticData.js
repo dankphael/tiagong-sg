@@ -26,7 +26,7 @@ export const dialects = [
     origin: "Guangdong Province",
     speakers: "~14% of Chinese Singaporeans are of Cantonese descent (Census 2020)",
     icon: "🎎",
-    description: "Widely recognised through Hong Kong media, spoken by Cantonese and Hakka communities.",
+    description: "From Guangdong and Hong Kong, and long heard around Singapore's Chinatown. Many of us know it from Hong Kong films and songs.",
   },
   {
     id: "teochew",
