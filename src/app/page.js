@@ -6,7 +6,8 @@ import Link from "next/link";
 import Image, { getImageProps } from "next/image";
 // Static imports give each picture a tiny blurred preview (placeholder="blur"),
 // so phones show the picture's colours at once instead of a blank box.
-import heroDesktopImg from "../../public/images/hero-street.webp";
+import heroDesktopImg from "../../public/images/hero-street-desktop.webp";
+import heroTabletImg from "../../public/images/hero-street.webp";
 import heroMobileImg from "../../public/images/hero-street-mobile.webp";
 import hokkienImg from "../../public/images/dialect-hokkien.webp";
 import cantoneseImg from "../../public/images/dialect-cantonese.webp";
@@ -14,7 +15,8 @@ import teochewImg from "../../public/images/dialect-teochew.webp";
 import hakkaImg from "../../public/images/dialect-hakka.webp";
 import hainaneseImg from "../../public/images/dialect-hainanese.webp";
 
-const HERO_ALT = "Illustration: a row of Singapore shophouses with green shutters and red lanterns; an older man and a boy sit talking on a bench in the five-foot way.";
+// One alt for all three crops, so it says only what is in each of them.
+const HERO_ALT = "Illustration: a street of old Singapore shophouses with green shutters and red lanterns.";
 
 const DIALECT_PICTURES = {
   hokkien: { src: hokkienImg, alt: "Illustration: a plate of Hokkien prawn noodles on a marble kopitiam table, in front of a temple roof with dragons." },
@@ -23,7 +25,7 @@ const DIALECT_PICTURES = {
   hakka: { src: hakkaImg, alt: "Illustration: Hakka thunder tea rice with a mortar and pestle, in front of a round earthen house." },
   hainanese: { src: hainaneseImg, alt: "Illustration: Hainanese chicken rice with chilli and dark soy sauce, and a cup of kopi from a coffee pot." },
 };
-import { Flame, ArrowRight, X, Sparkles, Mic, UserPlus, PenLine } from "lucide-react";
+import { Flame, ArrowRight, Sparkles, Mic, UserPlus, PenLine } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
@@ -62,30 +64,6 @@ function ProfileNudge() {
   );
 }
 
-// First-time-visitor invite into the /welcome intro. Prominent + dismissible
-// until seen/skipped/completed (tracked via AppProvider's introDismissed,
-// backed by the tiagong_onboarded flag); after that it steps back into a
-// low-key permanent link so a redo is still reachable.
-function IntroPrompt() {
-  const { introDismissed, markIntroSeen } = useApp();
-  if (introDismissed) {
-    return (
-      <Link href="/welcome" style={{ color: "var(--color-on-dark)", fontSize: "0.9375rem", textDecoration: "underline", textUnderlineOffset: 3 }}>
-        Take the 2-minute intro
-      </Link>
-    );
-  }
-  return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-      <Link href="/welcome" className="btn-on-dark">New here? 2-minute intro</Link>
-      <button onClick={markIntroSeen} aria-label="Dismiss intro prompt" title="Dismiss"
-        style={{ background: "transparent", border: "none", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "var(--color-on-dark-muted)", borderRadius: "50%" }}>
-        <X size={16} />
-      </button>
-    </span>
-  );
-}
-
 // Light "the community is alive" signal on home — latest 3 activity items
 // with a link through to the full /community page. Renders nothing at all
 // if the fetch fails or there's no activity yet, so it never looks broken.
@@ -116,7 +94,9 @@ function CommunityStrip() {
             <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: "0.875rem" }}>
               <Icon size={14} style={{ marginTop: 2, flexShrink: 0, color: "#6E5B46" }} />
               <div style={{ flex: 1, minWidth: 0 }}>
-                <Link href={`/member/${item.userId}`} style={{ fontWeight: 600, color: "var(--color-text)", textDecoration: "none" }}>{item.name}</Link>
+                {item.userId
+                  ? <Link href={`/member/${item.userId}`} prefetch={false} style={{ fontWeight: 600, color: "var(--color-text)", textDecoration: "none" }}>{item.name}</Link>
+                  : <span style={{ fontWeight: 600 }}>{item.name}</span>}
                 <span style={{ color: "var(--color-text-muted)" }}> {item.label}</span>
                 <span style={{ fontSize: "0.8125rem", color: "var(--color-text-faint)" }}> · {relativeTime(item.at)}</span>
               </div>
@@ -260,11 +240,13 @@ function DialectPlatformContent() {
 function HeroImage() {
   const common = { alt: HERO_ALT, sizes: "100vw", placeholder: "blur" };
   const { props: { srcSet: desktop } } = getImageProps({ ...common, src: heroDesktopImg });
+  const { props: { srcSet: tablet } } = getImageProps({ ...common, src: heroTabletImg });
   // The hero is the first thing on screen: load it eagerly, not lazily.
   const { props: { srcSet: mobile, ...rest } } = getImageProps({ ...common, src: heroMobileImg, fetchPriority: "high", loading: "eager" });
   return (
     <picture className="home-hero-img">
-      <source media="(min-width: 769px)" srcSet={desktop} />
+      <source media="(min-width: 1024px)" srcSet={desktop} sizes="(min-width: 1351px) 1351px, 100vw" />
+      <source media="(min-width: 769px)" srcSet={tablet} sizes="100vw" />
       {/* srcSet goes back on <img>: without it phones only had `src`, the
           largest width (w=3840 on the live site). */}
       <img {...rest} srcSet={mobile} alt={HERO_ALT} />
@@ -281,20 +263,26 @@ function GuestHome({ progress }) {
         <HeroImage />
         <div className="home-hero-inner">
           <div className="home-hero-cn" lang="zh">乡音无改 · 方言长存</div>
-          {/* Honest ask (CMO elder-first copy, option A). */}
+          {/* Words: ops/marketing/ux-handoff-copy.md, section 1. */}
           <h1 id="home-title" className="home-hero-title">Our dialects, in real Singaporean voices</h1>
           <p className="home-hero-lede">
-            Every word here is an AI draft for now. Help us replace them with real voices:{" "}
-            <strong className="home-hero-count">{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)} words recorded.</strong>
+            Help build a community-recorded archive of Singapore&apos;s dialects: Hokkien, Teochew, Cantonese, Hakka and Hainanese.
+            So far, <strong className="home-hero-count">{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)}</strong> dictionary words have a real voice.
           </p>
           <div className="home-hero-ctas">
-            <Link href="/sprint/teochew" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: "1rem" }}>
-              <Mic size={16} aria-hidden /> Record a word
-            </Link>
-            <Link href="/learn" className="btn-on-dark">Start learning <ArrowRight size={16} aria-hidden /></Link>
-            <IntroPrompt />
+            <Link href="/sprint/teochew" className="btn-primary home-hero-record"><Mic size={18} aria-hidden /> Record a word</Link>
+            <Link href="/learn" className="btn-on-dark">Learn a dialect</Link>
           </div>
-          <p className="home-hero-note">Speak Hokkien, Teochew, Cantonese, Hakka or Hainanese? Five words is enough to help.</p>
+          <div className="home-hero-progress">
+            {/* A sliver shows from the first recording on. */}
+            <div className="home-hero-bar" aria-hidden>
+              <span style={{ width: `${recorded ? Math.max(1, (recorded / DICTIONARY_WORD_COUNT) * 100) : 0}%` }} />
+            </div>
+            <p>{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)} words recorded.</p>
+          </div>
+          {/* The button opens the Teochew list, so the ask names Teochew. */}
+          <p className="home-hero-note">Speak Teochew? Five words is enough to help.</p>
+          <Link href="/welcome" className="home-hero-intro">New here? Take the 2-minute intro</Link>
         </div>
       </section>
 

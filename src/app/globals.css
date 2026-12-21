@@ -696,7 +696,13 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .home-hero-lede { margin-top: 18px; max-width: 560px; font-size: clamp(1rem, 1.6vw, 1.1875rem); line-height: 1.6; color: var(--color-on-dark); }
 .home-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
 .home-hero-count { color: #fff; font-weight: 700; white-space: nowrap; }
-.home-hero-note { margin-top: 14px; font-size: 0.9375rem; line-height: 1.5; color: var(--color-on-dark); }
+.home-hero-record { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; font-size: 1rem; text-decoration: none; }
+.home-hero-ctas > .btn-on-dark { min-height: 48px; font-size: 1rem; }
+.home-hero-progress { max-width: 420px; margin-top: 22px; font-size: 1rem; line-height: 1.5; color: var(--color-on-dark); }
+.home-hero-bar { height: 8px; margin-bottom: 8px; border-radius: 4px; overflow: hidden; background: rgba(241,228,204,0.22); }
+.home-hero-bar > span { display: block; height: 100%; background: var(--color-gold-light); }
+.home-hero-note { margin-top: 6px; font-size: 1rem; line-height: 1.5; color: var(--color-on-dark); }
+.home-hero-intro { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 1rem; color: var(--color-on-dark); text-decoration: underline; text-underline-offset: 3px; }
 .btn-on-dark {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 0.9375rem;
@@ -834,6 +840,26 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   .record-band { grid-template-columns: 1fr; }
   .record-band-img { min-height: 240px; }
   .signboard::before, .signboard::after { display: none; }
+}
+
+/* Computers: the pale street picture, drawn with empty paper on its left for
+   the words. So the hero is dark ink on cream here, not light on dark. */
+@media (min-width: 1024px) {
+  .home-hero { background: #F8F2E6; color: var(--color-text); align-items: center; }
+  .home-hero-img { left: auto; width: min(100%, 1351px); }
+  .home-hero-img img { object-position: right center; background-image: none !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%); mask-image: linear-gradient(90deg, transparent, #000 18%); }
+  .home-hero::after { background: linear-gradient(90deg, #F8F2E6 34%, rgba(248,242,230,0) 60%); }
+  .home-hero-inner { padding: 48px 24px; }
+  .home-hero-inner > * { max-width: min(500px, 41vw); }
+  .home-hero-inner > .home-hero-progress { max-width: 340px; }
+  .home-hero-cn { color: #7A5718; }
+  .home-hero-title { color: var(--color-text); font-size: clamp(3rem, 4.8vw, 4rem); }
+  .home-hero-lede, .home-hero-progress, .home-hero-note, .home-hero-intro { color: var(--color-text-secondary); }
+  .home-hero-count { color: var(--color-text); }
+  .home-hero-bar { background: var(--color-border); }
+  .home-hero-bar > span { background: var(--color-primary); }
+  .home-hero .btn-on-dark { color: var(--color-text); border-color: var(--color-text-muted); background: rgba(255,252,246,0.75); }
+  .home-hero .btn-on-dark:hover { background: var(--color-surface); border-color: var(--color-text); }
 }
 
 /* ── Cloud divider (batch-2 artwork) ── */
