@@ -15,21 +15,23 @@ export function Card({ children, hover, className, style }) {
 }
 
 export function CountUp({ value, active, duration = 1200 }) {
-  const [display, setDisplay] = useState(0);
+  // null = no animation running: show the real number. So the server's HTML,
+  // screen readers and anyone who prefers reduced motion never get a 0.
+  const [display, setDisplay] = useState(null);
   useEffect(() => {
-    if (!active) { setDisplay(0); return; }
+    if (!active || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const start = performance.now();
     let raf;
     const tick = (now) => {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      setDisplay(Math.round(eased * value));
+      setDisplay(t < 1 ? Math.round(eased * value) : null);
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [value, active, duration]);
-  return <>{display.toLocaleString()}</>;
+  return <>{(display ?? value).toLocaleString()}</>;
 }
 
 export function DialectTooltip({ phrase, meaning, romanization, color = "#A3271F" }) {
