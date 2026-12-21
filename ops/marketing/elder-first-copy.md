@@ -1,6 +1,6 @@
 # Elder-first copy (drafts)
 
-> ⚠️ **Family links (owner decision, 21 Dec):** a Yes recording is public straight away; No stays private. The consent text below says this. Guest recordings are still open with the owner, so don't use it for guests. For signed-in recording, the app's wording (#98) wins.
+> ⚠️ **Family links (owner decision, 21 Dec):** a Yes recording is public straight away; No stays private. The consent text below says this. **Guests (no account):** the owner decided their recordings are checked before they go public. For guests only, say "We check it before anyone else hears it" / 别人听到之前，检查的人会先听. Don't use the family-link consent text for guests. For signed-in recording, the app's wording (#98) wins.
 
 For the new focus in `ops/status/elder-first-plan.md` (PR #42): get older native speakers recording and checking words. These are drafts only. The owner approves anything public, and nothing here is posted.
 
@@ -93,7 +93,7 @@ Used at clan associations, Active Ageing Centres and community centres. Print on
 │  │  [QR CODE]  │   3. Done! About 2 minutes   │
 │  │  4 × 4 cm+  │   [CLO 中文 for the 3 steps] │
 │  └─────────────┘                              │
-│  tiagongsg.com/?from=poster                   │  ← printed URL for typing
+│  tiagongsg.com/sprint?from=poster             │  ← printed URL for typing
 │                                               │
 │  ✓ Free  ✓ No adverts  ✓ Use a nickname       │
 │  ✓ Delete any time  [CLO 中文]                │
@@ -103,9 +103,9 @@ Used at clan associations, Active Ageing Centres and community centres. Print on
 └──────────────────────────────────────────────┘
 ```
 
-- **QR:** placeholder. Don't print it until the owner decides how guest recordings work and the page it opens says so clearly. For now it can point at `tiagongsg.com/?from=poster`; switch to the family link or "Record 5 words" link once the CTO builds it. Test-scan from 1 m before printing.
+- **QR:** placeholder. It will open `tiagongsg.com/sprint?from=poster`: the first-100 list, where anyone can pick a dialect and record without an account (needs #115 and #118 live). Print the line "No account needed: we check those recordings before anyone else hears them." Test-scan from 1 m before printing.
 - **Text:** no photos of people, no dialect words on the sheet (each would need its own CLO check).
-- **Under 18:** add "Under 18? Ask a parent first" if the venue has young visitors.
+- **Under 18:** the sheet says "Please ask an adult in your family to record" / 请让家里的大人来录音, the same as the app, which doesn't let under-18s record without an account.
 - **中文 for the sheet:** in PR #104 (`ops/linguistics/elder-first-zh.md`). The headline stays 您的方言，值得被听见.
 - Pairs with the earlier "Record our elders" event poster (PR #62); this sheet is the standing one for a notice board.
 
@@ -166,7 +166,7 @@ Visitors with no account see "请您说一遍 Say this word for us". They can re
 - **Cards 2 and 3:** show 爸爸 → 阿爸 and 媽媽 → 阿母. The record page shows the Teochew form (阿爸, 阿母), so the card and the page match.
 - **Spares if any post falls through:** 魚 Fish (CLO's pick, he5/hu5 by town), then 去 Go and 明日 Tomorrow from the sprint list (#101). Same format, characters and English only. Hashtags, if any: #Teochew #潮州话 #SGdialects.
 
-**After each post:** add a line in the comments the next day, e.g. "3 of you recorded it. Thank you! A checker is listening now." Use real numbers only.
+**After each post:** add a line in the comments the next day, e.g. "3 of you recorded it. Thank you!" Use real numbers only. Add "We check it before anyone else hears it" only when talking about recordings made without an account.
 
 ---
 
