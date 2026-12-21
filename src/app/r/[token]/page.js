@@ -51,6 +51,7 @@ export default function FamilyRecordPage() {
   const [screen, setScreen] = useState("hello"); // hello | child | voice | word | thanks
   const [words, setWords] = useState([]);
   const [recorded, setRecorded] = useState(0);
+  const [heard, setHeard] = useState(0); // how many of those went public, as the server said
   const [sending, setSending] = useState(false);
   const [note, setNote] = useState(null); // "got" | error text
   const [nickname, setNickname] = useState("");
@@ -199,7 +200,7 @@ export default function FamilyRecordPage() {
         if (res.ok) {
           setRecorded(n => n + 1); countRecording();
           const d = await res.json().catch(() => ({}));
-          if (!d.public) setVoicePublic(false); // kept for checkers: say so at the end
+          if (d.public) setHeard(n => n + 1);
         }
         setNote("got");
         setTimeout(() => {
@@ -251,16 +252,21 @@ export default function FamilyRecordPage() {
     );
   }
 
-  // thanks
+  // thanks: public and private counted apart, as another phone on the same
+  // link can say No between two recordings
+  const hidden = recorded - heard;
   return (
     <Shell scale={scale} setScale={setScale}>
       <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>谢谢您！</span> Thank you!</h1>
       {recorded > 0 ? (
         <p style={t20}>
-          <span style={{ ...zh, display: "block" }}>您录了 {recorded} 个词。{voicePublic ? "大家现在就可以听到。" : "这些录音不会公开。"}</span>
-          You recorded {recorded} {recorded === 1 ? "word" : "words"}. {voicePublic
-            ? `Everyone can hear ${recorded === 1 ? "it" : "them"} now.`
-            : `${recorded === 1 ? "It" : "They"} won't be public.`}
+          <span style={{ ...zh, display: "block" }}>
+            您录了 {recorded} 个词。{hidden === 0 ? "大家现在就可以听到。" : heard === 0 ? "这些录音不会公开。" : `其中 ${heard} 个大家现在就可以听到，另外 ${hidden} 个不会公开。`}
+          </span>
+          You recorded {recorded} {recorded === 1 ? "word" : "words"}.{" "}
+          {hidden === 0 ? `Everyone can hear ${recorded === 1 ? "it" : "them"} now.`
+            : heard === 0 ? `${recorded === 1 ? "It" : "They"} won't be public.`
+              : `Everyone can hear ${heard} of them now. The other ${hidden} won't be public.`}
         </p>
       ) : (
         <p style={t20}>

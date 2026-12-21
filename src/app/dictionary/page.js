@@ -241,10 +241,6 @@ export default function DictionaryPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allPhrases.length]);
 
-  // The open entry as it is now: recordings can load, or be added, after it
-  // was opened.
-  const openWord = wordModal && (allPhrases.find(p => p.wordId === wordModal.wordId) || wordModal);
-
   const q = searchDebouncedQuery.toLowerCase().trim();
 
   // Search keys for every card, built once per dictionary load (see
@@ -339,6 +335,14 @@ export default function DictionaryPage() {
       showToast("Couldn't remove this contribution", "error");
     }
   }
+
+  // The pop-up shows the current copy of its word. A shared link opens it
+  // before the community recordings have loaded; a copy kept from then had
+  // no vote or Remove controls, and didn't change after a removal.
+  const openWord = useMemo(
+    () => wordModal && (allPhrases.find(p => p.wordId === wordModal.wordId) || wordModal),
+    [wordModal, allPhrases]
+  );
 
   function openWordModal(word) {
     setWordModal(word);

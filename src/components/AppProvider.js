@@ -382,8 +382,10 @@ export function AppProvider({ children }) {
   // as refreshOverlay so a component can pull a just-submitted contribution
   // in immediately, rather than waiting out the cache TTL — most
   // contribution types now publish instantly (see api/contributions/route.js).
-  const refreshOverlay = useCallback(() => {
-    return fetch("/api/contributions/overlay")
+  // The response is cached for 30 seconds, so a refresh has to skip the
+  // browser's copy; only the first load may use it.
+  const refreshOverlay = useCallback(({ cached = false } = {}) => {
+    return fetch("/api/contributions/overlay", { cache: cached ? "default" : "reload" })
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data && data.variants) {
@@ -434,7 +436,7 @@ export function AppProvider({ children }) {
   useEffect(() => {
     setIntroDismissed(localStorage.getItem("tiagong_onboarded") === "1");
 
-    refreshOverlay();
+    refreshOverlay({ cached: true });
 
     const token = localStorage.getItem("auth_token");
     if (token) {

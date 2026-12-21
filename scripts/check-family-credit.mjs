@@ -2,7 +2,8 @@
 // recording with the neutral credit, if anything but the saved credit shows,
 // or if a recording from a speaker who said No is public anywhere.
 // Walks the real API of a site on this machine: make link → consent →
-// record (public at once on Yes) → read every public feed signed out.
+// record (public at once on Yes) → read every public feed signed out,
+// including what a sprint word's page shows.
 //
 //   . scripts/local-e2e/env.sh && node scripts/check-family-credit.mjs
 //
@@ -10,6 +11,7 @@
 import { createRequire } from 'node:module';
 const jwt = createRequire(import.meta.url)('jsonwebtoken');
 const { default: pg } = await import('pg');
+const { sprintRecordings } = await import('../src/lib/sprintRecordings.js');
 
 const SITE = process.env.SITE || 'http://localhost:3124';
 const local = u => ['localhost', '127.0.0.1'].includes(new URL(u).hostname);
@@ -56,11 +58,18 @@ async function seen(v) {
   const overlay = await call('GET', `/api/contributions/overlay?t=${Date.now()}`);
   const chip = overlay.variants[v.word_id].find(x => x.id === v.id);
   const item = (await call('GET', `/api/community/activity?t=${Date.now()}`)).find(x => x.wordId === v.word_id && x.kind === 'pronunciation');
+  // What /record/<dialect>/<sprint word> lists.
+  const sprint = v.word_id.startsWith('sprint:') ? sprintRecordings(overlay, v.word_id, 'teochew') : null;
   const founders = (await call('GET', `/api/community/founders?t=${Date.now()}`)).founders;
-  return { chip, item, founders };
+  return { overlay, chip, item, founders, sprint };
 }
 async function expectCredit(what, v, credit) {
-  const { chip, item } = await seen(v);
+  const { overlay, chip, item, sprint } = await seen(v);
+  ok(sprint, `${what}: the link asked for a sprint word (${v.word_id})`);
+  const row = sprint?.find(x => x.id === v.id);
+  ok(row?.contributor_name === credit && row.contributor_id === null, `${what}: sprint page shows "${row?.contributor_name}", member id ${row?.contributor_id}`);
+  if (!credit.includes(fullName)) ok(!JSON.stringify(sprint).includes(maker.last_name), `${what}: maker's name is nowhere in the sprint page's data`);
+  ok(!sprintRecordings(overlay, v.word_id, 'hokkien').some(x => x.id === v.id), `${what}: not on the same word's page in another dialect`);
   ok(chip.contributor_name === credit && chip.contributor_id === null, `${what}: word shows "${chip.contributor_name}", member id ${chip.contributor_id}`);
   ok(item.name === credit && item.userId === null, `${what}: activity shows "${item.name}", member id ${item.userId}`);
   if (!credit.includes(fullName)) ok(!JSON.stringify([chip, item]).includes(maker.last_name), `${what}: maker's name is nowhere in either`);
@@ -73,7 +82,8 @@ async function expectPrivate(what, c) {
     if (when !== 'sent') await call('PATCH', `/api/contributions/${c.contribution.id}/review`, { as: checker, body: { action: 'accept' } });
     const overlay = await call('GET', `/api/contributions/overlay?t=${Date.now()}`);
     const activity = await call('GET', `/api/community/activity?t=${Date.now()}`);
-    const shown = (overlay.variants[word] || []).some(x => x.payload?.audioClipId === payload.audioClipId) || activity.some(x => x.wordId === word && x.kind === 'pronunciation');
+    const shown = (overlay.variants[word] || []).some(x => x.payload?.audioClipId === payload.audioClipId) || activity.some(x => x.wordId === word && x.kind === 'pronunciation')
+      || sprintRecordings(overlay, word, 'teochew').some(x => x.payload.audioClipId === payload.audioClipId);
     ok(!shown && [401, 403].includes(await audioStatus(c)), `${what}, ${when}: not in any feed, audio refused`);
   }
 }
