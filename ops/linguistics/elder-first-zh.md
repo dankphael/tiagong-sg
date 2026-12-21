@@ -53,7 +53,8 @@ Two conditions carried over from the English:
 | Step 3 | 3. 完成！大约 2 分钟 | Done! About 2 minutes |
 | Ticks | ✓ 免费　✓ 没有广告　✓ 可以用化名　✓ 随时可以删除 | Free · No adverts · Use a nickname · Delete any time |
 | Help | 需要帮忙？可以请孙儿帮忙，或者联系： | Need help? Ask a grandchild, or: |
-| Under 18 (optional) | 未满 18 岁？请先问父母。 | Under 18? Ask a parent first. |
+| No account needed | 不用登入也可以录音。不登入的录音，别人听到之前，检查的人会先听。 | No account needed: we check those recordings before anyone else hears them. |
+| Under 18 | 未满 18 岁？请让家里的大人来录音。 | Under 18? Please ask an adult in your family to record. |
 
 Notes:
 - **The dialect names** are the everyday ones Singapore readers use: 福建话,
