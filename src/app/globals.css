@@ -1271,7 +1271,10 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .builders-empty-cta { display: flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; text-decoration: none; font-size: 0.9375rem; }
 /* Founding Contributors (community, leaderboard): 10 places, as circles
    that fill with the chosen name. Large type for older readers. */
-.founders-card { padding: 24px; }
+.founders-card { padding: 24px; overflow: hidden; }
+.founders-art { position: relative; aspect-ratio: 2 / 1; margin: -24px -24px 20px; }
+.founders-art img { object-fit: cover; }
+.builder-points-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .founders-title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--color-text); margin: 0; }
 .founders-open { font-size: 1.25rem; font-weight: 700; color: var(--color-primary); margin: 6px 0 0; }
 .founders-lede { font-size: 1rem; line-height: 1.55; color: var(--color-text-secondary); margin: 8px 0 16px; }

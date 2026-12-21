@@ -33,6 +33,23 @@ function Chips({ label, options, value, onChange }) {
   );
 }
 
+// Signed-out visitors can't open the directory, so say plainly how many
+// Sin Sehs are in it. Shows nothing if the count can't load.
+function SinSehCount() {
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/community/sinsehs").then(r => (r.ok ? r.json() : null)).then(d => { if (!cancelled) setData(d); }).catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
+  if (!data) return null;
+  if (data.count === 0) {
+    return <p><strong>We&apos;re looking for our first Sin Sehs.</strong> If you speak a dialect fluently, sign in and choose &ldquo;Mentor&rdquo; in your profile.</p>;
+  }
+  const names = new Intl.ListFormat("en-SG").format(data.dialects);
+  return <p><strong>{data.count === 1 ? "1 Sin Seh is" : `${data.count} Sin Sehs are`} here now{names ? `, for ${names}` : ""}.</strong></p>;
+}
+
 // Community → People: one directory of every member. Sin Sehs (mentors) are
 // listed first and, for a signed-in learner, ranked by how well they match.
 export default function PeoplePage({ searchParams }) {
@@ -83,7 +100,7 @@ export default function PeoplePage({ searchParams }) {
     if (ok) closeRequest();
   }
 
-  const signinHref = `/signin?next=${encodeURIComponent("/community/people")}`;
+  const signinHref = `/signin?next=${encodeURIComponent(show === "everyone" ? "/community/people" : `/community/people?show=${show}`)}`;
   const total = sinSehs.length + others.length;
 
   function action(m) {
@@ -160,6 +177,7 @@ export default function PeoplePage({ searchParams }) {
         <div className="art-panel-body">
           <h2>Meet a Sin Seh</h2>
           <p>A <strong>Sin Seh</strong> (先生) is a fluent speaker who mentors learners for free. Sign in to browse Sin Sehs and fellow learners, and ask one to mentor you. To keep members&apos; details private, the directory is for members only.</p>
+          <SinSehCount />
           <div><Link href={signinHref} className="btn-primary" style={{ textDecoration: "none" }}>Sign in to see who&apos;s here</Link></div>
         </div>
       </div>
