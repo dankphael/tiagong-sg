@@ -154,7 +154,7 @@ export async function GET(req) {
     await query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS heritage_story TEXT`);
     await query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS leaderboard_opt_out BOOLEAN DEFAULT false`);
     // Name shown in public credits (see supabase/migrations/20261221000000_public_credit_name.sql).
-    await query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS credit_name_mode TEXT NOT NULL DEFAULT 'full'`);
+    await query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS credit_name_mode TEXT NOT NULL DEFAULT 'first'`);
     await query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS credit_alias VARCHAR(40)`);
 
     // Per-event XP log — powers the weekly leaderboard (the users.xp column

@@ -9,7 +9,7 @@ import { ALIAS_MAX } from "@/lib/publicName";
 // so it can be changed without editing the rest of the profile.
 export default function PublicCreditName() {
   const { currentUser, showToast } = useApp();
-  const [mode, setMode] = useState("full");
+  const [mode, setMode] = useState("first");
   const [alias, setAlias] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -21,7 +21,7 @@ export default function PublicCreditName() {
     let cancelled = false;
     fetch("/api/users/credit-name", { headers: { Authorization: `Bearer ${token}` } })
       .then(r => (r.ok ? r.json() : null))
-      .then(d => { if (!cancelled && d) { setMode(d.mode || "full"); setAlias(d.alias || ""); } })
+      .then(d => { if (!cancelled && d) { setMode(d.mode || "first"); setAlias(d.alias || ""); } })
       .finally(() => { if (!cancelled) setLoaded(true); });
     return () => { cancelled = true; };
   }, []);
@@ -46,7 +46,8 @@ export default function PublicCreditName() {
 
   const fullName = `${currentUser?.firstName || ""} ${currentUser?.lastName || ""}`.trim() || "Your name";
   const options = [
-    { id: "full", label: `My name: ${fullName}` },
+    { id: "first", label: `My first name: ${currentUser?.firstName || "Your first name"}` },
+    { id: "full", label: `My full name: ${fullName}` },
     { id: "alias", label: "A nickname" },
     { id: "none", label: "No name (shows as “A community member”)" },
   ];

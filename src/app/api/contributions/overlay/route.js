@@ -10,7 +10,7 @@ import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
 export async function GET() {
   try {
     const result = await query(
-      `SELECT wv.id, wv.word_id, wv.dialect, wv.variant_type, wv.payload, wv.contributor_name, wv.context_note, wv.created_at,
+      `SELECT wv.id, wv.contribution_id, wv.word_id, wv.dialect, wv.variant_type, wv.payload, wv.contributor_name, wv.context_note, wv.created_at,
               COALESCE(rv.up, 0) AS up, COALESCE(rv.down, 0) AS down, c.user_id AS contributor_id,
               u.id AS member_id, u.first_name, u.last_name, ${creditColumns('u')}
        FROM word_variants wv
@@ -28,13 +28,17 @@ export async function GET() {
     const variants = {};
     const newWords = [];
     for (const row of result.rows) {
-      // Credit shows the member's current choice (full name, nickname or no
-      // name), not the name saved at the time; no member link unless it's
-      // their full name. The raw name fields don't leave the server.
+      // Credit shows the member's current choice (first name, full name,
+      // nickname or no name), not the name saved at the time; no member link
+      // for a nickname or no name. The raw name fields don't leave the server.
       if (row.member_id) {
         row.contributor_name = publicName(row, 'a contributor');
         if (!linksToProfile(row)) row.contributor_id = null;
+      } else if (!row.contribution_id) {
+        // The member's account is gone: don't show the name saved back then.
+        row.contributor_name = 'a contributor';
       }
+      delete row.contribution_id;
       delete row.member_id; delete row.first_name; delete row.last_name;
       delete row.credit_name_mode; delete row.credit_alias;
       row.up = Number(row.up);

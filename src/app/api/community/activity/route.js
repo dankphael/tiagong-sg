@@ -39,7 +39,7 @@ export async function GET() {
       ...variants.rows.map(r => ({
         kind: r.variant_type === 'pronunciation' ? 'pronunciation' : 'contribution',
         label: KIND_LABELS[r.variant_type] || 'contributed',
-        // The member's current public-credit name (full, nickname or none),
+        // The member's current public-credit name (first name, full, nickname or none),
         // not the name saved when they contributed.
         userId: r.member_id && linksToProfile(r) ? r.user_id : null,
         name: r.member_id ? publicName(r) : (r.contributor_name || 'A community member'),
