@@ -176,7 +176,7 @@ If #104 changes, it wins. The consent note's app version lives in #98.
 
 ## 1. Consent note (for the CTO)
 
-> **Superseded for the app (2026-12-21).** The CTO's build (#98, `src/lib/consentCopy.js`) changed the English to match what the app does today: recordings are public, the name is the profile name or a nickname, you delete with the Delete button, and "we never" covers only selling and adverts. The CLO sent the CTO matching 中文 by message, and the CTO commits it in #98. The text below matches the CMO's original draft and the review-queue version, so use it once a checker listens first.
+> **Superseded for the app (2026-12-21).** The CTO's build (#98, `src/lib/consentCopy.js`) changed the English to match what the app does today: recordings are public, the name is the profile name or a nickname, you delete with the Delete button, and "we never" covers only selling and adverts. The CLO sent the CTO matching 中文 by message, and the CTO commits it in #98. The text below is for family links only (Yes is public straight away; No is for the family member and the people checking words). The app's own screens (#98, #135) win if they differ.
 
 **Short (beside every Record button, one line):**
 
