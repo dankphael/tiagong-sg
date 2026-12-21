@@ -11,7 +11,7 @@
 - [ ] Screenshots are retaken from a build with #134 and #135 (setup in #132), once the CLO confirms the Chinese and the setup's seed works on that stack. Replace the files in `../guide-images/`:
   - `01`: "录音" now stays on one line, and the quest line changes.
   - `04`: still says "Nothing is public until a checker approves it".
-  - `05`, `07` and `11`: the welcome, yes/no and thank-you wording changes.
+  - `05`, `07` and `11`: the welcome, yes/no and thank-you wording changes. For `07`, wait until the CTO changes the question to 大家 / everyone.
   - `06`: shows the end of the welcome points, so retake it with `05`.
   - `08`, `09`, `10`: check the A−/A+ look, and retake if it changed.
   - The new "已发送，谢谢！ Sent, thank you!" message shows for 1.8 seconds after Send. Decide then if step 4 should mention it.

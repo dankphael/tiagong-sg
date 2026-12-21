@@ -30,7 +30,7 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 >
 > Pictures: ![](guide-images/01-profile-card.jpg) ![](guide-images/03-make-link-form.jpg) ![](guide-images/04-link-ready.jpg)
 >
-> The link works for 14 days or 40 recordings. If they say Yes, anyone on tiagongSG can hear the recording straight away. If they say No, only you and the people checking words hear it. You can play, check and **[Delete]** every recording from the same Profile card.
+> The link works for 14 days or 40 recordings. If they say Yes, their recordings are public as soon as they send them. If they say No, only you and our checkers can hear them. You can play, check and **[Delete]** every recording from the same Profile card.
 
 ---
 
@@ -44,7 +44,7 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 ![](guide-images/05-r-welcome-top.jpg) ![](guide-images/06-r-agree.jpg)
 
 **② 选择 · Choose who can hear you**
-[CLO 中文] Can other learners hear your voice? Tap **[可以 Yes]** or **[不可以 No]**. Yes: anyone on tiagongSG can hear your recording straight away. No: only your family member and the people checking words hear it. Both are fine.
+[CLO 中文] Can everyone hear your voice? Tap **[可以 Yes]**, and anyone can hear your recordings as soon as you send them. Tap **[不可以 No]**, and only your family member and our checkers can. Both are fine.
 ![](guide-images/07-r-who-can-hear.jpg)
 
 **③ 说 · Look at the word and say it**
@@ -62,7 +62,7 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 ---
 
 **Small print at the bottom (both languages, 16 pt): [CLO 中文]**
-> If you say Yes, your recording is public straight away. No name is shown unless your family chose one or you added one. Your family member can delete these recordings for you, any time. tiagongsg.com · [project email]
+> If you tapped Yes, your recordings are public as soon as you send them. No name is shown unless your family chose one or you added one. Your family member can delete these recordings for you, any time. tiagongsg.com · [project email]
 
 ---
 
@@ -95,7 +95,7 @@ copy.
 > 按一下链接。不用登入，不用下载，也不用密码。看完三个简单的说明，往下滑，再按【我已满18岁，同意】。
 
 **② 选择 · Choose who can hear you**
-> 别的学生可以听到您的声音吗？按【可以】，所有用 tiagongSG 的人马上就能听到您的录音。按【不可以】，只有您的家人和检查的人会听到。两个都没问题。
+> 可以让大家听到您的声音吗？按【可以】，录音一发送，大家就能听到。按【不可以】，只有您的家人和检查的人能听到。两个都没问题。
 
 **③ 说 · Look at the word and say it**
 > 屏幕上会出现一个大字。字太小？按【A+】。按黑色的【按一下开始说】。按钮变红，就是在录音了。用您家里平时的说法讲出来，讲完按【停】。
@@ -107,9 +107,8 @@ copy.
 > 想停就按【停一下】。屏幕会出现"谢谢您！"。还想多录几个，就按【再录几个】。
 
 **Small print at the bottom (16 pt):**
-> 如果您按了"可以"，录音会马上公开。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
+> 如果您按了"可以"，录音一发送就会公开。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
 
 Notes:
-- **Step ② wording.** "别的学生" means "other learners"; 学生 is how older
-  readers will understand it.
+- **Step ② wording** matches the app's screens in #135, with 大家 / "everyone" in the question (the CLO has asked the CTO to change it there too).
 - **The small print must match the family-link build.** It now says a Yes recording is public straight away. Don't use it before the CTO's screens say the same.
