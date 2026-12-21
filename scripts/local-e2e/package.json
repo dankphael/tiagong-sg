@@ -1,0 +1,10 @@
+{
+  "name": "tiagong-local-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Local end-to-end test database (PGlite) for tiagongSG. Never points at the live database.",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.4"
+  }
+}
