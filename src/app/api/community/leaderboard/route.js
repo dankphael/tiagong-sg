@@ -1,5 +1,5 @@
 import { query } from '@/lib/db';
-import { extractToken, verifyToken } from '@/lib/auth';
+import { hasActiveSession, requireAuth, sessionCacheHeaders } from '@/lib/auth';
 import { weekStartUtc } from '@/lib/sgWeek';
 import { dialects } from '@/data/staticData';
 import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
@@ -12,14 +12,15 @@ function displayName(row) {
   return publicName(row);
 }
 
-function rowToEntry(row) {
+// Gender is for signed-in members only (it picks the avatar).
+function rowToEntry(row, signedIn) {
   return {
     userId: row.id,
     name: displayName(row),
     // false when the member shows a nickname or no name: don't link the
     // row to a member page that would show their real name.
     linkable: linksToProfile(row),
-    gender: row.gender,
+    ...(signedIn ? { gender: row.gender } : {}),
     role: row.role,
     verified: !!row.verified,
     score: Number(row.score),
@@ -82,7 +83,7 @@ async function fetchBoard(board, dialect, from, to = null, limit = null) {
 }
 
 // Last week's top builder in each dialect: the "Voice of Hokkien" and so on.
-async function fetchVoices(from, to) {
+async function fetchVoices(from, to, signedIn) {
   const result = await query(
     `SELECT DISTINCT ON (c.dialect) c.dialect, u.id, u.first_name, u.last_name, ${creditColumns('u', { grouped: true })}, u.gender, u.role, u.verified,
             SUM(xe.amount) AS score, 1 AS rank
@@ -95,7 +96,7 @@ async function fetchVoices(from, to) {
      ORDER BY c.dialect, score DESC`,
     [from, to]
   );
-  return result.rows.map(r => ({ dialect: r.dialect, ...rowToEntry(r) }));
+  return result.rows.map(r => ({ dialect: r.dialect, ...rowToEntry(r, signedIn) }));
 }
 
 // GET ?board=learners|builders&dialect=<display name, optional> — public
@@ -103,6 +104,7 @@ async function fetchVoices(from, to) {
 // own rank even when outside the top 10.
 export async function GET(req) {
   try {
+    const signedIn = await hasActiveSession(req);
     const { searchParams } = new URL(req.url);
     const board = searchParams.get('board') === 'builders' ? 'builders' : 'learners';
     const dialect = searchParams.get('dialect') || null;
@@ -115,21 +117,20 @@ export async function GET(req) {
     // Last week's champions use the closed window [prevWeekStart, currentWeekStart).
     const [champRows, voices] = await Promise.all([
       fetchBoard(board, dialect, prevWeekStart, currentWeekStart, 3),
-      board === 'builders' && !dialect ? fetchVoices(prevWeekStart, currentWeekStart) : Promise.resolve([]),
+      board === 'builders' && !dialect ? fetchVoices(prevWeekStart, currentWeekStart, signedIn) : Promise.resolve([]),
     ]);
 
-    const token = extractToken(req);
-    const decoded = token ? verifyToken(token) : null;
+    const { decoded } = signedIn ? requireAuth(req) : { decoded: null };
     const meRow = decoded ? currentRows.find(r => r.id === decoded.userId) : null;
 
     return Response.json({
-      top: currentRows.slice(0, 10).map(rowToEntry),
-      me: meRow ? rowToEntry(meRow) : null,
-      champions: champRows.map(rowToEntry),
+      top: currentRows.slice(0, 10).map(r => rowToEntry(r, signedIn)),
+      me: meRow ? rowToEntry(meRow, signedIn) : null,
+      champions: champRows.map(r => rowToEntry(r, signedIn)),
       voices,
     }, {
       status: 200,
-      headers: { 'Cache-Control': 'public, max-age=60' },
+      headers: sessionCacheHeaders(signedIn),
     });
   } catch (error) {
     console.error('Error fetching leaderboard:', error);

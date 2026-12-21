@@ -300,10 +300,6 @@ export function AppProvider({ children }) {
       intent, offerings, availability, formats, region, interests, proficiency, bio, huayKuan,
       heritageStory, leaderboardOptOut,
     } = profileForm;
-    if (!gender) {
-      setAuthError("Please select your gender");
-      return Promise.resolve(false);
-    }
     setAuthError(null);
     return fetch("/api/users/profile", {
       method: "PATCH",
@@ -353,6 +349,9 @@ export function AppProvider({ children }) {
     setProgress({});
     setSelectedDialect(null);
     setBookmarks({});
+    // The member directory is for signed-in members only.
+    setRegisteredUsers([]);
+    profilesRequestedRef.current = false;
   }
 
   // The JWT is valid for 30 days with no refresh; nothing else in the app

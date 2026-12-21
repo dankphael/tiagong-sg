@@ -24,23 +24,24 @@ const CONTRIB_LABELS = {
 
 export default function MemberPage() {
   const params = useParams();
-  const { currentUser } = useApp();
-  const [profile, setProfile] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
+  const { currentUser, ready } = useApp();
+  // The server sends more to signed-in members, so a profile only counts for
+  // the member and session it was loaded for: signing out drops it at once.
+  const key = `${params.id}|${currentUser?.id || ''}`;
+  const [result, setResult] = useState({ key: null, profile: null });
+  const loading = result.key !== key;
+  const profile = loading ? null : result.profile;
 
   useEffect(() => {
-    setLoading(true);
-    setNotFound(false);
-    fetch(`/api/users/${params.id}/public`)
-      .then(r => {
-        if (r.status === 404) { setNotFound(true); return null; }
-        return r.ok ? r.json() : Promise.reject();
-      })
-      .then(data => { if (data) setProfile(data); })
-      .catch(() => setNotFound(true))
-      .finally(() => setLoading(false));
-  }, [params.id]);
+    if (!ready) return;
+    let cancelled = false;
+    const token = localStorage.getItem('auth_token');
+    fetch(`/api/users/${params.id}/public`, token ? { headers: { Authorization: `Bearer ${token}` } } : undefined)
+      .then(r => r.ok ? r.json() : null)
+      .catch(() => null)
+      .then(data => { if (!cancelled) setResult({ key, profile: data }); });
+    return () => { cancelled = true; };
+  }, [params.id, key, ready]);
 
   if (loading) {
     return (
@@ -51,7 +52,7 @@ export default function MemberPage() {
     );
   }
 
-  if (notFound || !profile) {
+  if (!profile) {
     return (
       <div style={{ maxWidth: 640, margin: '0 auto', padding: '64px 24px', textAlign: 'center' }}>
         <div style={{ fontSize: 40, marginBottom: 12 }}>🫥</div>
@@ -105,6 +106,13 @@ export default function MemberPage() {
           </div>
         )}
       </div>
+
+      {profile.signInForMore && (
+        <div className="card" style={{ padding: 24, marginBottom: 20, textAlign: 'center' }}>
+          <p style={{ fontSize: 15, color: 'var(--color-text)', margin: '0 0 14px' }}>Members can read more about each other here.</p>
+          <Link href={`/signin?next=${encodeURIComponent(`/member/${profile.id}`)}`} className="btn-primary" style={{ textDecoration: 'none' }}>Sign in to see more</Link>
+        </div>
+      )}
 
       {profile.heritageStory && (
         <div className="card" style={{ padding: 24, marginBottom: 20 }}>

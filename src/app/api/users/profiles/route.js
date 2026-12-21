@@ -1,6 +1,6 @@
 import { query } from '@/lib/db';
 import { getAvatar } from '@/lib/avatar';
-import { requireAuth } from '@/lib/auth';
+import { requireActiveAuth, sessionCacheHeaders } from '@/lib/auth';
 import { ageSql, ADULT_AGE } from '@/lib/age';
 import { notBlockedSql } from '@/lib/safety';
 
@@ -21,7 +21,7 @@ function ageBand(age) {
 // internet should be able to scrape without an account.
 export async function GET(req) {
   try {
-    const auth = requireAuth(req);
+    const auth = await requireActiveAuth(req);
     if (auth.error) {
       return Response.json({ error: auth.error }, { status: auth.status });
     }
@@ -88,7 +88,7 @@ export async function GET(req) {
       avatar: getAvatar(u.gender, u.role)
     }));
 
-    return Response.json(users, { status: 200 });
+    return Response.json(users, { status: 200, headers: sessionCacheHeaders(true) });
   } catch (error) {
     console.error('Error fetching profiles:', error);
     return Response.json({ error: 'Failed to fetch profiles' }, { status: 500 });

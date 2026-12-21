@@ -64,7 +64,6 @@ function SignInContent() {
     const errors = {};
     if (!form.firstName.trim()) errors.firstName = "Please enter your first name";
     if (!form.languageInterest) errors.languageInterest = "Pick a dialect you're learning";
-    if (!form.gender) errors.gender = "Please select your gender";
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) return;
 
@@ -119,17 +118,16 @@ function SignInContent() {
           </div>
 
           <div style={{ marginBottom: 16 }}>
-            <div id="signin-gender-label" style={{ fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Gender</div>
+            <div id="signin-gender-label" style={{ fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Gender <span style={{ fontWeight: 400, color: "var(--color-text-muted)" }}>(optional, tap again to clear)</span></div>
             <div role="group" aria-labelledby="signin-gender-label" style={{ display: "flex", gap: 12 }}>
               {[["male", Mars, "Male"], ["female", Venus, "Female"]].map(([val, Icon, label]) => (
-                <button key={val} type="button" onClick={() => setForm(f => ({ ...f, gender: val }))}
+                <button key={val} type="button" aria-pressed={form.gender === val} onClick={() => setForm(f => ({ ...f, gender: f.gender === val ? "" : val }))}
                   style={{ flex: 1, padding: "14px 12px", borderRadius: 12, border: "2px solid " + (form.gender === val ? "#A3271F" : "#E3D7C3"), background: form.gender === val ? "#F8E9E4" : "white", cursor: "pointer", fontFamily: "inherit", textAlign: "center" }}>
                   <div style={{ fontSize: 22, marginBottom: 4, display: "flex", justifyContent: "center" }}><Icon size={20} /></div>
                   <div style={{ fontWeight: 700, fontSize: 14, color: form.gender === val ? "#A3271F" : "#1B1511" }}>{label}</div>
                 </button>
               ))}
             </div>
-            {fieldErrors.gender && <div style={{ fontSize: 13, color: "#A3271F", marginTop: 6 }}>{fieldErrors.gender}</div>}
           </div>
 
           <div style={{ marginBottom: 24 }}>
