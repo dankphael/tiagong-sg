@@ -422,11 +422,11 @@ html {
 
 /* ── Responsive: Lesson ── */
 .mode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-.hear-record-link { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 12px 0; margin: -12px 0; }
+.hear-record-link { color: inherit; font-weight: 700; font-style: normal; text-decoration: underline; text-underline-offset: 3px; display: flex; align-items: center; justify-content: center; min-height: 44px; }
 .flashcard  { height: 310px; transition: height 0.3s ease; }
 /* A flipped card with an example sentence: tall enough that the example
    isn't cut off under "EXAMPLE" (Flashcards.js). */
-.flashcard.flashcard-tall { height: 450px; }
+.flashcard.flashcard-tall { height: 480px; }
 @media (prefers-reduced-motion: reduce) { .flashcard { transition: none; } }
 
 /* ── Responsive: Nav ── */
@@ -490,7 +490,7 @@ html {
   /* Lesson */
   .mode-grid { grid-template-columns: 1fr; gap: 8px; }
   .flashcard  { height: 320px; }
-  .flashcard.flashcard-tall { height: 490px; }
+  .flashcard.flashcard-tall { height: 520px; }
 
   /* Search */
   .search-layout { grid-template-columns: 1fr !important; }

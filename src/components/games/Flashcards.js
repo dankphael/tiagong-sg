@@ -40,8 +40,9 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
   const currentCard = cards[safeCardIndex];
   const currentWordId = currentCard && (currentCard.wordId || staticPhraseId(dialectId, selectedCategory, currentCard.phrase));
 
-  // Dictionary words have their own recording page (/record/<id>).
-  const recordHref = currentWordId && apiWords.some(w => w.id === currentWordId) ? `/record/${encodeURIComponent(currentWordId)}` : null;
+  // Only dictionary words have a recording page (/record/<id>); lesson
+  // phrases (s_...) would open a "not found" page.
+  const recordHref = currentWordId && !currentWordId.startsWith("s_") && apiWords.some(w => w.id === currentWordId) ? `/record/${encodeURIComponent(currentWordId)}` : null;
   const hasStories = hasLearnMode("situational-quiz", dialectId);
 
   function nextCard() {

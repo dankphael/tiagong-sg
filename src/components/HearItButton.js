@@ -38,7 +38,7 @@ const COMPACT_STYLE = { display: "inline-flex", alignItems: "center", gap: 5, ba
 // real `<button>`, for the one call site (StoryQuiz) that nests this inside
 // another button — a real nested <button> would be invalid HTML.
 //
-// `hideDisclaimer` suppresses the "Computer voice for now" line — use it only
+// `hideDisclaimer` suppresses the "Computer voice" line — use it only
 // where several of these render side by side (e.g. StoryQuiz's dialogue
 // options) so the same disclaimer doesn't repeat three or four times on one
 // screen; the Volume2 icon still marks each one as synthetic.
@@ -69,12 +69,9 @@ export default function HearItButton({ wordId, dialect, phrase, label = "Hear it
       </Trigger>
       {!clip && !hideDisclaimer && (
         <span style={{ fontSize: "0.875rem", color: mutedColor, fontStyle: "italic" }}>
-          Computer voice for now.
+          Computer voice. No real recording yet.
           {recordHref && (
-            <>
-              {" Know the real voice? "}
-              <Link href={recordHref} className="hear-record-link">Record it →</Link>
-            </>
+            <Link href={recordHref} className="hear-record-link">Know the real voice? Record it</Link>
           )}
           {onRecord && (
             <>
