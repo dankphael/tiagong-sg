@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Mail } from "lucide-react";
 import { CountUp } from "@/components/ui";
 import { useApp } from "@/components/AppProvider";
 import { dialects, huayKuan } from "@/data/staticData";
@@ -15,7 +15,6 @@ export default function AboutPage() {
   const { apiWords, loadDictionary } = useApp();
   const [aboutFaqOpen, setAboutFaqOpen] = useState(null);
   const [aboutStatsVisible, setAboutStatsVisible] = useState(false);
-  const [aboutCopied, setAboutCopied] = useState(null);
   const [learnerCount, setLearnerCount] = useState(0);
 
   useEffect(() => { loadDictionary(); }, [loadDictionary]);
@@ -44,7 +43,7 @@ export default function AboutPage() {
   }, [aboutStatsVisible]);
 
   return (
-    <div style={{ maxWidth: 860, margin: "0 auto", padding: "60px 24px" }} className="fade-up">
+    <div style={{ maxWidth: 860, margin: "0 auto", padding: "60px 24px" }}>
 
       {/* 1. HERO */}
       <div style={{ textAlign: "center", marginBottom: 56 }}>
@@ -98,10 +97,10 @@ export default function AboutPage() {
           }
         ].map((s) => (
           <div key={s.title} style={{ background: "white", borderRadius: 16, padding: "28px 30px", marginBottom: 18, boxShadow: "0 2px 12px rgba(0,0,0,0.04)", border: "1px solid #EBE1CF" }}>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", fontWeight: 700, color: "#1B1511", marginBottom: 12 }}>{s.title}</div>
-            <p style={{ color: "#5E4F3E", lineHeight: 1.75, fontSize: "0.9375rem" }}>{s.body}</p>
+            <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", fontWeight: 700, color: "#1B1511", margin: "0 0 12px" }}>{s.title}</h3>
+            <p style={{ color: "#5E4F3E", lineHeight: 1.75, fontSize: "1rem", maxWidth: "65ch" }}>{s.body}</p>
             {s.quote && (
-              <div style={{ marginTop: 16, paddingLeft: 16, borderLeft: "3px solid #A3271F", fontFamily: "var(--font-chinese)", fontStyle: "italic", color: "#6E5B46", fontSize: "0.875rem", lineHeight: 1.6 }}>
+              <div style={{ marginTop: 16, paddingLeft: 16, borderLeft: "3px solid #A3271F", fontFamily: "var(--font-chinese)", fontStyle: "italic", color: "#6E5B46", fontSize: "1rem", lineHeight: 1.6 }}>
                 {s.quote}
               </div>
             )}
@@ -122,8 +121,8 @@ export default function AboutPage() {
             <button key={s.num} type="button" onClick={() => router.push(s.target)} className="about-step-card"
               style={{ borderTopColor: s.color, textAlign: "left", width: "100%", font: "inherit", color: "inherit" }}>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: "2.375rem", fontWeight: 700, color: s.color, lineHeight: 1, marginBottom: 12 }}>0{s.num}</div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.25rem", fontWeight: 700, color: "#1B1511", marginBottom: 8 }}>{s.title}</div>
-              <p style={{ color: "#5E4F3E", lineHeight: 1.6, fontSize: "0.875rem" }}>{s.desc}</p>
+              <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.25rem", fontWeight: 700, color: "#1B1511", margin: "0 0 8px" }}>{s.title}</h3>
+              <p style={{ color: "#5E4F3E", lineHeight: 1.6, fontSize: "1rem" }}>{s.desc}</p>
               <div style={{ marginTop: 14, color: s.color, fontSize: "0.875rem", fontWeight: 600, letterSpacing: 0.5 }}>Go &rarr;</div>
             </button>
           ))}
@@ -132,8 +131,8 @@ export default function AboutPage() {
 
       {/* 5. FOUNDER NOTE */}
       <div style={{ background: "linear-gradient(135deg, #FDF6EE, #EFE6D6)", borderRadius: 16, padding: "32px 36px", marginBottom: 64, border: "1px solid #EDE0CC" }}>
-        <div style={{ fontFamily: "var(--font-serif)", fontSize: "0.8125rem", fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 16 }}>Founder Note</div>
-        <p style={{ color: "#3D2A18", fontSize: "1rem", lineHeight: 1.8, fontStyle: "italic", margin: 0 }}>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "0.8125rem", fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 16 }}>Founder Note</h2>
+        <p style={{ color: "#3D2A18", fontSize: "1rem", lineHeight: 1.8, fontStyle: "italic", margin: 0, maxWidth: "65ch" }}>
           Built by <strong style={{ fontStyle: "normal", color: "#1B1511" }}>Raphael</strong>, a Singaporean who spent much of his childhood in his grandparents&apos; Teochew-speaking household. Nostalgic for those days, he is building a platform where the social significance of culture and heritage can still shine in an increasingly monolingual Singapore.
         </p>
       </div>
@@ -141,14 +140,14 @@ export default function AboutPage() {
       {/* 6. BECOME A DIALECT CURATOR */}
       <div style={{ background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 50%, #3D1F10 100%)", borderRadius: 20, padding: "40px 36px", marginBottom: 64, border: "1px solid #3D2A18" }}>
         <div style={{ textAlign: "center", marginBottom: 28 }}>
-          <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 14 }}>Join the Team</div>
+          <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: "var(--color-gold-light)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 14 }}>Join the Team</div>
           <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "2.125rem", fontWeight: 700, color: "#F4EDE1", lineHeight: 1.2, marginBottom: 14 }}>
             Speak a dialect fluently?<br /><em style={{ color: "#E8D4A8" }}>Help validate our dictionary.</em>
           </h2>
-          <p style={{ color: "#C9B58E", fontSize: "0.9375rem", lineHeight: 1.7, maxWidth: 600, margin: "0 auto" }}>
+          <p style={{ color: "#C9B58E", fontSize: "1rem", lineHeight: 1.7, maxWidth: 600, margin: "0 auto" }}>
             Right now, our phrases are drafted with the help of AI (Qwen and Claude), and language is dynamic — spellings, meanings, and everyday usage shift between generations and families. That&apos;s why corrections, pronunciations, examples, and alternate meanings from fluent speakers go live immediately on the <Link href="/contribute" style={{ color: "#F4EDE1", textDecoration: "underline" }}>Contribute</Link> page — credited to you — and the community&apos;s own votes decide what rings true to how the dialect is actually spoken. Our <strong style={{ color: "#F4EDE1" }}>Language Custodians</strong>{" "}focus on the one thing that still needs a human gate: approving brand-new words before they join the dictionary, plus handling flagged issues and removing anything that shouldn&apos;t be up.
           </p>
-          <p style={{ color: "#C9B58E", fontSize: "0.9375rem", lineHeight: 1.7, maxWidth: 600, margin: "12px auto 0" }}>
+          <p style={{ color: "#C9B58E", fontSize: "1rem", lineHeight: 1.7, maxWidth: 600, margin: "12px auto 0" }}>
             <Link href="/how-we-write" style={{ color: "#F4EDE1", textDecoration: "underline", fontWeight: 600 }}>How we write dialects</Link>: the characters, the one spelling system we use for each dialect, and what &ldquo;AI draft&rdquo; and &ldquo;Checked&rdquo; mean.
           </p>
         </div>
@@ -160,11 +159,11 @@ export default function AboutPage() {
               className="about-curator-card"
               style={{ borderColor: `${d.color}66`, background: `${d.color}11` }}
             >
-              <div style={{ fontFamily: "var(--font-chinese-display)", fontSize: "1.375rem", fontWeight: 700, color: d.color, marginBottom: 4 }}>{d.chinese}</div>
+              <div style={{ fontFamily: "var(--font-chinese-display)", fontSize: "1.375rem", fontWeight: 700, color: "var(--color-gold-light)", marginBottom: 4 }}>{d.chinese}</div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.0625rem", fontWeight: 700, color: "#F4EDE1", marginBottom: 8 }}>
                 {d.name}<br />Custodian
               </div>
-              <div style={{ fontSize: "0.8125rem", color: d.color, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase" }}>Apply &rarr;</div>
+              <div style={{ fontSize: "0.875rem", color: "var(--color-on-dark)", fontWeight: 700, letterSpacing: 1, textTransform: "uppercase" }}>Apply &rarr;</div>
             </Link>
           ))}
         </div>
@@ -188,13 +187,14 @@ export default function AboutPage() {
             <div key={i} id={item.id} className="about-faq-item" style={{ scrollMarginTop: 90, background: "white", borderRadius: 12, marginBottom: 10, border: "1px solid #EBE1CF", overflow: "hidden" }}>
               <button
                 onClick={() => setAboutFaqOpen(open ? null : i)}
-                style={{ width: "100%", textAlign: "left", padding: "18px 22px", background: "transparent", border: "none", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: "inherit", fontSize: "0.9375rem", fontWeight: 600, color: "#1B1511" }}
+                style={{ width: "100%", textAlign: "left", padding: "18px 22px", background: "transparent", border: "none", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: "inherit", fontSize: "1rem", fontWeight: 600, color: "#1B1511", minHeight: 48 }}
+                aria-expanded={open}
               >
                 <span>{item.q}</span>
-                <span style={{ color: "#A3271F", fontSize: "1.125rem", transform: open ? "rotate(45deg)" : "rotate(0)", transition: "transform 0.2s" }}>+</span>
+                <span aria-hidden="true" style={{ color: "#A3271F", fontSize: "1.125rem", transform: open ? "rotate(45deg)" : "rotate(0)", transition: "transform 0.2s" }}>+</span>
               </button>
               {open && (
-                <div style={{ padding: "0 22px 20px", color: "#5E4F3E", lineHeight: 1.75, fontSize: "0.9063rem" }}>
+                <div style={{ padding: "0 22px 20px", color: "#5E4F3E", lineHeight: 1.75, fontSize: "1rem", maxWidth: "65ch" }}>
                   {item.a}
                 </div>
               )}
@@ -217,8 +217,8 @@ export default function AboutPage() {
               <li key={title} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
                 <span style={{ color: "#A3271F", fontSize: "1.25rem", lineHeight: 1.2, flexShrink: 0 }}><ChevronRight size={16} /></span>
                 <div>
-                  <div style={{ fontWeight: 700, color: "#1B1511", marginBottom: 2, fontSize: "0.9375rem" }}>{title}</div>
-                  <div style={{ color: "#5E4F3E", lineHeight: 1.6, fontSize: "0.875rem" }}>{desc}</div>
+                  <div style={{ fontWeight: 700, color: "#1B1511", marginBottom: 2, fontSize: "1rem" }}>{title}</div>
+                  <div style={{ color: "#5E4F3E", lineHeight: 1.6, fontSize: "1rem" }}>{desc}</div>
                 </div>
               </li>
             ))}
@@ -230,11 +230,11 @@ export default function AboutPage() {
       <div style={{ marginBottom: 64 }}>
         <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "0.8125rem", fontWeight: 700, color: "#A3271F", letterSpacing: 3, textTransform: "uppercase", marginBottom: 20 }}>Get In Touch</h2>
         <div style={{ background: "white", borderRadius: 16, padding: "28px 32px", border: "1px solid #EBE1CF", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}>
-          <p style={{ color: "#5E4F3E", fontSize: "0.9375rem", lineHeight: 1.7, marginBottom: 16 }}>
+          <p style={{ color: "#5E4F3E", fontSize: "1rem", lineHeight: 1.7, marginBottom: 16, maxWidth: "65ch" }}>
             Spotted a translation error? Flag it directly on the entry in the <Link href="/dictionary" style={{ color: "#A3271F", fontWeight: 700 }}>Dictionary</Link> — no email needed.
             For everything else, email us directly at{" "}
             <a href="mailto:raphaeleeingwi@gmail.com" style={{ color: "#A3271F", fontWeight: 700, textDecoration: "none" }}>raphaeleeingwi@gmail.com</a>
-            {" "}— or use one of the prefilled subject lines below:
+            {" "}or tap one of these:
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {[
@@ -292,37 +292,27 @@ Best regards,
 [Contact email]`
               }
             ].map(({ label, template }) => {
-              const isCopied = aboutCopied === label;
+              const [subject, ...rest] = template.split("\n");
+              const href = `mailto:raphaeleeingwi@gmail.com?subject=${encodeURIComponent(subject.replace(/^Subject: /, ""))}&body=${encodeURIComponent(rest.join("\n").trim())}`;
               return (
-                <button
-                  key={label}
-                  onClick={() => {
-                    const clipboardText = `To: raphaeleeingwi@gmail.com\n\n${template}`;
-                    if (typeof navigator !== "undefined" && navigator.clipboard) {
-                      navigator.clipboard.writeText(clipboardText).then(() => {
-                        setAboutCopied(label);
-                        setTimeout(() => setAboutCopied(c => (c === label ? null : c)), 2000);
-                      }).catch(() => {});
-                    }
-                  }}
-                  style={{ display: "inline-block", padding: "8px 14px", borderRadius: 999, background: isCopied ? "#A3271F" : "#FDF6EE", border: `1px solid ${isCopied ? "#A3271F" : "#EDE0CC"}`, color: isCopied ? "#F4EDE1" : "#5E4F3E", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "background 0.2s, color 0.2s, border-color 0.2s" }}
-                >
-                  {isCopied ? "Template copied!" : label}
-                </button>
+                <a key={label} href={href}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 48, padding: "0 18px", borderRadius: 999, background: "#FDF6EE", border: "1px solid #CDB894", color: "#1B1511", fontSize: "1rem", fontWeight: 600, textDecoration: "none" }}>
+                  <Mail size={18} color="#A3271F" aria-hidden="true" /> {label}
+                </a>
               );
             })}
           </div>
-          <div style={{ marginTop: 12, color: "var(--color-text-muted)", fontSize: "0.8125rem", fontStyle: "italic" }}>
-            Tip: clicking a button copies the full email template to your clipboard. Fill in the bracketed fields and send to raphaeleeingwi@gmail.com
-          </div>
+          <p style={{ margin: "12px 0 0", color: "var(--color-text-secondary)", fontSize: "1rem", lineHeight: 1.6 }}>
+            Each button opens your email app with a message started for you. Fill in the parts in [brackets], then send.
+          </p>
         </div>
       </div>
 
       {/* 10. MULTI-CTA FOOTER BANNER */}
       <div style={{ background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 50%, #3D1F10 100%)", borderRadius: 20, padding: "40px 32px", textAlign: "center", border: "1px solid #3D2A18" }}>
-        <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.875rem", fontWeight: 700, color: "#F4EDE1", marginBottom: 10 }}>
-          Ready to <em style={{ color: "#A3271F" }}>tiagong</em>?
-        </h3>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "1.875rem", fontWeight: 700, color: "#F4EDE1", marginBottom: 10 }}>
+          Ready to <em style={{ color: "var(--color-gold-light)" }}>tiagong</em>?
+        </h2>
         <p style={{ color: "#C9B58E", fontSize: "0.875rem", marginBottom: 24 }}>
           Pick a path. Every phrase you learn keeps a thread of Singapore alive.
         </p>
