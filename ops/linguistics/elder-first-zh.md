@@ -77,7 +77,7 @@ copy.
 > 按一下链接。不用登入，不用下载，也不用密码。看完三个简单的说明，往下滑，再按【我已满18岁，同意】。
 
 **② 选择 · Choose who can hear you**
-> 别的学生可以听到您的声音吗？按【可以】，所有用 tiagongSG 的人马上就能听到您的录音。按【不可以】，只有您的家人和检查的人会听到。两个都没问题。
+> 可以让大家听到您的声音吗？按【可以】，录音一发送，大家就能听到。按【不可以】，只有您的家人和检查的人能听到。两个都没问题。
 
 **③ 说 · Look at the word and say it**
 > 屏幕上会出现一个大字。字太小？按【A+】。按黑色的【按一下开始说】。按钮变红，就是在录音了。用您家里平时的说法讲出来，讲完按【停】。
@@ -89,13 +89,13 @@ copy.
 > 想停就按【停一下】。屏幕会出现"谢谢您！"。还想多录几个，就按【再录几个】。
 
 **Small print at the bottom (16 pt):**
-> 如果您按了"可以"，录音会马上公开。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
+> 如果您按了"可以"，录音一发送就会公开。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
 
 Notes:
 - **"Checker" is 检查的人** everywhere an older speaker reads it, on the app
   screens and on paper. 审核员 is an office word. (CLO, 2026-12-21)
-- **Step ② wording.** "别的学生" means "other learners"; 学生 is how older
-  readers will understand it.
+- **Step ② wording.** It asks about 大家 (everyone), not 学生 (learners),
+  because a Yes makes the recording public to anyone. It matches the app (#135).
 - **Family-link recordings are public at once after a Yes** (owner's decision,
   2026-12-21, passed on by the GM). Step ② and the small print now say so; the
   earlier "a checker listens first" line is gone. Use this version only when
