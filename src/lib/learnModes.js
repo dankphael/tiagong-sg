@@ -3,17 +3,20 @@
 // (posts, the CMO's copy, the game's own report tag) say "story-quiz";
 // before this map those links fell through to Flashcards.
 
-// Story Quiz is switched off until the CLO rewrites its content (some of
-// the "correct" answers are garbled). While false it is left out of every
-// menu and link, and ?mode=story-quiz / situational-quiz opens the default
-// game. Set to true to bring it back; nothing else needs to change.
-export const STORY_QUIZ_ENABLED = false;
+// Story Quiz has checked stories (src/data/storyQuizzesChecked.js) for these
+// dialects only. Everywhere else it is left out of the menu and links, and
+// ?mode=story-quiz opens the default game. Add a dialect here once the CLO
+// has checked stories for it.
+export const STORY_QUIZ_DIALECTS = ["hokkien", "cantonese"];
 
-const ALL_MODE_IDS = [
+export const LEARN_MODE_IDS = [
   "flashcards", "situational-quiz", "completing-sentence", "speed-round",
   "daily-challenge", "reverse-cards", "review",
 ];
-export const LEARN_MODE_IDS = ALL_MODE_IDS.filter(m => STORY_QUIZ_ENABLED || m !== "situational-quiz");
+
+export function hasLearnMode(mode, dialectId) {
+  return LEARN_MODE_IDS.includes(mode) && (mode !== "situational-quiz" || STORY_QUIZ_DIALECTS.includes(dialectId));
+}
 
 const MODE_ALIASES = {
   "story-quiz": "situational-quiz",

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from "next/link";
 import { Play, Volume2 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { playClip, playSynthetic } from "@/lib/audioPlayback";
@@ -31,6 +32,8 @@ const COMPACT_STYLE = { display: "inline-flex", alignItems: "center", gap: 5, ba
 // disclaimer so the nudge leads straight into a contribution — omit it where
 // there's no reachable submission flow (e.g. mid-game).
 //
+// `recordHref` renders the same nudge as a link to the word's recording page.
+//
 // `as="span"` renders the trigger as a `span[role="button"]` instead of a
 // real `<button>`, for the one call site (StoryQuiz) that nests this inside
 // another button — a real nested <button> would be invalid HTML.
@@ -39,7 +42,7 @@ const COMPACT_STYLE = { display: "inline-flex", alignItems: "center", gap: 5, ba
 // where several of these render side by side (e.g. StoryQuiz's dialogue
 // options) so the same disclaimer doesn't repeat three or four times on one
 // screen; the Volume2 icon still marks each one as synthetic.
-export default function HearItButton({ wordId, dialect, phrase, label = "Hear it", compact = false, style, className, onRecord, mutedColor = "var(--color-text-muted)", as = "button", hideDisclaimer = false, align = "flex-start" }) {
+export default function HearItButton({ wordId, dialect, phrase, label = "Hear it", compact = false, style, className, onRecord, recordHref, mutedColor = "var(--color-text-muted)", as = "button", hideDisclaimer = false, align = "flex-start" }) {
   const { overlay, showToast } = useApp();
   const clip = wordId ? topPronunciation(overlay.variants[wordId]) : null;
 
@@ -65,8 +68,14 @@ export default function HearItButton({ wordId, dialect, phrase, label = "Hear it
         {clip ? `${label} — ${clip.contributor_name || "a contributor"}` : label}
       </Trigger>
       {!clip && !hideDisclaimer && (
-        <span style={{ fontSize: "0.8125rem", color: mutedColor, fontStyle: "italic" }}>
+        <span style={{ fontSize: "0.875rem", color: mutedColor, fontStyle: "italic" }}>
           Computer voice for now.
+          {recordHref && (
+            <>
+              {" Know the real voice? "}
+              <Link href={recordHref} className="hear-record-link">Record it →</Link>
+            </>
+          )}
           {onRecord && (
             <>
               {" Know how it sounds? "}

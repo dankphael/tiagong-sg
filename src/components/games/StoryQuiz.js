@@ -1,12 +1,19 @@
 'use client';
 
 import { useState } from "react";
-import { AnnotatedText, DialectTooltip } from "@/components/ui";
+import { AnnotatedText, DialectTooltip, DraftBadge } from "@/components/ui";
 import { ArrowRight, MessageCircle, Repeat } from "lucide-react";
-import { situationalQuizzes } from "@/data/staticData";
+import { checkedStoryQuizzes } from "@/data/storyQuizzesChecked";
 import { ResultsScreen } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
 import HearItButton from "@/components/HearItButton";
+
+// The data lists the right answer first in every scene. This puts the options
+// in a mixed order that stays the same each time the scene is shown.
+function mixOptions(cue) {
+  const rank = (text) => { let h = 7; for (const ch of text) h = (h * 31 + ch.codePointAt(0)) % 1000003; return h; };
+  return [...cue.dialogues].sort((a, b) => rank(cue.context + a.phrase) - rank(cue.context + b.phrase));
+}
 
 export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
   const [quizIndex, setQuizIndex] = useState(0);
@@ -16,7 +23,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
 
-  const quizzes = situationalQuizzes[dialectId] || [];
+  const quizzes = checkedStoryQuizzes[dialectId] || [];
   if (quizzes.length === 0) return <div style={{ textAlign: "center", padding: "40px", color: "#6E5B46" }}>No quizzes available for this dialect yet.</div>;
   const quiz = quizzes[quizIndex];
   const totalScenes = quiz.cues.length;
@@ -41,13 +48,13 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
     );
   }
 
-  const cue = quiz.cues[cueIndex];
+  const cue = { ...quiz.cues[cueIndex], dialogues: mixOptions(quiz.cues[cueIndex]) };
   return (
     <div>
       {/* Header: score + progress */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
         <div style={{ fontSize: "0.875rem", color: "#5E4F3E" }}>
-          <span style={{ fontWeight: 700, color: "#1B1511" }}>{quiz.title}</span>
+          <span style={{ fontWeight: 700, color: "#1B1511" }}>{quiz.title}</span> <DraftBadge />
         </div>
         <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: 20, padding: "4px 14px", fontSize: "0.875rem", fontWeight: 700, color: dialect.color }}>
           {score} / {totalScenes} ✓
@@ -94,7 +101,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
           <span style={{ fontSize: "1.375rem" }}>{cue.dialogues[selectedAnswer]?.correct ? "✅" : "❌"}</span>
           <div>
             <div style={{ fontWeight: 700, fontSize: "0.875rem", color: cue.dialogues[selectedAnswer]?.correct ? "#2F6B5A" : "#A3271F" }}>
-              {cue.dialogues[selectedAnswer]?.correct ? "Correct!" : "Not quite."}
+              {cue.dialogues[selectedAnswer]?.correct ? "Correct!" : `Not quite. "${cue.dialogues[selectedAnswer]?.meaning}" doesn't fit here.`}
             </div>
             {!cue.dialogues[selectedAnswer]?.correct && (
               <div style={{ fontSize: "0.8125rem", color: "#5E4F3E", marginTop: 2 }}>
@@ -126,7 +133,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
               <span onClick={(e) => e.stopPropagation()} style={{ display: "inline-block", marginTop: 6 }}>
                 <HearItButton dialect={dialectId} phrase={dialogue.phrase} label="Hear" compact as="span" hideDisclaimer
                   className="btn-tts"
-                  style={{ padding: "4px 12px", background: `${dialect.color}10`, border: `1px solid ${dialect.color}30`, borderRadius: 12, color: dialect.color }} />
+                  style={{ minHeight: 44, padding: "4px 14px", background: `${dialect.color}10`, border: `1px solid ${dialect.color}30`, borderRadius: 12, color: dialect.color }} />
               </span>
               {showResult && isCorrect && <span style={{ float: "right", fontSize: "1.125rem", marginTop: -20 }}>✓</span>}
               {showResult && isSelected && !isCorrect && <span style={{ float: "right", fontSize: "1.125rem", marginTop: -20 }}>✗</span>}

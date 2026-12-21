@@ -44,7 +44,6 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
     return (
       <div style={{ textAlign: "center", padding: "60px 24px" }}>
         <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Trophy size={56} /></div>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", color: "#1B1511", marginBottom: 12 }}>Daily Challenge</h2>
         <p style={{ color: "#5E4F3E", fontSize: "0.9375rem", marginBottom: 16, maxWidth: 400, margin: "0 auto 16px" }}>
           {dailyCompleted
             ? `You've already completed today's challenge. Play again for practice — no points or streak this time.`

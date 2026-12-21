@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useApp } from "@/components/AppProvider";
 import Signboard from "@/components/Signboard";
 import { dialects } from "@/data/staticData";
-import { resolveLearnMode, LEARN_MODE_LABELS } from "@/lib/learnModes";
+import { resolveLearnMode, hasLearnMode, LEARN_MODE_LABELS } from "@/lib/learnModes";
 
 export default function LearnIndexPage() {
   const { progress } = useApp();
@@ -32,15 +32,16 @@ export default function LearnIndexPage() {
       <div className="divider-clouds" role="presentation" />
       <div className="learn-grid">
         {dialects.map(d => {
+          const cardMode = hasLearnMode(mode, d.id) ? mode : null;
           const started = Object.keys(progress).some(k => k.startsWith(d.id));
           return (
-            <Link key={d.id} href={mode ? `/learn/${d.id}?mode=${mode}` : `/learn/${d.id}`} className="learn-card" style={{ "--seal-color": d.color }}>
+            <Link key={d.id} href={cardMode ? `/learn/${d.id}?mode=${cardMode}` : `/learn/${d.id}`} className="learn-card" style={{ "--seal-color": d.color }}>
               <Image src={`/images/emblem-${d.id}.webp`} alt="" width={96} height={96} className="learn-card-emblem" />
               <div>
                 <div className="learn-card-name">{d.name} <span lang="zh">{d.chinese}</span></div>
                 <p className="learn-card-desc">{d.description}</p>
                 <div className="learn-card-meta">{d.origin} · {d.speakers}</div>
-                <div className="learn-card-cta">{mode ? `Start ${LEARN_MODE_LABELS[mode]} →` : started ? "Continue where you left off →" : "Start →"}</div>
+                <div className="learn-card-cta">{cardMode ? `Start ${LEARN_MODE_LABELS[cardMode]} →` : started ? "Continue where you left off →" : "Start →"}</div>
               </div>
             </Link>
           );
