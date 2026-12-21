@@ -71,6 +71,7 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 - **No reading aloud:** let them say it naturally. If they say "we don't say it like that", that's the most useful recording of all, so record their way.
 - **No pressure:** two words is fine. The link keeps working, so come back another day (up to 14 days).
 - **Only adults:** if a child wants to try, the link asks them to fetch an adult instead.
+- **Adding a name:** a nickname is best. After a Yes, it shows as soon as she taps Send, so no phone numbers or addresses.
 - **Don't record:** anyone who hasn't said yes, or any other person's name, address or phone number.
 - **If you see these:**
   - "This link has ended": make a new link.

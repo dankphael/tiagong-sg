@@ -7,11 +7,12 @@
 
 **Before printing, all of these must be done:**
 - [ ] The app's screens match the guide's step 2 and small print (Yes: public straight away; No: only the family member and the people checking words).
-- [ ] #130 and #134 (the link maker's full-name fix) are live.
-- [ ] Screenshots are retaken with #134 (setup in #132), once the CLO confirms #134's Chinese and the setup's seed works on this stack. Replace the files in `../guide-images/`:
-  - `01`: "录音" now stays on one line.
-  - `05` and `11`: they still show 审核员; the text says 检查的人.
-  - `07`: the yes/no wording changes.
+- [ ] #130, #134 (the link maker's full-name fix) and #135 (Yes is public straight away) are live.
+- [ ] Screenshots are retaken from a build with #134 and #135 (setup in #132), once the CLO confirms the Chinese and the setup's seed works on that stack. Replace the files in `../guide-images/`:
+  - `01`: "录音" now stays on one line, and the quest line changes.
+  - `04`: still says "Nothing is public until a checker approves it".
+  - `05`, `07` and `11`: the welcome, yes/no and thank-you wording changes.
+  - `06`: shows the end of the welcome points, so retake it with `05`.
   - `08`, `09`, `10`: check the A−/A+ look, and retake if it changed.
   - The new "已发送，谢谢！ Sent, thank you!" message shows for 1.8 seconds after Send. Decide then if step 4 should mention it.
 - [ ] The real QR code is in, pointing at a page that says clearly who will hear the recording, and test-scanned from 1 m.
