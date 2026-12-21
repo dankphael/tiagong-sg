@@ -21,7 +21,7 @@ something different, those win and this text changes with them. CLO,
 **Full (on /signin and the first record screen):**
 
 > **录音之前，请先看一看**
-> - **录音做什么用：** 我们会保存您的录音，让大家听到这个词真正怎么说。审核员会先听，批准以后才会给别人听到。
+> - **录音做什么用：** 我们会保存您的录音，让大家听到这个词真正怎么说。检查的人会先听，批准以后才会给别人听到。
 > - **您的名字：** 显示什么由您决定：真名、化名，或者不显示名字。
 > - **删除：** 您随时可以在"我的资料"里自己删除录音，也可以写电邮到［项目电邮］，我们帮您删除。
 > - **我们绝不** 出售您的声音，不拿来做广告，也不交给其他公司。
@@ -77,7 +77,7 @@ copy.
 > 按一下链接。不用登入，不用下载，也不用密码。看完三个简单的说明，往下滑，再按【我已满18岁，同意】。
 
 **② 选择 · Choose who can hear you**
-> 别的学生可以听到您的声音吗？请按【可以】或【不可以】。按"不可以"，就只有审核员会听到。两个都没问题。
+> 别的学生可以听到您的声音吗？请按【可以】或【不可以】。按"不可以"，就只有检查的人会听到。两个都没问题。
 
 **③ 说 · Look at the word and say it**
 > 屏幕上会出现一个大字。字太小？按【A+】。按黑色的【按一下开始说】。按钮变红，就是在录音了。用您家里平时的说法讲出来，讲完按【停】。
@@ -89,9 +89,11 @@ copy.
 > 想停就按【停一下】。屏幕会出现"谢谢您！"。还想多录几个，就按【再录几个】。
 
 **Small print at the bottom (16 pt):**
-> 别人听到您的声音之前，审核员会先听。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
+> 别人听到您的声音之前，检查的人会先听。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
 
 Notes:
+- **"Checker" is 检查的人** everywhere an older speaker reads it, on the app
+  screens and on paper. 审核员 is an office word. (CLO, 2026-12-21)
 - **Step ② wording.** "别的学生" means "other learners"; 学生 is how older
   readers will understand it.
 - **The small print must match the family-link build.** It says a checker listens first. That's
