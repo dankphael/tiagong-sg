@@ -206,7 +206,7 @@ export default function FamilyLinksCard() {
             <legend style={{ fontSize: "0.9375rem", fontWeight: 600, marginBottom: 6 }}>Credit on the recordings</legend>
             {[
               ["family", `"${NEUTRAL}"`],
-              ["name", `"${[currentUser.firstName, currentUser.lastName].filter(Boolean).join(" ") || "Your name"}'s family" (18 and over)`],
+              ["name", `Your public name, e.g. "${currentUser.firstName || "Your name"}'s family" (18 and over)`],
               ["place", `"Recorded at …" a centre or event (18 and over)`],
             ].map(([v, text]) => (
               <label key={v} style={{ display: "flex", gap: 10, alignItems: "center", fontSize: "0.9375rem", lineHeight: 1.45, minHeight: 44, cursor: "pointer" }}>
