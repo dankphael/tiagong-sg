@@ -7,8 +7,8 @@
 // changed only where it promised something the app doesn't do yet:
 //   - recordings go public straight away today (a checker can remove
 //     them); "a checker listens first" comes with the review queue;
-//   - the name shown is the profile name or a nickname; "nothing at all"
-//     comes with the alias option (plan item 5);
+//   - the name shown is the first name unless the member chose otherwise
+//     (#142; ops/marketing/ux-handoff-copy.md section 8);
 //   - delete is "tap Delete on it" (#93), not "from your profile";
 //   - "We never" keeps only what /privacy says: no selling, no adverts.
 //     Vercel and Supabase host the data, so "never share it with other
@@ -19,8 +19,8 @@
 // for the matching 中文 whenever an English line changes.
 export const CONSENT_COPY = {
   short: {
-    en: "Your recording helps teach the dialect. It shows with your profile name or a nickname, and you can delete it any time.",
-    zh: "您的录音会用来教大家说方言。录音会显示您资料里的名字或化名，您随时可以删除。",
+    en: "Your recording helps teach the dialect. It shows your first name, unless you choose another name or no name in your profile. You can delete it any time.",
+    zh: "您的录音会用来教大家说方言。录音会显示您的名字，不显示姓氏。您可以在个人资料里改用别的名字，或者不显示名字。您随时可以删除录音。",
   },
   full: {
     title: { en: "Before you record", zh: "录音之前，请先看一看" },
@@ -31,7 +31,7 @@ export const CONSENT_COPY = {
       },
       {
         label: { en: "Your name:", zh: "您的名字：" },
-        text: { en: "we show the name on your profile. You can change it to a nickname any time.", zh: "我们会显示您资料里的名字。您随时可以改成化名。" },
+        text: { en: "we show your first name. In your profile, you can choose your full name, a nickname or no name instead. You can change this any time.", zh: "我们会显示您的名字，不显示姓氏。您可以在个人资料里改成全名、化名，或者不显示名字，随时都可以改。" },
       },
       {
         label: { en: "Deleting:", zh: "删除：" },

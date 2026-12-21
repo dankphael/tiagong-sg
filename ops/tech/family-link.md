@@ -86,6 +86,12 @@ ALTER TABLE contributions ADD COLUMN family_link_id INT REFERENCES family_links(
 - **Dictionary words:** on the word's card and pop-up, as for members' recordings.
 - **Sprint words** (most links): on the word's own page, `/record/<dialect>/<word>`, with Play, votes and, for admins and that dialect's custodians, Remove. Report appears there once #75 is merged. All dialects share a sprint word's id, so the page lists only its own dialect. It shows only the saved credit.
 
+## Signed-out ways in (22 Dec 2026)
+
+- **/contribute, signed out:** three steps, a microphone test (up to 5 seconds, kept in the page's memory, never uploaded), "Record a word, no account needed" (one button per dialect, `/record/start/<dialect>`: the 100-word list if there is one, otherwise one everyday word with no recording), and a card for this feature that signs in and opens Profile → `#family-link`.
+- **"Record it" on a word, signed out:** opens `/record/<word id>`, where a guest can record or sign in and come back to the same word.
+- **Preview in WhatsApp:** every link shows the same picture (`/images/family-link-share.jpg`) and text. No name, dialect or token.
+
 ## Words on the link
 
 The link is fixed to one dialect and a list made when it's created:
@@ -148,7 +154,7 @@ Words that already have an approved recording are skipped, and there are at most
 
 **Member: Profile → "录音 Record with your family"**
 1. The card: "Help an older family member record words in their dialect. Make a link and send it to them on WhatsApp." Button **Make a family link**.
-2. Make: **Which dialect?** (one button per dialect) → "Who is it for? (only you see this)", e.g. Ah Ma → adults only: a checkbox **Credit them as "{name}'s family"** (otherwise "A tiagongSG family") → **Make link** / **Cancel**.
+2. Make: **Which dialect?** (one button per dialect) → "Who is it for? (only you see this)", e.g. Ah Ma → the credit: "A tiagongSG family", or for adults their public name (first name unless they chose otherwise), e.g. "Mei's family" → **Make link** / **Cancel**.
 3. Ready: "Your link is ready", the link, then **Send on WhatsApp**, **Copy link**, **Open on this phone**. Under them: "It works for 14 days or 40 recordings. If the speaker says yes, their recordings are public as soon as they send them. If they say no, only you and our checkers can hear them."
 4. The list, one row per link: "Ah Ma · Teochew · 12 of 40 recorded · ends 4 Jan", **Close link**. Under it, each recording: the word, **▶ Play**, its status (Public / Not public, waiting for a check / Not public, for checking only), **Delete** → **Delete it** / **Keep**.
 

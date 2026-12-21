@@ -3,6 +3,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import dictionary from '../../public/dictionary.json';
 import { query } from '@/lib/db';
 import { getEntry, entryCard, priorityList, GROUP_TAGS } from '@/lib/review';
+import { recordableEntry } from '@/lib/recordable';
 import { isSprintId, sprintCard, sprintCards, SPRINT_PREFIX } from '@/lib/sprint';
 
 // Family Recording Link: server helpers. Design: ops/tech/family-link.md.
@@ -117,7 +118,7 @@ export async function pickWords(dialect, max = MAX_CLIPS) {
 // dialect's own characters from the sprint list; others are dictionary ids.
 export function wordCard(id, dialect) {
   if (isSprintId(id)) return sprintCard(dialect, id.slice(SPRINT_PREFIX.length));
-  const e = getEntry(id);
+  const e = recordableEntry(id);
   return e ? entryCard(e) : null;
 }
 export function wordCards(ids, dialect) {

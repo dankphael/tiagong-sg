@@ -94,7 +94,8 @@ function SignInContent() {
           <div className="form-grid-2" style={{ display: "grid", gap: 12, marginBottom: 16 }}>
             <div>
               <label htmlFor="signin-first-name" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>First name</label>
-              <input id="signin-first-name" className="input" type="text" value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))} placeholder="First name" />
+              <input id="signin-first-name" className="input" type="text" value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))} placeholder="First name" aria-describedby="signin-first-name-hint" />
+              <div id="signin-first-name-hint" style={{ fontSize: "0.875rem", color: "#5E4F3E", marginTop: 4, lineHeight: 1.4 }}><span lang="zh-Hans" style={{ display: "block", fontFamily: "var(--font-chinese)" }}>别人会看到这个名字。如果不想让人看到您的姓氏，这里就不要写。</span>This is the name others see. Leave out your family name if you&apos;d rather not show it.</div>
               {fieldErrors.firstName && <div style={{ fontSize: "0.8125rem", color: "#A3271F", marginTop: 4 }}>{fieldErrors.firstName}</div>}
             </div>
             <div>

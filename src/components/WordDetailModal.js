@@ -7,6 +7,7 @@ import { X, Mic, Bookmark, Share2, PenLine, MessageSquarePlus, Flag } from "luci
 import { useApp } from "@/components/AppProvider";
 import { useModalA11y } from "@/lib/useModalA11y";
 import VariantChips from "@/components/VariantChips";
+import QuickFix from "@/components/check/QuickFix";
 import WordComments from "@/components/WordComments";
 import HearItButton from "@/components/HearItButton";
 import { DraftBadge, DraftNote, isDraftEntry } from "@/components/ui";
@@ -132,6 +133,8 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
             )}
           </div>
         )}
+
+        {canModerate && fullWord && <QuickFix key={fullWord.id} entry={fullWord} />}
 
         {/* Hear it */}
         <div style={{ marginBottom: 16 }}>

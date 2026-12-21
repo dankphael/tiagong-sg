@@ -55,7 +55,7 @@ export default function TermsPage() {
         to and use it for their own learning.
       </p>
       <p style={p}><strong>We ask before using it elsewhere.</strong>{" "}We won&apos;t use your recording or your words in social media posts, videos or printed material without asking you first.</p>
-      <p style={p}><strong>Your name goes with your recordings.</strong>{" "}Recordings show the name on your profile. You can change it to a nickname any time.</p>
+      <p style={p}><strong>You choose the name on your recordings.</strong>{" "}Recordings show your first name, unless you choose your full name, a nickname or no name in your profile. You can change this any time.</p>
       <p style={p}><strong>Recordings are public.</strong>{" "}Every recording on the site can be heard by anyone using it.</p>
       <p style={p}>
         <strong>Taking it down.</strong>{" "}You can delete your own comments, and your own words and recordings: tap

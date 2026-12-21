@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { getEntry, entryCard } from "@/lib/review";
+import { entryCard } from "@/lib/review";
+import { recordableEntry } from "@/lib/recordable";
 import { dialects } from "@/data/staticData";
 import RecordWord from "@/components/record/RecordWord";
 
@@ -17,7 +18,7 @@ export const metadata = {
 
 export default async function RecordWordPage({ params }) {
   const { id } = await params;
-  const entry = getEntry(id);
+  const entry = recordableEntry(id);
   if (!entry || !(entry.headword?.traditional || entry.headword?.simplified)) notFound();
   const d = dialects.find(x => x.id === entry.dialect);
   return (

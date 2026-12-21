@@ -80,6 +80,12 @@ export default function NeedsAFixPage() {
                       <span style={{ fontFamily: "var(--font-chinese)" }}>{r.characters}</span> {r.romanisation}
                     </Link>
                     <div style={{ color: "#5E4F3E" }}>{r.english}</div>
+                    {r.proposed && (
+                      <div style={{ marginTop: 6, color: "#2F6B5A", fontWeight: 600 }}>
+                        Fix: {[...r.proposed.spelling, ...r.proposed.romanisation, ...r.proposed.definition].join(" · ")}
+                        {r.proposed.notes.length > 0 && <div style={{ fontWeight: 400, color: "#5E4F3E" }}>{r.proposed.notes.join(" · ")}</div>}
+                      </div>
+                    )}
                   </td>
                   <td style={cell}>{r.dialect}</td>
                   <td style={cell}>{r.notQuite}</td>

@@ -205,7 +205,7 @@ export default function RecordWord({ word, dialect }) {
         <BigRecorder onSend={currentUser ? sendMember : sendGuest} sending={sending} />
         {currentUser && (
           <p style={{ fontSize: "1rem", color: "#5E4F3E", lineHeight: 1.5, marginTop: 14 }}>
-            Your recording is public with your profile name or nickname, and you can delete it any time.
+            Your recording is public. It shows your first name, unless you choose another name or no name in your profile. You can delete it any time.
           </p>
         )}
         {error && <p role="alert" style={{ ...t20, color: "#A3271F", textAlign: "center", marginTop: 12 }}>{error}</p>}
