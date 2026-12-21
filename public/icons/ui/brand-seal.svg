@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="tiagongSG 聽G S講 seal">
+  <rect x="2" y="2" width="60" height="60" rx="8" fill="#a3271f"/>
+  <rect x="5.5" y="5.5" width="53" height="53" rx="5" fill="none" stroke="#f4ede1" stroke-opacity="0.72" stroke-width="1.75"/>
+  <!-- Top row: 聽 (left) | G (right) -->
+  <text x="20.5" y="28.5" text-anchor="middle" fill="#fffcf6" font-family="'Noto Serif SC', 'LXGW WenKai TC', 'Songti TC', 'PingFang TC', serif" font-size="21" font-weight="700">聽</text>
+  <text x="44" y="28.5" text-anchor="middle" fill="#fffcf6" font-family="'Fraunces', Georgia, 'Times New Roman', serif" font-size="23" font-weight="700">G</text>
+  <!-- Bottom row: S (left) | 講 (right) -->
+  <text x="20.5" y="51" text-anchor="middle" fill="#fffcf6" font-family="'Fraunces', Georgia, 'Times New Roman', serif" font-size="23" font-weight="700">S</text>
+  <text x="44" y="50.5" text-anchor="middle" fill="#fffcf6" font-family="'Noto Serif SC', 'LXGW WenKai TC', 'Songti TC', 'PingFang TC', serif" font-size="21" font-weight="700">講</text>
+</svg>
