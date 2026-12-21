@@ -76,7 +76,7 @@ export async function GET(req) {
         durationMs: r.duration_ms,
         consentAt: guest ? r.payload?.consentAt || null : r.link_consent_at,
         adult: true, // nothing is saved without the 18+ answer
-        voicePublic: guest ? r.payload?.voicePublic === true : r.link_voice_public === true,
+        voicePublic: guest ? r.payload?.voicePublic === true : r.payload?.voicePublic !== false && r.link_voice_public === true,
         nickname: r.payload?.nickname || null,
         linkClips: guest ? null : r.link_clips,
         otherVoices: guest ? [] : otherLinkClips(r),

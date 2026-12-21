@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Mic } from "lucide-react";
 
-// "Founding Contributors": the first 10 members with an approved recording.
+// "Founding Contributors": the first 10 members with a public recording.
 // Shown in place of empty leaderboards until the places fill (CMO
 // elder-first copy, section 4). Renders nothing if the list can't load.
 export function useFounders() {
@@ -38,7 +38,7 @@ export default function FoundingContributors({ data, compact = false }) {
         <>
           <p className="founders-open">{open} {open === 1 ? "place" : "places"} open</p>
           <p className="founders-lede">
-            The first {places} people whose recordings are approved become Founding Contributors. Your name (or nickname) stays here for good.
+            The first {places} members with a public recording become Founding Contributors. Your name (or nickname) stays here for good.
           </p>
         </>
       )}
@@ -65,7 +65,7 @@ export default function FoundingContributors({ data, compact = false }) {
         </Link>
       )}
       {!compact && !full && (
-        <p className="founders-small">A place goes to anyone with at least one recording approved by a checker. One place per person.</p>
+        <p className="founders-small">A place goes to any member with at least one public recording. A recording made through your family link counts if it&apos;s credited to your name. One place per person.</p>
       )}
       <p className="founders-small">You can change or remove your name any time from your profile.</p>
     </section>

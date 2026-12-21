@@ -11,9 +11,11 @@ export const LINK_DAYS = 14;
 export const MAX_CLIPS = 40;
 export const OPEN_LINKS_PER_MAKER = 3;
 export const LINKS_PER_DAY = 10;
-export const HELD_CAP = 300;             // family clips waiting for review, site-wide
+export const HELD_CAP = 300;             // held clips waiting for review, site-wide
 export const UPLOAD_GAP_MS = 3000;       // one clip every 3 seconds per link
 export const CONSENT_VERSION = '2026-12-21';
+// Family links: from this version, Yes means public as soon as it's sent.
+export const FAMILY_CONSENT_VERSION = '2026-12-21-instant';
 export const NEUTRAL_CREDIT = 'A tiagongSG family';
 export const GUEST_CREDIT = 'A tiagongSG visitor';
 export const NICKNAME_MAX = 30;
@@ -54,8 +56,8 @@ export async function findLink(token) {
 
 // Held recordings from people without their own account (family links
 // and guests) count against one site-wide cap.
-export async function heldCount() {
-  const { rows } = await query(
+export async function heldCount(run = query) {
+  const { rows } = await run(
     `SELECT COUNT(*)::int AS n FROM contributions
       WHERE status = 'pending' AND (family_link_id IS NOT NULL OR payload->>'source' = 'guest')`
   );
@@ -124,22 +126,25 @@ export function wordCards(ids, dialect) {
 
 // A speaker's optional nickname (ops/community/review-queue-rules.md):
 // up to 30 characters, no line breaks or control characters, and nothing
-// that looks like a phone number. Returns the cleaned nickname or null.
+// that looks like a phone number. On family links it's public as soon as
+// the clip is, with no reviewer. Returns the cleaned nickname or null.
 export function cleanNickname(raw) {
   if (typeof raw !== 'string') return null;
-  const s = raw.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+  // NFKC turns full-width digits into plain ones, so they count below;
+  // \p{C} covers control, invisible and direction-changing characters.
+  const s = raw.normalize('NFKC').replace(/\p{C}/gu, ' ').replace(/\s+/g, ' ').trim();
   if (!s || s.length > NICKNAME_MAX) return null;
   if ((s.match(/\d/g) || []).length >= 6) return null;
   return s;
 }
 
-// The public credit line: the speaker's approved nickname (if any) with the
+// The public credit line: the speaker's nickname (if any) with the
 // base credit in brackets, e.g. "Ah Huat (Recorded at Bedok AAC)".
 export function withNickname(base, nickname) {
   return nickname ? `${nickname} (${base})` : base;
 }
 
-// The base credit for a link's approved clips: "Recorded at {place}", then
+// The base credit for a link's public clips: "Recorded at {place}", then
 // "{name}'s family" (both adult makers only), else "A tiagongSG family".
 export async function creditFor(link, client) {
   if (!link?.credit_maker && !link?.credit_place) return NEUTRAL_CREDIT;
@@ -149,7 +154,7 @@ export async function creditFor(link, client) {
     [link.maker_id]
   );
   const u = rows[0];
-  // Only adults can be named; check again at approval time.
+  // Only adults can be named; check again when a clip goes public.
   if (!u || !(Number(u.age) >= 18)) return NEUTRAL_CREDIT;
   if (link.credit_place) return `Recorded at ${link.credit_place}`;
   // Follows the maker's public-credit choice: nickname, or no name at all.
@@ -159,8 +164,9 @@ export async function creditFor(link, client) {
 
 // "Record with your family" quest (elder-first plan): a one-time bonus when
 // a member's links have brought in 3 family voices. A voice is a link with
-// at least one approved recording: each link's consent is one speaker's,
-// so 3 links = 3 people. Kept when a speaker or maker deletes a clip;
+// at least one public recording that has earned its XP, i.e. another member
+// upvoted it (the same rule as members' own recordings); each link's
+// consent is one speaker's, so 3 links = 3 people. "No" clips don't count. Kept when a speaker or maker deletes a clip;
 // taken back only when an admin removes a clip as abuse and that leaves
 // fewer than 3 voices (GM, 2026-12-21). It can be earned again after.
 export const FAMILY_QUEST = { goal: 3, xp: 100, source: 'quest_family_voices', back: 'quest_family_voices_clawback' };
@@ -168,8 +174,10 @@ export const FAMILY_QUEST = { goal: 3, xp: 100, source: 'quest_family_voices', b
 export async function familyVoices(run, makerId) {
   const { rows } = await run(
     `SELECT COUNT(DISTINCT c.family_link_id)::int AS n
-       FROM contributions c JOIN family_links fl ON fl.id = c.family_link_id
-      WHERE fl.maker_id = $1 AND c.status IN ('accepted', 'published', 'review_only')`,
+       FROM contributions c
+       JOIN family_links fl ON fl.id = c.family_link_id
+       JOIN word_variants wv ON wv.contribution_id = c.id
+      WHERE fl.maker_id = $1 AND wv.xp_awarded`,
     [makerId]
   );
   return rows[0].n;
@@ -196,10 +204,10 @@ export async function takeBackFamilyQuest(client, makerId) {
   return FAMILY_QUEST.xp;
 }
 
-// Pays the bonus once, inside the approving transaction, when the goal is
+// Pays the bonus once, inside the transaction of the vote (or approval), when the goal is
 // reached. Returns the XP paid (0 if not yet, or already paid).
 export async function awardFamilyQuest(client, makerId) {
-  // Serialise two reviewers approving the 3rd voice at the same moment.
+  // Serialise two votes confirming the 3rd voice at the same moment.
   await client.query(`SELECT id FROM users WHERE id = $1 FOR UPDATE`, [makerId]);
   if (await questDone((q, p) => client.query(q, p), makerId)) return 0;
   if ((await familyVoices((q, p) => client.query(q, p), makerId)) < FAMILY_QUEST.goal) return 0;

@@ -3,9 +3,10 @@
 import { useState } from "react";
 
 // A speaker's optional nickname for the public credit (off by default;
-// reviewed with the clip; up to 30 characters). Used on the family-link
+// up to 30 characters). Guests' names are reviewed with the clip; on a
+// family link (`instant`) the name is public as soon as the clip is. Used on the family-link
 // and guest hello screens.
-export default function NicknameField({ value, onChange, scale = 1 }) {
+export default function NicknameField({ value, onChange, scale = 1, instant = false }) {
   const [open, setOpen] = useState(!!value);
   const zh = { fontFamily: "var(--font-chinese)" };
   if (!open) {
@@ -26,7 +27,7 @@ export default function NicknameField({ value, onChange, scale = 1 }) {
         placeholder="e.g. Ah Huat" autoComplete="off"
         style={{ width: "100%", boxSizing: "border-box", minHeight: 52, fontSize: 20, padding: "8px 12px", borderRadius: 12, border: "2px solid #CDBFA8", fontFamily: "inherit" }} />
       <p style={{ fontSize: 16, color: "#5E4F3E", margin: "6px 0 0", lineHeight: 1.45 }}>
-        No phone numbers or addresses. A checker looks at it before it&apos;s shown.
+        No phone numbers or addresses. {instant ? "If you say Yes to everyone hearing you, it shows as soon as you send." : "A checker looks at it before it's shown."}
       </p>
     </div>
   );
