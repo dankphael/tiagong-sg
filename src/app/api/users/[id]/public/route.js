@@ -1,9 +1,12 @@
 import { query } from '@/lib/db';
-import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
+import { creditColumns, creditMode, publicName } from '@/lib/publicName';
+import { hasActiveSession, sessionCacheHeaders } from '@/lib/auth';
 
 // GET — public member profile. Deliberately excludes contact/private fields
 // (email, age, occupation) that the network directory cards already keep
 // private-ish but a dedicated public URL shouldn't leak at all.
+// Gender, bio and family story go to signed-in members only: visitors get
+// `signInForMore` instead, whether or not the member filled them in.
 export async function GET(req, { params }) {
   try {
     const { id } = await params;
@@ -12,6 +15,7 @@ export async function GET(req, { params }) {
       return Response.json({ error: 'Invalid user id' }, { status: 400 });
     }
 
+    const signedIn = await hasActiveSession(req);
     const result = await query(
       `SELECT u.id, u.first_name, u.last_name, u.gender, u.role, u.dialect_group, u.verified,
               u.custodian_dialects, u.heritage_story, u.bio, u.xp, u.streak, u.created_at, u.deactivated,
@@ -42,17 +46,17 @@ export async function GET(req, { params }) {
 
     return Response.json({
       id: u.id,
-      // The public page follows the member's credit-name choice: a
-      // nickname, or "A community member" if they chose no name.
-      firstName: linksToProfile(u) ? u.first_name : publicName(u),
-      lastName: linksToProfile(u) ? u.last_name : '',
-      gender: u.gender,
+      // The public page follows the member's credit-name choice: first
+      // name unless they chose their full name, a nickname or no name.
+      firstName: creditMode(u) === 'full' ? u.first_name : publicName(u),
+      lastName: creditMode(u) === 'full' ? u.last_name : '',
       role: u.role || 'mentee',
       languageInterest: u.dialect_group,
       verified: !!u.verified,
       custodianDialects: u.custodian_dialects || [],
-      heritageStory: u.heritage_story || '',
-      bio: u.bio || '',
+      ...(signedIn
+        ? { gender: u.gender, heritageStory: u.heritage_story || '', bio: u.bio || '' }
+        : { signInForMore: true }),
       xp: u.xp || 0,
       streak: u.streak || 0,
       memberSince: u.created_at,
@@ -60,7 +64,7 @@ export async function GET(req, { params }) {
       contribXp: contribXpResult.rows[0].xp,
     }, {
       status: 200,
-      headers: { 'Cache-Control': 'public, max-age=60' },
+      headers: sessionCacheHeaders(signedIn),
     });
   } catch (error) {
     console.error('Error fetching public profile:', error);
