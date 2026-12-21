@@ -34,7 +34,8 @@ function Chips({ label, options, value, onChange }) {
 }
 
 // Signed-out visitors can't open the directory, so say plainly how many
-// Sin Sehs are in it. Shows nothing if the count can't load.
+// Sin Sehs are in it, from 3 up. Below that, or if the count can't load,
+// only the "We're looking for Sin Sehs" invitation shows.
 function SinSehCount() {
   const [data, setData] = useState(null);
   useEffect(() => {
@@ -42,12 +43,9 @@ function SinSehCount() {
     fetch("/api/community/sinsehs").then(r => (r.ok ? r.json() : null)).then(d => { if (!cancelled) setData(d); }).catch(() => {});
     return () => { cancelled = true; };
   }, []);
-  if (!data) return null;
-  if (data.count === 0) {
-    return <p><strong>We&apos;re looking for our first Sin Sehs.</strong> If you speak a dialect fluently, sign in and choose &ldquo;Mentor&rdquo; in your profile.</p>;
-  }
+  if (!data || data.count < 3) return null;
   const names = new Intl.ListFormat("en-SG").format(data.dialects);
-  return <p><strong>{data.count === 1 ? "1 Sin Seh is" : `${data.count} Sin Sehs are`} here now{names ? `, for ${names}` : ""}.</strong></p>;
+  return <p><strong>{data.count} Sin Sehs are here{names ? `, in ${names}` : ""}.</strong></p>;
 }
 
 // Community → People: one directory of every member. Sin Sehs (mentors) are
@@ -176,9 +174,13 @@ export default function PeoplePage({ searchParams }) {
         </div>
         <div className="art-panel-body">
           <h2>Meet a Sin Seh</h2>
-          <p>A <strong>Sin Seh</strong> (先生) is a fluent speaker who mentors learners for free. Sign in to browse Sin Sehs and fellow learners, and ask one to mentor you. To keep members&apos; details private, the directory is for members only.</p>
+          <p>A <strong>Sin Seh</strong> (先生) is a fluent speaker who mentors learners for free. Sign in to see who&apos;s here and ask one to mentor you.</p>
           <SinSehCount />
           <div><Link href={signinHref} className="btn-primary" style={{ textDecoration: "none" }}>Sign in to see who&apos;s here</Link></div>
+          <h3 className="sinseh-invite">Speak a dialect well? We&apos;re looking for Sin Sehs.</h3>
+          <p>Sign in, then choose &ldquo;Mentor&rdquo; in your profile. Learners can then find you and send you a request. You decide whether to accept.</p>
+          <div><Link href="/signin?next=%2Fprofile" className="btn-secondary" style={{ textDecoration: "none" }}>Become a Sin Seh</Link></div>
+          <p style={{ fontSize: "0.875rem" }}>Only members can see the list, to keep people&apos;s details private.</p>
         </div>
       </div>
     );
