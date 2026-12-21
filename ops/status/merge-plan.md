@@ -26,6 +26,8 @@ database.
 - #134 was then merged on top (`029ba7d`): 1 conflict, lint 0 errors, build
   passes. The family and guest flows were walked again on the family stack
   with #130, #132 and #134, including a server restart.
+- #135 was then merged on that (`e55522c`, with the latest #75): no conflicts,
+  lint 0 errors, build passes. #136 was only checked for conflicts.
 - A dev-server check returned 200 for 17 pages, including /learn,
   /learn/hokkien, /welcome, /dictionary?q=ah kong, /privacy, /terms,
   /delete-account, /check and /singlish. Dictionary cards work with #78, #85,
@@ -81,12 +83,13 @@ order. Migrations 5 and 7 must be applied before #75 and #93.
 | # | Branch | Result | Fix if it conflicts |
 |---|---|---|---|
 | #130 | eng/no-startup-publish | clean | Safe on today's `main`, no database change. Without it, every server restart makes held family and guest recordings public, unchecked. |
+| #136 | eng/private-profile-fields | clean on `main` | **Closes a privacy gap on the live site now:** bio, gender and family story become signed-in members only. No database change. Must go in before #117, #128 and #134. Those and #135 conflict in `api/community/leaderboard`, `api/users/[id]/public` and `community/leaderboard/page.js`; #75 conflicts in `api/users/profiles`. **Engineer rebases and re-runs #136's 78 tests; nobody else resolves it.** A careless merge puts the fields back in public. |
 | #95 | eng/local-fonts | clean | **Merge early, once the owner is happy with the look (before and after pictures in the PR).** Builds stop downloading Google Fonts, so they stop failing at random on merge day. No database change. |
 | #49 | cto/privacy-page | clean | Fixes the /privacy 404. No database change. Any sentence the CTO moves out of #49 because its feature isn't live yet goes live with the PR that adds that feature. |
 | #112 | eng/terms-page | conflict with #49 | /terms page only, no database: fixes the /terms 404 today. `sitemap.js` and `Footer.js`: keep both the /privacy and /terms lines. **#93 replaces it later:** when #93 merges, take #93's whole `terms/page.js` (`terms.js` is the same). |
 | #69 | community-terms | clean | The terms text that /terms uses (documents only) |
 | #99 | eng/home-hero-phone | clean | Home title and main buttons above the phone tab bar |
-| #75 | cto/report-block | clean | Migration 5 first |
+| #75 | cto/report-block | conflict with #136 | Migration 5 first. `api/users/profiles`: **Engineer rebases and re-runs #136's 78 tests; nobody else resolves it.** |
 | #93 | cto/terms | conflict, **retarget** (base cto/report-block) | `sitemap.js` and `Footer.js`: #49 added /privacy and #93 adds /terms on the same line. Keep both. Migration 7 first. Fixes the /terms 404. |
 | #98 | cto/consent-note | clean, **retarget** (base cto/terms) | Consent note on /signin and beside every Record button (elder-first 1) |
 
@@ -184,23 +187,25 @@ then `git add public/dictionary.json`.
 | #122 | eng/welcome-scroll-toasts | conflict | `AppProvider.js` `awardXp`: put #85's "points" text inside #122's `if (toast) { … }`. |
 | #123 | eng/answer-grid-odd | clean | |
 | #124 | eng/merge-small-topics | conflict, **retarget** (base eng/plainer-labels, so after #85) | `Flashcards.js`: #124's `gameDecks` import (`smallTopicIds`, `MIXED_TOPIC`); keep #116's comment above `deckFor`, a line both PRs add. |
-| #117 | eng/founding-contributors | clean | Founding Contributors; nickname or no name for public credit. Migration 8 first. |
+| #117 | eng/founding-contributors | clean | Founding Contributors; nickname or no name for public credit. Migration 8 first. After #136: **Engineer rebases and re-runs #136's 78 tests; nobody else resolves it.** |
 | #119 | eng/how-we-write | clean, **retarget** (base clo/writing-standards, so after #104) | /how-we-write page |
-| #128 | eng/record-to-sprint | conflict, **retarget** (base cto/sprint) | **HOLD (see the top of section 7): merge after #134.** "Record a word" opens /sprint/teochew. After #101, #113, #117 and #118. `page.js`: take #128's link, keep 16px text. |
+| #128 | eng/record-to-sprint | conflict, **retarget** (base cto/sprint) | **HOLD (see the top of section 7): merge after #135.** "Record a word" opens /sprint/teochew. After #101, #113, #117 and #118. `page.js`: take #128's link, keep 16px text. |
 
 ### 7. Word-check screen and word pages (CTO)
 
 > **HOLD: #110, #115 and everything stacked on them (#118, #121, #125, #126,
-> #128, #131) go live together with #134, never without it.** Without #134, an
-> approved family clip publicly shows the link maker's full name, whatever
-> credit was chosen.
+> #128, #131) go live only together with #134 and #135.** Without #134, a
+> public family clip shows the link maker's full name, whatever credit was
+> chosen. #135 is the owner's decision that a Yes is public at once; its
+> wording and its code must go live together.
 >
-> Before starting: #130 is merged, migration group 4 is applied (then groups 5
-> and 6), and #117 is merged. Then merge #110 to #131 and #134 in one sitting.
-> #134 can only go in after the stack. Don't send out links or approve any
-> recording until #134 is live.
+> Before starting: #130, #136, #75 and #117 are merged, and migration groups 4,
+> 5 and 6 are applied (group 6 needs group 2). Then merge #110 to #131, #134
+> and #135 in one sitting, and #128 after them. Don't send out links or
+> approve any recording until #135 is live.
 >
-> #134 was checked independently on 21 Dec: see its row for what it leaves.
+> #134 and #135 were checked independently on 21 Dec: see their rows for what
+> is still open.
 
 | # | Branch | Result | Fix if it conflicts |
 |---|---|---|---|
@@ -216,6 +221,7 @@ then `git add public/dictionary.json`.
 | #126 | cto/family-quest | clean, **retarget** (base cto/review-fast) | **HOLD (see the top of section 7).** "Record with your family" quest |
 | #131 | cto/referral-recordings | conflict, **retarget** (base cto/family-quest) | **HOLD (see the top of section 7).** Recordings per `?from=` label. After #36 and #126. Migration 12 (`20261221040000`, group 6) first; it needs group 2. `schema.sql`: #36 and #131 both add the `referral_daily` table. Keep every other line from both, but **only one `referral_daily`: #131's, which has `recordings`**. Two copies break the file. `ContributionModal.js` and `lib/contribute.js`: keep both imports (`ensureGuidelines` and `countRecording`). |
 | #134 | cto/family-credit-fix | conflict, **retarget** (base cto/referral-recordings) | **Same sitting as the stack above.** After #117 and #131. No migration of its own, but it carries #117, so **group 4 (migration 8) must be applied first**, or the word overlay and activity feed fail. `globals.css`: keep both #73's `.wotd` rules and #134's `.key-hint` rules. Still open: the builders leaderboard names the maker for points from a neutral-credit clip, and "{name}'s family" stays as saved if the maker later hides their name or closes the account. The delete-code screen says "[project email]" until `src/lib/contact.js` has the real address. |
+| #135 | cto/family-instant | clean, **retarget** (base cto/family-credit-fix) | **Same sitting, straight after #134.** Needs **#130 and #75 first**: old startup code could publish a No recording, and #75 adds Report. No migration. Passed: Yes public at once, No never public, guests held, and every kind of removal. **Fix before launch:** sprint-word recordings can't be played, voted on, reported or removed on any screen, and every family link tested was made up only of sprint words. When two phones mix answers, the thank-you page can say "They won't be public" when one is. |
 
 ### 8. Last: site-wide text size
 
@@ -232,7 +238,8 @@ based on `main`.
 ## What elder-first needs now, and what can wait
 
 **Needed now (in this order):**
-1. Section 1: #130 (no publishing on server start), #49 (/privacy), #69, #99, migration 5, #75, migration 7, #93
+1. Section 1: #130 (no publishing on server start), #136 (bio, gender and
+   family story for members only), #49 (/privacy), #69, #99, migration 5, #75, migration 7, #93
    (/terms) and #98 (consent note).
 2. The section 2 documents elder-first refers to: #97, #100, #101, #103 and
    #104. They are safe at any time.
@@ -260,7 +267,7 @@ based on `main`.
   #124 (after #85).
 - #80, and the word-check screen #83, #87 and #94, which needs migration 6.
   The family chain comes straight after #94: **on hold, see section 7:** #110 (family recording link, elder-first 2) → #115 (/record, elder-first 3) → #118 (sprint, elder-first 4)
-  → #121 → #125 → #126 → #131 → #134, all in one sitting, with migrations 9, 10 and 11. #117 (migration 8) can
+  → #121 → #125 → #126 → #131 → #134 → #135, all in one sitting, with migrations 9, 10 and 11. #117 (migration 8) can
   go any time after its migration, and must be in before #134.
 - #119 (/how-we-write), after #104.
 - #128 (record buttons open the sprint), after #101, #113, #117 and #118.
