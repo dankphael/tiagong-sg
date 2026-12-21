@@ -7,6 +7,8 @@ import { Mars, Venus } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { getAvatar } from "@/lib/avatar";
 import PublicCreditName from "@/components/PublicCreditName";
+import NamePreview from "@/components/NamePreview";
+import { useCreditName } from "@/lib/useCreditName";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import ContributorCard from "@/components/contribute/ContributorCard";
 import { dialects } from "@/data/staticData";
@@ -31,6 +33,37 @@ export default function ProfilePage() {
     heritageStory: "", leaderboardOptOut: false,
   });
   const [profileEditMode, setProfileEditMode] = useState(false);
+  const [focusName, setFocusName] = useState(false);
+  const [credit, setCredit] = useCreditName(currentUser?.id);
+
+  // atName: opened from "Change" on the name note, so start in that field.
+  function openEdit(atName = false) {
+    setProfileForm({
+      firstName: currentUser.firstName || '',
+      lastName: currentUser.lastName || '',
+      username: currentUser.username || '',
+      age: currentUser.age || '',
+      occupation: currentUser.occupation || '',
+      email: currentUser.email || '',
+      languageInterest: currentUser.languageInterest || '',
+      gender: currentUser.gender || '',
+      role: currentUser.role || 'mentee',
+      dialectsKnown: currentUser.dialectsKnown || [],
+      intent: currentUser.intent || "",
+      offerings: currentUser.offerings || [],
+      availability: currentUser.availability || [],
+      formats: currentUser.formats || [],
+      region: currentUser.region || "",
+      interests: currentUser.interests || [],
+      proficiency: currentUser.proficiency || "",
+      bio: currentUser.bio || "",
+      huayKuan: currentUser.huayKuan || "",
+      heritageStory: currentUser.heritageStory || "",
+      leaderboardOptOut: !!currentUser.leaderboardOptOut,
+    });
+    setFocusName(atName);
+    setProfileEditMode(true);
+  }
 
   function saveProfile() { return ctxSaveProfile(profileForm).then(ok => { if (ok) setProfileEditMode(false); }); }
 
@@ -51,14 +84,16 @@ export default function ProfilePage() {
               <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "#1B1511", marginBottom: 20 }}>Edit Profile</div>
 
               <div className="form-grid-2" style={{ display: "grid", gap: 12, marginBottom: 16 }}>
-                {[["First Name", "text", "profile-first-name", profileForm.firstName, v => setProfileForm(f => ({ ...f, firstName: v }))],
-                  ["Last Name", "text", "profile-last-name", profileForm.lastName, v => setProfileForm(f => ({ ...f, lastName: v }))]].map(([label, type, id, val, setter]) => (
-                  <div key={label}>
+                {[[credit.ok && credit.mode === "first" ? "Name people will see" : "First name", "text", "profile-first-name", profileForm.firstName, v => setProfileForm(f => ({ ...f, firstName: v }))],
+                  ["Last name", "text", "profile-last-name", profileForm.lastName, v => setProfileForm(f => ({ ...f, lastName: v }))]].map(([label, type, id, val, setter]) => (
+                  <div key={id}>
                     <label htmlFor={id} style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>{label}</label>
-                    <input id={id} className="input" type={type} value={val} onChange={e => setter(e.target.value)} placeholder={label} />
+                    <input id={id} className="input" type={type} value={val} onChange={e => setter(e.target.value)} placeholder={label}
+                      autoFocus={focusName && id === "profile-first-name"} />
                   </div>
                 ))}
               </div>
+              {credit.ok && <NamePreview firstName={profileForm.firstName} lastName={profileForm.lastName} mode={credit.mode} alias={credit.alias} />}
 
               <div style={{ marginBottom: 16 }}>
                 <label htmlFor="profile-username" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Username</label>
@@ -199,34 +234,9 @@ export default function ProfilePage() {
                           </div>
                         </div>
                       </div>
-                      <PublicCreditName />
+                      <PublicCreditName credit={credit} onSaved={setCredit} onChangeName={() => openEdit(true)} />
                       <div style={{ display: "flex", gap: 8 }}>
-                        <button className="btn-secondary" onClick={() => {
-                          setProfileForm({
-                            firstName: currentUser.firstName || '',
-                            lastName: currentUser.lastName || '',
-                            username: currentUser.username || '',
-                            age: currentUser.age || '',
-                            occupation: currentUser.occupation || '',
-                            email: currentUser.email || '',
-                            languageInterest: currentUser.languageInterest || '',
-                            gender: currentUser.gender || '',
-                            role: currentUser.role || 'mentee',
-                            dialectsKnown: currentUser.dialectsKnown || [],
-                            intent: currentUser.intent || "",
-                            offerings: currentUser.offerings || [],
-                            availability: currentUser.availability || [],
-                            formats: currentUser.formats || [],
-                            region: currentUser.region || "",
-                            interests: currentUser.interests || [],
-                            proficiency: currentUser.proficiency || "",
-                            bio: currentUser.bio || "",
-                            huayKuan: currentUser.huayKuan || "",
-                            heritageStory: currentUser.heritageStory || "",
-                            leaderboardOptOut: !!currentUser.leaderboardOptOut,
-                          });
-                          setProfileEditMode(true);
-                        }} style={{ flex: 1 }}>
+                        <button className="btn-secondary" onClick={() => openEdit()} style={{ flex: 1 }}>
                           Edit Profile
                         </button>
                         <button className="btn-ghost" onClick={handleLogout} style={{ flex: 1 }}>
