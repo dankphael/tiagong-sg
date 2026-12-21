@@ -53,13 +53,22 @@ const people = [
   { email: 'member@local.test', first: 'Mei', last: 'Tan', account_type: 'user', custodian: [] },
   { email: 'custodian@local.test', first: 'Ah', last: 'Hock', account_type: 'user', custodian: ['hokkien'] },
 ];
+// Only the columns this checkout's schema has: some (birth_year, ...) come
+// from migrations that may not be on the branch being tested.
+const have = new Set((await client.query(
+  `SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'users'`
+)).rows.map(r => r.column_name));
 for (const p of people) {
+  const row = {
+    email: p.email, password_hash: 'local-e2e-no-password', username: p.email.split('@')[0],
+    first_name: p.first, last_name: p.last, age: 35, birth_year: 1990, birth_month: 6,
+    account_type: p.account_type, custodian_dialects: JSON.stringify(p.custodian),
+    dialects_known: '["hokkien"]', role: 'learner',
+  };
+  const cols = Object.keys(row).filter(c => have.has(c));
   await run(`seed ${p.email} (${p.account_type}${p.custodian.length ? ', custodian ' + p.custodian : ''})`,
-    `INSERT INTO users (email, password_hash, username, first_name, last_name, age, birth_year, birth_month,
-       account_type, custodian_dialects, dialects_known, role)
-     VALUES ($1, 'local-e2e-no-password', $2, $3, $4, 35, 1990, 6, $5, $6::jsonb, '["hokkien"]'::jsonb, 'learner')
-     ON CONFLICT (email) DO NOTHING`,
-    [p.email, p.email.split('@')[0], p.first, p.last, p.account_type, JSON.stringify(p.custodian)]);
+    `INSERT INTO users (${cols.join(', ')}) VALUES (${cols.map((_, k) => `$${k + 1}`).join(', ')}) ON CONFLICT (email) DO NOTHING`,
+    cols.map(c => row[c]));
 }
 const { rows } = await client.query(`SELECT id, email, account_type, custodian_dialects FROM users ORDER BY id`);
 console.table(rows);
