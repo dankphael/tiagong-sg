@@ -2,7 +2,11 @@ import { query, withTransaction } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
 import { clawbackXp } from '@/lib/contribXp';
 
-// DELETE — an admin or a custodian of the variant's dialect removes a
+// DELETE — the member who added it deletes their own word, meaning,
+// example or recording (terms of use, section 3): the variant, its
+// contribution and any audio go entirely, and its XP is taken back.
+//
+// Or an admin or a custodian of the variant's dialect removes a
 // published community contribution (audio, correction, example,
 // interpretation) that needs to come down regardless of vote count — abuse,
 // spam, doxxing. Downvoting sinks and hides a variant on its own (see
@@ -22,6 +26,19 @@ export async function DELETE(req, { params }) {
       return Response.json({ error: 'Variant not found' }, { status: 404 });
     }
     const variant = variantResult.rows[0];
+
+    if (variant.contribution_id != null) {
+      const owner = await query(`SELECT user_id FROM contributions WHERE id = $1`, [variant.contribution_id]);
+      if (owner.rows[0]?.user_id === decoded.userId) {
+        await withTransaction(async (client) => {
+          await clawbackXp(client, variant.contribution_id);
+          await client.query(`DELETE FROM word_variants WHERE id = $1`, [id]);
+          await client.query(`DELETE FROM audio_clips WHERE contribution_id = $1`, [variant.contribution_id]);
+          await client.query(`DELETE FROM contributions WHERE id = $1 AND user_id = $2`, [variant.contribution_id, decoded.userId]);
+        });
+        return Response.json({ success: true, deleted: 'own' }, { status: 200 });
+      }
+    }
 
     const userResult = await query(`SELECT custodian_dialects, account_type FROM users WHERE id = $1`, [decoded.userId]);
     const custodianDialects = userResult.rows[0]?.custodian_dialects || [];

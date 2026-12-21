@@ -1,4 +1,5 @@
 import { query } from '@/lib/db';
+import { TERMS_VERSION } from '@/lib/terms';
 
 // Server-side helpers for block and the community-guidelines step
 // (migration 20261220020000_reports_blocks_guidelines.sql).
@@ -20,14 +21,15 @@ export async function blockedEitherWay(a, b) {
 }
 
 // Before a member's first comment, contribution, connection request or
-// message they must have agreed to the guidelines and safety reminder.
+// message they must have agreed to the guidelines, safety reminder and the
+// current terms of use (asked again when TERMS_VERSION changes).
 // Returns null when they have, or { error, status, code } for the route
 // to send (the client shows the guidelines and retries).
 export async function requireGuidelines(userId) {
-  const { rows } = await query(`SELECT guidelines_accepted_at FROM users WHERE id = $1`, [userId]);
-  if (rows[0]?.guidelines_accepted_at) return null;
+  const { rows } = await query(`SELECT terms_version FROM users WHERE id = $1`, [userId]);
+  if (rows[0]?.terms_version === TERMS_VERSION) return null;
   return {
-    error: 'Please read and agree to the community guidelines first.',
+    error: 'Please read and agree to the terms of use first.',
     status: 428,
     code: 'guidelines_required',
   };

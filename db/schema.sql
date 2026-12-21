@@ -41,6 +41,9 @@ CREATE TABLE users (
   -- Agreed to the community guidelines + safety reminder (asked once,
   -- before the first comment, contribution, request or message)
   guidelines_accepted_at TIMESTAMP,
+  -- Terms of use version agreed to (src/lib/terms.js) and when
+  terms_version VARCHAR(20),
+  terms_accepted_at TIMESTAMP,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

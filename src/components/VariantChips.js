@@ -56,7 +56,9 @@ function Credit({ v }) {
 }
 
 export default function VariantChips({ variants, canModerate, onRemove, voteMap }) {
-  const { currentUser, showToast } = useApp();
+  const { currentUser, showToast, refreshOverlay } = useApp();
+  const [confirmDelete, setConfirmDelete] = useState(null); // variant id
+  const [deletingId, setDeletingId] = useState(null);
   const [voteState, setVoteState] = useState({}); // { [variantId]: {up, down, score, myVote} }
   const [showHidden, setShowHidden] = useState(false);
 
@@ -138,6 +140,27 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap 
   const visible = scored.filter(x => x.score > HIDDEN_SCORE_THRESHOLD).sort((a, b) => b.score - a.score).map(x => x.v);
   const hidden = scored.filter(x => x.score <= HIDDEN_SCORE_THRESHOLD).sort((a, b) => b.score - a.score).map(x => x.v);
 
+  // The member deletes their own word, meaning, example or recording
+  // (terms of use, section 3). The server removes it entirely.
+  async function deleteOwn(v) {
+    setDeletingId(v.id);
+    try {
+      const res = await fetch(`/api/variants/${v.id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${localStorage.getItem("auth_token")}` },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { showToast(data.error || "Couldn't delete it. Please try again.", "error"); return; }
+      showToast("Deleted", "success");
+      setConfirmDelete(null);
+      refreshOverlay();
+    } catch {
+      showToast("Network error. Please try again.", "error");
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
   function renderVariant(v) {
     const vs = voteState[v.id] || { up: v.up || 0, down: v.down || 0, score: v.score || 0, myVote: 0 };
     const isPronunciation = v.variant_type === "pronunciation";
@@ -184,7 +207,26 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap 
           <ReportButton targetType="variant" targetId={v.id} what={v.variant_type === "pronunciation" ? "this recording" : "this contribution"}
             style={{ minHeight: 32, padding: "2px 4px", flexShrink: 0 }} />
         )}
-        {canModerate && (
+        {currentUser && currentUser.id === v.contributor_id && (
+          confirmDelete === v.id ? (
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 2, flexShrink: 0 }}>
+              <button onClick={() => deleteOwn(v)} disabled={deletingId === v.id}
+                style={{ background: "#A3271F", color: "white", border: "none", borderRadius: 8, cursor: "pointer", fontSize: 13, fontWeight: 700, padding: "0 10px", minHeight: 32, fontFamily: "inherit" }}>
+                Delete it
+              </button>
+              <button onClick={() => setConfirmDelete(null)}
+                style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, color: "#6E5B46", padding: "0 6px", minHeight: 32, fontFamily: "inherit" }}>
+                Keep
+              </button>
+            </span>
+          ) : (
+            <button onClick={() => setConfirmDelete(v.id)} title="Delete what you added"
+              style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, color: "#A3271F", fontWeight: 600, padding: "2px 4px", minHeight: 32, fontFamily: "inherit", flexShrink: 0 }}>
+              Delete
+            </button>
+          )
+        )}
+        {canModerate && currentUser?.id !== v.contributor_id && (
           <button onClick={() => onRemove?.(v)} title="Remove this contribution"
             style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, color: "#A3271F", fontWeight: 600, padding: "2px 4px", fontFamily: "inherit", flexShrink: 0 }}>
             Remove
