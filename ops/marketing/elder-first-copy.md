@@ -1,5 +1,7 @@
 # Elder-first copy (drafts)
 
+> ⚠️ **Family links (owner decision, 21 Dec):** a Yes recording is public straight away; No stays private. The consent text below says this. **Guests (no account):** the owner decided their recordings are checked before they go public. For guests only, say "We check it before anyone else hears it" / 别人听到之前，检查的人会先听. Don't use the family-link consent text for guests. For signed-in recording, the app's wording (#98) wins.
+
 For the new focus in `ops/status/elder-first-plan.md` (PR #42): get older native speakers recording and checking words. These are drafts only. The owner approves anything public, and nothing here is posted.
 
 Rules used throughout:
@@ -52,7 +54,7 @@ Show it beside every Record button (short version) and on `/signin` and the firs
 
 **Full (on /signin and the first record screen):**
 > **Before you record**
-> - **What we do with it:** we keep your voice recording so people can hear how the word is really said. A checker listens first. Nothing is shown to anyone until it's approved.
+> - **What we do with it:** we keep your voice recording so people can hear how the word is really said. If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only the family member who sent you this link and the people checking words can hear it.
 >   *(True for the family link. Today's signed-in recording is public straight away, so the app uses #98's wording; follow #98.)*
 > - **Your name:** you choose what we show: your name, a nickname, or nothing at all.
 > - **Deleting:** you can delete any of your recordings yourself, any time, from your profile. Or email [project email] and we'll do it for you.
@@ -91,7 +93,7 @@ Used at clan associations, Active Ageing Centres and community centres. Print on
 │  │  [QR CODE]  │   3. Done! About 2 minutes   │
 │  │  4 × 4 cm+  │   [CLO 中文 for the 3 steps] │
 │  └─────────────┘                              │
-│  tiagongsg.com/?from=poster                   │  ← printed URL for typing
+│  tiagongsg.com/sprint?from=poster             │  ← printed URL for typing
 │                                               │
 │  ✓ Free  ✓ No adverts  ✓ Use a nickname       │
 │  ✓ Delete any time  [CLO 中文]                │
@@ -101,9 +103,9 @@ Used at clan associations, Active Ageing Centres and community centres. Print on
 └──────────────────────────────────────────────┘
 ```
 
-- **QR:** placeholder. Don't print it until it points at the family link or a recording path where a checker listens first (today's signed-in recording goes public straight away). For now it can point at `tiagongsg.com/?from=poster`; switch to the family link or "Record 5 words" link once the CTO builds it. Test-scan from 1 m before printing.
+- **QR:** placeholder. It will open `tiagongsg.com/sprint?from=poster`: the first-100 list, where anyone can pick a dialect and record without an account (needs #115 and #118 live). Print the line "No account needed: we check those recordings before anyone else hears them." Test-scan from 1 m before printing.
 - **Text:** no photos of people, no dialect words on the sheet (each would need its own CLO check).
-- **Under 18:** add "Under 18? Ask a parent first" if the venue has young visitors.
+- **Under 18:** the sheet says "Please ask an adult in your family to record" / 请让家里的大人来录音, the same as the app, which doesn't let under-18s record without an account.
 - **中文 for the sheet:** in PR #104 (`ops/linguistics/elder-first-zh.md`). The headline stays 您的方言，值得被听见.
 - Pairs with the earlier "Record our elders" event poster (PR #62); this sheet is the standing one for a notice board.
 
@@ -145,7 +147,7 @@ Shown in place of the empty leaderboards until the first 10 places fill.
 | 6 | `tiagongsg.com/record/5e31ea92-bcc1-4b32-ac39-34a2d7d11d8b?from={platform}` (same) |
 | spare | `tiagongsg.com/record/teochew/fish?from={platform}` |
 
-**CTO check:** does `?from=` pass through the record page to the referral count? If not, drop it from these links.
+**Counting:** `?from=` is counted on every page, /record included, once #36 merges (CTO, 21 Dec). Only these labels count: ig, fb, tiktok, yt, wa, reddit, poster; the QR sheet uses `poster`. #36 counts visits and sign-ups; draft PR #131 adds recordings per label (signed-in, guest and family link), as daily totals. The `share` label needs #80.
 
 Visitors with no account see "请您说一遍 Say this word for us". They can record as a guest, credited "A tiagongSG speaker", and get a delete code. For words the CLO isn't sure of, the page adds "We're not sure of this one yet…", which suits these posts.
 - **When to post:** once the owner restarts posting. A card in the brand template (big characters, English, "How does your family say it?"), plus the caption.
@@ -164,7 +166,7 @@ Visitors with no account see "请您说一遍 Say this word for us". They can re
 - **Cards 2 and 3:** show 爸爸 → 阿爸 and 媽媽 → 阿母. The record page shows the Teochew form (阿爸, 阿母), so the card and the page match.
 - **Spares if any post falls through:** 魚 Fish (CLO's pick, he5/hu5 by town), then 去 Go and 明日 Tomorrow from the sprint list (#101). Same format, characters and English only. Hashtags, if any: #Teochew #潮州话 #SGdialects.
 
-**After each post:** add a line in the comments the next day, e.g. "3 of you recorded it. Thank you! A checker is listening now." Use real numbers only.
+**After each post:** add a line in the comments the next day, e.g. "3 of you recorded it. Thank you!" Use real numbers only. Add "We check it before anyone else hears it" only when talking about recordings made without an account.
 
 ---
 
@@ -174,7 +176,7 @@ If #104 changes, it wins. The consent note's app version lives in #98.
 
 ## 1. Consent note (for the CTO)
 
-> **Superseded for the app (2026-12-21).** The CTO's build (#98, `src/lib/consentCopy.js`) changed the English to match what the app does today: recordings are public, the name is the profile name or a nickname, you delete with the Delete button, and "we never" covers only selling and adverts. The CLO sent the CTO matching 中文 by message, and the CTO commits it in #98. The text below matches the CMO's original draft and the review-queue version, so use it once a checker listens first.
+> **Superseded for the app (2026-12-21).** The CTO's build (#98, `src/lib/consentCopy.js`) changed the English to match what the app does today: recordings are public, the name is the profile name or a nickname, you delete with the Delete button, and "we never" covers only selling and adverts. The CLO sent the CTO matching 中文 by message, and the CTO commits it in #98. The text below is for family links only (Yes is public straight away; No is for the family member and the people checking words). The app's own screens (#98, #135) win if they differ.
 
 **Short (beside every Record button, one line):**
 
@@ -183,7 +185,7 @@ If #104 changes, it wins. The consent note's app version lives in #98.
 **Full (on /signin and the first record screen):**
 
 > **录音之前，请先看一看**
-> - **录音做什么用：** 我们会保存您的录音，让大家听到这个词真正怎么说。审核员会先听，批准以后才会给别人听到。
+> - **录音做什么用：** 我们会保存您的录音，让大家听到这个词真正怎么说。按"可以"，录音一发送，大家就能听到。按"不可以"，只有您的家人和检查的人能听到。
 > - **您的名字：** 显示什么由您决定：真名、化名，或者不显示名字。
 > - **删除：** 您随时可以在"我的资料"里自己删除录音，也可以写电邮到［项目电邮］，我们帮您删除。
 > - **我们绝不** 出售您的声音，不拿来做广告，也不交给其他公司。

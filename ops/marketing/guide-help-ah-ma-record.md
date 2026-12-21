@@ -4,11 +4,15 @@ One page for grandchildren (or any younger relative) to show an older speaker on
 
 It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family-link.md`, "Screen labels"). Button labels below are copied from there: if the CTO changes them, this changes too.
 
-> ⚠️ **Hand this out only together with a family link.** "A checker listens first" is true for the family link (#100). Today's signed-in recording goes public straight away (#98).
+> ⚠️ **Matches the owner's 21 Dec decision:** on a family link, a Yes recording is public straight away and No stays private (CLO 中文: #104, 7c27ea2). The family member who made the link can play a "No" recording too (CLO, read in the CTO's code, eec9e5d), and step ② says so. **Don't use it** until the app's screens say the same.
+
+> ⛔ **Don't hand this out yet (21 Dec).** Engineer 2 found two privacy bugs that must be fixed and live first:
+> - [ ] recordings the speaker has **not** said Yes to must never go public (#130 stopped waiting clips being published; recheck it against the new rule);
+> - [ ] the link maker's full name shows whatever credit was chosen (fix: #134, needs #117 and its stack first).
 
 **Status:**
 - **Chinese:** the CLO's text is in the appendix below (from PR #104 §3; #104 wins if it changes). The [CLO 中文] marks show where each line goes. Families who say 阿媽 or 阿婆 can swap that word on their own copy.
-- **Screenshots:** they come when the CTO says the build is ready.
+- **Screenshots:** in `guide-images/`, taken on 21 Dec from a local copy of #135 (`32c763d`) with red outlines added and the test web address replaced. "Mei Tan" is a made-up person.
 - **Dialect words:** none appear in the guide itself.
 
 **Format:**
@@ -21,10 +25,12 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 
 > **Make the link on your phone (1 minute):**
 > 1. tiagongsg.com → **Profile** → the card **"录音 Record with your family"** → **[Make a family link]**
-> 2. Choose the dialect. Type who it's for (e.g. "Ah Ma"; only you see this). Tick the box if you'd like her credited as "{your name}'s family". → **[Make link]**
+> 2. Choose the dialect. Type who it's for (e.g. "Ah Ma"; only you see this). Choose the credit shown on the recordings: "A tiagongSG family", "{your name}'s family", or "Recorded at …" for a centre or event (the last two are for 18 and over). → **[Make link]**
 > 3. **[Send on WhatsApp]**, or **[Open on this phone]** and hand her your phone.
 >
-> The link works for 14 days or 40 recordings. Nothing is public until a checker approves it. You can play, check and **[Delete]** every recording from the same Profile card.
+> Pictures: ![](guide-images/01-profile-card.jpg) ![](guide-images/03-make-link-form.jpg) ![](guide-images/04-link-ready.jpg)
+>
+> The link works for 14 days or 40 recordings. If they say Yes, their recordings are public as soon as they send them. If they say No, only you and our checkers can hear them. You can play, check and **[Delete]** every recording from the same Profile card.
 
 ---
 
@@ -34,29 +40,29 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 **How to help Ah Ma record in 2 minutes**
 
 **① 打开 · Open the link and agree**
-[CLO 中文] Tap the link. No sign-in, no app, no password. Read the three short points, then tap **[我已满18岁，同意 I'm 18 or older and I agree]**.
-`[screenshot: welcome screen, the agree button circled]`
+[CLO 中文] Tap the link. No sign-in, no app, no password. Read the three short points, **scroll down**, then tap **[我已满18岁，同意 I'm 18 or older and I agree]**.
+![](guide-images/05-r-welcome-top.jpg) ![](guide-images/06-r-agree.jpg)
 
 **② 选择 · Choose who can hear you**
-[CLO 中文] Can other learners hear your voice? Tap **[可以 Yes]** or **[不可以 No]**. "No" means only the checkers hear it. Both are fine.
-`[screenshot: the yes/no screen]`
+[CLO 中文] Can everyone hear your voice? Tap **[可以 Yes]**, and anyone can hear your recordings as soon as you send them. Tap **[不可以 No]**, and only your family member and our checkers can. Both are fine.
+![](guide-images/07-r-who-can-hear.jpg)
 
 **③ 说 · Look at the word and say it**
-[CLO 中文] One big word shows. Words too small? Tap **[A+]**. Tap **[按一下开始说 Tap and speak]**, say it the way *your family* says it, then tap **[停 Stop]**.
-`[screenshot: the word screen, the big red button circled]`
+[CLO 中文] One big word shows. Words too small? Tap **[A+]**. Tap the black button **[按一下开始说 Tap and speak]**. It turns red while recording. Say it the way *your family* says it, then tap **[停 Stop]**.
+![](guide-images/08-r-word.jpg) ![](guide-images/09-r-recording.jpg)
 
 **④ 听 · Listen, then send**
 [CLO 中文] Your voice plays back by itself. Happy? Tap **[发送 Send]**. Not happy? Tap **[再录 Again]**. Don't know the word? Tap **[跳过 Skip]**.
-`[screenshot: listen-back screen, Send circled]`
+![](guide-images/10-r-listen-send.jpg)
 
 **⑤ 完成 · Done after 5 words, or any time**
 [CLO 中文] Tap **[停一下 Stop for now]** whenever you like. You'll see **"谢谢您！Thank you!"** Want to do more? Tap **[再录几个 Record more]**.
-`[screenshot: thank-you screen]`
+![](guide-images/11-r-thank-you.jpg)
 
 ---
 
 **Small print at the bottom (both languages, 16 pt): [CLO 中文]**
-> A checker listens before anyone else hears your voice. No name is shown unless your family chose one. Your family member can delete these recordings for you, any time. tiagongsg.com · [project email]
+> If you tapped Yes, your recordings are public as soon as you send them. No name is shown unless your family chose one or you added one. Your family member can delete these recordings for you, any time. tiagongsg.com · [project email]
 
 ---
 
@@ -65,6 +71,7 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 - **No reading aloud:** let them say it naturally. If they say "we don't say it like that", that's the most useful recording of all, so record their way.
 - **No pressure:** two words is fine. The link keeps working, so come back another day (up to 14 days).
 - **Only adults:** if a child wants to try, the link asks them to fetch an adult instead.
+- **Adding a name:** a nickname is best. After a Yes, it shows as soon as she taps Send, so no phone numbers or addresses.
 - **Don't record:** anyone who hasn't said yes, or any other person's name, address or phone number.
 - **If you see these:**
   - "This link has ended": make a new link.
@@ -85,13 +92,13 @@ copy.
 > **两分钟，帮阿嬷录音**
 
 **① 打开 · Open the link and agree**
-> 按一下链接。不用登入，不用下载，也不用密码。看完三个简单的说明，再按【我已满18岁，同意】。
+> 按一下链接。不用登入，不用下载，也不用密码。看完三个简单的说明，往下滑，再按【我已满18岁，同意】。
 
 **② 选择 · Choose who can hear you**
-> 别的学生可以听到您的声音吗？请按【可以】或【不可以】。按"不可以"，就只有审核员会听到。两个都没问题。
+> 可以让大家听到您的声音吗？按【可以】，录音一发送，大家就能听到。按【不可以】，只有您的家人和检查的人能听到。两个都没问题。
 
 **③ 说 · Look at the word and say it**
-> 屏幕上会出现一个大字。字太小？按【A+】。按【按一下开始说】，用您家里平时的说法讲出来，讲完按【停】。
+> 屏幕上会出现一个大字。字太小？按【A+】。按黑色的【按一下开始说】。按钮变红，就是在录音了。用您家里平时的说法讲出来，讲完按【停】。
 
 **④ 听 · Listen, then send**
 > 录音会自己播出来给您听。满意的话，按【发送】。不满意，按【再录】。不认识这个词，按【跳过】。
@@ -100,12 +107,8 @@ copy.
 > 想停就按【停一下】。屏幕会出现"谢谢您！"。还想多录几个，就按【再录几个】。
 
 **Small print at the bottom (16 pt):**
-> 别人听到您的声音之前，审核员会先听。除非您的家人选择显示名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
+> 如果您按了"可以"，录音一发送就会公开。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
 
 Notes:
-- **Step ② wording.** "别的学生" means "other learners"; 学生 is how older
-  readers will understand it.
-- **The small print must match the family-link build.** It says a checker listens first. That's
-  true of the family link (PR #100: nothing is public until approved), but not
-  of today's signed-in recording, which the consent note in #98 describes as
-  public. Use this guide only with the family link.
+- **Step ② wording** matches the app's screens in #135, with 大家 / "everyone" in the question.
+- **The small print must match the family-link build.** It now says a Yes recording is public straight away. Don't use it before the CTO's screens say the same.
