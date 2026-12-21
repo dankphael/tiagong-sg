@@ -85,11 +85,21 @@ export default function RecordWord({ word, dialect }) {
   }
 
   async function copyCode() {
+    const code = `${saved.id}-${saved.deleteToken}`;
     try {
-      await navigator.clipboard.writeText(`${saved.id}-${saved.deleteToken}`);
+      await navigator.clipboard.writeText(code);
       setCopied(true);
     } catch {
-      setCopied(false);
+      // Some in-app browsers block the clipboard API: select and copy.
+      const box = document.createElement("textarea");
+      box.value = code; box.readOnly = true;
+      box.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+      document.body.appendChild(box);
+      box.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch {}
+      box.remove();
+      setCopied(ok);
     }
   }
 
@@ -222,7 +232,7 @@ export default function RecordWord({ word, dialect }) {
               {copied === false && <p role="alert" style={{ ...t20, color: "#A3271F" }}>不能复制，请抄下来。Couldn&apos;t copy. Please write it down.</p>}
               <p style={{ ...t20, color: "#5E4F3E", margin: 0 }}>
                 <span style={{ ...zh, display: "block" }}>请留着这个码。以后想删除录音，把它发到 {CONTACT_EMAIL}，我们会帮您删除。这个码只显示一次。</span>
-                Keep this code. If you want the recording removed later, email it to {CONTACT_EMAIL} and we&apos;ll delete it. It&apos;s shown only once.
+                Keep this code. If you want the recording removed later, email it to {CONTACT_EMAIL}{" "}and we&apos;ll delete it. It&apos;s shown only once.
               </p>
             </div>
             <button type="button" onClick={deleteGuest} disabled={sending} style={{ ...outline, color: "#A3271F" }}>
