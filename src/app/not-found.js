@@ -5,9 +5,9 @@ export const metadata = { title: "Page not found · tiagongSG" };
 
 export default function NotFound() {
   return (
-    <div className="not-found fade-up">
+    <div className="not-found">
       <div className="not-found-img">
-        <Image src="/images/page-404.webp" alt="" fill sizes="(max-width: 768px) 100vw, 520px" />
+        <Image src="/images/404-empty-lane.webp" alt="A quiet, empty Singapore shophouse walkway in afternoon sunlight, with red paper lanterns" fill sizes="(max-width: 768px) 100vw, 480px" preload />
       </div>
       <div>
         <div className="eyebrow" style={{ marginBottom: 8 }}>404 · 找不到</div>

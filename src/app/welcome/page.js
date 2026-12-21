@@ -1,16 +1,28 @@
 'use client';
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { GoogleLogin } from "@react-oauth/google";
 import { AgeGatedSignIn } from "@/components/AgeGate";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mic } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { dialects, lessons } from "@/data/staticData";
 import { staticPhraseId } from "@/lib/wordId";
 import HearItButton from "@/components/HearItButton";
 import FlipToggle, { hiddenFaceProps } from "@/components/games/FlipToggle";
 import Image from "next/image";
+
+// "Thank you" in each dialect: the word the last step offers to record with
+// family. Paths under /record/ (100-word list where there is one, else the
+// dictionary entry kept by #143).
+const FAMILY_WORD = {
+  hokkien: "hokkien/thank-you",
+  teochew: "teochew/thank-you",
+  cantonese: "da33c4ff-4a57-4ff2-907d-01ad6fd1a72b",
+  hakka: "3f520bd5-de3d-4628-a1c2-3e1b21e23000",
+  hainanese: "536f5cc3-3e08-4393-802f-471eaa752d6b",
+};
 
 const STEPS = ["pick", "micro-lesson", "done"];
 
@@ -117,7 +129,7 @@ export default function WelcomePage() {
       {step === 1 && dialect && microCards.length > 0 && (
         <div>
           <div style={{ textAlign: "center", marginBottom: 20 }}>
-            <div className="eyebrow" style={{ marginBottom: 6 }}>{dialect.name} · Greetings</div>
+            <h1 className="eyebrow" style={{ marginBottom: 6 }}>{dialect.name} · Greetings</h1>
             <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Card {cardIndex + 1} of {microCards.length}</div>
           </div>
           <div className="progress" style={{ marginBottom: 24 }}>
@@ -137,7 +149,7 @@ export default function WelcomePage() {
                     wordId={staticPhraseId(dialect.id, "greetings", microCards[cardIndex]?.phrase || "")}
                     dialect={dialect.id} phrase={microCards[cardIndex]?.phrase}
                     className="btn-tts" mutedColor="rgba(255,255,255,0.6)"
-                    style={{ padding: "8px 20px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-pill)", color: "white" }} />
+                    style={{ padding: "8px 20px", minHeight: 48, background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-pill)", color: "white" }} />
                 </span>
               </div>
               <div className="card-face card-back" {...hiddenFaceProps(!flipped)} style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>
@@ -161,16 +173,24 @@ export default function WelcomePage() {
       {step === 2 && (
         <div style={{ textAlign: "center" }}>
           <div className="welcome-art">
-            <Image src="/images/onboard-listen.webp" alt="" fill sizes="(max-width: 640px) 100vw, 592px" />
+            <Image src="/images/welcome-complete-voices.webp" alt="A grandmother and her grandchild smiling over kopi, recording a greeting on a phone" fill sizes="(max-width: 640px) 100vw, 592px" />
           </div>
           <div className="eyebrow" style={{ marginBottom: 8 }}>Nice work!</div>
           <h1 className="display-1" style={{ fontSize: "2rem", marginBottom: 12 }}>You earned {earnedXp} points</h1>
           <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem", marginBottom: 28 }}>
             You&apos;re ready to keep going in {dialect?.name || "your dialect"}.
           </p>
-          <button className="btn-primary" onClick={goLearn} style={{ width: "100%", marginBottom: 20 }}>
+          <button className="btn-primary" onClick={goLearn} style={{ width: "100%", marginBottom: 12 }}>
             Start learning {dialect?.name} <ArrowRight size={16} />
           </button>
+          {FAMILY_WORD[dialectId] && (
+            <Link href={`/record/${FAMILY_WORD[dialectId]}`} onClick={markIntroSeen} className="btn-secondary welcome-record">
+              <Mic size={18} aria-hidden="true" /> Now record 1 greeting with your family <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          )}
+          <p style={{ color: "var(--color-text-secondary)", fontSize: "1rem", lineHeight: 1.55, margin: "10px 0 20px" }}>
+            Ask someone at home how they say &quot;thank you&quot;. You don&apos;t need an account, but the speaker must be 18 or older.
+          </p>
           <div style={{ paddingTop: 20, borderTop: "1px solid var(--color-border)" }}>
             <p style={{ color: "var(--color-text-muted)", fontSize: "0.875rem", marginBottom: 14 }}>
               Want to save this progress across devices? Sign in — totally optional.
