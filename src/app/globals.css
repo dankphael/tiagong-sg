@@ -42,8 +42,15 @@
   --radius-pill: 9999px;
 
   --font-serif: var(--font-fraunces), Georgia, 'Times New Roman', serif;
-  --font-chinese: var(--font-wenkai), var(--font-noto-serif-sc), 'Noto Serif SC', 'Songti SC', serif;
-  --font-sans: var(--font-source-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', sans-serif;
+  /* Chinese text (words, examples, cards): the phone's own font, nothing to
+     download. Traditional-first faces, since entries are traditional. */
+  --font-chinese: 'PingFang TC', 'PingFang SC', 'Hiragino Sans TC', 'Noto Sans CJK TC', 'Noto Sans CJK SC', 'Source Han Sans TC', 'Microsoft JhengHei', 'Microsoft YaHei', sans-serif;
+  /* Brush Kai, only for big headings, seals and the logo:
+     src/fonts/wenkai-display-*.woff2, 17 KB each. */
+  --font-chinese-display: var(--font-wenkai), var(--font-chinese);
+  /* The romanisation file is Source Sans too, with the accented letters the
+     Latin file leaves out. */
+  --font-sans: var(--font-source-sans), var(--font-romanisation), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 'Helvetica Neue', sans-serif;
   --font-roman: var(--font-romanisation), 'Source Sans 3', 'Segoe UI', 'DejaVu Sans', 'Noto Sans', sans-serif;
 
   --shadow-sm: 0 1px 2px rgba(27,21,17,0.06), 0 2px 8px rgba(27,21,17,0.04);
@@ -629,7 +636,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   color: var(--color-gold-light); margin-bottom: 6px;
 }
 .signboard-cn {
-  font-family: var(--font-chinese); font-weight: 700;
+  font-family: var(--font-chinese-display); font-weight: 700;
   font-size: clamp(30px, 5vw, 46px); line-height: 1.15; letter-spacing: 0.22em;
   margin-right: -0.22em;
   background: linear-gradient(180deg, #F6E2A8 0%, #D9B46A 45%, #A57A2C 100%);
@@ -666,7 +673,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 }
 .home-hero-inner { width: 100%; max-width: 1120px; margin: 0 auto; padding: 120px 24px 56px; }
 .home-hero-cn {
-  font-family: var(--font-chinese); font-size: clamp(20px, 2.4vw, 26px);
+  font-family: var(--font-chinese-display); font-size: clamp(20px, 2.4vw, 26px);
   color: var(--color-gold-light); letter-spacing: 0.08em; margin-bottom: 12px;
 }
 .home-hero-title {
@@ -693,7 +700,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .home-section { max-width: 1120px; margin: 0 auto; padding: 72px 24px 0; }
 .home-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
 .home-h2 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; color: var(--color-text); }
-.home-h2-cn { font-family: var(--font-chinese); color: var(--color-primary); font-size: 0.6em; margin-left: 10px; letter-spacing: 0.1em; }
+.home-h2-cn { font-family: var(--font-chinese-display); color: var(--color-primary); font-size: 0.6em; margin-left: 10px; letter-spacing: 0.1em; }
 .home-section-lede { max-width: 520px; color: var(--color-text-secondary); font-size: 16px; line-height: 1.6; }
 
 /* ── Dialect image cards ── */
@@ -737,7 +744,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .how-steps strong { color: #FFF8EC; font-weight: 600; }
 
 /* ── Nav additions ── */
-.nav-brand-cn { font-family: var(--font-chinese); color: var(--color-gold-light); font-size: 12px; letter-spacing: 0.3em; }
+.nav-brand-cn { font-family: var(--font-chinese-display); color: var(--color-gold-light); font-size: 12px; letter-spacing: 0.3em; }
 .nav-account { position: relative; }
 .nav-menu {
   position: absolute; right: 0; top: calc(100% + 10px); min-width: 220px; z-index: 120;
@@ -1057,7 +1064,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .standing-card { padding: 22px 24px; display: grid; grid-template-columns: auto 1fr; gap: 14px 24px; align-items: center; }
 .standing-rank { display: flex; align-items: center; gap: 12px; }
 .standing-rank strong { display: block; font-size: 17px; color: var(--color-text); }
-.standing-cn { font-family: var(--font-chinese); font-size: 26px; color: var(--color-primary); line-height: 1; }
+.standing-cn { font-family: var(--font-chinese-display); font-size: 26px; color: var(--color-primary); line-height: 1; }
 .standing-eyebrow { display: block; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; color: var(--color-text-muted); }
 .standing-bar { height: 8px; border-radius: 4px; background: var(--color-border); overflow: hidden; }
 .standing-bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--color-gold), var(--color-primary)); border-radius: 4px; }

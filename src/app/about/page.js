@@ -160,7 +160,7 @@ export default function AboutPage() {
               className="about-curator-card"
               style={{ borderColor: `${d.color}66`, background: `${d.color}11` }}
             >
-              <div style={{ fontFamily: "var(--font-chinese)", fontSize: 22, fontWeight: 700, color: d.color, marginBottom: 4 }}>{d.chinese}</div>
+              <div style={{ fontFamily: "var(--font-chinese-display)", fontSize: 22, fontWeight: 700, color: d.color, marginBottom: 4 }}>{d.chinese}</div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: 17, fontWeight: 700, color: "#F4EDE1", marginBottom: 8 }}>
                 {d.name}<br />Custodian
               </div>
