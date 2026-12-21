@@ -26,7 +26,7 @@ export const dialects = [
     origin: "Guangdong Province",
     speakers: "~14% of Chinese Singaporeans are of Cantonese descent (Census 2020)",
     icon: "🎎",
-    description: "Widely recognised through Hong Kong media, spoken by Cantonese and Hakka communities.",
+    description: "From Guangdong and Hong Kong, and long heard around Singapore's Chinatown. Many of us know it from Hong Kong films and songs.",
   },
   {
     id: "teochew",
@@ -52,7 +52,7 @@ export const dialects = [
     origin: "Various southern provinces",
     speakers: "~9% of Chinese Singaporeans are of Hakka descent (Census 2020)",
     icon: "🌾",
-    description: "The 'guest people' language — Hakka communities are known for resilience and migration.",
+    description: "Hakka (客家) means 'guest families': communities who moved often and kept their language wherever they went.",
   },
   {
     id: "hainanese",
@@ -65,7 +65,7 @@ export const dialects = [
     origin: "Hainan Island",
     speakers: "~6% of Chinese Singaporeans are of Hainanese descent (Census 2020)",
     icon: "🌊",
-    description: "Spoken by immigrants from Hainan Island, known for Hainanese chicken rice!",
+    description: "Spoken by immigrants from Hainan Island, home of the kopitiam coffee and Hainanese chicken rice we all grew up with.",
   },
 ];
 
