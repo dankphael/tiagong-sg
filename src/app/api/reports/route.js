@@ -16,7 +16,7 @@ async function describeTarget(type, id, reporterId) {
   }
   if (type === 'variant') {
     const { rows } = await query(
-      `SELECT wv.word_id, wv.variant_type, wv.payload, wv.context_note, c.user_id
+      `SELECT wv.word_id, wv.variant_type, wv.payload, wv.context_note, wv.contributor_name, c.user_id
          FROM word_variants wv LEFT JOIN contributions c ON c.id = wv.contribution_id
         WHERE wv.id = $1`,
       [id]
@@ -25,7 +25,7 @@ async function describeTarget(type, id, reporterId) {
     const r = rows[0];
     return {
       userId: r.user_id ?? null,
-      snapshot: `${r.variant_type} on word ${r.word_id}: ${JSON.stringify(r.payload || {})}${r.context_note ? ` (note: ${r.context_note})` : ''}`,
+      snapshot: `${r.variant_type} on word ${r.word_id}: ${JSON.stringify(r.payload || {})}${r.contributor_name ? ` (credit shown: ${r.contributor_name})` : ''}${r.context_note ? ` (note: ${r.context_note})` : ''}`,
     };
   }
   if (type === 'chat') {
