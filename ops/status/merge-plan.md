@@ -76,6 +76,7 @@ order. Migrations 5 and 7 must be applied before #75 and #93.
 
 | # | Branch | Result | Fix if it conflicts |
 |---|---|---|---|
+| #130 | eng/no-startup-publish | clean | Safe on today's `main`, no database change. Without it, every server restart makes held family and guest recordings public, unchecked. |
 | #49 | cto/privacy-page | clean | Fixes the /privacy 404. No database change. Any sentence the CTO moves out of #49 because its feature isn't live yet goes live with the PR that adds that feature. |
 | #112 | eng/terms-page | conflict with #49 | /terms page only, no database: fixes the /terms 404 today. `sitemap.js` and `Footer.js`: keep both the /privacy and /terms lines. **#93 replaces it later:** when #93 merges, take #93's whole `terms/page.js` (`terms.js` is the same). |
 | #69 | community-terms | clean | The terms text that /terms uses (documents only) |
@@ -180,10 +181,19 @@ then `git add public/dictionary.json`.
 | #124 | eng/merge-small-topics | conflict, **retarget** (base eng/plainer-labels, so after #85) | `Flashcards.js`: #124's `gameDecks` import (`smallTopicIds`, `MIXED_TOPIC`); keep #116's comment above `deckFor`, a line both PRs add. |
 | #117 | eng/founding-contributors | clean | Founding Contributors; nickname or no name for public credit. Migration 8 first. |
 | #119 | eng/how-we-write | clean, **retarget** (base clo/writing-standards, so after #104) | /how-we-write page |
-| #128 | eng/record-to-sprint | conflict, **retarget** (base cto/sprint) | "Record a word" opens /sprint/teochew. After #101, #113, #117 and #118. `page.js`: take #128's link, keep 16px text. |
+| #128 | eng/record-to-sprint | conflict, **retarget** (base cto/sprint) | **HOLD (see the top of section 7).** "Record a word" opens /sprint/teochew. After #101, #113, #117 and #118. `page.js`: take #128's link, keep 16px text. |
 | #95 | eng/local-fonts | **do not merge** | Paused work in progress |
 
 ### 7. Word-check screen and word pages (CTO)
+
+> **HOLD: do not merge #110, #115 or anything stacked on them (#118, #121,
+> #125, #126, #128, #131) until #130 is merged and the CTO's name fix is
+> ready.** Without the fix, an approved family clip publicly shows the link
+> maker's full name whatever credit was chosen.
+>
+> The name fix is being built on top of this stack, so it can only merge after
+> it. Once it's reviewed, merge the stack and the fix in one sitting, and don't
+> send out links or approve any recording until the fix is live.
 
 | # | Branch | Result | Fix if it conflicts |
 |---|---|---|---|
@@ -191,14 +201,13 @@ then `git add public/dictionary.json`.
 | #83 | cto/check-api | conflict | `schema.sql`: keep every new column and table. `api/contributions` imports: keep both (`safety` and `audioUpload`). Migration 6 first. |
 | #87 | cto/check-screen | conflict, **retarget** (base cto/check-api) | `profile/page.js` imports: keep `DeleteAccount` and `CheckWordsCard`. |
 | #94 | cto/check-labels | conflict, **retarget** (base cto/check-screen) | `WordDetailModal.js` imports: keep `romanisation` and `useCheckStatus`. |
-| #130 | eng/no-startup-publish | clean | **Before #110 and #115.** Without it, every server restart makes held family and guest recordings public, unchecked. |
-| #110 | cto/family-link | conflict, **retarget** (base cto/check-labels) | Family Recording Link (elder-first 2). Order: #83 → #87 → #94 → #110. Migration 9 first, after migration 6. `ops/tech/family-link.md`: take #110's (if #100 was merged). `admin/page.js`: #75's Reports tab row, with #110's `FamilyHeldNotice` above it. |
-| #115 | cto/record-word | clean, **retarget** (base cto/family-link) | /record/<word id>: record one word, signed in or as a guest (elder-first 3). Migration 10 first. |
-| #118 | cto/sprint | clean, **retarget** (base cto/record-word) | 100-word sprint: progress bars, word list, /record/<dialect>/<id> (elder-first 4). No migration. |
-| #121 | cto/family-credit | clean, **retarget** (base cto/sprint) | "Recorded at {place}", speaker nickname. Migration 11 first. |
-| #125 | cto/review-fast | clean, **retarget** (base cto/family-credit) | Fast review of held recordings |
-| #126 | cto/family-quest | clean, **retarget** (base cto/review-fast) | "Record with your family" quest |
-| #131 | cto/referral-recordings | conflict, **retarget** (base cto/family-quest) | Recordings per `?from=` label. After #36 and #126. Migration 12 (`20261221040000`, group 6) first; it needs group 2. `schema.sql`: #36 and #131 both add the `referral_daily` table. Keep every other line from both, but **only one `referral_daily`: #131's, which has `recordings`**. Two copies break the file. `ContributionModal.js` and `lib/contribute.js`: keep both imports (`ensureGuidelines` and `countRecording`). |
+| #110 | cto/family-link | conflict, **retarget** (base cto/check-labels) | **HOLD (see the top of section 7).** Family Recording Link (elder-first 2). Order: #83 → #87 → #94 → #110. Migration 9 first, after migration 6. `ops/tech/family-link.md`: take #110's (if #100 was merged). `admin/page.js`: #75's Reports tab row, with #110's `FamilyHeldNotice` above it. |
+| #115 | cto/record-word | clean, **retarget** (base cto/family-link) | **HOLD (see the top of section 7).** /record/<word id>: record one word, signed in or as a guest (elder-first 3). Migration 10 first. |
+| #118 | cto/sprint | clean, **retarget** (base cto/record-word) | **HOLD (see the top of section 7).** 100-word sprint: progress bars, word list, /record/<dialect>/<id> (elder-first 4). No migration. |
+| #121 | cto/family-credit | clean, **retarget** (base cto/sprint) | **HOLD (see the top of section 7).** "Recorded at {place}", speaker nickname. Migration 11 first. |
+| #125 | cto/review-fast | clean, **retarget** (base cto/family-credit) | **HOLD (see the top of section 7).** Fast review of held recordings |
+| #126 | cto/family-quest | clean, **retarget** (base cto/review-fast) | **HOLD (see the top of section 7).** "Record with your family" quest |
+| #131 | cto/referral-recordings | conflict, **retarget** (base cto/family-quest) | **HOLD (see the top of section 7).** Recordings per `?from=` label. After #36 and #126. Migration 12 (`20261221040000`, group 6) first; it needs group 2. `schema.sql`: #36 and #131 both add the `referral_daily` table. Keep every other line from both, but **only one `referral_daily`: #131's, which has `recordings`**. Two copies break the file. `ContributionModal.js` and `lib/contribute.js`: keep both imports (`ensureGuidelines` and `countRecording`). |
 
 ### 8. Last: site-wide text size
 
@@ -212,14 +221,10 @@ then `git add public/dictionary.json`.
 walk-through report) and #133 (screens for the Ah Ma guide). All three are
 based on `main`.
 
-**Blocker for #117 with #110:** once both are merged, an approved family clip
-publicly shows the link maker's full name whatever credit was chosen. Fix this
-before the second of the two merges (`ops/status/e2e-walkthrough.md`, item 2).
-
 ## What elder-first needs now, and what can wait
 
 **Needed now (in this order):**
-1. Section 1: #49 (/privacy), #69, #99, migration 5, #75, migration 7, #93
+1. Section 1: #130 (no publishing on server start), #49 (/privacy), #69, #99, migration 5, #75, migration 7, #93
    (/terms) and #98 (consent note).
 2. The section 2 documents elder-first refers to: #97, #100, #101, #103 and
    #104. They are safe at any time.
@@ -246,8 +251,7 @@ before the second of the two merges (`ops/status/e2e-walkthrough.md`, item 2).
 - The other dictionary and learn PRs: #71, #73, #78, #81, #82, #85, #90 and
   #124 (after #85).
 - #80, and the word-check screen #83, #87 and #94, which needs migration 6.
-  The family chain comes straight after #94: #130 (first, it stops held
-  clips going public) → #110 (family recording link, elder-first 2) → #115 (/record, elder-first 3) → #118 (sprint, elder-first 4)
+  The family chain comes straight after #94: **on hold, see section 7:** #110 (family recording link, elder-first 2) → #115 (/record, elder-first 3) → #118 (sprint, elder-first 4)
   → #121 → #125 → #126, with migrations 9, 10 and 11. #117 (migration 8) can
   go any time after its migration.
 - #119 (/how-we-write), after #104.
