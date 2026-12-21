@@ -111,8 +111,8 @@ export default function FamilyRecordPage() {
         </p>
         <ul style={{ ...t20, paddingLeft: 24, display: "flex", flexDirection: "column", gap: 10 }}>
           <li>
-            <span style={{ ...zh, display: "block" }}>谁可以听到您的录音，由您决定。下一页会问您。</span>
-            You decide who can hear your recordings. We ask on the next screen.
+            <span style={{ ...zh, display: "block" }}>谁可以听到您的录音，由您决定。下一页会问您。如果您说“可以”，录音一发送，大家就能听到。如果您说“不可以”，只有您的家人和检查的人能听到。</span>
+            You decide who can hear your recordings. We ask on the next screen. If you say Yes, anyone can hear them as soon as you send them. If you say No, only your family member and our checkers can.
           </li>
           <li>
             <span style={{ ...zh, display: "block" }}>{`不会显示您的名字，只写「${data.credit}」。您也可以在下面加一个名字。`}</span>
@@ -167,10 +167,10 @@ export default function FamilyRecordPage() {
     }
     return (
       <Shell scale={scale} setScale={setScale}>
-        <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>可以让其他学习的人听到您的声音吗？</h1>
-        <p style={t20}>Can learners hear your voice?</p>
+        <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>可以让大家听到您的声音吗？</h1>
+        <p style={t20}>Can everyone hear your voice?</p>
         <p style={{ ...t20, color: "#5E4F3E" }}>
-          <span style={{ ...zh, display: "block" }}>如果您按“可以”，所有用 tiagongSG 的人马上就能听到您的录音。如果按“不可以”，只有您的家人和检查的人会听到。</span>
+          <span style={{ ...zh, display: "block" }}>按“可以”，录音一发送，大家就能听到。按“不可以”，只有您的家人和检查的人能听到。</span>
           If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only the family member who sent you this link and the people checking words can hear it.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>

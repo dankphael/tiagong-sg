@@ -136,7 +136,7 @@ Words that already have an approved recording are skipped, and there are at most
 
 1. 14 days, 40 clips and 3 open links.
 2. Credit "A tiagongSG family" by default; an adult maker can opt in to "{display name}'s family". Never the private label.
-3. The speaker gets "Can learners hear your voice?" Yes / No, worded as on `/check`. No means review-only.
+3. The speaker gets "Can everyone hear your voice?" Yes / No, worded as on `/check`. No means review-only.
 4. 300 held clips is the cap (since the owner's change: guests and No clips only). `/admin` shows the count and warns at 80%. A full queue shows the speaker a kind "please try again in a few days", not an error.
 
 ## Screen labels (as built)
@@ -149,11 +149,11 @@ Words that already have an approved recording are skipped, and there are at most
 
 **Older speaker: the link (`/r/…`)**
 1. Hello: "您好！Hello!", "Your family member made this link so you can record words in 潮州话 Teochew." Three points, then two buttons:
-   - "You decide who can hear your recordings. We ask on the next screen."
+   - "You decide who can hear your recordings. We ask on the next screen. If you say Yes, anyone can hear them as soon as you send them. If you say No, only your family member and our checkers can."
    - "No name is shown. It says 'A tiagongSG family'." (or "{name}'s family")
    - "Your family member can delete these recordings for you, any time."
    - **我已满18岁，同意 I'm 18 or older and I agree** / **我未满18岁 I'm under 18**. Under 18 → "请让家里的大人来录音。Please ask an adult in your family to record. Thank you!" (nothing saved).
-2. "可以让其他学习的人听到您的声音吗？ Can learners hear your voice?" with "如果您按“可以”，所有用 tiagongSG 的人马上就能听到您的录音。如果按“不可以”，只有您的家人和检查的人会听到。If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only the family member who sent you this link and the people checking words can hear it." → **可以 Yes** / **不可以 No**.
+2. "可以让大家听到您的声音吗？ Can everyone hear your voice?" with "按“可以”，录音一发送，大家就能听到。按“不可以”，只有您的家人和检查的人能听到。If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only the family member who sent you this link and the people checking words can hear it." → **可以 Yes** / **不可以 No**.
 3. One word per screen:
    - The top bar shows **A−** / **A+** and "3 / 40". Then the characters (very big), the English meaning, and the romanisation small.
    - **按一下开始说 Tap and speak** → **停 Stop** (it also stops itself at 10 seconds).
