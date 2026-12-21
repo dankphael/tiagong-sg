@@ -1,5 +1,6 @@
 import { query } from '@/lib/db';
-import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
+import { creditColumns } from '@/lib/publicName';
+import { publicCredit } from '@/lib/publicCredit';
 
 // GET — public overlay of published/accepted community variants, merged
 // client-side over public/dictionary.json. Grouped by word_id; entries with
@@ -11,7 +12,7 @@ export async function GET() {
   try {
     const result = await query(
       `SELECT wv.id, wv.word_id, wv.dialect, wv.variant_type, wv.payload, wv.contributor_name, wv.context_note, wv.created_at,
-              COALESCE(rv.up, 0) AS up, COALESCE(rv.down, 0) AS down, c.user_id AS contributor_id,
+              COALESCE(rv.up, 0) AS up, COALESCE(rv.down, 0) AS down, c.family_link_id, c.payload->>'source' AS clip_source,
               u.id AS member_id, u.first_name, u.last_name, ${creditColumns('u')}
        FROM word_variants wv
        LEFT JOIN contributions c ON c.id = wv.contribution_id
@@ -30,11 +31,12 @@ export async function GET() {
     for (const row of result.rows) {
       // Credit shows the member's current choice (full name, nickname or no
       // name), not the name saved at the time; no member link unless it's
-      // their full name. The raw name fields don't leave the server.
-      if (row.member_id) {
-        row.contributor_name = publicName(row, 'a contributor');
-        if (!linksToProfile(row)) row.contributor_id = null;
-      }
+      // their full name. Family and guest recordings keep their saved
+      // credit. The raw name fields don't leave the server.
+      const credit = publicCredit(row, 'a contributor');
+      row.contributor_name = credit.name;
+      row.contributor_id = credit.userId;
+      delete row.family_link_id; delete row.clip_source;
       delete row.member_id; delete row.first_name; delete row.last_name;
       delete row.credit_name_mode; delete row.credit_alias;
       row.up = Number(row.up);

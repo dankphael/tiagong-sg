@@ -1,3 +1,4 @@
+import { creditColumns, publicName } from '@/lib/publicName';
 import { createHash, randomBytes } from 'node:crypto';
 import dictionary from '../../public/dictionary.json';
 import { query } from '@/lib/db';
@@ -144,14 +145,15 @@ export async function creditFor(link, client) {
   if (!link?.credit_maker && !link?.credit_place) return NEUTRAL_CREDIT;
   const run = client ? client.query.bind(client) : query;
   const { rows } = await run(
-    `SELECT first_name, last_name, age FROM users WHERE id = $1`,
+    `SELECT u.first_name, u.last_name, u.age, ${creditColumns('u')} FROM users u WHERE u.id = $1`,
     [link.maker_id]
   );
   const u = rows[0];
   // Only adults can be named; check again at approval time.
   if (!u || !(Number(u.age) >= 18)) return NEUTRAL_CREDIT;
   if (link.credit_place) return `Recorded at ${link.credit_place}`;
-  const name = [u.first_name, u.last_name].filter(Boolean).join(' ').trim();
+  // Follows the maker's public-credit choice: nickname, or no name at all.
+  const name = publicName(u, '');
   return name ? `${name}'s family` : NEUTRAL_CREDIT;
 }
 

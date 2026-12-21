@@ -1249,3 +1249,8 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   border-radius: 20px; padding: 3px 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.3px;
   cursor: help;
 }
+
+/* Keyboard letters on buttons (/custodian/listen): only where there's a
+   mouse, so not on phones and tablets. */
+.key-hint { display: none; }
+@media (hover: hover) and (pointer: fine) { .key-hint { display: inline; } }

@@ -1,5 +1,6 @@
 import { query } from '@/lib/db';
 import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
+import { publicCredit } from '@/lib/publicCredit';
 
 const KIND_LABELS = {
   new_word: 'added a word',
@@ -21,7 +22,7 @@ export async function GET() {
   try {
     const [variants, members] = await Promise.all([
       query(
-        `SELECT wv.word_id, wv.dialect, wv.variant_type, wv.contributor_name, wv.created_at, c.user_id,
+        `SELECT wv.word_id, wv.dialect, wv.variant_type, wv.contributor_name, wv.created_at, c.family_link_id, c.payload->>'source' AS clip_source,
                 u.id AS member_id, u.first_name, u.last_name, ${creditColumns('u')}
          FROM word_variants wv
          JOIN contributions c ON c.id = wv.contribution_id
@@ -36,13 +37,14 @@ export async function GET() {
     ]);
 
     const items = [
-      ...variants.rows.map(r => ({
+      ...variants.rows.map(r => ({ r, credit: publicCredit(r) })).map(({ r, credit }) => ({
         kind: r.variant_type === 'pronunciation' ? 'pronunciation' : 'contribution',
         label: KIND_LABELS[r.variant_type] || 'contributed',
         // The member's current public-credit name (full, nickname or none),
-        // not the name saved when they contributed.
-        userId: r.member_id && linksToProfile(r) ? r.user_id : null,
-        name: r.member_id ? publicName(r) : (r.contributor_name || 'A community member'),
+        // not the name saved when they contributed; family and guest
+        // recordings keep their saved credit.
+        userId: credit.userId,
+        name: credit.name,
         dialect: r.dialect,
         wordId: r.word_id,
         at: r.created_at,
