@@ -13,7 +13,6 @@ import { countRecording } from "@/lib/referralClient";
 // your voice?", then one word per screen with a big recorder, then thank
 // you. Every clip is held for review; nothing is public until a checker
 // approves it. Consent is asked each time the link is opened.
-// 中文 lines here are CTO drafts for the CLO to check.
 
 const CREAM = "#FFF8EE";
 const INK = "#1B1511";
@@ -104,7 +103,7 @@ export default function FamilyRecordPage() {
 
     return (
       <Shell scale={scale} setScale={setScale}>
-        <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>你好！</span> Hello!</h1>
+        <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>您好！</span> Hello!</h1>
         <p style={t20}>
           <span style={{ ...zh, display: "block" }}>您的家人做了这个链接，请您用{data.dialect.chinese}录几个词。</span>
           Your family member made this link so you can record words in {dialectLabel}.

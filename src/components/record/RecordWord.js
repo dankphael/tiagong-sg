@@ -15,7 +15,6 @@ import { countRecording } from "@/lib/referralClient";
 // - Guest: hello and 18+ consent → "Can learners hear your voice?" →
 //   record → thank you, with a one-time delete code and a Delete button
 //   (POST /api/record/[id]; held for review, never public until approved).
-// 中文 lines are CTO drafts for the CLO to check.
 
 const CREAM = "#FFF8EE";
 const INK = "#1B1511";
@@ -158,7 +157,7 @@ export default function RecordWord({ word, dialect }) {
             <span><span style={zh}>我未满18岁</span><br />I&apos;m under 18</span>
           </button>
           <Link href={`/signin?next=${encodeURIComponent(word.conceptId ? `/record/${dialect.id}/${word.conceptId}` : `/record/${word.id}`)}`} style={{ ...outline, minHeight: 56, fontSize: 18, textDecoration: "none" }}>
-            登录 Sign in instead
+            登入 Sign in instead
           </Link>
         </div>
       </>
@@ -229,9 +228,9 @@ export default function RecordWord({ word, dialect }) {
               <button type="button" onClick={copyCode} style={{ ...outline, minHeight: 56, fontSize: 20, marginBottom: 10 }}>
                 {copied ? "✓ 已复制 Copied" : "复制 Copy code"}
               </button>
-              {copied === false && <p role="alert" style={{ ...t20, color: "#A3271F" }}>不能复制，请抄下来。Couldn&apos;t copy. Please write it down.</p>}
+              {copied === false && <p role="alert" style={{ ...t20, color: "#A3271F" }}>没有复制成功，请把删除码抄下来。Couldn&apos;t copy. Please write it down.</p>}
               <p style={{ ...t20, color: "#5E4F3E", margin: 0 }}>
-                <span style={{ ...zh, display: "block" }}>请留着这个码。以后想删除录音，把它发到 {CONTACT_EMAIL}，我们会帮您删除。这个码只显示一次。</span>
+                <span style={{ ...zh, display: "block" }}>请留着这个删除码，它只会显示一次。以后想删除录音，请把删除码用电邮发到 {CONTACT_EMAIL}，我们会帮您删除。</span>
                 Keep this code. If you want the recording removed later, email it to {CONTACT_EMAIL}{" "}and we&apos;ll delete it. It&apos;s shown only once.
               </p>
             </div>
