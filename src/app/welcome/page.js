@@ -13,14 +13,15 @@ import HearItButton from "@/components/HearItButton";
 import FlipToggle, { hiddenFaceProps } from "@/components/games/FlipToggle";
 import Image from "next/image";
 
-// "Have you eaten?" in each dialect: the greeting the last step offers to
-// record with an older family member. Dictionary ids (/record/<id>).
-const GREETING_TO_RECORD = {
-  hokkien: "7f4e0a23-ec9d-4679-a7ae-3043f2d1efb8",
-  cantonese: "08836b1d-f67a-4604-bd21-8609a7534394",
-  teochew: "264754e0-03b2-4591-b155-6f20bd488a99",
-  hakka: "37e73600-3566-40ab-ac53-d9eac5fe8a3e",
-  hainanese: "10f7c27c-3ef9-411e-91d1-1c2d5db8f898",
+// "Thank you" in each dialect: the word the last step offers to record with
+// family. Paths under /record/ (100-word list where there is one, else the
+// dictionary entry kept by #143).
+const FAMILY_WORD = {
+  hokkien: "hokkien/thank-you",
+  teochew: "teochew/thank-you",
+  cantonese: "da33c4ff-4a57-4ff2-907d-01ad6fd1a72b",
+  hakka: "3f520bd5-de3d-4628-a1c2-3e1b21e23000",
+  hainanese: "536f5cc3-3e08-4393-802f-471eaa752d6b",
 };
 
 const STEPS = ["pick", "micro-lesson", "done"];
@@ -182,13 +183,13 @@ export default function WelcomePage() {
           <button className="btn-primary" onClick={goLearn} style={{ width: "100%", marginBottom: 12 }}>
             Start learning {dialect?.name} <ArrowRight size={16} />
           </button>
-          {GREETING_TO_RECORD[dialectId] && (
-            <Link href={`/record/${GREETING_TO_RECORD[dialectId]}`} onClick={markIntroSeen} className="btn-secondary welcome-record">
+          {FAMILY_WORD[dialectId] && (
+            <Link href={`/record/${FAMILY_WORD[dialectId]}`} onClick={markIntroSeen} className="btn-secondary welcome-record">
               <Mic size={18} aria-hidden="true" /> Now record 1 greeting with your family <ArrowRight size={16} aria-hidden="true" />
             </Link>
           )}
           <p style={{ color: "var(--color-text-secondary)", fontSize: "1rem", lineHeight: 1.55, margin: "10px 0 20px" }}>
-            Sit with an older relative and ask them to say &quot;Have you eaten?&quot; No account needed.
+            Ask someone at home how they say &quot;thank you&quot;. You don&apos;t need an account, but the speaker must be 18 or older.
           </p>
           <div style={{ paddingTop: 20, borderTop: "1px solid var(--color-border)" }}>
             <p style={{ color: "var(--color-text-muted)", fontSize: "0.875rem", marginBottom: 14 }}>
