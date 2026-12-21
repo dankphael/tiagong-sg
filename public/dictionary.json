@@ -33179,7 +33179,7 @@
       "headword": {
         "traditional": "學校",
         "simplified": "学校",
-        "romanized": "o̍k4 hau5",
+        "romanized": "hog6 gau3",
         "english_pinyin": null
       },
       "dialect": "hakka",
@@ -33191,7 +33191,7 @@
           "mandarin": "学校",
           "examples": [
             {
-              "text_source_lang": "O̍k4 hau5.",
+              "text_source_lang": "Hog6 gau3.",
               "text_target_lang": "School.",
               "source_dialect": "hakka",
               "context": "place",
@@ -33205,8 +33205,8 @@
         {
           "type": "colloquial",
           "romanization_system": "hakka_pinyin",
-          "romanization": "o̍k4 hau5",
-          "ipa": "[o̍k4 hau5]",
+          "romanization": "hog6 gau3",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -33223,8 +33223,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:34:29.975331",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-22T06:09:10.933854",
+      "notes": null,
+      "review_notes": "2026-12-22 CLO fix (2026-12-leftover-readings.csv): 學校 is hog6 gau3 in Meixian Hakka (Wiktionary); IPA was built on the wrong spelling; left empty until checked"
     },
     {
       "id": "ddf27ffe-e47c-4d28-b212-c26621305523",
@@ -34326,7 +34327,7 @@
       "headword": {
         "traditional": "同學",
         "simplified": "同学",
-        "romanized": "tiung5 o̍k4",
+        "romanized": "tung2 hog6",
         "english_pinyin": null
       },
       "dialect": "hakka",
@@ -34338,7 +34339,7 @@
           "mandarin": "同学",
           "examples": [
             {
-              "text_source_lang": "Tiung5 o̍k4.",
+              "text_source_lang": "Tung2 hog6.",
               "text_target_lang": "Classmate.",
               "source_dialect": "hakka",
               "context": "person",
@@ -34352,8 +34353,8 @@
         {
           "type": "colloquial",
           "romanization_system": "hakka_pinyin",
-          "romanization": "tiung5 o̍k4",
-          "ipa": "[tiung5 o̍k4]",
+          "romanization": "tung2 hog6",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -34371,8 +34372,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:34:29.975536",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-22T06:09:10.933854",
+      "notes": null,
+      "review_notes": "2026-12-22 CLO fix (2026-12-leftover-readings.csv): 同學 is tung2 hog6 in Meixian Hakka (Wiktionary); IPA was built on the wrong spelling; left empty until checked"
     },
     {
       "id": "30728268-494d-4ec8-a9bc-916b0d0c5e73",
@@ -34642,7 +34644,7 @@
       "headword": {
         "traditional": "學生",
         "simplified": "学生",
-        "romanized": "o̍k4 sang1",
+        "romanized": "hog6 sên1",
         "english_pinyin": null
       },
       "dialect": "hakka",
@@ -34654,7 +34656,7 @@
           "mandarin": "学生",
           "examples": [
             {
-              "text_source_lang": "O̍k4 sang1.",
+              "text_source_lang": "Hog6 sên1.",
               "text_target_lang": "Student.",
               "source_dialect": "hakka",
               "context": "profession",
@@ -34668,8 +34670,8 @@
         {
           "type": "colloquial",
           "romanization_system": "hakka_pinyin",
-          "romanization": "o̍k4 sang1",
-          "ipa": "[o̍k4 sang1]",
+          "romanization": "hog6 sên1",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -34686,8 +34688,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:34:29.975585",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-22T06:09:10.933854",
+      "notes": null,
+      "review_notes": "2026-12-22 CLO fix (2026-12-leftover-readings.csv): 學生 is hog6 sên1 in Meixian Hakka (Wiktionary); IPA was built on the wrong spelling; left empty until checked"
     },
     {
       "id": "0393b0f7-015c-4cd9-95df-6c20a8809812",
@@ -40293,58 +40296,6 @@
           "romanization_system": "hakka_pinyin",
           "romanization": "ni5 ho3 ma1",
           "ipa": "[ni5 ho3 ma1]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "greetings"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-04-30T07:32:49.571614",
-      "updated_at": "2026-04-30T07:32:49.571614",
-      "notes": null
-    },
-    {
-      "id": "4570bc38-8cb4-45b8-89a9-df3d91434d6c",
-      "headword": {
-        "traditional": "你好嗎",
-        "simplified": "你好嗎",
-        "romanized": "ni2 hau3 ma1",
-        "english_pinyin": null
-      },
-      "dialect": "hainanese",
-      "part_of_speech": "expression",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "How are you?",
-          "mandarin": "你好吗",
-          "examples": [
-            {
-              "text_source_lang": "Ni2 hau3 ma1?",
-              "text_target_lang": "How are you?",
-              "source_dialect": "hainanese",
-              "context": "greetings",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "hainan_pinyin",
-          "romanization": "ni2 hau3 ma1",
-          "ipa": "[ni2 hau3 ma1]",
           "audio_file": null,
           "tone_marks": null
         }
@@ -54116,59 +54067,6 @@
       "notes": null
     },
     {
-      "id": "cd186a43-2949-491d-958e-444a33ce3d93",
-      "headword": {
-        "traditional": "唔使",
-        "simplified": "唔使",
-        "romanized": "m2 sai2",
-        "english_pinyin": null
-      },
-      "dialect": "teochew",
-      "part_of_speech": "expression",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "No need; do not need",
-          "mandarin": "不用",
-          "examples": [
-            {
-              "text_source_lang": "m2 sai2!",
-              "text_target_lang": "No need; do not need",
-              "source_dialect": "teochew",
-              "context": "daily",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "peng'im",
-          "romanization": "m2 sai2",
-          "ipa": "[m˧˥ sai˧˥]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "politeness",
-        "daily_life"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-06-09T12:13:30.732081",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
-    },
-    {
       "id": "c15eb14f-4d4a-422f-9a14-763c22d96711",
       "headword": {
         "traditional": "歹勢",
@@ -54226,7 +54124,7 @@
       "headword": {
         "traditional": "我唔知",
         "simplified": "我唔知",
-        "romanized": "wa2 m2 zai1",
+        "romanized": "ua2 m6 zai1",
         "english_pinyin": null
       },
       "dialect": "teochew",
@@ -54238,7 +54136,7 @@
           "mandarin": "我不知道",
           "examples": [
             {
-              "text_source_lang": "wa2 m2 zai1!",
+              "text_source_lang": "ua2 m6 zai1!",
               "text_target_lang": "I do not know",
               "source_dialect": "teochew",
               "context": "daily",
@@ -54252,8 +54150,8 @@
         {
           "type": "colloquial",
           "romanization_system": "peng'im",
-          "romanization": "wa2 m2 zai1",
-          "ipa": "[wa˧˥ m˧˥ zai˥˧]",
+          "romanization": "ua2 m6 zai1",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -54270,8 +54168,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.732108",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-22T06:09:10.933854",
+      "notes": null,
+      "review_notes": "2026-12-22 CLO fix (2026-12-leftover-readings.csv): built from 我 ua2 + 唔 m6 + 知 zai1 (Wiktionary, Peng'im). Needs a speaker; IPA was built on the wrong spelling; left empty until checked"
     },
     {
       "id": "c8680aec-3a2a-477c-8240-8479ceb1b704",
@@ -54911,9 +54810,9 @@
     {
       "id": "acf1c837-f538-4bba-a0d7-337188113d96",
       "headword": {
-        "traditional": "食乜",
-        "simplified": "食乜",
-        "romanized": "ziah8 mi2",
+        "traditional": "食乜個",
+        "simplified": "食乜个",
+        "romanized": "ziah8 mih4 gai5",
         "english_pinyin": null
       },
       "dialect": "teochew",
@@ -54925,7 +54824,7 @@
           "mandarin": "吃什么",
           "examples": [
             {
-              "text_source_lang": "ziah8 mi2!",
+              "text_source_lang": "ziah8 mih4 gai5?",
               "text_target_lang": "What are you eating?",
               "source_dialect": "teochew",
               "context": "daily",
@@ -54939,8 +54838,8 @@
         {
           "type": "colloquial",
           "romanization_system": "peng'im",
-          "romanization": "ziah8 mi2",
-          "ipa": "[ziah˥ mi˧˥]",
+          "romanization": "ziah8 mih4 gai5",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -54958,8 +54857,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.732241",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-22T06:09:10.933854",
+      "notes": null,
+      "review_notes": "2026-12-22 CLO fix (2026-12-leftover-readings.csv): Teochew uses 乜個 mih4 gai5 for 'what' unless a noun follows (Wiktionary 乜); built from 食 ziah8 + 乜個. Needs a speaker; IPA was built on the wrong spelling; left empty until checked"
     },
     {
       "id": "184a574e-8755-41d5-a7ff-57989e03aa6e",
@@ -55860,63 +55760,11 @@
       "notes": null
     },
     {
-      "id": "0ac7e438-3397-4c0b-97f5-2f3756597fea",
-      "headword": {
-        "traditional": "冇空",
-        "simplified": "冇空",
-        "romanized": "mo5 kung1",
-        "english_pinyin": null
-      },
-      "dialect": "hakka",
-      "part_of_speech": "expression",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "No time; busy",
-          "mandarin": "没空",
-          "examples": [
-            {
-              "text_source_lang": "mo5 kung1!",
-              "text_target_lang": "No time; busy",
-              "source_dialect": "hakka",
-              "context": "daily",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "hakka_pinyin",
-          "romanization": "mo5 kung1",
-          "ipa": "[mo˧˥ kuŋ˥˧]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "daily_life"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-06-09T12:13:30.732489",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
-    },
-    {
       "id": "d7178129-5046-457e-9a04-e9a44274a23a",
       "headword": {
         "traditional": "冇錢",
-        "simplified": "冇錢",
-        "romanized": "mo5 lui2",
+        "simplified": "冇钱",
+        "romanized": "mo2 qiên2",
         "english_pinyin": null
       },
       "dialect": "hakka",
@@ -55928,7 +55776,7 @@
           "mandarin": "没钱",
           "examples": [
             {
-              "text_source_lang": "mo5 lui2!",
+              "text_source_lang": "mo2 qiên2!",
               "text_target_lang": "No money; broke",
               "source_dialect": "hakka",
               "context": "daily",
@@ -55942,8 +55790,8 @@
         {
           "type": "colloquial",
           "romanization_system": "hakka_pinyin",
-          "romanization": "mo5 lui2",
-          "ipa": "[mo˧˥ lui˧˥]",
+          "romanization": "mo2 qiên2",
+          "ipa": "",
           "audio_file": null,
           "tone_marks": null
         }
@@ -55961,8 +55809,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.732498",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-22T06:09:10.933854",
+      "notes": null,
+      "review_notes": "2026-12-22 CLO fix (2026-12-leftover-readings.csv): built from 冇 mo2 + 錢 qiên2 (Wiktionary, Meixian); lui2 is another word for money, 鐳. Needs a speaker; IPA was built on the wrong spelling; left empty until checked"
     },
     {
       "id": "e0bc25f1-39d2-49d4-9d8e-3b063f1d867d",
@@ -57022,110 +56871,6 @@
       "notes": null
     },
     {
-      "id": "2ae7b534-ee6a-4909-870c-fb845e494543",
-      "headword": {
-        "traditional": "唔使客氣",
-        "simplified": "唔使客氣",
-        "romanized": "m2 sai2 ke1 ki3",
-        "english_pinyin": null
-      },
-      "dialect": "hainanese",
-      "part_of_speech": "expression",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "You are welcome",
-          "mandarin": "不客气",
-          "examples": [
-            {
-              "text_source_lang": "m2 sai2 ke1 ki3!",
-              "text_target_lang": "You are welcome",
-              "source_dialect": "hainanese",
-              "context": "daily",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "hainan_pinyin",
-          "romanization": "m2 sai2 ke1 ki3",
-          "ipa": "[m˧˥ sai˧˥ ke˥˧ ki˧]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "politeness"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-06-09T12:13:30.732915",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
-    },
-    {
-      "id": "7a895084-2a89-4159-afe2-2bf597c200d4",
-      "headword": {
-        "traditional": "我唔知",
-        "simplified": "我唔知",
-        "romanized": "wa2 m2 tsai1",
-        "english_pinyin": null
-      },
-      "dialect": "hainanese",
-      "part_of_speech": "expression",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "I do not know",
-          "mandarin": "我不知道",
-          "examples": [
-            {
-              "text_source_lang": "wa2 m2 tsai1!",
-              "text_target_lang": "I do not know",
-              "source_dialect": "hainanese",
-              "context": "daily",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "hainan_pinyin",
-          "romanization": "wa2 m2 tsai1",
-          "ipa": "[wa˧˥ m˧˥ tsai˥˧]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "daily_life"
-      ],
-      "frequency": "very_common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-06-09T12:13:30.732932",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
-    },
-    {
       "id": "8c621eff-6f0a-4115-8602-1fe6adf97fc4",
       "headword": {
         "traditional": "你去哪裡",
@@ -57757,59 +57502,6 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.733206",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
-    },
-    {
-      "id": "9e25e3ef-fa26-4337-aaca-3043e665f003",
-      "headword": {
-        "traditional": "食乜",
-        "simplified": "食乜",
-        "romanized": "tsiak8 mi2",
-        "english_pinyin": null
-      },
-      "dialect": "hainanese",
-      "part_of_speech": "expression",
-      "definitions": [
-        {
-          "order": 1,
-          "english": "What are you eating?",
-          "mandarin": "吃什么",
-          "examples": [
-            {
-              "text_source_lang": "tsiak8 mi2!",
-              "text_target_lang": "What are you eating?",
-              "source_dialect": "hainanese",
-              "context": "daily",
-              "formality": "informal"
-            }
-          ],
-          "notes": null
-        }
-      ],
-      "pronunciations": [
-        {
-          "type": "colloquial",
-          "romanization_system": "hainan_pinyin",
-          "romanization": "tsiak8 mi2",
-          "ipa": "[tsiak˥ mi˧˥]",
-          "audio_file": null,
-          "tone_marks": null
-        }
-      ],
-      "etymology": null,
-      "tags": [
-        "food",
-        "daily_life"
-      ],
-      "frequency": "common",
-      "register": "informal",
-      "related_words": [],
-      "antonyms": [],
-      "synonyms": [],
-      "source": "ai_generated",
-      "verified_by": null,
-      "created_at": "2026-06-09T12:13:30.733218",
       "updated_at": "2026-12-19T21:33:01.983987",
       "notes": null
     },
@@ -64860,8 +64552,8 @@
   ],
   "metadata": {
     "version": "1.0",
-    "total_words": 1208,
-    "last_updated": "2026-12-22T06:03:27.273847",
+    "total_words": 1202,
+    "last_updated": "2026-12-22T06:09:10.996386",
     "languages_included": [],
     "created_date": "2026-04-26T04:11:52.321720"
   }
