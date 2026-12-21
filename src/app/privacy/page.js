@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/pageMetadata";
 
 // TODO(owner): the new project email, before this page goes live.
 const CONTACT_EMAIL = "[project email]";
-const LAST_UPDATED = "20 December 2026";
+const LAST_UPDATED = "21 December 2026";
 
 export const metadata = buildMetadata({
   title: "Privacy",
@@ -25,7 +25,7 @@ const td = { fontSize: 16, lineHeight: 1.5, padding: "10px 12px", borderTop: "1p
 
 const KEPT = [
   ["Your name and email", "From your Google account when you sign in.", "To make your account and sign you in."],
-  ["What you tell us in your profile (all optional)", "Username, gender, the dialects you know and want to learn, your town area, interests, a short bio, your family story, your clan association.", "To show your profile and suggest people to learn with."],
+  ["What you tell us in your profile", "Username, gender, age, occupation, the dialects you know and want to learn, how and when you'd like to meet other learners, your town area, interests, a short bio, your family story, your clan association.", "To show your profile and suggest people to learn with."],
   ["Your learning", "Progress, points, streak, saved words, votes.", "To run lessons, games and the leaderboard."],
   ["What you add", "Words, corrections, examples, comments and voice recordings.", "To share them with other learners. They are public."],
   ["Messages", "Chats and meetup suggestions with members you've connected with.", "To deliver them to the other person."],
@@ -51,8 +51,7 @@ export default function PrivacyPage() {
       <h2 style={h2}>Without an account</h2>
       <p style={p}>
         The dictionary, lessons and games work without signing in. Your progress is kept on your own phone or computer,
-        not sent to us. We count how many visitors arrive from each of our own links, as daily totals; we don&apos;t
-        record who they are.
+        not sent to us.
       </p>
 
       <h2 style={h2}>What we keep when you make an account</h2>
@@ -83,10 +82,10 @@ export default function PrivacyPage() {
 
       <h2 style={h2}>Who can see what</h2>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
-        <li style={li}><strong>Everyone:</strong> words, comments and recordings you add, with your name; your name, dialects and points on the leaderboard (you can hide yourself in your profile).</li>
-        <li style={li}><strong>Signed-in members:</strong> your profile in the people list, including your town area, bio, occupation and an age group (such as &ldquo;25–34&rdquo;), never your exact age.</li>
+        <li style={li}><strong>Everyone:</strong> words, comments and recordings you add, with your name; your member page, with your name, gender, dialect, bio, family story, points and streak; your place on the leaderboard (you can hide yourself from the leaderboard in your profile).</li>
+        <li style={li}><strong>Signed-in members:</strong> your profile in the people list, including your town area, occupation, interests, availability, clan association and an age group (such as &ldquo;25–34&rdquo;), never your exact age.</li>
         <li style={li}><strong>Only the people in the chat:</strong> your messages. We look at a message only if someone reports it or the law requires it.</li>
-        <li style={li}><strong>Never shown to anyone:</strong> your email address and exact age.</li>
+        <li style={li}><strong>Never shown to other members:</strong> your email address and exact age. The people who run the site can see your email address.</li>
       </ul>
 
       <h2 style={h2}>Companies that help us run the site</h2>
@@ -101,7 +100,7 @@ export default function PrivacyPage() {
       <h2 style={h2}>How long we keep it</h2>
       <p style={p}>
         As long as you have an account. When you delete your account, we delete your profile, learning, messages,
-        comments, recordings and contributions. Copies in our encrypted backups disappear within 30 days.
+        comments, recordings and contributions.
       </p>
 
       <h2 style={h2}>Your choices</h2>
@@ -134,8 +133,7 @@ export default function PrivacyPage() {
 
       <h2 style={h2}>Keeping data safe</h2>
       <p style={p}>
-        Everything travels encrypted (https). Only the site&apos;s own server can read the database. Backups are encrypted
-        with a key only the founder holds.
+        Everything travels encrypted (https).
       </p>
 
       <h2 style={h2}>Changes</h2>
