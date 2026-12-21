@@ -4,7 +4,7 @@ One page for grandchildren (or any younger relative) to show an older speaker on
 
 It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family-link.md`, "Screen labels"). Button labels below are copied from there: if the CTO changes them, this changes too.
 
-> ⚠️ **Matches the owner's 21 Dec decision:** on a family link, a Yes recording is public straight away and No stays private (CLO 中文: #104, 7c27ea2). **Not final:** the CTO still has to confirm whether the family member can play a "No" recording. If they can, step ② ends 只有您的家人和检查的人会听到 / "only your family member and the people checking words hear it".
+> ⚠️ **Matches the owner's 21 Dec decision:** on a family link, a Yes recording is public straight away and No stays private (CLO 中文: #104, 7c27ea2). The family member who made the link can play a "No" recording too (CLO, read in the CTO's code, eec9e5d), and step ② says so. **Don't use it** until the app's screens say the same.
 
 > ⛔ **Don't hand this out yet (21 Dec).** Engineer 2 found two privacy bugs that must be fixed and live first:
 > - [ ] recordings the speaker has **not** said Yes to must never go public (#130 stopped waiting clips being published; recheck it against the new rule);
@@ -30,7 +30,7 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 >
 > Pictures: ![](guide-images/01-profile-card.jpg) ![](guide-images/03-make-link-form.jpg) ![](guide-images/04-link-ready.jpg)
 >
-> The link works for 14 days or 40 recordings. If they say Yes, anyone on tiagongSG can hear the recording straight away. If they say No, it stays private. You can play, check and **[Delete]** every recording from the same Profile card.
+> The link works for 14 days or 40 recordings. If they say Yes, anyone on tiagongSG can hear the recording straight away. If they say No, only you and the people checking words hear it. You can play, check and **[Delete]** every recording from the same Profile card.
 
 ---
 
@@ -44,7 +44,7 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 ![](guide-images/05-r-welcome-top.jpg) ![](guide-images/06-r-agree.jpg)
 
 **② 选择 · Choose who can hear you**
-[CLO 中文] Can other learners hear your voice? Tap **[可以 Yes]** or **[不可以 No]**. Yes: anyone on tiagongSG can hear your recording straight away. No: only the people checking words hear it. Both are fine.
+[CLO 中文] Can other learners hear your voice? Tap **[可以 Yes]** or **[不可以 No]**. Yes: anyone on tiagongSG can hear your recording straight away. No: only your family member and the people checking words hear it. Both are fine.
 ![](guide-images/07-r-who-can-hear.jpg)
 
 **③ 说 · Look at the word and say it**
@@ -94,7 +94,7 @@ copy.
 > 按一下链接。不用登入，不用下载，也不用密码。看完三个简单的说明，往下滑，再按【我已满18岁，同意】。
 
 **② 选择 · Choose who can hear you**
-> 别的学生可以听到您的声音吗？按【可以】，所有用 tiagongSG 的人马上就能听到您的录音。按【不可以】，只有检查的人会听到。两个都没问题。
+> 别的学生可以听到您的声音吗？按【可以】，所有用 tiagongSG 的人马上就能听到您的录音。按【不可以】，只有您的家人和检查的人会听到。两个都没问题。
 
 **③ 说 · Look at the word and say it**
 > 屏幕上会出现一个大字。字太小？按【A+】。按黑色的【按一下开始说】。按钮变红，就是在录音了。用您家里平时的说法讲出来，讲完按【停】。

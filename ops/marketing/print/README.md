@@ -6,7 +6,7 @@
 | `qr-sheet-DRAFT.pdf` | A4 notice-board sheet with a QR placeholder. |
 
 **Before printing, all of these must be done:**
-- [ ] The CTO has confirmed whether the family member can play a "No" recording (it changes step 2), and the app's screens match the guide.
+- [ ] The app's screens match the guide's step 2 and small print (Yes: public straight away; No: only the family member and the people checking words).
 - [ ] #130 and #134 (the link maker's full-name fix) are live.
 - [ ] Screenshots are retaken with #134 (setup in #132), once the CLO confirms #134's Chinese and the setup's seed works on this stack. Replace the files in `../guide-images/`:
   - `01`: "录音" now stays on one line.
