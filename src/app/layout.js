@@ -39,11 +39,10 @@ const romanisation = localFont({
   ],
 });
 
-// Brush-like Kai face, only for the Chinese written into the site itself:
-// headings, seals, dialect names (~60 characters, 16 KB per weight; see
-// scripts/subset_display_font.py). Dictionary words and examples use the
-// phone's own Chinese font (--font-chinese in globals.css), which costs
-// nothing to download; the full web font was 2.3 MB on the dictionary page.
+// Brush-like Kai face, only for big headings, seals and the logo (~60
+// characters, 17 KB per weight; see scripts/subset_display_font.py). All
+// other Chinese uses the phone's own font (--font-chinese in globals.css),
+// which costs nothing to download.
 const wenKaiDisplay = localFont({
   variable: "--font-wenkai",
   src: [

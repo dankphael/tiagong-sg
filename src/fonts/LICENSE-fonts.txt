@@ -9,8 +9,8 @@ source-sans-3-latin.woff2   Source Sans 3, Latin subset, variable (wght)
                             https://github.com/adobe-fonts/source-sans
 wenkai-display-400.woff2    LXGW WenKai TC, Regular and Bold, cut down to the
 wenkai-display-700.woff2    ~60 Chinese characters written in the site's own
-                            code (headings, seals, dialect names). Dictionary
-                            words use the phone's built-in Chinese font.
+                            headings, seals and logo. All other Chinese
+                            uses the phone's built-in Chinese font.
                             Copyright 2024 The LXGW WenKai Project Authors
                             https://github.com/lxgw/LxgwWenkaiTC
 

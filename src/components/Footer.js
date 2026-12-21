@@ -47,13 +47,13 @@ export function Footer() {
           <div className="footer-heading">Dialects</div>
           {dialects.map(d => (
             <Link key={d.id} href={`/learn/${d.id}`} className="footer-link" style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <DialectSeal dialect={d} size={20} /> {d.name} <span lang="zh" style={{ fontFamily: "var(--font-chinese-display)", opacity: 0.75 }}>{d.chinese}</span>
+              <DialectSeal dialect={d} size={20} /> {d.name} <span lang="zh" style={{ fontFamily: "var(--font-chinese)", opacity: 0.75 }}>{d.chinese}</span>
             </Link>
           ))}
         </nav>
       </div>
       <div className="footer-base">
-        <span lang="zh" style={{ fontFamily: "var(--font-chinese-display)", letterSpacing: "0.1em" }}>乡音无改</span>
+        <span lang="zh" style={{ fontFamily: "var(--font-chinese)", letterSpacing: "0.1em" }}>乡音无改</span>
         {" · "}A language lost is a culture lost.
       </div>
     </footer>
