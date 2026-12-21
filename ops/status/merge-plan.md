@@ -23,6 +23,9 @@ database.
 - The family-link, fast-review and guest flows were walked at 375px on a
   local database (before #127 was added). Findings:
   `ops/status/e2e-walkthrough.md` (#132).
+- #134 was then merged on top (`029ba7d`): 1 conflict, lint 0 errors, build
+  passes. The family and guest flows were walked again on the family stack
+  with #130, #132 and #134, including a server restart.
 - A dev-server check returned 200 for 17 pages, including /learn,
   /learn/hokkien, /welcome, /dictionary?q=ah kong, /privacy, /terms,
   /delete-account, /check and /singlish. Dictionary cards work with #78, #85,
@@ -183,18 +186,21 @@ then `git add public/dictionary.json`.
 | #124 | eng/merge-small-topics | conflict, **retarget** (base eng/plainer-labels, so after #85) | `Flashcards.js`: #124's `gameDecks` import (`smallTopicIds`, `MIXED_TOPIC`); keep #116's comment above `deckFor`, a line both PRs add. |
 | #117 | eng/founding-contributors | clean | Founding Contributors; nickname or no name for public credit. Migration 8 first. |
 | #119 | eng/how-we-write | clean, **retarget** (base clo/writing-standards, so after #104) | /how-we-write page |
-| #128 | eng/record-to-sprint | conflict, **retarget** (base cto/sprint) | **HOLD (see the top of section 7).** "Record a word" opens /sprint/teochew. After #101, #113, #117 and #118. `page.js`: take #128's link, keep 16px text. |
+| #128 | eng/record-to-sprint | conflict, **retarget** (base cto/sprint) | **HOLD (see the top of section 7): merge after #134.** "Record a word" opens /sprint/teochew. After #101, #113, #117 and #118. `page.js`: take #128's link, keep 16px text. |
 
 ### 7. Word-check screen and word pages (CTO)
 
-> **HOLD: do not merge #110, #115 or anything stacked on them (#118, #121,
-> #125, #126, #128, #131) until #130 is merged and the CTO's name fix is
-> ready.** Without the fix, an approved family clip publicly shows the link
-> maker's full name whatever credit was chosen.
+> **HOLD: #110, #115 and everything stacked on them (#118, #121, #125, #126,
+> #128, #131) go live together with #134, never without it.** Without #134, an
+> approved family clip publicly shows the link maker's full name, whatever
+> credit was chosen.
 >
-> The name fix is being built on top of this stack, so it can only merge after
-> it. Once it's reviewed, merge the stack and the fix in one sitting, and don't
-> send out links or approve any recording until the fix is live.
+> Before starting: #130 is merged, migration group 4 is applied (then groups 5
+> and 6), and #117 is merged. Then merge #110 to #131 and #134 in one sitting.
+> #134 can only go in after the stack. Don't send out links or approve any
+> recording until #134 is live.
+>
+> #134 was checked independently on 21 Dec: see its row for what it leaves.
 
 | # | Branch | Result | Fix if it conflicts |
 |---|---|---|---|
@@ -209,6 +215,7 @@ then `git add public/dictionary.json`.
 | #125 | cto/review-fast | clean, **retarget** (base cto/family-credit) | **HOLD (see the top of section 7).** Fast review of held recordings |
 | #126 | cto/family-quest | clean, **retarget** (base cto/review-fast) | **HOLD (see the top of section 7).** "Record with your family" quest |
 | #131 | cto/referral-recordings | conflict, **retarget** (base cto/family-quest) | **HOLD (see the top of section 7).** Recordings per `?from=` label. After #36 and #126. Migration 12 (`20261221040000`, group 6) first; it needs group 2. `schema.sql`: #36 and #131 both add the `referral_daily` table. Keep every other line from both, but **only one `referral_daily`: #131's, which has `recordings`**. Two copies break the file. `ContributionModal.js` and `lib/contribute.js`: keep both imports (`ensureGuidelines` and `countRecording`). |
+| #134 | cto/family-credit-fix | conflict, **retarget** (base cto/referral-recordings) | **Same sitting as the stack above.** After #117 and #131. No migration of its own, but it carries #117, so **group 4 (migration 8) must be applied first**, or the word overlay and activity feed fail. `globals.css`: keep both #73's `.wotd` rules and #134's `.key-hint` rules. Still open: the builders leaderboard names the maker for points from a neutral-credit clip, and "{name}'s family" stays as saved if the maker later hides their name or closes the account. The delete-code screen says "[project email]" until `src/lib/contact.js` has the real address. |
 
 ### 8. Last: site-wide text size
 
@@ -253,8 +260,8 @@ based on `main`.
   #124 (after #85).
 - #80, and the word-check screen #83, #87 and #94, which needs migration 6.
   The family chain comes straight after #94: **on hold, see section 7:** #110 (family recording link, elder-first 2) → #115 (/record, elder-first 3) → #118 (sprint, elder-first 4)
-  → #121 → #125 → #126, with migrations 9, 10 and 11. #117 (migration 8) can
-  go any time after its migration.
+  → #121 → #125 → #126 → #131 → #134, all in one sitting, with migrations 9, 10 and 11. #117 (migration 8) can
+  go any time after its migration, and must be in before #134.
 - #119 (/how-we-write), after #104.
 - #128 (record buttons open the sprint), after #101, #113, #117 and #118.
 - #131 (recordings per link label), after #36 and #126.
