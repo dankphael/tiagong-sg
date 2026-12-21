@@ -96,7 +96,7 @@ export default function SignedOutStudio({ next }) {
             Make a link and send it on WhatsApp. They tap it and record, one big word at a time. They don&apos;t need an account.
           </p>
           <Link href={`/signin?next=${encodeURIComponent("/profile#family-link")}`} className="btn-primary" style={button}><span><Zh>做一个家人录音链接</Zh>Make a family link</span></Link>
-          <p style={{ ...body, margin: "10px 0" }}>You&apos;ll sign in first. They won&apos;t need to.</p>
+          <p style={{ ...body, margin: "10px 0" }}><Zh>您要先登入，他们不用。</Zh>You&apos;ll sign in first. They won&apos;t need to.</p>
           <p style={{ ...body, fontSize: "1rem", margin: 0 }}><Zh>录音的人必须年满 18 岁。谁可以听到录音，由他们自己决定。</Zh>For speakers aged 18 and over. They choose who can hear their recordings.</p>
         </div>
       </section>

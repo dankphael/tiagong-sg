@@ -66,7 +66,7 @@ export default function QuickFix({ entry }) {
       <label style={label} htmlFor="fix-note">Why? <span style={{ fontWeight: 400, color: "#5E4F3E" }}>(optional, everyone can see this)</span></label>
       <input id="fix-note" maxLength={300} value={note} onChange={e => setNote(e.target.value)} style={input} />
       <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", lineHeight: 1.5, margin: "0 0 12px" }}>
-        Your fix shows beside the word straight away. We then check it and update the dictionary.
+        Your fix shows beside the word straight away. We then check it, and update the dictionary if it&apos;s right.
       </p>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
         <button type="submit" disabled={!changed || saving} style={{ ...btn, background: "#2F6B5A", color: "white", border: "none", opacity: !changed || saving ? 0.55 : 1 }}>{saving ? "Saving…" : "Save fix"}</button>
