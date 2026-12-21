@@ -16,15 +16,15 @@ export const metadata = buildMetadata({
   path: "/terms",
 });
 
-const h2 = { fontFamily: "var(--font-serif)", fontSize: 22, color: "#1B1511", margin: "28px 0 10px" };
-const p = { fontSize: 16, lineHeight: 1.65, color: "#1B1511", margin: "0 0 12px" };
-const ul = { fontSize: 16, lineHeight: 1.65, color: "#1B1511", paddingLeft: 22, margin: "0 0 12px" };
+const h2 = { fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "#1B1511", margin: "28px 0 10px" };
+const p = { fontSize: "1rem", lineHeight: 1.65, color: "#1B1511", margin: "0 0 12px" };
+const ul = { fontSize: "1rem", lineHeight: 1.65, color: "#1B1511", paddingLeft: 22, margin: "0 0 12px" };
 const a = { color: "#A3271F", fontWeight: 600 };
 
 export default function TermsPage() {
   return (
     <main style={{ maxWidth: 720, margin: "0 auto", padding: "40px 20px 56px" }}>
-      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", margin: "0 0 6px" }}>Terms of use</h1>
+      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", color: "#1B1511", margin: "0 0 6px" }}>Terms of use</h1>
       <p style={{ ...p, color: "#5E4F3E" }}>Last updated: {TERMS_UPDATED}</p>
       <p style={p}>
         These are the rules for using tiagongSG (tiagongsg.com and the tiagongSG app). They&apos;re short and in plain

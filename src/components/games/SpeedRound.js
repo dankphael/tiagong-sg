@@ -52,12 +52,12 @@ export default function SpeedRound({ dialect, dialectId }) {
     return (
       <div style={{ textAlign: "center", padding: "60px 24px" }}>
         <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Zap size={56} /></div>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", marginBottom: 12 }}>Speed round</h2>
-        <p style={{ color: "#5E4F3E", fontSize: 15, marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", color: "#1B1511", marginBottom: 12 }}>Speed round</h2>
+        <p style={{ color: "#5E4F3E", fontSize: "0.9375rem", marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
           Answer as many questions as you can in 60 seconds! +10 points for each right answer, +15 for a fast one.
         </p>
         <button className="btn-hover" onClick={start}
-          style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: 16, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+          style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: "1rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
           Start speed round <ArrowRight size={15} />
         </button>
       </div>
@@ -112,9 +112,9 @@ export default function SpeedRound({ dialect, dialectId }) {
         {isUncheckedCard(q) && (
           <div style={{ position: "absolute", top: 14, left: 14, zIndex: 2 }}><UncheckedBadge /></div>
         )}
-        <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>What is this in {dialect.name}?</div>
-        <div style={{ fontFamily: "var(--font-serif)", fontSize: 32, fontWeight: 700, color: "white" }}>{q.english}</div>
-        {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: 20, color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{q.chinese}</div>}
+        <div style={{ fontSize: "0.8125rem", letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>What is this in {dialect.name}?</div>
+        <div style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", fontWeight: 700, color: "white" }}>{q.english}</div>
+        {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.25rem", color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{q.chinese}</div>}
         {(q.ipa || q.pos) && (
           <div style={{ display: "flex", gap: 6, justifyContent: "center", marginTop: 10 }}>
             {q.ipa && <span style={{ fontSize: "0.8125rem", color: "rgba(255,255,255,0.6)", fontStyle: "italic" }}>{q.ipa}</span>}

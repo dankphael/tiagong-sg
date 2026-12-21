@@ -145,10 +145,10 @@ export default function AboutPage() {
           <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "2.125rem", fontWeight: 700, color: "#F4EDE1", lineHeight: 1.2, marginBottom: 14 }}>
             Speak a dialect fluently?<br /><em style={{ color: "#E8D4A8" }}>Help validate our dictionary.</em>
           </h2>
-          <p style={{ color: "#C9B58E", fontSize: 15, lineHeight: 1.7, maxWidth: 600, margin: "0 auto" }}>
+          <p style={{ color: "#C9B58E", fontSize: "0.9375rem", lineHeight: 1.7, maxWidth: 600, margin: "0 auto" }}>
             Right now, our phrases are drafted with the help of AI (Qwen and Claude), and language is dynamic — spellings, meanings, and everyday usage shift between generations and families. That&apos;s why corrections, pronunciations, examples, and alternate meanings from fluent speakers go live immediately on the <Link href="/contribute" style={{ color: "#F4EDE1", textDecoration: "underline" }}>Contribute</Link> page — credited to you — and the community&apos;s own votes decide what rings true to how the dialect is actually spoken. Our <strong style={{ color: "#F4EDE1" }}>Language Custodians</strong>{" "}focus on the one thing that still needs a human gate: approving brand-new words before they join the dictionary, plus handling flagged issues and removing anything that shouldn&apos;t be up.
           </p>
-          <p style={{ color: "#C9B58E", fontSize: 15, lineHeight: 1.7, maxWidth: 600, margin: "12px auto 0" }}>
+          <p style={{ color: "#C9B58E", fontSize: "0.9375rem", lineHeight: 1.7, maxWidth: 600, margin: "12px auto 0" }}>
             <Link href="/how-we-write" style={{ color: "#F4EDE1", textDecoration: "underline", fontWeight: 600 }}>How we write dialects</Link>: the characters, the one spelling system we use for each dialect, and what &ldquo;AI draft&rdquo; and &ldquo;Checked&rdquo; mean.
           </p>
         </div>
@@ -160,8 +160,8 @@ export default function AboutPage() {
               className="about-curator-card"
               style={{ borderColor: `${d.color}66`, background: `${d.color}11` }}
             >
-              <div style={{ fontFamily: "var(--font-chinese-display)", fontSize: 22, fontWeight: 700, color: d.color, marginBottom: 4 }}>{d.chinese}</div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 17, fontWeight: 700, color: "#F4EDE1", marginBottom: 8 }}>
+              <div style={{ fontFamily: "var(--font-chinese-display)", fontSize: "1.375rem", fontWeight: 700, color: d.color, marginBottom: 4 }}>{d.chinese}</div>
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.0625rem", fontWeight: 700, color: "#F4EDE1", marginBottom: 8 }}>
                 {d.name}<br />Custodian
               </div>
               <div style={{ fontSize: "0.8125rem", color: d.color, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase" }}>Apply &rarr;</div>

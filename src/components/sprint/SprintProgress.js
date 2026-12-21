@@ -10,7 +10,7 @@ export function ProgressBar({ recorded, waiting, total, label }) {
   const pct = n => `${total ? Math.round((n / total) * 100) : 0}%`;
   return (
     <div>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 15, color: "#1B1511", marginBottom: 6, gap: 8 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.9375rem", color: "#1B1511", marginBottom: 6, gap: 8 }}>
         <strong>{label}</strong>
         <span><strong>{recorded}</strong> of {total} recorded{waiting ? ` · ${waiting} waiting for a check` : ""}</span>
       </div>
@@ -34,8 +34,8 @@ export default function SprintProgress() {
   const name = id => { const d = dialects.find(x => x.id === id); return d ? `${d.chinese} ${d.name}` : id; };
   return (
     <section className="card" style={{ padding: 20, margin: "16px 0" }} aria-labelledby="sprint-title">
-      <h2 id="sprint-title" style={{ fontSize: 20, color: "#1B1511", margin: "0 0 4px" }}>{data.title}</h2>
-      <p style={{ fontSize: 15, color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.55 }}>
+      <h2 id="sprint-title" style={{ fontSize: "1.25rem", color: "#1B1511", margin: "0 0 4px" }}>{data.title}</h2>
+      <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.55 }}>
         Everyday words an older speaker would say at once. Help us record real voices for every one.
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>

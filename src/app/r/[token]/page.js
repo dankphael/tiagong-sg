@@ -23,9 +23,9 @@ function Shell({ children, scale, setScale, progress, title }) {
     <div style={{ position: "fixed", inset: 0, zIndex: 160, background: CREAM, overflowY: "auto" }}>
       <main style={{ maxWidth: 520, margin: "0 auto", padding: "16px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, minHeight: 48, marginBottom: 10 }}>
-          <div style={{ ...t, fontSize: 20, fontWeight: 700 }}>{title || "录音 Record words"}</div>
+          <div style={{ ...t, fontSize: "1.25rem", fontWeight: 700 }}>{title || "录音 Record words"}</div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            {progress && <div style={{ fontSize: 20, color: "#5E4F3E", marginRight: 4 }}>{progress}</div>}
+            {progress && <div style={{ fontSize: "1.25rem", color: "#5E4F3E", marginRight: 4 }}>{progress}</div>}
             {setScale && <TextSizeButtons scale={scale} setScale={setScale} />}
           </div>
         </div>
@@ -225,7 +225,7 @@ export default function FamilyRecordPage() {
         <div style={{ textAlign: "center", margin: "8px 0 18px" }}>
           <div lang="zh-Hant" style={{ ...zh, fontSize: Math.round(64 * scale), fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{w.characters}</div>
           <div style={{ fontSize: 24 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 10 }}>{w.english}</div>
-          {w.romanisation && <div style={{ fontSize: 18, color: "#6E5B46", marginTop: 6 }}>{w.romanisation}</div>}
+          {w.romanisation && <div style={{ fontSize: "1.125rem", color: "#6E5B46", marginTop: 6 }}>{w.romanisation}</div>}
         </div>
         {w.unconfirmed && (
           <p style={{ fontSize: 18 * scale, color: "#5E4F3E", textAlign: "center", lineHeight: 1.5, margin: "0 0 14px" }}>
@@ -243,9 +243,9 @@ export default function FamilyRecordPage() {
         {note && note !== "got" && <p role="alert" style={{ ...t20, color: "#A3271F", textAlign: "center", marginTop: 12 }}>{note}</p>}
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: "auto", paddingTop: 24, gap: 12 }}>
           <button type="button" onClick={skip} disabled={sending || note === "got" || words.length < 2}
-            style={{ ...bigButton, minHeight: 56, fontSize: 20, background: "white", color: INK, border: "2px solid #CDBFA8" }}>跳过 Skip</button>
+            style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "white", color: INK, border: "2px solid #CDBFA8" }}>跳过 Skip</button>
           <button type="button" onClick={() => setScreen("thanks")} disabled={sending}
-            style={{ ...bigButton, minHeight: 56, fontSize: 20, background: "white", color: INK, border: "2px solid #CDBFA8" }}>停一下 Stop for now</button>
+            style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "white", color: INK, border: "2px solid #CDBFA8" }}>停一下 Stop for now</button>
         </div>
       </Shell>
     );

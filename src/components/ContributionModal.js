@@ -181,7 +181,7 @@ export default function ContributionModal({ word, type, onClose }) {
         {type === "pronunciation_audio" && (
           <>
             <AudioRecorder onAudioReady={setAudioClip} onClear={() => setAudioClip(null)} />
-            <p style={{ fontSize: 14, color: "var(--color-text-muted)", margin: "10px 0 0" }}>
+            <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", margin: "10px 0 0" }}>
               Say it the way your family does. <Link href="/how-we-write" target="_blank">How we write dialects</Link>
             </p>
           </>
@@ -215,7 +215,7 @@ export default function ContributionModal({ word, type, onClose }) {
         </details>
 
         {CONTRIB_XP[type] && (
-          <p style={{ fontSize: 13, color: "var(--color-text-muted)", margin: "0 0 16px" }}>
+          <p style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", margin: "0 0 16px" }}>
             {CONTRIB_XP[type].now > 0 && <>Earns <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].now} points</strong> now and </>}
             <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].confirmed} points</strong> {type === "error_flag" ? "if a custodian confirms the problem" : "when someone upvotes it"}.
           </p>

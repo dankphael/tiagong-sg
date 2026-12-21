@@ -16,8 +16,8 @@ import { countRecording } from "@/lib/referralClient";
 
 const CREAM = "#FFF8EE";
 const INK = "#1B1511";
-const text20 = { fontSize: 20, color: INK, lineHeight: 1.45 };
-const smallLink = { background: "none", border: "none", fontFamily: "inherit", fontSize: 20, color: "#5E4F3E", textDecoration: "underline", cursor: "pointer", minHeight: 48, padding: "0 8px" };
+const text20 = { fontSize: "1.25rem", color: INK, lineHeight: 1.45 };
+const smallLink = { background: "none", border: "none", fontFamily: "inherit", fontSize: "1.25rem", color: "#5E4F3E", textDecoration: "underline", cursor: "pointer", minHeight: 48, padding: "0 8px" };
 
 const ANSWER_STYLE = {
   correct: { background: "#2F6B5A", color: "white" },
@@ -82,7 +82,7 @@ export default function CheckPage() {
   if (!currentUser) {
     return (
       <Shell>
-        <p style={{ ...text20, fontSize: 22 }}>请先登入。<br />Please sign in first.</p>
+        <p style={{ ...text20, fontSize: "1.375rem" }}>请先登入。<br />Please sign in first.</p>
         <Link href="/signin?next=/check" style={{ ...bigButton, background: INK, color: CREAM, textDecoration: "none", marginTop: 16 }}>登入 Sign in</Link>
       </Shell>
     );
@@ -94,7 +94,7 @@ export default function CheckPage() {
     const ordered = [...dialects].sort((a, b) => (mine.has(b.id) || mine.has(b.name.toLowerCase())) - (mine.has(a.id) || mine.has(a.name.toLowerCase())));
     return (
       <Shell>
-        <h1 style={{ fontSize: 28, color: INK, margin: "8px 0 6px" }}>您讲哪一种方言？</h1>
+        <h1 style={{ fontSize: "1.75rem", color: INK, margin: "8px 0 6px" }}>您讲哪一种方言？</h1>
         <p style={{ ...text20, margin: "0 0 20px" }}>Which dialect do you speak?</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           {ordered.map(d => (
@@ -137,7 +137,7 @@ export default function CheckPage() {
     }
     return (
       <Shell dialect={dialect}>
-        <h1 style={{ fontSize: 26, color: INK, margin: "12px 0 8px", lineHeight: 1.35 }}>可以让其他学习的人听到您的声音吗？</h1>
+        <h1 style={{ fontSize: "1.625rem", color: INK, margin: "12px 0 8px", lineHeight: 1.35 }}>可以让其他学习的人听到您的声音吗？</h1>
         <p style={{ ...text20, margin: "0 0 10px" }}>Can learners hear your voice?</p>
         <p style={{ ...text20, color: "#5E4F3E", margin: "0 0 20px" }}>
           如果不可以，您的录音只给检查的人听。以后可以在个人资料里改。<br />
@@ -158,8 +158,8 @@ export default function CheckPage() {
   if (i >= words.length) {
     return (
       <Shell dialect={dialect}>
-        <h1 style={{ fontSize: 34, color: INK, margin: "24px 0 8px", textAlign: "center" }}>谢谢您！</h1>
-        <p style={{ ...text20, textAlign: "center", fontSize: 22 }}>
+        <h1 style={{ fontSize: "2.125rem", color: INK, margin: "24px 0 8px", textAlign: "center" }}>谢谢您！</h1>
+        <p style={{ ...text20, textAlign: "center", fontSize: "1.375rem" }}>
           {words.length === 0
             ? <>现在没有要看的字了。<br />There are no words to check right now.</>
             : <>您看了 {checkedCount} 个字。<br />Thank you! You checked {checkedCount} {checkedCount === 1 ? "word" : "words"}.</>}
@@ -242,10 +242,10 @@ export default function CheckPage() {
     <Shell dialect={dialect} progress={progress}>
       <audio ref={audioRef} hidden />
       <div style={{ textAlign: "center", margin: "12px 0 16px" }}>
-        <div lang="zh-Hant" style={{ fontFamily: "var(--font-chinese)", fontSize: "clamp(56px, 18vw, 80px)", color: INK, lineHeight: 1.15 }}>{w.characters}</div>
-        {showSpelling && <div className="romanized" style={{ fontSize: 24, color: "#5E4F3E", marginTop: 6 }}>{w.romanisation}</div>}
-        {meaningZh && <div lang="zh-Hans" style={{ fontSize: 22, color: INK, marginTop: 12 }}>意思：{meaningZh}</div>}
-        {w.english && <div style={{ fontSize: 22, color: "#2F6B5A", marginTop: 4 }}>“{w.english}”</div>}
+        <div lang="zh-Hant" style={{ fontFamily: "var(--font-chinese)", fontSize: "clamp(3.5rem, 18vw, 5rem)", color: INK, lineHeight: 1.15 }}>{w.characters}</div>
+        {showSpelling && <div className="romanized" style={{ fontSize: "1.5rem", color: "#5E4F3E", marginTop: 6 }}>{w.romanisation}</div>}
+        {meaningZh && <div lang="zh-Hans" style={{ fontSize: "1.375rem", color: INK, marginTop: 12 }}>意思：{meaningZh}</div>}
+        {w.english && <div style={{ fontSize: "1.375rem", color: "#2F6B5A", marginTop: 4 }}>“{w.english}”</div>}
       </div>
 
       {phase === "ask" && (
@@ -255,7 +255,7 @@ export default function CheckPage() {
               <Play size={26} fill="currentColor" aria-hidden="true" /> 听一听 Listen
             </button>
           )}
-          <p style={{ ...text20, textAlign: "center", fontSize: 22, margin: "0 0 14px" }}>
+          <p style={{ ...text20, textAlign: "center", fontSize: "1.375rem", margin: "0 0 14px" }}>
             {w.listen
               ? <>您是这样说的吗？<br />Is this how you say it?</>
               : <>{dialect.chinese}里是这样说吗？<br />Do you say this in {dialect.name}?</>}
@@ -284,12 +284,12 @@ export default function CheckPage() {
 
       {phase === "problem" && (
         <>
-          <p style={{ ...text20, textAlign: "center", fontSize: 22, margin: "0 0 14px" }}>哪里不对？<br />What&apos;s wrong?</p>
+          <p style={{ ...text20, textAlign: "center", fontSize: "1.375rem", margin: "0 0 14px" }}>哪里不对？<br />What&apos;s wrong?</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {[["word", "字不对", "It's a different word"], ["sound", "读音不一样", "We say it differently"], ["meaning", "意思不对", "The meaning is wrong"]].map(([id, zh, en]) => (
               <button key={id} type="button" onClick={() => { setDraft({ problem: id }); setPhase("fix"); }}
                 style={{ ...bigButton, background: "white", color: INK, border: "2px solid #B7791F", flexDirection: "column", gap: 2 }}>
-                <span>{zh}</span><span style={{ fontSize: 20, fontWeight: 600 }}>{en}</span>
+                <span>{zh}</span><span style={{ fontSize: "1.25rem", fontWeight: 600 }}>{en}</span>
               </button>
             ))}
           </div>
@@ -307,7 +307,7 @@ export default function CheckPage() {
 
       {phase === "others" && (
         <>
-          <p style={{ ...text20, textAlign: "center", fontSize: 22, margin: "0 0 14px" }}>别人也这样说吗？<br />Do other people say it the first way too?</p>
+          <p style={{ ...text20, textAlign: "center", fontSize: "1.375rem", margin: "0 0 14px" }}>别人也这样说吗？<br />Do other people say it the first way too?</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {[[true, "会 Yes"], [false, "不会 No"], [null, "不知道 Not sure"]].map(([v, label]) => (
               <button key={label} type="button" disabled={saving}

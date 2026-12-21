@@ -126,7 +126,7 @@ export default function WelcomePage() {
           <div className="card-3d flashcard" style={{ marginBottom: 20, cursor: "pointer" }} onClick={() => setFlipped(!flipped)}>
             <div className={`card-inner ${flipped ? "flipped" : ""}`} style={{ height: "100%", width: "100%" }}>
               <div className="card-face" {...hiddenFaceProps(flipped)} style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", borderRadius: 20 }}>
-                <div className="romanized" style={{ fontSize: 36, fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>
+                <div className="romanized" style={{ fontSize: "2.25rem", fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>
                   {microCards[cardIndex]?.phrase}
                 </div>
                 <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.375rem", color: "rgba(255,255,255,0.75)", marginTop: 8 }}>
@@ -141,7 +141,7 @@ export default function WelcomePage() {
                 </span>
               </div>
               <div className="card-face card-back" {...hiddenFaceProps(!flipped)} style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>
-                <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, fontWeight: 700, color: "var(--color-text)", textAlign: "center" }}>
+                <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.5rem", fontWeight: 700, color: "var(--color-text)", textAlign: "center" }}>
                   {microCards[cardIndex]?.meaning}
                 </div>
                 <div style={{ fontSize: "0.875rem", color: dialect.color, marginTop: 8, fontWeight: 600 }}>
@@ -164,8 +164,8 @@ export default function WelcomePage() {
             <Image src="/images/onboard-listen.webp" alt="" fill sizes="(max-width: 640px) 100vw, 592px" />
           </div>
           <div className="eyebrow" style={{ marginBottom: 8 }}>Nice work!</div>
-          <h1 className="display-1" style={{ fontSize: 32, marginBottom: 12 }}>You earned {earnedXp} points</h1>
-          <p style={{ color: "var(--color-text-muted)", fontSize: 15, marginBottom: 28 }}>
+          <h1 className="display-1" style={{ fontSize: "2rem", marginBottom: 12 }}>You earned {earnedXp} points</h1>
+          <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem", marginBottom: 28 }}>
             You&apos;re ready to keep going in {dialect?.name || "your dialect"}.
           </p>
           <button className="btn-primary" onClick={goLearn} style={{ width: "100%", marginBottom: 20 }}>

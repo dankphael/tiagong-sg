@@ -62,7 +62,7 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
           See the English meaning — pick the correct {dialect.name} phrase. Harder mode!
         </p>
         <button className="btn-hover" onClick={() => restart(selectedCategory)}
-          style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: 16, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+          style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: "1rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
           Start <ArrowRight size={15} />
         </button>
       </div>
@@ -87,7 +87,7 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
       <div style={{ display: "flex", gap: 8, marginBottom: 20, overflowX: "auto", paddingBottom: 4, width: "100%", minWidth: 0 }}>
         {categories.map(cat => (
           <button key={cat.id} className="tab-btn" onClick={() => { onSelectCategory(cat.id); restart(cat.id); }}
-            style={{ flex: "0 0 auto", padding: "8px 12px", borderRadius: 12, background: selectedCategory === cat.id ? dialect.color : "white", color: selectedCategory === cat.id ? "white" : "#1B1511", fontSize: 13, fontWeight: 600, border: `2px solid ${selectedCategory === cat.id ? dialect.color : "#E3D7C3"}`, whiteSpace: "nowrap" }}>
+            style={{ flex: "0 0 auto", padding: "8px 12px", borderRadius: 12, background: selectedCategory === cat.id ? dialect.color : "white", color: selectedCategory === cat.id ? "white" : "#1B1511", fontSize: "0.8125rem", fontWeight: 600, border: `2px solid ${selectedCategory === cat.id ? dialect.color : "#E3D7C3"}`, whiteSpace: "nowrap" }}>
             {cat.icon} {topicLabel(cat.id)}
           </button>
         ))}
@@ -108,11 +108,11 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
           </>
         ) : (
           <>
-            <div className="romanized" style={{ fontSize: 36, fontWeight: 700, color: "white", padding: "0 24px" }}>{card.phrase}</div>
-            <div style={{ fontFamily: "var(--font-chinese)", fontSize: 22, color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{card.chinese}</div>
-            {card.ipa && <div style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", marginTop: 8, fontStyle: "italic" }}>{card.ipa}</div>}
-            {card.pos && <span style={{ fontSize: 13, background: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.7)", padding: "2px 8px", borderRadius: 8, marginTop: 6, display: "inline-block" }}>{card.pos}</span>}
-            <div style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", marginTop: 10 }}>Tap to go back</div>
+            <div className="romanized" style={{ fontSize: "2.25rem", fontWeight: 700, color: "white", padding: "0 24px" }}>{card.phrase}</div>
+            <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.375rem", color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{card.chinese}</div>
+            {card.ipa && <div style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.5)", marginTop: 8, fontStyle: "italic" }}>{card.ipa}</div>}
+            {card.pos && <span style={{ fontSize: "0.8125rem", background: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.7)", padding: "2px 8px", borderRadius: 8, marginTop: 6, display: "inline-block" }}>{card.pos}</span>}
+            <div style={{ fontSize: "0.8125rem", color: "rgba(255,255,255,0.4)", marginTop: 10 }}>Tap to go back</div>
             <span onClick={(e) => e.stopPropagation()} style={{ display: "flex", justifyContent: "center", marginTop: 10 }}>
               <HearItButton wordId={cardWordId} dialect={dialectId} phrase={card.phrase} label="Hear pronunciation" align="center"
                 className="btn-tts" mutedColor="rgba(255,255,255,0.6)"

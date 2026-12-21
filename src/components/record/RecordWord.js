@@ -156,7 +156,7 @@ export default function RecordWord({ word, dialect }) {
           <button type="button" onClick={() => setScreen("child")} style={{ ...outline, fontSize: 22 * scale }}>
             <span><span style={zh}>我未满18岁</span><br />I&apos;m under 18</span>
           </button>
-          <Link href={`/signin?next=${encodeURIComponent(word.conceptId ? `/record/${dialect.id}/${word.conceptId}` : `/record/${word.id}`)}`} style={{ ...outline, minHeight: 56, fontSize: 18, textDecoration: "none" }}>
+          <Link href={`/signin?next=${encodeURIComponent(word.conceptId ? `/record/${dialect.id}/${word.conceptId}` : `/record/${word.id}`)}`} style={{ ...outline, minHeight: 56, fontSize: "1.125rem", textDecoration: "none" }}>
             登入 Sign in instead
           </Link>
         </div>
@@ -191,7 +191,7 @@ export default function RecordWord({ word, dialect }) {
         <div style={{ textAlign: "center", margin: "8px 0 18px" }}>
           <div lang="zh-Hant" style={{ ...zh, fontSize: Math.round(64 * scale), fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{word.characters}</div>
           <div style={{ fontSize: 24 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 10 }}>{word.english}</div>
-          {word.romanisation && <div style={{ fontSize: 18, color: "#6E5B46", marginTop: 6 }}>{word.romanisation}</div>}
+          {word.romanisation && <div style={{ fontSize: "1.125rem", color: "#6E5B46", marginTop: 6 }}>{word.romanisation}</div>}
         </div>
         {word.unconfirmed && (
           <p style={{ fontSize: 18 * scale, color: "#5E4F3E", textAlign: "center", lineHeight: 1.5, margin: "0 0 14px" }}>
@@ -201,7 +201,7 @@ export default function RecordWord({ word, dialect }) {
         )}
         <BigRecorder onSend={currentUser ? sendMember : sendGuest} sending={sending} />
         {currentUser && (
-          <p style={{ fontSize: 16, color: "#5E4F3E", lineHeight: 1.5, marginTop: 14 }}>
+          <p style={{ fontSize: "1rem", color: "#5E4F3E", lineHeight: 1.5, marginTop: 14 }}>
             Your recording is public with your profile name or nickname, and you can delete it any time.
           </p>
         )}
@@ -224,8 +224,8 @@ export default function RecordWord({ word, dialect }) {
             </p>
             <div style={{ background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: 12, padding: 14, marginBottom: 14 }}>
               <p style={{ ...t20, margin: "0 0 6px" }}><span style={zh}>删除码</span> Your delete code:</p>
-              <p style={{ fontSize: 20, fontWeight: 700, fontFamily: "monospace", wordBreak: "break-all", margin: "0 0 8px", color: INK }}>{saved.id}-{saved.deleteToken}</p>
-              <button type="button" onClick={copyCode} style={{ ...outline, minHeight: 56, fontSize: 20, marginBottom: 10 }}>
+              <p style={{ fontSize: "1.25rem", fontWeight: 700, fontFamily: "monospace", wordBreak: "break-all", margin: "0 0 8px", color: INK }}>{saved.id}-{saved.deleteToken}</p>
+              <button type="button" onClick={copyCode} style={{ ...outline, minHeight: 56, fontSize: "1.25rem", marginBottom: 10 }}>
                 {copied ? "✓ 已复制 Copied" : "复制 Copy code"}
               </button>
               {copied === false && <p role="alert" style={{ ...t20, color: "#A3271F" }}>没有复制成功，请把删除码抄下来。Couldn&apos;t copy. Please write it down.</p>}
@@ -264,7 +264,7 @@ export default function RecordWord({ word, dialect }) {
     <div style={{ position: "fixed", inset: 0, zIndex: 160, background: CREAM, overflowY: "auto" }}>
       <main style={{ maxWidth: 520, margin: "0 auto", padding: "16px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, minHeight: 48, marginBottom: 10 }}>
-          <div style={{ fontSize: 20, fontWeight: 700, color: INK }}><span style={zh}>{dialect.chinese}</span> {dialect.name}</div>
+          <div style={{ fontSize: "1.25rem", fontWeight: 700, color: INK }}><span style={zh}>{dialect.chinese}</span> {dialect.name}</div>
           <div style={{ display: "flex", gap: 8 }}>
             <TextSizeButtons scale={scale} setScale={setScale} />
           </div>

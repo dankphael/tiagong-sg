@@ -67,7 +67,7 @@ export default function ProfilePage() {
                   <input id="profile-username" className="input" type="text" value={profileForm.username} onChange={e => setProfileForm(f => ({ ...f, username: e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 30) }))} placeholder="pick a username"
                     style={{ paddingLeft: 28 }} />
                 </div>
-                <div style={{ fontSize: 13, color: "#6E5B46", marginTop: 4 }}>Lowercase letters, numbers and underscores. 3–30 characters.</div>
+                <div style={{ fontSize: "0.8125rem", color: "#6E5B46", marginTop: 4 }}>Lowercase letters, numbers and underscores. 3–30 characters.</div>
               </div>
 
               {[["Age", "number", "profile-age", profileForm.age, v => setProfileForm(f => ({ ...f, age: v }))],
@@ -110,7 +110,7 @@ export default function ProfilePage() {
               </div>
 
               <div style={{ marginBottom: 28 }}>
-                <div id="profile-gender-label" style={{ fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>My gender <span style={{ fontWeight: 400, color: "var(--color-text-muted)" }}>(optional, tap again to clear)</span></div>
+                <div id="profile-gender-label" style={{ fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>My gender <span style={{ fontWeight: 400, color: "var(--color-text-muted)" }}>(optional, tap again to clear)</span></div>
                 <div role="group" aria-labelledby="profile-gender-label" style={{ display: "flex", gap: 12 }}>
                   {[["male", Mars, "Male"], ["female", Venus, "Female"]].map(([val, Icon, label]) => (
                     <button key={val} type="button" aria-pressed={profileForm.gender === val} onClick={() => setProfileForm(f => ({ ...f, gender: f.gender === val ? "" : val }))}
@@ -186,9 +186,9 @@ export default function ProfilePage() {
                           <div style={{ fontSize: "3.5rem", zIndex: 1 }}>{currentUser.avatar}</div>
                         </div>
                         <div style={{ flex: 1 }}>
-                          <div style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", marginBottom: 2 }}>{currentUser.firstName} {currentUser.lastName}</div>
-                          {currentUser.username && <div style={{ fontSize: 13, color: "#6E5B46", marginBottom: 2 }}>@{currentUser.username}</div>}
-                          <div style={{ fontSize: 14, color: "#6E5B46", marginBottom: 12 }}>{currentUser.occupation}{currentUser.age ? ` · Age ${currentUser.age}` : ""}</div>
+                          <div style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", color: "#1B1511", marginBottom: 2 }}>{currentUser.firstName} {currentUser.lastName}</div>
+                          {currentUser.username && <div style={{ fontSize: "0.8125rem", color: "#6E5B46", marginBottom: 2 }}>@{currentUser.username}</div>}
+                          <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 12 }}>{currentUser.occupation}{currentUser.age ? ` · Age ${currentUser.age}` : ""}</div>
                           <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 16, flexWrap: "wrap" }}>
                             {level && (
                               <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 10, background: level.color + "20", color: level.color, fontWeight: 700, fontSize: "0.8125rem" }}>
@@ -255,7 +255,7 @@ export default function ProfilePage() {
                               <div className="progress" style={{ height: 8 }}>
                                 <div className="progress-fill" style={{ width: progress + "%", background: level?.color || "#A3271F" }}></div>
                               </div>
-                              <div style={{ fontSize: 13, color: "var(--color-text-muted)", marginTop: 6 }}>
+                              <div style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", marginTop: 6 }}>
                                 {xp} points · {nextLevel.minXP - xp} points to {nextLevel.name}
                               </div>
                             </div>
@@ -271,8 +271,8 @@ export default function ProfilePage() {
                             </div>
                           </div>
                           <div style={{ background: "#F4EDE1", borderRadius: 10, padding: 12, textAlign: "center" }}>
-                            <div style={{ fontSize: 13, color: "#5E4F3E", marginBottom: 4 }}>Total points</div>
-                            <div style={{ fontSize: 20, fontWeight: 700, color: "#1B1511" }}>{xp}</div>
+                            <div style={{ fontSize: "0.8125rem", color: "#5E4F3E", marginBottom: 4 }}>Total points</div>
+                            <div style={{ fontSize: "1.25rem", fontWeight: 700, color: "#1B1511" }}>{xp}</div>
                           </div>
                           <div style={{ background: "#F4EDE1", borderRadius: 10, padding: 12, textAlign: "center" }}>
                             <div style={{ fontSize: "0.8125rem", color: "#5E4F3E", marginBottom: 4 }}>Dialects</div>

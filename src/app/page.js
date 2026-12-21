@@ -191,7 +191,7 @@ function DialectPlatformContent() {
               <div className="progress-fill" style={{ width: levelProgress + "%", background: level?.color || "var(--color-primary)" }} />
             </div>
             {nextLevel && (
-              <div style={{ fontSize: 13, color: "var(--color-text-faint)", marginTop: 6 }}>{nextLevel.minXP - xp} points to {nextLevel.name}</div>
+              <div style={{ fontSize: "0.8125rem", color: "var(--color-text-faint)", marginTop: 6 }}>{nextLevel.minXP - xp} points to {nextLevel.name}</div>
             )}
           </div>
         </div>
@@ -288,7 +288,7 @@ function GuestHome({ progress }) {
             <strong className="home-hero-count">{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)} words recorded.</strong>
           </p>
           <div className="home-hero-ctas">
-            <Link href="/sprint/teochew" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: 16 }}>
+            <Link href="/sprint/teochew" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: "1rem" }}>
               <Mic size={16} aria-hidden /> Record a word
             </Link>
             <Link href="/learn" className="btn-on-dark">Start learning <ArrowRight size={16} aria-hidden /></Link>

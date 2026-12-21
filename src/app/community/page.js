@@ -143,7 +143,7 @@ export default function HappeningPage() {
             <Mic size={15} color="#2F6B5A" aria-hidden /> Real audio coverage
           </h2>
           {apiWords.length > 0 && (
-            <p style={{ fontSize: 14, color: 'var(--color-text-muted)', margin: '-4px 0 12px' }}>
+            <p style={{ fontSize: "0.875rem", color: 'var(--color-text-muted)', margin: '-4px 0 12px' }}>
               {formatCount(coverage.reduce((n, d) => n + d.withAudio, 0))} of {formatCount(dictionaryWordCount(apiWords))} dictionary words have a real recording.
             </p>
           )}

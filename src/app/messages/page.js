@@ -205,8 +205,8 @@ export default function MessagesPage({ searchParams }) {
           onClick={closeRemove}>
           <div ref={removeRef} role="dialog" aria-modal="true" aria-labelledby={removeTitleId} tabIndex={-1} className="card"
             style={{ padding: 32, maxWidth: 420, width: "100%", outline: "none" }} onClick={e => e.stopPropagation()}>
-            <h2 id={removeTitleId} style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "var(--color-text)", margin: "0 0 12px" }}>Remove this connection?</h2>
-            <p style={{ fontSize: 14, color: "var(--color-text-muted)", marginBottom: 20, lineHeight: 1.6 }}>
+            <h2 id={removeTitleId} style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "var(--color-text)", margin: "0 0 12px" }}>Remove this connection?</h2>
+            <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 20, lineHeight: 1.6 }}>
               This disconnects you from <strong>{removeConfirm.name}</strong>{" "}and permanently deletes your chat history with them. You can send a new request later, but the old conversation can&apos;t be recovered.
             </p>
             {conn.error && (

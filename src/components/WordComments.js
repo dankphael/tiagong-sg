@@ -73,7 +73,7 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
   return (
     <div>
       <button type="button" onClick={toggleOpen} aria-expanded={open}
-        style={{ background: "none", border: "none", cursor: "pointer", fontSize: 14, color: "#6E5B46", fontWeight: 600, padding: "0 8px", minHeight: 48, fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 4 }}>
+        style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.875rem", color: "#6E5B46", fontWeight: 600, padding: "0 8px", minHeight: 48, fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 4 }}>
         <MessageSquare size={11} /> {localCount > 0 ? `${localCount} comment${localCount === 1 ? '' : 's'}` : 'Comment'}
       </button>
 
@@ -97,7 +97,7 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
                         <ReportButton targetType="comment" targetId={c.id} what="this comment" style={{ minHeight: 32 }} />
                       )}
                       {(currentUser?.id === c.authorId || isCustodian) && (
-                        <button onClick={() => remove(c.id)} style={{ background: "none", border: "none", cursor: "pointer", color: "#A3271F", fontSize: 13, fontFamily: "inherit", padding: "0 6px", minHeight: 32 }}>
+                        <button onClick={() => remove(c.id)} style={{ background: "none", border: "none", cursor: "pointer", color: "#A3271F", fontSize: "0.8125rem", fontFamily: "inherit", padding: "0 6px", minHeight: 32 }}>
                           Delete
                         </button>
                       )}

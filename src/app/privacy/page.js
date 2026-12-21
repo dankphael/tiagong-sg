@@ -18,10 +18,10 @@ export const metadata = buildMetadata({
   path: "/privacy",
 });
 
-const h2 = { fontFamily: "var(--font-serif)", fontSize: 24, margin: "36px 0 12px", lineHeight: 1.3 };
-const p = { fontSize: 17, lineHeight: 1.65, margin: "0 0 14px" };
-const li = { fontSize: 17, lineHeight: 1.65, marginBottom: 8 };
-const td = { fontSize: 16, lineHeight: 1.5, padding: "10px 12px", borderTop: "1px solid #EBE1CF", verticalAlign: "top", textAlign: "left" };
+const h2 = { fontFamily: "var(--font-serif)", fontSize: "1.5rem", margin: "36px 0 12px", lineHeight: 1.3 };
+const p = { fontSize: "1.0625rem", lineHeight: 1.65, margin: "0 0 14px" };
+const li = { fontSize: "1.0625rem", lineHeight: 1.65, marginBottom: 8 };
+const td = { fontSize: "1rem", lineHeight: 1.5, padding: "10px 12px", borderTop: "1px solid #EBE1CF", verticalAlign: "top", textAlign: "left" };
 
 const KEPT = [
   ["Your name and email", "From your Google account when you sign in.", "To make your account and sign you in."],
@@ -35,7 +35,7 @@ const KEPT = [
 export default function PrivacyPage() {
   return (
     <main style={{ maxWidth: 720, margin: "0 auto", padding: "48px 20px 72px", color: "var(--color-text, #2B2118)" }}>
-      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 34, margin: "0 0 8px" }}>Privacy policy</h1>
+      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2.125rem", margin: "0 0 8px" }}>Privacy policy</h1>
       <p style={{ ...p, color: "var(--color-text-muted)" }}>Last updated {LAST_UPDATED}</p>
 
       <p style={p}>

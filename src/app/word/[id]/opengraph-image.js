@@ -60,18 +60,18 @@ export default async function Image({ params }) {
             <div style={{ fontFamily: "CJK", fontSize: headSize, color: "#1B1511", lineHeight: 1.1, display: "flex" }}>{headword}</div>
           )}
           {romanisation && (
-            <div style={{ fontFamily: "Serif", fontSize: 64, color: "#1B1511", marginTop: 16, display: "flex" }}>{romanisation}</div>
+            <div style={{ fontFamily: "Serif", fontSize: "4rem", color: "#1B1511", marginTop: 16, display: "flex" }}>{romanisation}</div>
           )}
-          <div style={{ fontSize: 46, color: "#2F6B5A", marginTop: 12, display: "flex" }}>{`“${shortMeaning}”`}</div>
+          <div style={{ fontSize: "2.875rem", color: "#2F6B5A", marginTop: 12, display: "flex" }}>{`“${shortMeaning}”`}</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 80px 44px" }}>
-          <div style={{ fontSize: 34, color: "#5E4F3E", display: "flex" }}>
+          <div style={{ fontSize: "2.125rem", color: "#5E4F3E", display: "flex" }}>
             <span style={{ fontFamily: "Serif", color: "#1B1511" }}>tiagong</span>
             <span style={{ fontFamily: "Serif", color: "#A3271F" }}>SG</span>
             {dialectName && <span style={{ marginLeft: 14 }}>{`· ${dialectName}`}</span>}
           </div>
           {w?.isDraft && (
-            <div style={{ fontSize: 28, color: "#7A5718", border: "3px solid #7A5718", borderRadius: 40, padding: "6px 22px", display: "flex" }}>AI draft</div>
+            <div style={{ fontSize: "1.75rem", color: "#7A5718", border: "3px solid #7A5718", borderRadius: 40, padding: "6px 22px", display: "flex" }}>AI draft</div>
           )}
         </div>
       </div>

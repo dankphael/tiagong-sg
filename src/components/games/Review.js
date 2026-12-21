@@ -55,14 +55,14 @@ export default function Review({ dialect, dialectId, autoStart }) {
     return (
       <div style={{ textAlign: "center", padding: "60px 24px" }}>
         <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Repeat size={56} aria-hidden /></div>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", marginBottom: 12 }}>Review</h2>
-        <p style={{ color: "#5E4F3E", fontSize: 16, maxWidth: 420, margin: "0 auto 32px" }}>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", color: "#1B1511", marginBottom: 12 }}>Review</h2>
+        <p style={{ color: "#5E4F3E", fontSize: "1rem", maxWidth: 420, margin: "0 auto 32px" }}>
           {toReview > 0
             ? `${toReview} ${toReview === 1 ? "card" : "cards"} you haven't marked as known yet, in a mixed order. Tap "Know it!" and that card leaves the review.`
             : "Loading the cards…"}
         </p>
         <button className="btn-hover" onClick={startReview} disabled={toReview === 0}
-          style={{ padding: "14px 36px", minHeight: 48, background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: 16, fontWeight: 600, cursor: toReview === 0 ? "default" : "pointer", opacity: toReview === 0 ? 0.6 : 1, fontFamily: "inherit" }}>
+          style={{ padding: "14px 36px", minHeight: 48, background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: "1rem", fontWeight: 600, cursor: toReview === 0 ? "default" : "pointer", opacity: toReview === 0 ? 0.6 : 1, fontFamily: "inherit" }}>
           Start review <Repeat size={15} aria-hidden />
         </button>
       </div>
@@ -78,7 +78,7 @@ export default function Review({ dialect, dialectId, autoStart }) {
           You&apos;ve marked every card in this dialect as known. Keep learning new categories in Flashcards to build up more review material.
         </p>
         <button className="btn-hover" onClick={startReview}
-          style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: 16, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+          style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: "1rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
           Refresh <Repeat size={15} />
         </button>
       </div>
@@ -105,9 +105,9 @@ export default function Review({ dialect, dialectId, autoStart }) {
         </div>
         <div className={`card-inner ${flipped ? "flipped" : ""}`} style={{ height: "100%", width: "100%" }}>
           <div className="card-face" {...hiddenFaceProps(flipped)} style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", borderRadius: 20 }}>
-            <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", marginBottom: 14 }}>Tap to reveal meaning</div>
-            <div className="romanized" style={{ fontSize: "clamp(28px, 9vw, 44px)", fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>{card.phrase}</div>
-            <div style={{ fontFamily: "var(--font-chinese)", fontSize: 26, color: "rgba(255,255,255,0.75)", marginTop: 8 }}>{card.chinese}</div>
+            <div style={{ fontSize: "0.8125rem", letterSpacing: 3, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", marginBottom: 14 }}>Tap to reveal meaning</div>
+            <div className="romanized" style={{ fontSize: "clamp(1.75rem, 9vw, 2.75rem)", fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>{card.phrase}</div>
+            <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.625rem", color: "rgba(255,255,255,0.75)", marginTop: 8 }}>{card.chinese}</div>
             <span onClick={(e) => e.stopPropagation()} style={{ display: "flex", justifyContent: "center", marginTop: 16 }}>
               <HearItButton wordId={cardWordId} dialect={dialectId} phrase={card.phrase} align="center"
                 className="btn-tts" mutedColor="rgba(255,255,255,0.6)"
@@ -115,8 +115,8 @@ export default function Review({ dialect, dialectId, autoStart }) {
             </span>
           </div>
           <div className="card-face card-back" {...hiddenFaceProps(!flipped)} style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 700, color: "#1B1511", textAlign: "center", padding: "0 12px" }}>{card.meaning}</div>
-            <div style={{ fontSize: 14, color: dialect.color, marginTop: 8, fontWeight: 600 }}>{card.romanisation}</div>
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", fontWeight: 700, color: "#1B1511", textAlign: "center", padding: "0 12px" }}>{card.meaning}</div>
+            <div style={{ fontSize: "0.875rem", color: dialect.color, marginTop: 8, fontWeight: 600 }}>{card.romanisation}</div>
           </div>
         </div>
       </div>

@@ -20,7 +20,7 @@ export default function FamilyHeldNotice() {
   const warn = s.held >= s.cap * 0.8;
   return (
     <div role={warn ? "alert" : undefined} style={{
-      margin: "0 0 16px", padding: "12px 16px", borderRadius: 10, fontSize: 15, lineHeight: 1.5,
+      margin: "0 0 16px", padding: "12px 16px", borderRadius: 10, fontSize: "0.9375rem", lineHeight: 1.5,
       background: warn ? "#FDEDEC" : "#F4EDE1", color: warn ? "#A3271F" : "#5E4F3E", border: `1px solid ${warn ? "#A3271F55" : "#EBE1CF"}`,
     }}>
       <strong>Recordings waiting for review (guests, and family clips for checking only): {s.held} of {s.cap}.</strong>{" "}

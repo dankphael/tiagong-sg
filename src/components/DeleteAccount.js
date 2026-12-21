@@ -38,38 +38,38 @@ export default function DeleteAccount() {
 
   return (
     <div className="card" style={{ padding: 24 }}>
-      <div style={{ fontSize: 13, letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 12 }}>
+      <div style={{ fontSize: "0.8125rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 12 }}>
         Delete my account
       </div>
       {!open ? (
         <>
-          <p style={{ fontSize: 15, lineHeight: 1.6, margin: "0 0 14px" }}>
+          <p style={{ fontSize: "0.9375rem", lineHeight: 1.6, margin: "0 0 14px" }}>
             Remove your account and everything in it from tiagongSG.
           </p>
           <button type="button" className="btn-secondary" onClick={() => setOpen(true)}
-            style={{ width: "100%", minHeight: 48, fontSize: 16 }}>
+            style={{ width: "100%", minHeight: 48, fontSize: "1rem" }}>
             Delete my account…
           </button>
         </>
       ) : (
         <>
-          <p style={{ fontSize: 15, lineHeight: 1.6, margin: "0 0 10px" }}><strong>This can&apos;t be undone.</strong> We will delete:</p>
-          <ul style={{ fontSize: 15, lineHeight: 1.6, margin: "0 0 14px", paddingLeft: 20 }}>
+          <p style={{ fontSize: "0.9375rem", lineHeight: 1.6, margin: "0 0 10px" }}><strong>This can&apos;t be undone.</strong> We will delete:</p>
+          <ul style={{ fontSize: "0.9375rem", lineHeight: 1.6, margin: "0 0 14px", paddingLeft: 20 }}>
             <li>your profile, points, streak and saved words;</li>
             <li>the words, corrections, examples and recordings you added;</li>
             <li>your comments and votes;</li>
             <li>your chats, for you and the people you talked to.</li>
           </ul>
-          <p style={{ fontSize: 14, lineHeight: 1.6, margin: "0 0 14px", color: "var(--color-text-muted)" }}>
+          <p style={{ fontSize: "0.875rem", lineHeight: 1.6, margin: "0 0 14px", color: "var(--color-text-muted)" }}>
             Copies in our encrypted backups disappear within 30 days.
           </p>
-          {error && <p role="alert" style={{ fontSize: 15, color: "#A3271F", margin: "0 0 12px" }}>{error}</p>}
+          {error && <p role="alert" style={{ fontSize: "0.9375rem", color: "#A3271F", margin: "0 0 12px" }}>{error}</p>}
           <button type="button" onClick={confirmDelete} disabled={busy}
-            style={{ width: "100%", minHeight: 48, fontSize: 16, fontWeight: 700, color: "white", background: "#A3271F", border: "none", borderRadius: 12, cursor: "pointer", marginBottom: 10 }}>
+            style={{ width: "100%", minHeight: 48, fontSize: "1rem", fontWeight: 700, color: "white", background: "#A3271F", border: "none", borderRadius: 12, cursor: "pointer", marginBottom: 10 }}>
             {busy ? "Deleting…" : "Yes, delete everything"}
           </button>
           <button type="button" className="btn-secondary" onClick={() => setOpen(false)} disabled={busy}
-            style={{ width: "100%", minHeight: 48, fontSize: 16 }}>
+            style={{ width: "100%", minHeight: 48, fontSize: "1rem" }}>
             Cancel
           </button>
         </>

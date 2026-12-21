@@ -7,7 +7,7 @@ export default function TextSizeButtons({ scale, setScale }) {
   const btn = off => ({
     minWidth: 56, minHeight: 48, borderRadius: 12, border: `2px ${off ? "dashed" : "solid"} #CDBFA8`,
     background: off ? "transparent" : "white", color: off ? "#A89A85" : "#1B1511",
-    fontSize: 20, fontWeight: 700, cursor: off ? "default" : "pointer", fontFamily: "inherit",
+    fontSize: "1.25rem", fontWeight: 700, cursor: off ? "default" : "pointer", fontFamily: "inherit",
   });
   const min = at <= 0, max = at === SCALES.length - 1;
   return (

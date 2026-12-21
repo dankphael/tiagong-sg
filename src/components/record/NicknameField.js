@@ -25,8 +25,8 @@ export default function NicknameField({ value, onChange, scale = 1, instant = fa
       </label>
       <input id="speaker-nickname" value={value} onChange={e => onChange(e.target.value.slice(0, 30))} maxLength={30}
         placeholder="e.g. Ah Huat" autoComplete="off"
-        style={{ width: "100%", boxSizing: "border-box", minHeight: 52, fontSize: 20, padding: "8px 12px", borderRadius: 12, border: "2px solid #CDBFA8", fontFamily: "inherit" }} />
-      <p style={{ fontSize: 16, color: "#5E4F3E", margin: "6px 0 0", lineHeight: 1.45 }}>
+        style={{ width: "100%", boxSizing: "border-box", minHeight: 52, fontSize: "1.25rem", padding: "8px 12px", borderRadius: 12, border: "2px solid #CDBFA8", fontFamily: "inherit" }} />
+      <p style={{ fontSize: "1rem", color: "#5E4F3E", margin: "6px 0 0", lineHeight: 1.45 }}>
         No phone numbers or addresses. {instant ? "If you say Yes to everyone hearing you, it shows as soon as you send." : "A checker looks at it before it's shown."}
       </p>
     </div>

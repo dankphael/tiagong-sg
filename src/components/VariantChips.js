@@ -211,17 +211,17 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap 
           confirmDelete === v.id ? (
             <span style={{ display: "inline-flex", alignItems: "center", gap: 2, flexShrink: 0 }}>
               <button onClick={() => deleteOwn(v)} disabled={deletingId === v.id}
-                style={{ background: "#A3271F", color: "white", border: "none", borderRadius: 8, cursor: "pointer", fontSize: 13, fontWeight: 700, padding: "0 10px", minHeight: 32, fontFamily: "inherit" }}>
+                style={{ background: "#A3271F", color: "white", border: "none", borderRadius: 8, cursor: "pointer", fontSize: "0.8125rem", fontWeight: 700, padding: "0 10px", minHeight: 32, fontFamily: "inherit" }}>
                 Delete it
               </button>
               <button onClick={() => setConfirmDelete(null)}
-                style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, color: "#6E5B46", padding: "0 6px", minHeight: 32, fontFamily: "inherit" }}>
+                style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.8125rem", color: "#6E5B46", padding: "0 6px", minHeight: 32, fontFamily: "inherit" }}>
                 Keep
               </button>
             </span>
           ) : (
             <button onClick={() => setConfirmDelete(v.id)} title="Delete what you added"
-              style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, color: "#A3271F", fontWeight: 600, padding: "2px 4px", minHeight: 32, fontFamily: "inherit", flexShrink: 0 }}>
+              style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.8125rem", color: "#A3271F", fontWeight: 600, padding: "2px 4px", minHeight: 32, fontFamily: "inherit", flexShrink: 0 }}>
               <span lang="zh-Hans">删除</span> Delete
             </button>
           )

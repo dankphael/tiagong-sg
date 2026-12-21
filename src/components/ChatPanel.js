@@ -219,7 +219,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                 const isMe = m.sender_id === currentUser?.id;
                 if (m.removed) {
                   return (
-                    <div key={m.id} style={{ alignSelf: isMe ? "flex-end" : "flex-start", fontSize: 13, fontStyle: "italic", color: "var(--color-text-muted)", padding: "6px 2px" }}>
+                    <div key={m.id} style={{ alignSelf: isMe ? "flex-end" : "flex-start", fontSize: "0.8125rem", fontStyle: "italic", color: "var(--color-text-muted)", padding: "6px 2px" }}>
                       Message removed by tiagongSG
                     </div>
                   );

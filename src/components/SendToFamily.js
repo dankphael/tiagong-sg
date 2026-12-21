@@ -33,7 +33,7 @@ export default function SendToFamily({ path, text, style, compact = false }) {
       style={{
         display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
         minHeight: 48, padding: compact ? "0 14px" : "0 20px", borderRadius: 12,
-        background: "#2F6B5A", color: "white", border: "none", fontSize: 15, fontWeight: 700,
+        background: "#2F6B5A", color: "white", border: "none", fontSize: "0.9375rem", fontWeight: 700,
         cursor: "pointer", fontFamily: "inherit", ...style,
       }}>
       <Send size={16} aria-hidden="true" /> {copied ? "Copied. Paste it in your chat" : "Send to family"}

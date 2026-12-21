@@ -13,28 +13,28 @@ export const metadata = buildMetadata({
   path: "/delete-account",
 });
 
-const p = { fontSize: 17, lineHeight: 1.65, margin: "0 0 14px" };
-const li = { fontSize: 17, lineHeight: 1.65, marginBottom: 8 };
+const p = { fontSize: "1.0625rem", lineHeight: 1.65, margin: "0 0 14px" };
+const li = { fontSize: "1.0625rem", lineHeight: 1.65, marginBottom: 8 };
 
 export default function DeleteAccountPage() {
   return (
     <main style={{ maxWidth: 640, margin: "0 auto", padding: "48px 20px 72px" }}>
-      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 32, margin: "0 0 16px" }}>Delete your tiagongSG account</h1>
+      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", margin: "0 0 16px" }}>Delete your tiagongSG account</h1>
 
-      <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 22, margin: "28px 0 10px" }}>On the website or in the app</h2>
+      <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", margin: "28px 0 10px" }}>On the website or in the app</h2>
       <ol style={{ paddingLeft: 22, margin: "0 0 14px" }}>
         <li style={li}>Sign in, and open <Link href="/profile">Profile</Link>.</li>
         <li style={li}>Scroll to the bottom and tap <strong>Delete my account…</strong></li>
         <li style={li}>Tap <strong>Yes, delete everything</strong>. It happens straight away.</li>
       </ol>
 
-      <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 22, margin: "28px 0 10px" }}>By email</h2>
+      <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", margin: "28px 0 10px" }}>By email</h2>
       <p style={p}>
         Can&apos;t sign in? Email {CONTACT_EMAIL} from the email address you sign in with, and ask us to delete your
         account. We do it within 7 days and tell you when it&apos;s done. You don&apos;t need the app.
       </p>
 
-      <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 22, margin: "28px 0 10px" }}>What gets deleted</h2>
+      <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", margin: "28px 0 10px" }}>What gets deleted</h2>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
         <li style={li}>Your profile, points, streak and saved words.</li>
         <li style={li}>The words, corrections, examples and voice recordings you added.</li>

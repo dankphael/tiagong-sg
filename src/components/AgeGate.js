@@ -44,23 +44,23 @@ export function AgeQuestion({ onAnswer, title = "Before you sign in", busy = fal
   const years = Array.from({ length: 111 }, (_, i) => thisYear - i);
   const ok = validBirth(Number(year), Number(month));
 
-  const selectStyle = { width: "100%", minHeight: 48, fontSize: 16, padding: "0 12px", borderRadius: 10, border: "2px solid #E3D7C3", background: "white", fontFamily: "inherit" };
+  const selectStyle = { width: "100%", minHeight: 48, fontSize: "1rem", padding: "0 12px", borderRadius: 10, border: "2px solid #E3D7C3", background: "white", fontFamily: "inherit" };
   return (
     <form
       onSubmit={e => { e.preventDefault(); if (ok) onAnswer({ birthYear: Number(year), birthMonth: Number(month) }); }}
       style={{ textAlign: "left" }}
     >
-      <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 6, color: "#1B1511" }}>{title}</div>
-      <p style={{ fontSize: 15, color: "#5E4F3E", margin: "0 0 14px" }}>What&apos;s your month and year of birth?</p>
+      <div style={{ fontSize: "1.0625rem", fontWeight: 700, marginBottom: 6, color: "#1B1511" }}>{title}</div>
+      <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", margin: "0 0 14px" }}>What&apos;s your month and year of birth?</p>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 14 }}>
-        <label style={{ fontSize: 14, fontWeight: 600, color: "#5E4F3E" }}>
+        <label style={{ fontSize: "0.875rem", fontWeight: 600, color: "#5E4F3E" }}>
           Month
           <select value={month} onChange={e => setMonth(e.target.value)} style={{ ...selectStyle, marginTop: 6 }}>
             <option value="">Month</option>
             {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
           </select>
         </label>
-        <label style={{ fontSize: 14, fontWeight: 600, color: "#5E4F3E" }}>
+        <label style={{ fontSize: "0.875rem", fontWeight: 600, color: "#5E4F3E" }}>
           Year
           <select value={year} onChange={e => setYear(e.target.value)} style={{ ...selectStyle, marginTop: 6 }}>
             <option value="">Year</option>
@@ -71,7 +71,7 @@ export function AgeQuestion({ onAnswer, title = "Before you sign in", busy = fal
       <button type="submit" className="btn-primary" disabled={!ok || busy} style={{ width: "100%", minHeight: 48, opacity: ok && !busy ? 1 : 0.6 }}>
         {busy ? "Saving…" : "Continue"}
       </button>
-      <p style={{ fontSize: 13, color: "var(--color-text-muted)", margin: "10px 0 0" }}>
+      <p style={{ fontSize: "0.8125rem", color: "var(--color-text-muted)", margin: "10px 0 0" }}>
         We keep only the month and year, never show them to anyone, and use them to keep younger learners safe.{" "}
         <Link href="/privacy">Privacy</Link>
       </p>
@@ -82,8 +82,8 @@ export function AgeQuestion({ onAnswer, title = "Before you sign in", busy = fal
 export function Under13Note() {
   return (
     <div style={{ textAlign: "left" }}>
-      <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 8, color: "#1B1511" }}>You don&apos;t need an account</div>
-      <p style={{ fontSize: 15, lineHeight: 1.6, color: "#5E4F3E", margin: "0 0 16px" }}>
+      <div style={{ fontSize: "1.125rem", fontWeight: 700, marginBottom: 8, color: "#1B1511" }}>You don&apos;t need an account</div>
+      <p style={{ fontSize: "0.9375rem", lineHeight: 1.6, color: "#5E4F3E", margin: "0 0 16px" }}>
         You can use everything in Learn and the Dictionary without signing in. Your progress is saved on this device.
         When you&apos;re older, ask a parent about making an account to record your voice.
       </p>

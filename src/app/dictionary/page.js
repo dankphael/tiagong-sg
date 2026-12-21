@@ -460,8 +460,8 @@ export default function DictionaryPage() {
                     style={{ accentColor: d.color, width: 15, height: 15, cursor: "pointer" }}
                   />
                   <SealChip dialect={d} size="sm" active={searchDialects.includes(d.id)} />
-                  <span style={{ fontSize: 14, color: "var(--color-text)", fontWeight: searchDialects.includes(d.id) ? 600 : 400 }}>{d.name}</span>
-                  {!searchDialects.includes(d.id) && <span style={{ fontSize: 13, color: "#6E5B46", marginLeft: "auto" }}>off</span>}
+                  <span style={{ fontSize: "0.875rem", color: "var(--color-text)", fontWeight: searchDialects.includes(d.id) ? 600 : 400 }}>{d.name}</span>
+                  {!searchDialects.includes(d.id) && <span style={{ fontSize: "0.8125rem", color: "#6E5B46", marginLeft: "auto" }}>off</span>}
                 </label>
               ))}
             </div>
@@ -526,7 +526,7 @@ export default function DictionaryPage() {
               {q && <> for &quot;<em>{q}</em>&quot;</>}
             </span>
             {filteredPhrases.length > 0 && !q && searchCategory === "all" && searchDialects.length === 5 && (
-              <span style={{ fontSize: 13, color: "#6E5B46" }}>Showing all · use search or filters to narrow</span>
+              <span style={{ fontSize: "0.8125rem", color: "#6E5B46" }}>Showing all · use search or filters to narrow</span>
             )}
           </div>
 
@@ -607,7 +607,7 @@ export default function DictionaryPage() {
                       )}
                       {isDraftEntry(p) && <DraftBadge />}
                     </div>
-                    <h3 className="romanized" style={{ fontSize: 22, fontWeight: 700, color: "#1B1511", marginBottom: 2 }}>
+                    <h3 className="romanized" style={{ fontSize: "1.375rem", fontWeight: 700, color: "#1B1511", marginBottom: 2 }}>
                       <button type="button" className="card-open" onClick={() => openWordModal(p)}>
                         {p.phrase}<span className="sr-only">, {p.dialectName}: view details</span>
                       </button>
@@ -615,7 +615,7 @@ export default function DictionaryPage() {
                     {p.sgSpelling?.length > 0 && (
                       <div className="often-written">Often written: {p.sgSpelling.join(", ")}</div>
                     )}
-                    <div lang="zh" style={{ fontFamily: "var(--font-chinese)", fontSize: 17, color: "#5E4F3E", marginBottom: 6 }}>
+                    <div lang="zh" style={{ fontFamily: "var(--font-chinese)", fontSize: "1.0625rem", color: "#5E4F3E", marginBottom: 6 }}>
                       {p.chinese}
                     </div>
                     <div style={{ fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 600, marginBottom: 3 }}>
@@ -637,7 +637,7 @@ export default function DictionaryPage() {
                     </div>
                     <div className="card-actions card-layer">
                       <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear it" hideDisclaimer
-                        style={{ fontSize: 15, padding: "0 6px", minHeight: 48 }} />
+                        style={{ fontSize: "0.9375rem", padding: "0 6px", minHeight: 48 }} />
                       <button type="button" className="card-action-primary" onClick={() => openContribution(p, "pronunciation_audio")}>
                         <Mic size={14} aria-hidden /> Record it
                       </button>
@@ -652,7 +652,7 @@ export default function DictionaryPage() {
               {isPhone && end < filteredPhrases.length && (
                 <div style={{ display: "flex", justifyContent: "center", marginTop: 24 }}>
                   <button type="button" onClick={() => setPhoneVisible(n => n + PHONE_BATCH)}
-                    style={{ padding: "12px 24px", minHeight: 48, width: "100%", maxWidth: 360, borderRadius: 10, border: "1.5px solid #E3D7C3", background: "white", color: "#1B1511", fontWeight: 600, fontSize: 15, cursor: "pointer", fontFamily: "inherit" }}>
+                    style={{ padding: "12px 24px", minHeight: 48, width: "100%", maxWidth: 360, borderRadius: 10, border: "1.5px solid #E3D7C3", background: "white", color: "#1B1511", fontWeight: 600, fontSize: "0.9375rem", cursor: "pointer", fontFamily: "inherit" }}>
                     Show more ({filteredPhrases.length - end} left)
                   </button>
                 </div>

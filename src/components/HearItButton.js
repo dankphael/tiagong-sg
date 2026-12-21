@@ -65,13 +65,13 @@ export default function HearItButton({ wordId, dialect, phrase, label = "Hear it
         {clip ? `${label} — ${clip.contributor_name || "a contributor"}` : label}
       </Trigger>
       {!clip && !hideDisclaimer && (
-        <span style={{ fontSize: 13, color: mutedColor, fontStyle: "italic" }}>
+        <span style={{ fontSize: "0.8125rem", color: mutedColor, fontStyle: "italic" }}>
           Computer voice for now.
           {onRecord && (
             <>
               {" Know how it sounds? "}
               <button type="button" onClick={onRecord}
-                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 13, color: "#A3271F", fontWeight: 600, textDecoration: "underline" }}>
+                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "inherit", fontSize: "0.8125rem", color: "#A3271F", fontWeight: 600, textDecoration: "underline" }}>
                 Record it
               </button>
             </>

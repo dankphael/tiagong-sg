@@ -50,7 +50,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
             ? `You've already completed today's challenge. Play again for practice — no points or streak this time.`
             : `10 questions in ${dialect.name}. Test your knowledge and earn bonus points.`}
         </p>
-        <div style={{ background: "#FEF9E2", borderRadius: 12, padding: "12px 20px", marginBottom: 32, display: "inline-block", fontSize: 14, color: "#8B6020" }}>
+        <div style={{ background: "#FEF9E2", borderRadius: 12, padding: "12px 20px", marginBottom: 32, display: "inline-block", fontSize: "0.875rem", color: "#8B6020" }}>
           <Flame size={16} /> {streak} day streak • {xp} points total
         </div>
         <br />

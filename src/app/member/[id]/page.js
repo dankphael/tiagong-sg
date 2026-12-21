@@ -109,7 +109,7 @@ export default function MemberPage() {
 
       {profile.signInForMore && (
         <div className="card" style={{ padding: 24, marginBottom: 20, textAlign: 'center' }}>
-          <p style={{ fontSize: 15, color: 'var(--color-text)', margin: '0 0 14px' }}>Members can read more about each other here.</p>
+          <p style={{ fontSize: "0.9375rem", color: 'var(--color-text)', margin: '0 0 14px' }}>Members can read more about each other here.</p>
           <Link href={`/signin?next=${encodeURIComponent(`/member/${profile.id}`)}`} className="btn-primary" style={{ textDecoration: 'none' }}>Sign in to see more</Link>
         </div>
       )}
@@ -142,8 +142,8 @@ export default function MemberPage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
             <span style={{ fontSize: "1.25rem" }}>{level.icon}</span>
             <div>
-              <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--color-text)' }}>{level.name}</div>
-              <div style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>{profile.xp} points</div>
+              <div style={{ fontWeight: 700, fontSize: "0.875rem", color: 'var(--color-text)' }}>{level.name}</div>
+              <div style={{ fontSize: "0.8125rem", color: 'var(--color-text-muted)' }}>{profile.xp} points</div>
             </div>
           </div>
           {profile.streak > 0 && (

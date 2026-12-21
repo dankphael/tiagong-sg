@@ -39,27 +39,27 @@ export default function NeedsAFixPage() {
   if (!isAdmin) {
     return (
       <main style={{ maxWidth: 560, margin: "0 auto", padding: "80px 24px", textAlign: "center" }}>
-        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 26, color: "#1B1511" }}>Admin access required</h1>
+        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "#1B1511" }}>Admin access required</h1>
       </main>
     );
   }
 
-  const cell = { padding: "10px 8px", borderBottom: "1px solid #EBE1CF", fontSize: 14, verticalAlign: "top", textAlign: "left" };
+  const cell = { padding: "10px 8px", borderBottom: "1px solid #EBE1CF", fontSize: "0.875rem", verticalAlign: "top", textAlign: "left" };
   return (
     <main style={{ maxWidth: 960, margin: "0 auto", padding: "40px 20px" }}>
       <Link href="/admin" style={{ color: "#A3271F", fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: 44 }}>← Admin</Link>
-      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1B1511", margin: "4px 0 8px" }}>Needs a fix</h1>
-      <p style={{ fontSize: 15, color: "#5E4F3E", lineHeight: 1.55, margin: "0 0 16px" }}>
+      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", color: "#1B1511", margin: "4px 0 8px" }}>Needs a fix</h1>
+      <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", lineHeight: 1.55, margin: "0 0 16px" }}>
         Words checkers answered &quot;Not quite&quot; for. Answers about an older version of a word drop off once it&apos;s fixed.
         Custodians&apos; answers sort first.
       </p>
       <button type="button" onClick={downloadCsv}
-        style={{ minHeight: 44, padding: "0 18px", borderRadius: 10, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: 15, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", marginBottom: 16 }}>
+        style={{ minHeight: 44, padding: "0 18px", borderRadius: 10, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", marginBottom: 16 }}>
         Download CSV for the CLO
       </button>
 
       {rows === null ? (
-        <p style={{ fontSize: 15, color: "#5E4F3E" }}>Loading…</p>
+        <p style={{ fontSize: "0.9375rem", color: "#5E4F3E" }}>Loading…</p>
       ) : rows.length === 0 ? (
         <div className="card" style={{ padding: 24, textAlign: "center", color: "#5E4F3E" }}>Nothing flagged yet.</div>
       ) : (

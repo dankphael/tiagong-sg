@@ -51,7 +51,7 @@ export default function BirthdatePrompt() {
   return (
     <Sheet>
       <AgeQuestion title="One quick question" onAnswer={save} busy={busy} />
-      {error && <p role="alert" style={{ color: "#A3271F", fontSize: 14, margin: "10px 0 0" }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "#A3271F", fontSize: "0.875rem", margin: "10px 0 0" }}>{error}</p>}
       <button type="button" onClick={handleLogout} className="btn-ghost" style={{ marginTop: 8, width: "100%", minHeight: 44 }}>
         Sign out instead
       </button>

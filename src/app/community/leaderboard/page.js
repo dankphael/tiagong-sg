@@ -71,7 +71,7 @@ export default function LeaderboardPage() {
       {/* Until the first 10 places fill, Founding Contributors leads the
           page; when full it stays as a thank-you above the real board. */}
       <div style={{ marginBottom: 20 }}><FoundingContributors data={founders} /></div>
-      <p style={{ textAlign: 'center', fontSize: 14, color: 'var(--color-text-muted)', margin: '0 0 20px' }}>
+      <p style={{ textAlign: 'center', fontSize: "0.875rem", color: 'var(--color-text-muted)', margin: '0 0 20px' }}>
         <strong>Learners</strong> earn points from lessons and games. <strong>Builders</strong> earn points for every word, recording and example they add, and more once the community confirms it. Both boards reset at midnight every Monday, Singapore time. <Link href="/contribute">How to earn Builder points</Link>
       </p>
       <div className="card leaderboard-card" style={{ padding: 24 }}>
@@ -125,12 +125,12 @@ export default function LeaderboardPage() {
 
             {leaderboard?.champions?.length > 0 && (
               <div style={{ background: 'linear-gradient(135deg, #FEF3E2, #FEF9E7)', border: '1px solid #D4860B30', borderRadius: 12, padding: '12px 14px', marginBottom: 16 }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: '#8B6020', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 5 }}>
+                <div style={{ fontSize: "0.8125rem", fontWeight: 700, color: '#8B6020', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 5 }}>
                   <Crown size={13} />{" "}Last week&apos;s champions
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                   {leaderboard.champions.map(c => (
-                    <MaybeLink key={c.userId} entry={c} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6, color: '#1B1511', fontSize: 14, fontWeight: 600 }}>
+                    <MaybeLink key={c.userId} entry={c} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 6, color: '#1B1511', fontSize: "0.875rem", fontWeight: 600 }}>
                       <AvatarDot gender={c.gender} role={c.role} size={22} /> {c.name}
                     </MaybeLink>
                   ))}
@@ -139,7 +139,7 @@ export default function LeaderboardPage() {
             )}
 
             {(!leaderboard?.top || leaderboard.top.length === 0) ? (
-              <p style={{ textAlign: 'center', padding: '16px 12px', margin: 0, color: 'var(--color-text-muted)', fontSize: 15 }}>
+              <p style={{ textAlign: 'center', padding: '16px 12px', margin: 0, color: 'var(--color-text-muted)', fontSize: "0.9375rem" }}>
                 No one on this board yet this week{dialectFilter ? ` in ${dialectFilter}` : ''}.
               </p>
             ) : (

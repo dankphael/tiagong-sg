@@ -18,7 +18,7 @@ function pickMimeType() {
 
 export const bigButton = {
   width: "100%", minHeight: 72, borderRadius: 16, border: "none", fontFamily: "inherit",
-  fontSize: 22, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center",
+  fontSize: "1.375rem", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center",
   gap: 12, cursor: "pointer", lineHeight: 1.25, padding: "10px 16px", textAlign: "center",
 };
 
@@ -91,7 +91,7 @@ export default function BigRecorder({ prompt, onSend, sending }) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      {prompt && <div style={{ fontSize: 22, fontWeight: 700, color: "#1B1511", textAlign: "center" }}>{prompt}</div>}
+      {prompt && <div style={{ fontSize: "1.375rem", fontWeight: 700, color: "#1B1511", textAlign: "center" }}>{prompt}</div>}
 
       {state !== "review" && (
         <button type="button" onClick={state === "recording" ? stop : start}
@@ -102,7 +102,7 @@ export default function BigRecorder({ prompt, onSend, sending }) {
         </button>
       )}
       {state === "recording" && (
-        <div role="status" style={{ fontSize: 20, color: "#A3271F", textAlign: "center" }}>正在录音… Recording…</div>
+        <div role="status" style={{ fontSize: "1.25rem", color: "#A3271F", textAlign: "center" }}>正在录音… Recording…</div>
       )}
 
       {state === "review" && clip && (
@@ -119,7 +119,7 @@ export default function BigRecorder({ prompt, onSend, sending }) {
         </>
       )}
 
-      {error && <div role="alert" style={{ fontSize: 20, color: "#A3271F", textAlign: "center" }}>{error}</div>}
+      {error && <div role="alert" style={{ fontSize: "1.25rem", color: "#A3271F", textAlign: "center" }}>{error}</div>}
     </div>
   );
 }

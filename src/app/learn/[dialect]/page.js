@@ -173,11 +173,11 @@ function LearnDialectContent() {
       <div style={{ marginTop: 24, background: "white", borderRadius: 14, padding: "16px 20px", boxShadow: "0 2px 12px rgba(0,0,0,0.04)", border: "1px solid #EBE1CF" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ fontSize: 20 }}>{getLevel(xp).icon}</span>
-            <span style={{ fontWeight: 700, fontSize: 14, color: "#1B1511" }}>{getLevel(xp).name}</span>
-            <span style={{ fontSize: 13, color: "#6E5B46" }}>• {xp} points</span>
+            <span style={{ fontSize: "1.25rem" }}>{getLevel(xp).icon}</span>
+            <span style={{ fontWeight: 700, fontSize: "0.875rem", color: "#1B1511" }}>{getLevel(xp).name}</span>
+            <span style={{ fontSize: "0.8125rem", color: "#6E5B46" }}>• {xp} points</span>
           </div>
-          <div style={{ fontSize: 13, color: "#6E5B46" }}>
+          <div style={{ fontSize: "0.8125rem", color: "#6E5B46" }}>
             {getNextLevel(xp) ? `${getNextLevel(xp).minXP - xp} points to ${getNextLevel(xp).name}` : "Max Level!"}
           </div>
         </div>

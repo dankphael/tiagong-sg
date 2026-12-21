@@ -11,7 +11,7 @@ const TARGET_LABEL = { comment: "Comment", variant: "Contribution", chat: "Chat"
 
 const btn = (bg, color, border) => ({
   minHeight: 44, padding: "0 14px", borderRadius: 10, background: bg, color, border: `1px solid ${border}`,
-  fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
+  fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
 });
 
 // Admin Reports tab: open reports, child safety first. Actions: Dismiss,
@@ -61,22 +61,22 @@ export default function ReportsTab({ onCount }) {
     load();
   }
 
-  if (reports === null) return <div style={{ color: "#6E5B46", fontSize: 14 }}>Loading reports…</div>;
+  if (reports === null) return <div style={{ color: "#6E5B46", fontSize: "0.875rem" }}>Loading reports…</div>;
 
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 16 }}>
-        <p style={{ fontSize: 14, color: "#6E5B46", margin: 0, lineHeight: 1.5, flex: "1 1 260px" }}>
+        <p style={{ fontSize: "0.875rem", color: "#6E5B46", margin: 0, lineHeight: 1.5, flex: "1 1 260px" }}>
           Check at least twice a day. Child-safety reports come first: deal with those the same day.
         </p>
-        <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, color: "#5E4F3E", minHeight: 44, cursor: "pointer" }}>
+        <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: "0.875rem", color: "#5E4F3E", minHeight: 44, cursor: "pointer" }}>
           <input type="checkbox" checked={showAll} onChange={e => setShowAll(e.target.checked)} style={{ width: 20, height: 20 }} />
           Show closed reports too
         </label>
       </div>
 
       {reports.length === 0 ? (
-        <div className="card" style={{ padding: 24, textAlign: "center", color: "#6E5B46", fontSize: 15 }}>No open reports.</div>
+        <div className="card" style={{ padding: 24, textAlign: "center", color: "#6E5B46", fontSize: "0.9375rem" }}>No open reports.</div>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {reports.map(r => {
@@ -85,14 +85,14 @@ export default function ReportsTab({ onCount }) {
             return (
               <div key={r.id} className="card" style={{ padding: 18, borderLeft: `4px solid ${child ? "#A3271F" : "#E3D7C3"}`, opacity: open ? 1 : 0.7 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
-                  <div style={{ fontWeight: 700, fontSize: 15, color: child ? "#A3271F" : "#1B1511" }}>
+                  <div style={{ fontWeight: 700, fontSize: "0.9375rem", color: child ? "#A3271F" : "#1B1511" }}>
                     {REASON_LABEL[r.reason] || r.reason} · {TARGET_LABEL[r.targetType] || r.targetType}
                   </div>
-                  <div style={{ fontSize: 13, color: "#6E5B46" }}>
+                  <div style={{ fontSize: "0.8125rem", color: "#6E5B46" }}>
                     {relativeTime(r.createdAt)}{!open && ` · ${r.status}`}
                   </div>
                 </div>
-                <div style={{ fontSize: 14, color: "#5E4F3E", marginBottom: 8, lineHeight: 1.5 }}>
+                <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginBottom: 8, lineHeight: 1.5 }}>
                   From {r.reporterName}
                   {r.targetUserId && (
                     <> about <Link href={`/member/${r.targetUserId}`} style={{ color: "#A3271F", fontWeight: 600 }}>{r.targetName || `member ${r.targetUserId}`}</Link>
@@ -101,9 +101,9 @@ export default function ReportsTab({ onCount }) {
                     </>
                   )}
                 </div>
-                {r.note && <div style={{ fontSize: 14, color: "#1B1511", marginBottom: 8 }}><strong>Note:</strong> {r.note}</div>}
+                {r.note && <div style={{ fontSize: "0.875rem", color: "#1B1511", marginBottom: 8 }}><strong>Note:</strong> {r.note}</div>}
                 {r.snapshot && (
-                  <pre style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", fontFamily: "inherit", fontSize: 14, color: "#1B1511", background: "#F4EDE1", borderRadius: 10, padding: 12, margin: "0 0 10px", maxHeight: 240, overflowY: "auto" }}>
+                  <pre style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", fontFamily: "inherit", fontSize: "0.875rem", color: "#1B1511", background: "#F4EDE1", borderRadius: 10, padding: 12, margin: "0 0 10px", maxHeight: 240, overflowY: "auto" }}>
                     {r.snapshot}
                   </pre>
                 )}
@@ -111,7 +111,7 @@ export default function ReportsTab({ onCount }) {
                 {chat[r.id] && (
                   <div style={{ marginBottom: 10, display: "flex", flexDirection: "column", gap: 6 }}>
                     {chat[r.id].map(m => (
-                      <div key={m.id} style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", fontSize: 14, padding: "6px 10px", borderRadius: 8, background: m.removed ? "#FDEDEC" : "white", border: "1px solid #EBE1CF" }}>
+                      <div key={m.id} style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", fontSize: "0.875rem", padding: "6px 10px", borderRadius: 8, background: m.removed ? "#FDEDEC" : "white", border: "1px solid #EBE1CF" }}>
                         <span style={{ minWidth: 0, wordBreak: "break-word" }}>
                           <strong>{m.senderName}:</strong>{" "}
                           {m.type === "meetup_proposal" ? `[meetup: ${m.metadata?.date || ""} at ${m.metadata?.place || ""}]` : m.body}

@@ -118,7 +118,7 @@ function SignInContent() {
           </div>
 
           <div style={{ marginBottom: 16 }}>
-            <div id="signin-gender-label" style={{ fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Gender <span style={{ fontWeight: 400, color: "var(--color-text-muted)" }}>(optional, tap again to clear)</span></div>
+            <div id="signin-gender-label" style={{ fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Gender <span style={{ fontWeight: 400, color: "var(--color-text-muted)" }}>(optional, tap again to clear)</span></div>
             <div role="group" aria-labelledby="signin-gender-label" style={{ display: "flex", gap: 12 }}>
               {[["male", Mars, "Male"], ["female", Venus, "Female"]].map(([val, Icon, label]) => (
                 <button key={val} type="button" aria-pressed={form.gender === val} onClick={() => setForm(f => ({ ...f, gender: f.gender === val ? "" : val }))}

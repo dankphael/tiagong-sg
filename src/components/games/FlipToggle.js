@@ -10,7 +10,7 @@ export default function FlipToggle({ flipped, onToggle, showBackLabel = "Show th
   return (
     <div style={{ display: "flex", justifyContent: "center", margin: "-8px 0 16px" }}>
       <button type="button" className="btn-hover" onClick={onToggle}
-        style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 48, padding: "0 18px", background: "none", border: "none", color: "var(--color-text-secondary)", fontSize: 16, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>
+        style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 48, padding: "0 18px", background: "none", border: "none", color: "var(--color-text-secondary)", fontSize: "1rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}>
         <RotateCw size={16} aria-hidden /> {flipped ? showFrontLabel : showBackLabel}
       </button>
     </div>

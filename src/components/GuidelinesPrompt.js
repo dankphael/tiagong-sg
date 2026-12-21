@@ -57,7 +57,7 @@ export default function GuidelinesPrompt() {
 
   if (!pending) return null;
 
-  const item = { margin: "0 0 10px", fontSize: 15, lineHeight: 1.55, color: "#1B1511" };
+  const item = { margin: "0 0 10px", fontSize: "0.9375rem", lineHeight: 1.55, color: "#1B1511" };
   return (
     <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 300, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
       onClick={() => close(false)}>
@@ -66,9 +66,9 @@ export default function GuidelinesPrompt() {
         onClick={e => e.stopPropagation()}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
           <ShieldCheck size={24} color="#2F6B5A" aria-hidden="true" />
-          <h2 id={titleId} style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "#1B1511", margin: 0 }}>Before you post or message</h2>
+          <h2 id={titleId} style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "#1B1511", margin: 0 }}>Before you post or message</h2>
         </div>
-        <p style={{ fontSize: 15, color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.5 }}>
+        <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.5 }}>
           tiagongSG is for grandparents, parents and grandchildren. Please help keep it warm and safe.
         </p>
 
@@ -81,22 +81,22 @@ export default function GuidelinesPrompt() {
           <li style={item}><strong>Something feels wrong?</strong> Use <strong>Report</strong> or <strong>Block</strong>. We read every report, and reports about children first.</li>
         </ul>
 
-        <p style={{ fontSize: 15, color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.5 }}>
+        <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.5 }}>
           By tapping <strong>I agree</strong> you accept our{" "}
           <Link href="/terms" target="_blank" style={{ color: "#A3271F", fontWeight: 600 }}>terms of use</Link>{" "}
           (what you add stays yours; you let us show it so learners can learn). Our{" "}
           <Link href="/privacy" target="_blank" style={{ color: "#A3271F", fontWeight: 600 }}>privacy policy</Link> says what we keep.
         </p>
 
-        {error && <div role="alert" style={{ fontSize: 14, color: "#A3271F", marginBottom: 10 }}>{error}</div>}
+        {error && <div role="alert" style={{ fontSize: "0.875rem", color: "#A3271F", marginBottom: 10 }}>{error}</div>}
 
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <button onClick={() => close(false)}
-            style={{ flex: "1 1 120px", minHeight: 48, borderRadius: 10, background: "white", border: "1px solid #E3D7C3", fontSize: 15, color: "#5E4F3E", cursor: "pointer", fontFamily: "inherit" }}>
+            style={{ flex: "1 1 120px", minHeight: 48, borderRadius: 10, background: "white", border: "1px solid #E3D7C3", fontSize: "0.9375rem", color: "#5E4F3E", cursor: "pointer", fontFamily: "inherit" }}>
             Not now
           </button>
           <button onClick={agree} disabled={saving}
-            style={{ flex: "2 1 180px", minHeight: 48, borderRadius: 10, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: 15, fontWeight: 700, cursor: saving ? "default" : "pointer", fontFamily: "inherit", opacity: saving ? 0.6 : 1 }}>
+            style={{ flex: "2 1 180px", minHeight: 48, borderRadius: 10, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: saving ? "default" : "pointer", fontFamily: "inherit", opacity: saving ? 0.6 : 1 }}>
             {saving ? "Saving…" : "I agree"}
           </button>
         </div>
