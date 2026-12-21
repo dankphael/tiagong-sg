@@ -28,10 +28,10 @@ export default function SprintList({ dialect, title, categories }) {
   return (
     <main style={{ maxWidth: 720, margin: "0 auto", padding: "32px 20px 56px" }}>
       <Link href="/sprint" style={{ color: "#A3271F", fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: 44 }}>← All dialects</Link>
-      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", color: "#1B1511", margin: "4px 0 6px" }}>{title}</h1>
-      <p style={{ fontSize: "1rem", color: "#5E4F3E", margin: "0 0 16px", lineHeight: 1.55 }}>
-        <span style={{ fontFamily: "var(--font-chinese)" }}>{dialect.chinese}</span> {dialect.name}. Tap a word to record how you say it.
-        No account needed; every recording is checked before anyone hears it.
+      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 28, color: "#1B1511", margin: "4px 0 6px" }}>{title}</h1>
+      <p style={{ fontSize: 16, color: "#5E4F3E", margin: "0 0 16px", lineHeight: 1.55 }}>
+        <span style={{ fontFamily: "var(--font-chinese)" }}>{dialect.chinese}</span> {dialect.name}. Tap a word to say it your way, or to hear recordings already there.
+        No account needed. Recordings made without an account are checked before anyone hears them.
       </p>
       {failed && <p style={{ fontSize: "1rem", color: "#A3271F" }}>Couldn&apos;t load the list. Please try again later.</p>}
       {data && (
