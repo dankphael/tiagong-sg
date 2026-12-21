@@ -61,7 +61,7 @@ English only, like the rest of the hero.
 
 Under the buttons **[中文]**:
 > **No account:** a checker listens before anyone else hears it.
-> **Signed in:** your recording is public straight away. You choose the name shown: your name, a nickname, or none. You can delete it any time.
+> **Signed in:** your recording is public straight away, with your first name. You can choose another name or no name in your profile. You can delete it any time.
 > You must be 18 or older to record without an account.
 
 **Mic test: only if the clip never leaves the phone [中文]**
@@ -212,7 +212,7 @@ From the CLO, 22 Dec 2026. Sections 2 and 3 only.
 | Pick a word | 选一个词 |
 | Sign in | 登入 |
 | No account: a checker listens before anyone else hears it. | 不登入：别人听到之前，检查的人会先听。 |
-| Signed in: your recording is public straight away. You choose the name shown: your name, a nickname, or none. You can delete it any time. | 登入后：录音一发送，大家就能听到。显示什么名字由您决定：真名、化名，或者不显示名字。您随时可以删除录音。 |
+| Signed in: your recording is public straight away, with your first name. You can choose another name or no name in your profile. You can delete it any time. | 登入后：录音一发送，大家就能听到，也会显示您的名字，不显示姓氏。您可以在个人资料里改用别的名字，或者不显示名字。您随时可以删除录音。 |
 | You must be 18 or older to record without an account. | 不登入录音的人，必须年满 18 岁。 |
 
 **Mic test**
@@ -250,7 +250,16 @@ From the CLO, 22 Dec 2026. Sections 2 and 3 only.
 | Consent, full, "Your name:" (same file) | we show the name on your profile. You can change it to a nickname any time. | we show your first name. In your profile, you can choose your full name, a nickname or no name instead. You can change this any time. |
 | Signed-in recorder (`src/components/record/RecordWord.js`, #115) | Your recording is public with your profile name or nickname, and you can delete it any time. | Your recording is public. It shows your first name, unless you choose another name or no name in your profile. You can delete it any time. |
 
-- `/terms` is English only. The recorder line is English only today. The two consent lines need **[中文]** (waiting for the CLO).
+- `/terms` is English only. The recorder line is English only today. The two consent lines go live with their 中文, below.
 - These lines are about members' own recordings. Family link and guest recordings keep their own wording.
 - `/privacy` on `integration/next` already has the right wording.
 - Set the "Last updated" date on `/terms` to the day this goes live. If members have already agreed to the old text by then, the CTO decides whether to ask them again (`TERMS_VERSION`).
+
+**中文 for the two consent lines (CLO, 22 Dec 2026)**
+
+| Line | 中文 |
+|---|---|
+| Consent, short | 您的录音会用来教大家说方言。录音会显示您的名字，不显示姓氏。您可以在个人资料里改用别的名字，或者不显示名字。您随时可以删除录音。 |
+| Consent, full, after 您的名字： | 我们会显示您的名字，不显示姓氏。您可以在个人资料里改成全名、化名，或者不显示名字，随时都可以改。 |
+
+The signed-in line in sections 2 and 7 follows the same rule, so it also goes live with #142.
