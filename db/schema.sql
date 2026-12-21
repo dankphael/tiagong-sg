@@ -231,15 +231,6 @@ CREATE TABLE push_subscriptions (
 );
 CREATE INDEX idx_push_subscriptions_user ON push_subscriptions(user_id);
 
--- Private referral count: daily totals per link label (?from=ig etc.), no
--- personal data. See supabase/migrations/20261219120000_referral_counts.sql.
-CREATE TABLE referral_daily (
-  day DATE NOT NULL,
-  label VARCHAR(20) NOT NULL,
-  visits INT NOT NULL DEFAULT 0,
-  signups INT NOT NULL DEFAULT 0,
-  PRIMARY KEY (day, label)
-);
 -- A member reports a comment, a published contribution (variant), a chat
 -- or another member. snapshot keeps the reported text as it was, so the
 -- admin still sees it if the author edits or deletes it.
@@ -319,3 +310,14 @@ ALTER TABLE contributions ADD CONSTRAINT contributions_family_link_fk
 CREATE INDEX idx_contributions_family_link ON contributions(family_link_id) WHERE family_link_id IS NOT NULL;
 ALTER TABLE contributions ADD CONSTRAINT contributions_owner_or_guest
   CHECK (user_id IS NOT NULL OR COALESCE(payload->>'source', '') = 'guest');
+
+-- Private referral count: daily totals per link label (?from=ig etc.), no
+-- personal data. See supabase/migrations/20261219120000_referral_counts.sql.
+CREATE TABLE referral_daily (
+  day DATE NOT NULL,
+  label VARCHAR(20) NOT NULL,
+  visits INT NOT NULL DEFAULT 0,
+  signups INT NOT NULL DEFAULT 0,
+  recordings INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, label)
+);

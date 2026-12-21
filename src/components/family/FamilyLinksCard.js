@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Mic, Play, Copy, Send, X } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
+import { withVia } from "@/lib/referralClient";
 
 // Profile → "录音 Record with your family" (ops/tech/family-link.md).
 // A member makes a link for an older relative, sends it on WhatsApp, and
@@ -84,7 +85,7 @@ export default function FamilyLinksCard() {
       if (!res.ok) { showToast(d.error || "Couldn't make the link", "error"); return; }
       saveToken(d.id, d.token);
       setReady({
-        url: `${window.location.origin}${d.path}`, dialectName: dName(d.dialect),
+        url: withVia(`${window.location.origin}${d.path}`), dialectName: dName(d.dialect),
         credit: d.credit_place ? `Recorded at ${d.credit_place}` : d.credit_maker ? `${[currentUser.firstName, currentUser.lastName].filter(Boolean).join(" ")}'s family` : NEUTRAL,
       });
       setMaking(false); setDialect(null); setLabel(""); setCredit("family"); setPlace("");
@@ -220,7 +221,7 @@ export default function FamilyLinksCard() {
         <div style={{ marginTop: 18, display: "flex", flexDirection: "column", gap: 14 }}>
           {links.map(l => {
             const token = tokens[l.id];
-            const url = token && typeof window !== "undefined" ? `${window.location.origin}/r/${token}` : null;
+            const url = token && typeof window !== "undefined" ? withVia(`${window.location.origin}/r/${token}`) : null;
             const ends = new Date(l.expires_at).toLocaleDateString("en-SG", { day: "numeric", month: "short" });
             return (
               <div key={l.id} style={{ borderTop: "1px solid #EBE1CF", paddingTop: 12 }}>
