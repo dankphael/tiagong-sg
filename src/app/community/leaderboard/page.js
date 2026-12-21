@@ -71,8 +71,11 @@ export default function LeaderboardPage() {
       {/* Until the first 10 places fill, Founding Contributors leads the
           page; when full it stays as a thank-you above the real board. */}
       <div style={{ marginBottom: 20 }}><FoundingContributors data={founders} /></div>
-      <p style={{ textAlign: 'center', fontSize: "0.875rem", color: 'var(--color-text-muted)', margin: '0 0 20px' }}>
-        <strong>Learners</strong> earn points from lessons and games. <strong>Builders</strong> earn points for every word, recording and example they add, and more once the community confirms it. Both boards reset at midnight every Monday, Singapore time. <Link href="/contribute">How to earn Builder points</Link>
+      <p style={{ textAlign: 'center', fontSize: "1rem", lineHeight: 1.6, color: 'var(--color-text-secondary)', margin: '0 0 4px' }}>
+        <strong>Learners</strong> earn points from lessons and games. <strong>Builders</strong> earn points for every word, recording and example they add, and more once the community confirms it. Both boards reset at midnight every Monday, Singapore time.
+      </p>
+      <p style={{ textAlign: 'center', margin: '0 0 16px' }}>
+        <Link href="/contribute" className="builder-points-link">How to earn Builder points</Link>
       </p>
       <div className="card leaderboard-card" style={{ padding: 24 }}>
         <div className="pill-toggle" style={{ marginBottom: 16 }}>
