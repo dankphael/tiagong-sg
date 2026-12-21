@@ -14,6 +14,7 @@ export function publicCredit(row, fallback = "A community member") {
   if (row.family_link_id || row.clip_source === "family_link" || row.clip_source === "guest") {
     return { name: row.contributor_name || "A tiagongSG family", userId: null };
   }
-  if (!row.member_id) return { name: row.contributor_name || fallback, userId: null };
+  // The member's account is gone: don't show the name saved back then.
+  if (!row.member_id) return { name: fallback, userId: null };
   return { name: publicName(row, fallback), userId: linksToProfile(row) ? row.member_id : null };
 }

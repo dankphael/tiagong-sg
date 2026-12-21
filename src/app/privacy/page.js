@@ -25,7 +25,7 @@ const td = { fontSize: "1rem", lineHeight: 1.5, padding: "10px 12px", borderTop:
 
 const KEPT = [
   ["Your name and email", "From your Google account when you sign in.", "To make your account and sign you in."],
-  ["What you tell us in your profile", "Username, gender, age, occupation, the dialects you know and want to learn, how and when you'd like to meet other learners, your town area, interests, a short bio, your family story, your clan association.", "To show your profile and suggest people to learn with."],
+  ["What you tell us in your profile", "Username, gender (optional), age, occupation, the dialects you know and want to learn, how and when you'd like to meet other learners, your town area, interests, a short bio, your family story, your clan association.", "To show your profile and suggest people to learn with."],
   ["Your learning", "Progress, points, streak, saved words, votes.", "To run lessons, games and the leaderboard."],
   ["What you add", "Words, corrections, examples, comments and voice recordings.", "To share them with other learners. They are public."],
   ["Messages", "Chats and meetup suggestions with members you've connected with.", "To deliver them to the other person."],
@@ -82,8 +82,8 @@ export default function PrivacyPage() {
 
       <h2 style={h2}>Who can see what</h2>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
-        <li style={li}><strong>Everyone:</strong> words, comments and recordings you add, with your name; your member page, with your name, gender, dialect, bio, family story, points and streak; your place on the leaderboard (you can hide yourself from the leaderboard in your profile).</li>
-        <li style={li}><strong>Signed-in members:</strong> your profile in the people list, including your town area, occupation, interests, availability, clan association and an age group (such as &ldquo;25–34&rdquo;), never your exact age.</li>
+        <li style={li}><strong>Everyone:</strong> words, comments and recordings you add, with your first name (or your full name, a nickname or no name, if you choose that in your profile); your member page, with your name, dialect, points and streak; your place on the leaderboard (you can hide yourself from the leaderboard in your profile).</li>
+        <li style={li}><strong>Signed-in members:</strong> your gender, bio and family story on your member page; your profile in the people list, with your full name, including your town area, occupation, interests, availability, clan association and an age group (such as &ldquo;25–34&rdquo;), never your exact age.</li>
         <li style={li}><strong>Only the people in the chat:</strong> your messages. We look at a message only if someone reports it or the law requires it.</li>
         <li style={li}><strong>Never shown to other members:</strong> your email address and exact age. The people who run the site can see your email address.</li>
       </ul>

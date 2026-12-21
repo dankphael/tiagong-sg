@@ -17,8 +17,7 @@ function rowToEntry(row, signedIn) {
   return {
     userId: row.id,
     name: displayName(row),
-    // false when the member shows a nickname or no name: don't link the
-    // row to a member page that would show their real name.
+    // false when the member shows a nickname or no name.
     linkable: linksToProfile(row),
     ...(signedIn ? { gender: row.gender } : {}),
     role: row.role,

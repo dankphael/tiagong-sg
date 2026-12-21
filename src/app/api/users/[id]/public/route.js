@@ -1,5 +1,5 @@
 import { query } from '@/lib/db';
-import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
+import { creditColumns, creditMode, publicName } from '@/lib/publicName';
 import { hasActiveSession, sessionCacheHeaders } from '@/lib/auth';
 
 // GET — public member profile. Deliberately excludes contact/private fields
@@ -46,10 +46,10 @@ export async function GET(req, { params }) {
 
     return Response.json({
       id: u.id,
-      // The public page follows the member's credit-name choice: a
-      // nickname, or "A community member" if they chose no name.
-      firstName: linksToProfile(u) ? u.first_name : publicName(u),
-      lastName: linksToProfile(u) ? u.last_name : '',
+      // The public page follows the member's credit-name choice: first
+      // name unless they chose their full name, a nickname or no name.
+      firstName: creditMode(u) === 'full' ? u.first_name : publicName(u),
+      lastName: creditMode(u) === 'full' ? u.last_name : '',
       role: u.role || 'mentee',
       languageInterest: u.dialect_group,
       verified: !!u.verified,

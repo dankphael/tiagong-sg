@@ -17,7 +17,7 @@ export async function GET(req) {
   }
 }
 
-// PATCH { mode: 'full' | 'alias' | 'none', alias? } — change how your name
+// PATCH { mode: 'first' | 'full' | 'alias' | 'none', alias? } — change how your name
 // shows in public credits. Takes effect everywhere at once, including on
 // past contributions; the credit itself stays.
 export async function PATCH(req) {
@@ -25,7 +25,7 @@ export async function PATCH(req) {
   if (error) return Response.json({ error }, { status });
   try {
     const { mode, alias } = await req.json();
-    if (!CREDIT_MODES.includes(mode)) return Response.json({ error: 'Choose full name, nickname or no name' }, { status: 400 });
+    if (!CREDIT_MODES.includes(mode)) return Response.json({ error: 'Choose first name, full name, nickname or no name' }, { status: 400 });
     const cleaned = mode === 'alias' ? cleanAlias(alias) : null;
     if (mode === 'alias' && !cleaned) return Response.json({ error: 'Nicknames need at least 2 characters' }, { status: 400 });
 
