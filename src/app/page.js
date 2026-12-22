@@ -270,7 +270,7 @@ function GuestHome({ progress }) {
             So far, <strong className="home-hero-count">{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)}</strong> dictionary words have a real voice.
           </p>
           <div className="home-hero-ctas">
-            <Link href="/contribute?mode=record" className="btn-primary home-hero-record"><Mic size={18} aria-hidden /> Record a word</Link>
+            <Link href="/contribute?mode=record" className="btn-primary home-hero-record"><Mic size={18} aria-hidden /> <span className="home-hero-record-words"><span lang="zh-Hans" className="home-hero-record-zh">录一个词</span> <span>Record a word</span></span></Link>
             <Link href="/learn" className="btn-on-dark">Learn a dialect</Link>
           </div>
           <div className="home-hero-progress">

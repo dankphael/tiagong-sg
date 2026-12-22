@@ -708,6 +708,10 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .home-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
 .home-hero-count { color: #fff; font-weight: 700; white-space: nowrap; }
 .home-hero-record { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; font-size: 1rem; text-decoration: none; }
+/* Chinese and English side by side; one above the other if they can't fit. */
+.home-hero-record-words { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 8px; }
+.home-hero-record-words > span { white-space: nowrap; }
+.home-hero-record-zh { font-family: var(--font-chinese); }
 .home-hero-ctas > .btn-on-dark { min-height: 48px; font-size: 1rem; }
 .home-hero-progress { max-width: 420px; margin-top: 22px; font-size: 1rem; line-height: 1.5; color: var(--color-on-dark); }
 .home-hero-bar { height: 8px; margin-bottom: 8px; border-radius: 4px; overflow: hidden; background: rgba(241,228,204,0.22); }
@@ -835,7 +839,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
      picture is a shorter band (it was 1080:894, ~310px) and the buttons go
      full width with 48px tap targets. <picture> is inline by default, so
      it needs display: block for the height to apply. */
-  .home-hero-img { position: relative; inset: auto; z-index: 0; display: block; height: clamp(140px, 24vh, 240px);
+  .home-hero-img { position: relative; inset: auto; z-index: 0; display: block; height: clamp(120px, 21vh, 210px);
     -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
   .home-hero-img img { object-position: center 62%; }
   .home-hero-inner { padding: 4px 20px 32px; margin-top: -20px; position: relative; }
@@ -843,7 +847,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   .home-hero-title { font-size: 2.25rem; line-height: 1.04; }
   .home-hero-lede { margin-top: 12px; font-size: 1rem; line-height: 1.55; }
   .home-hero-ctas { margin-top: 18px; gap: 10px; }
-  .home-hero-ctas > .btn-primary, .home-hero-ctas > .btn-on-dark { display: flex; flex: 1 1 100%; justify-content: center; min-height: 48px; font-size: 1rem; }
+  .home-hero-ctas > .btn-primary, .home-hero-ctas > .btn-on-dark { display: flex; flex: 1 1 100%; justify-content: center; padding-left: 12px; padding-right: 12px; min-height: 48px; font-size: 1rem; }
   .home-section { padding-top: 56px; }
   .dialect-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .dialect-photo-name { font-size: 1.125rem; }
@@ -1316,14 +1320,15 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
     width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: var(--color-gold-light);
   }
   .tabbar-icon { position: relative; display: inline-flex; }
-  .tabbar-label { white-space: nowrap; }
+  .tabbar-label { white-space: nowrap; line-height: 1.2; }
+  .tabbar-zh { font-family: var(--font-chinese); font-size: min(1rem, 4.3vw); line-height: 1.2; }
   .tabbar-badge {
     position: absolute; top: -6px; right: -12px; min-width: 18px; height: 18px; padding: 0 5px;
     border-radius: 9px; background: var(--color-primary); color: white;
     font-size: 0.6875rem; font-weight: 700; line-height: 18px; text-align: center; /* small ok */
   }
   /* Room for the bar so it never covers the end of a page. */
-  body.app-shell { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  body.app-shell { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 340px) { .tabbar-item { font-size: 0.875rem; } }
 
@@ -1412,7 +1417,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .app-card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .app-card-actions > button { flex: 1 1 140px; min-height: 48px; font-size: 1rem; justify-content: center; }
 @media (max-width: 768px) {
-  .app-card { left: 12px; right: 12px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .app-card { left: 12px; right: 12px; width: auto; bottom: calc(92px + env(safe-area-inset-bottom)); }
 }
 
 /* Profile → Notifications (components/NotificationSettings.js). */
