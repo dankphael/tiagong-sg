@@ -261,7 +261,7 @@ export default function FamilyRecordPage() {
       {recorded > 0 ? (
         <p style={t20}>
           <span style={{ ...zh, display: "block" }}>
-            您录了 {recorded} 个词。{hidden === 0 ? "大家现在就可以听到。" : heard === 0 ? "这些录音不会公开。" : `其中 ${heard} 个大家现在就可以听到，另外 ${hidden} 个不会公开。`}
+            您录了 {recorded} 个词。{hidden === 0 ? "大家现在就可以听到。" : heard === 0 ? `${recorded === 1 ? "这个" : "这些"}录音不会公开。` : `其中 ${heard} 个大家现在就可以听到，另外 ${hidden} 个不会公开。`}
           </span>
           You recorded {recorded} {recorded === 1 ? "word" : "words"}.{" "}
           {hidden === 0 ? `Everyone can hear ${recorded === 1 ? "it" : "them"} now.`

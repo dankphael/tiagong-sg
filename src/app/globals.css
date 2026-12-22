@@ -1484,3 +1484,14 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 
 /* "How Builder points work": a 44px tap target. */
 .rewards-details summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+
+/* Record page: each recording is one card. Play and who it's by on top;
+   votes, Report and Remove in one row below. */
+.variant-card {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px;
+  background: #FFFDF8; border: 1px solid #EBE1CF; border-radius: 14px;
+  padding: 12px 12px 4px; margin-bottom: 10px;
+}
+.variant-card .vc-main, .big-chips .variant-card > div.vc-main { order: -1; flex: 1 1 100% !important; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.variant-card .vc-main > span { margin-left: 0 !important; }
+.variant-card .vc-votes { margin-left: -8px; }
