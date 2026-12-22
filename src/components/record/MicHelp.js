@@ -9,15 +9,19 @@ import { bigButton } from "@/components/check/BigRecorder";
 // clipboard or onto this screen: never log it or send it anywhere.
 // kind: "blocked" (permission refused) | "unsupported" (can't record here).
 const zh = { display: "block", fontFamily: "var(--font-chinese)" };
-const REOPEN = ["关掉这个网页，再打开链接。", "Close this page and open the link again."];
+// iPhone: "Ask", not "Allow", because this setting covers every website.
 const STEPS = {
   ios: ["iPhone", [
-    ["打开“设置”，按“App”，再按“Safari 浏览器”，再按“麦克风”，选“允许”。", "Open Settings, then Apps, then Safari, then Microphone. Choose Allow."],
-    REOPEN,
+    ["打开“设置”。", "Open Settings."],
+    ["按“App”，再按“Safari 浏览器”。如果没有“App”，请直接找“Safari 浏览器”。", "Tap Apps, then Safari. If you don't see Apps, look for Safari in Settings."],
+    ["按“麦克风”，选“询问”。", "Tap Microphone and choose Ask."],
+    ["关掉这个网页，再打开一次链接。手机问您的时候，请按“允许”。", "Close this page and open the link again. When your phone asks, tap Allow."],
   ]],
   android: ["Android (Chrome)", [
-    ["按右上角的 ⋮，按“设置”，再按“网站设置”，再按“麦克风”。在“已屏蔽”下面按 tiagongsg.com，选“允许”。", "Tap ⋮, then Settings, then Site settings, then Microphone. Under Blocked, tap tiagongsg.com and choose Allow."],
-    REOPEN,
+    ["按右上角的 ⋮，再按“设置”。", "Tap ⋮ at the top right, then Settings."],
+    ["按“网站设置”，再按“麦克风”。", "Tap Site settings, then Microphone."],
+    ["在“已屏蔽”下面按 tiagongsg.com，选“允许”。", "Under Blocked, tap tiagongsg.com and choose Allow."],
+    ["关掉这个网页，再打开一次链接。", "Close this page and open the link again."],
   ]],
 };
 
@@ -29,7 +33,7 @@ function phones() {
   return ["ios", "android"];
 }
 
-export default function MicHelp({ kind, scale = 1 }) {
+export default function MicHelp({ kind, scale = 1, place = null, placeZh = "" }) {
   const [copied, setCopied] = useState(null); // true | false (couldn't copy)
   const text = { fontSize: 18 * scale, lineHeight: 1.5, color: "#1B1511", margin: 0 };
   async function copy() {
@@ -53,6 +57,10 @@ export default function MicHelp({ kind, scale = 1 }) {
               </ol>
             </div>
           ))}
+          <p style={text}>
+            <span style={zh}>还是不行？{place ? `请在${placeZh}帮您的人看一看。` : "请家人帮您看一看。"}</span>
+            Still not working? {place ? `Ask the helper at ${place}.` : "Ask someone in your family to help."}
+          </p>
         </>
       ) : (
         <p style={{ ...text, fontWeight: 700 }}><span style={zh}>这里不能录音。请复制链接，用 Safari 或 Chrome 打开。</span>This phone can&apos;t record here. Copy the link and open it in Safari or Chrome.</p>

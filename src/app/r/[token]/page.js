@@ -82,7 +82,7 @@ export default function FamilyRecordPage() {
     return (
       <Shell scale={scale} setScale={setScale}>
         <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>这个链接已经结束了。</h1>
-        <p style={t20}><span style={{ ...zh, display: "block" }}>请向给您链接的人要一个新的。</span>
+        <p style={t20}><span style={{ ...zh, display: "block" }}>请找给您链接的人，要一个新的链接。</span>
           This link has ended. Please ask the person who sent it for a new one.</p>
       </Shell>
     );
@@ -107,8 +107,11 @@ export default function FamilyRecordPage() {
   const dialectLabel = `${data.dialect.chinese} ${data.dialect.name}`;
 
   // Links made at a centre or event name "the helper at {place}" instead.
+  // In Chinese, only a name that starts or ends in Latin letters gets a space.
+  const latin = c => /[\x21-\x7E]/.test(c || "");
+  const placeZh = data.place && `${latin(data.place[0]) ? " " : ""}${data.place}${latin(data.place.at(-1)) ? " " : ""}`;
   const maker = data.place
-    ? { zh: `${data.place} 的工作人员`, en: `the helper at ${data.place}` }
+    ? { zh: `在${placeZh}帮您的人`, en: `the helper at ${data.place}` }
     : { zh: "您的家人", en: "your family member" };
   const Maker = maker.en[0].toUpperCase() + maker.en.slice(1);
 
@@ -256,7 +259,7 @@ export default function FamilyRecordPage() {
         ) : (
           <BigRecorder key={w.id} onSend={clip => send(clip)} sending={sending} checkSound
             onChange={(state, clip) => { setRec({ state, clip }); if (state !== "review") setLeaving(null); }}
-            micHelp={kind => <MicHelp kind={kind} scale={scale} />} />
+            micHelp={kind => <MicHelp kind={kind} scale={scale} place={data.place} placeZh={placeZh} />} />
         )}
         {note && note !== "got" && <p role="alert" style={{ ...t20, color: "#A3271F", textAlign: "center", marginTop: 12 }}>{note}</p>}
         {leaving && unsent && (
