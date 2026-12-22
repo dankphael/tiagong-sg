@@ -45,7 +45,7 @@ function SinSehCount() {
   }, []);
   if (!data || data.count < 3) return null;
   const names = new Intl.ListFormat("en-SG").format(data.dialects);
-  return <p><strong>{data.count} Sin Sehs are here{names ? `, in ${names}` : ""}.</strong></p>;
+  return <p><strong>{data.count} Sin Sehs are here{names ? `, for ${names}` : ""}.</strong></p>;
 }
 
 // Community → People: one directory of every member. Sin Sehs (mentors) are
