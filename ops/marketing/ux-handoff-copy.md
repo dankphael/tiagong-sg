@@ -371,6 +371,8 @@ If those change, section 5's "choose 'Mentor' in your profile" becomes **choose 
 
 ## 11. Recording without an account: agree once per visit
 
+> **On hold (owner, 23 Dec): the site launches without guest recording.** Don't show any of this. Section 15 replaces it, and the "No account" lines in sections 2, 3, 7, 9, 13 and 14 too. Family links still need no account.
+
 For Engineer 2. **[中文]** throughout. "This visit" must mean the same thing in the code as here: until they close or refresh the page, tap "Start again", or go 30 minutes without recording.
 
 **First screen.** Keep the first two points. Replace the third with:
@@ -576,3 +578,47 @@ Not on the Engineer's list:
 - Family: 您的家人还是可以删除那些录音。
 - Centre: 在{place}帮您的人还是可以删除那些录音。
 - [ 是，重新开始 ] [ 不是，还是我 ]
+
+---
+
+## 15. "Sign in to record" (launch without guest recording)
+
+Owner's decision, 23 Dec 2026: recording needs an account, except through a family link. All lines are **[中文]**.
+
+### /record, signed out (replaces the 18+ questions and the nickname box)
+
+The word stays at the top, large, as now.
+
+> # Sign in to record this word
+> It's free. Your recordings stay together in your account, so you can delete them or change the name on them any time.
+> **[ Sign in to record ]** → sign-in, then back to this word
+>
+> **Is an older relative recording?**
+> They don't need to sign in. Make a family link and send it to them. They tap it and record.
+> [ Make a family link ] → `/signin?next=/profile#family-link`
+> *You'll sign in first. They won't need to.*
+
+### /contribute, signed out
+
+| Where | Now | New |
+|---|---|---|
+| Under "Your voice keeps a dialect alive." | Record one word on your phone. You don't need an account. | **Record one word on your phone. Sign in first, so you can delete your recordings or change your name any time. It's free.** |
+| Second button | Sign in | **Sign in to record** (make this the main button; "Pick a word" becomes the second) |
+| Under the five dialects | The three "No account" / "Signed in" / "18 or older" lines | **You'll sign in before you record. If you're 18 or over, your recording is public straight away, with your first name. You can choose another name, or no name, in your profile.** |
+| After the microphone test | Ready to record a real word? | No change |
+| Family link card | They don't need an account. | No change. It's still true. |
+
+### /sprint/{dialect}
+
+"No account needed. Recordings made without an account are checked before anyone else hears them." → **You'll sign in before you record. It's free.**
+
+### Privacy page
+
+- Paragraph "If you record a word without an account": take it out.
+- "If you record through a link someone sent you, we keep the same things, except the internet address." → **If you record through a link someone sent you, you don't need an account. We keep the recording, the name you add (if you add one; it shows with your recording if that's public), and your answers about being 18 or over and who can hear it.** The rest of the paragraph stays.
+- "To delete a recording you made without an account: …" → **To delete a recording you made through a link: you can do it yourself before you close or refresh the page. After that, ask the person who sent it, or email us.**
+- "Recordings made without an account have no end date." → **Recordings made through a link have no end date.**
+- First point → **You delete it, or ask us to. You can delete it before you close or refresh the page. After that, ask the person who sent the link, or email us.**
+- Third point → **The person who made the link deletes the recording or their account.**
+
+Terms, the consent text, the home page and /about don't promise recording without an account. No change.

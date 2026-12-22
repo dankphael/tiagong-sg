@@ -1,5 +1,7 @@
 # Printable sheets (drafts, do not print)
 
+> **QR sheet on hold (23 Dec):** it says people can record without signing in, and the site now launches without that. It needs new steps, and new Chinese from the CLO, before any use. The Ah Ma guide is still right: family links need no account.
+
 | File | What |
 |---|---|
 | `guide-help-ah-ma-record-DRAFT.pdf` | A4, two sides. Front: the 5 steps for the older speaker, Chinese first. Back: making the link and tips, for the grandchild. |

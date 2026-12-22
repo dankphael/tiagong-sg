@@ -1,5 +1,7 @@
 # Elder-first copy (drafts)
 
+> ⚠️ **No guest recording at launch (owner, 23 Dec):** people sign in to record, or use a family link, which needs no account. Every line below about recording without an account is out of date: don't use it. See `ux-handoff-copy.md` section 15.
+
 > ⚠️ **Family links (owner decision, 21 Dec):** a Yes recording is public straight away; No stays private. The consent text below says this. **Guests (no account):** the owner decided their recordings are checked before they go public. For guests only, say "We check it before anyone else hears it" / 别人听到之前，检查的人会先听. Don't use the family-link consent text for guests. For signed-in recording, the app's wording (#98) wins.
 
 For the new focus in `ops/status/elder-first-plan.md` (PR #42): get older native speakers recording and checking words. These are drafts only. The owner approves anything public, and nothing here is posted.
@@ -149,7 +151,7 @@ Shown in place of the empty leaderboards until the first 10 places fill.
 
 **Counting:** `?from=` is counted on every page, /record included, once #36 merges (CTO, 21 Dec). Only these labels count: ig, fb, tiktok, yt, wa, reddit, poster; the QR sheet uses `poster`. #36 counts visits and sign-ups; draft PR #131 adds recordings per label (signed-in, guest and family link), as daily totals. The `share` label needs #80.
 
-Visitors with no account see "请您说一遍 Say this word for us". They can record as a guest, credited "A tiagongSG speaker", and get a delete code. For words the CLO isn't sure of, the page adds "We're not sure of this one yet…", which suits these posts.
+Visitors with no account see the word and are asked to sign in to record it, or to make a family link for an older relative. For words the CLO isn't sure of, the page adds "We're not sure of this one yet…", which suits these posts.
 - **When to post:** once the owner restarts posting. A card in the brand template (big characters, English, "How does your family say it?"), plus the caption.
 - **Platform tag:** in each link, `{platform}` is ig, fb, tiktok or wa.
 
@@ -166,7 +168,7 @@ Visitors with no account see "请您说一遍 Say this word for us". They can re
 - **Cards 2 and 3:** show 爸爸 → 阿爸 and 媽媽 → 阿母. The record page shows the Teochew form (阿爸, 阿母), so the card and the page match.
 - **Spares if any post falls through:** 魚 Fish (CLO's pick, he5/hu5 by town), then 去 Go and 明日 Tomorrow from the sprint list (#101). Same format, characters and English only. Hashtags, if any: #Teochew #潮州话 #SGdialects.
 
-**After each post:** add a line in the comments the next day, e.g. "3 of you recorded it. Thank you!" Use real numbers only. Add "We check it before anyone else hears it" only when talking about recordings made without an account.
+**After each post:** add a line in the comments the next day, e.g. "3 of you recorded it. Thank you!" Use real numbers only.
 
 ---
 
