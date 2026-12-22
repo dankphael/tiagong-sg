@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { guestRecordingOn } from "@/lib/guestRecording";
 import { buildMetadata } from "@/lib/pageMetadata";
 
@@ -9,8 +10,6 @@ import { buildMetadata } from "@/lib/pageMetadata";
 // section adapted from ops/community/privacy-children.md to the approved
 // "under 13: no account" design.
 
-// TODO(owner): the new project email, before this page goes live.
-const CONTACT_EMAIL = "[project email]";
 const LAST_UPDATED = "22 December 2026";
 
 export const metadata = buildMetadata({

@@ -1,11 +1,10 @@
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { buildMetadata } from "@/lib/pageMetadata";
 
 // The web page Google Play asks for: how to delete a tiagongSG account
 // without needing the app. Keep in step with /privacy.
 
-// TODO(owner): the new project email, before this page goes live.
-const CONTACT_EMAIL = "[project email]";
 
 export const metadata = buildMetadata({
   title: "Delete your account",
