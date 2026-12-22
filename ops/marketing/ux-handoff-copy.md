@@ -650,22 +650,21 @@ The end of the welcome lesson is in English only today. If it gets Chinese: 问�
 
 For the Engineer. Google often blocks sign-in inside these apps. All lines are **[中文]**.
 
-**Where:** only where someone needs to sign in, in place of the Google button (the sign-in page) and the "Sign in to record" button (`/record`, signed out). Not on other pages, which work without signing in, and never on family links (`/r`).
+The Engineer's draft and mine, merged. It names the right browser for the phone: Safari on iPhone, Chrome on Android.
 
-> ## Open this page in Safari or Chrome to sign in
-> Signing in with Google may not work inside {Facebook / Instagram}.
->
-> 1. Tap **Copy link** below.
-> 2. Open Safari or Chrome on your phone.
-> 3. Press and hold the bar where you type a web address, tap **Paste**, then open the page.
->
-> **[ Copy link ]** → after tapping: **✓ Copied. Now open Safari or Chrome.**
->
-> *Or tap ⋯ or ⋮ at the edge of the screen, then choose to open in your browser.*
+**Where:** on the sign-in page only, above the usual sign-in steps, which stay. Not on other pages, and never on family links (`/r`).
 
-- **If we can't tell which app:** "inside this app".
+> ## Open this page in Safari to sign in
+> Google often won't let you sign in from inside another app, like Facebook or Instagram.
+>
+> 1. Tap the menu (⋯ or ⋮), usually in a top corner of the screen.
+> 2. Tap "Open in browser". It may say "Open in Safari" or "Open in external browser". *(Android: "Open in Chrome")*
+>
+> **Can't find it?** Copy the link and open Safari. Press and hold the bar where you type a web address, tap Paste, then open the page.
+> **[ Copy link ]** → **✓ Copied. Now open Safari.**
+
 - **If copying fails:** *Couldn't copy. Press and hold the link below to copy it.* Then show the link as text.
-- **What to copy:** the page they were on, such as the word they wanted to record, with its `?from=` label. From the sign-in page, copy the sign-in address with its `next`, so they still end up in the right place.
+- **What to copy:** the sign-in address with its `next`, so they come back to the word they wanted, with its `?from=` label.
 
 ---
 
@@ -692,7 +691,7 @@ For the CTO, with #199 (owner's yes, 23 Dec 2026). For members whose account doe
 
 ## 18. 中文 for sections 16 and 17 (CLO, 23 Dec 2026)
 
-**Section 16**
+**Section 16** (the English was merged with the Engineer's draft after this; the CLO is updating the 中文)
 - Heading: 请用 Safari 或 Chrome 打开这个网页，再登入
 - 在 {Facebook / Instagram} 里面，可能不能用 Google 登入。
 - Can't tell which app: 在这个 App 里面，可能不能用 Google 登入。
