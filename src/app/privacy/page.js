@@ -131,7 +131,7 @@ export default function PrivacyPage() {
           marks it 'removed' and keeps the audio. Change this if that changes. */}
       <p style={p}>
         If we take down a recording that&apos;s already public, we still keep a copy. Only our checkers and, for a link, the
-        person who made it can hear it. The coded internet address stays with a guest&apos;s recording for as long as we keep
+        person who made it can hear it. You can still ask us to delete it. The coded internet address stays with a guest&apos;s recording for as long as we keep
         the recording.
       </p>
 
