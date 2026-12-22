@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
@@ -38,9 +38,23 @@ export default function RecordWord({ word, dialect }) {
   const [deleted, setDeleted] = useState(false);
   const [scale, setScale] = useTextScale();
   const [copied, setCopied] = useState(null); // true | false (couldn't copy)
+  const [nextHref, setNextHref] = useState(undefined); // undefined: still looking; null: none left
   const t20 = { fontSize: 20 * scale, color: INK, lineHeight: 1.5, margin: "0 0 12px" };
 
   const current = screen || (currentUser ? "word" : "hello");
+
+  // The next word for the thank-you screen. A guest who has used today's
+  // recordings isn't sent on to a word they can't record.
+  const lookForNext = screen === "thanks" && !(saved?.left <= 0);
+  useEffect(() => {
+    if (!lookForNext) return;
+    let live = true;
+    fetch(`/api/record/next?dialect=${encodeURIComponent(dialect.id)}&after=${encodeURIComponent(word.id)}`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { if (live) setNextHref(d?.href || null); })
+      .catch(() => { if (live) setNextHref(null); });
+    return () => { live = false; };
+  }, [lookForNext, dialect.id, word.id]);
 
   async function sendMember(clip) {
     setSending(true); setError(null);
@@ -77,7 +91,7 @@ export default function RecordWord({ word, dialect }) {
       if (!res.ok) throw new Error();
       countRecording();
       writeGuest({ ...readGuest(), [d.id]: d.deleteToken });
-      setSaved({ id: d.id, deleteToken: d.deleteToken });
+      setSaved({ id: d.id, deleteToken: d.deleteToken, left: d.left });
       setScreen("thanks");
     } catch {
       setError("没有保存。Not saved. Please try again.");
@@ -239,8 +253,15 @@ export default function RecordWord({ word, dialect }) {
           </>
         )}
         {error && <p role="alert" style={{ ...t20, color: "#A3271F" }}>{error}</p>}
-        <Link href="/dictionary" style={{ ...bigButton, marginTop: 14, background: INK, color: CREAM, textDecoration: "none" }}>
-          <span><span style={zh}>看更多词</span> See more words</span>
+        {lookForNext && nextHref !== null && (
+          // Holds its place while the next word is looked up, so nothing jumps.
+          <Link href={nextHref || "#"} prefetch={false} aria-hidden={!nextHref} tabIndex={nextHref ? undefined : -1}
+            style={{ ...bigButton, marginTop: 14, background: INK, color: CREAM, textDecoration: "none", visibility: nextHref ? "visible" : "hidden" }}>
+            <span style={{ textAlign: "center", lineHeight: 1.3 }}><span lang="zh-Hans" style={{ ...zh, display: "block" }}>再录一个词</span>Record another word</span>
+          </Link>
+        )}
+        <Link href="/dictionary" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 48, marginTop: 6, fontSize: "1.125rem", color: "#2F6B5A", fontWeight: 600 }}>
+          <span><span lang="zh-Hans" style={zh}>看更多词</span> See more words</span>
         </Link>
       </>
     );

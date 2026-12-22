@@ -52,8 +52,6 @@ export default function SignedOutStudio({ next }) {
         </div>
       </section>
 
-      <MicTestCard after={pickWord} />
-
       <section id="pick-word" className="card" style={{ ...card, scrollMarginTop: 80 }} aria-labelledby="pick-title">
         <h2 id="pick-title" style={heading}><Zh>选一个词</Zh>Pick a word</h2>
         <p style={body}><Zh>您说哪种方言？</Zh>Which dialect do you speak?</p>
@@ -72,6 +70,8 @@ export default function SignedOutStudio({ next }) {
         </p>
         <p style={{ ...body, margin: 0 }}><Zh>不登入录音的人，必须年满 18 岁。</Zh>You must be 18 or older to record without an account.</p>
       </section>
+
+      <MicTestCard after={pickWord} />
 
       <section className="card" style={{ ...card, padding: 0, overflow: "hidden" }} aria-labelledby="family-title">
         <div style={{ position: "relative", aspectRatio: "16 / 9", maxHeight: 280, width: "100%" }}>

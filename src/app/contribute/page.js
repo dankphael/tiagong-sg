@@ -283,7 +283,7 @@ export default function ContributePage({ searchParams }) {
             })}
           </div>
 
-          <MicTestCard after={<button type="button" className="btn-primary" onClick={openRecord}><span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)" }}>录一个词</span> Record a word</button>} />
+          <MicTestCard after={<button type="button" className="btn-primary" onClick={openRecord}><span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)" }}>录一个词</span> <span style={{ whiteSpace: "nowrap" }}>Record a word</span></button>} />
 
           <details className="card rewards-details">
             <summary>How Builder points work</summary>

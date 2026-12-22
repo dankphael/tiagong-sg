@@ -1486,7 +1486,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
    removes the arrow that shows it opens. */
 .rewards-details summary { padding-block: 10px; min-height: 44px; cursor: pointer; }
 
-/* Record page: each recording is one card. Play and who it's by on top;
+/* Record page and word pop-up: each recording is one card. Play and who it's by on top;
    votes, Report and Remove in one row below. */
 .variant-card {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px;
