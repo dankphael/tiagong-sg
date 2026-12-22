@@ -304,7 +304,7 @@ Checked against `cto/age-box` on 22 Dec 2026. `/privacy` is English only. Set "L
 
 > **If you record a word without an account,** we keep the recording, the name you add (if you add one), and your answers about being 18 or over and who can hear it. We also keep a coded form of your internet address, which changes every day, to limit how many recordings one connection can send. A checker listens first. Everyone can hear the recording only if you said Yes and the checker approves it.
 >
-> **If you record through a link someone sent you,** we keep the same things, except the internet address. The person who made the link can hear your recordings and delete them. If you said Yes, everyone can hear them as soon as you send them. If you said No, only that person and our checkers can.
+> **If you record through a link someone sent you,** we keep the same things, except the internet address. The person who made the link can hear your recordings and delete them. If you said Yes, everyone can hear them as soon as you send them. If you said No, only that person and our checkers can. If they delete their account, your recordings are deleted too.
 >
 > To delete a recording you made without an account, email us your delete code. If you used a link, ask the person who sent it, or email us.
 
