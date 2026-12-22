@@ -37,7 +37,7 @@ export default function SprintList({ dialect, title, categories }) {
         <span style={{ fontFamily: "var(--font-chinese)" }}>{dialect.chinese}</span> {dialect.name}. Tap a word to say it your way, or to hear recordings already there.{" "}
         {guestRecordingOn()
           ? "No account needed. Recordings made without an account are checked before anyone else hears them."
-          : ready && !currentUser && "You'll need to sign in to record."}
+          : ready && !currentUser && <><span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)" }}>录音之前要先登入。免费的。</span> You&apos;ll need to sign in to record. It&apos;s free.</>}
       </p>
       {failed && <p style={{ fontSize: "1rem", color: "#A3271F" }}>Couldn&apos;t load the list. Please try again later.</p>}
       {data && (

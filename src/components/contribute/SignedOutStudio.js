@@ -39,7 +39,7 @@ export default function SignedOutStudio({ next }) {
           <h2 id="studio-title"><Zh>您的声音，能让方言传下去。</Zh>Your voice keeps a dialect alive.</h2>
           <p style={{ ...body, margin: 0 }}>{guestRecordingOn()
             ? <><Zh>用手机录一个词就行，不用登入。</Zh>Record one word on your phone. You don&apos;t need an account.</>
-            : <><Zh>用手机就可以录音。先选一个词，再登入录音。</Zh>Record words on your phone. Pick a word, then sign in to record it.</>}</p>
+            : <><Zh>用手机就可以录音。先选一个词，再登入录音。免费的，您随时可以删除录音。</Zh>Record words on your phone. Pick a word, then sign in to record it. It&apos;s free, and you can delete your recordings any time.</>}</p>
           <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 14 }}>
             {STEPS.map(([zhBold, zhRest, enBold, enRest], i) => (
               <li key={enBold} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
@@ -75,8 +75,8 @@ export default function SignedOutStudio({ next }) {
         <p style={{ ...body, margin: 0 }}><Zh>不登入录音的人，必须年满 18 岁。</Zh>You must be 18 or older to record without an account.</p>
         </> : (
           <p style={{ ...body, margin: 0 }}>
-            <Zh>录音一发送，大家就能听到，也会显示您的名字，不显示姓氏。如果您未满18岁，只有检查的人能听到。</Zh>
-            Your recording is public straight away, with your first name. If you&apos;re under 18, only the people checking words can hear it.
+            <Zh>录音一发送，大家就能听到，也会显示您的名字，不显示姓氏。您可以在个人资料里改用别的名字，或者不显示名字。如果您未满18岁，只有检查的人能听到。</Zh>
+            Your recording is public straight away, with your first name. You can choose another name, or no name, in your profile. If you&apos;re under 18, only the people checking words can hear it.
           </p>
         )}
       </section>
