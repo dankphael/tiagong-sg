@@ -61,7 +61,7 @@ English only, like the rest of the hero.
 
 Under the buttons **[中文]**:
 > **No account:** a checker listens before anyone else hears it.
-> **Signed in:** your recording is public straight away, with your first name. You can choose another name or no name in your profile. You can delete it any time.
+> **Signed in:** your recording is public straight away, with your first name.
 > You must be 18 or older to record without an account.
 
 **Mic test: only if the clip never leaves the phone [中文]**
@@ -105,7 +105,9 @@ After sign-in, land on the family link card in Profile, not the top of the page.
 
 **Picture shown when the link is shared.** The same for every link, with no names:
 > Title: **Record a few words in your dialect** **[中文]**
-> Description: **Someone in your family made this link for you. No account needed.** **[中文]**
+> Description: **Tap the link and say one word at a time. No account needed.** **[中文]**
+
+It doesn't say who made the link, because helpers at centres make them too and every link shares one preview.
 
 ---
 
@@ -212,7 +214,7 @@ From the CLO, 22 Dec 2026. Sections 2 and 3 only.
 | Pick a word | 选一个词 |
 | Sign in | 登入 |
 | No account: a checker listens before anyone else hears it. | 不登入：别人听到之前，检查的人会先听。 |
-| Signed in: your recording is public straight away, with your first name. You can choose another name or no name in your profile. You can delete it any time. | 登入后：录音一发送，大家就能听到，也会显示您的名字，不显示姓氏。您可以在个人资料里改用别的名字，或者不显示名字。您随时可以删除录音。 |
+| Signed in: your recording is public straight away, with your first name. (Shortened: the recorder explains the rest.) | 登入后：录音一发送，大家就能听到，也会显示您的名字，不显示姓氏。 |
 | You must be 18 or older to record without an account. | 不登入录音的人，必须年满 18 岁。 |
 
 **Mic test**
@@ -236,7 +238,7 @@ From the CLO, 22 Dec 2026. Sections 2 and 3 only.
 | You'll sign in first. They won't need to. | 您要先登入，他们不用。 |
 | For speakers aged 18 and over. They choose who can hear their recordings. | 录音的人必须年满 18 岁。谁可以听到录音，由他们自己决定。 |
 | Share title: Record a few words in your dialect | 用您的方言录几个词 |
-| Share description: Someone in your family made this link for you. No account needed. | 这是您的家人为您做的链接。不用登入。 |
+| Share description: Tap the link and say one word at a time. No account needed. | 按一下链接，一次说一个词。不用登入。 |
 
 ---
 
