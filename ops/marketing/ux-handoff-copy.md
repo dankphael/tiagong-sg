@@ -691,15 +691,14 @@ For the CTO, with #199 (owner's yes, 23 Dec 2026). For members whose account doe
 
 ## 18. 中文 for sections 16 and 17 (CLO, 23 Dec 2026)
 
-**Section 16** (the English was merged with the Engineer's draft after this; the CLO is updating the 中文)
-- Heading: 请用 Safari 或 Chrome 打开这个网页，再登入
-- 在 {Facebook / Instagram} 里面，可能不能用 Google 登入。
-- Can't tell which app: 在这个 App 里面，可能不能用 Google 登入。
-1. 按下面的“复制链接”。
-2. 打开手机里的 Safari 或 Chrome。
-3. 按住输入网址的地方，选“粘贴”（Paste），再打开网页。
-- Button: 复制链接 → ✓ 已复制。现在请打开 Safari 或 Chrome。
-- Smaller line: 也可以按屏幕边上的 ⋯ 或 ⋮，再选用浏览器打开。
+**Section 16** (final; on Android, Safari becomes Chrome everywhere)
+- Heading: 请用 Safari 打开这个网页，再登入
+- Reason: 在 Facebook、Instagram 这类 App 里面，常常不能用 Google 登入。
+- Step 1: 按 ⋯ 或 ⋮，通常在屏幕上方的角落。
+- Step 2, iPhone: 选“在浏览器中打开”（Open in browser）。有些手机写的是“Open in Safari”或“Open in external browser”。
+- Step 2, Android: 选“在浏览器中打开”（Open in browser）。有些手机写的是“Open in Chrome”或“Open in external browser”。
+- Below the steps: 找不到？请按“复制链接”，再打开 Safari。按住输入网址的地方，选“粘贴”（Paste），再打开网页。
+- Button: 复制链接 → ✓ 已复制。现在请打开 Safari。
 - Copying fails: 没有复制。请按住下面的链接来复制。
 
 **Section 17**
