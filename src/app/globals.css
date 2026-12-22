@@ -1443,6 +1443,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 }
 /* Is your name right? (NameCard): the other cards wait for it. */
 body:has(.name-card) .app-card:not(.name-card) { display: none; }
+body:has([aria-modal="true"]) .name-card { display: none; }
 .name-card { max-height: calc(100dvh - 180px); overflow-y: auto; }
 .name-card p { margin-bottom: 14px; }
 .name-card-name { display: block; font-size: 1.375rem; color: var(--color-text); overflow-wrap: anywhere; }

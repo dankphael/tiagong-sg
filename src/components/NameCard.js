@@ -9,7 +9,7 @@ import { SIGN_UP, FIELD_ERRORS } from "@/lib/signUpCopy";
 import { NAME_NOTE, nameNoteSeen, markNameNoteSeen } from "@/lib/nameNote";
 
 // Not over a recording, a sign-in or a form that asks about the name itself.
-const QUIET = ["/profile", "/signin", "/welcome", "/record", "/r", "/check", "/custodian"];
+const QUIET = ["/profile", "/signin", "/welcome", "/record", "/contribute", "/r", "/check", "/custodian"];
 
 // Members who joined before December 2026 had their Google name split at the
 // first space, so "Tan Ah Hock" may show as "Tan". We can't tell which are

@@ -10,7 +10,7 @@ export function markNameNoteSeen(userId) {
   try { localStorage.setItem(key(userId), "1"); } catch { /* private mode */ }
 }
 
-// The card's words. English: Engineer, from the Profile note. Chinese: CLO.
+// The card's words, for components/NameCard.js.
 export const NAME_NOTE = {
   now: { en: "This is how your name shows to others:", zh: "别人看到您的名字是：" },
   change: { en: "Change", zh: "更改" },
