@@ -666,22 +666,20 @@ export default function DictionaryPage() {
                       {topPronunciation(p.variants) && <RealVoiceBadge />}
                       {checks[p.wordId] ? <CheckedBadge status={checks[p.wordId]} /> : isDraftEntry(p) && <DraftBadge />}
                     </div>
-                    <h3 className="romanized" style={{ fontSize: "1.375rem", fontWeight: 700, color: "#1B1511", marginBottom: 2 }}>
+                    {/* Characters first, romanisation once below, as on /word. An
+                        entry with no characters has its romanisation as the title. */}
+                    <h3 className="card-title">
                       <button type="button" className="card-open" onClick={() => openWordModal(p)}>
-                        {p.phrase}<span className="sr-only">, {p.dialectName}: view details</span>
+                        {p.chinese && <span lang="zh-Hant" className="word-hanzi">{p.chinese}</span>}
+                        <span className={`romanized ${p.chinese ? "word-say" : "word-say word-say--title"}`}>{p.phrase}</span>
+                        <span className="sr-only">, {p.dialectName}: view details</span>
                       </button>
                     </h3>
                     {p.sgSpelling?.length > 0 && (
                       <div className="often-written">Often written: {p.sgSpelling.join(", ")}</div>
                     )}
-                    <div lang="zh" style={{ fontFamily: "var(--font-chinese)", fontSize: "1.0625rem", color: "#5E4F3E", marginBottom: 6 }}>
-                      {p.chinese}
-                    </div>
-                    <div style={{ fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 600, marginBottom: 3 }}>
+                    <div style={{ fontSize: "1rem", color: "#2F6B5A", fontWeight: 600, marginBottom: 10 }}>
                       {p.meaning}
-                    </div>
-                    <div className="result-romanized" style={{ marginBottom: 10 }}>
-                      /{p.romanisation}/
                     </div>
                     {p.isCommunity && p.contributorName && (
                       <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 10 }}>Contributed by {p.contributorName}</div>
