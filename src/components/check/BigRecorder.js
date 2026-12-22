@@ -14,6 +14,7 @@ import { Mic, Square, RotateCcw, Send } from "lucide-react";
 // works, because a soft voice can be misjudged.
 // `micHelp(kind)`: what to show instead of the short error when the
 // microphone is "blocked" or recording is "unsupported".
+// `note`: shown under the record button, and above Send once recorded.
 // `onChange(state, clip)`: the page can follow along (clip once recorded).
 
 const MAX_MS = 10_000;
@@ -45,7 +46,7 @@ async function hasSound(blob) {
   }
 }
 
-export default function BigRecorder({ prompt, onSend, sending, local = false, maxMs = MAX_MS, afterTest = null, checkSound = false, micHelp = null, onChange = null }) {
+export default function BigRecorder({ prompt, onSend, sending, local = false, maxMs = MAX_MS, afterTest = null, checkSound = false, micHelp = null, onChange = null, note = null }) {
   const [state, setState] = useState("idle"); // idle | recording | review | error
   const [clip, setClip] = useState(null);
   const [error, setError] = useState(null);
@@ -173,6 +174,8 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
         <div role="status" style={{ fontSize: "1.25rem", color: "#A3271F", textAlign: "center" }}>正在录音… Recording…</div>
       )}
 
+      {state !== "review" && note}
+
       {state === "review" && clip && (
         <>
           <audio ref={audioRef} src={clip.url} controls style={{ width: "100%", height: 48 }} />
@@ -182,6 +185,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
               We couldn&apos;t hear anything. Hold the phone closer and record again. If you can hear yourself, you can still send it.
             </div>
           )}
+          {note}
           {!local && (
             <button type="button" onClick={() => onSend(clip)} disabled={sending}
               style={{ ...bigButton, background: "#2F6B5A", color: "white", opacity: sending ? 0.6 : 1 }}>
