@@ -1,3 +1,5 @@
+import { CONTACT_EMAIL } from '@/lib/contact';
+
 // The consent note (elder-first plan, 2026-12-21): how recordings are used,
 // which name shows, and how to delete.
 // - short: one line beside every Record button.
@@ -55,7 +57,7 @@ export const CONSENT_COPY = {
       },
       {
         label: { en: "Deleting:", zh: "删除：" },
-        text: { en: "you can delete any of your recordings yourself, any time: tap Delete on it. Or email [project email] and we'll do it for you.", zh: "您随时可以自己删除任何一个录音：在录音上按「删除」就可以。也可以写电邮到 [project email]，我们帮您删除。" },
+        text: { en: `you can delete any of your recordings yourself, any time: tap Delete on it. Or email ${CONTACT_EMAIL} and we'll do it for you.`, zh: `您随时可以自己删除任何一个录音：在录音上按「删除」就可以。也可以写电邮到 ${CONTACT_EMAIL}，我们帮您删除。` },
       },
       {
         label: { en: "We never", zh: "我们绝不" },

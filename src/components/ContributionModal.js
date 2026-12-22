@@ -60,7 +60,11 @@ export default function ContributionModal({ word, type, onClose }) {
     if (!currentUser) {
       showToast("Sign in to contribute", "error");
       onClose();
-      router.push("/signin?next=" + encodeURIComponent(window.location.pathname));
+      // From the dictionary: back to this word, with this form open. Learn and
+      // Contribute open this form too, so from there: back to the same page.
+      const { pathname, search } = window.location;
+      const back = pathname === "/dictionary" && word.wordId ? `/dictionary?word=${encodeURIComponent(word.wordId)}&add=${type}` : pathname + search;
+      router.push("/signin?next=" + encodeURIComponent(back));
       return;
     }
 

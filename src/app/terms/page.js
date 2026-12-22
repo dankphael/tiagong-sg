@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { buildMetadata } from "@/lib/pageMetadata";
 import { TERMS_UPDATED } from "@/lib/terms";
 
@@ -8,7 +9,6 @@ import { TERMS_UPDATED } from "@/lib/terms";
 // Members agree to it in the one-time step before their first post
 // (GuidelinesPrompt); bump TERMS_VERSION in src/lib/terms.js to ask again.
 
-const CONTACT_EMAIL = "[project email]";
 
 export const metadata = buildMetadata({
   title: "Terms of use",

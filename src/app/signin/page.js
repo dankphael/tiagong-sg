@@ -11,6 +11,7 @@ import SignUpForm, { Bi, SignUpError } from "@/components/SignUpForm";
 import { signUpError, SIGN_IN_LINE } from "@/lib/signUpCopy";
 import { ageFromBirth, readAgeAnswer, ADULT_AGE } from "@/lib/age";
 import { dialects } from "@/data/staticData";
+import { safeNext } from "@/lib/safeNext";
 import { AgeGatedSignIn } from "@/components/AgeGate";
 
 const BENEFITS = [
@@ -18,14 +19,6 @@ const BENEFITS = [
   { icon: PenLine, text: "Contribute words, examples, and recordings" },
   { icon: Handshake, text: "Learn alongside your family and other learners" },
 ];
-
-// Only ever redirect within the site — an attacker-controlled ?next= must
-// never be honored as an open redirect.
-function safeNext(raw) {
-  if (!raw || typeof raw !== "string") return null;
-  if (!raw.startsWith("/") || raw.startsWith("//")) return null;
-  return raw;
-}
 
 function SignInContent() {
   const router = useRouter();
@@ -42,15 +35,15 @@ function SignInContent() {
     if (currentUser) router.replace(landing.current || next || "/profile");
   }, [currentUser, next, router]);
 
+  // Once signed in, the effect above goes to `landing`, replacing this page,
+  // so Back doesn't come here again.
   function onGoogleSuccess(credentialResponse) {
     setAuthError(null);
-    handleGoogleSuccess(credentialResponse).then(result => {
-      if (result?.signedIn) router.push(next || "/");
-    });
+    landing.current = next || "/";
+    handleGoogleSuccess(credentialResponse).then(result => { if (!result?.signedIn) landing.current = null; });
   }
 
-  // Once the account is there, the effect above goes to `landing`. A speaker
-  // with nowhere to return to starts at recording a word.
+  // A new speaker with nowhere to return to starts at recording a word.
   function submitCompletion({ speaker, ...profile }) {
     landing.current = next || (speaker ? "/contribute?mode=record" : "/");
     return completeProfile(profile).then(ok => { if (!ok) landing.current = null; });

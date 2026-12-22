@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useApp } from "@/components/AppProvider";
+import { guestRecordingOn } from "@/lib/guestRecording";
 import { ProgressBar } from "@/components/sprint/SprintProgress";
 
 // The sprint word list for one dialect: progress bar, then the words by
@@ -16,6 +18,8 @@ const STATE = {
 export default function SprintList({ dialect, title, categories }) {
   const [data, setData] = useState(null);
   const [failed, setFailed] = useState(false);
+  const { currentUser, ready } = useApp();
+
   useEffect(() => {
     let live = true;
     fetch(`/api/sprint?dialect=${encodeURIComponent(dialect.id)}`)
@@ -30,8 +34,10 @@ export default function SprintList({ dialect, title, categories }) {
       <Link href="/sprint" style={{ color: "#A3271F", fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: 44 }}>← All dialects</Link>
       <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", color: "#1B1511", margin: "4px 0 6px" }}>{title}</h1>
       <p style={{ fontSize: "1rem", color: "#5E4F3E", margin: "0 0 16px", lineHeight: 1.55 }}>
-        <span style={{ fontFamily: "var(--font-chinese)" }}>{dialect.chinese}</span> {dialect.name}. Tap a word to say it your way, or to hear recordings already there.
-        No account needed. Recordings made without an account are checked before anyone else hears them.
+        <span style={{ fontFamily: "var(--font-chinese)" }}>{dialect.chinese}</span> {dialect.name}. Tap a word to say it your way, or to hear recordings already there.{" "}
+        {guestRecordingOn()
+          ? "No account needed. Recordings made without an account are checked before anyone else hears them."
+          : ready && !currentUser && <><span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)" }}>录音之前要先登入。免费的。</span> You&apos;ll need to sign in to record. It&apos;s free.</>}
       </p>
       {failed && <p style={{ fontSize: "1rem", color: "#A3271F" }}>Couldn&apos;t load the list. Please try again later.</p>}
       {data && (

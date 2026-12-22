@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/contact";
+import { guestRecordingOn } from "@/lib/guestRecording";
 import { buildMetadata } from "@/lib/pageMetadata";
 
 // The privacy policy Google Play and Singapore's PDPA ask for. It must say
@@ -8,8 +10,6 @@ import { buildMetadata } from "@/lib/pageMetadata";
 // section adapted from ops/community/privacy-children.md to the approved
 // "under 13: no account" design.
 
-// TODO(owner): the new project email, before this page goes live.
-const CONTACT_EMAIL = "[project email]";
 const LAST_UPDATED = "22 December 2026";
 
 export const metadata = buildMetadata({
@@ -34,6 +34,7 @@ const KEPT = [
 ];
 
 export default function PrivacyPage() {
+  const guests = guestRecordingOn();
   return (
     <div style={{ maxWidth: 720, margin: "0 auto", padding: "48px 20px 72px", color: "var(--color-text, #2B2118)" }}>
       <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2.125rem", margin: "0 0 8px" }}>Privacy policy</h1>
@@ -54,7 +55,7 @@ export default function PrivacyPage() {
         The dictionary, lessons and games work without signing in. Your progress is kept on your own phone or computer,
         not sent to us.
       </p>
-      <p style={p}>
+      {guests && <p style={p}>
         <strong>If you record a word without an account,</strong>{" "}we keep the recording, the name you add (if you add one; it
         shows with your recording if that&apos;s public), and your answers about being 18 or over and who can hear it. We also keep
         a coded form of your internet address for up to two days, to limit how many recordings one connection can
@@ -62,17 +63,20 @@ export default function PrivacyPage() {
         Your answers cover every word you record in one visit, unless you change them for a word. You get one delete code
         for all of them. A visit ends when you close or refresh the page, when someone else starts recording, or after 30 minutes
         without a recording.
-      </p>
+      </p>}
       <p style={p}>
-        <strong>If you record through a link someone sent you,</strong>{" "}we keep the same things, except the internet address. The
+        <strong>If you record through a link someone sent you,</strong>{" "}{guests
+          ? "we keep the same things, except the internet address."
+          : "you don't need an account. We keep the recording, the name you add (if you add one; it shows with your recording if that's public), and your answers about being 18 or over and who can hear it."}{" "}The
         person who made the link can hear your recordings and delete them. If you said Yes, everyone can hear them as soon
         as you send them. If you said No, only that person and our checkers can. If they delete their account, your
         recordings are deleted too.
       </p>
       <p style={p}>
-        To delete a recording you made without an account: you can delete one word, or all the words from your visit, before
-        you close the page. Later, email us your delete code. It covers every word from that visit; if you want only one
-        deleted, tell us which. If you used a link, you can delete your recordings before you close or refresh the page.
+        {guests && "To delete a recording you made without an account: you can delete one word, or all the words from your visit, before you close the page. Later, email us your delete code. It covers every word from that visit; if you want only one deleted, tell us which. "}
+        {guests
+          ? "If you used a link, you can delete your recordings before you close or refresh the page."
+          : "To delete a recording you made through a link: you can do it yourself before you close or refresh the page."}{" "}
         After that, ask the person who sent it, or email us.
       </p>
 
@@ -125,12 +129,12 @@ export default function PrivacyPage() {
         comments, recordings and contributions.
       </p>
       <p style={{ ...p, marginBottom: 6 }}>
-        <strong>Recordings made without an account</strong>{" "}have no end date. We keep them until one of these happens:
+        <strong>Recordings made {guests ? "without an account" : "through a link"}</strong>{" "}have no end date. We keep them until one of these happens:
       </p>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
-        <li style={li}><strong>You delete it, or ask us to.</strong>{" "}You can delete it yourself straight after recording, or email us your delete code later. If you used a link, you can delete it before you close or refresh the page. After that, ask the person who sent it, or email us.</li>
+        <li style={li}><strong>You delete it, or ask us to.</strong>{" "}{guests && "You can delete it yourself straight after recording, or email us your delete code later. "}{guests ? "If you used a link, you can" : "You can"} delete it before you close or refresh the page. After that, ask the person who sent the link, or email us.</li>
         <li style={li}><strong>A checker turns it down.</strong></li>
-        <li style={li}><strong>For a link:</strong>{" "}the person who made it deletes the recording or their account.</li>
+        <li style={li}>{guests ? <><strong>For a link:</strong>{" "}the person who made it</> : "The person who made the link"} deletes the recording or their account.</li>
       </ul>
       {/* Taking down a public clip (api/variants/[id], api/admin/reports/[id])
           marks it 'removed' and keeps the audio. Change this if that changes. */}
