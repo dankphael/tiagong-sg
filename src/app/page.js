@@ -267,7 +267,6 @@ function GuestHome({ progress }) {
           <h1 id="home-title" className="home-hero-title">Our dialects, in real Singaporean voices</h1>
           <p className="home-hero-lede">
             Help build a community-recorded archive of Singapore&apos;s dialects: Hokkien, Teochew, Cantonese, Hakka and Hainanese.
-            So far, <strong className="home-hero-count">{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)}</strong> dictionary words have a real voice.
           </p>
           <div className="home-hero-ctas">
             <Link href="/contribute?mode=record" className="btn-primary home-hero-record"><Mic size={18} aria-hidden /> Record a word</Link>
@@ -278,7 +277,7 @@ function GuestHome({ progress }) {
             <div className="home-hero-bar" aria-hidden>
               <span style={{ width: `${recorded ? Math.max(1, (recorded / DICTIONARY_WORD_COUNT) * 100) : 0}%` }} />
             </div>
-            <p>{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)} words recorded. Pick a dialect to add the {recorded ? "next one" : "first"}.</p>
+            <p>{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)} words recorded.</p>
           </div>
           {/* "Record a word" opens a choice of all five dialects, signed in or out. */}
           <p className="home-hero-note">Speak one of these dialects? Five words is enough to help.</p>
