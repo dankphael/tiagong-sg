@@ -6,6 +6,7 @@ import {
   heldCount, guestKey, dropOldGuestKeys, cleanNickname, HELD_CAP, CONSENT_VERSION, GUEST_PER_DAY, GUEST_SITE_PER_DAY, GUEST_PER_WORD,
   newToken, hashToken, validTokenShape,
 } from '@/lib/familyLink';
+import { guestRecordingOn } from '@/lib/guestRecording';
 
 // POST — "Record 1 word" without signing in (elder-first plan item 3;
 // ops/tech/family-link.md "Guest recordings"). Body: {adult: true,
@@ -16,10 +17,12 @@ import {
 // Returns the delete code for the guest's visit, made here and stored only
 // as a hash. Sending it back as `visitCode` puts the next word under the
 // same code.
+// Refused unless guest recording is on (lib/guestRecording.js).
 // Limits: 5 a day per phone/network, 100 a day site-wide, 3 held guest
 // clips per word, and the shared 300 held-clip cap.
 export async function POST(req, { params }) {
   const headers = { 'Cache-Control': 'no-store' };
+  if (!guestRecordingOn()) return Response.json({ error: 'Sign in to record' }, { status: 403, headers });
   try {
     const { id } = await params;
     const body = await req.json().catch(() => ({}));

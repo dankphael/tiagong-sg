@@ -12,7 +12,7 @@ import { isSprintId, sprintCard, sprintCards, SPRINT_PREFIX } from '@/lib/sprint
 export const LINK_DAYS = 14;
 export const MAX_CLIPS = 40;
 export const OPEN_LINKS_PER_MAKER = 3;
-export const LINKS_PER_DAY = 10;
+export const LINKS_PER_DAY = 30;
 export const HELD_CAP = 300;             // held clips waiting for review, site-wide
 export const UPLOAD_GAP_MS = 3000;       // one clip every 3 seconds per link
 // Guests (/record). 2026-12-22: the question says "everyone", not "learners".

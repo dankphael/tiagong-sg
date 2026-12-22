@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { db, ok, req, P, sound, finish } from './lib/in-memory.mjs';
 
 process.env.CRON_SECRET = 'test-only';
+process.env.GUEST_RECORDING = 'on';
 const G = await import('../src/app/api/record/[id]/route.js');
 const CR = await import('../src/app/api/cron/streak-reminders/route.js');
 const ids = JSON.parse(readFileSync('public/dictionary.json', 'utf8')).words.filter(w => w.dialect === 'hokkien' && w.headword?.traditional).slice(0, 9).map(w => w.id);

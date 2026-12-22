@@ -25,6 +25,8 @@ const nextConfig = {
   env: {
     DICTIONARY_VERSION,
     DICTIONARY_WORD_COUNT,
+    // See src/lib/guestRecording.js. Missing or anything else means off.
+    GUEST_RECORDING: process.env.GUEST_RECORDING === 'on' ? 'on' : 'off',
   },
   // /api/word-of-the-day reads these with fs, which the file tracer can't
   // see on its own; without this they'd be missing on Vercel.
