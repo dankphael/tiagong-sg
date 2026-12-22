@@ -110,14 +110,18 @@ export async function PATCH(req, { params }) {
           // xpAwarded: true — the confirmed XP below pays out for this
           // variant, so the vote route must not pay it again if it also
           // crosses the upvote threshold.
-          const variantId = await insertVariant(contribution, contributorName, { xpAwarded: true }, client);
+          // A private recording (lib/voice.js) stays with the checkers: the
+          // word goes public without it.
+          const audioPrivate = contribution.payload?.audioPrivate === true;
+          const { audioClipId: _clip, audioPrivate: _private, ...withoutAudio } = contribution.payload || {};
+          const variantId = await insertVariant(audioPrivate ? { ...contribution, payload: withoutAudio } : contribution, contributorName, { xpAwarded: true }, client);
 
           // A new word submitted with its own recording: publish the clip
           // as the new card's first pronunciation. contribution_id is left
           // empty so removing just the recording later doesn't take the
           // word (and its XP) down with it; the recording bonus is paid
           // below, so votes on it pay nothing more.
-          if (contribution.type === 'new_word' && audioClipId) {
+          if (contribution.type === 'new_word' && audioClipId && !audioPrivate) {
             await client.query(
               `INSERT INTO word_variants (contribution_id, word_id, dialect, variant_type, payload, contributor_name, xp_awarded)
                VALUES (NULL, $1, $2, 'pronunciation', $3, $4, true)`,

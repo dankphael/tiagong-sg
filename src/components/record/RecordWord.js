@@ -10,6 +10,7 @@ import SprintRecordings, { JumpToRecordings } from "@/components/sprint/SprintRe
 import TextSizeButtons from "@/components/record/TextSizeButtons";
 import MeaningZh from "@/components/record/MeaningZh";
 import UncheckedNote from "@/components/record/UncheckedNote";
+import PrivateVoiceNote from "@/components/PrivateVoiceNote";
 import { useTextScale } from "@/lib/useTextScale";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { readVisit, saveVisit, updateVisit, endVisit, visitOver } from "@/lib/guestVisit";
@@ -101,7 +102,7 @@ export default function RecordWord({ word, dialect }) {
       const d = await res.json().catch(() => ({}));
       if (!res.ok) { setError(d.error || "没有保存。Not saved. Please try again."); return; }
       countRecording();
-      setSaved({ member: true });
+      setSaved({ member: true, isPublic: d.status === "published" });
       refreshOverlay();
       setScreen("thanks");
     } catch {
@@ -290,7 +291,8 @@ export default function RecordWord({ word, dialect }) {
               )}
             </div>
           )} />
-        {currentUser && (
+        {currentUser?.voicePrivate && <PrivateVoiceNote reason={currentUser.voicePrivate} style={{ marginTop: 14, fontSize: "1.125rem" }} />}
+        {currentUser && !currentUser.voicePrivate && (
           <p style={{ fontSize: "1rem", color: "#5E4F3E", lineHeight: 1.5, marginTop: 14 }}>
             Your recording is public. It shows your first name, unless you choose another name or no name in your profile. You can delete it any time.
           </p>
@@ -303,7 +305,9 @@ export default function RecordWord({ word, dialect }) {
     body = (
       <>
         <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>谢谢您！</span> Thank you!</h1>
-        {saved?.member ? (
+        {saved?.member && !saved.isPublic ? (
+          <p style={t20}><span style={{ ...zh, display: "block" }}>我们收到了。只有检查的人能听到。</span>We have your recording of {word.characters}. Only the people checking words can hear it.</p>
+        ) : saved?.member ? (
           <p style={t20}>Your recording of {word.characters} is on tiagongSG now. You can delete it from the word any time.</p>
         ) : (
           <>

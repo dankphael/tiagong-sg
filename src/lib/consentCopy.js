@@ -17,6 +17,19 @@
 //
 // 中文: the CLO's (2026-12-21), matching the English above. Ask the CLO
 // for the matching 中文 whenever an English line changes.
+// For members whose recordings only the checkers hear (lib/voice.js). 'age'
+// is the CLO's and CMO's /check text (#179) without its Yes/No part.
+export const PRIVATE_VOICE = {
+  age: {
+    en: "Your account doesn't show that you're 18 or over, so only the people checking words can hear your recordings. Recordings you send now won't become public later.",
+    zh: "您的账户没有写明您已满18岁，所以只有检查的人能听到您的录音。现在发送的录音，以后也不会公开。",
+  },
+  said_no: {
+    en: "You said No to everyone hearing your voice, so only the people checking words can hear your recordings. Recordings you send now won't become public later.",
+    zh: "您选了“不可以”让大家听到您的声音，所以只有检查的人能听到您的录音。现在发送的录音，以后也不会公开。",
+  },
+};
+
 export const CONSENT_COPY = {
   short: {
     en: "Your recording helps teach the dialect. It shows your first name, unless you choose another name or no name in your profile. You can delete it any time.",
@@ -26,10 +39,12 @@ export const CONSENT_COPY = {
     title: { en: "Before you record", zh: "录音之前，请先看一看" },
     items: [
       {
+        publicOnly: true,
         label: { en: "What we do with it:", zh: "录音做什么用：" },
         text: { en: "we keep your voice recording so people can hear how the word is really said. It's public: anyone using tiagongSG can hear it. A checker can remove it if something is wrong.", zh: "我们会保存您的录音，让大家听到这个词真正怎么说。录音是公开的：所有用 tiagongSG 的人都可以听到。如果有问题，检查的人可以把它删掉。" },
       },
       {
+        publicOnly: true,
         label: { en: "Your name:", zh: "您的名字：" },
         text: { en: "we show your first name. In your profile, you can choose your full name, a nickname or no name instead. You can change this any time.", zh: "我们会显示您的名字，不显示姓氏。您可以在个人资料里改成全名、化名，或者不显示名字，随时都可以改。" },
       },

@@ -57,7 +57,7 @@ export default function RecordMode({ onExit }) {
     });
     setSending(false);
     if (!res.ok) { setError(res.error); return; }
-    giveXp(res.data, "recording published");
+    giveXp(res.data, currentUser?.voicePrivate ? "recording sent" : "recording published");
     setSessionXp(x => x + (res.data.xpAwarded || 0));
     setDone(d => [...d, word.id]);
     setClip(null);
@@ -116,7 +116,7 @@ export default function RecordMode({ onExit }) {
         Not sure how it&apos;s spelled? That&apos;s fine: your voice matters most. <Link href="/how-we-write">How we write dialects</Link>
       </p>
       <p className="flow-xp">
-        Each recording earns <strong>+{XP.now} XP</strong> now and <strong>+{XP.confirmed}</strong> when someone upvotes it. Your first contribution each day keeps your streak going.
+        Each recording earns <strong>+{XP.now} XP</strong> now{currentUser?.voicePrivate ? "" : <> and <strong>+{XP.confirmed}</strong> when someone upvotes it</>}. Your first contribution each day keeps your streak going.
       </p>
     </section>
   );

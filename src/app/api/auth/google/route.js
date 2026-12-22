@@ -1,6 +1,7 @@
 import { query } from '@/lib/db';
 import jwt from 'jsonwebtoken';
 import { getAvatar } from '@/lib/avatar';
+import { voicePrivateBecause } from '@/lib/voice';
 import { countReferral } from '@/lib/referral';
 import { ageFromBirth, validBirth, MIN_ACCOUNT_AGE } from '@/lib/age';
 
@@ -50,8 +51,8 @@ function userResponse(row, picture) {
     username: row.username,
     firstName: row.first_name,
     lastName: row.last_name,
-    age: row.age,
     birthYear: row.birth_year,
+    voicePrivate: voicePrivateBecause(row),
     occupation: row.occupation,
     role: row.role || 'mentee',
     gender: row.gender,
@@ -101,7 +102,7 @@ export async function POST(req) {
     }
 
     const existing = await query(
-      `SELECT id, email, username, first_name, last_name, age, birth_year, occupation, dialect_group, role, gender, dialects_known,
+      `SELECT id, email, username, first_name, last_name, birth_year, birth_month, voice_public, occupation, dialect_group, role, gender, dialects_known,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified,
        custodian_dialects, account_type, deactivated
        FROM users WHERE email = $1`,
@@ -117,6 +118,7 @@ export async function POST(req) {
       if (row.birth_year == null && birth) {
         await query('UPDATE users SET birth_year = $1, birth_month = $2 WHERE id = $3', [birth.year, birth.month, row.id]);
         row.birth_year = birth.year;
+        row.birth_month = birth.month;
       }
       const token = signToken(row.id, row.email);
       return Response.json({ token, user: userResponse(row, googleData.picture) }, { status: 200 });
@@ -139,7 +141,7 @@ export async function POST(req) {
       `INSERT INTO users (email, username, first_name, last_name, occupation, dialect_group, role, gender, dialects_known, password_hash,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified, birth_year, birth_month)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
-       RETURNING id, email, username, first_name, last_name, age, birth_year, occupation, dialect_group, role, gender, dialects_known,
+       RETURNING id, email, username, first_name, last_name, birth_year, birth_month, voice_public, occupation, dialect_group, role, gender, dialects_known,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified,
        custodian_dialects, account_type`,
       [

@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { CONSENT_COPY } from "@/lib/consentCopy";
+import PrivateVoiceNote from "@/components/PrivateVoiceNote";
 
 // The consent note (lib/consentCopy.js).
 // - kind "short": one line beside a Record button, with a "How we use it" link.
 // - kind "full": the "Before you record" list. With onAccept, it ends in the
 //   "I understand, start recording" button (shown once before a first recording).
+// `voicePrivate` ("age" | "said_no"): their recordings aren't public, so the
+// lines saying they are, and which name shows, give way to PrivateVoiceNote.
 const link = { color: "#7A5718", fontWeight: 600, textDecoration: "underline", display: "inline-flex", alignItems: "center", minHeight: 44 };
 const box = { background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: 10, padding: "10px 14px", fontSize: "0.875rem", lineHeight: 1.55, color: "#5E4F3E", textAlign: "left" };
 const zhStyle = { fontFamily: "var(--font-chinese)" };
 
-export default function ConsentNote({ kind = "short", onAccept, style }) {
+export default function ConsentNote({ kind = "short", onAccept, voicePrivate = null, style }) {
+  if (kind === "short" && voicePrivate) return <PrivateVoiceNote reason={voicePrivate} style={style} />;
   if (kind === "short") {
     const c = CONSENT_COPY.short;
     return (
@@ -28,8 +32,9 @@ export default function ConsentNote({ kind = "short", onAccept, style }) {
         {c.title.zh && <span lang="zh-Hans" style={{ ...zhStyle, marginRight: 8 }}>{c.title.zh}</span>}
         {c.title.en}
       </p>
+      {voicePrivate && <PrivateVoiceNote reason={voicePrivate} style={{ marginBottom: 10 }} />}
       <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 6 }}>
-        {c.items.map((it, i) => (
+        {c.items.filter(it => !voicePrivate || !it.publicOnly).map((it, i) => (
           <li key={i}>
             {it.label.zh && it.text.zh && (
               <span lang="zh-Hans" style={{ display: "block", ...zhStyle }}><strong>{it.label.zh}</strong>{it.text.zh}</span>

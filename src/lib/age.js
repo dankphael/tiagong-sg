@@ -37,17 +37,15 @@ export function sgNow(date = new Date()) {
   };
 }
 
-// The same rule in SQL, for a users row (optionally aliased). Falls back to
-// the old free-typed `age` for members who haven't answered the age screen
-// yet. Nothing saves that field any more: the Age box in the profile let
-// people type any number. NULL means unknown, which every check treats as "not an adult".
+// The same rule in SQL, for a users row (optionally aliased). NULL means the
+// member hasn't answered the age screen, which every check treats as "not an
+// adult". The old free-typed users.age never counts (GM, 2026-12-23):
+// anyone could type any number into it.
 export function ageSql(alias = "") {
   const t = alias ? `${alias}.` : "";
   const sg = `(now() AT TIME ZONE 'Asia/Singapore')`;
-  return `(CASE WHEN ${t}birth_year IS NOT NULL
-      THEN EXTRACT(YEAR FROM ${sg})::int - ${t}birth_year
-           - CASE WHEN EXTRACT(MONTH FROM ${sg})::int <= ${t}birth_month THEN 1 ELSE 0 END
-      ELSE ${t}age END)`;
+  return `(EXTRACT(YEAR FROM ${sg})::int - ${t}birth_year
+           - CASE WHEN EXTRACT(MONTH FROM ${sg})::int <= ${t}birth_month THEN 1 ELSE 0 END)`;
 }
 
 // Where this tab keeps the age-screen answer until sign-in sends it to the

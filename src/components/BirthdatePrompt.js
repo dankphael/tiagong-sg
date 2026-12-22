@@ -40,7 +40,7 @@ export default function BirthdatePrompt() {
         return;
       }
       if (!res.ok) throw new Error(data.error || "Couldn't save. Please try again.");
-      setCurrentUser(u => ({ ...u, birthYear }));
+      setCurrentUser(u => ({ ...u, birthYear, voicePrivate: data.voicePrivate ?? null }));
     } catch (e) {
       setError(e.message);
     } finally {
