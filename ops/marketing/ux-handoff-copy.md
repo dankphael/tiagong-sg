@@ -614,7 +614,7 @@ The word stays at the top, large, as now.
 
 ### End of the welcome lesson
 
-"You don't need an account, but the speaker must be 18 or older." → **Ask someone at home how they say "thank you". Sign in and make a family link, and they can record it without signing in.** (for speakers aged 18 and over)
+"You don't need an account, but the speaker must be 18 or older." → **Ask someone at home how they say "thank you". Sign in to record it, or make a family link so they can record without signing in.** ("make a family link" links to `/signin?next=/profile#family-link`)
 
 ### Privacy page
 
