@@ -45,15 +45,24 @@ export default function RecordWord({ word, dialect }) {
   const [nextHref, setNextHref] = useState(undefined); // undefined: still looking; null: none left
   const t20 = { fontSize: 20 * scale, color: INK, lineHeight: 1.5, margin: "0 0 12px" };
 
-  const current = screen || (currentUser || visit ? "word" : "hello");
+  // A guest never gets the recorder without a visit, even after signing in and out.
+  const allowed = currentUser || visit;
+  const current = screen === "word" && !allowed ? "hello" : screen || (allowed ? "word" : "hello");
 
-  // A visit doesn't outlive signing in, or a word left open too long on a
-  // shared phone.
+  function clearVisit() {
+    endVisit();
+    setVisit(null); setThisWord(null); setNickname(""); setSaved(null); setDeleted(null); setDeleting(null);
+    setCopied(null); setError(null); setNextHref(undefined);
+    setScreen(null);
+  }
+
+  // A visit doesn't outlive signing in, or a page left open too long on a
+  // shared phone, where the thank-you screen shows the code.
   useEffect(() => {
-    if (currentUser) { endVisit(); return; }
-    if (!visit || current !== "word") return;
+    if (currentUser) { endVisit(); if (visit) setVisit(null); return; }
+    if (!visit) return;
     const check = () => {
-      if (visitOver(visit)) { endVisit(); setVisit(null); setThisWord(null); setNickname(""); setScreen("hello"); }
+      if (visitOver(visit)) clearVisit();
     };
     // Timers stop while a phone sleeps, so check again when it wakes.
     const onShow = () => { if (!document.hidden) check(); };
@@ -65,7 +74,7 @@ export default function RecordWord({ word, dialect }) {
       document.removeEventListener("visibilitychange", onShow);
       window.removeEventListener("pageshow", onShow);
     };
-  }, [currentUser, visit, current]);
+  }, [currentUser, visit]);
 
   // The next word for the thank-you screen. A guest who has used today's
   // recordings isn't sent on to a word they can't record.
@@ -106,12 +115,12 @@ export default function RecordWord({ word, dialect }) {
     setScreen("word");
   }
 
-  // Someone else takes the phone: nothing of the last speaker's is kept.
+  // Someone else takes the phone. Clear first, then go on: the next page can
+  // be slow or fail, and they must never see the last speaker's code.
   function someoneElse() {
-    endVisit();
-    if (screen === "thanks" && nextHref) { router.push(nextHref); return; }
-    setVisit(null); setThisWord(null); setNickname(""); setSaved(null); setDeleted(null); setDeleting(null); setCopied(null); setError(null);
-    setScreen("hello");
+    const href = screen === "thanks" && nextHref;
+    clearVisit();
+    if (href) router.push(href);
   }
 
   async function sendGuest(clip) {
