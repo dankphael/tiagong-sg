@@ -139,16 +139,21 @@ export default function CheckPage() {
       <Shell dialect={dialect}>
         <h1 style={{ fontSize: "1.625rem", color: INK, margin: "12px 0 8px", lineHeight: 1.35 }}>可以让大家听到您的声音吗？</h1>
         <p style={{ ...text20, margin: "0 0 10px" }}>Can everyone hear your voice?</p>
+        {/* The last sentence for non-adults is a promise: api/review/answer saves
+            these as 'review_only', and nothing may make them public later. */}
         <p style={{ ...text20, color: "#5E4F3E", margin: "0 0 20px" }}>
-          按“可以”，录音一发送，大家就能听到。按“不可以”，只有检查的人能听到。<br />
-          If you say Yes, anyone on tiagongSG can hear your recordings straight away. If you say No, only the people checking words can hear them.
+          {queue.adult ? (
+            <>
+              按“可以”，录音一发送，大家就能听到。按“不可以”，只有检查的人能听到。<br />
+              If you say Yes, anyone on tiagongSG can hear your recordings straight away. If you say No, only the people checking words can hear them.
+            </>
+          ) : (
+            <>
+              您的账户没有写明您已满18岁，所以不管您按“可以”还是“不可以”，都只有检查的人能听到您的录音。现在发送的录音，以后也不会公开。<br />
+              Your account doesn&apos;t show that you&apos;re 18 or over, so only the people checking words can hear your recordings, whether you say Yes or No. Recordings you send now won&apos;t become public later.
+            </>
+          )}
         </p>
-        {!queue.adult && (
-          <p style={{ ...text20, fontWeight: 700, margin: "0 0 20px" }}>
-            您的个人资料没有写明您已满18岁，所以现在只有检查的人能听到您的录音。<br />
-            Your profile doesn&apos;t say you are 18 or over, so for now only the people checking words can hear your recordings.
-          </p>
-        )}
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <button type="button" disabled={saving} onClick={() => answerVoice(true)} style={{ ...bigButton, ...ANSWER_STYLE.correct }}>可以 Yes</button>
           <button type="button" disabled={saving} onClick={() => answerVoice(false)} style={{ ...bigButton, background: "white", color: INK, border: "2px solid #CDBFA8" }}>不可以 No</button>
