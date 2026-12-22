@@ -57,6 +57,7 @@ export default function DeleteAccount() {
           <ul style={{ fontSize: "0.9375rem", lineHeight: 1.6, margin: "0 0 14px", paddingLeft: 20 }}>
             <li>your profile, points, streak and saved words;</li>
             <li>the words, corrections, examples and recordings you added;</li>
+            <li>recordings your family or others made through your links;</li>
             <li>your comments and votes;</li>
             <li>your chats, for you and the people you talked to.</li>
           </ul>

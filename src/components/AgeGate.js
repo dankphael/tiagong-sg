@@ -72,7 +72,8 @@ export function AgeQuestion({ onAnswer, title = "Before you sign in", busy = fal
         {busy ? "Saving…" : "Continue"}
       </button>
       <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", margin: "10px 0 0" }}>
-        We keep only the month and year, never show them to anyone, and use them to keep younger learners safe.{" "}
+        We keep only the month and year, and never show them to other members. We use them to keep younger learners safe.
+        If you&apos;re 18 or over, signed-in members see an age group, such as 25–34.{" "}
         <Link href="/privacy">Privacy</Link>
       </p>
     </form>

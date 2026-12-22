@@ -38,6 +38,7 @@ export default function DeleteAccountPage() {
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
         <li style={li}>Your profile, points, streak and saved words.</li>
         <li style={li}>The words, corrections, examples and voice recordings you added.</li>
+        <li style={li}>Recordings your family or others made through your links.</li>
         <li style={li}>Your comments and votes.</li>
         <li style={li}>Your chats, for you and the people you talked to.</li>
         <li style={li}>Your notification settings.</li>

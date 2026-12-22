@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/pageMetadata";
 
 // TODO(owner): the new project email, before this page goes live.
 const CONTACT_EMAIL = "[project email]";
-const LAST_UPDATED = "21 December 2026";
+const LAST_UPDATED = "22 December 2026";
 
 export const metadata = buildMetadata({
   title: "Privacy",
@@ -25,9 +25,10 @@ const td = { fontSize: "1rem", lineHeight: 1.5, padding: "10px 12px", borderTop:
 
 const KEPT = [
   ["Your name and email", "From your Google account when you sign in.", "To make your account and sign you in."],
-  ["What you tell us in your profile", "Username, gender (optional), age, occupation, the dialects you know and want to learn, how and when you'd like to meet other learners, your town area, interests, a short bio, your family story, your clan association.", "To show your profile and suggest people to learn with."],
+  ["Your month and year of birth", "You choose them when you make an account. We don't ask for the day. If you once typed your age in your profile, we still have it, and use it only until you give your month and year of birth.", "To check you're 13 or over, to keep younger members safe, and to show an age group to signed-in members if you're 18 or over."],
+  ["What you tell us in your profile", "Username, gender (optional), occupation, the dialects you know and want to learn, how and when you'd like to meet other learners, your town area, interests, a short bio, your family story, your clan association.", "To show your profile and suggest people to learn with."],
   ["Your learning", "Progress, points, streak, saved words, votes.", "To run lessons, games and the leaderboard."],
-  ["What you add", "Words, corrections, examples, comments and voice recordings.", "To share them with other learners. They are public."],
+  ["What you add", "Words, corrections, examples, comments and voice recordings.", "To share them with other learners. They are public, except problems you report, new words waiting for a check, and recordings you make while checking words if you said No or are under 18."],
   ["Messages", "Chats and meetup suggestions with members you've connected with.", "To deliver them to the other person."],
   ["Notifications (only if you turn them on)", "Your phone's notification address and browser name.", "To send streak reminders and message alerts."],
 ];
@@ -52,6 +53,22 @@ export default function PrivacyPage() {
       <p style={p}>
         The dictionary, lessons and games work without signing in. Your progress is kept on your own phone or computer,
         not sent to us.
+      </p>
+      <p style={p}>
+        <strong>If you record a word without an account,</strong>{" "}we keep the recording, the name you add (if you add one; it
+        shows with your recording if that&apos;s public), and your answers about being 18 or over and who can hear it. We also keep
+        a coded form of your internet address, which changes every day, to limit how many recordings one connection can
+        send. A checker listens first. Everyone can hear the recording only if you said Yes and the checker approves it.
+      </p>
+      <p style={p}>
+        <strong>If you record through a link someone sent you,</strong>{" "}we keep the same things, except the internet address. The
+        person who made the link can hear your recordings and delete them. If you said Yes, everyone can hear them as soon
+        as you send them. If you said No, only that person and our checkers can. If they delete their account, your
+        recordings are deleted too.
+      </p>
+      <p style={p}>
+        To delete a recording you made without an account, email us your delete code. If you used a link, ask the person who
+        sent it, or email us.
       </p>
 
       <h2 style={h2}>What we keep when you make an account</h2>
@@ -83,9 +100,9 @@ export default function PrivacyPage() {
       <h2 style={h2}>Who can see what</h2>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
         <li style={li}><strong>Everyone:</strong> words, comments and recordings you add, with your first name (or your full name, a nickname or no name, if you choose that in your profile); your member page, with your name, dialect, points and streak; your place on the leaderboard (you can hide yourself from the leaderboard in your profile).</li>
-        <li style={li}><strong>Signed-in members:</strong> your gender, bio and family story on your member page; your profile in the people list, with your full name, including your town area, occupation, interests, availability, clan association and an age group (such as &ldquo;25–34&rdquo;), never your exact age.</li>
+        <li style={li}><strong>Signed-in members:</strong> your gender, bio and family story on your member page. If you&apos;re 18 or over, your profile is in the people list too, with your full name, town area, occupation, interests, availability, clan association and an age group (such as &ldquo;25–34&rdquo;), never your exact age.</li>
         <li style={li}><strong>Only the people in the chat:</strong> your messages. We look at a message only if someone reports it or the law requires it.</li>
-        <li style={li}><strong>Never shown to other members:</strong> your email address and exact age. The people who run the site can see your email address.</li>
+        <li style={li}><strong>Never shown to other members:</strong> your email address, your month and year of birth, and your exact age. The people who run the site can see your email address.</li>
       </ul>
 
       <h2 style={h2}>Companies that help us run the site</h2>
@@ -108,7 +125,7 @@ export default function PrivacyPage() {
         <li style={li}><strong>Change your profile</strong> any time in <Link href="/profile">Profile</Link>.</li>
         <li style={li}><strong>Turn notifications off</strong> in Profile, or in your phone&apos;s settings.</li>
         <li style={li}><strong>See what we hold, or correct it:</strong> email us.</li>
-        <li style={li}><strong>Delete your account and everything in it:</strong> email us at {CONTACT_EMAIL} from the email you sign in with. We do it within 7 days and tell you when it&apos;s done.</li>
+        <li style={li}><strong>Delete your account and everything in it:</strong> open <Link href="/profile">Profile</Link>, scroll to the bottom and tap &ldquo;Delete my account…&rdquo;. It happens straight away. Can&apos;t sign in? Email us at {CONTACT_EMAIL} from the address you sign in with, and we&apos;ll do it within 7 days.</li>
       </ul>
 
       <h2 style={h2}>Children and young people</h2>
@@ -122,7 +139,7 @@ export default function PrivacyPage() {
       <p style={{ ...p, fontWeight: 600, marginBottom: 6 }}>If you&apos;re 13 to 17</p>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
         <li style={li}>You can make your own account. Read this page with a parent if anything is unclear.</li>
-        <li style={li}>If you record your voice, it&apos;s public so learners can hear it. You or your parent can ask us to delete it at any time, no questions asked.</li>
+        <li style={li}>If you record a word for the dictionary, it&apos;s public so learners can hear it. Recordings you make while checking words are heard only by the people checking. You or your parent can ask us to delete it at any time, no questions asked.</li>
         <li style={li}>Never share your phone number, school or address with anyone you meet here, and never meet anyone from the site without your parent knowing.</li>
       </ul>
       <p style={p}>
