@@ -62,9 +62,9 @@ export default function VoiceSetting() {
           )}
           {hasPublic && asking && (
             <div role="alertdialog" aria-labelledby="hide-old" aria-describedby="hide-old-what" style={{ padding: 14, borderRadius: 12, background: "#FDF1EF", border: "2px solid #A3271F", marginTop: 12 }}>
-              <p id="hide-old" style={{ margin: "0 0 8px", fontSize: "1.125rem", fontWeight: 700, lineHeight: 1.45 }}><span lang="zh-Hans" style={zh}>不再公开您以前的录音吗？</span>Make your old recordings private?</p>
+              <p id="hide-old" style={{ margin: "0 0 8px", fontSize: "1.125rem", fontWeight: 700, lineHeight: 1.45 }}><span lang="zh-Hans" style={zh}>要让您以前的录音不再公开吗？</span>Make your old recordings private?</p>
               <p id="hide-old-what" style={{ margin: "0 0 12px", fontSize: "1.0625rem", lineHeight: 1.5 }}>
-                <span lang="zh-Hans" style={zh}>以后只有您和检查的人能听到。这些录音不能再改回公开。别人用您的链接录的音不受影响。</span>
+                <span lang="zh-Hans" style={zh}>以后只有您自己和检查的人能听到。这些录音不能再改回公开。别人用您的链接录的音不受影响。</span>
                 Only you and the people checking words will be able to hear them. You can&apos;t make them public again. Recordings other people made through your links don&apos;t change.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
@@ -73,7 +73,7 @@ export default function VoiceSetting() {
               </div>
             </div>
           )}
-          {error && <p className="credit-name-error" role="alert"><span lang="zh-Hans">没有保存。</span>Not saved. Please try again.</p>}
+          {error && <p className="credit-name-error" role="alert"><span lang="zh-Hans">没有保存。请再试一次。</span>Not saved. Please try again.</p>}
         </>
       ) : (
         <>
@@ -99,7 +99,7 @@ export default function VoiceSetting() {
               </div>
             </div>
           )}
-          {error && <p className="credit-name-error" role="alert"><span lang="zh-Hans">没有保存。</span>Not saved. Please try again.</p>}
+          {error && <p className="credit-name-error" role="alert"><span lang="zh-Hans">没有保存。请再试一次。</span>Not saved. Please try again.</p>}
         </>
       )}
     </fieldset>

@@ -28,7 +28,7 @@ export const PRIVATE_VOICE = {
     // Profile only.
     more: {
       en: "Any that are already public stay public until you make them private here, or delete them under \"Your contributions\" in Contribute.",
-      zh: "以前已经公开的录音会继续公开，直到您在这里把它们改成不公开，或者删除为止。要删除，请打开“Contribute”页面，在“Your contributions”下面找到那个录音。",
+      zh: "以前已经公开的录音会继续公开。如果不想公开，可以按下面的“不再公开我以前的录音”，也可以打开“Contribute”页面，在“Your contributions”下面删除。",
     },
   },
   said_no: {
