@@ -590,7 +590,7 @@ Owner's decision, 23 Dec 2026: recording needs an account, except through a fami
 The word stays at the top, large, as now.
 
 > # Sign in to record this word
-> It's free. Your recordings stay together in your account, so you can delete them or change the name on them any time.
+> It's free, and you'll come straight back to this word. Your recordings stay in your account, so you can delete them any time.
 > **[ Sign in to record ]** → sign-in, then back to this word
 >
 > **Is an older relative recording?**
@@ -602,15 +602,19 @@ The word stays at the top, large, as now.
 
 | Where | Now | New |
 |---|---|---|
-| Under "Your voice keeps a dialect alive." | Record one word on your phone. You don't need an account. | **Record one word on your phone. Sign in first, so you can delete your recordings or change your name any time. It's free.** |
-| Second button | Sign in | **Sign in to record** (make this the main button; "Pick a word" becomes the second) |
-| Under the five dialects | The three "No account" / "Signed in" / "18 or older" lines | **You'll sign in before you record. If you're 18 or over, your recording is public straight away, with your first name. You can choose another name, or no name, in your profile.** |
+| Under "Your voice keeps a dialect alive." | Record one word on your phone. You don't need an account. | **Record words on your phone. Pick a word, then sign in to record it. It's free, and you can delete your recordings any time.** |
+| Buttons | Pick a word / Sign in | No change |
+| Under the five dialects | The three "No account" / "Signed in" / "18 or older" lines | **Your recording is public straight away, with your first name. You can choose another name, or no name, in your profile. If you're under 18, only the people checking words can hear it.** |
 | After the microphone test | Ready to record a real word? | No change |
 | Family link card | They don't need an account. | No change. It's still true. |
 
 ### /sprint/{dialect}
 
-"No account needed. Recordings made without an account are checked before anyone else hears them." → **You'll sign in before you record. It's free.**
+"No account needed. Recordings made without an account are checked before anyone else hears them." → **You'll need to sign in to record. It's free.**
+
+### End of the welcome lesson
+
+"You don't need an account, but the speaker must be 18 or older." → **Ask someone at home how they say "thank you". Sign in and make a family link, and they can record it without signing in.** (for speakers aged 18 and over)
 
 ### Privacy page
 
