@@ -61,8 +61,8 @@ export default function NameCard() {
   }
 
   return (
-    <aside className="app-card name-card" aria-labelledby="name-card-title">
-      <p id="name-card-title"><Bi t={NAME_NOTE.now} /><strong className="name-card-name">{currentUser.firstName}</strong></p>
+    <aside className="app-card name-card" aria-label={`${NAME_NOTE.now.zh} ${NAME_NOTE.now.en}`}>
+      {!form && <p><Bi t={NAME_NOTE.now} /><strong className="name-card-name">{currentUser.firstName}</strong></p>}
       {form ? (
         <form onSubmit={save} noValidate>
           <label htmlFor="name-card-first" className="signup-label"><Bi t={NAME_NOTE.first} /></label>
