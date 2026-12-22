@@ -402,12 +402,12 @@ export default function FamilyRecordPage() {
           <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {sent.map(c => (
               <li key={c.id} style={{ borderTop: "1px solid #CDBFA8", padding: "10px 0" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px 12px" }}>
                   <span style={{ ...t20, margin: 0, minWidth: 0 }}><strong lang="zh-Hant" style={{ ...zh, fontSize: 26 * scale }}>{c.word.characters}</strong> {c.word.english}</span>
                   {asking !== c.id && (
                     <button type="button" disabled={deleting} onClick={() => { setAsking(c.id); setDeleteNote(null); }}
                       aria-label={`删除 Delete ${c.word.characters}`}
-                      style={{ minHeight: 56, padding: "0 16px", borderRadius: 14, flexShrink: 0, background: "white", color: "#A3271F", border: "2px solid #A3271F55", fontSize: "1.125rem", fontWeight: 700, fontFamily: "inherit", cursor: "pointer" }}>删除 Delete</button>
+                      style={{ minHeight: 56, padding: "0 16px", borderRadius: 14, flexShrink: 0, marginLeft: "auto", background: "white", color: "#A3271F", border: "2px solid #A3271F55", fontSize: "1.125rem", fontWeight: 700, fontFamily: "inherit", cursor: "pointer" }}>删除 Delete</button>
                   )}
                 </div>
                 {asking === c.id && askDelete(c)}
