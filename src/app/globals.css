@@ -506,7 +506,7 @@ textarea, select { font-size: 1rem !important; }
   .search-layout { grid-template-columns: 1fr !important; }
   .search-results-grid { grid-template-columns: 1fr !important; }
   .search-filter-panel { position: static !important; max-height: none !important; overflow-y: visible !important; margin-bottom: 24px; }
-  .search-mobile-toggle { display: flex !important; }
+  .search-mobile-toggle { display: flex !important; align-items: center; gap: 8px; min-height: 48px; }
   .search-filter-hidden { display: none !important; }
   .search-filter-panel.open { display: block !important; }
 
@@ -1267,6 +1267,16 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .word-modal-record { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 8px; font-size: 1.0625rem; white-space: nowrap; }
 
 /* ── Dictionary filters ── */
+/* Dictionary on phones: the board shrinks to its title, so the search box is
+   the first thing on the page. "Add a new word" moves below the results. */
+.dictionary-add-phone { display: none; }
+@media (max-width: 768px) {
+  .dictionary-board.signboard { background: none; border: 0; box-shadow: none; outline: 0; padding: 0; margin-bottom: 12px; text-align: left; }
+  .dictionary-board > :not(.signboard-title) { display: none; }
+  .dictionary-board > .signboard-title { color: var(--color-text); margin: 0; }
+  .dictionary-all-hint { display: none; }
+  .dictionary-add-phone { display: flex; align-items: center; justify-content: center; min-height: 48px; max-width: 360px; margin: 16px auto 0; text-decoration: none; }
+}
 .quick-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .quick-filters .filter-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 1rem; }
 .search-filter-panel button, .search-filter-panel label { min-height: 44px; }
