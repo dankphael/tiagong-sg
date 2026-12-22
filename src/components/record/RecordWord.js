@@ -11,6 +11,7 @@ import TextSizeButtons from "@/components/record/TextSizeButtons";
 import MeaningZh from "@/components/record/MeaningZh";
 import UncheckedNote from "@/components/record/UncheckedNote";
 import PrivateVoiceNote from "@/components/PrivateVoiceNote";
+import { ensureGuidelines } from "@/lib/guidelines";
 import { guestRecordingOn } from "@/lib/guestRecording";
 import { useTextScale } from "@/lib/useTextScale";
 import { CONTACT_EMAIL } from "@/lib/contact";
@@ -96,7 +97,11 @@ export default function RecordWord({ word, dialect }) {
   }, [lookForNext, dialect.id, word.id]);
 
   async function sendMember(clip) {
+    if (sending) return;
     setSending(true); setError(null);
+    // A new member agrees to the terms before their first recording. If they
+    // close the panel, the recording is still here to send.
+    if (!(await ensureGuidelines(currentUser?.id))) { setSending(false); return; }
     try {
       const res = await fetch("/api/contributions", {
         method: "POST",
