@@ -5,8 +5,8 @@ Owner: Community. Status: draft for the owner. Part of the elder-first plan
 recording and checking words.
 
 The owner sends every message and makes every visit. Contact people's names,
-phone numbers and emails stay with the owner, **never in this repo**. Chinese
-text is marked **[CLO 中文]** until the CLO checks it.
+phone numbers and emails stay with the owner, **never in this repo**. The CLO
+checked the Chinese on 2026-12-22.
 
 ## Before anyone is approached
 
@@ -146,7 +146,7 @@ Chinatown AACs.
 >
 > [owner's first name], tiagongSG · [project email]
 
-### 中文 [CLO 中文]
+### 中文 (checked by the CLO, 2026-12-22)
 
 > [称呼] 您好：
 >
@@ -154,12 +154,12 @@ Chinatown AACs.
 > 新加坡的华族方言：福建话、潮州话、广东话、客家话和海南话。没有广告，也不收费。
 >
 > 坦白说，我们词典里的词条都是借助电脑起草的，**目前还没有任何真人录音**。我们希望这些词
-> 能由真正会说的人来念：从小说方言长大的长辈。
+> 能由真正会说的人来说：从小讲方言的长辈。
 >
 > 不知道我们能否来拜访 **一个小时**，和贵会的 [会员 / 长辈] 见面？我们在手机上给他们看一个
-> 词，他们照家里的说法念出来。**谁可以听到，由每位长辈自己决定。** 如果说
+> 词，他们照家里的说法说出来。**谁可以听到，由每位长辈自己决定。** 如果说
 > “可以”，录音一发送，大家就能在网站上听到；如果说“不可以”，录音不会公开，只有帮忙录音的人和
-> 检查的人能听到。我们不会显示他们的名字，如果改变主意，我们会把录音删除。
+> 检查的人能听到。我们不会显示他们的名字。如果他们改变主意，我们会删除录音。
 >
 > 我们会带打印好的资料，负责所有准备工作，也会向每一位表示感谢。可否让我打电话或登门说明？
 > 非常感谢！

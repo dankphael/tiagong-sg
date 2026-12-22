@@ -9,8 +9,8 @@ with no check first. A "No" is never public. So the helper must get a clear
 answer *before* recording, and listen *before* tapping Send.
 
 Needs the **family recording link** live (`review-queue-rules.md` has the
-rules for removing recordings). Chinese text is **[CLO 中文]** until checked;
-helpers can say it in the dialect or Mandarin, keeping the meaning.
+rules for removing recordings). The CLO has checked
+the Chinese by reading it. Helpers can say it in the dialect or Mandarin, keeping the meaning.
 
 ## Before the day
 
@@ -25,6 +25,11 @@ helpers can say it in the dialect or Mandarin, keeping the meaning.
 - [ ] One account can have **3 links open at once and make 10 a day**. Close
       each speaker's link when they finish. If more than 10 may record, bring
       a second helper with their own account.
+- [ ] The helper beside the speaker must be the one who **made the link**: the
+      card says "the helper" can hear a No recording, and that means the
+      link maker.
+- [ ] **Try the card first:** read it aloud to one older person and change
+      anything they stumble on.
 - [ ] Print: QR sheets (CMO), the consent card below in large type (one per
       table), thank-you cards, a sign "Recording in progress, please keep
       quiet" for the corner.
@@ -75,16 +80,16 @@ are welcome.
 >    it. Just tell me, the centre staff, or a family member.
 > 7. You don't have to take part. You can just listen and have tea.
 
-中文 [CLO 中文]:
+中文 (checked by the CLO, 2026-12-22):
 
 > **录音之前：**
-> 1. 我们只录 **声音**，请您念几个词。不拍照，不录像。
-> 2. **谁可以听到，由您决定。** 如果您说“可以”，录音一发送，大家就能在 tiagongSG 网站上听到。
-> 3. 如果您说“不可以”，录音不会公开，只有帮您做链接的人和检查的人能听到。这样也能帮到我们。
-> 4. **我们不会显示您的名字。** 如果您愿意，可以选一个化名。
-> 5. 我们 **不会** 拿您的电话号码、身份证号码或地址。
-> 6. **您随时可以改变主意**，今天或以后都可以，我们会删除录音。告诉我、中心职员或家人就可以。
-> 7. 不参加也没关系，可以坐着听、喝茶。
+> 1. 我们只录**声音**，请您说几个词。不拍照，不录像。
+> 2. **谁可以听到，由您决定。** 如果您说“可以”，录音一发送，大家就能在我们的网站 tiagongSG 上听到。
+> 3. 如果您说“不可以”，录音不会公开，只有帮您录音的人和检查录音的人能听到。这样也能帮到我们。
+> 4. **我们不会显示您的名字。** 如果您愿意，可以用一个别的名字，比如“阿嬷”。
+> 5. 我们**不会**问您的电话号码、身份证号码或地址。
+> 6. **您随时可以改变主意**，今天或以后都可以。只要告诉我、中心的职员或您的家人，我们就会删除录音。
+> 7. 不参加也没关系，坐着听听、喝喝茶也很好。
 
 Then, **one by one at the recording spot**, the helper asks each speaker
 two questions, in order, and waits for the speaker's own answer:
@@ -127,7 +132,8 @@ names) for the CLO.
 > them."
 
 - Give each speaker a **thank-you card** (large type): "Thank you for giving
-  your voice to [dialect]. Your words today: …" [CLO 中文].
+  your voice to [dialect]. Your words today: …"
+  谢谢您用[方言]录下您的声音。您今天录的词：…
 - Leave QR sheets for families, and one on the notice board.
 - Thank the centre staff; ask if they'd like another session in a month.
 

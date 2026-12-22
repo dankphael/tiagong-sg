@@ -55,18 +55,21 @@ before, when families are together.
 > Could you do it before Chinese New Year? I'll send you a 1-page guide.
 > Thank you!
 
-### 中文 [CLO 中文] (to the grandchild or the parent)
+### 中文 (to the grandchild; checked by the CLO, 2026-12-22)
+
+Use 您 instead of 你 if it goes to an older parent.
 
 > 你好！你的阿嬷、阿公（或家里的长辈）会说 **潮州话** 吗？
 >
-> 我在做 **tiagongSG**，一个学习方言的免费网站。我们的词条目前是电脑起草的，需要 **真人的声音**。
+> 我在做 **tiagongSG**，一个学习方言的免费网站。网站上的词目前是电脑起草的，需要 **真人的声音**。
 > 你可以陪长辈 **15 分钟**，用手机录 5 个词吗？
 >
-> 你先做一个链接，长辈一次看一个大字的词，照家里的说法念出来。谁可以听到，由长辈决定：
+> 你先做一个链接，手机上一次出现一个词，字很大，长辈照家里的说法说出来。谁可以听到，由长辈决定：
 > 如果说“可以”，录音一发送，大家就能在网站上听到；如果说“不可以”，录音不会公开，只有你和检查的人能听到。
-> 你可以随时删除。除非长辈自己选一个化名，否则不会显示名字；我们也不会问电话号码。
+> 你随时可以删除录音。我们不会显示长辈的名字，除非长辈自己想用一个别的名字，比如“阿嬷”。
+> 我们也不会问电话号码。
 >
-> 可以在新年前帮忙吗？我会发一页说明给你。谢谢！
+> 可以在农历新年前帮忙吗？我会发一页说明给你。谢谢！
 
 ## What each pair does in 15 minutes
 
@@ -99,7 +102,8 @@ account can become a Founding Contributor while places are open.
 
 - A message from the owner saying which words they recorded.
 - Optional printed card for the speaker (large type): "Thank you for giving
-  your voice to [dialect]. Your words: …" [CLO 中文].
+  your voice to [dialect]. Your words: …"
+  谢谢您用[方言]录下您的声音。您录的词：…
 - Founding Contributors: the link maker's account earns the place (the CMO's card).
 
 ## Tracking (private, not in the repo)
