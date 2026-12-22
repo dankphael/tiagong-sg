@@ -37,7 +37,7 @@ export default function GuidelinesPrompt() {
     setSaving(false);
   }
 
-  const { containerRef, titleId } = useModalA11y(() => close(false), { active: !!pending });
+  const { containerRef, titleId } = useModalA11y(() => close(false), { active: !!pending, focusPanel: true });
 
   async function agree() {
     setSaving(true);
