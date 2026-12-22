@@ -375,7 +375,7 @@ For Engineer 2. **[中文]** throughout. "This visit" must mean the same thing i
 
 **First screen.** Keep the first two points. Replace the third with:
 > - **We ask you this once.** Your answers cover every word you record this visit. You can change who hears any word before you send it.
-> - **You get one delete code.** It deletes every word you record this visit.
+> - **You get one delete code.** It deletes every recording you make this visit.
 
 **"Can everyone hear your voice?"**
 > If you say Yes, anyone on tiagongSG can hear your recordings once a checker approves them. If you say No, only the people checking words can hear them.
@@ -402,15 +402,15 @@ The last line matters: without it the first speaker could lose their code.
 > A checker listens before anyone else hears {it / them}.
 >
 > **Your delete code: {code}** [ Copy code ]
-> **This one code deletes every word you record this visit.** It stays the same if you record more. Write it down or copy it before you close this page: we can't show it to you again.
+> **This one code deletes every recording you make this visit.** It stays the same if you record more. Write it down or copy it before you close this page: we can't show it to you again.
 > To delete your recordings later, email the code to {email}. If you want only one word deleted, tell us which.
 >
 > **[ Record another word ]**
-> [ Delete this word ]  [ Delete all {n} words ] *(only from 2 words)*
+> [ Delete this recording ]  [ Delete all {n} recordings ] *(only from 2)*
 
 **Before deleting**
 - **Delete your recording of {word}?** This can't be undone. [ Delete it ] [ Keep it ]
-- **Delete all {n} words you recorded this visit?** This can't be undone. [ Delete them ] [ Keep them ]
+- **Delete all {n} recordings from this visit?** This can't be undone. [ Delete them ] [ Keep them ]
 
 **After:** *It's deleted.* / *All {n} are deleted.* If it fails: *Not deleted. Please check your internet and try again.*
 
@@ -437,6 +437,10 @@ For the CTO. **[中文]** throughout. Two things to settle in the code first: a 
 **If it fails:** *Not deleted. Please check your internet and try again.*
 **The link has ended:** add *To delete a recording, ask the person who sent you the link.*
 
+**If two people share one phone and one link:** the list must clear when a new person starts, or they could play and delete each other's recordings, even after a No. Small link on each word: **Someone else recording? Start again**
+> **Is someone else recording now?** They need to agree for themselves, so we'll ask them the questions again. This phone will stop showing the recordings made so far. {Your family member / The helper at Bedok AAC} can still delete them.
+> [ Yes, start again ] [ No, it's still me ]
+
 **On the link maker's list in Profile**, so they aren't puzzled: *Deleted by the speaker* in place of the recording.
 
 ---
@@ -452,3 +456,109 @@ Each goes live with its own feature, not before. English only.
 | 12 | Recording through a link | Add: "You can delete them yourself on the phone you used, while the link is open." |
 | 12 | How long we keep it, first point | "**You delete it, or ask us to.** Without an account, you can delete it before you close the page, or email us your delete code later. If you used a link, you can delete it on the same phone while the link is open, ask the person who sent it, or email us." |
 | Address code deleted | How long we keep it, last sentence | "We delete the coded internet address within 2 days." Also take out "for as long as we keep the recording". |
+
+---
+
+## 14. 中文 for sections 10, 11 and 12 (CLO, 23 Dec 2026)
+
+Copy the Chinese exactly. If an English line changes, ask the CLO for the matching Chinese. Still to come: section 12, two people sharing one phone.
+
+### Section 10: sign-up form (Engineer)
+
+Rows not listed here are fine as drafted: 1, 2, 4, 6, 7, 8, 10, 13, 14, 15, 16, 17, 19, 20, 22, 23, 25.
+
+| Row | English | 中文 |
+|---|---|---|
+| 3 | Family name (optional) | 姓氏（可以不填） |
+| 5 | Your family name shows only to signed-in members, in the People list. | 只有已登入的会员，才能在会员名单里看到您的姓氏。 |
+| 9 | I speak it. | 我会说。 |
+| 11 | Both. I speak some and want to learn more. | 两样都是。我会说一些，还想多学。 |
+| 12 | Gender (optional, tap again to clear) | 性别（可以不填，再按一次取消） |
+| 18 | Please pick one: I speak it, I want to learn it, or both. | 请选一项：我会说、我想学，或两样都是。 |
+| 21 | Your Google sign-in has timed out. Please sign in again. | Google 登入的时间过了，请再登入一次。 |
+| 24 | This account has been closed. | 这个账户已经关闭了。 |
+| 26 | Learners can ask me to teach them. | 我愿意教，想学的人可以来找我。 |
+| 27 | It's free, and you can say no to anyone. We call this being a Sin Seh (先生). | 这是免费教的，您也可以拒绝任何人。我们把愿意教的人叫做“先生”（Sin Seh），就是老师的意思。 |
+
+Not on the Engineer's list:
+
+| Where | English | 中文 |
+|---|---|---|
+| Label that stays in English today | Name people will see | 别人会看到的名字 |
+| Sign-in page | Keep your progress, and get credit for the words you record. | 保存您的学习进度，您录的词也会记在您的名下。 |
+| Role | Learner / I want to learn | 学习者 / 我想学 |
+| Role | Sin Seh / Learners can ask me to teach them | 先生（老师） / 想学的人可以找我教 |
+| Role | Both / I teach and learn | 两样都是 / 我教别人，自己也学 |
+| Role, and People list | Member / I'm not teaching or looking for a teacher | 会员 / 我不教，也不找老师 |
+| Profile | You're a member. If you'd like learners to find you, or want to find a Sin Seh, change your role in your profile. | 您是会员。如果您想让学习的人找到您，或者想找一位先生，可以在个人资料里更改身份。 |
+| Section 5 | choose "Sin Seh" in your profile | 在个人资料里选“先生（老师）” |
+
+先生 on its own usually means "Mr", so it always comes with 老师 beside it.
+
+### Section 11: recording without an account (Engineer 2)
+
+"This visit" is 在您关掉这个网页之前 ("before you close this page"). It can't be read as "today".
+
+**First screen, third point**
+- 这些问题只问一次。在您关掉这个网页之前，您录的每个词都用同样的回答。发送每个词之前，您都可以改由谁来听。
+- 您会拿到一个删除码。在您关掉这个网页之前录的词，都可以用它来删除。
+
+**Can everyone hear your voice?** 可以让大家听到您的声音吗？
+- 按“可以”，检查的人通过后，大家就能听到。按“不可以”，只有检查的人能听到。
+- **在您关掉这个网页之前，每个词都用这个回答。发送每个词之前，您都可以改。**
+
+**On each word, above Send**
+- Yes: 检查的人通过后，大家就能听到这个录音。 [ 更改 ]
+- No: 只有检查的人能听到这个录音。 [ 更改 ]
+
+**After "Change"**
+- 可以让大家听到这个录音吗？ [ 可以 ] [ 不可以 ]
+- 只改这一个词。后面的词还是用您原来的回答。
+
+**Another person on the same phone**
+- Link: 换别人录音？请重新开始
+- 现在换别人录音了吗？
+- 新来的人要自己同意。我们会再问一次这些问题，也会给一个新的删除码。
+- [ 是，重新开始 ] [ 不是，还是我 ]
+- 请先抄下您的删除码：{code}
+
+**Thank-you screen**
+- 谢谢您！
+- 您录了 {n} 个词。 (the same for 1 and more)
+- 别人听到之前，检查的人会先听。
+- 您的删除码：{code} [ 复制 ]
+- **这一个删除码，可以删除您关掉这个网页之前录的所有词。** 再录别的词，删除码也不会变。请在关掉网页之前抄下来或复制，因为我们不能再给您看一次。
+- 以后想删除录音，请把删除码用电邮发到 {email}。如果只想删除一个词，请告诉我们是哪个词。
+- [ 再录一个词 ]
+- [ 删除这个录音 ] [ 全部删除（{n} 个录音） ]
+
+**Before deleting**
+- 确定要删除“{word}”的录音吗？删除以后不能恢复。 [ 删除 ] [ 不删除 ]
+- 确定要把这 {n} 个录音全部删除吗？删除以后不能恢复。 [ 全部删除 ] [ 不删除 ]
+
+**After**
+- 已经删除了。 / {n} 个录音都已经删除了。
+- If it fails: 没有删除。请检查网络，再试一次。
+
+### Section 12: family link, speakers delete their own (CTO)
+
+**First screen, third point**
+- Family: 链接还能用的时候，您可以在这部手机上自己删除录音。您的家人也随时可以帮您删除。
+- Centre: 链接还能用的时候，您可以在这部手机上自己删除录音。在{place}帮您的人也随时可以帮您删除。
+
+**Thank-you screen**
+- 您的录音
+- 这些是在这部手机上录的词。
+- [ 听一听 ] [ 删除 ]
+
+**Before deleting**
+- 确定要删除“{word}”的录音吗？
+- 删除以后，谁也听不到，也不能恢复。
+- [ 删除 ] [ 不删除 ]
+
+**After**
+- 已经删除了。如果您愿意，可以再录一次。 [ 再录一次 ]
+- If it fails: 没有删除。请检查网络，再试一次。
+- Link ended: 如果想删除录音，请找给您链接的人。
+
+**Link maker's list in Profile:** 录音的人自己删除了
