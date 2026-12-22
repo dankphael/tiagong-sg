@@ -103,7 +103,11 @@ console.log("\nPart 3: English words on today's dictionary");
 const meaningOf = new Map(words.map(w => [w.id, (w.definitions || []).map(d => d.english).filter(Boolean).join("; ")]));
 const top = q => { const h = spellingSearch(real, q); return h.length ? meaningOf.get(h[0].entry.id) : ""; };
 const check = (name, ok) => { if (!ok) failed++; console.log(`  ${ok ? "PASS" : "FAIL"}  ${name}`); };
+for (const [q, not] of [["house", /home/i], ["road", /street/i]]) {
+  check(`"${q}" doesn't stand in for another word (CLO)`, !spellingSearch(real, q).some(h => not.test(meaningOf.get(h.entry.id))));
+}
 for (const [q, want] of [
+  ["sore", /ache/i], ["take a bath", /shower|bathe/i], ["take a shower", /shower|bathe/i],
   ["grandma", /grandmother/i], ["grandpa", /grandfather/i], ["mum", /^mother/i], ["Mum", /^mother/i], ["my mum", /^mother/i],
   ["dad", /^father/i], ["mother", /^mother/i], ["father", /^father/i], ["kid", /child/i], ["auntie", /aunt/i],
   ["goodnight", /good night/i], ["thanks", /thank you/i], ["bye", /goodbye/i], ["prawns", /shrimp/i], ["porridge", /congee/i],
