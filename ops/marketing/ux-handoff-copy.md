@@ -626,3 +626,20 @@ The word stays at the top, large, as now.
 - Third point → **The person who made the link deletes the recording or their account.**
 
 Terms, the consent text, the home page and /about don't promise recording without an account. No change.
+
+### 中文 for section 15 (CLO, 23 Dec 2026)
+
+| Where | 中文 |
+|---|---|
+| /record heading | 登入后，就可以录这个词 |
+| /record text | 免费的。登入后会回到这个词。录音会保存在您的账户里，您随时可以删除。 |
+| /record button | 登入，开始录音 |
+| Is an older relative recording? | 是家里的长辈要录音吗？ |
+| They don't need to sign in… | 他们不用登入。您做一个家人录音链接，发给他们。他们按一下链接，就可以录音。 |
+| Make a family link | 做一个家人录音链接 |
+| You'll sign in first… | 您要先登入，他们不用。 |
+| /contribute intro | 用手机就可以录音。先选一个词，再登入录音。免费的，您随时可以删除录音。 |
+| /contribute, under the dialects | 录音一发送，大家就能听到，也会显示您的名字，不显示姓氏。您可以在个人资料里改用别的名字，或者不显示名字。如果您未满18岁，只有检查的人能听到。 |
+| /sprint | 录音之前要先登入。免费的。 |
+
+The end of the welcome lesson is in English only today. If it gets Chinese, ask the CLO: the English changed after their draft.
