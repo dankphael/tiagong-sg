@@ -39,7 +39,7 @@ export default function BirthdatePrompt() {
         setTooYoung(true);
         return;
       }
-      if (!res.ok) throw new Error(data.error || "Couldn't save. Please try again.");
+      if (!res.ok) throw new Error(data.error || "没有保存。请再试一次。Couldn't save. Please try again.");
       setCurrentUser(u => ({ ...u, birthYear, voicePrivate: data.voicePrivate ?? null }));
     } catch (e) {
       setError(e.message);
@@ -50,10 +50,10 @@ export default function BirthdatePrompt() {
 
   return (
     <Sheet>
-      <AgeQuestion title="One quick question" onAnswer={save} busy={busy} />
-      {error && <p role="alert" style={{ color: "#A3271F", fontSize: "0.875rem", margin: "10px 0 0" }}>{error}</p>}
-      <button type="button" onClick={handleLogout} className="btn-ghost" style={{ marginTop: 8, width: "100%", minHeight: 44 }}>
-        Sign out instead
+      <AgeQuestion title="One quick question" titleZh="请回答一个问题" onAnswer={save} busy={busy} />
+      {error && <p role="alert" style={{ color: "#A3271F", fontSize: "1rem", margin: "10px 0 0" }}>{error}</p>}
+      <button type="button" onClick={handleLogout} className="btn-ghost" style={{ marginTop: 8, width: "100%", minHeight: 48, fontSize: "1rem" }}>
+        <span lang="zh-Hans">先登出</span> Sign out instead
       </button>
     </Sheet>
   );
@@ -61,7 +61,7 @@ export default function BirthdatePrompt() {
 
 function Sheet({ children }) {
   return (
-    <div role="dialog" aria-modal="true" aria-label="Your age"
+    <div role="dialog" aria-modal="true" aria-label="您的年龄 Your age"
       style={{ position: "fixed", inset: 0, background: "rgba(27,21,17,0.55)", zIndex: 1000, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
       <div className="card" style={{ width: "100%", maxWidth: 460, margin: 12, padding: 24, maxHeight: "90vh", overflowY: "auto" }}>
         {children}
