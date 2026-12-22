@@ -143,6 +143,12 @@ export default function CheckPage() {
           按“可以”，录音一发送，大家就能听到。按“不可以”，只有检查的人能听到。以后可以在个人资料里改。<br />
           If you say Yes, anyone on tiagongSG can hear your recordings straight away. If you say No, only the people checking words can hear them. You can change this later in your profile.
         </p>
+        {!queue.adult && (
+          <p style={{ ...text20, fontWeight: 700, margin: "0 0 20px" }}>
+            您的个人资料没有写明您已满18岁，所以现在只有检查的人能听到您的录音。<br />
+            Your profile doesn&apos;t say you are 18 or over, so for now only the people checking words can hear your recordings.
+          </p>
+        )}
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <button type="button" disabled={saving} onClick={() => answerVoice(true)} style={{ ...bigButton, ...ANSWER_STYLE.correct }}>可以 Yes</button>
           <button type="button" disabled={saving} onClick={() => answerVoice(false)} style={{ ...bigButton, background: "white", color: INK, border: "2px solid #CDBFA8" }}>不可以 No</button>
