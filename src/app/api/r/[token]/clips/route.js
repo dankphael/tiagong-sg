@@ -1,6 +1,6 @@
 import { withTransaction } from '@/lib/db';
 import { validateAudioFields, normalizeAudioMimeType } from '@/lib/audioUpload';
-import { findLink, heldCount, cleanNickname, creditFor, withNickname, HELD_CAP, UPLOAD_GAP_MS, FAMILY_CONSENT_VERSION } from '@/lib/familyLink';
+import { findLink, heldCount, newToken, hashToken, cleanNickname, creditFor, withNickname, HELD_CAP, UPLOAD_GAP_MS, FAMILY_CONSENT_VERSION } from '@/lib/familyLink';
 import { insertVariant } from '@/lib/variants';
 
 // POST {wordId, voicePublic, nickname, audioData, audioMimeType, durationMs} — public, no sign-in:
@@ -55,10 +55,11 @@ export async function POST(req, { params }) {
       }
 
       const nickname = cleanNickname(body.nickname);
+      const deleteToken = newToken(); // given once to this phone, see [cid]/route.js
       const c = await client.query(
         `INSERT INTO contributions (user_id, type, word_id, dialect, payload, status, family_link_id)
          VALUES ($1, 'pronunciation_audio', $2, $3, $4, $6, $5) RETURNING id`,
-        [link.maker_id, wordId, link.dialect, JSON.stringify({ source: 'family_link', nickname, voicePublic: yes }), link.id, publish ? 'published' : 'pending']
+        [link.maker_id, wordId, link.dialect, JSON.stringify({ source: 'family_link', nickname, voicePublic: yes, deleteHash: hashToken(deleteToken) }), link.id, publish ? 'published' : 'pending']
       );
       const contributionId = c.rows[0].id;
       const clip = await client.query(
@@ -76,9 +77,9 @@ export async function POST(req, { params }) {
           withNickname(await creditFor(link, client), nickname), {}, client
         );
       }
-      return { status: 201, body: { ok: true, public: publish, done: stats.n + 1, max: link.max_clips } };
+      return { status: 201, body: { ok: true, id: contributionId, deleteToken, public: publish, done: stats.n + 1, max: link.max_clips } };
     });
-    return Response.json(result.body, { status: result.status, headers: { 'Referrer-Policy': 'no-referrer' } });
+    return Response.json(result.body, { status: result.status, headers: { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
   } catch (err) {
     console.error('Error saving family clip:', err);
     return Response.json({ error: 'Not saved' }, { status: 500 });
