@@ -420,6 +420,8 @@ The last line matters: without it the first speaker could lose their code.
 
 ## 12. Family link: speakers delete their own recordings
 
+> **Built differently (#191, 23 Dec):** speakers can delete **until they close the page**, and the maker can delete after that. The words in #191 are approved and replace the ones below, except "Someone else recording? Start again", which is still wanted.
+
 For the CTO. **[中文]** throughout. Two things to settle in the code first: a speaker may delete **only** what was recorded on this phone, since several people can use one link; and whether it still works after the link ends. The words below assume **this phone only, and only while the link is open**.
 
 **First screen**, third point:
@@ -455,9 +457,9 @@ Each goes live with its own feature, not before. English only.
 |---|---|---|
 | 11 | Recording without an account | Add: "Your answers cover every word you record in one visit, unless you change them for a word. You get one delete code for all of them. A visit ends when you close or refresh the page, when someone else starts recording, or after 30 minutes without a recording." |
 | 11 | To delete a recording | "You can delete one word, or all the words from your visit, before you close the page. Later, email us your delete code. It covers every word from that visit; if you want only one deleted, tell us which." |
-| 12 | Recording through a link | Add: "You can delete them yourself on the phone you used, while the link is open." |
-| 12 | How long we keep it, first point | "**You delete it, or ask us to.** Without an account, you can delete it before you close the page, or email us your delete code later. If you used a link, you can delete it on the same phone while the link is open, ask the person who sent it, or email us." |
-| Address code deleted | How long we keep it, last sentence | "We delete the coded internet address within 2 days." Also take out "for as long as we keep the recording". |
+| 12 | Recording through a link | Add: "You can delete them yourself before you close the page. After that, ask the person who sent the link, or email us." |
+| 12 | How long we keep it, first point | "**You delete it, or ask us to.** Without an account, you can delete it before you close the page, or email us your delete code later. If you used a link, you can delete it before you close the page. After that, ask the person who sent it, or email us." |
+| Address code deleted | How long we keep it, last sentence | "Done in #195, in the section 'Without an account': a coded form of your internet address for up to two days" Also take out "for as long as we keep the recording". |
 
 ---
 
