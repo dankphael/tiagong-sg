@@ -270,7 +270,7 @@ function GuestHome({ progress }) {
             So far, <strong className="home-hero-count">{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)}</strong> dictionary words have a real voice.
           </p>
           <div className="home-hero-ctas">
-            <Link href="/sprint/teochew" className="btn-primary home-hero-record"><Mic size={18} aria-hidden /> Record a word</Link>
+            <Link href="/contribute?mode=record" className="btn-primary home-hero-record"><Mic size={18} aria-hidden /> Record a word</Link>
             <Link href="/learn" className="btn-on-dark">Learn a dialect</Link>
           </div>
           <div className="home-hero-progress">
@@ -278,10 +278,10 @@ function GuestHome({ progress }) {
             <div className="home-hero-bar" aria-hidden>
               <span style={{ width: `${recorded ? Math.max(1, (recorded / DICTIONARY_WORD_COUNT) * 100) : 0}%` }} />
             </div>
-            <p>{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)} words recorded.</p>
+            <p>{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)} words recorded. Pick a dialect to add the {recorded ? "next one" : "first"}.</p>
           </div>
-          {/* The button opens the Teochew list, so the ask names Teochew. */}
-          <p className="home-hero-note">Speak Teochew? Five words is enough to help.</p>
+          {/* "Record a word" opens a choice of all five dialects, signed in or out. */}
+          <p className="home-hero-note">Speak one of these dialects? Five words is enough to help.</p>
           <Link href="/welcome" className="home-hero-intro">New here? Take the 2-minute intro</Link>
         </div>
       </section>
