@@ -12,6 +12,7 @@ import { forgetDevice } from "@/lib/pushClient";
 import { REFERRAL_SESSION_KEY } from "@/lib/referralLabels";
 import { readAgeAnswer } from "@/lib/age";
 import { DICTIONARY_URL } from "@/lib/dictionaryUrl";
+import { createProgressSync } from "@/lib/progressSync";
 
 // Fired when today's streak is kept for the first time (contribution or
 // daily challenge). AppInstall listens for it to offer reminders.
@@ -102,6 +103,16 @@ export function AppProvider({ children }) {
   const [overlay, setOverlay] = useState({ variants: {}, newWords: [] });
   const [introDismissed, setIntroDismissed] = useState(false);
   const [bookmarks, setBookmarks] = useState({}); // { [wordId]: true }
+
+  // Saves progress only once the server's copy has loaded for this member.
+  const [progressSync] = useState(() => createProgressSync({
+    getToken: () => localStorage.getItem("auth_token"),
+    send: (token, changes) => fetch("/api/users/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ changes }),
+    }),
+  }));
 
   const dialect = dialects.find(d => d.id === selectedDialect) || null;
 
@@ -236,8 +247,10 @@ export function AppProvider({ children }) {
         }
         if (data.user) {
           localStorage.setItem("auth_token", data.token);
+          sessionExpiredRef.current = false;
           setCurrentUser(data.user);
           restoreProgress(data.user.progress);
+          const loaded = progressSync.loaded(data.user.id, data.user.progress);
           if (data.user.xp != null) setXp(data.user.xp);
           if (data.user.streak != null) setStreak(data.user.streak);
           if (data.user.lastDailyDate) {
@@ -246,7 +259,7 @@ export function AppProvider({ children }) {
             // challenge itself is done comes from the server when it says.
             setDailyCompleted(data.user.challengeDoneToday ?? data.user.lastDailyDate === sgToday());
           }
-          mergeGuestProgress();
+          if (loaded) mergeGuestProgress();
           loadBookmarks(data.token);
           setRegisteredUsers(prev => prev.some(u => u.id === data.user.id) ? prev : [...prev, data.user]);
           setSuccessMessage(`Successfully signed in. Welcome, ${data.user.firstName}!`);
@@ -281,8 +294,9 @@ export function AppProvider({ children }) {
         localStorage.setItem("auth_token", data.token);
         try { sessionStorage.removeItem(REFERRAL_SESSION_KEY); } catch { /* private mode */ }
         markNameNoteSeen(data.user.id); // they have just chosen their name
+        sessionExpiredRef.current = false;
         setCurrentUser(data.user);
-        mergeGuestProgress();
+        if (progressSync.loaded(data.user.id, data.user.progress)) mergeGuestProgress();
         loadBookmarks(data.token);
         setRegisteredUsers(prev => prev.some(u => u.id === data.user.id) ? prev : [...prev, data.user]);
         setPendingGoogle(null);
@@ -339,6 +353,7 @@ export function AppProvider({ children }) {
     forgetDevice(localStorage.getItem("auth_token"));
     localStorage.removeItem("auth_token");
     localStorage.removeItem(GUEST_KEY);
+    progressSync.clear();
     setCurrentUser(null);
     setPendingGoogle(null);
     setAuthError(null);
@@ -448,6 +463,7 @@ export function AppProvider({ children }) {
           if (data?.user) {
             setCurrentUser(data.user);
             restoreProgress(data.user.progress);
+            progressSync.loaded(data.user.id, data.user.progress);
             if (data.user.xp != null) setXp(data.user.xp);
             if (data.user.streak != null) setStreak(data.user.streak);
             if (data.user.lastDailyDate) {
@@ -483,21 +499,11 @@ export function AppProvider({ children }) {
   // Debounced progress persistence
   useEffect(() => {
     if (!currentUser) return;
-    const token = localStorage.getItem("auth_token");
-    if (!token) return;
     const tid = setTimeout(() => {
-      fetch("/api/users/progress", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({
-          lastDialect: selectedDialect,
-          knownCards,
-          completedCategories: progress,
-        }),
-      }).then(res => {
-        if (res.status === 401) { handleSessionExpired(); return; }
-        if (!res.ok) showToast("Couldn't save your progress — check your connection", "error");
-      }).catch(() => showToast("Couldn't save your progress — check your connection", "error"));
+      progressSync.save({ lastDialect: selectedDialect, knownCards, completedCategories: progress }).then(result => {
+        if (result === "expired") handleSessionExpired();
+        else if (result === "failed") showToast("Couldn't save your progress — check your connection", "error");
+      });
     }, 1500);
     return () => clearTimeout(tid);
   }, [knownCards, progress, selectedDialect, currentUser]);
