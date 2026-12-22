@@ -7,6 +7,7 @@ import Image from "next/image";
 import ConsentNote from "@/components/ConsentNote";
 import { Mars, Venus, BookOpen, PenLine, Handshake } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
+import NamePreview from "@/components/NamePreview";
 import { dialects } from "@/data/staticData";
 import DialectSeal from "@/components/DialectSeal";
 import { AgeGatedSignIn } from "@/components/AgeGate";
@@ -62,7 +63,7 @@ function SignInContent() {
 
   function submitCompletion() {
     const errors = {};
-    if (!form.firstName.trim()) errors.firstName = "Please enter your first name";
+    if (!form.firstName.trim()) errors.firstName = "Please enter the name people will see";
     if (!form.languageInterest) errors.languageInterest = "Pick a dialect you're learning";
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) return;
@@ -93,16 +94,17 @@ function SignInContent() {
 
           <div className="form-grid-2" style={{ display: "grid", gap: 12, marginBottom: 16 }}>
             <div>
-              <label htmlFor="signin-first-name" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>First name</label>
-              <input id="signin-first-name" className="input" type="text" value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))} placeholder="First name" aria-describedby="signin-first-name-hint" />
+              <label htmlFor="signin-first-name" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Name people will see</label>
+              <input id="signin-first-name" className="input" type="text" value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))} placeholder="e.g. Ah Hock" autoComplete="given-name" aria-describedby="signin-first-name-hint" />
               <div id="signin-first-name-hint" style={{ fontSize: "0.875rem", color: "#5E4F3E", marginTop: 4, lineHeight: 1.4 }}><span lang="zh-Hans" style={{ display: "block", fontFamily: "var(--font-chinese)" }}>别人会看到这个名字。如果不想让人看到您的姓氏，这里就不要写。</span>This is the name others see. Leave out your family name if you&apos;d rather not show it.</div>
               {fieldErrors.firstName && <div style={{ fontSize: "0.875rem", color: "#A3271F", marginTop: 4 }}>{fieldErrors.firstName}</div>}
             </div>
             <div>
               <label htmlFor="signin-last-name" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Last name</label>
-              <input id="signin-last-name" className="input" type="text" value={form.lastName} onChange={e => setForm(f => ({ ...f, lastName: e.target.value }))} placeholder="Last name" />
+              <input id="signin-last-name" className="input" type="text" value={form.lastName} onChange={e => setForm(f => ({ ...f, lastName: e.target.value }))} placeholder="e.g. Tan" autoComplete="family-name" />
             </div>
           </div>
+          <NamePreview firstName={form.firstName} lastName={form.lastName} />
 
           <div style={{ marginBottom: 16 }}>
             <div id="signin-dialect-label" style={{ fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Which dialect are you learning?</div>
