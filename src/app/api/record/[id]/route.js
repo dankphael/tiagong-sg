@@ -3,7 +3,7 @@ import { recordableEntry } from '@/lib/recordable';
 import { isSprintId, sprintCard, SPRINT_PREFIX } from '@/lib/sprint';
 import { validateAudioFields, normalizeAudioMimeType } from '@/lib/audioUpload';
 import {
-  heldCount, guestKey, cleanNickname, HELD_CAP, CONSENT_VERSION, GUEST_PER_DAY, GUEST_SITE_PER_DAY, GUEST_PER_WORD,
+  heldCount, guestKey, dropOldGuestKeys, cleanNickname, HELD_CAP, CONSENT_VERSION, GUEST_PER_DAY, GUEST_SITE_PER_DAY, GUEST_PER_WORD,
   newToken, hashToken, validTokenShape,
 } from '@/lib/familyLink';
 
@@ -81,6 +81,7 @@ export async function POST(req, { params }) {
         [JSON.stringify({ audioClipId: clip.rows[0].id }), cid]);
       return { contributionId: cid, deleteToken: code };
     });
+    await dropOldGuestKeys().catch(err => console.error('Removing guest codes failed:', err));
     return Response.json({ id: contributionId, deleteToken, left: GUEST_PER_DAY - counts.mine - 1 }, { status: 201, headers });
   } catch (err) {
     console.error('Error saving guest recording:', err);
