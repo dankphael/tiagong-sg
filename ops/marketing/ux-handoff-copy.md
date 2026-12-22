@@ -642,4 +642,4 @@ Terms, the consent text, the home page and /about don't promise recording withou
 | /contribute, under the dialects | 录音一发送，大家就能听到，也会显示您的名字，不显示姓氏。您可以在个人资料里改用别的名字，或者不显示名字。如果您未满18岁，只有检查的人能听到。 |
 | /sprint | 录音之前要先登入。免费的。 |
 
-The end of the welcome lesson is in English only today. If it gets Chinese, ask the CLO: the English changed after their draft.
+The end of the welcome lesson is in English only today. If it gets Chinese: 问问家里人，“谢谢”用方言怎么说。您可以登入后录音，也可以做一个家人录音链接，让他们不用登入就能录音。 (link on 做一个家人录音链接)
