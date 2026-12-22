@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from "react";
-import { Mic, Play, Copy, Send, X } from "lucide-react";
+import { Mic, Play, Copy, Send, X, UserPlus } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import { withVia } from "@/lib/referralClient";
@@ -51,7 +51,10 @@ export default function FamilyLinksCard() {
   const [confirmDelete, setConfirmDelete] = useState(null);
   const [reload, setReload] = useState(0);
   const [quest, setQuest] = useState(null);
+  const [next, setNext] = useState(null); // "Next person": { id, label, error }
   const audioRef = useRef(null);
+  const readyRef = useRef(null);
+  const nextRef = useRef(null);
 
   useEffect(() => {
     if (!currentUser) return;
@@ -75,6 +78,21 @@ export default function FamilyLinksCard() {
     const t = setTimeout(() => document.getElementById("family-link")?.scrollIntoView({ block: "start", behavior: "instant" }), 300);
     return () => clearTimeout(t);
   }, [loaded]);
+
+  // The new link shows at the top of the card; "Next person" may be far below.
+  useEffect(() => {
+    if (!ready?.next) return;
+    readyRef.current?.focus({ preventScroll: true });
+    readyRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [ready]);
+
+  // Bring the whole "Next person" box into view, not only its first lines.
+  const nextId = next?.id;
+  useEffect(() => {
+    if (!nextId) return;
+    nextRef.current?.focus({ preventScroll: true });
+    nextRef.current?.scrollIntoView({ block: "center", behavior: "instant" });
+  }, [nextId]);
 
   if (!currentUser) return null;
   const dName = id => dialects.find(d => d.id === id)?.name || id;
@@ -101,6 +119,31 @@ export default function FamilyLinksCard() {
       setReload(n => n + 1);
     } catch {
       showToast("Network error. Please try again.", "error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Closes this link and opens one for the next speaker. The server copies
+  // only the dialect and the credit choice.
+  async function nextPerson() {
+    setBusy(true);
+    try {
+      const res = await fetch("/api/family-links", {
+        method: "POST", headers: auth(true),
+        body: JSON.stringify({ replaces: next.id, label: next.label.trim() || null }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) { setNext(n => ({ ...n, error: d.error || "Couldn't make the new link. Please try again." })); return; }
+      saveToken(d.id, d.token);
+      setReady({
+        url: withVia(`${window.location.origin}${d.path}`), dialectName: dName(d.dialect),
+        credit: d.credit || NEUTRAL, next: true,
+      });
+      setNext(null); setMaking(false);
+      setReload(n => n + 1);
+    } catch {
+      setNext(n => ({ ...n, error: "Network error. Please try again." }));
     } finally {
       setBusy(false);
     }
@@ -167,8 +210,8 @@ export default function FamilyLinksCard() {
       )}
 
       {ready && (
-        <div style={{ background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: 12, padding: 14, marginBottom: 14 }}>
-          <div style={{ fontWeight: 700, fontSize: "1rem", color: "#1B1511", marginBottom: 6 }}>Your link is ready</div>
+        <div ref={readyRef} tabIndex={-1} style={{ scrollMarginTop: 80, background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: 12, padding: 14, marginBottom: 14 }}>
+          <div style={{ fontWeight: 700, fontSize: "1rem", color: "#1B1511", marginBottom: 6 }}>{ready.next ? "The next person's link is ready" : "Your link is ready"}</div>
           <div style={{ fontSize: "0.875rem", wordBreak: "break-all", color: "#1B1511", marginBottom: 10 }}>{ready.url}</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             <a href={`https://wa.me/?text=${encodeURIComponent(whatsappText(ready.url, ready.dialectName))}`} target="_blank" rel="noopener noreferrer" style={{ ...dark, background: "#2F6B5A", textDecoration: "none" }}>
@@ -238,13 +281,35 @@ export default function FamilyLinksCard() {
                   <div style={{ fontSize: "0.9375rem", color: "#1B1511" }}>
                     <strong>{l.label || "Family link"}</strong> · {dName(l.dialect)} · {l.recorded} of {l.max_clips} recorded · {l.open ? `ends ${ends}` : "closed"}
                   </div>
-                  {l.open && (
-                    <div style={{ display: "flex", gap: 6 }}>
-                      {url && <button type="button" onClick={() => copy(url)} style={light}><Copy size={15} aria-hidden="true" /> Copy</button>}
-                      <button type="button" onClick={() => closeLink(l.id)} style={light}><X size={15} aria-hidden="true" /> Close link</button>
+                  {!l.closed_at && (
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                      {next?.id !== l.id && (
+                        <button type="button" onClick={() => setNext({ id: l.id, label: "", error: null })} style={dark}>
+                          <UserPlus size={16} aria-hidden="true" /> <span><span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)" }}>下一位</span> Next person</span>
+                        </button>
+                      )}
+                      {l.open && url && <button type="button" onClick={() => copy(url)} style={light}><Copy size={15} aria-hidden="true" /> Copy</button>}
+                      {l.open && <button type="button" onClick={() => closeLink(l.id)} style={light}><X size={15} aria-hidden="true" /> Close link</button>}
                     </div>
                   )}
                 </div>
+                {next?.id === l.id && !l.closed_at && (
+                  <div ref={nextRef} tabIndex={-1} style={{ border: "1px solid #EBE1CF", borderRadius: 12, padding: 14, marginTop: 10 }}>
+                    <p style={{ fontSize: "1rem", color: "#1B1511", margin: "0 0 10px", lineHeight: 1.5 }}>
+                      This closes the link above and makes a new one in {dName(l.dialect)}{l.credit_place ? ` at ${l.credit_place}` : ""}. The recordings stay.
+                    </p>
+                    <label htmlFor="next-label" style={{ display: "block", fontSize: "0.9375rem", fontWeight: 600, marginBottom: 6 }}>
+                      Who&apos;s next? <span style={{ fontWeight: 400, color: "#5E4F3E" }}>(optional, only you see this)</span>
+                    </label>
+                    <input id="next-label" autoComplete="off" value={next.label} onChange={e => setNext(n => ({ ...n, label: e.target.value }))} maxLength={40} placeholder="e.g. Ah Kong"
+                      style={{ width: "100%", minHeight: 44, fontSize: "1rem", padding: "8px 12px", borderRadius: 10, border: "1.5px solid #CDBFA8", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box" }} />
+                    {next.error && <p role="alert" style={{ fontSize: "1rem", color: "#A3271F", margin: "0 0 12px", lineHeight: 1.5 }}>{next.error}</p>}
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                      <button type="button" onClick={nextPerson} disabled={busy} style={{ ...dark, opacity: busy ? 0.5 : 1 }}>Close it and make a new link</button>
+                      <button type="button" onClick={() => setNext(null)} disabled={busy} style={light}>Cancel</button>
+                    </div>
+                  </div>
+                )}
                 {l.clips.length > 0 && (
                   <ul style={{ listStyle: "none", padding: 0, margin: "8px 0 0", display: "flex", flexDirection: "column", gap: 6 }}>
                     {l.clips.map(c => (

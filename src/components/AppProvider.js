@@ -226,7 +226,7 @@ export function AppProvider({ children }) {
       .then(res => res.json().then(data => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
         if (!ok) {
-          setAuthError(data.detail || data.error || "Google sign-in failed");
+          setAuthError(data.error || "Google sign-in failed");
           return { needsProfile: false, signedIn: false };
         }
         if (data.needsProfile) {
@@ -274,7 +274,7 @@ export function AppProvider({ children }) {
       .then(res => res.json().then(data => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
         if (!ok || !data.user) {
-          setAuthError(data.detail || data.error || "Failed to complete profile");
+          setAuthError(data.error || "Failed to complete profile");
           return false;
         }
         localStorage.setItem("auth_token", data.token);
