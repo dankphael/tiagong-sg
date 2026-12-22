@@ -15,7 +15,7 @@ import {
 import Signboard from "@/components/Signboard";
 import ContributionModal from "@/components/ContributionModal";
 import AddWordFlow from "@/components/contribute/AddWordFlow";
-import SignedOutStudio from "@/components/contribute/SignedOutStudio";
+import SignedOutStudio, { MicTestCard } from "@/components/contribute/SignedOutStudio";
 import RecordMode from "@/components/contribute/RecordMode";
 
 const TYPE_LABELS = {
@@ -271,6 +271,8 @@ export default function ContributePage({ searchParams }) {
                 : <button key={t.id} type="button" className="card task-card" onClick={t.onClick}>{inner}</button>;
             })}
           </div>
+
+          <MicTestCard after={<button type="button" className="btn-primary" onClick={() => setView("record")}>Record a word</button>} />
 
           <details className="card rewards-details">
             <summary>How Builder points work</summary>

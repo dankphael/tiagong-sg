@@ -52,19 +52,7 @@ export default function SignedOutStudio({ next }) {
         </div>
       </section>
 
-      <section className="card" style={card} aria-labelledby="mic-title">
-        <h2 id="mic-title" style={heading}><Zh>试一试麦克风</Zh>Try your microphone</h2>
-        <p style={body}>
-          <Zh>最多录 5 秒，听听自己的声音。这个测试只留在您的手机里，我们不会保存，也不会发送出去。</Zh>
-          Record up to 5 seconds and hear yourself. This test stays on your phone. We don&apos;t save it or send it anywhere.
-        </p>
-        <BigRecorder local maxMs={5000} afterTest={
-          <div role="status" style={{ textAlign: "center" }}>
-            <p style={{ ...body, color: "#1B1511" }}><Zh>就是这么简单。现在录一个真正的词，好吗？</Zh>That&apos;s all there is to it. Ready to record a real word?</p>
-            {pickWord}
-          </div>
-        } />
-      </section>
+      <MicTestCard after={pickWord} />
 
       <section id="pick-word" className="card" style={{ ...card, scrollMarginTop: 80 }} aria-labelledby="pick-title">
         <h2 id="pick-title" style={heading}><Zh>选一个词</Zh>Pick a word</h2>
@@ -101,5 +89,25 @@ export default function SignedOutStudio({ next }) {
         </div>
       </section>
     </>
+  );
+}
+
+// "Try your microphone": a 5-second test that stays on the phone. Shown
+// signed out and, for members (elders sign in too), on the Contribute menu.
+export function MicTestCard({ after }) {
+  return (
+      <section className="card" style={card} aria-labelledby="mic-title">
+        <h2 id="mic-title" style={heading}><Zh>试一试麦克风</Zh>Try your microphone</h2>
+        <p style={body}>
+          <Zh>最多录 5 秒，听听自己的声音。这个测试只留在您的手机里，我们不会保存，也不会发送出去。</Zh>
+          Record up to 5 seconds and hear yourself. This test stays on your phone. We don&apos;t save it or send it anywhere.
+        </p>
+        <BigRecorder local maxMs={5000} afterTest={
+          <div role="status" style={{ textAlign: "center" }}>
+            <p style={{ ...body, color: "#1B1511" }}><Zh>就是这么简单。现在录一个真正的词，好吗？</Zh>That&apos;s all there is to it. Ready to record a real word?</p>
+            {after}
+          </div>
+        } />
+      </section>
   );
 }

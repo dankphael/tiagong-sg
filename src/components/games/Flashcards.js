@@ -139,7 +139,7 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
             )}
             <div className={`card-inner ${flipped ? "flipped" : ""}`} style={{ height: "100%", width: "100%" }}>
               <div className="card-face" {...hiddenFaceProps(flipped)} style={{ background: `linear-gradient(135deg, ${dialect.color}, color-mix(in srgb, ${dialect.color} 70%, ${dialect.accent}))`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", borderRadius: 20 }}>
-                <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.92)", textTransform: "uppercase", marginBottom: 14 }}>Tap to reveal meaning</div>
+                <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.92)", textTransform: "uppercase", marginBottom: 14, padding: "0 56px", textAlign: "center" }}>Tap to reveal meaning</div>
                 <div className="romanized" style={{ fontSize: "clamp(1.75rem, 9vw, 2.75rem)", fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>
                   {currentCard?.phrase}
                 </div>
