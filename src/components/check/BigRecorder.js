@@ -135,7 +135,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
       )}
       {state === "asking" && (
         <div role="status" style={{ fontSize: "1.25rem", color: "#1B1511", textAlign: "center", lineHeight: 1.5 }}>
-          <span lang="zh-Hans" style={{ display: "block", fontFamily: "var(--font-chinese)" }}>手机问您的时候，请允许使用麦克风。</span>
+          <span lang="zh-Hans" style={{ display: "block", fontFamily: "var(--font-chinese)" }}>手机问您的时候，请按“允许”。</span>
           Allow the microphone when your phone asks.
         </div>
       )}
