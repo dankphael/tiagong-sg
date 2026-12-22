@@ -9,6 +9,7 @@
 // some real entries can't match yet.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { SEARCH_SYNONYMS } from "../src/data/searchSynonyms.js";
 import { buildKeys, spellingSearch, level1, level2, level3, toSimplified } from "../src/lib/spellingSearch.js";
 
 const entry = (id, dialect, romanized, traditional, simplified, english, extra = {}) => ({
@@ -97,5 +98,28 @@ for (const q of ["tsiah pa bue", "chia̍h-pá-bōe", "jiak pa buay", "jiak", "�
   console.log(`  ${q.padEnd(16)} ${String(h.length).padStart(4)} results; top: ${h.slice(0, 3).map(x => x.entry.label + (x.close ? " [close]" : "")).join(" | ") || "—"}`);
 }
 
-if (failed) { console.error(`\n${failed} spec case(s) failed`); process.exit(1); }
-console.log("\nAll spec cases passed");
+// Part 3: English words, on today's dictionary. These must all pass.
+console.log("\nPart 3: English words on today's dictionary");
+const meaningOf = new Map(words.map(w => [w.id, (w.definitions || []).map(d => d.english).filter(Boolean).join("; ")]));
+const top = q => { const h = spellingSearch(real, q); return h.length ? meaningOf.get(h[0].entry.id) : ""; };
+const check = (name, ok) => { if (!ok) failed++; console.log(`  ${ok ? "PASS" : "FAIL"}  ${name}`); };
+for (const [q, want] of [
+  ["grandma", /grandmother/i], ["grandpa", /grandfather/i], ["mum", /^mother/i], ["Mum", /^mother/i], ["my mum", /^mother/i],
+  ["dad", /^father/i], ["mother", /^mother/i], ["father", /^father/i], ["kid", /child/i], ["auntie", /aunt/i],
+  ["goodnight", /good night/i], ["thanks", /thank you/i], ["bye", /goodbye/i], ["prawns", /shrimp/i], ["porridge", /congee/i],
+  ["eat", /eat/i], ["to eat", /^(to )?eat$/i], ["eggs", /^egg/i], ["noodle", /noodles/i], ["ear", /^ear/i], ["neighbour", /neighbor/i],
+]) check(`${q} → ${top(q) || "nothing"}`, want.test(top(q)));
+check("dad brings no close matches", spellingSearch(real, "dad").every(h => !h.close));
+check("a word not in the dictionary still finds nothing exact", !spellingSearch(real, "helicopter").some(h => !h.close));
+
+const seen = new Set();
+const before = failed;
+for (const row of SEARCH_SYNONYMS) {
+  for (const w of row) { if (seen.has(w)) check(`"${w}" is in two rows`, false); seen.add(w); }
+  const missing = row.filter(w => !spellingSearch(real, w).some(h => !h.close));
+  if (missing.length) check(`finds nothing: ${missing.join(", ")}`, false);
+}
+check(`all ${seen.size} everyday words find an entry, each in one row`, failed === before);
+
+if (failed) { console.error(`\n${failed} case(s) failed`); process.exit(1); }
+console.log("\nAll cases passed");
