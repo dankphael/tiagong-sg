@@ -46,6 +46,8 @@ export function sprintCard(dialect, conceptId) {
     characters: characters || c.characters || '',
     romanisation: b.romanisation || '',
     english: c.english || '',
+    // The concept's Mandarin meaning, or this dialect's own where it differs.
+    mandarin: b.mandarin || c.mandarin || '',
     unconfirmed: !!b.doubt || !b.characters || !b.romanisation,
   };
 }
