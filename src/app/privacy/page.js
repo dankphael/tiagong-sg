@@ -168,7 +168,7 @@ export default function PrivacyPage() {
       <p style={{ ...p, fontWeight: 600, marginBottom: 6 }}>If you&apos;re 13 to 17</p>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
         <li style={li}>You can make your own account. Read this page with a parent if anything is unclear.</li>
-        <li style={li}>Your recordings aren&apos;t public. Only the people checking words can hear them. You can delete them yourself at any time, under &ldquo;Your contributions&rdquo; in <Link href="/contribute">Contribute</Link>. You or your parent can also ask us to, no questions asked.</li>
+        <li style={li}>New recordings you make aren&apos;t public. Only the people checking words can hear them. Any that were already public before we made this change stay public until you delete them. You can delete your recordings yourself at any time, under &ldquo;Your contributions&rdquo; in <Link href="/contribute">Contribute</Link>. You or your parent can also ask us to, no questions asked.</li>
         <li style={li}>Never share your phone number, school or address with anyone you meet here, and never meet anyone from the site without your parent knowing.</li>
       </ul>
       <p style={p}>
