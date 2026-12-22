@@ -71,24 +71,28 @@ function SignInContent() {
     );
   }
 
+  // Someone sent here from a word wants to get back to it: no picture or
+  // benefits, so the first question is on the first screen.
+  const fromWord = /^\/(record\/|word\/|dictionary\?(.*&)?word=)/.test(next || "");
+
   return (
-    <div className="signin-wrap fade-up">
-      <div className="signin-art" aria-hidden="true">
+    <div className={`signin-wrap fade-up${fromWord ? " signin-wrap--short" : ""}`}>
+      {!fromWord && <div className="signin-art" aria-hidden="true">
         <Image src="/images/page-signin.webp" alt="" fill sizes="(max-width: 768px) 100vw, 480px" />
-      </div>
+      </div>}
       <div className="card signin-card" style={{ padding: 36, textAlign: "center" }}>
         <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", fontWeight: 600, color: "#1B1511", marginBottom: 8 }}>Sign in to tiagongSG</h1>
-        <p style={{ color: "#6E5B46", fontSize: "0.9375rem", marginBottom: 24 }}>
+        {!fromWord && <p style={{ color: "#6E5B46", fontSize: "0.9375rem", marginBottom: 24 }}>
           <Bi t={SIGN_IN_LINE} />
-        </p>
+        </p>}
 
-        <div style={{ textAlign: "left", marginBottom: 28, display: "flex", flexDirection: "column", gap: 10 }}>
+        {!fromWord && <div style={{ textAlign: "left", marginBottom: 28, display: "flex", flexDirection: "column", gap: 10 }}>
           {BENEFITS.map(({ icon: Icon, text }, i) => (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: "0.875rem", color: "#5E4F3E" }}>
               <Icon size={16} color="#A3271F" style={{ flexShrink: 0 }} /> {text}
             </div>
           ))}
-        </div>
+        </div>}
 
         {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ? (
           <AgeGatedSignIn>

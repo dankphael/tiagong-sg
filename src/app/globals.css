@@ -926,6 +926,10 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   .signin-card { border-radius: 0 0 16px 16px !important; }
 }
 
+.signin-wrap--short { grid-template-columns: 1fr; max-width: 460px; padding-top: 16px; }
+.signin-wrap--short .signin-card { border-radius: 16px !important; padding: 20px !important; }
+.signin-wrap--short h1 { font-size: 1.375rem !important; }
+
 /* ── Badges ── */
 .badge-row { display: flex; flex-wrap: wrap; gap: 14px 8px; }
 .badge-item { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; }
