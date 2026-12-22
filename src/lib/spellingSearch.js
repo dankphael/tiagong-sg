@@ -13,6 +13,7 @@
 // the spec's test cases in Node.
 
 import { TRAD_SIMP_PAIRS } from "../data/tradToSimp.js";
+import { SEARCH_SYNONYMS } from "../data/searchSynonyms.js";
 
 // ── Level 1: plain fold ────────────────────────────────────────────────
 
@@ -137,6 +138,49 @@ export function toSimplified(s) {
 
 const HAN = /\p{Script=Han}/u;
 
+// ── English meanings ──────────────────────────────────────────────────
+
+// Plurals, roughly: the same trim on both sides, so egg/eggs and
+// noodle/noodles meet. It doesn't have to be a real word.
+function stem(w) {
+  if (w.length < 4 || w.endsWith("ss")) return w;
+  if (/(s|x|ch|sh)es$/.test(w)) return w.slice(0, -2);
+  return w.endsWith("s") ? w.slice(0, -1) : w;
+}
+
+// Lower case, apostrophes dropped, other punctuation as spaces, stemmed.
+function englishWords(s) {
+  return String(s || "").toLowerCase().replace(/['’]/g, "").split(/[^a-z0-9]+/).filter(Boolean).map(stem).join(" ");
+}
+
+// "to eat" and "eat", "my mum" and "mum" are the same question.
+function bareEnglish(s) {
+  return englishWords(s).replace(/^(?:to|a|an|the|my) (?=.)/, "");
+}
+
+// "Grandmother (paternal)" → "grandmother"; "Son/Child" → "son", "child".
+function senses(meaning) {
+  return meaning.replace(/\([^)]*\)/g, " ").split(/[;/,]/).map(bareEnglish).filter(Boolean);
+}
+
+const SAME_MEANING = new Map();
+for (const row of SEARCH_SYNONYMS) {
+  const words = [...new Set(row.map(bareEnglish))];
+  for (const w of words) SAME_MEANING.set(w, words.filter(x => x !== w));
+}
+
+// 0 for no match; see matchRank for the numbers.
+function englishRank(keys, q) {
+  if (!q.english) return 0;
+  const { english, same } = q;
+  if (keys.senses.includes(english)) return 1.5;
+  if (same.some(w => keys.senses.includes(w))) return 1.6;
+  if (keys.english.some(m => m.includes(` ${english} `))) return 2.5;
+  if (same.some(w => keys.english.some(m => m.includes(` ${w} `)))) return 2.6;
+  if (keys.english.some(m => m.includes(` ${english}`))) return 2.8;
+  return 0;
+}
+
 // ── Index and search ──────────────────────────────────────────────────
 
 // Builds the search keys for one entry. `entry` is a dictionary card with
@@ -154,6 +198,9 @@ export function buildKeys(entry) {
     // query in either script matches.
     chinese: [...new Set([...chinese, ...chinese.map(toSimplified)])],
     meanings: (entry.meanings || []).filter(Boolean).map(m => m.toLowerCase()),
+    // The English ones as padded words, and split into separate senses.
+    english: (entry.meanings || []).filter(m => m && !HAN.test(m)).map(m => ` ${englishWords(m)} `),
+    senses: (entry.meanings || []).filter(m => m && !HAN.test(m)).flatMap(senses),
   };
 }
 
@@ -161,6 +208,11 @@ export function buildKeys(entry) {
 //   1 exact headword (level 1)   2 starts with (level 1)
 //   3 contains (level 1), or English/Mandarin meaning
 //   4 same sounds (level 2)      5 close (level 3, only if `allowClose`)
+// English meanings fit between those, so "mother" lists Mother before
+// Grandmother:
+//   1.5 is the whole meaning     1.6 so is a word that means the same
+//   2.5 has it as a word         2.6 has a word that means the same
+//   2.8 a word starts with it    3   has those letters anywhere
 export function matchRank(keys, dialect, q, allowClose) {
   if (!q.raw) return 0;
 
@@ -173,10 +225,15 @@ export function matchRank(keys, dialect, q, allowClose) {
     return 0;
   }
 
+  const en = englishRank(keys, q);
   if (q.l1) {
     if (keys.head1 === q.l1) return 1;
     if (keys.l1.some(k => k === q.l1)) return 1;
+    if (en && en < 2) return en;
     if (keys.l1.some(k => k.startsWith(q.l1))) return 2;
+  }
+  if (en) return en;
+  if (q.l1) {
     if (keys.l1.some(k => k.includes(q.l1))) return 3;
   }
   if (keys.meanings.some(m => m.includes(q.lower))) return 3;
@@ -194,6 +251,7 @@ export function matchRank(keys, dialect, q, allowClose) {
 // Folds the query once; per-dialect forms are worked out on first use.
 export function prepareQuery(raw) {
   const trimmed = String(raw || "").trim();
+  const english = HAN.test(trimmed) ? "" : bareEnglish(trimmed);
   const cache2 = {};
   const cache3 = {};
   return {
@@ -201,6 +259,8 @@ export function prepareQuery(raw) {
     lower: trimmed.toLowerCase(),
     han: HAN.test(trimmed),
     simp: toSimplified(trimmed),
+    english,
+    same: SAME_MEANING.get(english) || [],
     l1: level1(trimmed),
     l2: d => (cache2[d] ??= level2(trimmed, d)),
     l3: d => (cache3[d] ??= level3(trimmed, d)),
@@ -226,7 +286,10 @@ export function spellingSearch(items, rawQuery, { preferredDialect = null, minBe
   };
 
   let hits = run(false);
-  if (hits.length < minBeforeClose && !q.han) hits = run(true);
+  // An English word that was found needs no guesses at how it might sound:
+  // "dad" is Father, not every word that sounds like "ta".
+  const foundEnglish = hits.some(h => h.rank === 1.5 || h.rank === 1.6);
+  if (hits.length < minBeforeClose && !q.han && !foundEnglish) hits = run(true);
 
   hits.sort((a, b) =>
     a.rank - b.rank
