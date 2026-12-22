@@ -225,7 +225,7 @@ spelling. Anything saved on an old id would lose its card. The GM counted on
 | #120 | eng/flip-card-buttons | conflict | `Flashcards.js` imports: keep #89's `UncheckedBadge` and #120's `FlipToggle`. |
 | #122 | eng/welcome-scroll-toasts | conflict | `AppProvider.js` `awardXp`: put #85's "points" text inside #122's `if (toast) { … }`. |
 | #123 | eng/answer-grid-odd | clean | |
-| #142 | eng/public-names | clean, **retarget** (base integration/next) | First name is the public default. After #117. Migration group 4 (#129, at `70defa5` or later) already uses this default. |
+| #142 | eng/public-names | clean, **retarget** (base integration/next) | First name is the public default. After #117. Migration group 4 (#129, at `70defa5` or later) already uses this default. **#151's name lines (consent text, /terms, recorder) go live together with #142, never before.** |
 | #154 | eng/no-sound-message | clean | Hear it says so when the phone makes no sound (member report, 5 Dec). No database change. |
 | #124 | eng/merge-small-topics | conflict, **retarget** (base eng/plainer-labels, so after #85) | `Flashcards.js`: #124's `gameDecks` import (`smallTopicIds`, `MIXED_TOPIC`); keep #116's comment above `deckFor`, a line both PRs add. |
 | #117 | eng/founding-contributors | clean | Founding Contributors; nickname or no name for public credit. Migration 8 first. After #136: **Engineer rebases and re-runs #136's 78 tests; nobody else resolves it.** |
