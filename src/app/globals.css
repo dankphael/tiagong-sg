@@ -1482,8 +1482,9 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 /* Headings that a link scrolls to (contribute ?mode=record): clear of the top bar. */
 #pick-title, #record-title { scroll-margin-top: 88px; }
 
-/* "How Builder points work": a 44px tap target. */
-.rewards-details summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+/* "How Builder points work": a 44px tap target. Padding, not flex: flex
+   removes the arrow that shows it opens. */
+.rewards-details summary { padding-block: 10px; min-height: 44px; cursor: pointer; }
 
 /* Record page: each recording is one card. Play and who it's by on top;
    votes, Report and Remove in one row below. */

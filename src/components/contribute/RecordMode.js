@@ -73,7 +73,7 @@ export default function RecordMode({ onExit }) {
         </div>
       </div>
 
-      <h2 id="record-title" className="flow-title">Give these words a voice</h2>
+      <h2 id="record-title" tabIndex={-1} className="flow-title">Give these words a voice</h2>
       <div className="chip-row" role="group" aria-label="Dialect" style={{ justifyContent: "flex-start", marginBottom: 18 }}>
         {dialects.map(d => (
           <button key={d.id} type="button" className="filter-chip" aria-pressed={dialect === d.id} onClick={() => chooseDialect(d.id)}>{d.name}</button>

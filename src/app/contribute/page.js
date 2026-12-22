@@ -87,7 +87,11 @@ export default function ContributePage({ searchParams }) {
   const [openedRecord, setOpenedRecord] = useState(0);
   const openRecord = () => { setView("record"); setOpenedRecord(n => n + 1); };
   useEffect(() => {
-    if (openedRecord) document.getElementById("record-title")?.scrollIntoView({ block: "start", behavior: "instant" });
+    if (!openedRecord) return;
+    const title = document.getElementById("record-title");
+    title?.scrollIntoView({ block: "start", behavior: "instant" });
+    // The button that was pressed is gone, so focus would fall back to the page.
+    title?.focus({ preventScroll: true });
   }, [openedRecord]);
   useEffect(() => {
     if (!ready || params?.mode !== "record" || scrolledToRecord.current) return;
