@@ -84,10 +84,13 @@ export function Nav() {
       </Link>
 
       <div id="nav-links" className={`nav-links${open ? " open" : ""}`}>
+        {/* First, so the people who need bigger text find it. */}
+        <div className="nav-mobile-only" style={{ width: "100%" }}>
+          <TextSizeControl className="text-size--menu" showTitle />
+        </div>
         {link("/learn", "Learn", "learn")}
         {PRIMARY.map(([href, label, screen]) => link(href, label, screen))}
         <div className="nav-mobile-only" style={{ width: "100%" }}>
-          <TextSizeControl className="text-size--menu" showTitle />
           {SECONDARY.map(([href, label]) => link(href, label, href.slice(1)))}
           {currentUser && (
             <>

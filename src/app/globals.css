@@ -451,10 +451,10 @@ textarea, select { font-size: 1rem !important; }
 .text-size-btn:disabled { opacity: 0.4; cursor: default; }
 .text-size-btn:focus-visible { outline: 3px solid var(--color-gold-light, #E8D4A8); outline-offset: 2px; }
 .text-size-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.text-size--menu { width: 100%; justify-content: flex-start; gap: 10px; padding: 8px 12px 12px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 6px; }
+.text-size--menu { width: 100%; justify-content: flex-start; gap: 8px; padding: 8px 12px 12px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 6px; }
 .text-size--menu .text-size-btn { min-width: 56px; min-height: 48px; }
 .text-size-title { color: var(--color-cream); font-weight: 700; font-size: 1rem; margin-right: auto; white-space: nowrap; }
-.text-size--menu .text-size-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; color: var(--color-cream); font-size: 1rem; min-width: 5.5em; text-align: center; }
+.text-size--menu .text-size-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; color: var(--color-cream); font-size: 1rem; min-width: 3.9em; text-align: center; }
 .nav-link {
   color: var(--color-on-dark-muted); font-family: var(--font-sans); font-size: 0.9375rem;
   letter-spacing: 0.2px; cursor: pointer; font-weight: 500;
@@ -706,7 +706,6 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 }
 .home-hero-lede { margin-top: 18px; max-width: 560px; font-size: clamp(1rem, 1.6vw, 1.1875rem); line-height: 1.6; color: var(--color-on-dark); }
 .home-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
-.home-hero-count { color: #fff; font-weight: 700; white-space: nowrap; }
 .home-hero-record { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; font-size: 1rem; text-decoration: none; }
 .home-hero-ctas > .btn-on-dark { min-height: 48px; font-size: 1rem; }
 .home-hero-progress { max-width: 420px; margin-top: 22px; font-size: 1rem; line-height: 1.5; color: var(--color-on-dark); }
@@ -866,7 +865,6 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   .home-hero-cn { color: #7A5718; }
   .home-hero-title { color: var(--color-text); font-size: clamp(3rem, 4.8vw, 4rem); }
   .home-hero-lede, .home-hero-progress, .home-hero-note, .home-hero-intro { color: var(--color-text-secondary); }
-  .home-hero-count { color: var(--color-text); }
   .home-hero-bar { background: var(--color-border); }
   .home-hero-bar > span { background: var(--color-primary); }
   .home-hero .btn-on-dark { color: var(--color-text); border-color: var(--color-text-muted); background: rgba(255,252,246,0.75); }
