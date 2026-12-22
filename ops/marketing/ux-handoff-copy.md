@@ -375,7 +375,7 @@ For Engineer 2. **[中文]** throughout. "This visit" must mean the same thing i
 
 **First screen.** Keep the first two points. Replace the third with:
 > - **We ask you this once.** Your answers cover every word you record this visit. You can change who hears any word before you send it.
-> - **You get one delete code.** It deletes every recording you make this visit.
+> - **You get one delete code.** It deletes every recording you make this visit. You can also delete a recording straight after you make it.
 > - If you don't record for 30 minutes, we'll ask again and give you a new delete code.
 
 **"Can everyone hear your voice?"**
@@ -503,7 +503,7 @@ Not on the Engineer's list:
 
 **First screen, third point**
 - 这些问题只问一次。在您关掉这个网页之前，您录的每个词都用同样的回答。发送每个词之前，您都可以改由谁来听。
-- 您会拿到一个删除码。在您关掉这个网页之前录的词，都可以用它来删除。
+- 您会拿到一个删除码。在您关掉这个网页之前录的词，都可以用它来删除。录完以后，您也可以马上删除。
 - 如果超过30分钟没有录音，我们会再问一次，也会给您一个新的删除码。
 
 **Can everyone hear your voice?** 可以让大家听到您的声音吗？
