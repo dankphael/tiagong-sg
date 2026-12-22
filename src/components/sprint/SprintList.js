@@ -31,7 +31,7 @@ export default function SprintList({ dialect, title, categories }) {
       <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", color: "#1B1511", margin: "4px 0 6px" }}>{title}</h1>
       <p style={{ fontSize: "1rem", color: "#5E4F3E", margin: "0 0 16px", lineHeight: 1.55 }}>
         <span style={{ fontFamily: "var(--font-chinese)" }}>{dialect.chinese}</span> {dialect.name}. Tap a word to say it your way, or to hear recordings already there.
-        No account needed. Recordings made without an account are checked before anyone hears them.
+        No account needed. Recordings made without an account are checked before anyone else hears them.
       </p>
       {failed && <p style={{ fontSize: "1rem", color: "#A3271F" }}>Couldn&apos;t load the list. Please try again later.</p>}
       {data && (
