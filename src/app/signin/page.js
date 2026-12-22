@@ -11,6 +11,7 @@ import SignUpForm, { Bi, SignUpError } from "@/components/SignUpForm";
 import { signUpError, SIGN_IN_LINE } from "@/lib/signUpCopy";
 import { ageFromBirth, readAgeAnswer, ADULT_AGE } from "@/lib/age";
 import { dialects } from "@/data/staticData";
+import { safeNext } from "@/lib/safeNext";
 import { AgeGatedSignIn } from "@/components/AgeGate";
 
 const BENEFITS = [
@@ -18,20 +19,6 @@ const BENEFITS = [
   { icon: PenLine, text: "Contribute words, examples, and recordings" },
   { icon: Handshake, text: "Learn alongside your family and other learners" },
 ];
-
-// Only ever redirect within the site — an attacker-controlled ?next= must
-// never be honored as an open redirect.
-function safeNext(raw) {
-  if (!raw || typeof raw !== "string") return null;
-  // Browsers read "/\x" as "//x", another site, so check where it really goes.
-  try {
-    const url = new URL(raw, "https://site.invalid");
-    if (!raw.startsWith("/") || url.origin !== "https://site.invalid") return null;
-    return url.pathname + url.search + url.hash;
-  } catch {
-    return null;
-  }
-}
 
 function SignInContent() {
   const router = useRouter();
