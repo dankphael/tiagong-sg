@@ -1,6 +1,7 @@
 import { query, withTransaction } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
 import { clawbackXp } from '@/lib/contribXp';
+import { deleteContribution } from '@/lib/deleteContribution';
 import { takeBackFamilyQuest } from '@/lib/familyLink';
 import { safely } from '@/lib/savepoint';
 
@@ -23,7 +24,7 @@ export async function DELETE(req, { params }) {
   try {
     const { id } = await params;
 
-    const variantResult = await query(`SELECT id, dialect, contribution_id FROM word_variants WHERE id = $1`, [id]);
+    const variantResult = await query(`SELECT id, dialect, contribution_id, payload FROM word_variants WHERE id = $1`, [id]);
     if (variantResult.rows.length === 0) {
       return Response.json({ error: 'Variant not found' }, { status: 404 });
     }
@@ -32,12 +33,7 @@ export async function DELETE(req, { params }) {
     if (variant.contribution_id != null) {
       const owner = await query(`SELECT user_id FROM contributions WHERE id = $1`, [variant.contribution_id]);
       if (owner.rows[0]?.user_id === decoded.userId) {
-        await withTransaction(async (client) => {
-          await clawbackXp(client, variant.contribution_id);
-          await client.query(`DELETE FROM word_variants WHERE id = $1`, [id]);
-          await client.query(`DELETE FROM audio_clips WHERE contribution_id = $1`, [variant.contribution_id]);
-          await client.query(`DELETE FROM contributions WHERE id = $1 AND user_id = $2`, [variant.contribution_id, decoded.userId]);
-        });
+        await withTransaction(client => deleteContribution(client, variant.contribution_id));
         return Response.json({ success: true, deleted: 'own' }, { status: 200 });
       }
     }
@@ -51,6 +47,13 @@ export async function DELETE(req, { params }) {
 
     await withTransaction(async (client) => {
       await client.query(`DELETE FROM word_variants WHERE id = $1`, [id]);
+      // A new word's own recording has no contribution_id (contributions/[id]/
+      // review): its audio stops playing publicly, and the word stays.
+      if (variant.contribution_id == null && variant.payload?.audioClipId) {
+        await client.query(
+          `UPDATE contributions SET payload = payload || '{"audioPrivate": true}'::jsonb
+            WHERE type = 'new_word' AND id = (SELECT contribution_id FROM audio_clips WHERE id = $1)`, [variant.payload.audioClipId]);
+      }
       if (variant.contribution_id != null) {
         await client.query(`UPDATE contributions SET status = 'removed', updated_at = CURRENT_TIMESTAMP WHERE id = $1`, [variant.contribution_id]);
         // Removed content keeps none of the XP it earned.

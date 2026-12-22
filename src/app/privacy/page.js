@@ -138,6 +138,8 @@ export default function PrivacyPage() {
       <h2 style={h2}>Your choices</h2>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
         <li style={li}><strong>Change your profile</strong> any time in <Link href="/profile">Profile</Link>.</li>
+        <li style={li}><strong>Change who can hear you</strong> in <Link href="/profile">Profile</Link>. If you change to No, recordings you&apos;ve already made stop being public too.</li>
+        <li style={li}><strong>Delete anything you added</strong> in <Link href="/contribute">Contribute</Link>, under &ldquo;Your contributions&rdquo;. This deletes the recording itself, even one we turned down or took down.</li>
         <li style={li}><strong>Turn notifications off</strong> in Profile, or in your phone&apos;s settings.</li>
         <li style={li}><strong>See what we hold, or correct it:</strong> email us.</li>
         <li style={li}><strong>Delete your account and everything in it:</strong> open <Link href="/profile">Profile</Link>, scroll to the bottom and tap &ldquo;Delete my account…&rdquo;. It happens straight away. Can&apos;t sign in? Email us at {CONTACT_EMAIL} from the address you sign in with, and we&apos;ll do it within 7 days.</li>

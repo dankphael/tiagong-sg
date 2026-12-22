@@ -17,6 +17,7 @@ import ContributionModal from "@/components/ContributionModal";
 import AddWordFlow from "@/components/contribute/AddWordFlow";
 import SignedOutStudio, { MicTestCard } from "@/components/contribute/SignedOutStudio";
 import RecordMode from "@/components/contribute/RecordMode";
+import DeleteMine from "@/components/contribute/DeleteMine";
 
 const TYPE_LABELS = {
   correction: "Correction",
@@ -50,7 +51,7 @@ function describe(s) {
       ? { label: "Live · the community upvoted it", tone: "ok" }
       : { label: `Live${s.score ? ` · score ${s.score > 0 ? "+" : ""}${s.score}` : ""}`, tone: "live", more, when: "with its first upvote" };
     case "rejected": return { label: "Not added", tone: "no" };
-    case "removed": return { label: "Removed by a custodian", tone: "no" };
+    case "removed": return { label: "Taken down by a checker (not public)", tone: "no" };
     case "review_only": return { label: "Kept for checking only (not public)", tone: "ok" };
     default: return { label: s.status, tone: "wait" };
   }
@@ -72,7 +73,7 @@ const STATUS_COLORS = {
 export default function ContributePage({ searchParams }) {
   const params = use(searchParams);
   const router = useRouter();
-  const { currentUser, showToast, apiWords, overlay, loadDictionary, ready } = useApp();
+  const { currentUser, showToast, apiWords, overlay, loadDictionary, refreshOverlay, setXp, ready } = useApp();
   useEffect(() => { if (currentUser) loadDictionary(); }, [currentUser, loadDictionary]);
 
   const [view, setView] = useState(params?.type === "new_word" ? "add" : params?.mode === "record" ? "record" : "menu");
@@ -337,6 +338,12 @@ export default function ContributePage({ searchParams }) {
                             {d.more ? <span>{s.xp_earned ? " · " : ""}+{d.more} points {d.when}</span> : null}
                           </span>
                         </div>
+                        <DeleteMine id={s.id} what={text || TYPE_LABELS[s.type]} isRecording={s.type === "pronunciation_audio"} earned={s.xp_earned || 0}
+                          onDeleted={() => {
+                            if (s.xp_earned > 0) setXp(x => Math.max(0, x - s.xp_earned));
+                            showToast("Deleted", "success");
+                            refresh(); refreshOverlay();
+                          }} />
                       </li>
                     );
                   })}
