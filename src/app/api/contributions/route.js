@@ -148,14 +148,21 @@ export async function POST(req) {
         );
         const contribution = updated.rows[0];
 
-        if (!voicePrivate) {
+        // Said No while this was being saved? Then nothing goes public.
+        // (Waits for that answer, which hides only what was already saved.)
+        const now = voicePrivateBecause((await client.query(`SELECT ${VOICE_COLUMNS} FROM users WHERE id = $1 FOR UPDATE`, [decoded.userId])).rows[0]);
+        if (now && !voicePrivate) {
+          await client.query(`UPDATE contributions SET status = 'review_only' WHERE id = $1`, [contributionId]);
+          contribution.status = 'review_only';
+        }
+        if (!voicePrivate && !now) {
           const contributorName = await resolveContributorName(decoded.userId, client);
           await insertVariant(contribution, contributorName, {}, client);
         }
 
         const xpAwarded = await awardSubmitXp(client, decoded.userId, contribution);
         const streak = await keepStreakSafely(client, decoded.userId);
-        return { ...contribution, xpAwarded, xpOnConfirm: voicePrivate ? 0 : CONTRIB_XP[type].confirmed, streak };
+        return { ...contribution, xpAwarded, xpOnConfirm: contribution.status === 'review_only' ? 0 : CONTRIB_XP[type].confirmed, streak };
       });
 
       return Response.json(contribution, { status: 201 });

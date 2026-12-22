@@ -146,8 +146,8 @@ export default function CheckPage() {
         <p style={{ ...text20, color: "#5E4F3E", margin: "0 0 20px" }}>
           {queue.adult ? (
             <>
-              按“可以”，录音一发送，大家就能听到。按“不可以”，只有检查的人能听到。<br />
-              If you say Yes, anyone on tiagongSG can hear your recordings straight away. If you say No, only the people checking words can hear them.
+              按“可以”，录音一发送，大家就能听到。按“不可以”，只有检查的人能听到，您以前的录音也不会再公开。<br />
+              If you say Yes, anyone on tiagongSG can hear your recordings straight away. If you say No, only the people checking words can hear them, and any you made before stop being public.
             </>
           ) : (
             <>

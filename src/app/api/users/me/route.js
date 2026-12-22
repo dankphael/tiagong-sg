@@ -45,6 +45,8 @@ export async function DELETE(req) {
 
     await withTransaction(async (client) => {
       const mine = `SELECT id FROM contributions WHERE user_id = $1`;
+      // A new word's own recording has a public row tied to it only by clip id.
+      await client.query(`DELETE FROM word_variants WHERE payload->>'audioClipId' IN (SELECT id::text FROM audio_clips WHERE contribution_id IN (${mine}))`, [decoded.userId]);
       await client.query(`DELETE FROM audio_clips WHERE contribution_id IN (${mine})`, [decoded.userId]);
       await client.query(`DELETE FROM word_variants WHERE contribution_id IN (${mine})`, [decoded.userId]);
       await client.query('DELETE FROM users WHERE id = $1', [decoded.userId]);

@@ -7,6 +7,7 @@ import { Mars, Venus } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { getAvatar } from "@/lib/avatar";
 import PublicCreditName from "@/components/PublicCreditName";
+import VoiceSetting from "@/components/VoiceSetting";
 import NamePreview from "@/components/NamePreview";
 import { Bi } from "@/components/SignUpForm";
 import { ROLE_OPTIONS, MEMBER_LINE } from "@/lib/signUpCopy";
@@ -235,6 +236,7 @@ export default function ProfilePage() {
                         </div>
                       </div>
                       <PublicCreditName credit={credit} onSaved={setCredit} onChangeName={() => openEdit(true)} />
+                      <VoiceSetting />
                       <div style={{ display: "flex", gap: 8 }}>
                         <button className="btn-secondary" onClick={() => openEdit()} style={{ flex: 1 }}>
                           Edit Profile
