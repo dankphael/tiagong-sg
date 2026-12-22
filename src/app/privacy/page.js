@@ -72,7 +72,7 @@ export default function PrivacyPage() {
       <p style={p}>
         To delete a recording you made without an account: you can delete one word, or all the words from your visit, before
         you close the page. Later, email us your delete code. It covers every word from that visit; if you want only one
-        deleted, tell us which. If you used a link, you can delete your recordings before you close the page.
+        deleted, tell us which. If you used a link, you can delete your recordings before you close or refresh the page.
         After that, ask the person who sent it, or email us.
       </p>
 
@@ -128,25 +128,29 @@ export default function PrivacyPage() {
         <strong>Recordings made without an account</strong>{" "}have no end date. We keep them until one of these happens:
       </p>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
-        <li style={li}><strong>You ask for it to be deleted.</strong>{" "}You can delete it yourself straight after recording, or email us your delete code later. If you used a link, you can delete it before you close the page. After that, ask the person who sent it, or email us.</li>
+        <li style={li}><strong>You delete it, or ask us to.</strong>{" "}You can delete it yourself straight after recording, or email us your delete code later. If you used a link, you can delete it before you close or refresh the page. After that, ask the person who sent it, or email us.</li>
         <li style={li}><strong>A checker turns it down.</strong></li>
         <li style={li}><strong>For a link:</strong>{" "}the person who made it deletes the recording or their account.</li>
       </ul>
       {/* Taking down a public clip (api/variants/[id], api/admin/reports/[id])
           marks it 'removed' and keeps the audio. Change this if that changes. */}
       <p style={p}>
-        If we take down a recording that&apos;s already public, we still keep a copy. Only our checkers and, for a link, the
-        person who made it can hear it. You can still ask us to delete it.
+        If we take down a recording that&apos;s already public, we still keep a copy. Only you (if you were signed in when you
+        recorded it), our checkers and, for a link, the person who made it can hear it. You can still delete it from your
+        account, or ask us to.
       </p>
       <p style={p}>
-        When a recording is deleted or stops being public, copies may stay in caches for up to an hour, so a phone or
-        browser may still play it until then.
+        If we turn down a new word you sent, its recording stays until you delete it. Only you and our checkers can hear it.
+      </p>
+      <p style={p}>
+        When a recording is deleted or stops being public, some phones and browsers may still be able
+        to play it for up to an hour.
       </p>
 
       <h2 style={h2}>Your choices</h2>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
         <li style={li}><strong>Change your profile</strong> any time in <Link href="/profile">Profile</Link>.</li>
-        <li style={li}><strong>Change who can hear you</strong> in <Link href="/profile">Profile</Link>. If you change to No, recordings you&apos;ve already made stop being public too.</li>
+        <li style={li}><strong>Change who can hear you</strong> in <Link href="/profile">Profile</Link>. If you change to No, recordings you&apos;ve already made stop being public too. This doesn&apos;t change recordings other people made through your links. They gave their own answer.</li>
         <li style={li}><strong>Delete anything you added</strong> in <Link href="/contribute">Contribute</Link>, under &ldquo;Your contributions&rdquo;. This deletes the recording itself, even one we turned down or took down.</li>
         <li style={li}><strong>Turn notifications off</strong> in Profile, or in your phone&apos;s settings.</li>
         <li style={li}><strong>See what we hold, or correct it:</strong> email us.</li>
@@ -164,7 +168,7 @@ export default function PrivacyPage() {
       <p style={{ ...p, fontWeight: 600, marginBottom: 6 }}>If you&apos;re 13 to 17</p>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
         <li style={li}>You can make your own account. Read this page with a parent if anything is unclear.</li>
-        <li style={li}>Your recordings aren&apos;t public. Only the people checking words can hear them. You or your parent can ask us to delete them at any time, no questions asked.</li>
+        <li style={li}>Your recordings aren&apos;t public. Only the people checking words can hear them. You can delete them yourself at any time, under &ldquo;Your contributions&rdquo; in <Link href="/contribute">Contribute</Link>. You or your parent can also ask us to, no questions asked.</li>
         <li style={li}>Never share your phone number, school or address with anyone you meet here, and never meet anyone from the site without your parent knowing.</li>
       </ul>
       <p style={p}>

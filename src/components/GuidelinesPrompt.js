@@ -77,7 +77,7 @@ export default function GuidelinesPrompt() {
           <li style={item}><strong>Keep your details private.</strong> Never share your phone number, address, school, NRIC, bank details or passwords, in comments or messages.</li>
           <li style={item}><strong>Never send money</strong> to anyone you met here.</li>
           <li style={item}><strong>Meeting up?</strong> Meet in a public place and tell your family where you&apos;re going. Under 18? A parent must know and agree first.</li>
-          <li style={item}><strong>Record only people who agree</strong>, and never a child under 13. Most recordings are public.</li>
+          <li style={item}><strong>Record only people who agree</strong>, and never a child under 13. Most recordings are public, so tell them that first.</li>
           <li style={item}><strong>Something feels wrong?</strong> Use <strong>Report</strong> or <strong>Block</strong>. We read every report, and reports about children first.</li>
         </ul>
 
