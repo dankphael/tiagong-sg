@@ -461,7 +461,7 @@ Each goes live with its own feature, not before. English only.
 
 ## 14. 中文 for sections 10, 11 and 12 (CLO, 23 Dec 2026)
 
-Copy the Chinese exactly. If an English line changes, ask the CLO for the matching Chinese. Still to come: section 12, two people sharing one phone.
+Copy the Chinese exactly. If an English line changes, ask the CLO for the matching Chinese.
 
 ### Section 10: sign-up form (Engineer)
 
@@ -562,3 +562,11 @@ Not on the Engineer's list:
 - Link ended: 如果想删除录音，请找给您链接的人。
 
 **Link maker's list in Profile:** 录音的人自己删除了
+
+**Two people sharing one phone**
+- Link: 换别人录音？请重新开始
+- 现在换别人录音了吗？
+- 新来的人要自己同意，所以我们会再问一次这些问题。这部手机不会再显示之前的录音。
+- Family: 您的家人还是可以删除那些录音。
+- Centre: 在{place}帮您的人还是可以删除那些录音。
+- [ 是，重新开始 ] [ 不是，还是我 ]
