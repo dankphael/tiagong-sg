@@ -1,6 +1,6 @@
 'use client';
 
-import { SCALES } from "@/lib/useTextScale";
+import { TEXT_SCALES as SCALES } from "@/lib/textSize";
 
 export default function TextSizeButtons({ scale, setScale }) {
   const at = SCALES.indexOf(scale);

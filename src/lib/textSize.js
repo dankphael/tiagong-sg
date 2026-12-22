@@ -6,8 +6,10 @@
 export const TEXT_SCALES = [1, 1.2, 1.45];
 export const TEXT_SCALE_KEY = "tg_text_scale";
 const EVENT = "tg-text-scale";
+let memory = null; // used when storage is blocked (private mode)
 
 export function readTextScale() {
+  if (memory !== null) return memory;
   try {
     const v = Number(localStorage.getItem(TEXT_SCALE_KEY));
     return TEXT_SCALES.includes(v) ? v : 1;
@@ -22,7 +24,7 @@ export function applyTextScale(scale) {
 
 export function setTextScale(scale) {
   if (!TEXT_SCALES.includes(scale)) return;
-  try { localStorage.setItem(TEXT_SCALE_KEY, String(scale)); } catch {}
+  try { localStorage.setItem(TEXT_SCALE_KEY, String(scale)); memory = null; } catch { memory = scale; }
   applyTextScale(scale);
   window.dispatchEvent(new Event(EVENT));
 }
