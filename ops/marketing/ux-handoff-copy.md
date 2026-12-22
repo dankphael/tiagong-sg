@@ -322,51 +322,31 @@ Checked against `cto/age-box` on 22 Dec 2026. `/privacy` is English only. Set "L
 
 For the Engineer. Checked against `integration/next` (f21be05), 23 Dec 2026. All lines are **[中文]**: a grandparent may be filling this in.
 
-**Order: ask why they're here first,** then the dialect, then the name. Today the form asks "Which dialect are you learning?" and has "Learner" already chosen, so a fluent speaker has to say something untrue.
+The Engineer's list of 25 lines (`signup-wording.md` in the shared notes) is the base. All of it is fine except these rows:
 
-> # Almost there
-> Signed in as {email}. Just a few questions. You can change your answers later in your profile.
+| Row | English | Why |
+|---|---|---|
+| 3 | **Family name (optional)** | Matches the hint above it, which says "family name". |
+| 5 | **Your family name shows only to signed-in members, in the People list.** | Same word as row 3. |
+| 9 | **I speak it.** | Being asked for help is now a separate choice (row 26). |
+| 11 | **Both. I speak some and want to learn more.** | Same. |
+| 18 | **Please pick one: I speak it, I want to learn it, or both.** | Matches the buttons. |
+| 26, new | ☐ **Learners can ask me to teach them.** | Shown after row 9 or 11 is chosen, to members 18 and over. **Not ticked.** |
+| 27, new | **It's free, and you can say no to anyone. We call this being a Sin Seh (先生).** | Small text under row 26. |
 
-**Question 1. What brings you here?** (nothing chosen in advance)
-
-| Button | Small text |
-|---|---|
-| **I speak a dialect** | I can record words or help check them. |
-| **I want to learn** | Lessons, games and the dictionary. |
-| **Both** | I speak some and want to learn more. |
-
-If "I speak a dialect" or "Both", and the member is 18 or over, show a tick box, **not ticked**:
-
-> ☐ **Learners can ask me to teach them.**
-> It's free, and you can say no to anyone. We call this being a **Sin Seh** (先生).
-
-**Question 2, by answer:**
-- I speak a dialect: **Which dialect do you speak?** Small: *Speak more than one? Choose the one you know best. You can add the others later.*
-- I want to learn: **Which dialect do you want to learn?**
-- Both: **Which dialect do you want to start with?**
-
-**Question 3.** The name box and its hint stay. "Last name" becomes **Family name (optional)**. The preview's "Your last name shows only…" becomes **Your family name shows only to signed-in members, in the People list.**
-
-**Gender** (optional, tap again to clear): unchanged.
-
-**Button:** learners, **Start learning**. Everyone else, **Finish**. While saving: **Setting up…**
-
-**If something is missing:**
-- *Please choose what brings you here.*
-- *Please choose a dialect.*
-- *Please enter the name people will see.*
+**If family name is left blank, save it blank.** Today the server fills it in again from Google (`lastName || googleData.lastName`), and signed-in members would then see a name the person chose to leave out.
 
 **What to save.** No database change is needed:
 
 | Answer | Tick box | `role` |
 |---|---|---|
-| I speak a dialect | ticked | `mentor` |
-| I speak a dialect | not ticked | `none` |
+| I speak it | ticked | `mentor` |
+| I speak it | not ticked | `none` |
 | Both | ticked | `both` |
 | Both | not ticked | `mentee` |
-| I want to learn | not shown | `mentee` |
+| I want to learn it | not shown | `mentee` |
 
-Why the tick box: `mentor` and `both` list someone as a Sin Seh and let learners send them requests. Someone who only wants to record words shouldn't be signed up for that without being asked.
+Why the tick box: `mentor` and `both` list someone as a Sin Seh, with an "Ask to be my Sin Seh" button. Someone who only wants to record words shouldn't be signed up for that without being asked.
 
 `none` shows as "Exploring" on the People list and "You're exploring the community" in Profile. That's odd for a speaker, so change them to:
 - People list: **Member**
@@ -381,7 +361,7 @@ The profile's own role buttons should use the same words:
 | Mentee | **Learner** | I want to learn |
 | Mentor | **Sin Seh** | Learners can ask me to teach them |
 | Both | **Both** | I teach and learn |
-| Observer | **Member** | No teaching requests |
+| Observer | **Member** | I'm not teaching or looking for a teacher |
 
 If those change, section 5's "choose 'Mentor' in your profile" becomes **choose "Sin Seh" in your profile**.
 
