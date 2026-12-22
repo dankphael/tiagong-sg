@@ -46,7 +46,7 @@ function Shell({ children, dialect, progress }) {
 }
 
 export default function CheckPage() {
-  const { currentUser, ready } = useApp();
+  const { currentUser, setCurrentUser, ready } = useApp();
   const [dialectId, setDialectId] = useState(null);
   const [queue, setQueue] = useState(null); // { words, voicePublic, counted }
   const [loadError, setLoadError] = useState(null);
@@ -128,6 +128,8 @@ export default function CheckPage() {
       try {
         const res = await fetch("/api/users/voice-consent", { method: "POST", headers: authHeaders(true), body: JSON.stringify({ voicePublic: v }) });
         if (!res.ok) throw new Error();
+        const saved = await res.json();
+        setCurrentUser(u => (u ? { ...u, voicePrivate: saved.voicePrivate } : u));
         setQueue(q => ({ ...q, voicePublic: v }));
       } catch {
         setSaveError("没有保存。/ Not saved. Please try again.");

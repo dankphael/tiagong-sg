@@ -1,5 +1,5 @@
 // Fails if someone who isn't a known adult (18+) can have a recording made
-// public from /check, name themselves or a place on a family link, or make
+// public from /check, Contribute or a word page, name themselves or a place on a family link, or make
 // themselves an adult by sending an age. Also checks that recordings kept
 // private for that reason can't become public later: /check promises it.
 //
@@ -62,8 +62,9 @@ const Q = await import(`../src/app/api/review/queue/route.js`);
 const A = await import(`../src/app/api/review/answer/route.js`);
 const L = await import(`../src/app/api/family-links/route.js`);
 const G = await import(`../src/app/api/r/[token]/route.js`);
-await db.exec(`UPDATE users SET guidelines_accepted_at = now()`).catch(() => {});
-for (const [id, name, adult, status] of [[1,'new adult (birth date only)',true,'published'],[2,'teen whose old age field says 30',false,'review_only'],[3,'older member (age field only)',true,'published'],[4,'nothing saved',false,'review_only'],[5,'new adult who said No',true,'review_only']]) {
+const { TERMS_VERSION } = await import(`../src/lib/terms.js`);
+await db.query(`UPDATE users SET guidelines_accepted_at = now(), terms_version = $1`, [TERMS_VERSION]);
+for (const [id, name, adult, status] of [[1,'new adult (birth date only)',true,'published'],[2,'teen whose old age field says 30',false,'review_only'],[3,'older member (typed age only)',false,'review_only'],[4,'nothing saved',false,'review_only'],[5,'new adult who said No',true,'review_only']]) {
   const q = await (await Q.GET(req('GET', null, id, 'http://t/x?dialect=hokkien'))).json();
   ok(q.adult === adult, `${name}: adult ${q.adult}`);
   const w = q.words[0];
@@ -77,13 +78,34 @@ for (const [id, name, adult, status] of [[1,'new adult (birth date only)',true,'
     ok(adult ? !neutral && g.credit.includes(want) : neutral && g.place === null, `${name}: ${Object.keys(b)[0]} -> ${g.credit} | place ${g.place}`);
   }
 }
+// The same rule for Contribute, word pages and a new word's own recording.
+await db.exec(`INSERT INTO users (id,email,password_hash,custodian_dialects) VALUES (8,'c@x','g','["hokkien"]')`);
+const C = await import(`../src/app/api/contributions/route.js`);
+const RV = await import(`../src/app/api/contributions/[id]/review/route.js`);
+const AUD = await import(`../src/app/api/audio/[id]/route.js`);
+const sound = { audioData: Buffer.alloc(8000, 1).toString('base64'), audioMimeType: 'audio/webm', durationMs: 2000 };
+const heard = async cid => {
+  const c = (await db.query('SELECT payload FROM contributions WHERE id=$1', [cid])).rows[0];
+  const clip = P({ id: String(c.payload.audioClipId) });
+  return [(await AUD.GET(req('GET'), clip)).status, (await AUD.GET(req('GET', null, 8), clip)).status].join('/');
+};
+for (const [id, name, isPublic] of [[1,'new adult',true],[2,'teen',false],[3,'typed age only',false],[4,'nothing saved',false],[5,'adult who said No',false]]) {
+  const r = await C.POST(req('POST', { type: 'pronunciation_audio', wordId: 'w1', dialect: 'hokkien', payload: {}, ...sound }, id)); const d = await r.json();
+  const n = (await db.query('SELECT count(*)::int n FROM word_variants WHERE contribution_id=$1', [d.id])).rows[0].n;
+  const h = await heard(d.id);
+  ok(r.status === 201 && d.status === (isPublic ? 'published' : 'review_only') && n === (isPublic ? 1 : 0) && h === (isPublic ? '200/200' : '401/200') && d.xpAwarded > 0, `Contribute, ${name}: ${d.status}, public rows ${n}, audio signed out/checker ${h}, xp ${d.xpAwarded}`);
+  const w = await (await C.POST(req('POST', { type: 'new_word', dialect: 'hokkien', payload: { romanized: `sin${id}`, audioPrivate: false }, ...sound }, id))).json();
+  const ac = await RV.PATCH(req('PATCH', { action: 'accept' }, 8), P({ id: String(w.id) }));
+  const v = (await db.query(`SELECT variant_type, payload FROM word_variants WHERE contribution_id=$1 OR (payload->>'audioClipId')::int = $2`, [w.id, w.payload.audioClipId])).rows;
+  const nw = await heard(w.id);
+  ok(ac.status === 200 && v.some(x => x.variant_type === 'new_word') && v.some(x => x.variant_type === 'pronunciation') === isPublic && (isPublic || !JSON.stringify(v).includes('audio')) && nw === (isPublic ? '200/200' : '401/200'), `new word approved, ${name}: ${v.map(x => x.variant_type).join('+')}, audio ${nw}`);
+}
 // promise: a non-adult's recording never becomes public later
 const V = await import(`../src/app/api/contributions/[id]/review/route.js`);
 const AU = await import(`../src/app/api/audio/[id]/route.js`);
-await db.exec(`INSERT INTO users (id,email,password_hash,custodian_dialects) VALUES (8,'c@x','g','["hokkien"]')`);
-for (const id of [2, 4]) {
+for (const id of [2, 3, 4]) {
   await db.query('UPDATE users SET birth_year=$1, birth_month=6, age=40, voice_public=true WHERE id=$2', [y - 40, id]);
-  const c = (await db.query(`SELECT id, status, payload FROM contributions WHERE user_id=$1 AND type='pronunciation_audio'`, [id])).rows[0];
+  const c = (await db.query(`SELECT id, status, payload FROM contributions WHERE user_id=$1 AND type='pronunciation_audio' ORDER BY id LIMIT 1`, [id])).rows[0];
   const r = await V.PATCH(req('PATCH', { action: 'accept' }, 8), P({ id: String(c.id) }));
   const st = (await db.query('SELECT status FROM contributions WHERE id=$1', [c.id])).rows[0].status;
   const n = (await db.query('SELECT count(*)::int n FROM word_variants WHERE contribution_id=$1', [c.id])).rows[0].n;

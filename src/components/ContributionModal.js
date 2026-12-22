@@ -33,6 +33,8 @@ export default function ContributionModal({ word, type, onClose }) {
   const router = useRouter();
   const { currentUser, showToast, refreshOverlay } = useApp();
   const giveXp = useContribXpFeedback();
+  // Their recording goes to the checkers only (lib/voice.js); AudioRecorder says so.
+  const privateVoice = type === "pronunciation_audio" && !!currentUser?.voicePrivate;
   const [field, setField] = useState("definition");
   const [proposedValue, setProposedValue] = useState("");
   const [meaning, setMeaning] = useState("");
@@ -107,7 +109,9 @@ export default function ContributionModal({ word, type, onClose }) {
         showToast(data.error || "Failed to submit", "error");
       } else {
         if (audioFields.audioData) countRecording();
-        if (INSTANT_PUBLISH_TYPES.includes(type)) {
+        if (data.status === "review_only") {
+          showToast("Thanks! Only the people checking words can hear it.", "success");
+        } else if (INSTANT_PUBLISH_TYPES.includes(type)) {
           showToast("Published! The community can now see and vote on it.", "success");
           refreshOverlay();
         } else {
@@ -139,7 +143,7 @@ export default function ContributionModal({ word, type, onClose }) {
         onClick={e => e.stopPropagation()}>
         <div id={titleId} style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "#1B1511", marginBottom: 4 }}>{title}</div>
         <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 8 }}>{word.phrase} · {word.meaning}</div>
-        {type !== "error_flag" && (
+        {type !== "error_flag" && !privateVoice && (
           <div style={{ fontSize: "0.875rem", color: "#6E5B46", background: "#F4EDE1", border: "1px solid #EBE1CF", borderRadius: 8, padding: "8px 12px", marginBottom: 16 }}>
             This goes live right away, added alongside the existing entry — it doesn&apos;t replace it. The community votes on it from there; a custodian can still remove anything that shouldn&apos;t be up.
           </div>
@@ -216,8 +220,8 @@ export default function ContributionModal({ word, type, onClose }) {
 
         {CONTRIB_XP[type] && (
           <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", margin: "0 0 16px" }}>
-            {CONTRIB_XP[type].now > 0 && <>Earns <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].now} points</strong> now and </>}
-            <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].confirmed} points</strong> {type === "error_flag" ? "if a custodian confirms the problem" : "when someone upvotes it"}.
+            {CONTRIB_XP[type].now > 0 && <>Earns <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].now} points</strong> now{privateVoice ? "" : " and "}</>}
+            {!privateVoice && <><strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].confirmed} points</strong> {type === "error_flag" ? "if a custodian confirms the problem" : "when someone upvotes it"}</>}.
           </p>
         )}
 

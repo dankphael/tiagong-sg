@@ -10,6 +10,7 @@ import { keepStreak } from '@/lib/streak';
 import { requireGuidelines, guidelinesResponse } from '@/lib/safety';
 import { recordableEntry } from '@/lib/recordable';
 import { sprintCard, isSprintId, SPRINT_PREFIX } from '@/lib/sprint';
+import { VOICE_COLUMNS, voicePrivateBecause } from '@/lib/voice';
 import { normalizeAudioMimeType, validateAudioFields } from '@/lib/audioUpload';
 
 const VALID_DIALECTS = dialects.map(d => d.id);
@@ -62,6 +63,7 @@ export async function POST(req) {
     const payload = body.payload && typeof body.payload === 'object' ? { ...body.payload } : body.payload;
     if (payload && typeof payload === 'object') {
       delete payload.audioClipId;
+      delete payload.audioPrivate; // set below, from the member's age and voice answer
       delete payload.fix; // only api/review/fix may mark a custodian's fix
     }
 
@@ -98,6 +100,11 @@ export async function POST(req) {
       if (audioError) return Response.json({ error: audioError }, { status: 400 });
     }
 
+    // Their own voice: public, or only for the people checking words.
+    const voicePrivate = (type === 'pronunciation_audio' || newWordAudio)
+      ? voicePrivateBecause((await query(`SELECT ${VOICE_COLUMNS} FROM users WHERE id = $1`, [decoded.userId])).rows[0])
+      : null;
+
     if (type === 'pronunciation_audio') {
       const audioRateLimited = await assertUnderLimit({
         userId: decoded.userId, table: 'contributions', windowMs: 60 * 60 * 1000, max: RECORDINGS_PER_HOUR,
@@ -115,15 +122,16 @@ export async function POST(req) {
 
       // Server builds the payload itself — only contextNote comes from the
       // client; audioClipId is set after the clip is inserted, never trusted
-      // from the request. pronunciation_audio always publishes instantly
-      // (it's in INSTANT_PUBLISH_TYPES), so the word_variants row is created
-      // in the same transaction as the contribution + clip, never orphaned.
+      // from the request. A public recording publishes instantly, so its
+      // word_variants row is created in the same transaction as the
+      // contribution + clip, never orphaned. A private one (lib/voice.js) is
+      // 'review_only' and never gets one.
       const contribution = await withTransaction(async (client) => {
         const contributionResult = await client.query(
           `INSERT INTO contributions (user_id, type, word_id, dialect, payload, reason, status)
-           VALUES ($1, $2, $3, $4, $5, $6, 'published')
+           VALUES ($1, $2, $3, $4, $5, $6, $7)
            RETURNING id`,
-          [decoded.userId, type, wordId, dialect, JSON.stringify({ contextNote: payload?.contextNote || null }), reason || null]
+          [decoded.userId, type, wordId, dialect, JSON.stringify({ contextNote: payload?.contextNote || null }), reason || null, voicePrivate ? 'review_only' : 'published']
         );
         const contributionId = contributionResult.rows[0].id;
 
@@ -140,12 +148,14 @@ export async function POST(req) {
         );
         const contribution = updated.rows[0];
 
-        const contributorName = await resolveContributorName(decoded.userId, client);
-        await insertVariant(contribution, contributorName, {}, client);
+        if (!voicePrivate) {
+          const contributorName = await resolveContributorName(decoded.userId, client);
+          await insertVariant(contribution, contributorName, {}, client);
+        }
 
         const xpAwarded = await awardSubmitXp(client, decoded.userId, contribution);
         const streak = await keepStreakSafely(client, decoded.userId);
-        return { ...contribution, xpAwarded, xpOnConfirm: CONTRIB_XP[type].confirmed, streak };
+        return { ...contribution, xpAwarded, xpOnConfirm: voicePrivate ? 0 : CONTRIB_XP[type].confirmed, streak };
       });
 
       return Response.json(contribution, { status: 201 });
@@ -172,7 +182,8 @@ export async function POST(req) {
         const updated = await client.query(
           `UPDATE contributions SET payload = payload || $1::jsonb WHERE id = $2
            RETURNING id, user_id, type, word_id, dialect, payload, reason, status, review_note, reviewed_at, created_at`,
-          [JSON.stringify({ audioClipId: clip.rows[0].id }), contribution.id]
+          // audioPrivate: approving the word never publishes this recording.
+          [JSON.stringify({ audioClipId: clip.rows[0].id, ...(voicePrivate ? { audioPrivate: true } : {}) }), contribution.id]
         );
         contribution = updated.rows[0];
       }

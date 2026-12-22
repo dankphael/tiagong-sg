@@ -1,6 +1,7 @@
 import { query } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
 import { ageFromBirth, validBirth, MIN_ACCOUNT_AGE } from '@/lib/age';
+import { VOICE_COLUMNS, voicePrivateBecause } from '@/lib/voice';
 
 // POST {birthYear, birthMonth}: a member who signed up before the age
 // screen answers it once. Under 13 isn't saved (we keep nothing more about
@@ -22,5 +23,6 @@ export async function POST(req) {
       WHERE id = $3 AND birth_year IS NULL`,
     [Number(birthYear), Number(birthMonth), decoded.userId]
   );
-  return Response.json({ ok: true });
+  const me = (await query(`SELECT ${VOICE_COLUMNS} FROM users WHERE id = $1`, [decoded.userId])).rows[0];
+  return Response.json({ ok: true, voicePrivate: voicePrivateBecause(me) });
 }

@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Mic, Square, Play, Pause, RotateCcw, Upload } from "lucide-react";
 import ConsentNote from "@/components/ConsentNote";
+import { useApp } from "@/components/AppProvider";
 
 const MAX_DURATION_MS = 10_000;
 const CONSENT_KEY = "tg_record_consent_v1";
@@ -50,6 +51,8 @@ function readAudioDuration(url) {
 // onClear() when the user discards it. Recording needs getUserMedia +
 // MediaRecorder; uploading works on every device, so it's always offered.
 export default function AudioRecorder({ onAudioReady, onClear }) {
+  const { currentUser } = useApp();
+  const voicePrivate = currentUser?.voicePrivate || null;
   // Starts false to match server-rendered markup (recording needs browser
   // APIs unavailable during SSR), then flips after mount once we can check.
   const [recordSupported, setRecordSupported] = useState(false);
@@ -214,7 +217,7 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
   if (!consentOk) {
     return (
       <div style={{ marginBottom: 16 }}>
-        <ConsentNote kind="full" onAccept={() => {
+        <ConsentNote kind="full" voicePrivate={voicePrivate} onAccept={() => {
           try { localStorage.setItem(CONSENT_KEY, "1"); } catch {}
           setConsentOk(true);
         }} />
@@ -225,7 +228,7 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
   return (
     <div style={{ marginBottom: 16 }}>
       <input ref={fileInputRef} type="file" accept="audio/*" onChange={handleFileChange} style={{ display: "none" }} />
-      <ConsentNote kind="short" style={{ marginBottom: 10 }} />
+      <ConsentNote kind="short" voicePrivate={voicePrivate} style={{ marginBottom: 10 }} />
 
       {permissionError && (
         <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", fontSize: "0.875rem", marginBottom: 10 }}>
