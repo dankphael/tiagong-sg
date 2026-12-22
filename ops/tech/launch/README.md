@@ -15,7 +15,7 @@ For the release PR from `integration/next` to `main`. Written by Engineer 2, 23 
 ## The day, in order
 
 1. **Quiet the repo.** Nobody else pushes. Vercel's free plan allows 100 deployments a day, counting every PR push, and we have hit that limit this week. If it's reached, the new site won't deploy.
-2. **Back up the live database.** There are no backups today. Use the "Nightly database backup" job (`ops/tech/backups.md`); it needs its one-time set-up first. Check that it finished with a file.
+2. **Back up the live database.** There are no backups today. Follow `ops/tech/live-backup.md`: one script on the owner's Mac, read-only, which also proves the copy restores. It must end with **BACKUP OK**. (The nightly job in `ops/tech/backups.md` is separate.)
 3. **Database first.** In Supabase's SQL Editor, run each check in `migration-day/checks.sql`. For each one that says `false`, run that group's file, then its check again; it must say `true`. Go in order, 1 to 6. **All six are needed, group 5 included,** even with guest recording off. The old site keeps working with all six in place.
 4. **Merge the release PR** with **"Create a merge commit"**, not squash. That way GitHub marks the PRs aimed at `main` as merged.
 5. **Wait for Vercel** to show the new production deployment as Ready.
