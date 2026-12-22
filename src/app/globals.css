@@ -1441,6 +1441,13 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   box-shadow: 0 12px 40px rgba(27, 21, 17, 0.22); padding: 20px 20px 18px;
   animation: app-card-in 0.25s ease-out;
 }
+/* Is your name right? (NameCard): the other cards wait for it. */
+body:has(.name-card) .app-card:not(.name-card) { display: none; }
+.name-card { max-height: calc(100dvh - 180px); overflow-y: auto; }
+.name-card p { margin-bottom: 14px; }
+.name-card-name { display: block; font-size: 1.375rem; color: var(--color-text); overflow-wrap: anywhere; }
+.name-card .input { margin-bottom: 14px; }
+.name-card .app-card-actions > button { line-height: 1.3; }
 @keyframes app-card-in { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .app-card { animation: none; } }
 .app-card-close {

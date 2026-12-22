@@ -1,6 +1,7 @@
 'use client';
 
 import { canonicalWordId, shareMergedVariants } from "@/lib/mergedWords";
+import { markNameNoteSeen } from "@/lib/nameNote";
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { getAvatar } from "@/lib/avatar";
@@ -279,6 +280,7 @@ export function AppProvider({ children }) {
         }
         localStorage.setItem("auth_token", data.token);
         try { sessionStorage.removeItem(REFERRAL_SESSION_KEY); } catch { /* private mode */ }
+        markNameNoteSeen(data.user.id); // they have just chosen their name
         setCurrentUser(data.user);
         mergeGuestProgress();
         loadBookmarks(data.token);
