@@ -643,3 +643,47 @@ Terms, the consent text, the home page and /about don't promise recording withou
 | /sprint | 录音之前要先登入。免费的。 |
 
 The end of the welcome lesson is in English only today. If it gets Chinese: 问问家里人，“谢谢”用方言怎么说。您可以登入后录音，也可以做一个家人录音链接，让他们不用登入就能录音。 (link on 做一个家人录音链接)
+
+---
+
+## 16. Opened inside Facebook or Instagram
+
+For the Engineer. Google often blocks sign-in inside these apps. All lines are **[中文]**.
+
+**Where:** only where someone needs to sign in, in place of the Google button (the sign-in page) and the "Sign in to record" button (`/record`, signed out). Not on other pages, which work without signing in, and never on family links (`/r`).
+
+> ## Open this page in Safari or Chrome to sign in
+> Signing in with Google may not work inside {Facebook / Instagram}.
+>
+> 1. Tap **Copy link** below.
+> 2. Open Safari or Chrome on your phone.
+> 3. Tap the bar where you type a web address, then paste the link.
+>
+> **[ Copy link ]** → after tapping: **✓ Copied. Now open Safari or Chrome.**
+>
+> *Or tap ⋯ or ⋮ at the edge of the screen, then choose to open in your browser.*
+
+- **If we can't tell which app:** "inside this app".
+- **If copying fails:** *Couldn't copy. Press and hold the link below to copy it.* Then show the link as text.
+- **What to copy:** the page they were on, such as the word they wanted to record, with its `?from=` label. From the sign-in page, copy the sign-in address with its `next`, so they still end up in the right place.
+
+---
+
+## 17. Everyone can make old recordings private
+
+For the CTO, with #199 (owner's yes, 23 Dec 2026). For members whose account doesn't show they're 18 or over. All lines are **[中文]**, except the privacy page and terms.
+
+**Profile, under the note,** only if they have a public recording:
+> **[ Make my old recordings private ]**
+
+**Before saving:**
+> **Make your old recordings private?**
+> Only you and the people checking words will be able to hear them. You can't make them public again. Recordings other people made through your links don't change.
+> [ Make them private ] [ Cancel ]
+
+**After:** *Saved. Your recordings aren't public now.* **If it fails:** *Not saved. Please try again.*
+
+**Lines in #199 that change:**
+- Profile note: "Any that are already public stay public until you delete them, under…" → **Any that are already public stay public until you make them private here, or delete them under "Your contributions" in Contribute.**
+- Privacy, 13 to 17: → **Any that are already public stay public until you make them private in Profile, or delete them.**
+- Terms: → **Any that are already public stay public until you make them private in your profile, or delete them.**
