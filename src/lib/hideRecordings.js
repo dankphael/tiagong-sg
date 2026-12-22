@@ -23,3 +23,13 @@ export async function hideRecordings(client, userId) {
       WHERE user_id = $1 AND type = 'new_word' AND payload ? 'audioClipId'`, [userId]);
   return gone.rowCount;
 }
+
+// How many of a member's own recordings anyone can hear right now.
+export async function publicRecordings(client, userId) {
+  const { rows } = await client.query(
+    `SELECT COUNT(DISTINCT payload->>'audioClipId')::int AS n FROM word_variants
+      WHERE payload->>'audioClipId' IN (
+        SELECT ac.id::text FROM audio_clips ac JOIN contributions c ON c.id = ac.contribution_id
+         WHERE c.user_id = $1 AND c.family_link_id IS NULL)`, [userId]);
+  return rows[0].n;
+}

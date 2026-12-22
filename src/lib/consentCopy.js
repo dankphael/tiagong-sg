@@ -23,8 +23,13 @@ import { CONTACT_EMAIL } from '@/lib/contact';
 // is the CLO's and CMO's /check text (#179) without its Yes/No part.
 export const PRIVATE_VOICE = {
   age: {
-    en: "Your account doesn't show that you're 18 or over, so only the people checking words can hear your recordings. Recordings you send now won't become public later.",
-    zh: "您的账户没有写明您已满18岁，所以只有检查的人能听到您的录音。现在发送的录音，以后也不会公开。",
+    en: "Your account doesn't show that you're 18 or over, so only the people checking words can hear the recordings you make now. They won't become public later.",
+    zh: "您的账户没有写明您已满18岁，所以您现在录的音，只有检查的人能听到，以后也不会公开。",
+    // Profile only.
+    more: {
+      en: "Any that are already public stay public until you make them private here, or delete them under \"Your contributions\" in Contribute.",
+      zh: "以前已经公开的录音会继续公开。如果不想公开，可以按下面的“不再公开我以前的录音”，也可以打开“Contribute”页面，在“Your contributions”下面删除。",
+    },
   },
   said_no: {
     en: "You said No to everyone hearing your voice, so only the people checking words can hear your recordings. Recordings you send now won't become public later.",
