@@ -71,6 +71,10 @@ function userResponse(row, picture) {
     verified: !!row.verified,
     custodianDialects: row.custodian_dialects || [],
     accountType: row.account_type || 'user',
+    // The app saves these back, so leaving one out here would erase it.
+    progress: row.progress || {},
+    heritageStory: row.heritage_story || '',
+    leaderboardOptOut: !!row.leaderboard_opt_out,
   };
 }
 
@@ -104,7 +108,7 @@ export async function POST(req) {
     const existing = await query(
       `SELECT id, email, username, first_name, last_name, birth_year, birth_month, voice_public, occupation, dialect_group, role, gender, dialects_known,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified,
-       custodian_dialects, account_type, deactivated
+       custodian_dialects, account_type, deactivated, progress, heritage_story, leaderboard_opt_out
        FROM users WHERE email = $1`,
       [googleData.email]
     );
@@ -143,7 +147,7 @@ export async function POST(req) {
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
        RETURNING id, email, username, first_name, last_name, birth_year, birth_month, voice_public, occupation, dialect_group, role, gender, dialects_known,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified,
-       custodian_dialects, account_type`,
+       custodian_dialects, account_type, progress, heritage_story, leaderboard_opt_out`,
       [
         googleData.email,
         username || null,
