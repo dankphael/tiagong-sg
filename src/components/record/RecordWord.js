@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useApp } from "@/components/AppProvider";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
@@ -10,38 +11,49 @@ import TextSizeButtons from "@/components/record/TextSizeButtons";
 import UncheckedNote from "@/components/record/UncheckedNote";
 import { useTextScale } from "@/lib/useTextScale";
 import { CONTACT_EMAIL } from "@/lib/contact";
+import { readVisit, saveVisit, endVisit, visitOver } from "@/lib/guestVisit";
 import { countRecording } from "@/lib/referralClient";
 
 // One word to record, for /record/<word id> (elder-first plan item 3).
 // - Signed in: record and send as a normal recording (POST /api/contributions).
 // - Guest: hello and 18+ consent → "Can everyone hear your voice?" →
-//   record → thank you, with a one-time delete code and a Delete button
+//   record → thank you, with a delete code and Delete buttons
 //   (POST /api/record/[id]; held for review, never public until approved).
+//   They agree once per visit (lib/guestVisit.js): the next word opens at
+//   the recorder, showing their answer with a way to change it.
 
 const CREAM = "#FFF8EE";
 const INK = "#1B1511";
-const GUEST_KEY = "tg_guest_recordings"; // { [contributionId]: deleteToken }
 const zh = { fontFamily: "var(--font-chinese)" };
 const outline = { ...bigButton, background: "white", color: INK, border: "2px solid #CDBFA8" };
-
-function readGuest() { try { return JSON.parse(localStorage.getItem(GUEST_KEY) || "{}") || {}; } catch { return {}; } }
-function writeGuest(m) { try { localStorage.setItem(GUEST_KEY, JSON.stringify(m)); } catch {} }
 
 export default function RecordWord({ word, dialect }) {
   const { currentUser, ready, refreshOverlay } = useApp();
   const [screen, setScreen] = useState(null); // null → chosen from sign-in state
-  const [voicePublic, setVoicePublic] = useState(null);
+  const router = useRouter();
+  const [visit, setVisit] = useState(() => (typeof window === "undefined" ? null : readVisit())); // guests: agreed already
   const [nickname, setNickname] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(null);
   const [saved, setSaved] = useState(null); // { id, deleteToken } for guests; { member: true } otherwise
-  const [deleted, setDeleted] = useState(false);
+  const [deleted, setDeleted] = useState(null); // null | "one" | "all"
   const [scale, setScale] = useTextScale();
   const [copied, setCopied] = useState(null); // true | false (couldn't copy)
   const [nextHref, setNextHref] = useState(undefined); // undefined: still looking; null: none left
   const t20 = { fontSize: 20 * scale, color: INK, lineHeight: 1.5, margin: "0 0 12px" };
 
-  const current = screen || (currentUser ? "word" : "hello");
+  const current = screen || (currentUser || visit ? "word" : "hello");
+
+  // A visit doesn't outlive signing in, or a word left open too long on a
+  // shared phone.
+  useEffect(() => {
+    if (currentUser) { endVisit(); return; }
+    if (!visit || current !== "word") return;
+    const t = setInterval(() => {
+      if (visitOver(visit)) { endVisit(); setVisit(null); setNickname(""); setScreen("hello"); }
+    }, 30_000);
+    return () => clearInterval(t);
+  }, [currentUser, visit, current]);
 
   // The next word for the thank-you screen. A guest who has used today's
   // recordings isn't sent on to a word they can't record.
@@ -77,12 +89,25 @@ export default function RecordWord({ word, dialect }) {
     }
   }
 
+  function answer(voicePublic) {
+    setVisit(saveVisit({ voicePublic, nickname: nickname.trim(), code: null, sent: [] }));
+    setScreen("word");
+  }
+
+  // Someone else takes the phone: nothing of the last speaker's is kept.
+  function someoneElse() {
+    endVisit();
+    if (screen === "thanks" && nextHref) { router.push(nextHref); return; }
+    setVisit(null); setNickname(""); setSaved(null); setDeleted(null); setCopied(null); setError(null);
+    setScreen("hello");
+  }
+
   async function sendGuest(clip) {
     setSending(true); setError(null);
     try {
       const res = await fetch(`/api/record/${encodeURIComponent(word.id)}`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ adult: true, voicePublic, dialect: dialect.id, nickname: nickname.trim() || null, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
+        body: JSON.stringify({ adult: true, voicePublic: visit.voicePublic, visitCode: visit.code || null, dialect: dialect.id, nickname: visit.nickname || null, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
       });
       const d = await res.json().catch(() => ({}));
       if (res.status === 503) { setScreen("full"); return; }
@@ -90,8 +115,8 @@ export default function RecordWord({ word, dialect }) {
       if (res.status === 409) { setScreen("enough"); return; }
       if (!res.ok) throw new Error();
       countRecording();
-      writeGuest({ ...readGuest(), [d.id]: d.deleteToken });
-      setSaved({ id: d.id, deleteToken: d.deleteToken, left: d.left });
+      setVisit(saveVisit({ ...visit, code: d.deleteToken, sent: [...(d.deleteToken === visit.code ? visit.sent : []), d.id] }));
+      setSaved({ id: d.id, code: d.deleteToken, left: d.left });
       setScreen("thanks");
     } catch {
       setError("没有保存。Not saved. Please try again.");
@@ -101,7 +126,7 @@ export default function RecordWord({ word, dialect }) {
   }
 
   async function copyCode() {
-    const code = `${saved.id}-${saved.deleteToken}`;
+    const { code } = saved;
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
@@ -119,22 +144,32 @@ export default function RecordWord({ word, dialect }) {
     }
   }
 
-  async function deleteGuest() {
+  // This recording, or every one from the visit.
+  async function deleteGuest(which) {
     setSending(true); setError(null);
     try {
-      const res = await fetch(`/api/record/guest/${saved.id}`, {
+      const all = which === "all";
+      const res = await fetch(all ? "/api/record/guest" : `/api/record/guest/${saved.id}`, {
         method: "DELETE", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: saved.deleteToken }),
+        body: JSON.stringify(all ? { code: saved.code } : { token: saved.code }),
       });
       if (!res.ok) throw new Error();
-      const m = readGuest(); delete m[saved.id]; writeGuest(m);
-      setDeleted(true);
+      const sent = all ? [] : visit.sent.filter(id => id !== saved.id);
+      setVisit(saveVisit({ ...visit, sent, code: sent.length ? visit.code : null }));
+      setDeleted(which);
     } catch {
       setError("没有删除。Not deleted. Please try again.");
     } finally {
       setSending(false);
     }
   }
+
+  const someoneElseButton = (
+    <button type="button" onClick={someoneElse} disabled={sending}
+      style={{ ...outline, minHeight: 56, marginTop: 14, fontSize: 18 * scale }}>
+      <span><span lang="zh-Hans" style={{ ...zh, display: "block" }}>换人录音</span>Someone else is recording</span>
+    </button>
+  );
 
   let body;
   if (!ready) {
@@ -162,8 +197,12 @@ export default function RecordWord({ word, dialect }) {
             Your name isn&apos;t shown. It says &quot;A tiagongSG visitor&quot;. You can add a name below if you like.
           </li>
           <li>
-            <span style={{ ...zh, display: "block" }}>录完以后，您可以马上删除，也会拿到一个删除码。</span>
-            You can delete it straight after, and you get a delete code.
+            <span style={{ ...zh, display: "block" }}>同意一次就可以，这次录的每个词都算，直到您关掉这个网页。每个词都可以改谁能听到。</span>
+            You agree once, for every word you record until you close this page. You can change who hears you on each word.
+          </li>
+          <li>
+            <span style={{ ...zh, display: "block" }}>录完以后，您可以马上删除，也会拿到一个删除码，这次录的词都用这个码。</span>
+            You can delete a recording straight after. You also get one delete code for all the words you record this time.
           </li>
         </ul>
         <NicknameField value={nickname} onChange={setNickname} scale={scale} />
@@ -198,8 +237,8 @@ export default function RecordWord({ word, dialect }) {
           If you say Yes, anyone on tiagongSG can hear your recording once a checker approves it. If you say No, only the people checking words can hear it.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <button type="button" onClick={() => { setVoicePublic(true); setScreen("word"); }} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>可以 Yes</button>
-          <button type="button" onClick={() => { setVoicePublic(false); setScreen("word"); }} style={{ ...outline, fontSize: 22 * scale }}>不可以 No</button>
+          <button type="button" onClick={() => answer(true)} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>可以 Yes</button>
+          <button type="button" onClick={() => answer(false)} style={{ ...outline, fontSize: 22 * scale }}>不可以 No</button>
         </div>
       </>
     );
@@ -212,6 +251,25 @@ export default function RecordWord({ word, dialect }) {
           {word.romanisation && <div style={{ fontSize: "1.125rem", color: "#6E5B46", marginTop: 6 }}>{word.romanisation}</div>}
         </div>
         {word.unconfirmed && <UncheckedNote scale={scale} />}
+        {!currentUser && (
+          <div style={{ background: "white", border: "2px solid #EBE1CF", borderRadius: 16, padding: "8px 8px 8px 14px", marginBottom: 14 }}>
+            {/* One row, so the record button stays on screen at the largest text. */}
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+              <p role="status" style={{ fontSize: 16 * scale, color: INK, lineHeight: 1.35, margin: 0 }}>
+                <span lang="zh-Hans" style={{ ...zh, display: "block" }}>{visit.voicePublic ? "检查后大家能听到" : "只有检查的人能听到"}</span>
+                {visit.voicePublic ? "Everyone can hear it, once checked" : "Only checkers can hear it"}
+              </p>
+              <button type="button" disabled={sending} onClick={() => setVisit(saveVisit({ ...visit, voicePublic: !visit.voicePublic }))}
+                aria-label={visit.voicePublic ? "改 Change: only checkers can hear it" : "改 Change: everyone can hear it, once checked"}
+                style={{ ...outline, width: "auto", flexShrink: 0, minHeight: 56, padding: "6px 12px", fontSize: 16 * scale }}>
+                <span><span lang="zh-Hans" style={{ ...zh, display: "block" }}>改</span>Change</span>
+              </button>
+            </div>
+            {visit.nickname && (
+              <p style={{ fontSize: 16 * scale, color: INK, lineHeight: 1.35, margin: "6px 0 0" }}><span lang="zh-Hans" style={zh}>显示的名字：</span>Name shown: <strong>{visit.nickname}</strong></p>
+            )}
+          </div>
+        )}
         <BigRecorder onSend={currentUser ? sendMember : sendGuest} sending={sending} />
         {currentUser && (
           <p style={{ fontSize: "1rem", color: "#5E4F3E", lineHeight: 1.5, marginTop: 14 }}>
@@ -219,6 +277,7 @@ export default function RecordWord({ word, dialect }) {
           </p>
         )}
         {error && <p role="alert" style={{ ...t20, color: "#A3271F", textAlign: "center", marginTop: 12 }}>{error}</p>}
+        {!currentUser && someoneElseButton}
       </>
     );
   } else if (current === "thanks") {
@@ -228,7 +287,7 @@ export default function RecordWord({ word, dialect }) {
         {saved?.member ? (
           <p style={t20}>Your recording of {word.characters} is on tiagongSG now. You can delete it from the word any time.</p>
         ) : deleted ? (
-          <p style={t20}><span style={{ ...zh, display: "block" }}>已经删除了。</span>It&apos;s deleted.</p>
+          <p style={t20}><span style={{ ...zh, display: "block" }}>{deleted === "all" ? "这次的录音全部删除了。" : "已经删除了。"}</span>{deleted === "all" ? "All your recordings from this visit are deleted." : "It's deleted."}</p>
         ) : (
           <>
             <p style={t20}>
@@ -237,19 +296,24 @@ export default function RecordWord({ word, dialect }) {
             </p>
             <div style={{ background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: 12, padding: 14, marginBottom: 14 }}>
               <p style={{ ...t20, margin: "0 0 6px" }}><span style={zh}>删除码</span> Your delete code:</p>
-              <p style={{ fontSize: "1.25rem", fontWeight: 700, fontFamily: "monospace", wordBreak: "break-all", margin: "0 0 8px", color: INK }}>{saved.id}-{saved.deleteToken}</p>
+              <p style={{ fontSize: "1.25rem", fontWeight: 700, fontFamily: "monospace", wordBreak: "break-all", margin: "0 0 8px", color: INK }}>{saved.code}</p>
               <button type="button" onClick={copyCode} style={{ ...outline, minHeight: 56, fontSize: "1.25rem", marginBottom: 10 }}>
                 {copied ? "✓ 已复制 Copied" : "复制 Copy code"}
               </button>
               {copied === false && <p role="alert" style={{ ...t20, color: "#A3271F" }}>没有复制成功，请把删除码抄下来。Couldn&apos;t copy. Please write it down.</p>}
               <p style={{ ...t20, color: "#5E4F3E", margin: 0 }}>
-                <span style={{ ...zh, display: "block" }}>请留着这个删除码，它只会显示一次。以后想删除录音，请把删除码用电邮发到 {CONTACT_EMAIL}，我们会帮您删除。</span>
-                Keep this code. If you want the recording removed later, email it to {CONTACT_EMAIL}{" "}and we&apos;ll delete it. It&apos;s shown only once.
+                <span style={{ ...zh, display: "block" }}>请留着这个删除码，这次录的词都用这个码。关掉这个网页以后，就不会再显示了。以后想删除录音，请把删除码用电邮发到 {CONTACT_EMAIL}，我们会帮您删除。</span>
+                Keep this code. It covers every word you record this time. If you want your recordings removed later, email it to {CONTACT_EMAIL}{" "}and we&apos;ll delete them. We can&apos;t show it again after you close this page.
               </p>
             </div>
-            <button type="button" onClick={deleteGuest} disabled={sending} style={{ ...outline, color: "#A3271F" }}>
-              <span><span style={zh}>删除</span> Delete it now</span>
+            <button type="button" onClick={() => deleteGuest("one")} disabled={sending} style={{ ...outline, color: "#A3271F" }}>
+              <span><span style={zh}>删除</span> {visit.sent.length > 1 ? "Delete this one" : "Delete it now"}</span>
             </button>
+            {visit.sent.length > 1 && (
+              <button type="button" onClick={() => deleteGuest("all")} disabled={sending} style={{ ...outline, color: "#A3271F", marginTop: 14 }}>
+                <span><span lang="zh-Hans" style={{ ...zh, display: "block" }}>删除这次录的 {visit.sent.length} 个词</span>Delete all {visit.sent.length} from this visit</span>
+              </button>
+            )}
           </>
         )}
         {error && <p role="alert" style={{ ...t20, color: "#A3271F" }}>{error}</p>}
@@ -260,6 +324,7 @@ export default function RecordWord({ word, dialect }) {
             <span style={{ textAlign: "center", lineHeight: 1.3 }}><span lang="zh-Hans" style={{ ...zh, display: "block" }}>再录一个词</span>Record another word</span>
           </Link>
         )}
+        {!saved?.member && someoneElseButton}
         <Link href="/dictionary" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 48, marginTop: 6, fontSize: "1.125rem", color: "#2F6B5A", fontWeight: 600 }}>
           <span><span lang="zh-Hans" style={zh}>看更多词</span> See more words</span>
         </Link>

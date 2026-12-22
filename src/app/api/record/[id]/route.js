@@ -1,18 +1,21 @@
 import { withTransaction, query } from '@/lib/db';
-import { randomBytes, createHash } from 'node:crypto';
 import { recordableEntry } from '@/lib/recordable';
 import { isSprintId, sprintCard, SPRINT_PREFIX } from '@/lib/sprint';
 import { validateAudioFields, normalizeAudioMimeType } from '@/lib/audioUpload';
 import {
   heldCount, guestKey, cleanNickname, HELD_CAP, CONSENT_VERSION, GUEST_PER_DAY, GUEST_SITE_PER_DAY, GUEST_PER_WORD,
+  newToken, hashToken, validTokenShape,
 } from '@/lib/familyLink';
 
 // POST — "Record 1 word" without signing in (elder-first plan item 3;
 // ops/tech/family-link.md "Guest recordings"). Body: {adult: true,
 // voicePublic, audioData, audioMimeType, durationMs}. Saved as a held
 // ('pending') recording with no owner; public only after an admin or that
-// dialect's custodian approves it, and only if voicePublic. Returns a
-// one-time delete token, which only the guest's phone keeps.
+// dialect's custodian approves it, and only if voicePublic. Each one keeps
+// its own consent record: 18+, the answer, the wording's version, the time.
+// Returns the delete code for the guest's visit, made here and stored only
+// as a hash. Sending it back as `visitCode` puts the next word under the
+// same code.
 // Limits: 5 a day per phone/network, 100 a day site-wide, 3 held guest
 // clips per word, and the shared 300 held-clip cap.
 export async function POST(req, { params }) {
@@ -51,15 +54,22 @@ export async function POST(req, { params }) {
     }
     if (counts.this_word >= GUEST_PER_WORD) return Response.json({ state: 'enough' }, { status: 409, headers });
 
-    const deleteToken = randomBytes(16).toString('base64url');
-    const contributionId = await withTransaction(async (client) => {
+    const { contributionId, deleteToken } = await withTransaction(async (client) => {
+      // Only a code we gave out and still know is reused, so a page can't
+      // choose a weak one.
+      const known = validTokenShape(body.visitCode) && (await client.query(
+        `SELECT 1 FROM contributions
+          WHERE user_id IS NULL AND payload->>'source' = 'guest' AND payload->>'deleteHash' = $1 LIMIT 1`,
+        [hashToken(body.visitCode)]
+      )).rows.length > 0;
+      const code = known ? body.visitCode : newToken();
       const c = await client.query(
         `INSERT INTO contributions (user_id, type, word_id, dialect, payload, status)
          VALUES (NULL, 'pronunciation_audio', $1, $2, $3, 'pending') RETURNING id`,
         [entry.id, entry.dialect, JSON.stringify({
-          source: 'guest', voicePublic: body.voicePublic, nickname: cleanNickname(body.nickname), consentVersion: CONSENT_VERSION,
+          source: 'guest', adult: true, voicePublic: body.voicePublic, nickname: cleanNickname(body.nickname), consentVersion: CONSENT_VERSION,
           consentAt: new Date().toISOString(), guestKey: key,
-          deleteHash: createHash('sha256').update(deleteToken).digest('hex'),
+          deleteHash: hashToken(code),
         })]
       );
       const cid = c.rows[0].id;
@@ -69,7 +79,7 @@ export async function POST(req, { params }) {
       );
       await client.query(`UPDATE contributions SET payload = payload || $1::jsonb WHERE id = $2`,
         [JSON.stringify({ audioClipId: clip.rows[0].id }), cid]);
-      return cid;
+      return { contributionId: cid, deleteToken: code };
     });
     return Response.json({ id: contributionId, deleteToken, left: GUEST_PER_DAY - counts.mine - 1 }, { status: 201, headers });
   } catch (err) {
