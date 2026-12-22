@@ -1,6 +1,6 @@
 'use client';
 
-import { use, useState, useEffect, useMemo } from "react";
+import { use, useState, useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import CheckWordsCard from "@/components/check/CheckWordsCard";
 import SprintProgress from "@/components/sprint/SprintProgress";
@@ -72,10 +72,25 @@ const STATUS_COLORS = {
 export default function ContributePage({ searchParams }) {
   const params = use(searchParams);
   const router = useRouter();
-  const { currentUser, showToast, apiWords, overlay, loadDictionary } = useApp();
+  const { currentUser, showToast, apiWords, overlay, loadDictionary, ready } = useApp();
   useEffect(() => { if (currentUser) loadDictionary(); }, [currentUser, loadDictionary]);
 
   const [view, setView] = useState(params?.type === "new_word" ? "add" : params?.mode === "record" ? "record" : "menu");
+
+  // "Record a word" (home page) links here with ?mode=record. Open at the
+  // dialect choice, not the top: at large text sizes it's screens down.
+  // Signed out that's the studio's "Pick a word"; signed in, record mode.
+  // Once only, so going back to the menu later doesn't jump.
+  const scrolledToRecord = useRef(false);
+  useEffect(() => {
+    if (!ready || params?.mode !== "record" || scrolledToRecord.current) return;
+    const target = document.getElementById(currentUser ? "record-title" : "pick-title");
+    if (!target) return;
+    scrolledToRecord.current = true;
+    // Jump, not glide: the page has smooth scrolling on, and gliding past
+    // several screens on arrival is slow and can make people feel sick.
+    target.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [ready, currentUser, view, params?.mode]);
   const [version, setVersion] = useState(0); // bump to reload after a submission
   const [mine, setMine] = useState({ submissions: null, stats: null });
   const [showAll, setShowAll] = useState(false);

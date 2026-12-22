@@ -1478,3 +1478,6 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .big-chips .variant-row span { font-size: 1rem !important; }
 
 .record-band-body .home-hero-cn { color: var(--color-gold-light); }
+
+/* Headings that a link scrolls to (contribute ?mode=record): clear of the top bar. */
+#pick-title, #record-title { scroll-margin-top: 88px; }
