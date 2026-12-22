@@ -15,8 +15,9 @@ Don't invite elders until they have something that works for them:
 - [ ] `/privacy` and `/terms` live (today they return 404).
 - [ ] The home page no longer says words are "recorded by native speakers".
 - [ ] The **family recording link** works: no sign-in, one big word at a
-      time, clips go to a review queue, nothing public until approved.
-- [ ] Review-queue rules agreed with the CTO (`review-queue-rules.md`).
+      time, and the speaker's Yes or No decides who can hear them.
+- [ ] Someone is ready to remove a bad recording the same day
+      (`review-queue-rules.md`), because a "Yes" is public at once.
 - [ ] The CMO's A4 QR sheet (`ops/marketing/elder-first-copy.md` §3, PR #97)
       printed, with the QR pointing at the family link or "Record 5 words".
 
@@ -134,9 +135,11 @@ Chinatown AACs.
 > with the dialect.
 >
 > Could we visit for **one hour** with your [members / seniors]? We'd show
-> them a word on a phone, they say it the way their family says it, and a
-> person checks every recording before anyone hears it. We don't show their
-> name, and we delete any recording if they change their mind.
+> them a word on a phone, and they say it the way their family says it. **Each
+> person chooses who can hear their recording.** If they say Yes, it is public
+> on our website straight away. If they say No, it is never public, and only
+> our helper and the people checking our words can hear it. We don't show
+> their name, and we delete any recording if they change their mind.
 >
 > We'd bring printed sheets, do all the setting up, and send everyone a
 > thank-you. Could I call or visit to explain? Thank you very much.
@@ -154,8 +157,9 @@ Chinatown AACs.
 > 能由真正会说的人来念：从小说方言长大的长辈。
 >
 > 不知道我们能否来拜访 **一个小时**，和贵会的 [会员 / 长辈] 见面？我们在手机上给他们看一个
-> 词，他们照家里的说法念出来。每段录音都会先由专人听过才公开。我们不会显示他们的名字，如果改变
-> 主意，我们会把录音删除。
+> 词，他们照家里的说法念出来。**谁可以听到，由每位长辈自己决定。** 如果说
+> “可以”，录音一发送，大家就能在网站上听到；如果说“不可以”，录音不会公开，只有帮忙录音的人和
+> 检查的人能听到。我们不会显示他们的名字，如果改变主意，我们会把录音删除。
 >
 > 我们会带打印好的资料，负责所有准备工作，也会向每一位表示感谢。可否让我打电话或登门说明？
 > 非常感谢！
@@ -181,7 +185,11 @@ call. Then wait a month. Never more than two follow-ups.
 
 ## What we say about privacy (if asked)
 
-- Nothing is public until a person checks it.
+- **The speaker decides.** Yes: public on the website as soon as it's sent,
+  with no check first. No: never public; only the helper who made the link
+  and our checkers can hear it.
+- Someone recording on their own: signed in, it's public at once; without an
+  account, a checker listens first.
 - No name is shown by default ("A tiagongSG family", or "Recorded at
   [centre]" for centre sessions). They may choose a nickname if they want.
 - We don't take their phone number, IC, address or photo.
