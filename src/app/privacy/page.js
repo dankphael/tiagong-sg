@@ -67,8 +67,8 @@ export default function PrivacyPage() {
         recordings are deleted too.
       </p>
       <p style={p}>
-        To delete a recording you made without an account, email us your delete code. If you used a link, ask the person who
-        sent it, or email us.
+        To delete a recording you made without an account, email us your delete code. If you used a link, you can
+        delete your recordings before you close the page. After that, ask the person who sent it, or email us.
       </p>
 
       <h2 style={h2}>What we keep when you make an account</h2>
@@ -123,7 +123,7 @@ export default function PrivacyPage() {
         <strong>Recordings made without an account</strong>{" "}have no end date. We keep them until one of these happens:
       </p>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
-        <li style={li}><strong>You ask for it to be deleted.</strong>{" "}You can delete it yourself straight after recording, or email us your delete code later. If you used a link, ask the person who sent it, or email us.</li>
+        <li style={li}><strong>You ask for it to be deleted.</strong>{" "}You can delete it yourself straight after recording, or email us your delete code later. If you used a link, you can delete it before you close the page. After that, ask the person who sent it, or email us.</li>
         <li style={li}><strong>A checker turns it down.</strong></li>
         <li style={li}><strong>For a link:</strong>{" "}the person who made it deletes the recording or their account.</li>
       </ul>

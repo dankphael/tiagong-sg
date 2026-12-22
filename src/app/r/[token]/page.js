@@ -52,8 +52,16 @@ export default function FamilyRecordPage() {
   const [data, setData] = useState(null); // response of GET /api/r/[token]
   const [screen, setScreen] = useState("hello"); // hello | child | voice | word | thanks
   const [words, setWords] = useState([]);
-  const [recorded, setRecorded] = useState(0);
-  const [heard, setHeard] = useState(0); // how many of those went public, as the server said
+  // What this phone sent on this visit: { id, secret, isPublic, word }. The
+  // secret lets the speaker delete that clip. It stays in this page's memory
+  // only: on a shared phone, the next person to open the link must not have
+  // it. After the visit, the link's maker deletes.
+  const [sent, setSent] = useState([]);
+  const recorded = sent.length;
+  const heard = sent.filter(c => c.isPublic).length; // went public, as the server said
+  const [asking, setAsking] = useState(null); // id of the clip being asked "Delete it?"
+  const [deleting, setDeleting] = useState(false);
+  const [deleteNote, setDeleteNote] = useState(null); // "deleted" | "failed"
   const [sending, setSending] = useState(false);
   const [note, setNote] = useState(null); // "got" | error text
   const [nickname, setNickname] = useState("");
@@ -115,6 +123,43 @@ export default function FamilyRecordPage() {
     : { zh: "您的家人", en: "your family member" };
   const Maker = maker.en[0].toUpperCase() + maker.en.slice(1);
 
+  // Delete one of this visit's recordings for good. Its word goes to the end
+  // of the list, so it can be recorded again.
+  async function remove(clip) {
+    setDeleting(true); setDeleteNote(null);
+    try {
+      const res = await fetch(`/api/r/${encodeURIComponent(token)}/clips/${clip.id}`, {
+        method: "DELETE", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ deleteToken: clip.secret }),
+      });
+      if (!res.ok && res.status !== 404) throw new Error(); // 404: already deleted
+      setSent(list => list.filter(c => c.id !== clip.id));
+      setWords(list => [...list, clip.word]);
+      setAsking(null); setDeleteNote("deleted");
+    } catch {
+      setDeleteNote("failed");
+    } finally {
+      setDeleting(false);
+    }
+  }
+  const askDelete = clip => (
+    <div role="alertdialog" aria-labelledby="delete-title" style={{ marginTop: 12, padding: 16, borderRadius: 16, background: "white", border: "2px solid #A3271F" }}>
+      <p id="delete-title" style={{ ...t20, fontWeight: 700 }}>
+        <span style={{ ...zh, display: "block" }}>要删除「{clip.word.characters}」的录音吗？删除以后不能恢复。</span>
+        Delete your recording of {clip.word.characters}? You can&apos;t get it back.
+      </p>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <button type="button" disabled={deleting} onClick={() => remove(clip)} style={{ ...bigButton, background: "#A3271F", color: "white" }}>删除 Delete</button>
+        <button type="button" autoFocus disabled={deleting} onClick={() => { setAsking(null); setDeleteNote(null); }} style={{ ...bigButton, background: "white", color: INK, border: "2px solid #CDBFA8" }}>不删除 Keep it</button>
+      </div>
+    </div>
+  );
+  const deleteResult = deleteNote && (
+    <p role={deleteNote === "failed" ? "alert" : "status"} style={{ ...t20, textAlign: "center", marginTop: 12, color: deleteNote === "failed" ? "#A3271F" : "#2F6B5A", fontWeight: 600 }}>
+      {deleteNote === "failed" ? "没有删除。Not deleted. Please try again." : "✓ 已经删除了。It's deleted."}
+    </p>
+  );
+
   if (screen === "hello") {
     return (
       <Shell scale={scale} setScale={setScale}>
@@ -133,8 +178,8 @@ export default function FamilyRecordPage() {
             Your name isn&apos;t shown. It says &quot;{data.credit}&quot;. You can add a name below if you like.
           </li>
           <li>
-            <span style={{ ...zh, display: "block" }}>{maker.zh}随时可以帮您删除这些录音。</span>
-            {Maker} can delete these recordings for you, any time.
+            <span style={{ ...zh, display: "block" }}>关掉这一页以前，您可以自己删除录音。以后，{maker.zh}随时可以帮您删除。</span>
+            You can delete your recordings yourself before you close this page. After that, {maker.en} can delete them for you, any time.
           </li>
         </ul>
         <NicknameField value={nickname} onChange={setNickname} scale={scale} instant />
@@ -213,9 +258,10 @@ export default function FamilyRecordPage() {
         if (res.status === 429) { setNote("请等一下再按发送。Please wait a moment, then tap Send again."); return; }
         if (!res.ok && res.status !== 409) throw new Error();
         if (res.ok) {
-          setRecorded(n => n + 1); countRecording();
+          countRecording();
           const d = await res.json().catch(() => ({}));
-          if (d.public) setHeard(n => n + 1);
+          setSent(list => [...list, { id: d.id, secret: d.deleteToken, isPublic: !!d.public, word: w }]);
+          setDeleteNote(null); setAsking(null);
         }
         setNote("got");
         setTimeout(() => {
@@ -238,12 +284,16 @@ export default function FamilyRecordPage() {
     }
     function leave(how) {
       setLeaving(null);
+      setAsking(null); setDeleteNote(null);
       if (how === "stop") setScreen("thanks"); else skip();
     }
     // A recorded word that hasn't been sent: ask before leaving it.
     const unsent = rec.state === "review" && rec.clip && note !== "got";
     const tryLeave = how => (unsent ? setLeaving(how) : leave(how));
     const recording = rec.state === "recording" || rec.state === "asking";
+    // "Delete that one": only before the next recording starts.
+    const last = sent.at(-1);
+    const quiet = !recording && rec.state !== "review" && !leaving && !sending && note !== "got";
     return (
       <Shell scale={scale} setScale={setScale} progress={`${Math.min(done + 1, data.max)} / ${data.max}`} title={dialectLabel}>
         <div style={{ textAlign: "center", margin: "8px 0 18px" }}>
@@ -271,8 +321,15 @@ export default function FamilyRecordPage() {
             </div>
           </div>
         )}
+        {quiet && deleteResult}
+        {quiet && last && (asking === last.id ? askDelete(last) : (
+          <button type="button" onClick={() => { setAsking(last.id); setDeleteNote(null); }}
+            style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", marginTop: 16, background: "white", color: "#A3271F", border: "2px solid #A3271F55" }}>
+            <span><span style={zh}>删除刚才的「{last.word.characters}」</span><br />Delete the last one ({last.word.characters})</span>
+          </button>
+        ))}
         {/* While recording there's one button on screen: Stop. */}
-        {!recording && !leaving && <div style={{ display: "flex", justifyContent: "space-between", marginTop: "auto", paddingTop: 24, gap: 12 }}>
+        {!recording && !leaving && !asking && <div style={{ display: "flex", justifyContent: "space-between", marginTop: "auto", paddingTop: 24, gap: 12 }}>
           <button type="button" onClick={() => tryLeave("skip")} disabled={sending || note === "got" || words.length < 2}
             style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "white", color: INK, border: "2px solid #CDBFA8" }}>跳过 Skip</button>
           <button type="button" onClick={() => tryLeave("stop")} disabled={sending || note === "got"}
@@ -304,8 +361,33 @@ export default function FamilyRecordPage() {
           That&apos;s fine. Come back any time while the link is open.
         </p>
       )}
+      {recorded > 0 && (
+        <section aria-labelledby="mine-title" style={{ margin: "4px 0 20px" }}>
+          <h2 id="mine-title" style={{ ...t20, fontWeight: 700, margin: "0 0 4px" }}><span style={zh}>您的录音</span> Your recordings</h2>
+          <p style={{ ...t20, fontSize: 18 * scale, color: "#5E4F3E" }}>
+            <span style={{ ...zh, display: "block" }}>不想要的，现在就可以删除。关掉这一页以后，请找{maker.zh}删除。</span>
+            You can delete any of them now. After you close this page, ask {maker.en} to delete them.
+          </p>
+          <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            {sent.map(c => (
+              <li key={c.id} style={{ borderTop: "1px solid #CDBFA8", padding: "10px 0" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                  <span style={{ ...t20, margin: 0, minWidth: 0 }}><strong lang="zh-Hant" style={{ ...zh, fontSize: 26 * scale }}>{c.word.characters}</strong> {c.word.english}</span>
+                  {asking !== c.id && (
+                    <button type="button" disabled={deleting} onClick={() => { setAsking(c.id); setDeleteNote(null); }}
+                      aria-label={`删除 Delete ${c.word.characters}`}
+                      style={{ minHeight: 56, padding: "0 16px", borderRadius: 14, flexShrink: 0, background: "white", color: "#A3271F", border: "2px solid #A3271F55", fontSize: "1.125rem", fontWeight: 700, fontFamily: "inherit", cursor: "pointer" }}>删除 Delete</button>
+                  )}
+                </div>
+                {asking === c.id && askDelete(c)}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {deleteResult}
       {words.length > 0 && data.done + recorded < data.max && (
-        <button type="button" onClick={() => setScreen("word")} style={{ ...bigButton, background: INK, color: CREAM, fontSize: 22 * scale }}>
+        <button type="button" onClick={() => { setAsking(null); setDeleteNote(null); setScreen("word"); }} style={{ ...bigButton, background: INK, color: CREAM, fontSize: 22 * scale }}>
           <span><span style={zh}>再录几个</span> Record more</span>
         </button>
       )}
