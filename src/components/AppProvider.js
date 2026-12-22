@@ -297,7 +297,7 @@ export function AppProvider({ children }) {
     const token = localStorage.getItem("auth_token");
     if (!token) return Promise.resolve(false);
     const {
-      username, firstName, lastName, age, occupation, languageInterest, role, gender, dialectsKnown,
+      username, firstName, lastName, occupation, languageInterest, role, gender, dialectsKnown,
       intent, offerings, availability, formats, region, interests, proficiency, bio, huayKuan,
       heritageStory, leaderboardOptOut,
     } = profileForm;
@@ -306,7 +306,7 @@ export function AppProvider({ children }) {
       method: "PATCH",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify({
-        username, firstName, lastName, age, occupation, languageInterest, role, gender, dialectsKnown,
+        username, firstName, lastName, occupation, languageInterest, role, gender, dialectsKnown,
         intent, offerings, availability, formats, region, interests, proficiency, bio, huayKuan,
         heritageStory, leaderboardOptOut,
       }),
@@ -316,7 +316,7 @@ export function AppProvider({ children }) {
         if (status === 401) { handleSessionExpired(); return false; }
         if (!ok) { setAuthError(data.error || "Failed to save profile"); return false; }
         setCurrentUser(prev => ({
-          ...prev, username, firstName, lastName, age, occupation,
+          ...prev, username, firstName, lastName, occupation,
           languageInterest, role, gender, dialectsKnown,
           intent, offerings, availability, formats, region, interests, proficiency, bio, huayKuan,
           heritageStory, leaderboardOptOut,

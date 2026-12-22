@@ -39,7 +39,8 @@ export function sgNow(date = new Date()) {
 
 // The same rule in SQL, for a users row (optionally aliased). Falls back to
 // the old free-typed `age` for members who haven't answered the age screen
-// yet; NULL means unknown, which every check treats as "not an adult".
+// yet. Nothing saves that field any more: the Age box in the profile let
+// people type any number. NULL means unknown, which every check treats as "not an adult".
 export function ageSql(alias = "") {
   const t = alias ? `${alias}.` : "";
   const sg = `(now() AT TIME ZONE 'Asia/Singapore')`;

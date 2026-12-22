@@ -130,13 +130,13 @@ export async function POST(req) {
     }
 
     const {
-      username, age, occupation, languageInterest, role, gender, firstName, lastName, dialectsKnown,
+      username, occupation, languageInterest, role, gender, firstName, lastName, dialectsKnown,
       intent, offerings, availability, formats, region, interests, proficiency, bio, huayKuan,
     } = profileData;
     const result = await query(
-      `INSERT INTO users (email, username, first_name, last_name, age, occupation, dialect_group, role, gender, dialects_known, password_hash,
+      `INSERT INTO users (email, username, first_name, last_name, occupation, dialect_group, role, gender, dialects_known, password_hash,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified, birth_year, birth_month)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
        RETURNING id, email, username, first_name, last_name, age, birth_year, occupation, dialect_group, role, gender, dialects_known,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified,
        custodian_dialects, account_type`,
@@ -145,7 +145,6 @@ export async function POST(req) {
         username || null,
         firstName || googleData.firstName,
         lastName || googleData.lastName,
-        age || null,
         occupation || null,
         languageInterest || 'Hokkien',
         role || 'mentee',

@@ -28,7 +28,7 @@ export default function ProfilePage() {
   } = useApp();
 
   const [profileForm, setProfileForm] = useState({
-    firstName: "", lastName: "", username: "", age: "", occupation: "", email: "", languageInterest: "Hokkien", role: "mentee", gender: "", dialectsKnown: [],
+    firstName: "", lastName: "", username: "", occupation: "", email: "", languageInterest: "Hokkien", role: "mentee", gender: "", dialectsKnown: [],
     intent: "", offerings: [], availability: [], formats: [], region: "", interests: [], proficiency: "", bio: "", huayKuan: "",
     heritageStory: "", leaderboardOptOut: false,
   });
@@ -42,7 +42,6 @@ export default function ProfilePage() {
       firstName: currentUser.firstName || '',
       lastName: currentUser.lastName || '',
       username: currentUser.username || '',
-      age: currentUser.age || '',
       occupation: currentUser.occupation || '',
       email: currentUser.email || '',
       languageInterest: currentUser.languageInterest || '',
@@ -105,8 +104,7 @@ export default function ProfilePage() {
                 <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginTop: 4 }}>Lowercase letters, numbers and underscores. 3–30 characters.</div>
               </div>
 
-              {[["Age", "number", "profile-age", profileForm.age, v => setProfileForm(f => ({ ...f, age: v }))],
-                ["Occupation", "text", "profile-occupation", profileForm.occupation, v => setProfileForm(f => ({ ...f, occupation: v }))]].map(([label, type, id, val, setter]) => (
+              {[["Occupation", "text", "profile-occupation", profileForm.occupation, v => setProfileForm(f => ({ ...f, occupation: v }))]].map(([label, type, id, val, setter]) => (
                 <div key={label} style={{ marginBottom: 16 }}>
                   <label htmlFor={id} style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>{label}</label>
                   <input id={id} className="input" type={type} value={val} onChange={e => setter(e.target.value)} placeholder={label} />
@@ -223,7 +221,7 @@ export default function ProfilePage() {
                         <div style={{ flex: 1 }}>
                           <div style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", color: "#1B1511", marginBottom: 2 }}>{currentUser.firstName} {currentUser.lastName}</div>
                           {currentUser.username && <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 2 }}>@{currentUser.username}</div>}
-                          <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 12 }}>{currentUser.occupation}{currentUser.age ? ` · Age ${currentUser.age}` : ""}</div>
+                          <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 12 }}>{currentUser.occupation}</div>
                           <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 16, flexWrap: "wrap" }}>
                             {level && (
                               <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 10, background: level.color + "20", color: level.color, fontWeight: 700, fontSize: "0.875rem" }}>
