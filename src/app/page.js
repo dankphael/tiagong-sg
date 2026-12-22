@@ -269,7 +269,7 @@ function GuestHome({ progress }) {
             Help build a community-recorded archive of Singapore&apos;s dialects: Hokkien, Teochew, Cantonese, Hakka and Hainanese.
           </p>
           <div className="home-hero-ctas">
-            <Link href="/contribute?mode=record" className="btn-primary home-hero-record"><Mic size={18} aria-hidden /> Record a word</Link>
+            <Link href="/contribute?mode=record" className="btn-primary home-hero-record"><Mic size={18} aria-hidden /> <span className="home-hero-record-words"><span lang="zh-Hans" className="home-hero-record-zh">录一个词</span> <span>Record a word</span></span></Link>
             <Link href="/learn" className="btn-on-dark">Learn a dialect</Link>
           </div>
           <div className="home-hero-progress">
