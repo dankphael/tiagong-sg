@@ -52,10 +52,19 @@ export default function RecordWord({ word, dialect }) {
   useEffect(() => {
     if (currentUser) { endVisit(); return; }
     if (!visit || current !== "word") return;
-    const t = setInterval(() => {
+    const check = () => {
       if (visitOver(visit)) { endVisit(); setVisit(null); setThisWord(null); setNickname(""); setScreen("hello"); }
-    }, 30_000);
-    return () => clearInterval(t);
+    };
+    // Timers stop while a phone sleeps, so check again when it wakes.
+    const onShow = () => { if (!document.hidden) check(); };
+    const t = setInterval(check, 30_000);
+    document.addEventListener("visibilitychange", onShow);
+    window.addEventListener("pageshow", onShow);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener("visibilitychange", onShow);
+      window.removeEventListener("pageshow", onShow);
+    };
   }, [currentUser, visit, current]);
 
   // The next word for the thank-you screen. A guest who has used today's
@@ -106,6 +115,7 @@ export default function RecordWord({ word, dialect }) {
   }
 
   async function sendGuest(clip) {
+    if (visitOver(visit)) { someoneElse(); return; } // never under answers that have run out
     setSending(true); setError(null);
     try {
       const res = await fetch(`/api/record/${encodeURIComponent(word.id)}`, {
@@ -305,8 +315,8 @@ export default function RecordWord({ word, dialect }) {
                   </button>
                   {copied === false && <p role="alert" style={{ ...t20, color: "#A3271F" }}>没有复制成功，请把删除码抄下来。Couldn&apos;t copy. Please write it down.</p>}
                   <p style={{ ...t20, color: "#5E4F3E" }}>
-                    <span style={{ ...zh, display: "block" }}><strong>{sentCount === 1 ? "这个删除码，可以删除这个录音。" : `这一个删除码，可以删除这 ${sentCount} 个录音。`}</strong>如果您在30分钟内再录别的词，删除码不会变。超过30分钟，您会拿到一个新的删除码，但这个还是可以删除{sentCount === 1 ? "这个" : "这些"}录音。请在关掉网页之前抄下来或复制，因为我们不能再给您看一次。</span>
-                    <strong>{sentCount === 1 ? "This code deletes this recording." : `This one code deletes these ${sentCount} recordings.`}</strong>{" "}It stays the same if you record more within 30 minutes. After that you get a new code, and this one still deletes {sentCount === 1 ? "this recording" : "these recordings"}. Write it down or copy it before you close this page: we can&apos;t show it to you again.
+                    <span style={{ ...zh, display: "block" }}><strong>{sentCount === 1 ? "这个删除码，可以删除这个录音。" : `这一个删除码，可以删除这 ${sentCount} 个录音。`}</strong>如果您在30分钟内再录别的词，删除码不会变。超过30分钟，您会拿到一个新的删除码，但这个还是可以删除{sentCount === 1 ? "这个" : "这些"}录音。请在关掉或刷新网页之前抄下来或复制，因为我们不能再给您看一次。</span>
+                    <strong>{sentCount === 1 ? "This code deletes this recording." : `This one code deletes these ${sentCount} recordings.`}</strong>{" "}It stays the same if you record more within 30 minutes. After that you get a new code, and this one still deletes {sentCount === 1 ? "this recording" : "these recordings"}. Write it down or copy it before you close or refresh this page: we can&apos;t show it to you again.
                   </p>
                   <p style={{ ...t20, color: "#5E4F3E", margin: 0 }}>
                     <span style={{ ...zh, display: "block" }}>以后想删除录音，请把删除码用电邮发到 {CONTACT_EMAIL}。如果只想删除一个词，请告诉我们是哪个词。</span>
