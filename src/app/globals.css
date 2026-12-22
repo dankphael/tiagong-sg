@@ -1493,6 +1493,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   background: #FFFDF8; border: 1px solid #EBE1CF; border-radius: 14px;
   padding: 12px 12px 4px; margin-bottom: 10px;
 }
-.variant-card .vc-main, .big-chips .variant-card > div.vc-main { order: -1; flex: 1 1 100% !important; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.big-chips .variant-card > div.vc-main { flex: 1 1 100% !important; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
 .variant-card .vc-main > span { margin-left: 0 !important; }
-.variant-card .vc-votes { margin-left: -8px; }
+.big-chips .variant-card > div.vc-votes { flex: 0 0 auto !important; margin-left: -8px; }
+.variant-card .vc-main a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }

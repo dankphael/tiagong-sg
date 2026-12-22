@@ -202,44 +202,49 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
   function renderVariant(v) {
     const vs = voteState[v.id] || { up: v.up || 0, down: v.down || 0, score: v.score || 0, myVote: 0 };
     const isPronunciation = v.variant_type === "pronunciation";
+    const votes = (
+      <div className="vc-votes" style={{ display: "inline-flex", alignItems: "center", gap: 0, flexShrink: 0, paddingTop: isPronunciation ? 0 : 1 }}>
+        <button onClick={() => castVote(v.id, 1)} aria-label="Upvote this contribution"
+          style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 36, minHeight: 44, justifyContent: "center", color: vs.myVote === 1 ? "#2F6B5A" : "var(--color-text-muted)" }}>
+          <ChevronUp size={16} />
+        </button>
+        <span style={{ fontSize: "0.875rem", fontWeight: 700, color: vs.score > 0 ? "#2F6B5A" : vs.score < 0 ? "#A3271F" : "var(--color-text-muted)", minWidth: 14, textAlign: "center" }}>
+          {vs.score}
+        </span>
+        <button onClick={() => castVote(v.id, -1)} aria-label="Downvote this contribution"
+          style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 36, minHeight: 44, justifyContent: "center", color: vs.myVote === -1 ? "#A3271F" : "var(--color-text-muted)" }}>
+          <ChevronDown size={16} />
+        </button>
+      </div>
+    );
+    const body = (
+      <div className="vc-main" style={card ? undefined : { flex: "1 1 140px", minWidth: 0 }}>
+        {isPronunciation ? (
+          <>
+            <button onClick={() => playClip(v.payload?.audioClipId)}
+              style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: 22, minHeight: 44, padding: "4px 14px", fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+              <Play size={14} fill="currentColor" /> {v.contributor_name ? "Play" : "Recording"}
+            </button>
+            {v.contributor_name && (
+              <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginLeft: 6 }}>
+                Voice by <Credit v={v} />
+              </span>
+            )}
+          </>
+        ) : (
+          <div style={{ fontSize: "0.875rem", color: "#1B1511" }}>
+            <span style={{ fontWeight: 600, color: "#2F6B5A" }}>{(v.payload?.fix && FIX_LABELS[v.variant_type]) || VARIANT_LABELS[v.variant_type] || v.variant_type}:</span>{" "}
+            {variantValue(v)}
+            {v.context_note && <span style={{ color: "#6E5B46", fontStyle: "italic" }}> — &quot;{v.context_note}&quot;</span>}
+            {v.contributor_name && <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Contributed by <Credit v={v} /></div>}
+          </div>
+        )}
+      </div>
+    );
     return (
       <div key={v.id} className={card ? "variant-row variant-card" : "variant-row"} style={card ? undefined : { display: "flex", alignItems: "center", flexWrap: "wrap", gap: 4, padding: "4px 0" }}>
-        <div className="vc-votes" style={{ display: "inline-flex", alignItems: "center", gap: 0, flexShrink: 0, paddingTop: isPronunciation ? 0 : 1 }}>
-          <button onClick={() => castVote(v.id, 1)} aria-label="Upvote this contribution"
-            style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 36, minHeight: 44, justifyContent: "center", color: vs.myVote === 1 ? "#2F6B5A" : "var(--color-text-muted)" }}>
-            <ChevronUp size={16} />
-          </button>
-          <span style={{ fontSize: "0.875rem", fontWeight: 700, color: vs.score > 0 ? "#2F6B5A" : vs.score < 0 ? "#A3271F" : "var(--color-text-muted)", minWidth: 14, textAlign: "center" }}>
-            {vs.score}
-          </span>
-          <button onClick={() => castVote(v.id, -1)} aria-label="Downvote this contribution"
-            style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 36, minHeight: 44, justifyContent: "center", color: vs.myVote === -1 ? "#A3271F" : "var(--color-text-muted)" }}>
-            <ChevronDown size={16} />
-          </button>
-        </div>
-
-        <div className="vc-main" style={card ? undefined : { flex: "1 1 140px", minWidth: 0 }}>
-          {isPronunciation ? (
-            <>
-              <button onClick={() => playClip(v.payload?.audioClipId)}
-                style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: 22, minHeight: 44, padding: "4px 14px", fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-                <Play size={14} fill="currentColor" /> {v.contributor_name ? "Play" : "Recording"}
-              </button>
-              {v.contributor_name && (
-                <span style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginLeft: 6 }}>
-                  Voice by <Credit v={v} />
-                </span>
-              )}
-            </>
-          ) : (
-            <div style={{ fontSize: "0.875rem", color: "#1B1511" }}>
-              <span style={{ fontWeight: 600, color: "#2F6B5A" }}>{(v.payload?.fix && FIX_LABELS[v.variant_type]) || VARIANT_LABELS[v.variant_type] || v.variant_type}:</span>{" "}
-              {variantValue(v)}
-              {v.context_note && <span style={{ color: "#6E5B46", fontStyle: "italic" }}> — &quot;{v.context_note}&quot;</span>}
-              {v.contributor_name && <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Contributed by <Credit v={v} /></div>}
-            </div>
-          )}
-        </div>
+        {/* Same order on screen, for Tab and for screen readers. */}
+        {card ? <>{body}{votes}</> : <>{votes}{body}</>}
 
         {currentUser?.id !== v.contributor_id && (
           <ReportButton targetType="variant" targetId={v.id} what={v.variant_type === "pronunciation" ? "this recording" : "this contribution"}
