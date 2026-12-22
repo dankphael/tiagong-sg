@@ -1,14 +1,15 @@
 'use client';
 
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { GoogleLogin } from "@react-oauth/google";
 import Image from "next/image";
 import ConsentNote from "@/components/ConsentNote";
 import { BookOpen, PenLine, Handshake } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
-import SignUpForm, { SignUpError } from "@/components/SignUpForm";
-import { signUpError } from "@/lib/signUpCopy";
+import SignUpForm, { Bi, SignUpError } from "@/components/SignUpForm";
+import { signUpError, SIGN_IN_LINE } from "@/lib/signUpCopy";
+import { ageFromBirth, readAgeAnswer, ADULT_AGE } from "@/lib/age";
 import { dialects } from "@/data/staticData";
 import { AgeGatedSignIn } from "@/components/AgeGate";
 
@@ -36,8 +37,9 @@ function SignInContent() {
     authError, setAuthError,
   } = useApp();
 
+  const landing = useRef(null);
   useEffect(() => {
-    if (currentUser) router.replace(next || "/profile");
+    if (currentUser) router.replace(landing.current || next || "/profile");
   }, [currentUser, next, router]);
 
   function onGoogleSuccess(credentialResponse) {
@@ -47,15 +49,17 @@ function SignInContent() {
     });
   }
 
-  function submitCompletion({ firstName, lastName, languageInterest, gender, role }) {
-    return completeProfile({ firstName, lastName, languageInterest, gender, role }).then(ok => {
-      if (ok) router.push(next || "/");
-    });
+  // Once the account is there, the effect above goes to `landing`. A speaker
+  // with nowhere to return to starts at recording a word.
+  function submitCompletion({ speaker, ...profile }) {
+    landing.current = next || (speaker ? "/contribute?mode=record" : "/");
+    return completeProfile(profile).then(ok => { if (!ok) landing.current = null; });
   }
 
   if (currentUser) return null;
 
   if (pendingGoogle) {
+    const birth = readAgeAnswer();
     return (
       <div style={{ maxWidth: 520, margin: "0 auto", padding: "32px 16px 48px" }} className="fade-up">
         <SignUpForm
@@ -65,6 +69,7 @@ function SignInContent() {
             lastName: pendingGoogle.googleData?.lastName || "",
             languageInterest: dialectParam?.name || "",
           }}
+          adult={ageFromBirth(birth?.birthYear, birth?.birthMonth) >= ADULT_AGE}
           authError={authError}
           onSubmit={submitCompletion}
           onSignInAgain={() => { setAuthError(null); setPendingGoogle(null); }}
@@ -81,7 +86,7 @@ function SignInContent() {
       <div className="card signin-card" style={{ padding: 36, textAlign: "center" }}>
         <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", fontWeight: 600, color: "#1B1511", marginBottom: 8 }}>Sign in to tiagongSG</h1>
         <p style={{ color: "#6E5B46", fontSize: "0.9375rem", marginBottom: 24 }}>
-          A language lost is a worldview lost.
+          <Bi t={SIGN_IN_LINE} />
         </p>
 
         <div style={{ textAlign: "left", marginBottom: 28, display: "flex", flexDirection: "column", gap: 10 }}>

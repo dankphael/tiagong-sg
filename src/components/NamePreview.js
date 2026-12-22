@@ -11,8 +11,8 @@ export default function NamePreview({ firstName, lastName, mode = "first", alias
     <div className="name-preview">
       {bilingual && <p lang="zh-Hans" className="signup-zh">您的录音旁边会显示：<strong>{name || "…"}</strong></p>}
       <p>Next to your recordings, people see: <strong>{name || "…"}</strong></p>
-      {bilingual && mode === "first" && <p lang="zh-Hans" className="signup-zh">您的姓氏只有已登入的会员能在会员名单里看到。</p>}
-      {mode === "first" && <p>Your last name shows only to signed-in members, in the People list.</p>}
+      {bilingual && mode === "first" && <p lang="zh-Hans" className="signup-zh">只有已登入的会员，才能在会员名单里看到您的姓氏。</p>}
+      {mode === "first" && <p>Your family name shows only to signed-in members, in the People list.</p>}
     </div>
   );
 }

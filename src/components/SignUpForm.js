@@ -5,7 +5,7 @@ import { Mars, Venus } from "lucide-react";
 import NamePreview from "@/components/NamePreview";
 import DialectSeal from "@/components/DialectSeal";
 import { dialects } from "@/data/staticData";
-import { SIGN_UP, ROLE_CHOICES, FIELD_ERRORS, signUpError } from "@/lib/signUpCopy";
+import { SIGN_UP, SPEAKS_CHOICES, FIELD_ERRORS, signUpError, roleFor } from "@/lib/signUpCopy";
 
 // One line in Chinese, then English (wording: lib/signUpCopy.js).
 export function Bi({ t }) {
@@ -18,8 +18,9 @@ export function SignUpError({ error, id, children }) {
 
 // The one step after a first Google sign-in, for people who speak a dialect
 // as much as for learners. Nothing is chosen for them.
-export default function SignUpForm({ email, initial, authError, onSubmit, onSignInAgain }) {
-  const [form, setForm] = useState({ firstName: "", lastName: "", languageInterest: "", gender: "", role: "", ...initial });
+// `adult`: 18 or over by the age question; only they can offer to teach.
+export default function SignUpForm({ email, initial, adult, authError, onSubmit, onSignInAgain }) {
+  const [form, setForm] = useState({ firstName: "", lastName: "", languageInterest: "", gender: "", speaks: "", teach: false, ...initial });
   const [missing, setMissing] = useState([]);
   const [submitting, setSubmitting] = useState(false);
   const formRef = useRef(null);
@@ -35,7 +36,7 @@ export default function SignUpForm({ email, initial, authError, onSubmit, onSign
     const wrong = [
       !form.firstName.trim() && "firstName",
       !form.languageInterest && "dialect",
-      !form.role && "role",
+      !form.speaks && "role",
     ].filter(Boolean);
     setMissing(wrong);
     if (wrong.length > 0) {
@@ -44,7 +45,12 @@ export default function SignUpForm({ email, initial, authError, onSubmit, onSign
       return;
     }
     setSubmitting(true);
-    onSubmit({ ...form, firstName: form.firstName.trim(), lastName: form.lastName.trim() })
+    onSubmit({
+      firstName: form.firstName.trim(), lastName: form.lastName.trim(),
+      languageInterest: form.languageInterest, gender: form.gender,
+      role: roleFor(form.speaks, adult && form.teach),
+      speaker: form.speaks !== "learn",
+    })
       .finally(() => setSubmitting(false));
   }
 
@@ -71,9 +77,9 @@ export default function SignUpForm({ email, initial, authError, onSubmit, onSign
       <div className="signup-field">
         <label htmlFor="signin-last-name" className="signup-label"><Bi t={SIGN_UP.lastName} /></label>
         <input id="signin-last-name" className="input" type="text" value={form.lastName}
-          onChange={e => set("lastName", e.target.value)} placeholder="e.g. Tan" autoComplete="family-name" />
+          onChange={e => set("lastName", e.target.value)} placeholder="e.g. Tan" autoComplete="family-name" aria-describedby="signup-name-preview" />
       </div>
-      <NamePreview firstName={form.firstName} lastName={form.lastName} bilingual />
+      <div id="signup-name-preview"><NamePreview firstName={form.firstName} lastName={form.lastName} bilingual /></div>
 
       <fieldset className="signup-field" aria-describedby={describe("dialect", "signup-dialect-hint")}>
         <legend className="signup-label"><Bi t={SIGN_UP.dialect} /></legend>
@@ -92,20 +98,27 @@ export default function SignUpForm({ email, initial, authError, onSubmit, onSign
       <fieldset className="signup-field" aria-describedby={describe("role")}>
         <legend className="signup-label"><Bi t={SIGN_UP.role} /></legend>
         <div className="signup-choices">
-          {ROLE_CHOICES.map((c, i) => (
-            <button key={c.value} type="button" data-field={i === 0 ? "role" : undefined} aria-pressed={form.role === c.value}
-              onClick={() => set("role", c.value, "role")} className="signup-choice">
+          {SPEAKS_CHOICES.map((c, i) => (
+            <button key={c.value} type="button" data-field={i === 0 ? "role" : undefined} aria-pressed={form.speaks === c.value}
+              onClick={() => { set("speaks", c.value, "role"); if (c.value === "learn") set("teach", false); }} className="signup-choice">
               <strong><Bi t={c} /></strong>
-              {c.more && <span className="signup-more"><Bi t={c.more} /></span>}
             </button>
           ))}
         </div>
         {err("role")}
+        {adult && (form.speaks === "speak" || form.speaks === "both") && (
+          <div className="signup-teach">
+            <label>
+              <input type="checkbox" checked={form.teach} onChange={e => set("teach", e.target.checked)} aria-describedby="signup-teach-hint" />
+              <span><Bi t={SIGN_UP.teach} /></span>
+            </label>
+            <div id="signup-teach-hint" className="signup-hint"><Bi t={SIGN_UP.teachHint} /></div>
+          </div>
+        )}
       </fieldset>
 
       <fieldset className="signup-field">
         <legend className="signup-label"><Bi t={SIGN_UP.gender} /></legend>
-        <div className="signup-hint"><Bi t={SIGN_UP.genderHint} /></div>
         <div className="signup-choices signup-choices--two">
           {[["male", Mars], ["female", Venus]].map(([value, Icon]) => (
             <button key={value} type="button" aria-pressed={form.gender === value}

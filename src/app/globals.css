@@ -1406,7 +1406,10 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .signup-choice--row { display: flex; align-items: center; gap: 12px; font-weight: 600; }
 .signup-choice[aria-pressed="true"] { border-color: var(--color-primary); background: #F8E9E4; box-shadow: inset 0 0 0 1px var(--color-primary); }
 .signup-choice:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
-.signup-more { display: block; margin-top: 4px; font-size: 1rem; color: var(--color-text-secondary); }
+.signup-teach { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--color-bg); }
+.signup-teach label { display: flex; align-items: flex-start; gap: 12px; min-height: 48px; font-size: 1.0625rem; line-height: 1.4; font-weight: 600; cursor: pointer; }
+.signup-teach input { flex: none; width: 28px; height: 28px; margin: 2px 0 0; accent-color: var(--color-primary); }
+.signup-teach .signup-hint { margin: 6px 0 0; }
 .signup-error { margin-top: 10px; padding: 10px 12px; border: 1px solid #A3271F; border-radius: 10px; background: #F8E9E4; color: #A3271F; font-size: 1rem; line-height: 1.45; text-align: left; }
 .signup-again { margin-top: 10px; min-height: 48px; line-height: 1.3; }
 .signup-submit { width: 100%; min-height: 56px; margin-top: 16px; font-size: 1.0625rem; line-height: 1.3; }
