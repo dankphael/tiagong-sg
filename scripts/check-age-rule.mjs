@@ -101,11 +101,11 @@ ok((await (await Q.GET(req('GET', null, 9, 'http://t/x?dialect=hokkien'))).json(
 // Signing up: Google's reply is faked here, nothing leaves this machine.
 process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID = 'test-client';
 const realFetch = globalThis.fetch;
-globalThis.fetch = async () => Response.json({ aud: 'test-client', email: 'signup@x', email_verified: 'true', name: 'Siew Ling Tan' });
+globalThis.fetch = async () => Response.json({ aud: 'test-client', email: 'signup@x', email_verified: 'true', name: 'Siew Ling Tan', given_name: 'Siew Ling', family_name: 'Tan' });
 await db.exec(`SELECT setval('users_id_seq', 100)`);
 const SU = await import(`../src/app/api/auth/google/route.js`);
 const up = await SU.POST(req('POST', { credential: 'x', birth: { birthYear: y - 15, birthMonth: 6 }, profileData: { username: 'siewling', age: 30, occupation: 'Student', bio: 'Hi', huayKuan: 'Ann Kway' } }));
 globalThis.fetch = realFetch;
 const n = (await db.query(`SELECT username, first_name, last_name, age, occupation, bio, huay_kuan, verified, birth_year, birth_month FROM users WHERE email = 'signup@x'`)).rows[0];
-ok(up.status === 201 && n?.age === null && n.birth_year === y - 15 && n.birth_month === 6 && n.username === 'siewling' && n.last_name === 'Ling Tan' && n.occupation === 'Student' && n.bio === 'Hi' && n.huay_kuan === 'Ann Kway' && n.verified === false, `signing up aged 15 while sending age 30: ${up.status} ${JSON.stringify(n)}`);
+ok(up.status === 201 && n?.age === null && n.birth_year === y - 15 && n.birth_month === 6 && n.username === 'siewling' && n.first_name === 'Siew Ling' && n.last_name === 'Tan' && n.occupation === 'Student' && n.bio === 'Hi' && n.huay_kuan === 'Ann Kway' && n.verified === false, `signing up aged 15 while sending age 30: ${up.status} ${JSON.stringify(n)}`);
 console.log(fails ? `${fails} FAILED` : 'all passed'); process.exit(fails ? 1 : 0);
