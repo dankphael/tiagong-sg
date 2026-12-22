@@ -18,7 +18,7 @@ Owner: CTO. Status: **approved by the GM on 2026-12-21 (owner can reverse); buil
 
 | | Can |
 |---|---|
-| Link maker (member, 13+, agreed to the terms, account active) | make up to 3 open links at a time and 10 a day; see, play and delete every clip from their links; close a link |
+| Link maker (member, 13+, agreed to the terms, account active) | make up to 3 open links at a time and 30 a day; see, play and delete every clip from their links; close a link |
 | Speaker (no account) | must confirm they're 18 or older; record, redo, skip; stop any time |
 | Custodian of that dialect, or admin | hear the held No clips; keep for checking or reject (deleted); remove a public clip |
 | Everyone else | hear, vote on and (members) report public clips; nothing from a speaker who said No |
@@ -44,7 +44,7 @@ Owner: CTO. Status: **approved by the GM on 2026-12-21 (owner can reverse); buil
 | Risk | Stopped by |
 |---|---|
 | A link forwarded to a big WhatsApp group, or posted publicly | 14-day expiry, 40 clips max, and the maker can close it and delete clips. Yes clips are public at once, so this is the main remaining risk. |
-| Filling the database (Supabase Free: 500 MB; clips are base64 in Postgres) | Existing caps of 10 seconds and ~1 MB per clip. At most 40 clips per link, 3 open links per maker and 10 links a day. A **site-wide cap of 300 held clips** (guests, and No clips) waiting for review: above that, a No answer gets "We're catching up, please try again in a few days". Yes clips have no site-wide cap. Rejected clips are deleted at once. |
+| Filling the database (Supabase Free: 500 MB; clips are base64 in Postgres) | Existing caps of 10 seconds and ~1 MB per clip. At most 40 clips per link, 3 open links per maker and 30 links a day. A **site-wide cap of 300 held clips** (guests, and No clips) waiting for review: above that, a No answer gets "We're catching up, please try again in a few days". Yes clips have no site-wide cap. Rejected clips are deleted at once. |
 | Guessing tokens | 128 random bits. Unknown, closed and expired tokens all return the same "This link has ended" page. |
 | Abusive or off-topic audio | Votes sink and hide it (net −3), a member can report it, and a custodian or admin can remove it. An admin can also act on the maker through Report (#75) by deactivating them, which closes all their links. |
 | A recording of someone who didn't agree | Consent is given on the speaker's screen, by the speaker. The maker can delete any clip, and the speaker can ask the maker or email us. |

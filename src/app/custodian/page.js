@@ -1,5 +1,6 @@
 'use client';
 
+import { guestRecordingOn } from "@/lib/guestRecording";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
@@ -92,7 +93,7 @@ export default function CustodianPage() {
     <div style={{ maxWidth: 780, margin: "0 auto", padding: "48px 24px" }} className="fade-up">
       <CheckWordsCard style={{ marginTop: 0 }} />
       <Link href="/custodian/listen" className="card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 56, padding: "14px 18px", margin: "0 0 20px", textDecoration: "none", color: "var(--color-ink, #1B1511)", fontSize: "1.0625rem", fontWeight: 600 }}>
-        <span>Listen to new recordings: family links and guests, one at a time</span><span aria-hidden="true">→</span>
+        <span>Listen to new recordings: {guestRecordingOn() ? "family links and guests" : "family links"}, one at a time</span><span aria-hidden="true">→</span>
       </Link>
 
       <Signboard className="page-signboard" chinese="审核" eyebrow="Custodian console" title="Review queue" align="left">

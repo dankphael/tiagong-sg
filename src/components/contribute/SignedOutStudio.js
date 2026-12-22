@@ -4,11 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { dialects } from "@/data/staticData";
 import DialectSeal from "@/components/DialectSeal";
+import { guestRecordingOn } from "@/lib/guestRecording";
 import BigRecorder from "@/components/check/BigRecorder";
 
 // /contribute for someone who isn't signed in: how recording works, a
 // microphone test that never leaves the phone, recording a word with no
-// account (held for a check), and the family link.
+// account (held for a check, and only if lib/guestRecording.js is on), and the family link.
 // Words: ops/marketing/ux-handoff-copy.md (sections 2, 3 and 7). Copy both
 // languages from there.
 // `next`: the /contribute address to come back to after signing in.
@@ -36,7 +37,9 @@ export default function SignedOutStudio({ next }) {
         </div>
         <div className="art-panel-body">
           <h2 id="studio-title"><Zh>您的声音，能让方言传下去。</Zh>Your voice keeps a dialect alive.</h2>
-          <p style={{ ...body, margin: 0 }}><Zh>用手机录一个词就行，不用登入。</Zh>Record one word on your phone. You don&apos;t need an account.</p>
+          <p style={{ ...body, margin: 0 }}>{guestRecordingOn()
+            ? <><Zh>用手机录一个词就行，不用登入。</Zh>Record one word on your phone. You don&apos;t need an account.</>
+            : <><Zh>用手机就可以录音。先选一个词，再登入录音。免费的，您随时可以删除录音。</Zh>Record words on your phone. Pick a word, then sign in to record it. It&apos;s free, and you can delete your recordings any time.</>}</p>
           <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 14 }}>
             {STEPS.map(([zhBold, zhRest, enBold, enRest], i) => (
               <li key={enBold} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
@@ -63,12 +66,19 @@ export default function SignedOutStudio({ next }) {
             </Link>
           ))}
         </div>
+        {guestRecordingOn() ? <>
         <p style={body}><Zh>不登入：别人听到之前，检查的人会先听。</Zh><strong>No account:</strong> a checker listens before anyone else hears it.</p>
         <p style={body}>
           <Zh>登入后：录音一发送，大家就能听到，也会显示您的名字，不显示姓氏。</Zh>
           <strong>Signed in:</strong> your recording is public straight away, with your first name.
         </p>
         <p style={{ ...body, margin: 0 }}><Zh>不登入录音的人，必须年满 18 岁。</Zh>You must be 18 or older to record without an account.</p>
+        </> : (
+          <p style={{ ...body, margin: 0 }}>
+            <Zh>录音一发送，大家就能听到，也会显示您的名字，不显示姓氏。您可以在个人资料里改用别的名字，或者不显示名字。如果您未满18岁，只有检查的人能听到。</Zh>
+            Your recording is public straight away, with your first name. You can choose another name, or no name, in your profile. If you&apos;re under 18, only the people checking words can hear it.
+          </p>
+        )}
       </section>
 
       <MicTestCard after={pickWord} />
