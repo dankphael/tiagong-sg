@@ -68,12 +68,25 @@ export async function heldCount(run = query) {
 }
 
 // A guest's daily key: a hash of their IP address and today's date with a
-// server secret, so it changes every day and can't be traced back. Kept
-// only on the guest's held clip, and deleted with it.
+// server secret, so it changes every day (midnight UTC) and is no use after
+// that. dropOldGuestKeys() then removes it from the clip.
 export function guestKey(req) {
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
   const day = new Date().toISOString().slice(0, 10);
   return createHash('sha256').update(`${process.env.JWT_SECRET || ''}|${day}|${ip}`).digest('hex').slice(0, 32);
+}
+
+// Removes guestKey from clips made before today (UTC). Run by the daily cron
+// job (api/cron/streak-reminders), so a code is gone within two days, and by
+// each guest recording. /privacy promises the two days.
+export async function dropOldGuestKeys() {
+  const { rowCount } = await query(
+    `UPDATE contributions SET payload = payload - 'guestKey'
+      WHERE payload->>'source' = 'guest' AND payload ? 'guestKey'
+        AND COALESCE(payload->>'consentAt', '') < $1`,
+    [new Date().toISOString().slice(0, 10)]
+  );
+  return rowCount;
 }
 
 // The words already recorded through this link.

@@ -57,7 +57,7 @@ export default function PrivacyPage() {
       <p style={p}>
         <strong>If you record a word without an account,</strong>{" "}we keep the recording, the name you add (if you add one; it
         shows with your recording if that&apos;s public), and your answers about being 18 or over and who can hear it. We also keep
-        a coded form of your internet address, which changes every day, to limit how many recordings one connection can
+        a coded form of your internet address for up to two days, to limit how many recordings one connection can
         send. A checker listens first. Everyone can hear the recording only if you said Yes and the checker approves it.
       </p>
       <p style={p}>
@@ -131,8 +131,11 @@ export default function PrivacyPage() {
           marks it 'removed' and keeps the audio. Change this if that changes. */}
       <p style={p}>
         If we take down a recording that&apos;s already public, we still keep a copy. Only our checkers and, for a link, the
-        person who made it can hear it. You can still ask us to delete it. The coded internet address stays with a guest&apos;s recording for as long as we keep
-        the recording.
+        person who made it can hear it. You can still ask us to delete it.
+      </p>
+      <p style={p}>
+        When a recording is deleted or stops being public, copies may stay in caches for up to an hour, so a phone or
+        browser may still play it until then.
       </p>
 
       <h2 style={h2}>Your choices</h2>
@@ -156,7 +159,7 @@ export default function PrivacyPage() {
       <p style={{ ...p, fontWeight: 600, marginBottom: 6 }}>If you&apos;re 13 to 17</p>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
         <li style={li}>You can make your own account. Read this page with a parent if anything is unclear.</li>
-        <li style={li}>If you record a word for the dictionary, it&apos;s public so learners can hear it. Recordings you make while checking words are heard only by the people checking. You or your parent can ask us to delete it at any time, no questions asked.</li>
+        <li style={li}>Your recordings aren&apos;t public. Only the people checking words can hear them. You or your parent can ask us to delete them at any time, no questions asked.</li>
         <li style={li}>Never share your phone number, school or address with anyone you meet here, and never meet anyone from the site without your parent knowing.</li>
       </ul>
       <p style={p}>
