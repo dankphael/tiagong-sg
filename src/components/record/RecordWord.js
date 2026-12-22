@@ -273,7 +273,7 @@ export default function RecordWord({ word, dialect }) {
           </div>
         </div>
         {body}
-        {word.conceptId && ["hello", "word", "thanks"].includes(current) && <SprintRecordings wordId={word.id} dialect={dialect.id} />}
+        {word.conceptId && ["hello", "word", "thanks"].includes(current) && <SprintRecordings wordId={word.id} dialect={dialect.id} wordLabel={[word.characters, word.english].filter(Boolean).join(" ")} />}
       </div>
     </div>
   );

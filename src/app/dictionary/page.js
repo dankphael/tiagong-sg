@@ -692,7 +692,7 @@ export default function DictionaryPage() {
                       </div>
                     )}
                     <div className="card-layer">
-                      <VariantChips variants={p.variants} canModerate={canModerateDialect(p.dialect)} onRemove={handleRemoveVariant} voteMap={voteMap} />
+                      <VariantChips variants={p.variants} canModerate={canModerateDialect(p.dialect)} onRemove={handleRemoveVariant} voteMap={voteMap} wordLabel={[p.chinese, p.phrase].filter(Boolean).join(" ")} />
                     </div>
                     <div className="card-actions card-layer">
                       <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear it" hideDisclaimer hideName

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play, ChevronUp, ChevronDown, ChevronsDown } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
@@ -62,10 +62,39 @@ function Credit({ v }) {
   );
 }
 
-export default function VariantChips({ variants, canModerate, onRemove, voteMap, heading }) {
+// A checker's Remove asks first, naming the word and the speaker. Keep it
+// comes first and has the focus, so Enter or a slip keeps the recording.
+function RemoveConfirm({ v, wordLabel, onKeep, onRemove }) {
+  const keepRef = useRef(null);
+  useEffect(() => { keepRef.current?.focus(); }, []);
+  const what = v.variant_type === "pronunciation" ? "recording" : "contribution";
+  const who = v.contributor_name || "a guest";
+  const big = { flex: "1 1 140px", minHeight: 52, borderRadius: 10, fontSize: "1.0625rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" };
+  return (
+    <div role="alertdialog" aria-labelledby={`rm-${v.id}`} aria-describedby={`rm-${v.id}-d`}
+      onKeyDown={e => { if (e.key === "Escape") { e.stopPropagation(); onKeep(); } }}
+      style={{ flexBasis: "100%", marginTop: 8, padding: 14, borderRadius: 12, background: "#FDF1EF", border: "2px solid #A3271F" }}>
+      <p id={`rm-${v.id}`} style={{ margin: "0 0 4px", fontSize: "1.0625rem", fontWeight: 700, color: "#1B1511" }}>
+        <span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)", marginRight: 6 }}>确定要删除吗？</span>Remove this {what}?
+      </p>
+      <p id={`rm-${v.id}-d`} style={{ margin: "0 0 12px", fontSize: "1rem", color: "#5E4F3E", lineHeight: 1.5 }}>
+        {wordLabel ? <><strong>{wordLabel}</strong>, </> : null}by <strong>{who}</strong>. Nobody will hear it any more, and it can&apos;t be brought back.
+      </p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+        <button ref={keepRef} type="button" onClick={onKeep}
+          style={{ ...big, background: "#2F6B5A", color: "white", border: "none" }}>Keep it</button>
+        <button type="button" onClick={onRemove}
+          style={{ ...big, background: "white", color: "#A3271F", border: "2px solid #A3271F" }}>Remove</button>
+      </div>
+    </div>
+  );
+}
+
+export default function VariantChips({ variants, canModerate, onRemove, voteMap, heading, wordLabel }) {
   const { currentUser, showToast, refreshOverlay } = useApp();
   const [confirmDelete, setConfirmDelete] = useState(null); // variant id
   const [deletingId, setDeletingId] = useState(null);
+  const [confirmRemove, setConfirmRemove] = useState(null); // variant id
   const [voteState, setVoteState] = useState({}); // { [variantId]: {up, down, score, myVote} }
   const [showHidden, setShowHidden] = useState(false);
 
@@ -234,10 +263,14 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
           )
         )}
         {canModerate && currentUser?.id !== v.contributor_id && (
-          <button onClick={() => onRemove?.(v)} title="Remove this contribution"
+          <button onClick={() => setConfirmRemove(v.id)} aria-expanded={confirmRemove === v.id} title="Remove this contribution"
             style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.875rem", color: "#A3271F", fontWeight: 600, padding: "2px 8px", minHeight: 44, fontFamily: "inherit", flexShrink: 0 }}>
             Remove
           </button>
+        )}
+        {canModerate && confirmRemove === v.id && (
+          <RemoveConfirm v={v} wordLabel={wordLabel} onKeep={() => setConfirmRemove(null)}
+            onRemove={() => { setConfirmRemove(null); onRemove?.(v); }} />
         )}
       </div>
     );

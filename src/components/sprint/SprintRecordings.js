@@ -20,7 +20,7 @@ export function JumpToRecordings({ wordId, dialect, style }) {
   );
 }
 
-export default function SprintRecordings({ wordId, dialect }) {
+export default function SprintRecordings({ wordId, dialect, wordLabel }) {
   const { overlay, currentUser, showToast, refreshOverlay } = useApp();
   const list = sprintRecordings(overlay, wordId, dialect);
   if (!list.length) return null;
@@ -39,7 +39,7 @@ export default function SprintRecordings({ wordId, dialect }) {
 
   return (
     <section id="recordings" className="big-chips" aria-label="Recordings of this word" style={{ marginTop: 24 }}>
-      <VariantChips variants={list} canModerate={canModerate} onRemove={remove}
+      <VariantChips variants={list} canModerate={canModerate} onRemove={remove} wordLabel={wordLabel}
         heading={<><span style={{ fontFamily: "var(--font-chinese)" }}>大家的录音</span> Recordings ({list.length})</>} />
     </section>
   );
