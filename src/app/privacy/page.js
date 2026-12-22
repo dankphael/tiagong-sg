@@ -28,7 +28,7 @@ const KEPT = [
   ["Your month and year of birth", "You choose them when you make an account. We don't ask for the day. If you once typed your age in your profile, we still have it, but we no longer use it.", "To check you're 13 or over, to keep younger members safe, and to show an age group to signed-in members if you're 18 or over."],
   ["What you tell us in your profile", "Username, gender (optional), occupation, the dialects you know and want to learn, how and when you'd like to meet other learners, your town area, interests, a short bio, your family story, your clan association.", "To show your profile and suggest people to learn with."],
   ["Your learning", "Progress, points, streak, saved words, votes.", "To run lessons, games and the leaderboard."],
-  ["What you add", "Words, corrections, examples, comments and voice recordings.", "To share them with other learners. They are public, except problems you report, new words waiting for a check, and your recordings if you said No to everyone hearing your voice, or your account doesn't show that you're 18 or over."],
+  ["What you add", "Words, corrections, examples, comments and voice recordings.", "To share them with other learners. They are public, except problems you report, new words waiting for a check, your recordings if you said No to everyone hearing your voice, and new recordings you make if your account doesn't show that you're 18 or over."],
   ["Messages", "Chats and meetup suggestions with members you've connected with.", "To deliver them to the other person."],
   ["Notifications (only if you turn them on)", "Your phone's notification address and browser name.", "To send streak reminders and message alerts."],
 ];
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
 
       <h2 style={h2}>Who can see what</h2>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
-        <li style={li}><strong>Everyone:</strong> words and comments you add, and your recordings if you&apos;re 18 or over and haven&apos;t said No to everyone hearing your voice, with your first name (or your full name, a nickname or no name, if you choose that in your profile); your member page, with your name, dialect, points and streak; your place on the leaderboard (you can hide yourself from the leaderboard in your profile).</li>
+        <li style={li}><strong>Everyone:</strong> words and comments you add, and your recordings if you&apos;re 18 or over and haven&apos;t said No to everyone hearing your voice (if you&apos;re under 18, only ones that were already public), with your first name (or your full name, a nickname or no name, if you choose that in your profile); your member page, with your name, dialect, points and streak; your place on the leaderboard (you can hide yourself from the leaderboard in your profile).</li>
         <li style={li}><strong>Signed-in members:</strong> your gender, bio and family story on your member page. If you&apos;re 18 or over, your profile is in the people list too, with your full name, town area, occupation, interests, availability, clan association and an age group (such as &ldquo;25–34&rdquo;), never your exact age.</li>
         <li style={li}><strong>Only the people in the chat:</strong> your messages. We look at a message only if someone reports it or the law requires it.</li>
         <li style={li}><strong>Never shown to other members:</strong> your email address, your month and year of birth, and your exact age. The people who run the site can see your email address.</li>
@@ -168,7 +168,7 @@ export default function PrivacyPage() {
       <p style={{ ...p, fontWeight: 600, marginBottom: 6 }}>If you&apos;re 13 to 17</p>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
         <li style={li}>You can make your own account. Read this page with a parent if anything is unclear.</li>
-        <li style={li}>New recordings you make aren&apos;t public. Only the people checking words can hear them. Any that were already public before we made this change stay public until you delete them. You can delete your recordings yourself at any time, under &ldquo;Your contributions&rdquo; in <Link href="/contribute">Contribute</Link>. You or your parent can also ask us to, no questions asked.</li>
+        <li style={li}>New recordings you make aren&apos;t public. Only the people checking words can hear them. Any that are already public stay public until you delete them. You can delete your recordings yourself at any time, under &ldquo;Your contributions&rdquo; in <Link href="/contribute">Contribute</Link>. You or your parent can also ask us to, no questions asked.</li>
         <li style={li}>Never share your phone number, school or address with anyone you meet here, and never meet anyone from the site without your parent knowing.</li>
       </ul>
       <p style={p}>

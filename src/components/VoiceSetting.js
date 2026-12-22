@@ -40,7 +40,7 @@ export default function VoiceSetting() {
   return (
     <fieldset className="credit-name" disabled={saving}>
       <legend className="credit-name-title"><span lang="zh-Hans" style={zh}>可以让大家听到您的声音吗？</span>Can everyone hear your voice?</legend>
-      {why === "age" ? <PrivateVoiceNote reason="age" /> : (
+      {why === "age" ? <PrivateVoiceNote reason="age" more /> : (
         <>
           {[[true, "可以。大家都能听到我的录音。", "Yes. Anyone can hear my recordings."], [false, "不可以。只有检查的人能听到。", "No. Only the people checking words can hear them."]].map(([v, cn, en]) => (
             <label key={en} className="credit-name-option" style={{ marginBottom: 10 }}>

@@ -151,8 +151,8 @@ export default function CheckPage() {
             </>
           ) : (
             <>
-              您的账户没有写明您已满18岁，所以不管您按“可以”还是“不可以”，都只有检查的人能听到您的录音。现在发送的录音，以后也不会公开。<br />
-              Your account doesn&apos;t show that you&apos;re 18 or over, so only the people checking words can hear your recordings, whether you say Yes or No. Recordings you send now won&apos;t become public later.
+              您的账户没有写明您已满18岁，所以不管您按“可以”还是“不可以”，您现在录的音都只有检查的人能听到，以后也不会公开。<br />
+              Your account doesn&apos;t show that you&apos;re 18 or over, so only the people checking words can hear the recordings you make now, whether you say Yes or No. They won&apos;t become public later.
             </>
           )}
         </p>
