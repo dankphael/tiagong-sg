@@ -60,7 +60,8 @@ export default function ContributionModal({ word, type, onClose }) {
     if (!currentUser) {
       showToast("Sign in to contribute", "error");
       onClose();
-      router.push("/signin?next=" + encodeURIComponent(window.location.pathname));
+      // Back to this word, with this form open.
+      router.push("/signin?next=" + encodeURIComponent(`/dictionary?word=${encodeURIComponent(word.wordId)}&add=${type}`));
       return;
     }
 

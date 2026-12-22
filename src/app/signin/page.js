@@ -23,8 +23,14 @@ const BENEFITS = [
 // never be honored as an open redirect.
 function safeNext(raw) {
   if (!raw || typeof raw !== "string") return null;
-  if (!raw.startsWith("/") || raw.startsWith("//")) return null;
-  return raw;
+  // Browsers read "/\x" as "//x", another site, so check where it really goes.
+  try {
+    const url = new URL(raw, "https://site.invalid");
+    if (!raw.startsWith("/") || url.origin !== "https://site.invalid") return null;
+    return url.pathname + url.search + url.hash;
+  } catch {
+    return null;
+  }
 }
 
 function SignInContent() {
@@ -42,15 +48,15 @@ function SignInContent() {
     if (currentUser) router.replace(landing.current || next || "/profile");
   }, [currentUser, next, router]);
 
+  // Once signed in, the effect above goes to `landing`, replacing this page,
+  // so Back doesn't come here again.
   function onGoogleSuccess(credentialResponse) {
     setAuthError(null);
-    handleGoogleSuccess(credentialResponse).then(result => {
-      if (result?.signedIn) router.push(next || "/");
-    });
+    landing.current = next || "/";
+    handleGoogleSuccess(credentialResponse).then(result => { if (!result?.signedIn) landing.current = null; });
   }
 
-  // Once the account is there, the effect above goes to `landing`. A speaker
-  // with nowhere to return to starts at recording a word.
+  // A new speaker with nowhere to return to starts at recording a word.
   function submitCompletion({ speaker, ...profile }) {
     landing.current = next || (speaker ? "/contribute?mode=record" : "/");
     return completeProfile(profile).then(ok => { if (!ok) landing.current = null; });
