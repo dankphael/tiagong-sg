@@ -119,6 +119,21 @@ export default function PrivacyPage() {
         As long as you have an account. When you delete your account, we delete your profile, learning, messages,
         comments, recordings and contributions.
       </p>
+      <p style={{ ...p, marginBottom: 6 }}>
+        <strong>Recordings made without an account</strong>{" "}have no end date. We keep them until one of these happens:
+      </p>
+      <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
+        <li style={li}><strong>You ask for it to be deleted.</strong>{" "}You can delete it yourself straight after recording, or email us your delete code later. If you used a link, ask the person who sent it, or email us.</li>
+        <li style={li}><strong>A checker turns it down.</strong></li>
+        <li style={li}><strong>For a link:</strong>{" "}the person who made it deletes the recording or their account.</li>
+      </ul>
+      {/* Taking down a public clip (api/variants/[id], api/admin/reports/[id])
+          marks it 'removed' and keeps the audio. Change this if that changes. */}
+      <p style={p}>
+        If we take down a recording that&apos;s already public, we still keep a copy. Only our checkers and, for a link, the
+        person who made it can hear it. The coded internet address stays with a guest&apos;s recording for as long as we keep
+        the recording.
+      </p>
 
       <h2 style={h2}>Your choices</h2>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
