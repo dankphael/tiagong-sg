@@ -69,10 +69,14 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
       onClick={onClose}>
       {/* Title and buttons stay at the top, Hear it and Record it at the
           bottom; only the part between them scrolls. */}
-      <div ref={containerRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}
+      <div ref={containerRef} role="dialog" aria-modal="true" aria-labelledby={word.chinese ? `${titleId} ${titleId}-say` : titleId} tabIndex={-1}
         className="word-modal" onClick={e => e.stopPropagation()}>
         <div className="word-modal-head">
-          <h2 id={titleId} className="romanized word-modal-title">{word.phrase}</h2>
+          {/* Characters first, romanisation once below, as on /word. An entry
+              with no characters has its romanisation as the title. */}
+          {word.chinese
+            ? <h2 id={titleId} lang="zh-Hant" className="word-hanzi word-modal-title">{word.chinese}</h2>
+            : <h2 id={titleId} className="romanized word-modal-title word-modal-title--roman">{word.phrase}</h2>}
           <div className="word-modal-tools">
             <button type="button" onClick={onToggleSave} aria-label={isSaved ? "Remove from saved" : "Save this entry"} aria-pressed={!!isSaved}
               style={isSaved ? { color: "var(--color-jade)" } : undefined}>
@@ -81,6 +85,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
             <button type="button" onClick={handleShare} aria-label="Send to family" title="Send to family"><Share2 size={20} /></button>
             <button type="button" onClick={onClose} aria-label="Close"><X size={22} /></button>
           </div>
+          {word.chinese && <p id={`${titleId}-say`} className="romanized word-say word-modal-say">{word.phrase}</p>}
         </div>
 
         {/* Focusable so arrow keys can scroll it. */}
@@ -101,10 +106,8 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
         {word.sgSpelling?.length > 0 && (
           <div className="often-written">Often written: {word.sgSpelling.join(", ")}</div>
         )}
-        <div lang="zh" style={{ fontFamily: "var(--font-chinese)", fontSize: "1.5rem", color: "#5E4F3E", marginBottom: 8 }}>{word.chinese}</div>
         <div style={{ fontSize: "1.125rem", color: "#2F6B5A", fontWeight: 600, marginBottom: 4 }}>{word.meaning}</div>
-        <div style={{ fontSize: "1rem", color: "var(--color-text-muted)", marginBottom: 12 }}>
-          <span style={{ fontStyle: "italic" }}>/{word.romanisation}/</span>{" "}
+        <div style={{ fontSize: "1rem", marginBottom: 12 }}>
           <Link href="/how-we-write" style={{ color: "var(--color-text-secondary)", textUnderlineOffset: 3, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", minHeight: 44 }}>How we spell it</Link>
         </div>
 
@@ -140,7 +143,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
               <div key={i} style={{ fontSize: "1rem", color: "#5E4F3E", marginBottom: 2 }}>
                 <span style={{ textTransform: "capitalize" }}>{pr.type}</span>
                 {pr.romanization_system && <> · {romanisationSystemName(pr.romanization_system)}</>}
-                {pr.romanization && <> {pr.romanization}</>}
+                {pr.romanization && pr.romanization !== word.phrase && <> {pr.romanization}</>}
                 {pr.ipa && <span style={{ color: "var(--color-text-muted)", fontStyle: "italic" }}> {pr.ipa}</span>}
               </div>
             ))}
