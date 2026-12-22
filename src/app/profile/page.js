@@ -106,10 +106,10 @@ export default function ProfilePage() {
               </div>
 
               <div style={{ marginBottom: 28 }}>
-                <div id="profile-gender-label" style={{ fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>My gender</div>
+                <div id="profile-gender-label" style={{ fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>My gender <span style={{ fontWeight: 400, color: "var(--color-text-muted)" }}>(optional, tap again to clear)</span></div>
                 <div role="group" aria-labelledby="profile-gender-label" style={{ display: "flex", gap: 12 }}>
                   {[["male", Mars, "Male"], ["female", Venus, "Female"]].map(([val, Icon, label]) => (
-                    <button key={val} type="button" onClick={() => setProfileForm(f => ({ ...f, gender: val }))}
+                    <button key={val} type="button" aria-pressed={profileForm.gender === val} onClick={() => setProfileForm(f => ({ ...f, gender: f.gender === val ? "" : val }))}
                       style={{ flex: 1, padding: "14px 12px", borderRadius: 12, border: "2px solid " + (profileForm.gender === val ? "#A3271F" : "#E3D7C3"), background: profileForm.gender === val ? "#F8E9E4" : "white", cursor: "pointer", fontFamily: "inherit", textAlign: "center", transition: "all 0.2s" }}>
                       <div style={{ fontSize: 24, marginBottom: 4, display: "flex", justifyContent: "center" }}><Icon size={22} /></div>
                       <div style={{ fontWeight: 700, fontSize: 14, color: profileForm.gender === val ? "#A3271F" : "#1B1511" }}>{label}</div>
