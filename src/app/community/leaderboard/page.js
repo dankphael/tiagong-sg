@@ -85,7 +85,7 @@ export default function LeaderboardPage() {
 
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 18 }}>
           <button onClick={() => setDialectFilter(null)} aria-pressed={!dialectFilter} className="tab-btn"
-            style={{ padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: "0.875rem", fontWeight: 600, border: `2px solid ${!dialectFilter ? 'var(--color-primary)' : 'var(--color-border)'}`, background: !dialectFilter ? 'var(--color-primary)' : 'var(--color-surface)', color: !dialectFilter ? 'white' : 'var(--color-text)' }}>
+            style={{ minWidth: 48, padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: "0.875rem", fontWeight: 600, border: `2px solid ${!dialectFilter ? 'var(--color-primary)' : 'var(--color-border)'}`, background: !dialectFilter ? 'var(--color-primary)' : 'var(--color-surface)', color: !dialectFilter ? 'white' : 'var(--color-text)' }}>
             All
           </button>
           {dialects.map(d => (

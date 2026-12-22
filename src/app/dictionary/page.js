@@ -19,6 +19,7 @@ import VariantChips from "@/components/VariantChips";
 import HearItButton, { topPronunciation } from "@/components/HearItButton";
 import { useCheckMap, isChecked, CheckedBadge } from "@/lib/useCheckStatus";
 import { canonicalWordId } from "@/lib/mergedWords";
+import { entryForLessonId } from "@/lib/lessonLinks";
 import Link from "next/link";
 import { formatCount } from "@/lib/wordCount";
 import Signboard from "@/components/Signboard";
@@ -237,7 +238,7 @@ export default function DictionaryPage() {
     if (allPhrases.length === 0) return;
     const id = new URLSearchParams(window.location.search).get('word');
     if (!id) return;
-    const match = allPhrases.find(p => p.wordId === canonicalWordId(id));
+    const match = allPhrases.find(p => p.wordId === canonicalWordId(id)) || entryForLessonId(id, allPhrases);
     if (!match) return;
     setWordModal(match);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -254,7 +255,6 @@ export default function DictionaryPage() {
     window.history.replaceState(null, '', `?word=${encodeURIComponent(word.wordId)}`);
     setContributionModal({ word, type });
   }, [currentUser, allPhrases]);
-
 
   const q = searchDebouncedQuery.toLowerCase().trim();
 
@@ -497,10 +497,10 @@ export default function DictionaryPage() {
             <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
                 <button onClick={() => setSearchDialects(["hokkien", "cantonese", "teochew", "hakka", "hainanese"])}
-                  style={{ fontSize: "0.875rem", color: "#A3271F", background: "none", border: "none", cursor: "pointer", padding: 0, fontFamily: "inherit" }}>All</button>
+                  style={{ fontSize: "0.875rem", color: "#A3271F", background: "none", border: "none", cursor: "pointer", padding: "0 6px", minWidth: 44, minHeight: 44, fontFamily: "inherit" }}>All</button>
                 <span style={{ color: "#E3D7C3" }}>|</span>
                 <button onClick={() => setSearchDialects([])}
-                  style={{ fontSize: "0.875rem", color: "#6E5B46", background: "none", border: "none", cursor: "pointer", padding: 0, fontFamily: "inherit" }}>None</button>
+                  style={{ fontSize: "0.875rem", color: "#6E5B46", background: "none", border: "none", cursor: "pointer", padding: "0 6px", minWidth: 44, minHeight: 44, fontFamily: "inherit" }}>None</button>
               </div>
               {dialects.map(d => (
                 <label key={d.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", borderRadius: 8, cursor: "pointer", background: searchDialects.includes(d.id) ? `${d.color}0d` : "transparent", transition: "background 0.15s" }}>

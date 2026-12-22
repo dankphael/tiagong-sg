@@ -85,7 +85,7 @@ function CommunityStrip() {
         <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text)", display: "flex", alignItems: "center", gap: 6 }}>
           <Sparkles size={15} color="#A3271F" /> Just happened
         </div>
-        <Link href="/community" style={{ fontSize: "0.875rem", fontWeight: 600, color: "#7A5718", textDecoration: "none" }}>See all →</Link>
+        <Link href="/community" style={{ fontSize: "0.875rem", fontWeight: 600, color: "#7A5718", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>See all →</Link>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {activity.map((item, i) => {

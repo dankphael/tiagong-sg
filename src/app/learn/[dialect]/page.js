@@ -99,7 +99,7 @@ function LearnDialectContent() {
       <div className="learn-header" style={{ "--seal-color": dialect.color }}>
         <Image src={`/images/emblem-${dialect.id}.webp`} alt="" width={72} height={72} className="learn-header-emblem" preload />
         <DialectSwitcher dialect={dialect} />
-        <button className="btn-secondary" onClick={() => router.push("/learn")} style={{ fontSize: "0.875rem", padding: "8px 16px", display: "inline-flex", alignItems: "center", gap: 6 }}>
+        <button className="btn-secondary" onClick={() => router.push("/learn")} style={{ fontSize: "0.875rem", padding: "8px 16px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6 }}>
           <ArrowLeft size={15} aria-hidden /> All dialects
         </button>
       </div>

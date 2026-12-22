@@ -130,7 +130,7 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
           </div>
 
           {/* Flashcard */}
-          <div className={`card-3d flashcard${flipped && currentCard?.examples?.length ? " flashcard-tall" : ""}`} style={{ marginBottom: 20, position: "relative" }} onClick={() => setFlipped(!flipped)}>
+          <div className="card-3d flashcard" style={{ marginBottom: 20, position: "relative" }} onClick={() => setFlipped(!flipped)}>
             <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
               <ReportButton dialectId={dialectId} card={currentCard} gameMode="flashcards" category={selectedCategory} />
             </div>
@@ -175,7 +175,7 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
                     so a first-time learner sees the word, not the jargon. */}
                 {(currentCard?.pos || currentCard?.ipa) && (
                   <details className="card-more-details" onClick={e => e.stopPropagation()} style={{ marginTop: 8, fontSize: "0.875rem", color: "var(--color-text-muted)", textAlign: "center" }}>
-                    <summary style={{ cursor: "pointer", fontWeight: 600 }}>More details</summary>
+                    <summary style={{ cursor: "pointer", fontWeight: 600, minHeight: 44, lineHeight: "44px" }}>More details</summary>
                     {currentCard?.pos && <div style={{ marginTop: 4 }}>Word type: {currentCard.pos}</div>}
                     {currentCard?.ipa && <div style={{ marginTop: 2, fontStyle: "italic" }}>Sounds (IPA): {currentCard.ipa}</div>}
                   </details>
@@ -249,7 +249,7 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
               <div style={{ color: "var(--color-on-dark-muted)", fontSize: "0.875rem", marginTop: 2 }}>{hasStories ? "Pick the right thing to say in a short story" : "Fill in the missing word in real sentences"}</div>
             </div>
             <button className="btn-hover" onClick={() => onSwitchMode(hasStories ? "situational-quiz" : "completing-sentence")}
-              style={{ background: dialect.color, color: "white", border: "none", padding: "10px 22px", borderRadius: 8, fontSize: "0.875rem", cursor: "pointer", fontFamily: "inherit", fontWeight: 600, whiteSpace: "nowrap" }}>
+              style={{ background: dialect.color, color: "white", border: "none", padding: "10px 22px", minHeight: 48, borderRadius: 8, fontSize: "0.875rem", cursor: "pointer", fontFamily: "inherit", fontWeight: 600, whiteSpace: "nowrap" }}>
               {hasStories ? "Try Story Quiz" : "Try Fill in Blank"} <ArrowRight size={15} />
             </button>
           </div>
