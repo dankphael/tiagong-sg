@@ -8392,12 +8392,12 @@
       "definitions": [
         {
           "order": 1,
-          "english": "Foot",
-          "mandarin": "脚",
+          "english": "Foot; leg",
+          "mandarin": "脚；腿",
           "examples": [
             {
               "text_source_lang": "Goek3.",
-              "text_target_lang": "Foot.",
+              "text_target_lang": "Foot; leg.",
               "source_dialect": "cantonese",
               "context": "body",
               "formality": "informal"
@@ -8428,8 +8428,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954918",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-23T00:43:22.360398",
+      "notes": null,
+      "review_notes": "2026-12-23 CLO fix (2026-12-23-meanings.csv): The word can mean the leg as well as the foot; the Hokkien entry already says both"
     },
     {
       "id": "25569785-9ff9-4128-94c1-6d2492a02b5b",
@@ -9030,12 +9031,12 @@
       "definitions": [
         {
           "order": 1,
-          "english": "Shop",
+          "english": "To go shopping",
           "mandarin": "购物",
           "examples": [
             {
               "text_source_lang": "Maai5 je5.",
-              "text_target_lang": "Shop.",
+              "text_target_lang": "To go shopping.",
               "source_dialect": "cantonese",
               "context": "daily_life",
               "formality": "informal"
@@ -9066,9 +9067,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955003",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T00:43:22.360398",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 买嘢, was 购物"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 买嘢, was 购物\n2026-12-23 CLO fix (2026-12-23-meanings.csv): \"Shop\" reads as the place; the word is the verb, to go shopping"
     },
     {
       "id": "995ae904-4d24-4149-b6c3-b8e2e02b5db8",
@@ -13898,12 +13899,12 @@
       "definitions": [
         {
           "order": 1,
-          "english": "Foot",
-          "mandarin": "脚",
+          "english": "Foot; leg",
+          "mandarin": "脚；腿",
           "examples": [
             {
               "text_source_lang": "Kioh8.",
-              "text_target_lang": "Foot.",
+              "text_target_lang": "Foot; leg.",
               "source_dialect": "teochew",
               "context": "body",
               "formality": "informal"
@@ -13934,8 +13935,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:12.678390",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-23T00:43:22.360398",
+      "notes": null,
+      "review_notes": "2026-12-23 CLO fix (2026-12-23-meanings.csv): The word can mean the leg as well as the foot; the Hokkien entry already says both"
     },
     {
       "id": "3233aa81-d56c-4740-8f73-ad04de064e98",
@@ -14425,12 +14427,12 @@
       "definitions": [
         {
           "order": 1,
-          "english": "Shop",
+          "english": "To go shopping",
           "mandarin": "购物",
           "examples": [
             {
               "text_source_lang": "Boi2 bhuah8.",
-              "text_target_lang": "Shop.",
+              "text_target_lang": "To go shopping.",
               "source_dialect": "teochew",
               "context": "daily_life",
               "formality": "informal"
@@ -14461,9 +14463,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:12.678459",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T00:43:22.360398",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 买物, was 购物"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 买物, was 购物\n2026-12-23 CLO fix (2026-12-23-meanings.csv): \"Shop\" reads as the place; the word is the verb, to go shopping"
     },
     {
       "id": "10a0a6a6-4887-4aeb-9dbf-33b04cdb381b",
@@ -17514,12 +17516,12 @@
       "definitions": [
         {
           "order": 1,
-          "english": "Foot",
-          "mandarin": "脚",
+          "english": "Foot; leg",
+          "mandarin": "脚；腿",
           "examples": [
             {
               "text_source_lang": "Kiok4.",
-              "text_target_lang": "Foot.",
+              "text_target_lang": "Foot; leg.",
               "source_dialect": "hakka",
               "context": "body",
               "formality": "informal"
@@ -17550,8 +17552,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:12.712052",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-23T00:43:22.360398",
+      "notes": null,
+      "review_notes": "2026-12-23 CLO fix (2026-12-23-meanings.csv): The word can mean the leg as well as the foot; the Hokkien entry already says both"
     },
     {
       "id": "d013f006-baec-45b1-8249-d2ee6da315b3",
