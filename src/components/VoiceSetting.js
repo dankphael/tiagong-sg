@@ -28,7 +28,7 @@ export default function VoiceSetting() {
       const d = await res.json();
       setCurrentUser(u => (u ? { ...u, voicePrivate: d.voicePrivate } : u));
       setAsking(false);
-      showToast(voicePublic ? "Saved. New recordings will be public." : "Saved. Your recordings aren't public now.", "success");
+      showToast(voicePublic ? "已经保存。新的录音会公开。Saved. New recordings will be public." : "已经保存。您的录音现在不公开了。Saved. Your recordings aren't public now.", "success");
       if (!voicePublic) refreshOverlay();
     } catch {
       setError(true);
@@ -42,11 +42,11 @@ export default function VoiceSetting() {
       <legend className="credit-name-title"><span lang="zh-Hans" style={zh}>可以让大家听到您的声音吗？</span>Can everyone hear your voice?</legend>
       {why === "age" ? <PrivateVoiceNote reason="age" /> : (
         <>
-          {[[true, "可以", "Yes. Anyone can hear my recordings."], [false, "不可以", "No. Only the people checking words can hear them."]].map(([v, cn, en]) => (
-            <label key={en} className="credit-name-option">
+          {[[true, "可以。大家都能听到我的录音。", "Yes. Anyone can hear my recordings."], [false, "不可以。只有检查的人能听到。", "No. Only the people checking words can hear them."]].map(([v, cn, en]) => (
+            <label key={en} className="credit-name-option" style={{ marginBottom: 10 }}>
               <input type="radio" name="voice-public" checked={asking ? !v : v === !why}
                 onChange={() => (v ? (asking ? setAsking(false) : save(true)) : setAsking(true))} />
-              <span><span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)", marginRight: 6 }}>{cn}</span>{en}</span>
+              <span><span lang="zh-Hans" style={zh}>{cn}</span>{en}</span>
             </label>
           ))}
           {why === "said_no" && (
@@ -55,12 +55,12 @@ export default function VoiceSetting() {
           {asking && (
             <div role="alertdialog" aria-labelledby="voice-no" style={{ padding: 14, borderRadius: 12, background: "#FDF1EF", border: "2px solid #A3271F", marginTop: 8 }}>
               <p id="voice-no" style={{ margin: "0 0 12px", fontSize: "1.0625rem", lineHeight: 1.5 }}>
-                <strong lang="zh-Hans" style={zh}>您以前的录音也不会再公开。以后就算改回“可以”，这些录音也不会再公开。</strong>
-                The recordings you&apos;ve already made stop being public too. If you change back to Yes later, they stay private.
+                <strong lang="zh-Hans" style={zh}>您以前的录音也不会再公开。以后就算改回“可以”，这些录音也不会再公开。别人用您的链接录的音不受影响。</strong>
+                The recordings you&apos;ve already made stop being public too. If you change back to Yes later, they stay private. Recordings other people made through your links don&apos;t change.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                 <button type="button" autoFocus className="btn-secondary" style={{ flex: "1 1 130px", minHeight: 48 }} onClick={() => setAsking(false)}><span lang="zh-Hans">不改</span> Cancel</button>
-                <button type="button" className="btn-primary" style={{ flex: "1 1 130px", minHeight: 48 }} onClick={() => save(false)}><span lang="zh-Hans">确定</span> {saving ? "Saving…" : "Change to No"}</button>
+                <button type="button" className="btn-primary" style={{ flex: "1 1 130px", minHeight: 48 }} onClick={() => save(false)}><span lang="zh-Hans">改成“不可以”</span> {saving ? "Saving…" : "Change to No"}</button>
               </div>
             </div>
           )}

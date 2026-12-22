@@ -26,7 +26,7 @@ export const PRIVATE_VOICE = {
   },
   said_no: {
     en: "You said No to everyone hearing your voice, so only the people checking words can hear your recordings. Recordings you send now won't become public later.",
-    zh: "您选了“不可以”让大家听到您的声音，所以只有检查的人能听到您的录音。现在发送的录音，以后也不会公开。",
+    zh: "您选了不让大家听到您的声音，所以只有检查的人能听到您的录音。现在发送的录音，以后也不会公开。",
   },
 };
 

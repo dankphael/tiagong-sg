@@ -49,7 +49,7 @@ export default function DeleteMine({ id, what, isRecording, earned, onDeleted })
           <span lang="zh-Hans" style={zh}>删除</span>{busy ? "Deleting…" : "Delete"}
         </button>
       </div>
-      {failed && <p role="alert" style={{ margin: "10px 0 0", fontSize: "1rem", color: "#A3271F" }}><span lang="zh-Hans" style={zh}>没有删除。</span>Not deleted. Please try again.</p>}
+      {failed && <p role="alert" style={{ margin: "10px 0 0", fontSize: "1rem", color: "#A3271F" }}><span lang="zh-Hans" style={zh}>没有删除。请再试一次。</span>Not deleted. Please try again.</p>}
     </div>
   );
 }

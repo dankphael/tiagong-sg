@@ -306,7 +306,7 @@ export default function RecordWord({ word, dialect }) {
       <>
         <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>谢谢您！</span> Thank you!</h1>
         {saved?.member && !saved.isPublic ? (
-          <p style={t20}><span style={{ ...zh, display: "block" }}>我们收到了。只有检查的人能听到。</span>We have your recording of {word.characters}. Only the people checking words can hear it.</p>
+          <p style={t20}><span style={{ ...zh, display: "block" }}>我们收到您的录音了。只有检查的人能听到。</span>We have your recording of {word.characters}. Only the people checking words can hear it.</p>
         ) : saved?.member ? (
           <p style={t20}>Your recording of {word.characters} is on tiagongSG now. You can delete it from the word any time.</p>
         ) : (

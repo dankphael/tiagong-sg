@@ -147,7 +147,7 @@ export default function FamilyRecordPage() {
   const askDelete = clip => (
     <div role="alertdialog" aria-labelledby="delete-title" style={{ marginTop: 12, padding: 16, borderRadius: 16, background: "white", border: "2px solid #A3271F" }}>
       <p id="delete-title" style={{ ...t20, fontWeight: 700 }}>
-        <span style={{ ...zh, display: "block" }}>要删除「{clip.word.characters}」的录音吗？删除以后不能恢复。</span>
+        <span style={{ ...zh, display: "block" }}>确定要删除“{clip.word.characters}”的录音吗？删除以后不能恢复。</span>
         Delete your recording of {clip.word.characters}? You can&apos;t get it back.
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -207,8 +207,8 @@ export default function FamilyRecordPage() {
             Your name isn&apos;t shown. It says &quot;{data.credit}&quot;. You can add a name below if you like.
           </li>
           <li>
-            <span style={{ ...zh, display: "block" }}>关掉这一页以前，您可以自己删除录音。以后，{maker.zh}随时可以帮您删除。</span>
-            You can delete your recordings yourself before you close this page. After that, {maker.en} can delete them for you, any time.
+            <span style={{ ...zh, display: "block" }}>关掉或刷新这个网页之前，您可以自己删除录音。之后，{maker.zh}随时可以帮您删除。</span>
+            You can delete your recordings yourself before you close or refresh this page. After that, {maker.en} can delete them for you, any time.
           </li>
         </ul>
         <NicknameField value={nickname} onChange={setNickname} scale={scale} instant />
@@ -355,7 +355,7 @@ export default function FamilyRecordPage() {
         {quiet && !changing && last && (asking === last.id ? askDelete(last) : (
           <button type="button" onClick={() => { setAsking(last.id); setDeleteNote(null); }}
             style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", marginTop: 16, background: "white", color: "#A3271F", border: "2px solid #A3271F55" }}>
-            <span><span style={zh}>删除刚才的「{last.word.characters}」</span><br />Delete the last one ({last.word.characters})</span>
+            <span><span style={zh}>删除刚才“{last.word.characters}”的录音</span><br />Delete the last one ({last.word.characters})</span>
           </button>
         ))}
         {quiet && !asking && someoneElse}
@@ -396,8 +396,8 @@ export default function FamilyRecordPage() {
         <section aria-labelledby="mine-title" style={{ margin: "4px 0 20px" }}>
           <h2 id="mine-title" style={{ ...t20, fontWeight: 700, margin: "0 0 4px" }}><span style={zh}>您的录音</span> Your recordings</h2>
           <p style={{ ...t20, fontSize: 18 * scale, color: "#5E4F3E" }}>
-            <span style={{ ...zh, display: "block" }}>不想要的，现在就可以删除。关掉这一页以后，请找{maker.zh}删除。</span>
-            You can delete any of them now. After you close this page, ask {maker.en} to delete them.
+            <span style={{ ...zh, display: "block" }}>如果不想要，现在就可以删除。关掉或刷新这个网页之后，请找{maker.zh}删除。</span>
+            You can delete any of them now. After you close or refresh this page, ask {maker.en} to delete them.
           </p>
           <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {sent.map(c => (
