@@ -657,7 +657,7 @@ For the Engineer. Google often blocks sign-in inside these apps. All lines are *
 >
 > 1. Tap **Copy link** below.
 > 2. Open Safari or Chrome on your phone.
-> 3. Tap the bar where you type a web address, then paste the link.
+> 3. Press and hold the bar where you type a web address, tap **Paste**, then open the page.
 >
 > **[ Copy link ]** → after tapping: **✓ Copied. Now open Safari or Chrome.**
 >
@@ -687,3 +687,27 @@ For the CTO, with #199 (owner's yes, 23 Dec 2026). For members whose account doe
 - Profile note: "Any that are already public stay public until you delete them, under…" → **Any that are already public stay public until you make them private here, or delete them under "Your contributions" in Contribute.**
 - Privacy, 13 to 17: → **Any that are already public stay public until you make them private in Profile, or delete them.**
 - Terms: → **Any that are already public stay public until you make them private in your profile, or delete them.**
+
+---
+
+## 18. 中文 for sections 16 and 17 (CLO, 23 Dec 2026)
+
+**Section 16**
+- Heading: 请用 Safari 或 Chrome 打开这个网页，再登入
+- 在 {Facebook / Instagram} 里面，可能不能用 Google 登入。
+- Can't tell which app: 在这个 App 里面，可能不能用 Google 登入。
+1. 按下面的“复制链接”。
+2. 打开手机里的 Safari 或 Chrome。
+3. 按住输入网址的地方，选“粘贴”（Paste），再打开网页。
+- Button: 复制链接 → ✓ 已复制。现在请打开 Safari 或 Chrome。
+- Smaller line: 也可以按屏幕边上的 ⋯ 或 ⋮，再选用浏览器打开。
+- Copying fails: 没有复制。请按住下面的链接来复制。
+
+**Section 17**
+- Button: 不再公开我以前的录音
+- Question: 要让您以前的录音不再公开吗？
+- Text: 以后只有您自己和检查的人能听到。这些录音不能再改回公开。别人用您的链接录的音不受影响。
+- Buttons: 不再公开 / 不改
+- After: 已经保存。您的录音现在不公开了。
+- If it fails: 没有保存。请再试一次。
+- Profile note: 以前已经公开的录音会继续公开。如果不想公开，可以按下面的“不再公开我以前的录音”，也可以打开“Contribute”页面，在“Your contributions”下面删除。
