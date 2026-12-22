@@ -8,6 +8,8 @@ import { CONTRIB_XP, RECORDINGS_PER_HOUR, RECORDINGS_PER_DAY, CONTRIBUTIONS_PER_
 import { safely } from '@/lib/savepoint';
 import { keepStreak } from '@/lib/streak';
 import { requireGuidelines, guidelinesResponse } from '@/lib/safety';
+import { recordableEntry } from '@/lib/recordable';
+import { sprintCard, isSprintId, SPRINT_PREFIX } from '@/lib/sprint';
 import { normalizeAudioMimeType, validateAudioFields } from '@/lib/audioUpload';
 
 const VALID_DIALECTS = dialects.map(d => d.id);
@@ -222,7 +224,18 @@ export async function GET(req) {
     // Net XP each submission has earned so far (both shares, minus any
     // clawback), so the list can say exactly what each one paid.
     const earned = await xpByContribution(query, result.rows.map(r => r.id));
-    const rows = result.rows.map(r => ({ ...r, xp_earned: earned[r.id] || 0 }));
+    // The word's name for the member's list: lesson phrases and sprint words
+    // aren't in the dictionary the page loads, so name them here.
+    const wordLabel = r => {
+      if (!r.word_id) return null;
+      if (isSprintId(r.word_id)) {
+        const c = sprintCard(r.dialect, r.word_id.slice(SPRINT_PREFIX.length));
+        return c ? [c.characters, c.romanisation || c.english].filter(Boolean).join(' ') : null;
+      }
+      const w = recordableEntry(r.word_id);
+      return w ? [w.headword?.traditional, w.headword?.romanized].filter(Boolean).join(' ') : null;
+    };
+    const rows = result.rows.map(r => ({ ...r, xp_earned: earned[r.id] || 0, word_label: wordLabel(r) }));
     return Response.json(rows, { status: 200 });
   } catch (err) {
     console.error('Error fetching contributions:', err);

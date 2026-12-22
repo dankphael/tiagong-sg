@@ -192,7 +192,7 @@ export default function RecordWord({ word, dialect }) {
     body = (
       <>
         <div style={{ textAlign: "center", margin: "8px 0 18px" }}>
-          <div lang="zh-Hant" style={{ ...zh, fontSize: Math.round(64 * scale), fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{word.characters}</div>
+          <h1 lang="zh-Hant" style={{ ...zh, fontSize: Math.round(64 * scale), fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all", margin: 0 }}>{word.characters || word.english}</h1>
           <div style={{ fontSize: 24 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 10 }}>{word.english}</div>
           {word.romanisation && <div style={{ fontSize: "1.125rem", color: "#6E5B46", marginTop: 6 }}>{word.romanisation}</div>}
         </div>

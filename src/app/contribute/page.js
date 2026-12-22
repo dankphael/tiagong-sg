@@ -293,7 +293,8 @@ export default function ContributePage({ searchParams }) {
                 <ul className="mine-list">
                   {(showAll ? submissions : submissions.slice(0, 8)).map(s => {
                     const d = describe(s);
-                    const text = s.type === "pronunciation_audio" && wordName[s.word_id] ? `Recording of ${wordName[s.word_id]}` : summary(s);
+                    const name = s.word_label || wordName[s.word_id];
+                    const text = s.type === "pronunciation_audio" && name ? `Recording of ${name}` : summary(s);
                     return (
                       <li key={s.id}>
                         <div className="mine-main">
@@ -305,7 +306,7 @@ export default function ContributePage({ searchParams }) {
                           <span className={`mine-status mine-status--${d.tone}`}>{d.label}</span>
                           <span className="mine-xp">
                             {s.xp_earned > 0 ? `+${s.xp_earned} points` : s.xp_earned < 0 ? `${s.xp_earned} points` : ""}
-                            {d.more ? <span> · +{d.more} {d.when}</span> : null}
+                            {d.more ? <span>{s.xp_earned ? " · " : ""}+{d.more} points {d.when}</span> : null}
                           </span>
                         </div>
                       </li>

@@ -67,6 +67,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
       return;
     }
     try {
+      setState("asking");
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
       const rec = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
@@ -125,12 +126,18 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
       {prompt && <div style={{ fontSize: "1.375rem", fontWeight: 700, color: "#1B1511", textAlign: "center" }}>{prompt}</div>}
 
       {state !== "review" && (
-        <button type="button" onClick={state === "recording" ? stop : start}
+        <button type="button" onClick={state === "recording" ? stop : start} disabled={state === "asking"}
           style={{ ...bigButton, minHeight: 96, background: state === "recording" ? "#A3271F" : "#1B1511", color: "#FFF8EE" }}>
           {state === "recording"
             ? <><Square size={28} fill="currentColor" aria-hidden="true" /> 停 Stop</>
             : <><Mic size={30} aria-hidden="true" /> {local ? "试一试 Try it" : "按一下开始说 Tap and speak"}</>}
         </button>
+      )}
+      {state === "asking" && (
+        <div role="status" style={{ fontSize: "1.25rem", color: "#1B1511", textAlign: "center", lineHeight: 1.5 }}>
+          <span lang="zh-Hans" style={{ display: "block", fontFamily: "var(--font-chinese)" }}>手机问您的时候，请允许使用麦克风。</span>
+          Allow the microphone when your phone asks.
+        </div>
       )}
       {state === "recording" && (
         <div role="status" style={{ fontSize: "1.25rem", color: "#A3271F", textAlign: "center" }}>正在录音… Recording…</div>
