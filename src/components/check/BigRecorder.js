@@ -179,7 +179,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
           {silent && (
             <div role="alert" style={{ fontSize: "1.25rem", color: "#A3271F", lineHeight: 1.45 }}>
               <span lang="zh-Hans" style={{ display: "block", fontFamily: "var(--font-chinese)" }}>我们听不到声音。请把手机拿近一点，再录一次。如果您自己听得到，也可以发送。</span>
-              We couldn&apos;t hear anything. Hold the phone closer. If you can hear yourself, you can still send it.
+              We couldn&apos;t hear anything. Hold the phone closer and record again. If you can hear yourself, you can still send it.
             </div>
           )}
           {!local && (

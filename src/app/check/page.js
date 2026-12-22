@@ -140,8 +140,8 @@ export default function CheckPage() {
         <h1 style={{ fontSize: "1.625rem", color: INK, margin: "12px 0 8px", lineHeight: 1.35 }}>可以让大家听到您的声音吗？</h1>
         <p style={{ ...text20, margin: "0 0 10px" }}>Can everyone hear your voice?</p>
         <p style={{ ...text20, color: "#5E4F3E", margin: "0 0 20px" }}>
-          按“可以”，录音一发送，大家就能听到。按“不可以”，只有检查的人能听到。以后可以在个人资料里改。<br />
-          If you say Yes, anyone on tiagongSG can hear your recordings straight away. If you say No, only the people checking words can hear them. You can change this later in your profile.
+          按“可以”，录音一发送，大家就能听到。按“不可以”，只有检查的人能听到。<br />
+          If you say Yes, anyone on tiagongSG can hear your recordings straight away. If you say No, only the people checking words can hear them.
         </p>
         {!queue.adult && (
           <p style={{ ...text20, fontWeight: 700, margin: "0 0 20px" }}>
