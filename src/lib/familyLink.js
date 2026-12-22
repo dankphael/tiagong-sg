@@ -14,7 +14,8 @@ export const OPEN_LINKS_PER_MAKER = 3;
 export const LINKS_PER_DAY = 10;
 export const HELD_CAP = 300;             // held clips waiting for review, site-wide
 export const UPLOAD_GAP_MS = 3000;       // one clip every 3 seconds per link
-export const CONSENT_VERSION = '2026-12-21';
+// Guests (/record). 2026-12-22: the question says "everyone", not "learners".
+export const CONSENT_VERSION = '2026-12-22';
 // Family links: from this version, Yes means public as soon as it's sent.
 export const FAMILY_CONSENT_VERSION = '2026-12-21-instant';
 export const NEUTRAL_CREDIT = 'A tiagongSG family';

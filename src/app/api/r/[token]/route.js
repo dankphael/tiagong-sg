@@ -15,10 +15,14 @@ export async function GET(req, { params }) {
     const done = await doneWordIds(link.id);
     const remaining = link.word_ids.filter(id => !done.has(id));
     const d = dialects.find(x => x.id === link.dialect);
+    const credit = await creditFor(link);
     return Response.json({
       state: 'open',
       dialect: { id: link.dialect, name: d?.name || link.dialect, chinese: d?.chinese || '' },
-      credit: await creditFor(link),
+      credit,
+      // Made at a centre or event: the page says "the helper at {place}".
+      // Only when the credit already names the place (an adult maker).
+      place: link.credit_place && credit === `Recorded at ${link.credit_place}` ? link.credit_place : null,
       consented: !!link.consent_at,
       voicePublic: link.voice_public,
       done: link.clips,

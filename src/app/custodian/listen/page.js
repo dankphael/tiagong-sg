@@ -221,7 +221,7 @@ export default function ListenPage() {
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 14px", fontSize: "0.9375rem", color: "#5E4F3E", lineHeight: 1.6 }}>
             <li>{current.source === "guest" ? "Guest, no account" : `Family link · ${current.linkClips} clip${current.linkClips === 1 ? "" : "s"} on this link`}{current.linkClips >= 20 ? " (many: was the link passed around?)" : ""}</li>
             <li>Said 18 or older · agreed {current.consentAt ? new Date(current.consentAt).toLocaleString("en-SG", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "(no consent time: reject)"}</li>
-            <li>{current.voicePublic ? "Learners may hear it" : "Checking only (they said No)"}</li>
+            <li>{current.voicePublic ? "Everyone may hear it (they said Yes)" : "Checking only (they said No)"}</li>
           </ul>
 
           {current.otherVoices?.length > 0 && (
