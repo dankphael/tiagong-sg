@@ -27,8 +27,8 @@ export const PRIVATE_VOICE = {
     zh: "您的账户没有写明您已满18岁，所以您现在录的音，只有检查的人能听到，以后也不会公开。",
     // Profile only.
     more: {
-      en: "Any that are already public stay public until you delete them, under \"Your contributions\" in Contribute.",
-      zh: "以前已经公开的录音会继续公开，直到您删除为止。要删除，请打开“Contribute”页面，在“Your contributions”下面找到那个录音。",
+      en: "Any that are already public stay public until you make them private here, or delete them under \"Your contributions\" in Contribute.",
+      zh: "以前已经公开的录音会继续公开，直到您在这里把它们改成不公开，或者删除为止。要删除，请打开“Contribute”页面，在“Your contributions”下面找到那个录音。",
     },
   },
   said_no: {

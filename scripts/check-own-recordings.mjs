@@ -84,6 +84,20 @@ for (const [name, fn] of Object.entries(make)) {
   ok(fresh.status === 'published' && await play(fresh.payload.audioClipId) === 200, 'back to Yes: a new recording is public');
 }
 
+// 3b. Under 18, or no known age: can hide old public recordings, can't undo it.
+for (const [who, birth] of [['aged 15', y - 15], ['no known age', null]]) {
+  await db.query(`UPDATE users SET birth_year=$1, voice_public=NULL WHERE id=2`, [y - 40]);
+  const c = await record(2), clip = c.payload.audioClipId;
+  await db.query(`UPDATE users SET birth_year=$1 WHERE id=2`, [birth]);
+  const state = async () => (await VC.GET(req('GET', null, 2))).json();
+  const was = await state(), heard = await play(clip);
+  const no = await answer(2, false), now = await state();
+  ok(was.publicRecordings > 0 && heard === 200 && no.voicePrivate === 'age' && now.publicRecordings === 0 && await play(clip) === 401, `${who}: No hides old recordings (public ${was.publicRecordings} then ${now.publicRecordings})`);
+  ok(await play(clip, 2) === 200 && await play(clip, 8) === 200, `${who}: they and the checkers can still hear it`);
+  const back = await VC.POST(req('POST', { voicePublic: true }, 2));
+  ok(back.status === 403 && (await state()).voicePublic === false && await play(clip) === 401, `${who}: can't change it back to Yes: ${back.status}`);
+}
+
 // 4. Deleting the account leaves nothing behind.
 {
   const w = await newWord(1); await approve(w.id);
