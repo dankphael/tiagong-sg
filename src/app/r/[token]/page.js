@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
 import TextSizeButtons from "@/components/record/TextSizeButtons";
+import MeaningZh from "@/components/record/MeaningZh";
 import UncheckedNote from "@/components/record/UncheckedNote";
 import MicHelp from "@/components/record/MicHelp";
 import { useTextScale } from "@/lib/useTextScale";
@@ -248,6 +249,7 @@ export default function FamilyRecordPage() {
       <Shell scale={scale} setScale={setScale} progress={`${Math.min(done + 1, data.max)} / ${data.max}`} title={dialectLabel}>
         <div style={{ textAlign: "center", margin: "8px 0 18px" }}>
           <div lang="zh-Hant" style={{ ...zh, fontSize: Math.round(64 * scale), fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{w.characters}</div>
+          <MeaningZh word={w} scale={scale} />
           <div style={{ fontSize: 24 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 10 }}>{w.english}</div>
           {w.romanisation && <div style={{ fontSize: "1.125rem", color: "#6E5B46", marginTop: 6 }}>{w.romanisation}</div>}
         </div>
