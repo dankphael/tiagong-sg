@@ -1,8 +1,8 @@
 {
   "title": "First 100 Kopitiam & Family Words",
   "version": 1,
-  "updated": "2026-12-21",
-  "about": "Everyday words an older speaker would say at once. \"characters\" is the common written form of the idea; each dialect has its own characters and romanisation. Teochew is filled first (Peng'im); Hokkien (Tâi-lô) second. A non-empty \"doubt\" means a speaker must confirm it before it is shown as checked. Nothing here is custodian-checked yet.",
+  "updated": "2026-12-23",
+  "about": "Everyday words an older speaker would say at once. \"characters\" is the common written form of the idea; each dialect has its own characters and romanisation. Teochew is filled first (Peng'im); Hokkien (Tâi-lô) second. \"mandarin\" is the meaning in everyday Singapore Mandarin, simplified; a dialect block may have its own \"mandarin\", which is used instead. A non-empty \"doubt\" means a speaker must confirm it before it is shown as checked. Nothing here is custodian-checked yet.",
   "romanisation": {
     "teochew": "Peng'im (Wiktionary's Teochew)",
     "hokkien": "Tâi-lô (owner decision, 2026-12-19); Singapore readings from Wiktionary where it marks them"
@@ -18,6 +18,7 @@
       "id": "grandfather-paternal",
       "category": "family",
       "english": "Grandfather (father's father)",
+      "mandarin": "爷爷（爸爸的爸爸）",
       "characters": "阿公",
       "teochew": {
         "characters": "阿公",
@@ -36,6 +37,7 @@
       "id": "grandmother-paternal",
       "category": "family",
       "english": "Grandmother (father's mother)",
+      "mandarin": "奶奶（爸爸的妈妈）",
       "characters": "阿嬤",
       "teochew": {
         "characters": "阿媽",
@@ -54,6 +56,7 @@
       "id": "grandfather-maternal",
       "category": "family",
       "english": "Grandfather (mother's father)",
+      "mandarin": "外公（妈妈的爸爸）",
       "characters": "外公",
       "teochew": {
         "characters": "外公",
@@ -72,6 +75,7 @@
       "id": "grandmother-maternal",
       "category": "family",
       "english": "Grandmother (mother's mother)",
+      "mandarin": "外婆（妈妈的妈妈）",
       "characters": "外婆",
       "teochew": {
         "characters": "外媽",
@@ -90,6 +94,7 @@
       "id": "father",
       "category": "family",
       "english": "Father",
+      "mandarin": "爸爸",
       "characters": "爸爸",
       "teochew": {
         "characters": "阿爸",
@@ -108,6 +113,7 @@
       "id": "mother",
       "category": "family",
       "english": "Mother",
+      "mandarin": "妈妈",
       "characters": "媽媽",
       "teochew": {
         "characters": "阿母",
@@ -126,6 +132,7 @@
       "id": "older-brother",
       "category": "family",
       "english": "Older brother",
+      "mandarin": "哥哥",
       "characters": "哥哥",
       "teochew": {
         "characters": "阿兄",
@@ -144,6 +151,7 @@
       "id": "older-sister",
       "category": "family",
       "english": "Older sister",
+      "mandarin": "姐姐",
       "characters": "姐姐",
       "teochew": {
         "characters": "阿姐",
@@ -162,6 +170,7 @@
       "id": "younger-brother",
       "category": "family",
       "english": "Younger brother",
+      "mandarin": "弟弟",
       "characters": "弟弟",
       "teochew": {
         "characters": "阿弟",
@@ -180,6 +189,7 @@
       "id": "younger-sister",
       "category": "family",
       "english": "Younger sister",
+      "mandarin": "妹妹",
       "characters": "妹妹",
       "teochew": {
         "characters": "阿妹",
@@ -198,6 +208,7 @@
       "id": "son",
       "category": "family",
       "english": "Son",
+      "mandarin": "儿子",
       "characters": "兒子",
       "teochew": {
         "characters": "囝",
@@ -216,6 +227,7 @@
       "id": "daughter",
       "category": "family",
       "english": "Daughter",
+      "mandarin": "女儿",
       "characters": "女兒",
       "teochew": {
         "characters": "姿娘囝",
@@ -234,6 +246,7 @@
       "id": "grandchild",
       "category": "family",
       "english": "Grandchild",
+      "mandarin": "孙子；孙女",
       "characters": "孫",
       "teochew": {
         "characters": "孫",
@@ -252,6 +265,7 @@
       "id": "husband",
       "category": "family",
       "english": "Husband",
+      "mandarin": "丈夫",
       "characters": "丈夫",
       "teochew": {
         "characters": "翁",
@@ -270,6 +284,7 @@
       "id": "wife",
       "category": "family",
       "english": "Wife",
+      "mandarin": "妻子",
       "characters": "妻子",
       "teochew": {
         "characters": "某",
@@ -288,6 +303,7 @@
       "id": "uncle-fathers-older-brother",
       "category": "family",
       "english": "Uncle (father's older brother)",
+      "mandarin": "伯伯（爸爸的哥哥）",
       "characters": "伯伯",
       "teochew": {
         "characters": "阿伯",
@@ -306,6 +322,7 @@
       "id": "uncle-fathers-younger-brother",
       "category": "family",
       "english": "Uncle (father's younger brother)",
+      "mandarin": "叔叔（爸爸的弟弟）",
       "characters": "叔叔",
       "teochew": {
         "characters": "阿叔",
@@ -324,6 +341,7 @@
       "id": "aunt-fathers-sister",
       "category": "family",
       "english": "Aunt (father's sister)",
+      "mandarin": "姑姑（爸爸的姐妹）",
       "characters": "姑姑",
       "teochew": {
         "characters": "阿姑",
@@ -342,6 +360,7 @@
       "id": "uncle-mothers-brother",
       "category": "family",
       "english": "Uncle (mother's brother)",
+      "mandarin": "舅舅（妈妈的兄弟）",
       "characters": "舅舅",
       "teochew": {
         "characters": "阿舅",
@@ -360,6 +379,7 @@
       "id": "aunt-mothers-sister",
       "category": "family",
       "english": "Aunt (mother's sister)",
+      "mandarin": "阿姨（妈妈的姐妹）",
       "characters": "阿姨",
       "teochew": {
         "characters": "阿姨",
@@ -378,6 +398,7 @@
       "id": "child",
       "category": "family",
       "english": "Child",
+      "mandarin": "小孩",
       "characters": "小孩",
       "teochew": {
         "characters": "孥囝",
@@ -396,6 +417,7 @@
       "id": "friend",
       "category": "family",
       "english": "Friend",
+      "mandarin": "朋友",
       "characters": "朋友",
       "teochew": {
         "characters": "朋友",
@@ -414,6 +436,7 @@
       "id": "man",
       "category": "family",
       "english": "Man",
+      "mandarin": "男人",
       "characters": "男人",
       "teochew": {
         "characters": "安囝",
@@ -432,6 +455,7 @@
       "id": "woman",
       "category": "family",
       "english": "Woman",
+      "mandarin": "女人",
       "characters": "女人",
       "teochew": {
         "characters": "姿娘",
@@ -450,6 +474,7 @@
       "id": "have-you-eaten",
       "category": "greetings",
       "english": "Have you eaten? (everyday hello)",
+      "mandarin": "吃饱了吗？（打招呼）",
       "characters": "吃飽了嗎",
       "teochew": {
         "characters": "食飽未",
@@ -468,6 +493,7 @@
       "id": "thank-you",
       "category": "greetings",
       "english": "Thank you",
+      "mandarin": "谢谢",
       "characters": "謝謝",
       "teochew": {
         "characters": "多謝",
@@ -486,6 +512,7 @@
       "id": "hello",
       "category": "greetings",
       "english": "Hello",
+      "mandarin": "你好",
       "characters": "你好",
       "teochew": {
         "characters": "汝好",
@@ -504,6 +531,7 @@
       "id": "sorry",
       "category": "greetings",
       "english": "Sorry; excuse me",
+      "mandarin": "对不起；不好意思",
       "characters": "不好意思",
       "teochew": {
         "characters": "歹勢",
@@ -522,6 +550,7 @@
       "id": "never-mind",
       "category": "greetings",
       "english": "Never mind; it's all right",
+      "mandarin": "没关系",
       "characters": "沒關係",
       "teochew": {
         "characters": "無要緊",
@@ -540,6 +569,7 @@
       "id": "yes-correct",
       "category": "greetings",
       "english": "Yes; that's right",
+      "mandarin": "是；对",
       "characters": "是",
       "teochew": {
         "characters": "是",
@@ -558,6 +588,7 @@
       "id": "no-not",
       "category": "greetings",
       "english": "No; not",
+      "mandarin": "不",
       "characters": "不",
       "teochew": {
         "characters": "唔",
@@ -576,6 +607,7 @@
       "id": "have",
       "category": "greetings",
       "english": "To have; there is",
+      "mandarin": "有",
       "characters": "有",
       "teochew": {
         "characters": "有",
@@ -594,6 +626,7 @@
       "id": "have-not",
       "category": "greetings",
       "english": "Not have; there isn't",
+      "mandarin": "没有",
       "characters": "沒有",
       "teochew": {
         "characters": "無",
@@ -612,6 +645,7 @@
       "id": "dont-know",
       "category": "greetings",
       "english": "I don't know",
+      "mandarin": "我不知道",
       "characters": "不知道",
       "teochew": {
         "characters": "唔知",
@@ -630,6 +664,7 @@
       "id": "good",
       "category": "greetings",
       "english": "Good",
+      "mandarin": "好",
       "characters": "好",
       "teochew": {
         "characters": "好",
@@ -648,6 +683,7 @@
       "id": "come",
       "category": "greetings",
       "english": "To come",
+      "mandarin": "来",
       "characters": "來",
       "teochew": {
         "characters": "來",
@@ -666,6 +702,7 @@
       "id": "go",
       "category": "greetings",
       "english": "To go",
+      "mandarin": "去",
       "characters": "去",
       "teochew": {
         "characters": "去",
@@ -684,6 +721,7 @@
       "id": "sit",
       "category": "greetings",
       "english": "To sit",
+      "mandarin": "坐",
       "characters": "坐",
       "teochew": {
         "characters": "坐",
@@ -702,6 +740,7 @@
       "id": "i",
       "category": "greetings",
       "english": "I; me",
+      "mandarin": "我",
       "characters": "我",
       "teochew": {
         "characters": "我",
@@ -720,6 +759,7 @@
       "id": "you",
       "category": "greetings",
       "english": "You",
+      "mandarin": "你",
       "characters": "你",
       "teochew": {
         "characters": "汝",
@@ -738,6 +778,7 @@
       "id": "he-she",
       "category": "greetings",
       "english": "He; she",
+      "mandarin": "他；她",
       "characters": "他",
       "teochew": {
         "characters": "伊",
@@ -756,6 +797,7 @@
       "id": "eat",
       "category": "food",
       "english": "To eat",
+      "mandarin": "吃",
       "characters": "吃",
       "teochew": {
         "characters": "食",
@@ -774,6 +816,7 @@
       "id": "drink-tea",
       "category": "food",
       "english": "To drink tea",
+      "mandarin": "喝茶",
       "characters": "喝茶",
       "teochew": {
         "characters": "食茶",
@@ -792,6 +835,7 @@
       "id": "tea",
       "category": "food",
       "english": "Tea",
+      "mandarin": "茶",
       "characters": "茶",
       "teochew": {
         "characters": "茶",
@@ -810,6 +854,7 @@
       "id": "coffee",
       "category": "food",
       "english": "Coffee (kopi)",
+      "mandarin": "咖啡",
       "characters": "咖啡",
       "teochew": {
         "characters": "咖啡",
@@ -828,6 +873,7 @@
       "id": "water",
       "category": "food",
       "english": "Water",
+      "mandarin": "水",
       "characters": "水",
       "teochew": {
         "characters": "水",
@@ -846,6 +892,7 @@
       "id": "rice-cooked",
       "category": "food",
       "english": "Cooked rice",
+      "mandarin": "饭",
       "characters": "飯",
       "teochew": {
         "characters": "飯",
@@ -864,6 +911,7 @@
       "id": "porridge",
       "category": "food",
       "english": "Porridge (Teochew-style rice porridge)",
+      "mandarin": "粥（潮州粥）",
       "characters": "粥",
       "teochew": {
         "characters": "糜",
@@ -882,6 +930,7 @@
       "id": "noodles",
       "category": "food",
       "english": "Noodles",
+      "mandarin": "面（吃的面）",
       "characters": "麵",
       "teochew": {
         "characters": "麵",
@@ -900,6 +949,7 @@
       "id": "kway-teow",
       "category": "food",
       "english": "Flat rice noodles (kway teow)",
+      "mandarin": "粿条",
       "characters": "粿條",
       "teochew": {
         "characters": "粿條",
@@ -918,6 +968,7 @@
       "id": "fish",
       "category": "food",
       "english": "Fish",
+      "mandarin": "鱼",
       "characters": "魚",
       "teochew": {
         "characters": "魚",
@@ -936,6 +987,7 @@
       "id": "fish-ball",
       "category": "food",
       "english": "Fish ball",
+      "mandarin": "鱼圆（鱼丸）",
       "characters": "魚丸",
       "teochew": {
         "characters": "魚丸",
@@ -954,6 +1006,7 @@
       "id": "pork",
       "category": "food",
       "english": "Pork",
+      "mandarin": "猪肉",
       "characters": "豬肉",
       "teochew": {
         "characters": "豬肉",
@@ -972,6 +1025,7 @@
       "id": "chicken",
       "category": "food",
       "english": "Chicken",
+      "mandarin": "鸡",
       "characters": "雞",
       "teochew": {
         "characters": "雞",
@@ -990,6 +1044,7 @@
       "id": "duck",
       "category": "food",
       "english": "Duck",
+      "mandarin": "鸭",
       "characters": "鴨",
       "teochew": {
         "characters": "鴨",
@@ -1008,6 +1063,7 @@
       "id": "braised-duck",
       "category": "food",
       "english": "Braised duck",
+      "mandarin": "卤鸭",
       "characters": "滷鴨",
       "teochew": {
         "characters": "滷鴨",
@@ -1026,6 +1082,7 @@
       "id": "egg",
       "category": "food",
       "english": "Egg",
+      "mandarin": "蛋",
       "characters": "蛋",
       "teochew": {
         "characters": "卵",
@@ -1044,6 +1101,7 @@
       "id": "vegetables",
       "category": "food",
       "english": "Vegetables",
+      "mandarin": "青菜",
       "characters": "菜",
       "teochew": {
         "characters": "菜",
@@ -1062,6 +1120,7 @@
       "id": "preserved-radish",
       "category": "food",
       "english": "Preserved radish (chai poh)",
+      "mandarin": "菜脯（萝卜干）",
       "characters": "菜脯",
       "teochew": {
         "characters": "菜脯",
@@ -1080,6 +1139,7 @@
       "id": "soup",
       "category": "food",
       "english": "Soup",
+      "mandarin": "汤",
       "characters": "湯",
       "teochew": {
         "characters": "湯",
@@ -1098,6 +1158,7 @@
       "id": "salt",
       "category": "food",
       "english": "Salt",
+      "mandarin": "盐",
       "characters": "鹽",
       "teochew": {
         "characters": "鹽",
@@ -1116,6 +1177,7 @@
       "id": "sugar",
       "category": "food",
       "english": "Sugar",
+      "mandarin": "糖",
       "characters": "糖",
       "teochew": {
         "characters": "糖",
@@ -1134,6 +1196,7 @@
       "id": "ice",
       "category": "food",
       "english": "Ice",
+      "mandarin": "冰",
       "characters": "冰",
       "teochew": {
         "characters": "冰",
@@ -1152,6 +1215,7 @@
       "id": "hot",
       "category": "food",
       "english": "Hot (food or drink)",
+      "mandarin": "热（吃的、喝的）",
       "characters": "熱",
       "teochew": {
         "characters": "燒",
@@ -1170,6 +1234,7 @@
       "id": "sweet",
       "category": "food",
       "english": "Sweet",
+      "mandarin": "甜",
       "characters": "甜",
       "teochew": {
         "characters": "甜",
@@ -1188,6 +1253,7 @@
       "id": "salty",
       "category": "food",
       "english": "Salty",
+      "mandarin": "咸",
       "characters": "鹹",
       "teochew": {
         "characters": "鹹",
@@ -1206,6 +1272,7 @@
       "id": "delicious",
       "category": "food",
       "english": "Delicious",
+      "mandarin": "好吃",
       "characters": "好吃",
       "teochew": {
         "characters": "好食",
@@ -1224,6 +1291,7 @@
       "id": "full",
       "category": "food",
       "english": "Full (after eating)",
+      "mandarin": "饱（吃饱了）",
       "characters": "飽",
       "teochew": {
         "characters": "飽",
@@ -1242,6 +1310,7 @@
       "id": "hungry",
       "category": "food",
       "english": "Hungry",
+      "mandarin": "饿",
       "characters": "餓",
       "teochew": {
         "characters": "腹肚枵",
@@ -1260,6 +1329,7 @@
       "id": "chopsticks",
       "category": "food",
       "english": "Chopsticks",
+      "mandarin": "筷子",
       "characters": "筷子",
       "teochew": {
         "characters": "箸",
@@ -1278,6 +1348,7 @@
       "id": "bowl",
       "category": "food",
       "english": "Bowl",
+      "mandarin": "碗",
       "characters": "碗",
       "teochew": {
         "characters": "碗",
@@ -1296,6 +1367,7 @@
       "id": "spoon",
       "category": "food",
       "english": "Spoon",
+      "mandarin": "汤匙",
       "characters": "湯匙",
       "teochew": {
         "characters": "湯匙",
@@ -1314,6 +1386,7 @@
       "id": "money",
       "category": "food",
       "english": "Money",
+      "mandarin": "钱",
       "characters": "錢",
       "teochew": {
         "characters": "錢",
@@ -1332,6 +1405,7 @@
       "id": "how-much",
       "category": "food",
       "english": "How much (money)?",
+      "mandarin": "多少钱？",
       "characters": "多少錢",
       "teochew": {
         "characters": "若多錢",
@@ -1350,6 +1424,7 @@
       "id": "buy",
       "category": "food",
       "english": "To buy",
+      "mandarin": "买",
       "characters": "買",
       "teochew": {
         "characters": "買",
@@ -1368,6 +1443,7 @@
       "id": "sell",
       "category": "food",
       "english": "To sell",
+      "mandarin": "卖",
       "characters": "賣",
       "teochew": {
         "characters": "賣",
@@ -1386,6 +1462,7 @@
       "id": "cheap",
       "category": "food",
       "english": "Cheap",
+      "mandarin": "便宜",
       "characters": "便宜",
       "teochew": {
         "characters": "俗",
@@ -1404,6 +1481,7 @@
       "id": "expensive",
       "category": "food",
       "english": "Expensive",
+      "mandarin": "贵",
       "characters": "貴",
       "teochew": {
         "characters": "貴",
@@ -1422,6 +1500,7 @@
       "id": "house",
       "category": "home",
       "english": "House; home",
+      "mandarin": "家；房子",
       "characters": "家",
       "teochew": {
         "characters": "厝",
@@ -1440,6 +1519,7 @@
       "id": "door",
       "category": "home",
       "english": "Door",
+      "mandarin": "门",
       "characters": "門",
       "teochew": {
         "characters": "門",
@@ -1458,6 +1538,7 @@
       "id": "bed",
       "category": "home",
       "english": "Bed",
+      "mandarin": "床",
       "characters": "床",
       "teochew": {
         "characters": "眠床",
@@ -1476,6 +1557,7 @@
       "id": "sleep",
       "category": "home",
       "english": "To sleep",
+      "mandarin": "睡觉",
       "characters": "睡覺",
       "teochew": {
         "characters": "睏",
@@ -1494,6 +1576,7 @@
       "id": "bathe",
       "category": "home",
       "english": "To bathe; to shower",
+      "mandarin": "洗澡；冲凉",
       "characters": "洗澡",
       "teochew": {
         "characters": "洗浴",
@@ -1512,6 +1595,7 @@
       "id": "clothes",
       "category": "home",
       "english": "Clothes",
+      "mandarin": "衣服",
       "characters": "衣服",
       "teochew": {
         "characters": "衫",
@@ -1530,6 +1614,7 @@
       "id": "shoes",
       "category": "home",
       "english": "Shoes",
+      "mandarin": "鞋子",
       "characters": "鞋",
       "teochew": {
         "characters": "鞋",
@@ -1548,6 +1633,7 @@
       "id": "chair",
       "category": "home",
       "english": "Chair",
+      "mandarin": "椅子",
       "characters": "椅子",
       "teochew": {
         "characters": "椅",
@@ -1566,6 +1652,7 @@
       "id": "table",
       "category": "home",
       "english": "Table",
+      "mandarin": "桌子",
       "characters": "桌子",
       "teochew": {
         "characters": "桌",
@@ -1584,6 +1671,7 @@
       "id": "today",
       "category": "home",
       "english": "Today",
+      "mandarin": "今天",
       "characters": "今天",
       "teochew": {
         "characters": "今日",
@@ -1602,6 +1690,7 @@
       "id": "tomorrow",
       "category": "home",
       "english": "Tomorrow",
+      "mandarin": "明天",
       "characters": "明天",
       "teochew": {
         "characters": "明日",
@@ -1620,6 +1709,7 @@
       "id": "yesterday",
       "category": "home",
       "english": "Yesterday",
+      "mandarin": "昨天",
       "characters": "昨天",
       "teochew": {
         "characters": "昨日",
@@ -1638,6 +1728,7 @@
       "id": "morning",
       "category": "home",
       "english": "Morning",
+      "mandarin": "早上",
       "characters": "早上",
       "teochew": {
         "characters": "早起",
@@ -1656,6 +1747,7 @@
       "id": "night",
       "category": "home",
       "english": "Night; evening",
+      "mandarin": "晚上",
       "characters": "晚上",
       "teochew": {
         "characters": "暝昏",
@@ -1674,6 +1766,7 @@
       "id": "rain",
       "category": "home",
       "english": "Rain; to rain",
+      "mandarin": "雨；下雨",
       "characters": "下雨",
       "teochew": {
         "characters": "落雨",
@@ -1692,6 +1785,7 @@
       "id": "hot-weather",
       "category": "home",
       "english": "Hot (weather)",
+      "mandarin": "热（天气）",
       "characters": "熱",
       "teochew": {
         "characters": "熱",
@@ -1710,6 +1804,7 @@
       "id": "cold",
       "category": "home",
       "english": "Cold",
+      "mandarin": "冷",
       "characters": "冷",
       "teochew": {
         "characters": "凊",
@@ -1728,6 +1823,7 @@
       "id": "big",
       "category": "home",
       "english": "Big",
+      "mandarin": "大",
       "characters": "大",
       "teochew": {
         "characters": "大",
@@ -1746,6 +1842,7 @@
       "id": "small",
       "category": "home",
       "english": "Small",
+      "mandarin": "小",
       "characters": "小",
       "teochew": {
         "characters": "細",
@@ -1764,6 +1861,7 @@
       "id": "look",
       "category": "home",
       "english": "To look; to see",
+      "mandarin": "看；看见",
       "characters": "看",
       "teochew": {
         "characters": "睇",
@@ -1782,6 +1880,7 @@
       "id": "speak",
       "category": "home",
       "english": "To speak; to say",
+      "mandarin": "说；讲",
       "characters": "說",
       "teochew": {
         "characters": "呾",
@@ -1800,6 +1899,7 @@
       "id": "walk",
       "category": "home",
       "english": "To walk",
+      "mandarin": "走路",
       "characters": "走路",
       "teochew": {
         "characters": "行",
