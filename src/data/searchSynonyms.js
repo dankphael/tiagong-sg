@@ -3,7 +3,9 @@
 // dictionary says "Grandmother"; people type "grandma".
 //
 // To add one: put it in the row of a word the dictionary already uses, in
-// lower case. Only true equivalents, never "related" words. Plurals are
+// lower case. Only true equivalents, never "related" words: home / house and
+// street / road are left out on purpose (CLO), because the dictionary has 屋企
+// and 街路 but no entry for the building or for 路. Plurals are
 // handled by the search (egg / eggs). scripts/test-spelling-search.mjs fails
 // if a row finds nothing in the dictionary, or a word is in two rows.
 export const SEARCH_SYNONYMS = [
@@ -50,17 +52,15 @@ export const SEARCH_SYNONYMS = [
   ["stomach", "belly", "tummy"],
   ["tooth", "teeth"],
   ["foot", "feet"],
-  ["ache", "pain", "painful"],
+  ["ache", "pain", "painful", "sore"],
   ["afraid", "scared", "frightened"],
   ["happy", "glad"],
   ["pretty", "beautiful"],
   ["stinky", "smelly"],
   ["tired", "exhausted"],
   // Home, money and getting around
-  ["home", "house"],
-  ["bathe", "bath", "shower"],
+  ["bathe", "bath", "shower", "take a bath", "take a shower"],
   ["wake up", "get up"],
-  ["street", "road"],
   ["shop", "store"],
   ["airplane", "aeroplane", "plane"],
   ["taxi", "cab"],
