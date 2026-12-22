@@ -616,7 +616,7 @@
         {
           "order": 1,
           "english": "Excuse me",
-          "mandarin": "失礼",
+          "mandarin": "不好意思；失礼",
           "examples": [
             {
               "text_source_lang": "Sit-lé!",
@@ -652,8 +652,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133566",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-23T01:01:36.072152",
+      "notes": null,
+      "review_notes": "2026-12-23 CLO fix (2026-12-23-mandarin.csv): Mandarin meaning did not match the word or its English"
     },
     {
       "id": "5d240f95-e415-4aea-834c-56363c73a9fe",
@@ -2975,7 +2976,7 @@
         {
           "order": 1,
           "english": "Son/Child",
-          "mandarin": "儿子",
+          "mandarin": "儿子；孩子",
           "examples": [
             {
               "text_source_lang": "Guán kiánn.",
@@ -3010,9 +3011,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133886",
-      "updated_at": "2026-12-20T20:46:36.859470",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 囝, was 儿子 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 囝, was 儿子 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): English says Son/Child"
     },
     {
       "id": "33b00dc5-1e43-4794-a7a5-a2c5e62a48bc",
@@ -3353,7 +3354,7 @@
         {
           "order": 1,
           "english": "Grandchild",
-          "mandarin": "孙",
+          "mandarin": "孙子；孙女",
           "examples": [
             {
               "text_source_lang": "Sun.",
@@ -3388,8 +3389,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:30:08.133937",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-23T01:01:36.072152",
+      "notes": null,
+      "review_notes": "2026-12-23 CLO fix (2026-12-23-mandarin.csv): 孙 alone is unclear"
     },
     {
       "id": "bb9e63c3-092d-47f8-ae0b-e79304b32453",
@@ -8762,7 +8764,7 @@
         {
           "order": 1,
           "english": "Eat",
-          "mandarin": "吃饭",
+          "mandarin": "吃东西",
           "examples": [
             {
               "text_source_lang": "Sik6 je5.",
@@ -8797,9 +8799,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954968",
-      "updated_at": "2026-12-20T20:46:36.859470",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 食嘢, was 吃饭 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 食嘢, was 吃饭 | 2026-12-20 CLO fix (2026-12-sg-spelling.csv): Singapore spellings people type (common usage; CLO)\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Mandarin meaning did not match the word or its English"
     },
     {
       "id": "14f19ec2-7f10-4c5c-a7b0-53c1e5d07c4e",
@@ -8871,7 +8873,7 @@
         {
           "order": 1,
           "english": "Chat",
-          "mandarin": "说话",
+          "mandarin": "聊天",
           "examples": [
             {
               "text_source_lang": "King1 gai2.",
@@ -8906,9 +8908,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.954980",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 倾偈, was 说话"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 倾偈, was 说话\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Mandarin meaning did not match the word or its English"
     },
     {
       "id": "ea328f6b-518b-429d-8549-a8b11bfc9933",
@@ -10037,7 +10039,7 @@
         {
           "order": 1,
           "english": "Bus",
-          "mandarin": "公交车",
+          "mandarin": "巴士",
           "examples": [
             {
               "text_source_lang": "Baa1 si2.",
@@ -10072,9 +10074,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955161",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 巴士, was 公交车"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 巴士, was 公交车\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "14c5e3fd-fb62-4777-a9f2-8ae5ba2de248",
@@ -10142,7 +10144,7 @@
         {
           "order": 1,
           "english": "Taxi",
-          "mandarin": "出租车",
+          "mandarin": "德士",
           "examples": [
             {
               "text_source_lang": "Dik1 si2.",
@@ -10177,9 +10179,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955177",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 的士, was 出租车"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 的士, was 出租车\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "671d9093-a628-4f75-b2aa-b8ad57180623",
@@ -10840,7 +10842,7 @@
         {
           "order": 1,
           "english": "Hawker centre",
-          "mandarin": "小吃中心",
+          "mandarin": "小贩中心",
           "examples": [
             {
               "text_source_lang": "Suk6 sik6 zung1 sam1.",
@@ -10875,9 +10877,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:31:08.955272",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 熟食中心, was 小吃中心"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 熟食中心, was 小吃中心\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "8787d8d6-b7a2-4601-9674-8de7c9efc288",
@@ -15106,7 +15108,7 @@
         {
           "order": 1,
           "english": "Bus",
-          "mandarin": "公交车",
+          "mandarin": "巴士",
           "examples": [
             {
               "text_source_lang": "Kong1 tshia1.",
@@ -15141,9 +15143,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:12.678585",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 公车, was 公交车"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 公车, was 公交车\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "829b31d6-1692-4df4-975e-aff2e2f8f0da",
@@ -15211,7 +15213,7 @@
         {
           "order": 1,
           "english": "Taxi",
-          "mandarin": "出租车",
+          "mandarin": "德士",
           "examples": [
             {
               "text_source_lang": "Kik8 tin5 tshia1.",
@@ -15246,9 +15248,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:12.678602",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 计程车, was 出租车"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 计程车, was 出租车\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "7430b749-1194-406f-b625-db6bda030aa5",
@@ -15634,7 +15636,7 @@
         {
           "order": 1,
           "english": "Hawker centre",
-          "mandarin": "小吃中心",
+          "mandarin": "小贩中心",
           "examples": [
             {
               "text_source_lang": "Zok8 ziah8 tiong1 sim1.",
@@ -15669,9 +15671,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:12.678658",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 熟食中心, was 小吃中心"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 熟食中心, was 小吃中心\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "440165a8-ce8b-4fce-8ede-c92bea4c7ac8",
@@ -17984,7 +17986,7 @@
         {
           "order": 1,
           "english": "Bus",
-          "mandarin": "公交车",
+          "mandarin": "巴士",
           "examples": [
             {
               "text_source_lang": "Kong1 tshia1.",
@@ -18019,9 +18021,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:12.712148",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 公车, was 公交车"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 公车, was 公交车\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "2536d124-f422-4787-be94-520bf73cd45d",
@@ -20024,7 +20026,7 @@
         {
           "order": 1,
           "english": "Bus",
-          "mandarin": "公交车",
+          "mandarin": "巴士",
           "examples": [
             {
               "text_source_lang": "Kong tshia.",
@@ -20059,9 +20061,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:12.735665",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 公车, was 公交车"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 公车, was 公交车\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "78d82222-44cd-4a0a-9bc7-6e7bcca0e1ec",
@@ -20234,8 +20236,8 @@
       "definitions": [
         {
           "order": 1,
-          "english": "Watch",
-          "mandarin": "看电视",
+          "english": "To watch a show",
+          "mandarin": "看戏",
           "examples": [
             {
               "text_source_lang": "Khuànn-tsuē.",
@@ -20270,9 +20272,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:59.823811",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 看戏, was 看电视"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 看戏, was 看电视\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Mandarin meaning did not match the word or its English; 看戲 is to watch a show, opera or film, not Watch in general"
     },
     {
       "id": "e8be360e-c5f4-4fd1-879c-0c83f6360fc5",
@@ -20497,7 +20499,7 @@
         {
           "order": 1,
           "english": "Give",
-          "mandarin": "送",
+          "mandarin": "送；给",
           "examples": [
             {
               "text_source_lang": "Tsiong guán.",
@@ -20532,8 +20534,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:59.825168",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-23T01:01:36.072152",
+      "notes": null,
+      "review_notes": "2026-12-23 CLO fix (2026-12-23-mandarin.csv): English says Give"
     },
     {
       "id": "b7321748-8e17-4e89-a0cc-7fc6b4af2a5d",
@@ -21179,7 +21182,7 @@
         {
           "order": 1,
           "english": "More",
-          "mandarin": "比较",
+          "mandarin": "更；比较",
           "examples": [
             {
               "text_source_lang": "Khuà kuá.",
@@ -21214,9 +21217,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:59.825294",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 较, was 比较"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 较, was 比较\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Mandarin meaning did not match the word or its English"
     },
     {
       "id": "d72e784e-db64-4342-bc7a-3c92bc7807d5",
@@ -23756,7 +23759,7 @@
         {
           "order": 1,
           "english": "Nervous",
-          "mandarin": "有点害怕",
+          "mandarin": "紧张；有点怕",
           "examples": [
             {
               "text_source_lang": "Geng1 geng1!",
@@ -23791,9 +23794,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:32:59.854079",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 惊惊, was 有点害怕"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 惊惊, was 有点害怕\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): English says Nervous"
     },
     {
       "id": "0c08f438-2f24-4c2c-a480-126f07993df0",
@@ -25859,7 +25862,7 @@
         {
           "order": 1,
           "english": "Let's go",
-          "mandarin": "走走",
+          "mandarin": "走吧",
           "examples": [
             {
               "text_source_lang": "Khi-khi.",
@@ -25894,9 +25897,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:33:39.490337",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 去去, was 走走"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 去去, was 走走\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Mandarin meaning did not match the word or its English"
     },
     {
       "id": "4b267344-605f-421c-b1f6-c851964c0691",
@@ -26121,7 +26124,7 @@
         {
           "order": 1,
           "english": "Traffic jam",
-          "mandarin": "堵车",
+          "mandarin": "塞车",
           "examples": [
             {
               "text_source_lang": "Tshue-tshia.",
@@ -26156,9 +26159,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:33:39.490375",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 塞车, was 堵车"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 塞车, was 堵车\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "990857bf-385d-4323-8eb1-3af5f8f469fc",
@@ -26174,7 +26177,7 @@
         {
           "order": 1,
           "english": "No traffic",
-          "mandarin": "没有堵车",
+          "mandarin": "不塞车",
           "examples": [
             {
               "text_source_lang": "Bô-tshue-tshia.",
@@ -26209,9 +26212,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:33:39.490382",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 无塞车, was 没有堵车"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 无塞车, was 没有堵车\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "485472c2-b34c-41b2-a5e9-53bf7ff9e644",
@@ -26278,7 +26281,7 @@
       "definitions": [
         {
           "order": 1,
-          "english": "Hour",
+          "english": "Moment; point in time",
           "mandarin": "时刻",
           "examples": [
             {
@@ -26314,8 +26317,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:33:39.490399",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-23T01:01:36.072152",
+      "notes": null,
+      "review_notes": "2026-12-23 CLO fix (2026-12-23-mandarin.csv): 時刻 is a moment, not an hour"
     },
     {
       "id": "1995e5d5-ef74-4a2c-9124-263c0b180e99",
@@ -27483,7 +27487,7 @@
         {
           "order": 1,
           "english": "Frighten",
-          "mandarin": "害怕",
+          "mandarin": "惊吓；吓到",
           "examples": [
             {
               "text_source_lang": "Geng1 haak3!",
@@ -27518,9 +27522,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:33:39.523486",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 惊吓, was 害怕"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 惊吓, was 害怕\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Mandarin meaning did not match the word or its English"
     },
     {
       "id": "f642037d-82d6-4443-bf98-5ba9d7f235b2",
@@ -28058,7 +28062,7 @@
         {
           "order": 1,
           "english": "Let's go",
-          "mandarin": "走走",
+          "mandarin": "走吧",
           "examples": [
             {
               "text_source_lang": "Heoi3 heoi3.",
@@ -28093,9 +28097,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:33:39.523595",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 去去, was 走走"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 去去, was 走走\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Mandarin meaning did not match the word or its English"
     },
     {
       "id": "58d0c815-391c-4168-bbd8-3ee92057e87d",
@@ -28321,7 +28325,7 @@
         {
           "order": 1,
           "english": "Traffic jam",
-          "mandarin": "堵车",
+          "mandarin": "塞车",
           "examples": [
             {
               "text_source_lang": "Sak1 ce1.",
@@ -28356,9 +28360,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:33:39.523630",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 塞车, was 堵车"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 塞车, was 堵车\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "1f9fb1bd-0217-4923-b3c7-97c20a667172",
@@ -28374,7 +28378,7 @@
         {
           "order": 1,
           "english": "No traffic",
-          "mandarin": "没有堵车",
+          "mandarin": "不塞车",
           "examples": [
             {
               "text_source_lang": "M4 sak1 ce1.",
@@ -28409,9 +28413,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:33:39.523636",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 唔塞车, was 没有堵车"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 唔塞车, was 没有堵车\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "8490491f-56f1-49b3-a59c-f05b284f7a36",
@@ -29631,7 +29635,7 @@
         {
           "order": 1,
           "english": "Wok",
-          "mandarin": "镬",
+          "mandarin": "炒菜锅",
           "examples": [
             {
               "text_source_lang": "Wok6.",
@@ -29666,8 +29670,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:34:29.906935",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-23T01:01:36.072152",
+      "notes": null,
+      "review_notes": "2026-12-23 CLO fix (2026-12-23-mandarin.csv): 镬 is not used in Mandarin"
     },
     {
       "id": "824a7571-ea7f-4e49-b41c-b71eb9fdef59",
@@ -30881,7 +30886,7 @@
         {
           "order": 1,
           "english": "Night",
-          "mandarin": "黑夜",
+          "mandarin": "晚上；夜里",
           "examples": [
             {
               "text_source_lang": "Am3 mi6.",
@@ -30916,9 +30921,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:34:29.939346",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 暗暝, was 黑夜"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 暗暝, was 黑夜\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "0d8d5ac6-3c42-4718-847c-588fe1ddebbc",
@@ -32664,7 +32669,7 @@
         {
           "order": 1,
           "english": "Night",
-          "mandarin": "黑夜",
+          "mandarin": "晚上；夜里",
           "examples": [
             {
               "text_source_lang": "Om3 mi5.",
@@ -32699,9 +32704,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-04-26T07:34:29.975117",
-      "updated_at": "2026-12-20T08:08:33.254780",
+      "updated_at": "2026-12-23T01:01:36.072152",
       "notes": null,
-      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 暗暝, was 黑夜"
+      "review_notes": "2026-12-20 CLO fix (simplified field, audit §11): simplified set to 暗暝, was 黑夜\n2026-12-23 CLO fix (2026-12-23-mandarin.csv): Everyday Singapore word"
     },
     {
       "id": "1caad92a-3d78-4d2f-8fb7-f71c2a52b7d5",
@@ -52114,7 +52119,7 @@
         {
           "order": 1,
           "english": "To eat wind; to travel for leisure",
-          "mandarin": "兜风",
+          "mandarin": "去旅行；兜风",
           "examples": [
             {
               "text_source_lang": "jiak hong!",
@@ -52150,8 +52155,9 @@
       "source": "ai_generated",
       "verified_by": null,
       "created_at": "2026-06-09T12:13:30.731161",
-      "updated_at": "2026-12-19T21:33:01.983987",
-      "notes": null
+      "updated_at": "2026-12-23T01:01:36.072152",
+      "notes": null,
+      "review_notes": "2026-12-23 CLO fix (2026-12-23-mandarin.csv): 食风 means to travel for leisure"
     },
     {
       "id": "f3ba991f-26df-47c1-adde-c58c794b3964",
@@ -64553,7 +64559,7 @@
   "metadata": {
     "version": "1.0",
     "total_words": 1202,
-    "last_updated": "2026-12-22T06:09:10.996386",
+    "last_updated": "2026-12-23T01:01:36.072152",
     "languages_included": [],
     "created_date": "2026-04-26T04:11:52.321720"
   }
