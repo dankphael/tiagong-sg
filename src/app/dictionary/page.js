@@ -386,7 +386,7 @@ export default function DictionaryPage() {
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px" }} className="fade-up">
 
       {/* Page header */}
-      <Signboard className="page-signboard" chinese="词典" eyebrow="Dictionary" title="Search all five dialects">
+      <Signboard className="page-signboard dictionary-board" chinese="词典" eyebrow="Dictionary" title="Search all five dialects">
         Hokkien, Cantonese, Teochew, Hakka and Hainanese at once, by English meaning, romanisation or Chinese characters.
         <div className="signboard-actions">
           <Link href="/contribute?type=new_word" className="btn-on-dark">+ Add a new word</Link>
@@ -419,7 +419,7 @@ export default function DictionaryPage() {
           type="text"
           value={searchQuery}
           onChange={e => setSearchQuery(e.target.value)}
-          placeholder="Search meanings, romanisation, or Chinese characters in any dialect…"
+          placeholder={isPhone ? "Search a word" : "Search meanings, romanisation, or Chinese characters in any dialect…"}
           aria-label="Search all dialects"
           style={{ width: "100%", padding: "15px 52px 15px 48px", borderRadius: "var(--radius-md)", border: "2px solid var(--color-border)", fontSize: "1rem", fontFamily: "inherit", background: "var(--color-surface)", outline: "none", transition: "border-color 0.2s, box-shadow 0.2s" }}
         />
@@ -578,7 +578,7 @@ export default function DictionaryPage() {
               {q && <> for &quot;<em>{q}</em>&quot;</>}
             </span>
             {filteredPhrases.length > 0 && !q && !savedOnly && !needsVoiceOnly && !checkedOnly && searchCategory === "all" && searchDialects.length === 5 && (
-              <span style={{ fontSize: "0.875rem", color: "#6E5B46" }}>Showing all · use search or filters to narrow</span>
+              <span className="dictionary-all-hint" style={{ fontSize: "0.875rem", color: "#6E5B46" }}>Showing all · use search or filters to narrow</span>
             )}
           </div>
 
@@ -733,6 +733,8 @@ export default function DictionaryPage() {
                   </button>
                 </div>
               )}
+              {/* On phones the board above is just its title, so its button is here. */}
+              <Link href="/contribute?type=new_word" className="btn-secondary dictionary-add-phone">+ Add a new word</Link>
             </>
           )}
         </div>

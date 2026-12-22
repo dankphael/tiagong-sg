@@ -91,7 +91,7 @@ function RemoveConfirm({ v, wordLabel, onKeep, onRemove }) {
 }
 
 // `card`: each entry is its own card, with Play and who it's by on top and
-// votes, Report and Remove in one row below (the record page uses this).
+// votes, Report and Remove in one row below (the record page and the word pop-up).
 export default function VariantChips({ variants, canModerate, onRemove, voteMap, heading, wordLabel, card }) {
   const { currentUser, showToast, refreshOverlay } = useApp();
   const [confirmDelete, setConfirmDelete] = useState(null); // variant id

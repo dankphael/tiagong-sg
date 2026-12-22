@@ -65,7 +65,7 @@ export default function FoundingContributors({ data, compact = false }) {
       </ol>
 
       {!full && (
-        <Link href="/sprint/teochew" className="btn-primary founders-cta">
+        <Link href="/contribute?mode=record" className="btn-primary founders-cta">
           <Mic size={16} aria-hidden /> Record a word
         </Link>
       )}

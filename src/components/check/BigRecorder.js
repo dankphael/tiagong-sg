@@ -157,7 +157,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
             : <>
                 <Mic size={30} aria-hidden="true" style={{ flexShrink: 0 }} />
                 <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", lineHeight: 1.2 }}>
-                  <span lang="zh-Hans" style={{ fontSize: "0.8em", fontWeight: 600, fontFamily: "var(--font-chinese)" }}>{local ? "试一试" : "按一下开始说"}</span>
+                  <span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)" }}>{local ? "试一试" : "按一下开始说"}</span>
                   <span style={{ whiteSpace: "nowrap" }}>{local ? "Try it" : "Tap and speak"}</span>
                 </span>
               </>}

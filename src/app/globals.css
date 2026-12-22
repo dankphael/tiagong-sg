@@ -451,10 +451,10 @@ textarea, select { font-size: 1rem !important; }
 .text-size-btn:disabled { opacity: 0.4; cursor: default; }
 .text-size-btn:focus-visible { outline: 3px solid var(--color-gold-light, #E8D4A8); outline-offset: 2px; }
 .text-size-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.text-size--menu { width: 100%; justify-content: flex-start; gap: 10px; padding: 8px 12px 12px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 6px; }
+.text-size--menu { width: 100%; justify-content: flex-start; gap: 8px; padding: 8px 12px 12px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 6px; }
 .text-size--menu .text-size-btn { min-width: 56px; min-height: 48px; }
 .text-size-title { color: var(--color-cream); font-weight: 700; font-size: 1rem; margin-right: auto; white-space: nowrap; }
-.text-size--menu .text-size-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; color: var(--color-cream); font-size: 1rem; min-width: 5.5em; text-align: center; }
+.text-size--menu .text-size-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; color: var(--color-cream); font-size: 1rem; min-width: 3.9em; text-align: center; }
 .nav-link {
   color: var(--color-on-dark-muted); font-family: var(--font-sans); font-size: 0.9375rem;
   letter-spacing: 0.2px; cursor: pointer; font-weight: 500;
@@ -506,7 +506,7 @@ textarea, select { font-size: 1rem !important; }
   .search-layout { grid-template-columns: 1fr !important; }
   .search-results-grid { grid-template-columns: 1fr !important; }
   .search-filter-panel { position: static !important; max-height: none !important; overflow-y: visible !important; margin-bottom: 24px; }
-  .search-mobile-toggle { display: flex !important; }
+  .search-mobile-toggle { display: flex !important; align-items: center; gap: 8px; min-height: 48px; }
   .search-filter-hidden { display: none !important; }
   .search-filter-panel.open { display: block !important; }
 
@@ -706,8 +706,11 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 }
 .home-hero-lede { margin-top: 18px; max-width: 560px; font-size: clamp(1rem, 1.6vw, 1.1875rem); line-height: 1.6; color: var(--color-on-dark); }
 .home-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
-.home-hero-count { color: #fff; font-weight: 700; white-space: nowrap; }
 .home-hero-record { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; font-size: 1rem; text-decoration: none; }
+/* Chinese and English side by side; one above the other if they can't fit. */
+.home-hero-record-words { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 8px; }
+.home-hero-record-words > span { white-space: nowrap; }
+.home-hero-record-zh { font-family: var(--font-chinese); }
 .home-hero-ctas > .btn-on-dark { min-height: 48px; font-size: 1rem; }
 .home-hero-progress { max-width: 420px; margin-top: 22px; font-size: 1rem; line-height: 1.5; color: var(--color-on-dark); }
 .home-hero-bar { height: 8px; margin-bottom: 8px; border-radius: 4px; overflow: hidden; background: rgba(241,228,204,0.22); }
@@ -835,7 +838,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
      picture is a shorter band (it was 1080:894, ~310px) and the buttons go
      full width with 48px tap targets. <picture> is inline by default, so
      it needs display: block for the height to apply. */
-  .home-hero-img { position: relative; inset: auto; z-index: 0; display: block; height: clamp(140px, 24vh, 240px);
+  .home-hero-img { position: relative; inset: auto; z-index: 0; display: block; height: clamp(120px, 21vh, 210px);
     -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
   .home-hero-img img { object-position: center 62%; }
   .home-hero-inner { padding: 4px 20px 32px; margin-top: -20px; position: relative; }
@@ -843,7 +846,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   .home-hero-title { font-size: 2.25rem; line-height: 1.04; }
   .home-hero-lede { margin-top: 12px; font-size: 1rem; line-height: 1.55; }
   .home-hero-ctas { margin-top: 18px; gap: 10px; }
-  .home-hero-ctas > .btn-primary, .home-hero-ctas > .btn-on-dark { display: flex; flex: 1 1 100%; justify-content: center; min-height: 48px; font-size: 1rem; }
+  .home-hero-ctas > .btn-primary, .home-hero-ctas > .btn-on-dark { display: flex; flex: 1 1 100%; justify-content: center; padding-left: 12px; padding-right: 12px; min-height: 48px; font-size: 1rem; }
   .home-section { padding-top: 56px; }
   .dialect-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .dialect-photo-name { font-size: 1.125rem; }
@@ -866,7 +869,6 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   .home-hero-cn { color: #7A5718; }
   .home-hero-title { color: var(--color-text); font-size: clamp(3rem, 4.8vw, 4rem); }
   .home-hero-lede, .home-hero-progress, .home-hero-note, .home-hero-intro { color: var(--color-text-secondary); }
-  .home-hero-count { color: var(--color-text); }
   .home-hero-bar { background: var(--color-border); }
   .home-hero-bar > span { background: var(--color-primary); }
   .home-hero .btn-on-dark { color: var(--color-text); border-color: var(--color-text-muted); background: rgba(255,252,246,0.75); }
@@ -1269,6 +1271,16 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .word-modal-record { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 8px; font-size: 1.0625rem; white-space: nowrap; }
 
 /* ── Dictionary filters ── */
+/* Dictionary on phones: the board shrinks to its title, so the search box is
+   the first thing on the page. "Add a new word" moves below the results. */
+.dictionary-add-phone { display: none; }
+@media (max-width: 768px) {
+  .dictionary-board.signboard { background: none; border: 0; box-shadow: none; outline: 0; padding: 0; margin-bottom: 12px; text-align: left; }
+  .dictionary-board > :not(.signboard-title) { display: none; }
+  .dictionary-board > .signboard-title { color: var(--color-text); margin: 0; }
+  .dictionary-all-hint { display: none; }
+  .dictionary-add-phone { display: flex; align-items: center; justify-content: center; min-height: 48px; max-width: 360px; margin: 16px auto 0; text-decoration: none; }
+}
 .quick-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .quick-filters .filter-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 1rem; }
 .search-filter-panel button, .search-filter-panel label { min-height: 44px; }
@@ -1316,14 +1328,15 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
     width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: var(--color-gold-light);
   }
   .tabbar-icon { position: relative; display: inline-flex; }
-  .tabbar-label { white-space: nowrap; }
+  .tabbar-label { white-space: nowrap; line-height: 1.2; }
+  .tabbar-zh { font-family: var(--font-chinese); font-size: min(1rem, 4.3vw); line-height: 1.2; }
   .tabbar-badge {
     position: absolute; top: -6px; right: -12px; min-width: 18px; height: 18px; padding: 0 5px;
     border-radius: 9px; background: var(--color-primary); color: white;
     font-size: 0.6875rem; font-weight: 700; line-height: 18px; text-align: center; /* small ok */
   }
   /* Room for the bar so it never covers the end of a page. */
-  body.app-shell { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  body.app-shell { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 340px) { .tabbar-item { font-size: 0.875rem; } }
 
@@ -1412,7 +1425,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .app-card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .app-card-actions > button { flex: 1 1 140px; min-height: 48px; font-size: 1rem; justify-content: center; }
 @media (max-width: 768px) {
-  .app-card { left: 12px; right: 12px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .app-card { left: 12px; right: 12px; width: auto; bottom: calc(92px + env(safe-area-inset-bottom)); }
 }
 
 /* Profile → Notifications (components/NotificationSettings.js). */
@@ -1486,7 +1499,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
    removes the arrow that shows it opens. */
 .rewards-details summary { padding-block: 10px; min-height: 44px; cursor: pointer; }
 
-/* Record page: each recording is one card. Play and who it's by on top;
+/* Record page and word pop-up: each recording is one card. Play and who it's by on top;
    votes, Report and Remove in one row below. */
 .variant-card {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px;

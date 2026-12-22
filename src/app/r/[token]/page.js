@@ -27,7 +27,7 @@ function Shell({ children, scale, setScale, progress, title }) {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, minHeight: 48, marginBottom: 10 }}>
           <div style={{ ...t, fontSize: "1.25rem", fontWeight: 700 }}>{title || "录音 Record words"}</div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            {progress && <div style={{ fontSize: "1.25rem", color: "#5E4F3E", marginRight: 4 }}>{progress}</div>}
+            {progress && <div style={{ fontSize: "1.25rem", color: "#5E4F3E", marginRight: 4, whiteSpace: "nowrap" }}>{progress}</div>}
             {setScale && <TextSizeButtons scale={scale} setScale={setScale} />}
           </div>
         </div>

@@ -52,8 +52,6 @@ export default function SignedOutStudio({ next }) {
         </div>
       </section>
 
-      <MicTestCard after={pickWord} />
-
       <section id="pick-word" className="card" style={{ ...card, scrollMarginTop: 80 }} aria-labelledby="pick-title">
         <h2 id="pick-title" style={heading}><Zh>选一个词</Zh>Pick a word</h2>
         <p style={body}><Zh>您说哪种方言？</Zh>Which dialect do you speak?</p>
@@ -67,11 +65,13 @@ export default function SignedOutStudio({ next }) {
         </div>
         <p style={body}><Zh>不登入：别人听到之前，检查的人会先听。</Zh><strong>No account:</strong> a checker listens before anyone else hears it.</p>
         <p style={body}>
-          <Zh>登入后：录音一发送，大家就能听到，也会显示您的名字，不显示姓氏。您可以在个人资料里改用别的名字，或者不显示名字。您随时可以删除录音。</Zh>
-          <strong>Signed in:</strong> your recording is public straight away, with your first name. You can choose another name or no name in your profile. You can delete it any time.
+          <Zh>登入后：录音一发送，大家就能听到，也会显示您的名字，不显示姓氏。</Zh>
+          <strong>Signed in:</strong> your recording is public straight away, with your first name.
         </p>
         <p style={{ ...body, margin: 0 }}><Zh>不登入录音的人，必须年满 18 岁。</Zh>You must be 18 or older to record without an account.</p>
       </section>
+
+      <MicTestCard after={pickWord} />
 
       <section className="card" style={{ ...card, padding: 0, overflow: "hidden" }} aria-labelledby="family-title">
         <div style={{ position: "relative", aspectRatio: "16 / 9", maxHeight: 280, width: "100%" }}>
