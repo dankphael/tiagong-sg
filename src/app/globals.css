@@ -1434,6 +1434,15 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 }
 .builders-board-link:hover { text-decoration: underline; }
 
+/* Sign-in opened inside Facebook, Instagram and so on (InAppNotice). */
+.inapp-note { text-align: left; background: #FEF3E2; border: 2px solid #E3C98F; border-radius: 14px; padding: 16px; margin-bottom: 24px; color: var(--color-text); font-size: 1.0625rem; line-height: 1.5; }
+.inapp-note h2 { font-size: 1.25rem; line-height: 1.35; margin: 0 0 10px; }
+.inapp-note p { margin: 0 0 12px; }
+.inapp-note ol { margin: 0 0 12px; padding-left: 26px; }
+.inapp-note li { margin-bottom: 8px; }
+.inapp-note .btn-primary { width: 100%; min-height: 56px; font-size: 1.125rem; justify-content: center; line-height: 1.3; }
+.inapp-note [role="alert"] { margin-top: 12px; }
+
 /* Install / reminder card (components/AppInstall.js). */
 .app-card {
   position: fixed; z-index: 95; right: 20px; bottom: 20px; width: min(400px, calc(100vw - 24px));
