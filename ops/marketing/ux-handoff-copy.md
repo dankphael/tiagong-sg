@@ -371,11 +371,12 @@ If those change, section 5's "choose 'Mentor' in your profile" becomes **choose 
 
 ## 11. Recording without an account: agree once per visit
 
-For Engineer 2. **[中文]** throughout. "This visit" must mean the same thing in the code as here: until they close the page or tap "Start again". If the answers last longer than that, tell me, because the words have to change.
+For Engineer 2. **[中文]** throughout. "This visit" must mean the same thing in the code as here: until they close the page, tap "Start again", or go 30 minutes without recording.
 
 **First screen.** Keep the first two points. Replace the third with:
 > - **We ask you this once.** Your answers cover every word you record this visit. You can change who hears any word before you send it.
 > - **You get one delete code.** It deletes every recording you make this visit.
+> - If you don't record for 30 minutes, we'll ask again and give you a new delete code.
 
 **"Can everyone hear your voice?"**
 > If you say Yes, anyone on tiagongSG can hear your recordings once a checker approves them. If you say No, only the people checking words can hear them.
@@ -402,7 +403,7 @@ The last line matters: without it the first speaker could lose their code.
 > A checker listens before anyone else hears {it / them}.
 >
 > **Your delete code: {code}** [ Copy code ]
-> **This one code deletes every recording you make this visit.** It stays the same if you record more. Write it down or copy it before you close this page: we can't show it to you again.
+> **This one code deletes every recording you make this visit.** It stays the same if you record more within 30 minutes. After that you get a new code, and this one still deletes these recordings. Write it down or copy it before you close this page: we can't show it to you again.
 > To delete your recordings later, email the code to {email}. If you want only one word deleted, tell us which.
 >
 > **[ Record another word ]**
@@ -451,7 +452,7 @@ Each goes live with its own feature, not before. English only.
 
 | Goes live with | Where | New text |
 |---|---|---|
-| 11 | Recording without an account | Add: "Your answers cover every word you record in one visit, unless you change them for a word. You get one delete code for all of them." |
+| 11 | Recording without an account | Add: "Your answers cover every word you record in one visit, unless you change them for a word. You get one delete code for all of them. A visit ends when you close the page, when someone else starts recording, or after 30 minutes without a recording." |
 | 11 | To delete a recording | "You can delete one word, or all the words from your visit, before you close the page. Later, email us your delete code. It covers every word from that visit; if you want only one deleted, tell us which." |
 | 12 | Recording through a link | Add: "You can delete them yourself on the phone you used, while the link is open." |
 | 12 | How long we keep it, first point | "**You delete it, or ask us to.** Without an account, you can delete it before you close the page, or email us your delete code later. If you used a link, you can delete it on the same phone while the link is open, ask the person who sent it, or email us." |
@@ -502,6 +503,7 @@ Not on the Engineer's list:
 **First screen, third point**
 - 这些问题只问一次。在您关掉这个网页之前，您录的每个词都用同样的回答。发送每个词之前，您都可以改由谁来听。
 - 您会拿到一个删除码。在您关掉这个网页之前录的词，都可以用它来删除。
+- 如果超过30分钟没有录音，我们会再问一次，也会给您一个新的删除码。
 
 **Can everyone hear your voice?** 可以让大家听到您的声音吗？
 - 按“可以”，检查的人通过后，大家就能听到。按“不可以”，只有检查的人能听到。
@@ -527,7 +529,7 @@ Not on the Engineer's list:
 - 您录了 {n} 个词。 (the same for 1 and more)
 - 别人听到之前，检查的人会先听。
 - 您的删除码：{code} [ 复制 ]
-- **这一个删除码，可以删除您关掉这个网页之前录的所有词。** 再录别的词，删除码也不会变。请在关掉网页之前抄下来或复制，因为我们不能再给您看一次。
+- **这一个删除码，可以删除您关掉这个网页之前录的所有词。** 再录别的词，删除码也不会变。 *(being changed by the CLO for the 30-minute limit)* 请在关掉网页之前抄下来或复制，因为我们不能再给您看一次。
 - 以后想删除录音，请把删除码用电邮发到 {email}。如果只想删除一个词，请告诉我们是哪个词。
 - [ 再录一个词 ]
 - [ 删除这个录音 ] [ 全部删除（{n} 个录音） ]
