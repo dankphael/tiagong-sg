@@ -3,6 +3,7 @@
 export const SIGN_UP = {
   title: { en: "Almost there", zh: "快好了" },
   signedInAs: { en: ["Signed in as ", ". A few questions and you're done."], zh: ["您已用 ", " 登入。再回答几个问题就好。"] },
+  firstName: { en: "Name people will see", zh: "别人会看到的名字" },
   lastName: { en: "Family name (optional)", zh: "姓氏（可以不填）" },
   dialect: { en: "Which dialect do you speak or want to learn?", zh: "您会说或想学哪种方言？" },
   dialectHint: { en: "Pick one. You can add more later in your profile.", zh: "先选一种，以后可以在个人资料里再加。" },
