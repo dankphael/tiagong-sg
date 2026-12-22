@@ -8,6 +8,8 @@ import { useApp } from "@/components/AppProvider";
 import { getAvatar } from "@/lib/avatar";
 import PublicCreditName from "@/components/PublicCreditName";
 import NamePreview from "@/components/NamePreview";
+import { Bi } from "@/components/SignUpForm";
+import { ROLE_OPTIONS, MEMBER_LINE } from "@/lib/signUpCopy";
 import { useCreditName } from "@/lib/useCreditName";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import ContributorCard from "@/components/contribute/ContributorCard";
@@ -158,14 +160,14 @@ export default function ProfilePage() {
               <div style={{ marginBottom: 28 }}>
                 <div id="profile-role-label" style={{ fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>I am a</div>
                 <div role="group" aria-labelledby="profile-role-label" style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-                  {[["mentee", "Mentee", "Learn dialects"], ["mentor", "Mentor", "Teach as a Sin Seh"], ["both", "Both", "Learn & teach"], ["none", "Observer", "Just exploring"]].map(([val, label, sub]) => {
+                  {ROLE_OPTIONS.map(({ value: val, more, ...label }) => {
                     const emoji = val === "both" || val === "none" ? "👤" : getAvatar(profileForm.gender, val);
                     return (
-                      <button key={val} type="button" onClick={() => setProfileForm(f => ({ ...f, role: val }))}
+                      <button key={val} type="button" aria-pressed={profileForm.role === val} onClick={() => setProfileForm(f => ({ ...f, role: val }))}
                         style={{ flex: 1, minWidth: 120, padding: "14px 12px", borderRadius: 12, border: "2px solid " + (profileForm.role === val ? "#A3271F" : "#E3D7C3"), background: profileForm.role === val ? "#F8E9E4" : "white", cursor: "pointer", fontFamily: "inherit", textAlign: "center", transition: "all 0.2s" }}>
                         <div style={{ fontSize: "1.5rem", marginBottom: 4 }}>{emoji}</div>
-                        <div style={{ fontWeight: 700, fontSize: "0.875rem", color: profileForm.role === val ? "#A3271F" : "#1B1511" }}>{label}</div>
-                        <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 2 }}>{sub}</div>
+                        <div style={{ fontWeight: 700, fontSize: "0.875rem", color: profileForm.role === val ? "#A3271F" : "#1B1511" }}><Bi t={label} /></div>
+                        <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 2 }}><Bi t={more} /></div>
                       </button>
                     );
                   })}
@@ -335,7 +337,7 @@ export default function ProfilePage() {
                         {currentUser.role === "mentor" && "You are a Sin Seh (先生) — an experienced mentor. Learners can find you in the People directory under Community."}
                         {currentUser.role === "mentee" && "You are a learner. Browse Sin Sehs under Community to find a mentor for your dialect journey."}
                         {currentUser.role === "both" && "You are both a mentor and learner. Help others while continuing your own dialect journey."}
-                        {currentUser.role === "none" && "You're exploring the community. You can update your role anytime to connect with mentors or mentees."}
+                        {currentUser.role === "none" && <Bi t={MEMBER_LINE} />}
                       </div>
                       <button className="btn-primary" onClick={() => router.push("/community/people")} style={{ marginTop: 12, width: "100%" }}>
                         Find people
