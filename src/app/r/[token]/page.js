@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
 import TextSizeButtons from "@/components/record/TextSizeButtons";
+import MeaningZh from "@/components/record/MeaningZh";
 import UncheckedNote from "@/components/record/UncheckedNote";
 import MicHelp from "@/components/record/MicHelp";
 import { useTextScale } from "@/lib/useTextScale";
@@ -62,6 +63,7 @@ export default function FamilyRecordPage() {
   const [asking, setAsking] = useState(null); // id of the clip being asked "Delete it?"
   const [deleting, setDeleting] = useState(false);
   const [deleteNote, setDeleteNote] = useState(null); // "deleted" | "failed"
+  const [changing, setChanging] = useState(false); // asked "Is someone else recording now?"
   const [sending, setSending] = useState(false);
   const [note, setNote] = useState(null); // "got" | error text
   const [nickname, setNickname] = useState("");
@@ -154,9 +156,36 @@ export default function FamilyRecordPage() {
       </div>
     </div>
   );
+  // Someone else takes the phone: this phone forgets the last speaker's
+  // recordings, name and answers first, then asks everything again.
+  function startAgain() {
+    setSent([]); setNickname(""); setVoicePublic(null); setNote(null);
+    setAsking(null); setDeleteNote(null); setLeaving(null); setChanging(false);
+    setRec({ state: "idle", clip: null });
+    setScreen("hello"); setWords([]);
+    setData(null); setAttempt(a => a + 1);
+  }
+  const someoneElse = changing ? (
+    <div role="alertdialog" aria-labelledby="change-title" style={{ marginTop: 16, padding: 16, borderRadius: 16, background: "white", border: "2px solid #2F6B5A" }}>
+      <p id="change-title" style={{ ...t20, fontWeight: 700 }}><span style={{ ...zh, display: "block" }}>现在换别人录音了吗？</span>Is someone else recording now?</p>
+      <p style={t20}>
+        <span style={{ ...zh, display: "block" }}>新来的人要自己同意，所以我们会再问一次这些问题。这部手机不会再显示之前的录音。{maker.zh}还是可以删除那些录音。</span>
+        They need to agree for themselves, so we&apos;ll ask them the questions again. This phone will stop showing the recordings made so far. {Maker} can still delete them.
+      </p>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <button type="button" onClick={startAgain} style={{ ...bigButton, background: "#2F6B5A", color: "white" }}>是，重新开始 Yes, start again</button>
+        <button type="button" autoFocus onClick={() => setChanging(false)} style={{ ...bigButton, background: "white", color: INK, border: "2px solid #CDBFA8" }}>不是，还是我 No, it&apos;s still me</button>
+      </div>
+    </div>
+  ) : (
+    <button type="button" disabled={deleting} onClick={() => { setChanging(true); setAsking(null); setDeleteNote(null); }}
+      style={{ background: "none", border: "none", width: "100%", minHeight: 48, marginTop: 12, padding: "8px 4px", fontSize: 18 * scale, lineHeight: 1.4, color: "#5E4F3E", textDecoration: "underline", textUnderlineOffset: 3, cursor: "pointer", fontFamily: "inherit" }}>
+      <span style={{ ...zh, display: "block" }}>换别人录音？请重新开始</span>Someone else recording? Start again
+    </button>
+  );
   const deleteResult = deleteNote && (
     <p role={deleteNote === "failed" ? "alert" : "status"} style={{ ...t20, textAlign: "center", marginTop: 12, color: deleteNote === "failed" ? "#A3271F" : "#2F6B5A", fontWeight: 600 }}>
-      {deleteNote === "failed" ? "没有删除。Not deleted. Please try again." : "✓ 已经删除了。It's deleted."}
+      {deleteNote === "failed" ? "没有删除。请检查网络，再试一次。Not deleted. Please check your internet and try again." : "✓ 已经删除了。It's deleted."}
     </p>
   );
 
@@ -298,6 +327,7 @@ export default function FamilyRecordPage() {
       <Shell scale={scale} setScale={setScale} progress={`${Math.min(done + 1, data.max)} / ${data.max}`} title={dialectLabel}>
         <div style={{ textAlign: "center", margin: "8px 0 18px" }}>
           <div lang="zh-Hant" style={{ ...zh, fontSize: Math.round(64 * scale), fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{w.characters}</div>
+          <MeaningZh word={w} scale={scale} />
           <div style={{ fontSize: 24 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 10 }}>{w.english}</div>
           {w.romanisation && <div style={{ fontSize: "1.125rem", color: "#6E5B46", marginTop: 6 }}>{w.romanisation}</div>}
         </div>
@@ -308,7 +338,7 @@ export default function FamilyRecordPage() {
           </div>
         ) : (
           <BigRecorder key={w.id} onSend={clip => send(clip)} sending={sending} checkSound
-            onChange={(state, clip) => { setRec({ state, clip }); if (state !== "review") setLeaving(null); }}
+            onChange={(state, clip) => { setRec({ state, clip }); if (state !== "review") setLeaving(null); if (state === "asking") setChanging(false); }}
             micHelp={kind => <MicHelp kind={kind} scale={scale} place={data.place} placeZh={placeZh} />} />
         )}
         {note && note !== "got" && <p role="alert" style={{ ...t20, color: "#A3271F", textAlign: "center", marginTop: 12 }}>{note}</p>}
@@ -322,14 +352,15 @@ export default function FamilyRecordPage() {
           </div>
         )}
         {quiet && deleteResult}
-        {quiet && last && (asking === last.id ? askDelete(last) : (
+        {quiet && !changing && last && (asking === last.id ? askDelete(last) : (
           <button type="button" onClick={() => { setAsking(last.id); setDeleteNote(null); }}
             style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", marginTop: 16, background: "white", color: "#A3271F", border: "2px solid #A3271F55" }}>
             <span><span style={zh}>删除刚才的「{last.word.characters}」</span><br />Delete the last one ({last.word.characters})</span>
           </button>
         ))}
+        {quiet && !asking && someoneElse}
         {/* While recording there's one button on screen: Stop. */}
-        {!recording && !leaving && !asking && <div style={{ display: "flex", justifyContent: "space-between", marginTop: "auto", paddingTop: 24, gap: 12 }}>
+        {!recording && !leaving && !asking && !changing && <div style={{ display: "flex", justifyContent: "space-between", marginTop: "auto", paddingTop: 24, gap: 12 }}>
           <button type="button" onClick={() => tryLeave("skip")} disabled={sending || note === "got" || words.length < 2}
             style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "white", color: INK, border: "2px solid #CDBFA8" }}>跳过 Skip</button>
           <button type="button" onClick={() => tryLeave("stop")} disabled={sending || note === "got"}
@@ -387,10 +418,11 @@ export default function FamilyRecordPage() {
       )}
       {deleteResult}
       {words.length > 0 && data.done + recorded < data.max && (
-        <button type="button" onClick={() => { setAsking(null); setDeleteNote(null); setScreen("word"); }} style={{ ...bigButton, background: INK, color: CREAM, fontSize: 22 * scale }}>
+        <button type="button" onClick={() => { setAsking(null); setDeleteNote(null); setChanging(false); setScreen("word"); }} style={{ ...bigButton, background: INK, color: CREAM, fontSize: 22 * scale }}>
           <span><span style={zh}>再录几个</span> Record more</span>
         </button>
       )}
+      {!asking && someoneElse}
     </Shell>
   );
 }
