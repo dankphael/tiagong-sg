@@ -90,7 +90,9 @@ function RemoveConfirm({ v, wordLabel, onKeep, onRemove }) {
   );
 }
 
-export default function VariantChips({ variants, canModerate, onRemove, voteMap, heading, wordLabel }) {
+// `card`: each entry is its own card, with Play and who it's by on top and
+// votes, Report and Remove in one row below (the record page uses this).
+export default function VariantChips({ variants, canModerate, onRemove, voteMap, heading, wordLabel, card }) {
   const { currentUser, showToast, refreshOverlay } = useApp();
   const [confirmDelete, setConfirmDelete] = useState(null); // variant id
   const [deletingId, setDeletingId] = useState(null);
@@ -201,8 +203,8 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
     const vs = voteState[v.id] || { up: v.up || 0, down: v.down || 0, score: v.score || 0, myVote: 0 };
     const isPronunciation = v.variant_type === "pronunciation";
     return (
-      <div key={v.id} className="variant-row" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 4, padding: "4px 0" }}>
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 0, flexShrink: 0, paddingTop: isPronunciation ? 0 : 1 }}>
+      <div key={v.id} className={card ? "variant-row variant-card" : "variant-row"} style={card ? undefined : { display: "flex", alignItems: "center", flexWrap: "wrap", gap: 4, padding: "4px 0" }}>
+        <div className="vc-votes" style={{ display: "inline-flex", alignItems: "center", gap: 0, flexShrink: 0, paddingTop: isPronunciation ? 0 : 1 }}>
           <button onClick={() => castVote(v.id, 1)} aria-label="Upvote this contribution"
             style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 36, minHeight: 44, justifyContent: "center", color: vs.myVote === 1 ? "#2F6B5A" : "var(--color-text-muted)" }}>
             <ChevronUp size={16} />
@@ -216,7 +218,7 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
           </button>
         </div>
 
-        <div style={{ flex: "1 1 140px", minWidth: 0 }}>
+        <div className="vc-main" style={card ? undefined : { flex: "1 1 140px", minWidth: 0 }}>
           {isPronunciation ? (
             <>
               <button onClick={() => playClip(v.payload?.audioClipId)}

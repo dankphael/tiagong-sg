@@ -39,7 +39,7 @@ export default function SprintRecordings({ wordId, dialect, wordLabel }) {
 
   return (
     <section id="recordings" className="big-chips" aria-label="Recordings of this word" style={{ marginTop: 24 }}>
-      <VariantChips variants={list} canModerate={canModerate} onRemove={remove} wordLabel={wordLabel}
+      <VariantChips card variants={list} canModerate={canModerate} onRemove={remove} wordLabel={wordLabel}
         heading={<><span style={{ fontFamily: "var(--font-chinese)" }}>大家的录音</span> Recordings ({list.length})</>} />
     </section>
   );

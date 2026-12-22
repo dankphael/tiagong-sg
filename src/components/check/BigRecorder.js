@@ -130,7 +130,13 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
           style={{ ...bigButton, minHeight: 96, background: state === "recording" ? "#A3271F" : "#1B1511", color: "#FFF8EE" }}>
           {state === "recording"
             ? <><Square size={28} fill="currentColor" aria-hidden="true" /> 停 Stop</>
-            : <><Mic size={30} aria-hidden="true" /> {local ? "试一试 Try it" : "按一下开始说 Tap and speak"}</>}
+            : <>
+                <Mic size={30} aria-hidden="true" style={{ flexShrink: 0 }} />
+                <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", lineHeight: 1.2 }}>
+                  <span lang="zh-Hans" style={{ fontSize: "0.8em", fontWeight: 600, color: "#E8DCC8", fontFamily: "var(--font-chinese)" }}>{local ? "试一试" : "按一下开始说"}</span>
+                  <span style={{ whiteSpace: "nowrap" }}>{local ? "Try it" : "Tap and speak"}</span>
+                </span>
+              </>}
         </button>
       )}
       {state === "asking" && (
