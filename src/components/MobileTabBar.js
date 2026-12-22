@@ -33,7 +33,7 @@ export default function MobileTabBar() {
   const tabs = [
     { href: "/learn", label: "Learn", zh: "学习", Icon: BookOpen, active: screen === "learn" },
     { href: "/dictionary", label: "Dictionary", zh: "词典", Icon: Search, active: screen === "dictionary" },
-    { href: "/contribute", label: "Contribute", zh: "贡献", Icon: Mic, active: screen === "contribute" },
+    { href: "/contribute", label: "Contribute", zh: "录音", Icon: Mic, active: screen === "contribute" },
     { href: "/community", label: "Community", zh: "社区", Icon: Users, active: screen === "community" || screen === "messages" || screen === "member",
       badge: inboxCount },
     { href: meHref, label: currentUser ? "Me" : "Sign in", zh: currentUser ? "我" : "登入", Icon: UserRound, active: screen === "profile" || screen === "signin" },
