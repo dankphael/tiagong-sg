@@ -63,7 +63,7 @@ export default function MicHelp({ kind, scale = 1, place = null, placeZh = "" })
           </p>
         </>
       ) : (
-        <p style={{ ...text, fontWeight: 700 }}><span style={zh}>这里不能录音。请复制链接，用 Safari 或 Chrome 打开。</span>This phone can&apos;t record here. Copy the link and open it in Safari or Chrome.</p>
+        <p style={{ ...text, fontWeight: 700 }}><span style={zh}>这里不能录音。请复制链接，用 Safari 或 Chrome 打开。</span>Recording doesn&apos;t work here. Copy the link and open it in Safari or Chrome.</p>
       )}
       <button type="button" onClick={copy} style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "white", color: "#1B1511", border: "2px solid #CDBFA8" }}>
         {copied ? "✓ 已复制 Copied" : "复制链接 Copy link"}

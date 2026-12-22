@@ -1,5 +1,6 @@
 import { query } from '@/lib/db';
 import { requireAuth } from '@/lib/auth';
+import { ageSql, ADULT_AGE } from '@/lib/age';
 import { dialects } from '@/data/staticData';
 import { buildQueue, listenSound } from '@/lib/review';
 
@@ -18,7 +19,7 @@ export async function GET(req) {
     if (!VALID_DIALECTS.includes(dialect)) {
       return Response.json({ error: 'Choose a dialect' }, { status: 400 });
     }
-    const me = await query(`SELECT custodian_dialects, voice_public, age FROM users WHERE id = $1`, [decoded.userId]);
+    const me = await query(`SELECT custodian_dialects, voice_public, ${ageSql()} AS age FROM users WHERE id = $1`, [decoded.userId]);
     const isCustodian = (me.rows[0]?.custodian_dialects || []).includes(dialect);
 
     const cards = await buildQueue(decoded.userId, dialect);
@@ -32,7 +33,7 @@ export async function GET(req) {
       counted: isCustodian,
       voicePublic: me.rows[0]?.voice_public ?? null,
       // Same rule as api/review/answer: a Yes is only public for adults.
-      adult: Number(me.rows[0]?.age) >= 18,
+      adult: Number(me.rows[0]?.age) >= ADULT_AGE,
       words,
     }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (err) {

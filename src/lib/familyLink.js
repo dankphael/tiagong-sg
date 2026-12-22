@@ -1,3 +1,4 @@
+import { ageSql, ADULT_AGE } from '@/lib/age';
 import { creditColumns, publicName } from '@/lib/publicName';
 import { createHash, randomBytes } from 'node:crypto';
 import dictionary from '../../public/dictionary.json';
@@ -152,12 +153,12 @@ export async function creditFor(link, client) {
   if (!link?.credit_maker && !link?.credit_place) return NEUTRAL_CREDIT;
   const run = client ? client.query.bind(client) : query;
   const { rows } = await run(
-    `SELECT u.first_name, u.last_name, u.age, ${creditColumns('u')} FROM users u WHERE u.id = $1`,
+    `SELECT u.first_name, u.last_name, ${ageSql('u')} AS age, ${creditColumns('u')} FROM users u WHERE u.id = $1`,
     [link.maker_id]
   );
   const u = rows[0];
   // Only adults can be named; check again when a clip goes public.
-  if (!u || !(Number(u.age) >= 18)) return NEUTRAL_CREDIT;
+  if (!u || !(Number(u.age) >= ADULT_AGE)) return NEUTRAL_CREDIT;
   if (link.credit_place) return `Recorded at ${link.credit_place}`;
   // Follows the maker's public-credit choice: nickname, or no name at all.
   const name = publicName(u, '');

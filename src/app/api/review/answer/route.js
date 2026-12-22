@@ -1,5 +1,6 @@
 import { query, withTransaction } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
+import { ageSql, ADULT_AGE } from '@/lib/age';
 import { assertUnderLimit } from '@/lib/rateLimit';
 import { safely } from '@/lib/savepoint';
 import { keepStreak } from '@/lib/streak';
@@ -45,11 +46,10 @@ export async function POST(req) {
     });
     if (limited) return Response.json({ error: "That's a lot for one day. Thank you! Please come back tomorrow." }, { status: 429 });
 
-    const me = (await query(`SELECT custodian_dialects, voice_public, age FROM users WHERE id = $1`, [userId])).rows[0];
+    const me = (await query(`SELECT custodian_dialects, voice_public, ${ageSql()} AS age FROM users WHERE id = $1`, [userId])).rows[0];
     const counted = (me?.custodian_dialects || []).includes(entry.dialect);
-    // Known adult only. (Once the age screen, PR #65, merges this should use
-    // its birth year/month via ageSql.)
-    const publicVoice = me?.voice_public === true && Number(me?.age) >= 18;
+    // Known adult only (from the age screen's birth month and year).
+    const publicVoice = me?.voice_public === true && Number(me?.age) >= ADULT_AGE;
 
     // The recording they listened to, if any, must be a recording of this word.
     let heardId = null;

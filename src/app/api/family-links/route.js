@@ -1,5 +1,6 @@
 import { query } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
+import { ageSql, ADULT_AGE } from '@/lib/age';
 import {
   newToken, hashToken, pickWords, wordCard, PLACE_MAX, creditFor, LINK_DAYS, MAX_CLIPS, OPEN_LINKS_PER_MAKER, LINKS_PER_DAY,
 } from '@/lib/familyLink';
@@ -20,16 +21,16 @@ export async function POST(req) {
     if (!DIALECTS.includes(dialect)) return Response.json({ error: 'Choose a dialect' }, { status: 400 });
     const label = typeof body.label === 'string' ? body.label.trim().slice(0, 40) || null : null;
 
-    const me = (await query(`SELECT age FROM users WHERE id = $1`, [decoded.userId])).rows[0];
+    const me = (await query(`SELECT ${ageSql()} AS age FROM users WHERE id = $1`, [decoded.userId])).rows[0];
     const age = Number(me?.age);
     if (Number.isFinite(age) && age > 0 && age < 13) {
       return Response.json({ error: 'Accounts are for people 13 and over.' }, { status: 403 });
     }
     // Only an adult maker can be named, or credit a place (centre sessions).
-    const place = age >= 18 && typeof body.place === 'string'
+    const place = age >= ADULT_AGE && typeof body.place === 'string'
       ? body.place.replace(/\s+/g, ' ').trim().slice(0, PLACE_MAX) || null
       : null;
-    const creditMaker = !place && body.creditMaker === true && age >= 18;
+    const creditMaker = !place && body.creditMaker === true && age >= ADULT_AGE;
 
     const counts = (await query(
       `SELECT
