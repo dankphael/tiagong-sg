@@ -201,8 +201,12 @@ export default function RecordWord({ word, dialect }) {
             <strong>We ask you this once.</strong>{" "}Your answers cover every word you record this visit. You can change who hears any word before you send it.
           </li>
           <li>
-            <span style={{ ...zh, display: "block" }}><strong>您会拿到一个删除码。</strong>在您关掉这个网页之前录的词，都可以用它来删除。</span>
-            <strong>You get one delete code.</strong>{" "}It deletes every recording you make this visit.
+            <span style={{ ...zh, display: "block" }}><strong>您会拿到一个删除码。</strong>在您关掉这个网页之前录的词，都可以用它来删除。录完以后，您也可以马上删除。</span>
+            <strong>You get one delete code.</strong>{" "}It deletes every recording you make this visit. You can also delete a recording straight after you make it.
+          </li>
+          <li>
+            <span style={{ ...zh, display: "block" }}>如果超过30分钟没有录音，我们会再问一次，也会给您一个新的删除码。</span>
+            If you don&apos;t record for 30 minutes, we&apos;ll ask again and give you a new delete code.
           </li>
         </ul>
         <NicknameField value={nickname} onChange={setNickname} scale={scale} />
