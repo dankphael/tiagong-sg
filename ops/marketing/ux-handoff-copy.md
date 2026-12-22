@@ -272,3 +272,46 @@ The signed-in line in sections 2 and 7 follows the same rule, so it also goes li
 | English | 中文 |
 |---|---|
 | This is the name others see. Leave out your family name if you'd rather not show it. | 别人会看到这个名字。如果不想让人看到您的姓氏，这里就不要写。 |
+
+---
+
+## 9. Privacy page and age question (go live with #180)
+
+Checked against `cto/age-box` on 22 Dec 2026. `/privacy` is English only. Set "Last updated" to the day this goes live.
+
+### A. Age
+
+**Table, "What you tell us in your profile":** take out "age".
+
+**Table, new row under "Your name and email":**
+
+| What | Details | Why |
+|---|---|---|
+| Your month and year of birth | You choose them when you make an account. We don't ask for the day. If you once typed your age in your profile, we still have it, and use it only until you give your month and year of birth. | To check you're 13 or over, to keep younger members safe, and to show an age group to signed-in members if you're 18 or over. |
+
+**"Who can see what", Signed-in members:** change the end to "…and, if you're 18 or over, an age group (such as "25–34"), never your exact age." Start the sentence about the people list with "if you're 18 or over", because younger members aren't in it.
+
+**"Who can see what", Never shown to other members:** your email address, your month and year of birth, and your exact age. The people who run the site can see your email address.
+
+**Age question** (`AgeGate.js`):
+- Now: We keep only the month and year, never show them to anyone, and use them to keep younger learners safe.
+- New: **We keep only the month and year, and never show them to other members. We use them to keep younger learners safe. If you're 18 or over, signed-in members see an age group, such as 25–34.**
+- Why: the month and year aren't shown, but an age group made from them is, and people should know that before they answer.
+
+### B. Recording without an account (missing from the page today)
+
+"Without an account" says nothing is sent to us. That's still true for progress, but not for guest or family link recordings. Add after that paragraph:
+
+> **If you record a word without an account,** we keep the recording, the name you add (if you add one), and your answers about being 18 or over and who can hear it. We also keep a coded form of your internet address, which changes every day, to limit how many recordings one connection can send. A checker listens first. Everyone can hear the recording only if you said Yes and the checker approves it.
+>
+> **If you record through a link someone sent you,** we keep the same things, except the internet address. The person who made the link can hear your recordings and delete them. If you said Yes, everyone can hear them as soon as you send them. If you said No, only that person and our checkers can.
+>
+> To delete a recording you made without an account, email us your delete code. If you used a link, ask the person who sent it, or email us.
+
+### C. Smaller lines that are out of date
+
+| Where | Now | New |
+|---|---|---|
+| Table, "What you add", Why | To share them with other learners. They are public. | To share them with other learners. They are public, except new words waiting for a check, and recordings you make while checking words if you said No or are under 18. |
+| 13 to 17, recordings | If you record your voice, it's public so learners can hear it. | If you record a word for the dictionary, it's public so learners can hear it. Recordings you make while checking words are heard only by the people checking. |
+| Your choices, delete | Delete your account and everything in it: email us… | **Delete your account and everything in it:** open Profile, scroll to the bottom and tap "Delete my account…". It happens straight away. Can't sign in? Email us at {email} from the address you sign in with, and we'll do it within 7 days. |
