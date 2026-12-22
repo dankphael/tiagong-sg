@@ -15,9 +15,17 @@ export function readVisit() {
   return current;
 }
 
+// Starts a visit, or adds a recording to it: the 30 minutes run from here.
 export function saveVisit(visit) {
   current = { ...visit, at: Date.now() };
   return current;
+}
+
+// After deleting: keeps the time of the last recording, so deleting doesn't
+// make a visit last longer.
+export function updateVisit(visit) {
+  current = visitOver(visit) ? null : visit;
+  return visit;
 }
 
 export function endVisit() {

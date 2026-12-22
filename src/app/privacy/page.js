@@ -60,7 +60,8 @@ export default function PrivacyPage() {
         a coded form of your internet address, which changes every day, to limit how many recordings one connection can
         send. A checker listens first. Everyone can hear the recording only if you said Yes and the checker approves it.
         Your answers cover every word you record in one visit, unless you change them for a word. You get one delete code
-        for all of them.
+        for all of them. A visit ends when you close the page, when someone else starts recording, or after 30 minutes
+        without a recording.
       </p>
       <p style={p}>
         <strong>If you record through a link someone sent you,</strong>{" "}we keep the same things, except the internet address. The
