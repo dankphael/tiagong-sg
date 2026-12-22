@@ -65,8 +65,8 @@ export default function SignedOutStudio({ next }) {
         </div>
         <p style={body}><Zh>不登入：别人听到之前，检查的人会先听。</Zh><strong>No account:</strong> a checker listens before anyone else hears it.</p>
         <p style={body}>
-          <Zh>登入后：录音一发送，大家就能听到，也会显示您的名字，不显示姓氏。您可以在个人资料里改用别的名字，或者不显示名字。您随时可以删除录音。</Zh>
-          <strong>Signed in:</strong> your recording is public straight away, with your first name. You can choose another name or no name in your profile. You can delete it any time.
+          <Zh>登入后：录音一发送，大家就能听到，也会显示您的名字，不显示姓氏。</Zh>
+          <strong>Signed in:</strong> your recording is public straight away, with your first name.
         </p>
         <p style={{ ...body, margin: 0 }}><Zh>不登入录音的人，必须年满 18 岁。</Zh>You must be 18 or older to record without an account.</p>
       </section>
