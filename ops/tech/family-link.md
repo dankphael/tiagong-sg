@@ -110,6 +110,11 @@ Words that already have an approved recording are skipped, and there are at most
   2. **Words:** one per screen.
   3. **Thank you.**
 - The microphone permission is asked on the first tap of Record, never before.
+- While recording, Stop is the only button. Skip or "Stop for now" with a recorded word not yet sent asks "Send this one first?".
+- A silent recording gets "We couldn't hear anything" before Send. It can still be sent, because a soft voice can be misjudged. The check runs on the phone.
+- Microphone blocked: steps for iPhone or Android (both if we can't tell) and **Copy link**. The token goes only to the clipboard or the screen.
+- Links made with "Recorded at {place}" say "the helper at {place}" instead of "your family member". `GET /api/r/[token]` returns `place` only when the public credit already names it.
+- **Token and logs:** our code never logs or sends the token, and the site has no analytics. The hosting provider's own request logs do include page addresses, so the token appears there while they're kept. Links end after 14 days or when closed.
 - No cookies or sign-in. Progress (which words are done) is kept on the server per link, so a second phone continues where the first stopped.
 
 ## Maker side (Profile → "Record with your family")

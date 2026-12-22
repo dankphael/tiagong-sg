@@ -6,11 +6,12 @@ import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
 import TextSizeButtons from "@/components/record/TextSizeButtons";
 import UncheckedNote from "@/components/record/UncheckedNote";
+import MicHelp from "@/components/record/MicHelp";
 import { useTextScale } from "@/lib/useTextScale";
 import { countRecording } from "@/lib/referralClient";
 
 // Family Recording Link: the older speaker's screens, no sign-in
-// (ops/tech/family-link.md). Hello and consent (18+), "Can learners hear
+// (ops/tech/family-link.md). Hello and consent (18+), "Can everyone hear
 // your voice?", then one word per screen with a big recorder, then thank
 // you. Yes: each clip is public as soon as it's sent. No: only the family
 // member and our checkers ever hear it. Consent is asked each time the link is opened.
@@ -57,6 +58,8 @@ export default function FamilyRecordPage() {
   const [note, setNote] = useState(null); // "got" | error text
   const [nickname, setNickname] = useState("");
   const [voicePublic, setVoicePublic] = useState(null); // the speaker's answer
+  const [rec, setRec] = useState({ state: "idle", clip: null }); // what the recorder is doing
+  const [leaving, setLeaving] = useState(null); // "skip" | "stop": asked "Send this one first?"
   const [scale, setScale] = useTextScale();
 
   const [attempt, setAttempt] = useState(0);
@@ -79,7 +82,8 @@ export default function FamilyRecordPage() {
     return (
       <Shell scale={scale} setScale={setScale}>
         <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>这个链接已经结束了。</h1>
-        <p style={t20}>This link has ended. Please ask your family member for a new one.</p>
+        <p style={t20}><span style={{ ...zh, display: "block" }}>请向给您链接的人要一个新的。</span>
+          This link has ended. Please ask the person who sent it for a new one.</p>
       </Shell>
     );
   }
@@ -102,27 +106,32 @@ export default function FamilyRecordPage() {
 
   const dialectLabel = `${data.dialect.chinese} ${data.dialect.name}`;
 
-  if (screen === "hello") {
+  // Links made at a centre or event name "the helper at {place}" instead.
+  const maker = data.place
+    ? { zh: `${data.place} 的工作人员`, en: `the helper at ${data.place}` }
+    : { zh: "您的家人", en: "your family member" };
+  const Maker = maker.en[0].toUpperCase() + maker.en.slice(1);
 
+  if (screen === "hello") {
     return (
       <Shell scale={scale} setScale={setScale}>
         <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>您好！</span> Hello!</h1>
         <p style={t20}>
-          <span style={{ ...zh, display: "block" }}>您的家人做了这个链接，请您用{data.dialect.chinese}录几个词。</span>
-          Your family member made this link so you can record words in {dialectLabel}.
+          <span style={{ ...zh, display: "block" }}>{maker.zh}做了这个链接，请您用{data.dialect.chinese}录几个词。</span>
+          {Maker} made this link so you can record words in {dialectLabel}.
         </p>
         <ul style={{ ...t20, paddingLeft: 24, display: "flex", flexDirection: "column", gap: 10 }}>
           <li>
-            <span style={{ ...zh, display: "block" }}>谁可以听到您的录音，由您决定。下一页会问您。如果您说“可以”，录音一发送，大家就能听到。如果您说“不可以”，只有您的家人和检查的人能听到。</span>
-            You decide who can hear your recordings. We ask on the next screen. If you say Yes, anyone can hear them as soon as you send them. If you say No, only your family member and our checkers can.
+            <span style={{ ...zh, display: "block" }}>谁可以听到您的录音，由您决定。下一页会问您。如果您说“可以”，录音一发送，大家就能听到。如果您说“不可以”，只有{maker.zh}和检查的人能听到。</span>
+            You decide who can hear your recordings. We ask on the next screen. If you say Yes, anyone can hear them as soon as you send them. If you say No, only {maker.en} and our checkers can.
           </li>
           <li>
             <span style={{ ...zh, display: "block" }}>{`不会显示您的名字，只写「${data.credit}」。您也可以在下面加一个名字。`}</span>
             Your name isn&apos;t shown. It says &quot;{data.credit}&quot;. You can add a name below if you like.
           </li>
           <li>
-            <span style={{ ...zh, display: "block" }}>您的家人随时可以帮您删除这些录音。</span>
-            Your family member can delete these recordings for you, any time.
+            <span style={{ ...zh, display: "block" }}>{maker.zh}随时可以帮您删除这些录音。</span>
+            {Maker} can delete these recordings for you, any time.
           </li>
         </ul>
         <NicknameField value={nickname} onChange={setNickname} scale={scale} instant />
@@ -141,8 +150,8 @@ export default function FamilyRecordPage() {
   if (screen === "child") {
     return (
       <Shell scale={scale} setScale={setScale}>
-        <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>请让家里的大人来录音。谢谢！</h1>
-        <p style={t20}>Please ask an adult in your family to record. Thank you!</p>
+        <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>{data.place ? "请让大人来录音。谢谢！" : "请让家里的大人来录音。谢谢！"}</h1>
+        <p style={t20}>{data.place ? "Please ask an adult to record. Thank you!" : "Please ask an adult in your family to record. Thank you!"}</p>
         <button type="button" onClick={() => setScreen("hello")} style={{ ...bigButton, background: "white", color: INK, border: "2px solid #CDBFA8" }}>返回 Back</button>
       </Shell>
     );
@@ -172,8 +181,8 @@ export default function FamilyRecordPage() {
         <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>可以让大家听到您的声音吗？</h1>
         <p style={t20}>Can everyone hear your voice?</p>
         <p style={{ ...t20, color: "#5E4F3E" }}>
-          <span style={{ ...zh, display: "block" }}>按“可以”，录音一发送，大家就能听到。按“不可以”，只有您的家人和检查的人能听到。</span>
-          If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only the family member who sent you this link and the people checking words can hear it.
+          <span style={{ ...zh, display: "block" }}>按“可以”，录音一发送，大家就能听到。按“不可以”，只有{maker.zh}和检查的人能听到。</span>
+          If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only {data.place ? maker.en : "the family member who sent you this link"} and the people checking words can hear it.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <button type="button" disabled={sending} onClick={() => answer(true)} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>可以 Yes</button>
@@ -187,7 +196,9 @@ export default function FamilyRecordPage() {
   if (screen === "word" && words.length) {
     const w = words[0];
     const done = data.done + recorded;
-    async function send(clip) {
+    // `then`: "stop" goes to the thank-you screen once it's sent.
+    async function send(clip, then) {
+      setLeaving(null);
       setSending(true); setNote(null);
       try {
         const res = await fetch(`/api/r/${encodeURIComponent(token)}/clips`, {
@@ -208,7 +219,7 @@ export default function FamilyRecordPage() {
           setNote(null);
           setWords(list => {
             const rest = list.slice(1);
-            if (!rest.length) setScreen("thanks");
+            if (!rest.length || then === "stop") setScreen("thanks");
             return rest;
           });
         }, 1800);
@@ -222,6 +233,14 @@ export default function FamilyRecordPage() {
       setNote(null);
       setWords(list => (list.length > 1 ? [...list.slice(1), list[0]] : list));
     }
+    function leave(how) {
+      setLeaving(null);
+      if (how === "stop") setScreen("thanks"); else skip();
+    }
+    // A recorded word that hasn't been sent: ask before leaving it.
+    const unsent = rec.state === "review" && rec.clip && note !== "got";
+    const tryLeave = how => (unsent ? setLeaving(how) : leave(how));
+    const recording = rec.state === "recording" || rec.state === "asking";
     return (
       <Shell scale={scale} setScale={setScale} progress={`${Math.min(done + 1, data.max)} / ${data.max}`} title={dialectLabel}>
         <div style={{ textAlign: "center", margin: "8px 0 18px" }}>
@@ -235,15 +254,27 @@ export default function FamilyRecordPage() {
             <span style={{ fontSize: 24 * scale }}>✓ <span style={zh}>已发送，谢谢！</span> Sent, thank you!</span>
           </div>
         ) : (
-          <BigRecorder key={w.id} onSend={send} sending={sending} />
+          <BigRecorder key={w.id} onSend={clip => send(clip)} sending={sending} checkSound
+            onChange={(state, clip) => { setRec({ state, clip }); if (state !== "review") setLeaving(null); }}
+            micHelp={kind => <MicHelp kind={kind} scale={scale} />} />
         )}
         {note && note !== "got" && <p role="alert" style={{ ...t20, color: "#A3271F", textAlign: "center", marginTop: 12 }}>{note}</p>}
-        <div style={{ display: "flex", justifyContent: "space-between", marginTop: "auto", paddingTop: 24, gap: 12 }}>
-          <button type="button" onClick={skip} disabled={sending || note === "got" || words.length < 2}
+        {leaving && unsent && (
+          <div role="alertdialog" aria-labelledby="leave-title" style={{ marginTop: 16, padding: 16, borderRadius: 16, background: "white", border: "2px solid #2F6B5A" }}>
+            <p id="leave-title" style={{ ...t20, fontWeight: 700 }}><span style={{ ...zh, display: "block" }}>先发送这个录音，好吗？</span>Send this one first?</p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <button type="button" autoFocus disabled={sending} onClick={() => send(rec.clip, leaving)} style={{ ...bigButton, background: "#2F6B5A", color: "white" }}>发送 Send it</button>
+              <button type="button" disabled={sending} onClick={() => leave(leaving)} style={{ ...bigButton, background: "white", color: INK, border: "2px solid #CDBFA8" }}>不发送 Don&apos;t send it</button>
+            </div>
+          </div>
+        )}
+        {/* While recording there's one button on screen: Stop. */}
+        {!recording && !leaving && <div style={{ display: "flex", justifyContent: "space-between", marginTop: "auto", paddingTop: 24, gap: 12 }}>
+          <button type="button" onClick={() => tryLeave("skip")} disabled={sending || note === "got" || words.length < 2}
             style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "white", color: INK, border: "2px solid #CDBFA8" }}>跳过 Skip</button>
-          <button type="button" onClick={() => setScreen("thanks")} disabled={sending}
+          <button type="button" onClick={() => tryLeave("stop")} disabled={sending || note === "got"}
             style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "white", color: INK, border: "2px solid #CDBFA8" }}>停一下 Stop for now</button>
-        </div>
+        </div>}
       </Shell>
     );
   }

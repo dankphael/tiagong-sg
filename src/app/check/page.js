@@ -121,7 +121,7 @@ export default function CheckPage() {
   }
   if (!queue) return <Shell dialect={dialect}><div style={text20}>…</div></Shell>;
 
-  // 2. First time: may learners hear your voice?
+  // 2. First time: may everyone hear your voice?
   if (queue.voicePublic === null) {
     async function answerVoice(v) {
       setSaving(true);
@@ -137,11 +137,11 @@ export default function CheckPage() {
     }
     return (
       <Shell dialect={dialect}>
-        <h1 style={{ fontSize: "1.625rem", color: INK, margin: "12px 0 8px", lineHeight: 1.35 }}>可以让其他学习的人听到您的声音吗？</h1>
-        <p style={{ ...text20, margin: "0 0 10px" }}>Can learners hear your voice?</p>
+        <h1 style={{ fontSize: "1.625rem", color: INK, margin: "12px 0 8px", lineHeight: 1.35 }}>可以让大家听到您的声音吗？</h1>
+        <p style={{ ...text20, margin: "0 0 10px" }}>Can everyone hear your voice?</p>
         <p style={{ ...text20, color: "#5E4F3E", margin: "0 0 20px" }}>
-          如果不可以，您的录音只给检查的人听。以后可以在个人资料里改。<br />
-          If not, only the people checking words hear your recordings. You can change this later in your profile.
+          按“可以”，录音一发送，大家就能听到。按“不可以”，只有检查的人能听到。以后可以在个人资料里改。<br />
+          If you say Yes, anyone on tiagongSG can hear your recordings straight away. If you say No, only the people checking words can hear them. You can change this later in your profile.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <button type="button" disabled={saving} onClick={() => answerVoice(true)} style={{ ...bigButton, ...ANSWER_STYLE.correct }}>可以 Yes</button>

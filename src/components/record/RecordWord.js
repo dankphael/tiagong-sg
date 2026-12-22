@@ -14,7 +14,7 @@ import { countRecording } from "@/lib/referralClient";
 
 // One word to record, for /record/<word id> (elder-first plan item 3).
 // - Signed in: record and send as a normal recording (POST /api/contributions).
-// - Guest: hello and 18+ consent → "Can learners hear your voice?" →
+// - Guest: hello and 18+ consent → "Can everyone hear your voice?" →
 //   record → thank you, with a one-time delete code and a Delete button
 //   (POST /api/record/[id]; held for review, never public until approved).
 
@@ -140,8 +140,8 @@ export default function RecordWord({ word, dialect }) {
         </p>
         <ul style={{ ...t20, paddingLeft: 24, display: "flex", flexDirection: "column", gap: 10 }}>
           <li>
-            <span style={{ ...zh, display: "block" }}>检查的人会先听。检查的人通过后，而且您同意，学习的人才能听到。</span>
-            A checker listens first. Learners hear it only after a checker approves it, and only if you say yes.
+            <span style={{ ...zh, display: "block" }}>检查的人会先听。检查的人通过后，而且您同意，大家才能听到。</span>
+            A checker listens first. Everyone can hear it only after a checker approves it, and only if you say yes.
           </li>
           <li>
             <span style={{ ...zh, display: "block" }}>不会显示您的名字，只写「A tiagongSG visitor」。您也可以在下面加一个名字。</span>
@@ -177,11 +177,11 @@ export default function RecordWord({ word, dialect }) {
   } else if (current === "voice") {
     body = (
       <>
-        <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>可以让其他学习的人听到您的声音吗？</h1>
-        <p style={t20}>Can learners hear your voice?</p>
+        <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>可以让大家听到您的声音吗？</h1>
+        <p style={t20}>Can everyone hear your voice?</p>
         <p style={{ ...t20, color: "#5E4F3E" }}>
-          <span style={{ ...zh, display: "block" }}>如果不可以，您的录音只给检查的人听。</span>
-          If not, only the people checking words hear your recordings.
+          <span style={{ ...zh, display: "block" }}>按“可以”，检查的人通过后，大家就能听到。按“不可以”，只有检查的人能听到。</span>
+          If you say Yes, anyone on tiagongSG can hear your recording once a checker approves it. If you say No, only the people checking words can hear it.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <button type="button" onClick={() => { setVoicePublic(true); setScreen("word"); }} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>可以 Yes</button>
