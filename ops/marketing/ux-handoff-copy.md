@@ -315,3 +315,160 @@ Checked against `cto/age-box` on 22 Dec 2026. `/privacy` is English only. Set "L
 | Table, "What you add", Why | To share them with other learners. They are public. | To share them with other learners. They are public, except new words waiting for a check, and recordings you make while checking words if you said No or are under 18. |
 | 13 to 17, recordings | If you record your voice, it's public so learners can hear it. | If you record a word for the dictionary, it's public so learners can hear it. Recordings you make while checking words are heard only by the people checking. |
 | Your choices, delete | Delete your account and everything in it: email us… | **Delete your account and everything in it:** open Profile, scroll to the bottom and tap "Delete my account…". It happens straight away. Can't sign in? Email us at {email} from the address you sign in with, and we'll do it within 7 days. |
+
+---
+
+## 10. Sign-up form, for speakers as well as learners
+
+For the Engineer. Checked against `integration/next` (f21be05), 23 Dec 2026. All lines are **[中文]**: a grandparent may be filling this in.
+
+**Order: ask why they're here first,** then the dialect, then the name. Today the form asks "Which dialect are you learning?" and has "Learner" already chosen, so a fluent speaker has to say something untrue.
+
+> # Almost there
+> Signed in as {email}. Just a few questions. You can change your answers later in your profile.
+
+**Question 1. What brings you here?** (nothing chosen in advance)
+
+| Button | Small text |
+|---|---|
+| **I speak a dialect** | I can record words or help check them. |
+| **I want to learn** | Lessons, games and the dictionary. |
+| **Both** | I speak some and want to learn more. |
+
+If "I speak a dialect" or "Both", and the member is 18 or over, show a tick box, **not ticked**:
+
+> ☐ **Learners can ask me to teach them.**
+> It's free, and you can say no to anyone. We call this being a **Sin Seh** (先生).
+
+**Question 2, by answer:**
+- I speak a dialect: **Which dialect do you speak?** Small: *Speak more than one? Choose the one you know best. You can add the others later.*
+- I want to learn: **Which dialect do you want to learn?**
+- Both: **Which dialect do you want to start with?**
+
+**Question 3.** The name box and its hint stay. "Last name" becomes **Family name (optional)**. The preview's "Your last name shows only…" becomes **Your family name shows only to signed-in members, in the People list.**
+
+**Gender** (optional, tap again to clear): unchanged.
+
+**Button:** learners, **Start learning**. Everyone else, **Finish**. While saving: **Setting up…**
+
+**If something is missing:**
+- *Please choose what brings you here.*
+- *Please choose a dialect.*
+- *Please enter the name people will see.*
+
+**What to save.** No database change is needed:
+
+| Answer | Tick box | `role` |
+|---|---|---|
+| I speak a dialect | ticked | `mentor` |
+| I speak a dialect | not ticked | `none` |
+| Both | ticked | `both` |
+| Both | not ticked | `mentee` |
+| I want to learn | not shown | `mentee` |
+
+Why the tick box: `mentor` and `both` list someone as a Sin Seh and let learners send them requests. Someone who only wants to record words shouldn't be signed up for that without being asked.
+
+`none` shows as "Exploring" on the People list and "You're exploring the community" in Profile. That's odd for a speaker, so change them to:
+- People list: **Member**
+- Profile: **You're a member. If you'd like learners to find you, or want to find a Sin Seh, change your role in your profile.**
+
+After "Finish", with no page to return to, open `/contribute?mode=record` for someone who speaks a dialect.
+
+The profile's own role buttons should use the same words:
+
+| Now | New | Small text |
+|---|---|---|
+| Mentee | **Learner** | I want to learn |
+| Mentor | **Sin Seh** | Learners can ask me to teach them |
+| Both | **Both** | I teach and learn |
+| Observer | **Member** | No teaching requests |
+
+If those change, section 5's "choose 'Mentor' in your profile" becomes **choose "Sin Seh" in your profile**.
+
+**Sign-in page above it:** "A language lost is a worldview lost." breaks the voice guide (hopeful, not mournful). New: **Keep your progress, and get credit for the words you record.**
+
+---
+
+## 11. Recording without an account: agree once per visit
+
+For Engineer 2. **[中文]** throughout. "This visit" must mean the same thing in the code as here: until they close the page or tap "Start again". If the answers last longer than that, tell me, because the words have to change.
+
+**First screen.** Keep the first two points. Replace the third with:
+> - **We ask you this once.** Your answers cover every word you record this visit. You can change who hears any word before you send it.
+> - **You get one delete code.** It deletes every word you record this visit.
+
+**"Can everyone hear your voice?"**
+> If you say Yes, anyone on tiagongSG can hear your recordings once a checker approves them. If you say No, only the people checking words can hear them.
+> **This is your answer for every word this visit. You can change it for any word before you send it.**
+
+**On each word, above Send:**
+- Yes: **Once it's checked, everyone can hear this word.** [ Change ]
+- No: **Only the people checking words can hear this one.** [ Change ]
+
+**After "Change":**
+> **Can everyone hear this word?** [ Yes ] [ No ]
+> *This changes only this word. Your next words keep your first answer.*
+
+**Another person on the same phone.** Small link on each word: **Someone else recording? Start again**
+> **Is someone else recording now?** They need to agree for themselves. We'll ask them the questions again, and they'll get their own delete code.
+> [ Yes, start again ] [ No, it's still me ]
+> *Write down your delete code first: {code}*
+
+The last line matters: without it the first speaker could lose their code.
+
+**Thank-you screen**
+> # Thank you!
+> 1 word: **You've recorded 1 word this visit.** / More: **You've recorded {n} words this visit.**
+> A checker listens before anyone else hears {it / them}.
+>
+> **Your delete code: {code}** [ Copy code ]
+> **This one code deletes every word you record this visit.** It stays the same if you record more. Write it down or copy it before you close this page: we can't show it to you again.
+> To delete your recordings later, email the code to {email}. If you want only one word deleted, tell us which.
+>
+> **[ Record another word ]**
+> [ Delete this word ]  [ Delete all {n} words ] *(only from 2 words)*
+
+**Before deleting**
+- **Delete your recording of {word}?** This can't be undone. [ Delete it ] [ Keep it ]
+- **Delete all {n} words you recorded this visit?** This can't be undone. [ Delete them ] [ Keep them ]
+
+**After:** *It's deleted.* / *All {n} are deleted.* If it fails: *Not deleted. Please check your internet and try again.*
+
+---
+
+## 12. Family link: speakers delete their own recordings
+
+For the CTO. **[中文]** throughout. Two things to settle in the code first: a speaker may delete **only** what was recorded on this phone, since several people can use one link; and whether it still works after the link ends. The words below assume **this phone only, and only while the link is open**.
+
+**First screen**, third point:
+> - **You can delete your recordings yourself,** on this phone, while the link is open. {Your family member / The helper at Bedok AAC} can delete them for you any time.
+
+**Thank-you screen**, under the count:
+> **Your recordings**
+> *These are the words recorded on this phone.*
+> {word}, {English}  [ Listen ] [ Delete ]
+
+**Before deleting**
+> **Delete your recording of {word}?**
+> Nobody will be able to hear it. This can't be undone.
+> [ Delete it ] [ Keep it ]
+
+**After:** *It's deleted. You can record this word again if you like.* [ Record it again ]
+**If it fails:** *Not deleted. Please check your internet and try again.*
+**The link has ended:** add *To delete a recording, ask the person who sent you the link.*
+
+**On the link maker's list in Profile**, so they aren't puzzled: *Deleted by the speaker* in place of the recording.
+
+---
+
+## 13. Privacy page lines for sections 11 and 12
+
+Each goes live with its own feature, not before. English only.
+
+| Goes live with | Where | New text |
+|---|---|---|
+| 11 | Recording without an account | Add: "Your answers cover every word you record in one visit, unless you change them for a word. You get one delete code for all of them." |
+| 11 | To delete a recording | "You can delete one word, or all the words from your visit, before you close the page. Later, email us your delete code. It covers every word from that visit; if you want only one deleted, tell us which." |
+| 12 | Recording through a link | Add: "You can delete them yourself on the phone you used, while the link is open." |
+| 12 | How long we keep it, first point | "**You delete it, or ask us to.** Without an account, you can delete it before you close the page, or email us your delete code later. If you used a link, you can delete it on the same phone while the link is open, ask the person who sent it, or email us." |
+| Address code deleted | How long we keep it, last sentence | "We delete the coded internet address within 2 days." Also take out "for as long as we keep the recording". |
