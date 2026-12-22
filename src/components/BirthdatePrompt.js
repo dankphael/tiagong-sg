@@ -39,7 +39,7 @@ export default function BirthdatePrompt() {
         setTooYoung(true);
         return;
       }
-      if (!res.ok) throw new Error(data.error || "Couldn't save. Please try again.");
+      if (!res.ok) throw new Error(data.error || "没有保存。请再试一次。Couldn't save. Please try again.");
       setCurrentUser(u => ({ ...u, birthYear, voicePrivate: data.voicePrivate ?? null }));
     } catch (e) {
       setError(e.message);
@@ -61,7 +61,7 @@ export default function BirthdatePrompt() {
 
 function Sheet({ children }) {
   return (
-    <div role="dialog" aria-modal="true" aria-label="您的出生年月 Your month and year of birth"
+    <div role="dialog" aria-modal="true" aria-label="您的年龄 Your age"
       style={{ position: "fixed", inset: 0, background: "rgba(27,21,17,0.55)", zIndex: 1000, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
       <div className="card" style={{ width: "100%", maxWidth: 460, margin: 12, padding: 24, maxHeight: "90vh", overflowY: "auto" }}>
         {children}
