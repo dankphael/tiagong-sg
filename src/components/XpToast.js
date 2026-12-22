@@ -10,6 +10,8 @@ export function XpToastHost() {
       aria-live="polite"
       style={{
         position: "fixed", top: 76, right: 20, zIndex: 300,
+        // Long messages wrap instead of running off the left edge of a phone.
+        maxWidth: "calc(100vw - 36px)",
         display: "flex", flexDirection: "column", gap: 8, pointerEvents: "none",
       }}
     >
