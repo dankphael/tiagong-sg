@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useApp } from "@/components/AppProvider";
 import { ALIAS_MAX } from "@/lib/publicName";
+import { nameNoteSeen, markNameNoteSeen } from "@/lib/nameNote";
 
 // Profile: how your name shows next to your recordings, comments, the
 // activity feed, leaderboards and Founding Contributors. Saves on its own,
@@ -19,11 +20,10 @@ export default function PublicCreditName({ credit, onSaved, onChangeName }) {
   const { mode, alias } = draft || credit;
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
-  const seenKey = `tg_name_note_seen_${currentUser?.id}`;
-  const [noteSeen, setNoteSeen] = useState(() => localStorage.getItem(seenKey) === "1");
+  const [noteSeen, setNoteSeen] = useState(() => nameNoteSeen(currentUser?.id));
 
   function hideNote() {
-    localStorage.setItem(seenKey, "1");
+    markNameNoteSeen(currentUser?.id);
     setNoteSeen(true);
   }
 
