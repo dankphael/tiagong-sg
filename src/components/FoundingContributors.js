@@ -32,7 +32,7 @@ export default function FoundingContributors({ data, compact = false }) {
     <section className="card founders-card" aria-labelledby="founders-title">
       <div className="founders-art">
         <Image src="/images/leaderboard-founding-voices.webp" fill sizes="(max-width: 760px) 100vw, 672px"
-          alt="A brass microphone beside an open blank ledger notebook and kopi cup waiting for founding speakers" />
+          alt="A brass microphone beside an open, blank notebook and a cup of kopi" />
       </div>
       <h2 id="founders-title" className="founders-title">
         {full ? "Our first 10 Founding Contributors" : "Founding Contributors"}
