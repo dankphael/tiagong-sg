@@ -211,7 +211,9 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
           </div>
         )}
 
-        <VariantChips variants={word.variants} canModerate={canModerate} onRemove={onRemoveVariant} wordLabel={[word.chinese, word.phrase].filter(Boolean).join(" ")} />
+        <div className="big-chips">
+          <VariantChips card variants={word.variants} canModerate={canModerate} onRemove={onRemoveVariant} wordLabel={[word.chinese, word.phrase].filter(Boolean).join(" ")} />
+        </div>
 
         <div style={{ marginTop: 16, padding: 16, borderRadius: 12, background: "#F4EDE1", border: "1px solid #EBE1CF" }}>
           <div style={{ fontSize: "1rem", fontWeight: 700, color: "#1B1511", marginBottom: 2 }}>Say it or use it differently?</div>

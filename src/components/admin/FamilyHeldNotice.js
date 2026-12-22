@@ -25,7 +25,7 @@ export default function FamilyHeldNotice() {
     }}>
       <strong>Recordings waiting for review (guests, and family clips for checking only): {s.held} of {s.cap}.</strong>{" "}
       {s.held >= s.cap
-        ? "The queue is full: guests, and family speakers who said no to learners, are asked to try again in a few days."
+        ? "The queue is full: guests, and family speakers who said No to being public, are asked to try again in a few days."
         : warn ? "Nearly full. Please review some soon." : ""}
       {" "}<Link href="/custodian/listen" style={{ color: "inherit", fontWeight: 700, display: "inline-flex", alignItems: "center", minHeight: 44 }}>Listen and approve →</Link>
     </div>

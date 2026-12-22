@@ -71,7 +71,7 @@ export async function POST(req, { params }) {
         [JSON.stringify({ audioClipId: clip.rows[0].id }), cid]);
       return cid;
     });
-    return Response.json({ id: contributionId, deleteToken }, { status: 201, headers });
+    return Response.json({ id: contributionId, deleteToken, left: GUEST_PER_DAY - counts.mine - 1 }, { status: 201, headers });
   } catch (err) {
     console.error('Error saving guest recording:', err);
     return Response.json({ error: 'Not saved' }, { status: 500, headers });

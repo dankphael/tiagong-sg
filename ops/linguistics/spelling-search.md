@@ -157,3 +157,13 @@ written.
 
 - Sound-based search ("say it and we find it").
 - Spelling correction for English words.
+
+## English words (added Dec 2026)
+
+English meanings are ranked too, so the word someone meant comes first:
+
+1. The whole meaning ("mother" → Mother). Comes right after an exact romanisation.
+2. A word that means the same ("grandma" → Grandmother). The list is `src/data/searchSynonyms.js`; add words there.
+3. The word inside a longer meaning ("fish" → Fish ball), then a word that starts with it, then those letters anywhere ("mother" → Grandmother).
+
+Plurals match (egg, eggs). When 1 or 2 finds something, "Close matches" by sound is skipped: "dad" used to bring 39 words that sound a bit like it, and not Father.

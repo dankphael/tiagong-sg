@@ -10,6 +10,11 @@ import { Mic, Square, RotateCcw, Send } from "lucide-react";
 // `local`: a microphone test. The sound stays in this page's memory: there's
 // no Send button and nothing is prepared for upload. `afterTest` shows once
 // a test has sound in it.
+// `checkSound`: before Send, say if the recording is silent. Sending still
+// works, because a soft voice can be misjudged.
+// `micHelp(kind)`: what to show instead of the short error when the
+// microphone is "blocked" or recording is "unsupported".
+// `onChange(state, clip)`: the page can follow along (clip once recorded).
 
 const MAX_MS = 10_000;
 const MIME_CANDIDATES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
@@ -40,10 +45,12 @@ async function hasSound(blob) {
   }
 }
 
-export default function BigRecorder({ prompt, onSend, sending, local = false, maxMs = MAX_MS, afterTest = null }) {
+export default function BigRecorder({ prompt, onSend, sending, local = false, maxMs = MAX_MS, afterTest = null, checkSound = false, micHelp = null, onChange = null }) {
   const [state, setState] = useState("idle"); // idle | recording | review | error
   const [clip, setClip] = useState(null);
   const [error, setError] = useState(null);
+  const [problem, setProblem] = useState(null); // "blocked" | "unsupported"
+  const [silent, setSilent] = useState(false); // checkSound: nothing was heard
   const [heard, setHeard] = useState(false); // local test: sound came through
   const recRef = useRef(null);
   const streamRef = useRef(null);
@@ -51,6 +58,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
   const startRef = useRef(0);
   const timerRef = useRef(null);
   const audioRef = useRef(null);
+  const blobRef = useRef(null); // the recording on screen now
 
   useEffect(() => () => {
     clearTimeout(timerRef.current);
@@ -58,11 +66,18 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
     if (clip?.url) URL.revokeObjectURL(clip.url);
   }, [clip]);
 
+  useEffect(() => {
+    onChange?.(state, state === "review" ? clip : null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state, clip]);
+
   async function start() {
     setError(null);
+    setProblem(null);
     const mimeType = pickMimeType();
     if (mimeType === null || !navigator.mediaDevices?.getUserMedia) {
       setState("error");
+      setProblem("unsupported");
       setError("这部手机不能录音。/ This phone can't record here.");
       return;
     }
@@ -78,6 +93,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
         const durationMs = Math.min(Date.now() - startRef.current, maxMs);
         const blob = new Blob(chunksRef.current, { type: rec.mimeType || mimeType || "audio/webm" });
         const url = URL.createObjectURL(blob);
+        blobRef.current = blob;
         const review = base64 => {
           setClip({ base64, mimeType: blob.type, durationMs, url });
           setState("review");
@@ -91,6 +107,11 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
           });
           return;
         }
+        if (checkSound) {
+          hasSound(blob).then(ok => {
+            if (!ok && blobRef.current === blob) setSilent(true);
+          });
+        }
         const reader = new FileReader();
         reader.onloadend = () => review(String(reader.result).split(",")[1] || "");
         reader.readAsDataURL(blob);
@@ -100,8 +121,9 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
       rec.start();
       setState("recording");
       timerRef.current = setTimeout(stop, maxMs);
-    } catch {
+    } catch (err) {
       setState("error");
+      if (err?.name === "NotAllowedError" || err?.name === "SecurityError") setProblem("blocked");
       setError(local
         ? "手机没有让我们使用麦克风。请在浏览器的设置里允许使用麦克风，再试一次。/ Your phone didn't let us use the microphone. Allow it in your browser's settings, then try again."
         : "请允许使用麦克风。/ Please allow the microphone.");
@@ -115,8 +137,10 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
 
   function again() {
     if (clip?.url) URL.revokeObjectURL(clip.url);
+    blobRef.current = null;
     setClip(null);
     setHeard(false);
+    setSilent(false);
     setError(null);
     setState("idle");
   }
@@ -133,7 +157,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
             : <>
                 <Mic size={30} aria-hidden="true" style={{ flexShrink: 0 }} />
                 <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", lineHeight: 1.2 }}>
-                  <span lang="zh-Hans" style={{ fontSize: "0.8em", fontWeight: 600, fontFamily: "var(--font-chinese)" }}>{local ? "试一试" : "按一下开始说"}</span>
+                  <span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)" }}>{local ? "试一试" : "按一下开始说"}</span>
                   <span style={{ whiteSpace: "nowrap" }}>{local ? "Try it" : "Tap and speak"}</span>
                 </span>
               </>}
@@ -152,6 +176,12 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
       {state === "review" && clip && (
         <>
           <audio ref={audioRef} src={clip.url} controls style={{ width: "100%", height: 48 }} />
+          {silent && (
+            <div role="alert" style={{ fontSize: "1.25rem", color: "#A3271F", lineHeight: 1.45 }}>
+              <span lang="zh-Hans" style={{ display: "block", fontFamily: "var(--font-chinese)" }}>我们听不到声音。请把手机拿近一点，再录一次。如果您自己听得到，也可以发送。</span>
+              We couldn&apos;t hear anything. Hold the phone closer. If you can hear yourself, you can still send it.
+            </div>
+          )}
           {!local && (
             <button type="button" onClick={() => onSend(clip)} disabled={sending}
               style={{ ...bigButton, background: "#2F6B5A", color: "white", opacity: sending ? 0.6 : 1 }}>
@@ -166,7 +196,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
         </>
       )}
 
-      {error && <div role="alert" style={{ fontSize: "1.25rem", color: "#A3271F", textAlign: "center" }}>{error}</div>}
+      {problem && micHelp ? micHelp(problem) : error && <div role="alert" style={{ fontSize: "1.25rem", color: "#A3271F", textAlign: "center" }}>{error}</div>}
     </div>
   );
 }

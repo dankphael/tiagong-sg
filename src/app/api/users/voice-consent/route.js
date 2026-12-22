@@ -1,7 +1,7 @@
 import { query } from '@/lib/db';
 import { requireAuth, requireActiveAuth } from '@/lib/auth';
 
-// "可以让其他学习的人听到您的声音吗？ / Can learners hear your voice?"
+// "可以让大家听到您的声音吗？ / Can everyone hear your voice?"
 // Asked once on /check (changeable later). GET → { voicePublic: true|false|null }.
 // POST {voicePublic: boolean}. Under-18s' recordings stay review-only
 // whatever they answer (api/review/answer).

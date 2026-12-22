@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
@@ -14,7 +14,7 @@ import { countRecording } from "@/lib/referralClient";
 
 // One word to record, for /record/<word id> (elder-first plan item 3).
 // - Signed in: record and send as a normal recording (POST /api/contributions).
-// - Guest: hello and 18+ consent → "Can learners hear your voice?" →
+// - Guest: hello and 18+ consent → "Can everyone hear your voice?" →
 //   record → thank you, with a one-time delete code and a Delete button
 //   (POST /api/record/[id]; held for review, never public until approved).
 
@@ -38,9 +38,23 @@ export default function RecordWord({ word, dialect }) {
   const [deleted, setDeleted] = useState(false);
   const [scale, setScale] = useTextScale();
   const [copied, setCopied] = useState(null); // true | false (couldn't copy)
+  const [nextHref, setNextHref] = useState(undefined); // undefined: still looking; null: none left
   const t20 = { fontSize: 20 * scale, color: INK, lineHeight: 1.5, margin: "0 0 12px" };
 
   const current = screen || (currentUser ? "word" : "hello");
+
+  // The next word for the thank-you screen. A guest who has used today's
+  // recordings isn't sent on to a word they can't record.
+  const lookForNext = screen === "thanks" && !(saved?.left <= 0);
+  useEffect(() => {
+    if (!lookForNext) return;
+    let live = true;
+    fetch(`/api/record/next?dialect=${encodeURIComponent(dialect.id)}&after=${encodeURIComponent(word.id)}`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { if (live) setNextHref(d?.href || null); })
+      .catch(() => { if (live) setNextHref(null); });
+    return () => { live = false; };
+  }, [lookForNext, dialect.id, word.id]);
 
   async function sendMember(clip) {
     setSending(true); setError(null);
@@ -77,7 +91,7 @@ export default function RecordWord({ word, dialect }) {
       if (!res.ok) throw new Error();
       countRecording();
       writeGuest({ ...readGuest(), [d.id]: d.deleteToken });
-      setSaved({ id: d.id, deleteToken: d.deleteToken });
+      setSaved({ id: d.id, deleteToken: d.deleteToken, left: d.left });
       setScreen("thanks");
     } catch {
       setError("没有保存。Not saved. Please try again.");
@@ -140,8 +154,8 @@ export default function RecordWord({ word, dialect }) {
         </p>
         <ul style={{ ...t20, paddingLeft: 24, display: "flex", flexDirection: "column", gap: 10 }}>
           <li>
-            <span style={{ ...zh, display: "block" }}>检查的人会先听。检查的人通过后，而且您同意，学习的人才能听到。</span>
-            A checker listens first. Learners hear it only after a checker approves it, and only if you say yes.
+            <span style={{ ...zh, display: "block" }}>检查的人会先听。检查的人通过后，而且您同意，大家才能听到。</span>
+            A checker listens first. Everyone can hear it only after a checker approves it, and only if you say yes.
           </li>
           <li>
             <span style={{ ...zh, display: "block" }}>不会显示您的名字，只写「A tiagongSG visitor」。您也可以在下面加一个名字。</span>
@@ -177,11 +191,11 @@ export default function RecordWord({ word, dialect }) {
   } else if (current === "voice") {
     body = (
       <>
-        <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>可以让其他学习的人听到您的声音吗？</h1>
-        <p style={t20}>Can learners hear your voice?</p>
+        <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>可以让大家听到您的声音吗？</h1>
+        <p style={t20}>Can everyone hear your voice?</p>
         <p style={{ ...t20, color: "#5E4F3E" }}>
-          <span style={{ ...zh, display: "block" }}>如果不可以，您的录音只给检查的人听。</span>
-          If not, only the people checking words hear your recordings.
+          <span style={{ ...zh, display: "block" }}>按“可以”，检查的人通过后，大家就能听到。按“不可以”，只有检查的人能听到。</span>
+          If you say Yes, anyone on tiagongSG can hear your recording once a checker approves it. If you say No, only the people checking words can hear it.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <button type="button" onClick={() => { setVoicePublic(true); setScreen("word"); }} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>可以 Yes</button>
@@ -239,8 +253,15 @@ export default function RecordWord({ word, dialect }) {
           </>
         )}
         {error && <p role="alert" style={{ ...t20, color: "#A3271F" }}>{error}</p>}
-        <Link href="/dictionary" style={{ ...bigButton, marginTop: 14, background: INK, color: CREAM, textDecoration: "none" }}>
-          <span><span style={zh}>看更多词</span> See more words</span>
+        {lookForNext && nextHref !== null && (
+          // Holds its place while the next word is looked up, so nothing jumps.
+          <Link href={nextHref || "#"} prefetch={false} aria-hidden={!nextHref} tabIndex={nextHref ? undefined : -1}
+            style={{ ...bigButton, marginTop: 14, background: INK, color: CREAM, textDecoration: "none", visibility: nextHref ? "visible" : "hidden" }}>
+            <span style={{ textAlign: "center", lineHeight: 1.3 }}><span lang="zh-Hans" style={{ ...zh, display: "block" }}>再录一个词</span>Record another word</span>
+          </Link>
+        )}
+        <Link href="/dictionary" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 48, marginTop: 6, fontSize: "1.125rem", color: "#2F6B5A", fontWeight: 600 }}>
+          <span><span lang="zh-Hans" style={zh}>看更多词</span> See more words</span>
         </Link>
       </>
     );
