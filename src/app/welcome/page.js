@@ -190,7 +190,8 @@ export default function WelcomePage() {
             </Link>
           )}
           <p style={{ color: "var(--color-text-secondary)", fontSize: "1rem", lineHeight: 1.55, margin: "10px 0 20px" }}>
-            Ask someone at home how they say &quot;thank you&quot;. {guestRecordingOn() ? "You don't need an account, but the speaker must be 18 or older." : "You'll need to sign in to record."}
+            Ask someone at home how they say &quot;thank you&quot;. {guestRecordingOn() ? "You don't need an account, but the speaker must be 18 or older."
+              : <>Sign in to record it, or <Link href={`/signin?next=${encodeURIComponent("/profile#family-link")}`} onClick={markIntroSeen} style={{ color: "#A3271F", fontWeight: 600 }}>make a family link</Link> so they can record without signing in.</>}
           </p>
           <div style={{ paddingTop: 20, borderTop: "1px solid var(--color-border)" }}>
             <p style={{ color: "var(--color-text-muted)", fontSize: "0.875rem", marginBottom: 14 }}>

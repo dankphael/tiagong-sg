@@ -202,7 +202,7 @@ export default function RecordWord({ word, dialect }) {
   } else if (current === "signin") {
     body = (
       <>
-        <h1 style={{ ...t20, fontSize: 28 * scale, fontWeight: 700 }}><span lang="zh-Hans" style={{ ...zh, display: "block" }}>登入后就可以录这个词</span>Sign in to record this word</h1>
+        <h1 style={{ ...t20, fontSize: 28 * scale, fontWeight: 700 }}><span lang="zh-Hans" style={{ ...zh, display: "block" }}>登入后，就可以录这个词</span>Sign in to record this word</h1>
         <div style={{ textAlign: "center", background: "white", border: "2px solid #EBE1CF", borderRadius: 16, padding: "12px 14px", marginBottom: 14 }}>
           <div lang="zh-Hant" style={{ ...zh, fontSize: 48 * scale, fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{word.characters}</div>
           <MeaningZh word={word} scale={scale} />
@@ -210,12 +210,26 @@ export default function RecordWord({ word, dialect }) {
         </div>
         {word.conceptId && <JumpToRecordings wordId={word.id} dialect={dialect.id} style={{ fontSize: 18 * scale, marginBottom: 14 }} />}
         <p style={t20}>
-          <span lang="zh-Hans" style={{ ...zh, display: "block" }}>免费。登入后会回到这个词。</span>
-          It&apos;s free. You&apos;ll come straight back to this word.
+          <span lang="zh-Hans" style={{ ...zh, display: "block" }}>免费的。登入后会回到这个词。录音会保存在您的账户里，您随时可以删除。</span>
+          It&apos;s free, and you&apos;ll come straight back to this word. Your recordings stay in your account, so you can delete them any time.
         </p>
         <Link href={signInHref} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale, textDecoration: "none" }}>
           <span><span lang="zh-Hans" style={zh}>登入，开始录音</span><br />Sign in to record</span>
         </Link>
+        <section aria-labelledby="family-link-title" style={{ borderTop: "2px solid #EBE1CF", marginTop: 28, paddingTop: 20 }}>
+          <h2 id="family-link-title" style={{ ...t20, fontWeight: 700 }}><span lang="zh-Hans" style={{ ...zh, display: "block" }}>是家里的长辈要录音吗？</span>Is an older relative recording?</h2>
+          <p style={t20}>
+            <span lang="zh-Hans" style={{ ...zh, display: "block" }}>他们不用登入。您做一个家人录音链接，发给他们。他们按一下链接，就可以录音。</span>
+            They don&apos;t need to sign in. Make a family link and send it to them. They tap it and record.
+          </p>
+          <Link href={`/signin?next=${encodeURIComponent("/profile#family-link")}`} style={{ ...outline, fontSize: 20 * scale, textDecoration: "none" }}>
+            <span><span lang="zh-Hans" style={zh}>做一个家人录音链接</span><br />Make a family link</span>
+          </Link>
+          <p style={{ ...t20, fontSize: 17 * scale, color: "#5E4F3E", marginTop: 10 }}>
+            <span lang="zh-Hans" style={{ ...zh, display: "block" }}>您要先登入，他们不用。</span>
+            You&apos;ll sign in first. They won&apos;t need to.
+          </p>
+        </section>
       </>
     );
   } else if (current === "hello") {

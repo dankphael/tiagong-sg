@@ -67,7 +67,7 @@ export default function SignUpForm({ email, initial, adult, authError, onSubmit,
       </p>
 
       <div className="signup-field">
-        <label htmlFor="signin-first-name" className="signup-label">Name people will see</label>
+        <label htmlFor="signin-first-name" className="signup-label"><Bi t={SIGN_UP.firstName} /></label>
         <input id="signin-first-name" data-field="firstName" className="input" type="text" value={form.firstName}
           onChange={e => set("firstName", e.target.value, "firstName")} placeholder="e.g. Ah Hock" autoComplete="given-name"
           aria-invalid={missing.includes("firstName") || undefined} aria-describedby={describe("firstName", "signin-first-name-hint")} />
