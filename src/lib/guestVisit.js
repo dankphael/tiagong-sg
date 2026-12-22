@@ -1,31 +1,25 @@
 // A guest's recording visit on /record: they agree once, then record word
-// after word with one delete code. Kept in sessionStorage, so it ends when
-// the tab closes. Browsers can bring a closed tab back, and a shared phone
-// can be left open, so it also ends after 30 minutes without a recording.
+// after word with one delete code. Kept only in this page's memory, never in
+// storage, because the consent text says it ends when they close the page
+// (a browser can bring back a closed tab with its storage). Going to the
+// next word keeps it; closing or reloading ends it. A shared phone can be
+// left open, so it also ends after 30 minutes without a recording.
 // { voicePublic, nickname, code, sent: [contribution ids], at }
-const KEY = 'tg_guest_visit';
 const IDLE_MS = 30 * 60 * 1000;
+let current = null;
 
 export const visitOver = v => !(Date.now() - v.at < IDLE_MS);
 
 export function readVisit() {
-  try {
-    const v = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-    if (!v || typeof v.voicePublic !== 'boolean' || visitOver(v)) return null;
-    return v;
-  } catch {
-    return null;
-  }
+  if (current && visitOver(current)) current = null;
+  return current;
 }
 
-// Saves the visit and returns it. With storage blocked, the page still
-// works; the next word just asks again.
 export function saveVisit(visit) {
-  const v = { ...visit, at: Date.now() };
-  try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch {}
-  return v;
+  current = { ...visit, at: Date.now() };
+  return current;
 }
 
 export function endVisit() {
-  try { sessionStorage.removeItem(KEY); } catch {}
+  current = null;
 }

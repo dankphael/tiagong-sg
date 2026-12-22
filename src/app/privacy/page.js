@@ -59,6 +59,8 @@ export default function PrivacyPage() {
         shows with your recording if that&apos;s public), and your answers about being 18 or over and who can hear it. We also keep
         a coded form of your internet address, which changes every day, to limit how many recordings one connection can
         send. A checker listens first. Everyone can hear the recording only if you said Yes and the checker approves it.
+        Your answers cover every word you record in one visit, unless you change them for a word. You get one delete code
+        for all of them.
       </p>
       <p style={p}>
         <strong>If you record through a link someone sent you,</strong>{" "}we keep the same things, except the internet address. The
@@ -67,7 +69,9 @@ export default function PrivacyPage() {
         recordings are deleted too.
       </p>
       <p style={p}>
-        To delete a recording you made without an account, email us your delete code. If you used a link, ask the person who
+        To delete a recording you made without an account: you can delete one word, or all the words from your visit, before
+        you close the page. Later, email us your delete code. It covers every word from that visit; if you want only one
+        deleted, tell us which. If you used a link, ask the person who
         sent it, or email us.
       </p>
 

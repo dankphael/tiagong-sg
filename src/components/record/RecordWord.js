@@ -12,6 +12,7 @@ import UncheckedNote from "@/components/record/UncheckedNote";
 import { useTextScale } from "@/lib/useTextScale";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { readVisit, saveVisit, endVisit, visitOver } from "@/lib/guestVisit";
+import { Ask, WhoHears, SomeoneElse } from "@/components/record/GuestVisit";
 import { countRecording } from "@/lib/referralClient";
 
 // One word to record, for /record/<word id> (elder-first plan item 3).
@@ -32,11 +33,13 @@ export default function RecordWord({ word, dialect }) {
   const [screen, setScreen] = useState(null); // null → chosen from sign-in state
   const router = useRouter();
   const [visit, setVisit] = useState(() => (typeof window === "undefined" ? null : readVisit())); // guests: agreed already
+  const [thisWord, setThisWord] = useState(null); // guests: another answer for this word only
   const [nickname, setNickname] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(null);
   const [saved, setSaved] = useState(null); // { id, deleteToken } for guests; { member: true } otherwise
-  const [deleted, setDeleted] = useState(null); // null | "one" | "all"
+  const [deleting, setDeleting] = useState(null); // asking first: "one" | "all"
+  const [deleted, setDeleted] = useState(null); // { which, count }
   const [scale, setScale] = useTextScale();
   const [copied, setCopied] = useState(null); // true | false (couldn't copy)
   const [nextHref, setNextHref] = useState(undefined); // undefined: still looking; null: none left
@@ -50,7 +53,7 @@ export default function RecordWord({ word, dialect }) {
     if (currentUser) { endVisit(); return; }
     if (!visit || current !== "word") return;
     const t = setInterval(() => {
-      if (visitOver(visit)) { endVisit(); setVisit(null); setNickname(""); setScreen("hello"); }
+      if (visitOver(visit)) { endVisit(); setVisit(null); setThisWord(null); setNickname(""); setScreen("hello"); }
     }, 30_000);
     return () => clearInterval(t);
   }, [currentUser, visit, current]);
@@ -98,7 +101,7 @@ export default function RecordWord({ word, dialect }) {
   function someoneElse() {
     endVisit();
     if (screen === "thanks" && nextHref) { router.push(nextHref); return; }
-    setVisit(null); setNickname(""); setSaved(null); setDeleted(null); setCopied(null); setError(null);
+    setVisit(null); setThisWord(null); setNickname(""); setSaved(null); setDeleted(null); setDeleting(null); setCopied(null); setError(null);
     setScreen("hello");
   }
 
@@ -107,7 +110,7 @@ export default function RecordWord({ word, dialect }) {
     try {
       const res = await fetch(`/api/record/${encodeURIComponent(word.id)}`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ adult: true, voicePublic: visit.voicePublic, visitCode: visit.code || null, dialect: dialect.id, nickname: visit.nickname || null, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
+        body: JSON.stringify({ adult: true, voicePublic: thisWord ?? visit.voicePublic, visitCode: visit.code || null, dialect: dialect.id, nickname: visit.nickname || null, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
       });
       const d = await res.json().catch(() => ({}));
       if (res.status === 503) { setScreen("full"); return; }
@@ -156,20 +159,17 @@ export default function RecordWord({ word, dialect }) {
       if (!res.ok) throw new Error();
       const sent = all ? [] : visit.sent.filter(id => id !== saved.id);
       setVisit(saveVisit({ ...visit, sent, code: sent.length ? visit.code : null }));
-      setDeleted(which);
+      setDeleted({ which, count: visit.sent.length });
+      setDeleting(null);
     } catch {
-      setError("没有删除。Not deleted. Please try again.");
+      setError("没有删除。请检查网络，再试一次。Not deleted. Please check your internet and try again.");
     } finally {
       setSending(false);
     }
   }
 
-  const someoneElseButton = (
-    <button type="button" onClick={someoneElse} disabled={sending}
-      style={{ ...outline, minHeight: 56, marginTop: 14, fontSize: 18 * scale }}>
-      <span><span lang="zh-Hans" style={{ ...zh, display: "block" }}>换人录音</span>Someone else is recording</span>
-    </button>
-  );
+  const sentCount = visit?.sent.length || 0;
+  const someoneElseButton = <SomeoneElse code={visit?.code} onYes={someoneElse} disabled={sending} scale={scale} />;
 
   let body;
   if (!ready) {
@@ -197,12 +197,12 @@ export default function RecordWord({ word, dialect }) {
             Your name isn&apos;t shown. It says &quot;A tiagongSG visitor&quot;. You can add a name below if you like.
           </li>
           <li>
-            <span style={{ ...zh, display: "block" }}>同意一次就可以，这次录的每个词都算，直到您关掉这个网页。每个词都可以改谁能听到。</span>
-            You agree once, for every word you record until you close this page. You can change who hears you on each word.
+            <span style={{ ...zh, display: "block" }}><strong>这些问题只问一次。</strong>在您关掉这个网页之前，您录的每个词都用同样的回答。发送每个词之前，您都可以改由谁来听。</span>
+            <strong>We ask you this once.</strong>{" "}Your answers cover every word you record this visit. You can change who hears any word before you send it.
           </li>
           <li>
-            <span style={{ ...zh, display: "block" }}>录完以后，您可以马上删除，也会拿到一个删除码，这次录的词都用这个码。</span>
-            You can delete a recording straight after. You also get one delete code for all the words you record this time.
+            <span style={{ ...zh, display: "block" }}><strong>您会拿到一个删除码。</strong>在您关掉这个网页之前录的词，都可以用它来删除。</span>
+            <strong>You get one delete code.</strong>{" "}It deletes every recording you make this visit.
           </li>
         </ul>
         <NicknameField value={nickname} onChange={setNickname} scale={scale} />
@@ -234,7 +234,11 @@ export default function RecordWord({ word, dialect }) {
         <p style={t20}>Can everyone hear your voice?</p>
         <p style={{ ...t20, color: "#5E4F3E" }}>
           <span style={{ ...zh, display: "block" }}>按“可以”，检查的人通过后，大家就能听到。按“不可以”，只有检查的人能听到。</span>
-          If you say Yes, anyone on tiagongSG can hear your recording once a checker approves it. If you say No, only the people checking words can hear it.
+          If you say Yes, anyone on tiagongSG can hear your recordings once a checker approves them. If you say No, only the people checking words can hear them.
+        </p>
+        <p style={{ ...t20, fontWeight: 700 }}>
+          <span style={{ ...zh, display: "block" }}>在您关掉这个网页之前，每个词都用这个回答。发送每个词之前，您都可以改。</span>
+          This is your answer for every word this visit. You can change it for any word before you send it.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <button type="button" onClick={() => answer(true)} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>可以 Yes</button>
@@ -251,26 +255,15 @@ export default function RecordWord({ word, dialect }) {
           {word.romanisation && <div style={{ fontSize: "1.125rem", color: "#6E5B46", marginTop: 6 }}>{word.romanisation}</div>}
         </div>
         {word.unconfirmed && <UncheckedNote scale={scale} />}
-        {!currentUser && (
-          <div style={{ background: "white", border: "2px solid #EBE1CF", borderRadius: 16, padding: "8px 8px 8px 14px", marginBottom: 14 }}>
-            {/* One row, so the record button stays on screen at the largest text. */}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
-              <p role="status" style={{ fontSize: 16 * scale, color: INK, lineHeight: 1.35, margin: 0 }}>
-                <span lang="zh-Hans" style={{ ...zh, display: "block" }}>{visit.voicePublic ? "检查后大家能听到" : "只有检查的人能听到"}</span>
-                {visit.voicePublic ? "Everyone can hear it, once checked" : "Only checkers can hear it"}
-              </p>
-              <button type="button" disabled={sending} onClick={() => setVisit(saveVisit({ ...visit, voicePublic: !visit.voicePublic }))}
-                aria-label={visit.voicePublic ? "改 Change: only checkers can hear it" : "改 Change: everyone can hear it, once checked"}
-                style={{ ...outline, width: "auto", flexShrink: 0, minHeight: 56, padding: "6px 12px", fontSize: 16 * scale }}>
-                <span><span lang="zh-Hans" style={{ ...zh, display: "block" }}>改</span>Change</span>
-              </button>
+        <BigRecorder onSend={currentUser ? sendMember : sendGuest} sending={sending}
+          note={!currentUser && (
+            <div>
+              <WhoHears yes={thisWord ?? visit.voicePublic} onChange={setThisWord} disabled={sending} scale={scale} />
+              {visit.nickname && (
+                <p style={{ fontSize: 16 * scale, color: INK, lineHeight: 1.35, margin: "8px 4px 0" }}><span lang="zh-Hans" style={zh}>显示的名字：</span>Name shown: <strong>{visit.nickname}</strong></p>
+              )}
             </div>
-            {visit.nickname && (
-              <p style={{ fontSize: 16 * scale, color: INK, lineHeight: 1.35, margin: "6px 0 0" }}><span lang="zh-Hans" style={zh}>显示的名字：</span>Name shown: <strong>{visit.nickname}</strong></p>
-            )}
-          </div>
-        )}
-        <BigRecorder onSend={currentUser ? sendMember : sendGuest} sending={sending} />
+          )} />
         {currentUser && (
           <p style={{ fontSize: "1rem", color: "#5E4F3E", lineHeight: 1.5, marginTop: 14 }}>
             Your recording is public. It shows your first name, unless you choose another name or no name in your profile. You can delete it any time.
@@ -286,33 +279,37 @@ export default function RecordWord({ word, dialect }) {
         <h1 style={{ ...t20, fontSize: 30 * scale, fontWeight: 700 }}><span style={zh}>谢谢您！</span> Thank you!</h1>
         {saved?.member ? (
           <p style={t20}>Your recording of {word.characters} is on tiagongSG now. You can delete it from the word any time.</p>
-        ) : deleted ? (
-          <p style={t20}><span style={{ ...zh, display: "block" }}>{deleted === "all" ? "这次的录音全部删除了。" : "已经删除了。"}</span>{deleted === "all" ? "All your recordings from this visit are deleted." : "It's deleted."}</p>
         ) : (
           <>
-            <p style={t20}>
-              <span style={{ ...zh, display: "block" }}>别人听到之前，检查的人会先听。</span>
-              A checker listens before anyone else hears it.
-            </p>
-            <div style={{ background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: 12, padding: 14, marginBottom: 14 }}>
-              <p style={{ ...t20, margin: "0 0 6px" }}><span style={zh}>删除码</span> Your delete code:</p>
-              <p style={{ fontSize: "1.25rem", fontWeight: 700, fontFamily: "monospace", wordBreak: "break-all", margin: "0 0 8px", color: INK }}>{saved.code}</p>
-              <button type="button" onClick={copyCode} style={{ ...outline, minHeight: 56, fontSize: "1.25rem", marginBottom: 10 }}>
-                {copied ? "✓ 已复制 Copied" : "复制 Copy code"}
-              </button>
-              {copied === false && <p role="alert" style={{ ...t20, color: "#A3271F" }}>没有复制成功，请把删除码抄下来。Couldn&apos;t copy. Please write it down.</p>}
-              <p style={{ ...t20, color: "#5E4F3E", margin: 0 }}>
-                <span style={{ ...zh, display: "block" }}>请留着这个删除码，这次录的词都用这个码。关掉这个网页以后，就不会再显示了。以后想删除录音，请把删除码用电邮发到 {CONTACT_EMAIL}，我们会帮您删除。</span>
-                Keep this code. It covers every word you record this time. If you want your recordings removed later, email it to {CONTACT_EMAIL}{" "}and we&apos;ll delete them. We can&apos;t show it again after you close this page.
+            {deleted && (
+              <p role="status" style={{ ...t20, fontWeight: 700 }}>
+                <span style={{ ...zh, display: "block" }}>{deleted.which === "all" ? `${deleted.count} 个录音都已经删除了。` : "已经删除了。"}</span>
+                {deleted.which === "all" ? `All ${deleted.count} are deleted.` : "It's deleted."}
               </p>
-            </div>
-            <button type="button" onClick={() => deleteGuest("one")} disabled={sending} style={{ ...outline, color: "#A3271F" }}>
-              <span><span style={zh}>删除</span> {visit.sent.length > 1 ? "Delete this one" : "Delete it now"}</span>
-            </button>
-            {visit.sent.length > 1 && (
-              <button type="button" onClick={() => deleteGuest("all")} disabled={sending} style={{ ...outline, color: "#A3271F", marginTop: 14 }}>
-                <span><span lang="zh-Hans" style={{ ...zh, display: "block" }}>删除这次录的 {visit.sent.length} 个词</span>Delete all {visit.sent.length} from this visit</span>
-              </button>
+            )}
+            {sentCount > 0 && (
+              <>
+                <p style={t20}>
+                  <span style={{ ...zh, display: "block" }}>您录了 {sentCount} 个词。别人听到之前，检查的人会先听。</span>
+                  You&apos;ve recorded {sentCount} {sentCount === 1 ? "word" : "words"} this visit. A checker listens before anyone else hears {sentCount === 1 ? "it" : "them"}.
+                </p>
+                <div style={{ background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: 12, padding: 14, marginBottom: 14 }}>
+                  <p style={{ ...t20, margin: "0 0 6px" }}><span style={zh}>您的删除码：</span> Your delete code:</p>
+                  <p style={{ fontSize: "1.25rem", fontWeight: 700, fontFamily: "monospace", wordBreak: "break-all", margin: "0 0 8px", color: INK }}>{saved.code}</p>
+                  <button type="button" onClick={copyCode} style={{ ...outline, minHeight: 56, fontSize: "1.25rem", marginBottom: 10 }}>
+                    {copied ? "✓ 已复制 Copied" : "复制 Copy code"}
+                  </button>
+                  {copied === false && <p role="alert" style={{ ...t20, color: "#A3271F" }}>没有复制成功，请把删除码抄下来。Couldn&apos;t copy. Please write it down.</p>}
+                  <p style={{ ...t20, color: "#5E4F3E" }}>
+                    <span style={{ ...zh, display: "block" }}><strong>这一个删除码，可以删除您关掉这个网页之前录的所有词。</strong>再录别的词，删除码也不会变。请在关掉网页之前抄下来或复制，因为我们不能再给您看一次。</span>
+                    <strong>This one code deletes every recording you make this visit.</strong>{" "}It stays the same if you record more. Write it down or copy it before you close this page: we can&apos;t show it to you again.
+                  </p>
+                  <p style={{ ...t20, color: "#5E4F3E", margin: 0 }}>
+                    <span style={{ ...zh, display: "block" }}>以后想删除录音，请把删除码用电邮发到 {CONTACT_EMAIL}。如果只想删除一个词，请告诉我们是哪个词。</span>
+                    To delete your recordings later, email the code to {CONTACT_EMAIL}. If you want only one word deleted, tell us which.
+                  </p>
+                </div>
+              </>
             )}
           </>
         )}
@@ -324,6 +321,28 @@ export default function RecordWord({ word, dialect }) {
             <span style={{ textAlign: "center", lineHeight: 1.3 }}><span lang="zh-Hans" style={{ ...zh, display: "block" }}>再录一个词</span>Record another word</span>
           </Link>
         )}
+        {!saved?.member && sentCount > 0 && (deleting ? (
+          <Ask key={deleting} scale={scale} danger busy={sending} onYes={() => deleteGuest(deleting)} onNo={() => setDeleting(null)}
+            title={deleting === "all"
+              ? [`确定要把这 ${sentCount} 个录音全部删除吗？`, `Delete all ${sentCount} recordings from this visit?`]
+              : [`确定要删除“${word.characters || word.english}”的录音吗？`, `Delete your recording of ${word.characters || word.english}?`]}
+            yes={deleting === "all" ? ["全部删除", "Delete them"] : ["删除", "Delete it"]} no={["不删除", deleting === "all" ? "Keep them" : "Keep it"]}>
+            <span lang="zh-Hans" style={{ ...zh, display: "block" }}>删除以后不能恢复。</span>This can&apos;t be undone.
+          </Ask>
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 14 }}>
+            {!deleted && (
+              <button type="button" onClick={() => setDeleting("one")} style={{ ...outline, minHeight: 60, fontSize: 20 * scale, color: "#A3271F" }}>
+                <span><span lang="zh-Hans" style={{ ...zh, display: "block" }}>删除这个录音</span>Delete this recording</span>
+              </button>
+            )}
+            {sentCount > 1 && (
+              <button type="button" onClick={() => setDeleting("all")} style={{ ...outline, minHeight: 60, fontSize: 20 * scale, color: "#A3271F" }}>
+                <span><span lang="zh-Hans" style={{ ...zh, display: "block" }}>全部删除（{sentCount} 个录音）</span>Delete all {sentCount} recordings</span>
+              </button>
+            )}
+          </div>
+        ))}
         {!saved?.member && someoneElseButton}
         <Link href="/dictionary" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 48, marginTop: 6, fontSize: "1.125rem", color: "#2F6B5A", fontWeight: 600 }}>
           <span><span lang="zh-Hans" style={zh}>看更多词</span> See more words</span>
