@@ -82,6 +82,13 @@ export default function ContributePage({ searchParams }) {
   // Signed out that's the studio's "Pick a word"; signed in, record mode.
   // Once only, so going back to the menu later doesn't jump.
   const scrolledToRecord = useRef(false);
+  // "Record words" and the mic test's "Record a word" swap the menu for the
+  // record task: jump to it, or it opens below the fold on a phone.
+  const [openedRecord, setOpenedRecord] = useState(0);
+  const openRecord = () => { setView("record"); setOpenedRecord(n => n + 1); };
+  useEffect(() => {
+    if (openedRecord) document.getElementById("record-title")?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [openedRecord]);
   useEffect(() => {
     if (!ready || params?.mode !== "record" || scrolledToRecord.current) return;
     const target = document.getElementById(currentUser ? "record-title" : "pick-title");
@@ -189,7 +196,7 @@ export default function ContributePage({ searchParams }) {
   const submissions = mine.submissions || [];
 
   const tasks = [
-    { id: "record", icon: Mic, title: "Record words", blurb: "Say a word that has no recording yet. About 30 seconds each.", xp: CONTRIB_XP.pronunciation_audio, when: "upvoted", onClick: () => setView("record") },
+    { id: "record", icon: Mic, title: "Record words", blurb: "Say a word that has no recording yet. About 30 seconds each.", xp: CONTRIB_XP.pronunciation_audio, when: "upvoted", onClick: openRecord },
     { id: "add", icon: PenLine, title: "Add a missing word", blurb: "A word your family uses that isn't in the dictionary.", xp: CONTRIB_XP.new_word, when: "approved", onClick: () => setView("add") },
     { id: "example", icon: Quote, title: "Add an example sentence", blurb: "Show how a word is really used. We'll pick a word for you.", xp: CONTRIB_XP.usage_example, when: "upvoted", onClick: suggestExampleWord },
     { id: "fix", icon: Wrench, title: "Fix or explain a word", blurb: "Spotted a mistake? Open any word and tap More.", xp: CONTRIB_XP.correction, when: "upvoted", href: "/dictionary" },
@@ -211,7 +218,7 @@ export default function ContributePage({ searchParams }) {
           <SprintProgress />
         </>
       ) : view === "add" ? (
-        <AddWordFlow initialQuery={params?.q || ""} onCancel={() => setView("menu")} onDone={refresh} onRecordMode={() => setView("record")} />
+        <AddWordFlow initialQuery={params?.q || ""} onCancel={() => setView("menu")} onDone={refresh} onRecordMode={openRecord} />
       ) : view === "record" ? (
         <RecordMode onExit={() => { setView("menu"); refresh(); }} />
       ) : (
@@ -272,7 +279,7 @@ export default function ContributePage({ searchParams }) {
             })}
           </div>
 
-          <MicTestCard after={<button type="button" className="btn-primary" onClick={() => setView("record")}>Record a word</button>} />
+          <MicTestCard after={<button type="button" className="btn-primary" onClick={openRecord}>Record a word</button>} />
 
           <details className="card rewards-details">
             <summary>How Builder points work</summary>
