@@ -31,8 +31,12 @@ If step 4 doesn't ask, the phone may remember an earlier answer. iPhone: **aA** 
 
 A phone only allows the microphone on an `https` address, so the Mac's plain Wi-Fi address won't do either.
 
-| Option | What it needs | Notes |
-|---|---|---|
-| **A. Temporary secure link to the test site on the Mac (recommended)** | The owner's yes to install Cloudflare's free `cloudflared` tool and open the link for about 30 minutes. No account | Uses the made-up test database. Anyone with the random address could open it while it's on. The Mac must stay awake |
-| B. A second, free Supabase project for previews | The owner creates it and gives Vercel's Preview setting its own `DATABASE_URL` and `JWT_SECRET` | About 20 minutes once. **Worth doing anyway:** it stops every preview from touching live data |
-| C. Test on the live site just after launch | Nothing | Real recordings, deleted afterwards. A microphone fault would be found when it's already public |
+The owner picks one. Nothing has been installed, created or changed.
+
+| Option | Cost | Effort | Good | Not so good |
+|---|---|---|---|---|
+| **A. Temporary secure link to the test site on the Mac (recommended)** | Free, no account | Install Cloudflare's `cloudflared` once (owner's yes needed). Engineer 2 does the rest; the link is open about 30 minutes | Made-up data only. Opens on any phone with no phone settings to change | Anyone with the random address could open it while it's on. The Mac must stay awake |
+| **B. The Mac's test site over home Wi-Fi, with HTTPS** | Free, no account | Make a certificate on the Mac, then install and trust it on **both** phones: roughly 10 minutes a phone, and remove it afterwards | Made-up data only. Nothing leaves the house | The fiddliest for the owner. Not tried yet; the microphone may be refused if the certificate isn't fully trusted |
+| **C. A separate test database for previews** | Free if the Supabase account still has room for a free project; check first | Owner creates the project and gives Vercel's **Preview** setting its own `DATABASE_URL` and `JWT_SECRET`: about 20 minutes, once. Then we load the tables and made-up people | Stops every preview from touching live data, for good | Previews need a Vercel login, so the owner signs in on each phone. The Preview settings must be proved separate before anyone records |
+
+A is quickest for this test. **C is worth doing later whichever is picked**, because until then every preview link is a way into live data.
