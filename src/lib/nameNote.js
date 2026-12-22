@@ -15,6 +15,7 @@ export const NAME_NOTE = {
   now: { en: "This is how your name shows to others:", zh: "别人看到您的名字是：" },
   change: { en: "Change", zh: "更改" },
   right: { en: "Looks right", zh: "没有错" },
+  first: { en: "Name people will see", zh: "别人会看到的名字" },
   save: { en: "Save", zh: "保存" },
   failed: { en: "We couldn't save this. Please try again.", zh: "没能保存，请再试一次。" },
   saved: "已保存。Saved.",

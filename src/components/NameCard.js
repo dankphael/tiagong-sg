@@ -65,7 +65,7 @@ export default function NameCard() {
       <p id="name-card-title"><Bi t={NAME_NOTE.now} /><strong className="name-card-name">{currentUser.firstName}</strong></p>
       {form ? (
         <form onSubmit={save} noValidate>
-          <label htmlFor="name-card-first" className="signup-label"><Bi t={SIGN_UP.firstName} /></label>
+          <label htmlFor="name-card-first" className="signup-label"><Bi t={NAME_NOTE.first} /></label>
           <input id="name-card-first" className="input" type="text" maxLength={100} autoFocus autoComplete="given-name" value={form.firstName}
             onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))} aria-invalid={error === FIELD_ERRORS.firstName || undefined} />
           <label htmlFor="name-card-last" className="signup-label"><Bi t={SIGN_UP.lastName} /></label>
