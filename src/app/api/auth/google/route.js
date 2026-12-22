@@ -20,11 +20,13 @@ async function verifyGoogleCredential(credential) {
   const expectedAud = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
   if (!expectedAud || payload.aud !== expectedAud) return null;
   if (!payload.email || payload.email_verified !== 'true') return null;
-  const [firstName, ...rest] = (payload.name || '').split(' ');
+  // Never split the full name: in "Tan Ah Hock" the first word is the family
+  // name, which would then show in public next to recordings. No given name
+  // from Google means the person types it themself.
   return {
     email: payload.email,
-    firstName: firstName || '',
-    lastName: rest.join(' ') || '',
+    firstName: payload.given_name || '',
+    lastName: payload.family_name || '',
     picture: payload.picture || null,
   };
 }
@@ -146,7 +148,8 @@ export async function POST(req) {
         googleData.email,
         username || null,
         firstName || googleData.firstName,
-        lastName || googleData.lastName,
+        // Blank means they left it out; don't fill it in from Google.
+        lastName ?? googleData.lastName,
         occupation || null,
         languageInterest || 'Hokkien',
         role || 'mentee',

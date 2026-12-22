@@ -1,4 +1,4 @@
-import { query } from '@/lib/db';
+import { query, withTransaction } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
 import { ageSql, ADULT_AGE } from '@/lib/age';
 import {
@@ -8,6 +8,10 @@ import {
 // Family Recording Links (ops/tech/family-link.md).
 // POST {dialect, label?, creditMaker?} → makes a link; the token is returned
 //   once and only its hash is stored.
+// POST {replaces: <link id>, label?} → "Next person": closes that link and
+//   opens a new one with the same dialect and credit choice. The label,
+//   nickname and answers belong to the last speaker, so none carry over.
+//   If a new link can't be made, the old one stays open.
 // GET → the member's links and every clip recorded through them.
 
 const DIALECTS = ['hokkien', 'teochew', 'cantonese', 'hakka', 'hainanese'];
@@ -17,7 +21,17 @@ export async function POST(req) {
   if (error) return Response.json({ error }, { status });
   try {
     const body = await req.json().catch(() => ({}));
-    const dialect = String(body.dialect || '').toLowerCase();
+    let old = null;
+    if (body.replaces != null) {
+      old = Number.isInteger(body.replaces) ? (await query(
+        `SELECT id, dialect, credit_maker, credit_place FROM family_links
+          WHERE id = $1 AND maker_id = $2 AND closed_at IS NULL`,
+        [body.replaces, decoded.userId]
+      )).rows[0] : null;
+      if (!old) return Response.json({ error: 'That link is already closed. Make a new family link instead.' }, { status: 409 });
+    }
+    const wanted = old ? { dialect: old.dialect, place: old.credit_place, creditMaker: old.credit_maker } : body;
+    const dialect = String(wanted.dialect || '').toLowerCase();
     if (!DIALECTS.includes(dialect)) return Response.json({ error: 'Choose a dialect' }, { status: 400 });
     const label = typeof body.label === 'string' ? body.label.trim().slice(0, 40) || null : null;
 
@@ -27,24 +41,32 @@ export async function POST(req) {
       return Response.json({ error: 'Accounts are for people 13 and over.' }, { status: 403 });
     }
     // Only an adult maker can be named, or credit a place (centre sessions).
-    const place = age >= ADULT_AGE && typeof body.place === 'string'
-      ? body.place.replace(/\s+/g, ' ').trim().slice(0, PLACE_MAX) || null
+    const place = age >= ADULT_AGE && typeof wanted.place === 'string'
+      ? wanted.place.replace(/\s+/g, ' ').trim().slice(0, PLACE_MAX) || null
       : null;
-    const creditMaker = !place && body.creditMaker === true && age >= ADULT_AGE;
+    const creditMaker = !place && wanted.creditMaker === true && age >= ADULT_AGE;
 
     const counts = (await query(
       `SELECT
-         COUNT(*) FILTER (WHERE fl.closed_at IS NULL AND fl.expires_at > NOW()
+         COUNT(*) FILTER (WHERE fl.id IS DISTINCT FROM $2::int AND fl.closed_at IS NULL AND fl.expires_at > NOW()
                             AND (SELECT COUNT(*) FROM contributions c WHERE c.family_link_id = fl.id) < fl.max_clips)::int AS open,
          COUNT(*) FILTER (WHERE fl.created_at > NOW() - INTERVAL '1 day')::int AS today
        FROM family_links fl WHERE fl.maker_id = $1`,
-      [decoded.userId]
+      [decoded.userId, old?.id ?? null]
     )).rows[0];
     if (counts.open >= OPEN_LINKS_PER_MAKER) {
-      return Response.json({ error: `You can have ${OPEN_LINKS_PER_MAKER} open links at a time. Close one first.` }, { status: 429 });
+      return Response.json({
+        error: old
+          ? `You already have ${OPEN_LINKS_PER_MAKER} other open links, which is the most at one time. Close one of those, then try again.`
+          : `You can have ${OPEN_LINKS_PER_MAKER} open links at a time. Close one first.`,
+      }, { status: 429 });
     }
     if (counts.today >= LINKS_PER_DAY) {
-      return Response.json({ error: 'That\'s enough links for today. Please try again tomorrow.' }, { status: 429 });
+      return Response.json({
+        error: old
+          ? `You've made ${LINKS_PER_DAY} links today, which is the most for one day. Please try again tomorrow. This link hasn't been closed.`
+          : 'That\'s enough links for today. Please try again tomorrow.',
+      }, { status: 429 });
     }
 
     const words = await pickWords(dialect);
@@ -53,12 +75,22 @@ export async function POST(req) {
     }
 
     const token = newToken();
-    const { rows } = await query(
-      `INSERT INTO family_links (token_hash, maker_id, dialect, label, word_ids, max_clips, credit_maker, credit_place, expires_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW() + ($9 || ' days')::interval)
-       RETURNING id, dialect, label, credit_maker, credit_place, expires_at, max_clips`,
-      [hashToken(token), decoded.userId, dialect, label, words, Math.min(MAX_CLIPS, words.length), creditMaker, place, String(LINK_DAYS)]
-    );
+    const rows = await withTransaction(async (client) => {
+      if (old) {
+        // Two taps can't make two links: only the one that closes it goes on.
+        const { rowCount } = await client.query(
+          `UPDATE family_links SET closed_at = NOW() WHERE id = $1 AND closed_at IS NULL`, [old.id]
+        );
+        if (!rowCount) return null;
+      }
+      return (await client.query(
+        `INSERT INTO family_links (token_hash, maker_id, dialect, label, word_ids, max_clips, credit_maker, credit_place, expires_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW() + ($9 || ' days')::interval)
+         RETURNING id, dialect, label, credit_maker, credit_place, expires_at, max_clips`,
+        [hashToken(token), decoded.userId, dialect, label, words, Math.min(MAX_CLIPS, words.length), creditMaker, place, String(LINK_DAYS)]
+      )).rows;
+    });
+    if (!rows) return Response.json({ error: 'That link is already closed. Make a new family link instead.' }, { status: 409 });
     const credit = await creditFor({ ...rows[0], maker_id: decoded.userId });
     return Response.json({ ...rows[0], credit, token, path: `/r/${token}`, words: words.length }, { status: 201 });
   } catch (err) {

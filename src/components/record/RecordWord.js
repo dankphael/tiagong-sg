@@ -7,6 +7,7 @@ import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
 import SprintRecordings, { JumpToRecordings } from "@/components/sprint/SprintRecordings";
 import TextSizeButtons from "@/components/record/TextSizeButtons";
+import MeaningZh from "@/components/record/MeaningZh";
 import UncheckedNote from "@/components/record/UncheckedNote";
 import PrivateVoiceNote from "@/components/PrivateVoiceNote";
 import { useTextScale } from "@/lib/useTextScale";
@@ -146,6 +147,7 @@ export default function RecordWord({ word, dialect }) {
         <h1 style={{ ...t20, fontSize: 28 * scale, fontWeight: 700 }}><span style={zh}>请您说一遍</span> Say this word for us</h1>
         <div style={{ textAlign: "center", background: "white", border: "2px solid #EBE1CF", borderRadius: 16, padding: "12px 14px", marginBottom: 14 }}>
           <div lang="zh-Hant" style={{ ...zh, fontSize: 48 * scale, fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{word.characters}</div>
+          <MeaningZh word={word} scale={scale} />
           <div style={{ fontSize: 20 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 4 }}>{word.english}</div>
         </div>
         {word.conceptId && <JumpToRecordings wordId={word.id} dialect={dialect.id} style={{ fontSize: 18 * scale, marginBottom: 14 }} />}
@@ -209,6 +211,7 @@ export default function RecordWord({ word, dialect }) {
       <>
         <div style={{ textAlign: "center", margin: "8px 0 18px" }}>
           <h1 lang="zh-Hant" style={{ ...zh, fontSize: Math.round(64 * scale), fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all", margin: 0 }}>{word.characters || word.english}</h1>
+          <MeaningZh word={word} scale={scale} />
           <div style={{ fontSize: 24 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 10 }}>{word.english}</div>
           {word.romanisation && <div style={{ fontSize: "1.125rem", color: "#6E5B46", marginTop: 6 }}>{word.romanisation}</div>}
         </div>
