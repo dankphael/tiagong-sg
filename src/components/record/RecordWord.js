@@ -7,6 +7,7 @@ import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
 import SprintRecordings, { JumpToRecordings } from "@/components/sprint/SprintRecordings";
 import TextSizeButtons from "@/components/record/TextSizeButtons";
+import UncheckedNote from "@/components/record/UncheckedNote";
 import { useTextScale } from "@/lib/useTextScale";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { countRecording } from "@/lib/referralClient";
@@ -196,12 +197,7 @@ export default function RecordWord({ word, dialect }) {
           <div style={{ fontSize: 24 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 10 }}>{word.english}</div>
           {word.romanisation && <div style={{ fontSize: "1.125rem", color: "#6E5B46", marginTop: 6 }}>{word.romanisation}</div>}
         </div>
-        {word.unconfirmed && (
-          <p style={{ fontSize: 18 * scale, color: "#5E4F3E", textAlign: "left", lineHeight: 1.5, margin: "0 0 14px" }}>
-            <span style={{ ...zh, display: "block" }}>这个词我们还没检查过。请照您平时的说法说。</span>
-            We haven&apos;t checked this word yet. Say it the way you usually do.
-          </p>
-        )}
+        {word.unconfirmed && <UncheckedNote scale={scale} />}
         <BigRecorder onSend={currentUser ? sendMember : sendGuest} sending={sending} />
         {currentUser && (
           <p style={{ fontSize: "1rem", color: "#5E4F3E", lineHeight: 1.5, marginTop: 14 }}>
