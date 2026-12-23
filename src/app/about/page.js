@@ -320,8 +320,8 @@ Best regards,
         </p>
         <div className="about-cta-buttons">
           <button onClick={() => router.push("/")} className="btn-primary" style={{ fontSize: "0.9375rem" }}>Start Learning</button>
-          <button onClick={() => router.push("/community/people?show=sinsehs")} className="btn-secondary" style={{ fontSize: "0.9375rem" }}>Find a Sin Seh</button>
-          <button onClick={() => router.push("/associations")} className="btn-secondary" style={{ fontSize: "0.9375rem" }}>Browse Associations</button>
+          <button onClick={() => router.push("/community/people?show=sinsehs")} className="btn-on-dark">Find a Sin Seh</button>
+          <button onClick={() => router.push("/associations")} className="btn-on-dark">Browse Associations</button>
         </div>
       </div>
     </div>
