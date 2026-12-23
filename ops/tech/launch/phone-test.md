@@ -13,9 +13,9 @@ Write ✓ or ✗ beside each line. For a ✗, take a screenshot and carry on.
 | 5 | Say the word, stop, then listen | Play your own voice, clear and loud enough | | |
 | 6 | Send it, and finish | Say thank you and list your word | | |
 | 7 | Tap **Delete** on it | Ask first, then say it's deleted | | |
-| 8 | Tap **2. The No link** and agree. Choose **No** when asked if everyone can hear you, then tap to record. When the phone asks for the microphone, tap **Don't Allow** | Explain in plain words how to allow it. Not get stuck | | |
-| 9 | Allow the microphone again (see below). Tap **3. Signed in**, choose a word and record it. Agree to the terms when they show | Record and play back as before | | |
-| 10 | Start a recording, lock the phone, wait 10 seconds, unlock | Let you listen or start again. Not freeze | | |
+| 8 | Tap **2. The No link** and agree. Choose **No** when asked if everyone can hear you, then tap to record. When the phone asks for the microphone, tap **Don't Allow** | Explain in plain words how to allow it. Not get stuck. (It says to look for tiagongsg.com; on this test, look for the long test address) | | |
+| 9 | Allow the microphone again (see below). Tap **3. Signed in**, then **Record words**. Read the yellow box, tap **I understand**, record, then send. Tap **I agree** when the terms show | Record, play back, and say 1 recorded | | |
+| 10 | Start another recording, lock the phone, wait 10 seconds, unlock | Let you listen or record again. Not freeze | | |
 
 **Last question:** would an older person in your family manage steps 1 to 7 alone? Where would they stop?
 
@@ -30,8 +30,8 @@ If step 4 doesn't ask, the phone may remember an earlier answer. iPhone: **aA** 
 You don't need to type anything on the Mac. Engineer 2 does that part.
 
 **Before**
-1. **Say yes to one install.** It's a free program called cloudflared, from Cloudflare. It gives the test site on your Mac a temporary web address, so your phones can open it. No account, no payment, and nothing changes on the real site.
-2. Pick a time, about 30 minutes. Keep the Mac on, plugged in, connected to the internet and open.
+1. The one program it needs, cloudflared from Cloudflare, is already installed. It isn't running, and it has no account.
+2. Pick a time, about 30 minutes. The address closes by itself after 60. Keep the Mac on, plugged in, connected to the internet and open.
 3. Have one iPhone and one Android phone ready.
 
 **During**
@@ -58,13 +58,9 @@ A phone only allows the microphone on an `https` address, so the Mac's plain Wi-
 
 ### Option A, step by step
 
-Nothing has been installed yet. **Step 1 needs the owner's yes**: it installs one program, `cloudflared`, from Cloudflare. It needs no account, and nothing is created on Vercel, Supabase or Google.
+`cloudflared` 2026.12.2 is installed (23 Dec, with the owner's yes). It has no account, login or background service, and must not get one. **Open the link only at the time the owner picked.**
 
-1. Once only, install it:
-
-   ```bash
-   brew install cloudflared
-   ```
+1. Check no other tunnel or phone test is running.
 
 2. In a clean checkout of `integration/next`, start the test site. It takes about a minute, then prints `Ready:` and an address ending in `/phone-test-….html`:
 
@@ -72,23 +68,23 @@ Nothing has been installed yet. **Step 1 needs the owner's yes**: it installs on
    scripts/local-e2e/phone-test.sh
    ```
 
-3. In a second Terminal window, open the secure link. It prints a random `https://….trycloudflare.com` address:
+3. In a second Terminal window, open the secure link. It prints a random `https://….trycloudflare.com` address, points only at the phone test, and closes by itself after 60 minutes:
 
    ```bash
-   cloudflared tunnel --url http://localhost:3790
+   scripts/local-e2e/phone-link.sh
    ```
 
 4. Send the owner that address with the `/phone-test-….html` ending from step 2. Open it once yourself first.
-5. Stay at the Mac and keep it awake until the owner has finished, about 30 minutes.
+5. Stay at the Mac and keep it awake until the owner says finished, or for 60 minutes, whichever is first.
 6. **Close the link:** press Ctrl-C in the second window. The address stops working at once and is never used again. Check it no longer opens.
 7. Press Ctrl-C in the first window. That stops the site and deletes the test recordings.
 8. To remove the program afterwards: `brew uninstall cloudflared`.
 
-**Why it can't reach live data:** the script makes a new, empty database on the Mac for each run and passes the site that address only. It refuses to start if the checkout has any `.env` file, which is where live settings would be. The sign-in secret is made up for each run, so its sign-ins work nowhere else.
+**Why it can't reach live data:** the script makes a new, empty database on the Mac for each run and passes the site that address only. It starts from an empty environment, so nothing set in the Terminal reaches the site either. It refuses to start if the checkout has any `.env` file, which is where live settings would be. The sign-in secret is made up for each run, so its sign-ins work nowhere else.
 
 **What's exposed while it's open:** anyone with the address could open the test site, and use the made-up members if they had the full page address. The owner's voice recordings from the test pass through Cloudflare and stay on the Mac until step 7.
 
-**Tested so far (23 Dec):** steps 2 and 7 and all three kinds of button, on the Mac. Steps 1, 3 and 6 haven't been run, because nothing is installed.
+**Rehearsed on the Mac (23 Dec):** steps 2 and 7, both sets of buttons and all ten lines, with a pretend microphone. The site's only connection was to its own test database, even with a made-up live address set in the Terminal. Not tried: steps 3 to 6, because no link has been opened, and anything only a real phone shows, such as its own microphone question, how the voice sounds and locking the screen.
 
 ### The three options
 

@@ -1,5 +1,8 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { CONSENT_COPY } from "@/lib/consentCopy";
+import { CONTACT_EMAIL } from "@/lib/contact";
+import ContactLink from "@/components/ContactLink";
 import PrivateVoiceNote from "@/components/PrivateVoiceNote";
 
 // The consent note (lib/consentCopy.js).
@@ -11,6 +14,10 @@ import PrivateVoiceNote from "@/components/PrivateVoiceNote";
 const link = { color: "#7A5718", fontWeight: 600, textDecoration: "underline", display: "inline-flex", alignItems: "center", minHeight: 44 };
 const box = { background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: 10, padding: "10px 14px", fontSize: "0.875rem", lineHeight: 1.55, color: "#5E4F3E", textAlign: "left" };
 const zhStyle = { fontFamily: "var(--font-chinese)" };
+
+// The contact address as a link. As plain text it's one long word, wider than
+// this box at the largest text size, and the whole page slides sideways.
+const withContact = text => text.split(CONTACT_EMAIL).map((part, i) => <Fragment key={i}>{i > 0 && <ContactLink />}{part}</Fragment>);
 
 export default function ConsentNote({ kind = "short", onAccept, voicePrivate = null, style }) {
   if (kind === "short" && voicePrivate) return <PrivateVoiceNote reason={voicePrivate} style={style} />;
@@ -37,9 +44,9 @@ export default function ConsentNote({ kind = "short", onAccept, voicePrivate = n
         {c.items.filter(it => !voicePrivate || !it.publicOnly).map((it, i) => (
           <li key={i}>
             {it.label.zh && it.text.zh && (
-              <span lang="zh-Hans" style={{ display: "block", ...zhStyle }}><strong>{it.label.zh}</strong>{it.text.zh}</span>
+              <span lang="zh-Hans" style={{ display: "block", ...zhStyle }}><strong>{it.label.zh}</strong>{withContact(it.text.zh)}</span>
             )}
-            <strong>{it.label.en}</strong>{" "}{it.text.en}
+            <strong>{it.label.en}</strong>{" "}{withContact(it.text.en)}
           </li>
         ))}
       </ul>
