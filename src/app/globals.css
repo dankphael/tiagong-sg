@@ -443,7 +443,8 @@ textarea, select { font-size: 1rem !important; }
   right: 24px; bottom: 24px; width: min(360px, calc(100vw - 32px));
 }
 @media (max-width: 767px) {
-  .toast-region { left: 16px; right: 16px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); }
+  /* The bar is 77px tall with its Chinese labels. */
+  .toast-region { left: 16px; right: 16px; width: auto; bottom: calc(92px + env(safe-area-inset-bottom)); }
 }
 .toast {
   pointer-events: auto;
@@ -1365,7 +1366,7 @@ h1, h2, .signboard-title, .signboard-sub, .signboard-subtitle { text-wrap: balan
     font-size: 0.6875rem; font-weight: 700; line-height: 18px; text-align: center; /* small ok */
   }
   /* The footer ends every page, and its last line has to clear the bar. */
-  .site-footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 340px) { .tabbar-item { font-size: 0.875rem; } }
 
