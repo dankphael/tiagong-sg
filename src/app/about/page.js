@@ -87,7 +87,7 @@ export default function AboutPage() {
           {
             title: "A Heritage at Risk",
             body: "Since the 1980 Speak Mandarin Campaign, dialect use in Singapore's Chinese households has fallen dramatically. Where once Hokkien, Cantonese, Teochew, Hakka, and Hainanese filled wet markets, kopitiams, and family dinners, today many young Singaporeans can no longer hold a full conversation with their grandparents.",
-            quote: "「老人言，金不換。」 — A grandparent's words are worth more than gold."
+            quote: "“老人言，金不换。” — A grandparent's words are worth more than gold."
           },
           {
             title: "What We Stand to Lose",
@@ -182,6 +182,7 @@ export default function AboutPage() {
           { q: "What's a \"Sin Seh\"?", a: "Sin Seh (先生) is the Hokkien/Teochew term for a teacher, doctor, or wise mentor. The mentorship feature pairs learners with fluent speakers in the community who are willing to teach." },
           { q: "Can I contribute phrases or corrections?", a: "Yes — every dictionary entry has buttons to add your own interpretation, a pronunciation, an example, or a correction, and these publish immediately for the community to vote on. Brand-new words go on the Contribute page instead, where a Language Custodian for that dialect reviews them before they join the dictionary." },
           { q: "Is my learning data private?", a: "Your progress is stored only to track your own learning journey. We don't sell or share data, and we don't run third-party trackers." },
+          { id: "voice", q: "How are my voice recordings used and protected?", a: "We use them only to preserve and teach Singapore's dialects, never commercially. We don't sell them or use them to train commercial voice-cloning AI. If you're 18 or over, your recordings are public unless you say No to everyone hearing your voice. You choose whether to show your first name, a nickname, no name or your full name. Only signed-in members see a full name. You can delete any recording yourself, any time. Some phones may still be able to play it for up to an hour." },
           { q: "Will more dialects be added?", a: "The focus is on Singapore's five main dialects. Extensions to other dialects (Foochow / Hock Chew, Henghua, etc.) are possible in the future as the custodian team grows." },
         ].map((item, i) => {
           const open = aboutFaqOpen === i;

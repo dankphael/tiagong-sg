@@ -53,15 +53,15 @@ export const CONSENT_COPY = {
       {
         publicOnly: true,
         label: { en: "Your name:", zh: "您的名字：" },
-        text: { en: "we show your first name. In your profile, you can choose a nickname, no name, or your full name instead. Only signed-in members see a full name. You can change this any time.", zh: "我们会显示您的名字，不显示姓氏。您可以在个人资料里改成化名、不显示名字，或者全名，随时都可以改。只有已登入的会员看得到全名。" },
+        text: { en: "we show your first name. In your profile, you can choose a nickname, no name, or your full name instead. Only signed-in members see a full name. You can change this any time.", zh: "我们会显示您的名字，不显示姓氏。您可以在个人资料里选化名、全名，或者不显示名字，随时都可以改。就算您选了全名，也只有已登入的会员才看得到全名。" },
       },
       {
         label: { en: "Deleting:", zh: "删除：" },
-        text: { en: `you can delete any of your recordings yourself, any time: tap Delete on it. Or email ${CONTACT_EMAIL} and we'll do it for you.`, zh: `您随时可以自己删除任何一个录音：在录音上按「删除」就可以。也可以写电邮到 ${CONTACT_EMAIL}，我们帮您删除。` },
+        text: { en: `you can delete any of your recordings yourself, any time: tap Delete on it. Or email ${CONTACT_EMAIL} and we'll do it for you.`, zh: `您随时可以自己删除任何一个录音：在录音上按“删除”就可以。也可以写电邮到 ${CONTACT_EMAIL}，我们帮您删除。` },
       },
       {
         label: { en: "We never", zh: "我们绝不" },
-        text: { en: "sell your voice or use it for adverts.", zh: "出售您的声音，也不会拿来做广告。" },
+        text: { en: "sell your voice, use it for adverts, or use it to train commercial voice-cloning AI.", zh: "出售您的声音，也不会拿来做广告，或用来训练模仿人声的商业人工智能（AI）。" },
       },
       {
         label: { en: "Under 18?", zh: "未满 18 岁？" },

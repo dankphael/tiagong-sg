@@ -46,8 +46,8 @@ export default function PrivacyPage() {
       </p>
       <p style={p}>
         <strong>The short version:</strong>{" "}you can use the dictionary and games without an account. If you make one, we
-        keep only what the site needs. We don&apos;t show ads, we don&apos;t sell your data, and we don&apos;t use outside
-        tracking or analytics.
+        keep only what the site needs. We don&apos;t show ads, we don&apos;t sell your data, we don&apos;t use voice
+        recordings to train commercial voice-cloning AI, and we don&apos;t use outside tracking or analytics.
       </p>
 
       <h2 style={h2}>Without an account</h2>
@@ -126,7 +126,7 @@ export default function PrivacyPage() {
       <h2 style={h2}>How long we keep it</h2>
       <p style={p}>
         As long as you have an account. When you delete your account, we delete your profile, learning, messages,
-        comments, recordings and contributions.
+        comments, recordings and contributions. Backup copies are deleted after 30 days.
       </p>
       <p style={{ ...p, marginBottom: 6 }}>
         <strong>Recordings made {guests ? "without an account" : "through a link"}</strong>{" "}have no end date. We keep them until one of these happens:

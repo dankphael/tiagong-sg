@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { GoogleLogin } from "@react-oauth/google";
 import Image from "next/image";
+import VoiceRightsNote from "@/components/VoiceRightsNote";
 import ConsentNote from "@/components/ConsentNote";
 import { BookOpen, PenLine, Handshake } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
@@ -109,6 +110,8 @@ function SignInContent() {
             Sign-in is temporarily unavailable — please check back soon.
           </div>
         )}
+
+        <VoiceRightsNote />
 
         <ConsentNote kind="full" style={{ marginTop: 20 }} />
 
