@@ -2,7 +2,7 @@ import { dialects } from "@/data/staticData";
 
 /* ── SealChip / DialectSeal ──
    A carved Chinese seal (印章) for a dialect: its representative character
-   (福 廣 潮 客 海) reversed in white on the dialect colour, inside a double-line
+   (福 广 潮 客 海) reversed in white on the dialect colour, inside a double-line
    frame. Culturally grounded, never an emoji (emoji render differently on
    every platform and carried no meaning).
 
