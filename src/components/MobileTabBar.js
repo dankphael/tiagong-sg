@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Search, Mic, Users, UserRound } from "lucide-react";
+import { BookOpen, Search, Mic, Users, UserRound, Landmark } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { useInboxCount } from "@/lib/useConnections";
 
-// Phones only (hidden above 768px, see .tabbar in globals.css): the five
+// Phones only (hidden from 768px up, see .tabbar in globals.css): the five
 // places people go most, always one tap away at the bottom of the screen,
 // each with an icon AND a word, in English and Chinese. The ☰ menu keeps the rest.
 export default function MobileTabBar() {
@@ -29,14 +29,16 @@ export default function MobileTabBar() {
     return () => { document.removeEventListener("focusin", onIn); document.removeEventListener("focusout", onOut); };
   }, []);
 
-  const meHref = currentUser ? "/profile" : `/signin?next=${encodeURIComponent(pathname)}`;
   const tabs = [
     { href: "/learn", label: "Learn", zh: "学习", Icon: BookOpen, active: screen === "learn" },
     { href: "/dictionary", label: "Dictionary", zh: "词典", Icon: Search, active: screen === "dictionary" },
     { href: "/contribute", label: "Contribute", zh: "录音", Icon: Mic, active: screen === "contribute" },
     { href: "/community", label: "Community", zh: "社区", Icon: Users, active: screen === "community" || screen === "messages" || screen === "member",
       badge: inboxCount },
-    { href: meHref, label: currentUser ? "Me" : "Sign in", zh: currentUser ? "我" : "登入", Icon: UserRound, active: screen === "profile" || screen === "signin" },
+    // "Sign in" is already in the top bar, so signed out this is the clans.
+    currentUser
+      ? { href: "/profile", label: "Profile", zh: "我", Icon: UserRound, active: screen === "profile" }
+      : { href: "/associations", label: "Clans", zh: "会馆", Icon: Landmark, active: screen === "associations" },
   ];
 
   return (

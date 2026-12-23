@@ -20,6 +20,8 @@ const PRIMARY = [
 ];
 
 const SECONDARY = [
+  ["/community/people?show=sinsehs", "Find a Sin Seh"],
+  ["/welcome", "2-minute intro"],
   ["/singlish", "Dialects in Singlish"],
   ["/associations", "Clan associations"],
   ["/about", "About"],
@@ -56,6 +58,14 @@ export function Nav() {
     setAccountOpen(false);
   }
 
+  // Phone menu: Escape closes it (so does a tap on the dimmed page behind).
+  useEffect(() => {
+    if (!open) return;
+    const onKey = e => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   // Account menu: close on outside click or Escape.
   useEffect(() => {
     if (!accountOpen) return;
@@ -74,15 +84,16 @@ export function Nav() {
   );
 
   return (
-    <nav aria-label="Main" style={{ background: "var(--color-dark)", padding: "0 clamp(16px, 3vw, 32px)", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, position: "sticky", top: 0, zIndex: 100, borderBottom: "3px solid var(--color-primary)" }}>
+    <nav aria-label="Main" className="site-nav" style={{ background: "var(--color-dark)", padding: "0 clamp(16px, 3vw, 32px)", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, position: "sticky", top: 0, zIndex: 100, borderBottom: "3px solid var(--color-primary)" }}>
       <Link href="/" style={{ minHeight: 44, display: "flex", alignItems: "center", gap: 10, textDecoration: "none", flexShrink: 0 }}>
-        <Image src="/icons/ui/brand-seal.svg" alt="" width={40} height={40} preload style={{ width: 40, height: 40 }} />
+        <Image src="/icons/brand-seal.svg" alt="" width={38} height={38} preload style={{ width: 38, height: 38 }} />
         <div style={{ lineHeight: 1.1 }}>
           <div style={{ fontFamily: "var(--font-serif)", fontSize: "min(1.25rem, 22px)", fontWeight: 600, color: "var(--color-cream)" }}>tiagongSG</div>
           <div className="nav-brand-cn" lang="zh">听讲方言</div>
         </div>
       </Link>
 
+      {open && <button type="button" className="nav-scrim" tabIndex={-1} aria-label="Close menu" onClick={() => setOpen(false)} />}
       <div id="nav-links" className={`nav-links${open ? " open" : ""}`}>
         {/* First, so the people who need bigger text find it. */}
         <div className="nav-mobile-only" style={{ width: "100%" }}>
@@ -91,7 +102,7 @@ export function Nav() {
         {link("/learn", "Learn", "learn")}
         {PRIMARY.map(([href, label, screen]) => link(href, label, screen))}
         <div className="nav-mobile-only" style={{ width: "100%" }}>
-          {SECONDARY.map(([href, label]) => link(href, label, href.slice(1)))}
+          {SECONDARY.map(([href, label]) => link(href, label, href.includes("?") ? "" : href.slice(1)))}
           {currentUser && (
             <>
               {link("/profile", "Your profile", "profile")}
@@ -144,9 +155,11 @@ export function Nav() {
             )}
           </div>
         ) : (
-          <Link href={`/signin?next=${encodeURIComponent(pathname)}`} className="btn-primary" style={{ padding: "0 16px", minHeight: 44, display: "inline-flex", alignItems: "center", fontSize: "min(0.9375rem, 17px)", textDecoration: "none" }}>
-            Sign in
-          </Link>
+          // In the server's HTML too, and in a fixed-width slot, so nothing
+          // jumps when a signed-in member's name takes its place.
+          <span className="nav-cta-slot">
+            <Link href={`/signin?next=${encodeURIComponent(pathname)}`} className="btn-primary nav-cta">Sign in</Link>
+          </span>
         )}
         <button className="nav-hamburger" onClick={() => setOpen(o => !o)} aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open} aria-controls="nav-links">

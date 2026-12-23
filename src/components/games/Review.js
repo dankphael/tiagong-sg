@@ -110,7 +110,7 @@ export default function Review({ dialect, dialectId, autoStart }) {
             <span onClick={(e) => e.stopPropagation()} style={{ display: "flex", justifyContent: "center", marginTop: 16 }}>
               <HearItButton wordId={cardWordId} dialect={dialectId} phrase={card.phrase} align="center"
                 className="btn-tts" mutedColor="rgba(255,255,255,0.92)"
-                style={{ minHeight: 44, padding: "8px 20px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-pill)", color: "white" }} />
+                style={{ minHeight: 44, padding: "8px 20px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-btn)", color: "white" }} />
             </span>
           </div>
           <div className="card-face card-back" {...hiddenFaceProps(!flipped)} style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>

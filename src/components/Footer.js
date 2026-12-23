@@ -16,8 +16,8 @@ const MORE = [
   ["/welcome", "2-minute intro"],
   ["/about", "About tiagongSG"],
   ["/how-we-write", "How we write dialects"],
-  ["/privacy", "Privacy"],
-  ["/terms", "Terms of use"],
+  ["/privacy", "Privacy Policy"],
+  ["/terms", "Terms of Use"],
 ];
 
 function Column({ title, links }) {
@@ -37,7 +37,7 @@ export function Footer() {
       <div className="footer-grid" style={{ maxWidth: 1120, margin: "0 auto" }}>
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
-            <Image src="/icons/ui/brand-seal.svg" alt="" width={34} height={34} style={{ width: 34, height: 34 }} />
+            <Image src="/icons/brand-seal.svg" alt="" width={34} height={34} loading="eager" style={{ width: 34, height: 34 }} />
             <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", fontWeight: 600, color: "var(--color-cream)" }}>tiagongSG</div>
           </div>
           <p className="footer-blurb">

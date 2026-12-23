@@ -146,7 +146,7 @@ function DialectPlatformContent() {
     const reviewDue = Object.keys(progress).length;
 
     return (
-      <div style={{ maxWidth: 900, margin: "0 auto", padding: "40px 24px" }} className="fade-up">
+      <div style={{ maxWidth: 900, margin: "0 auto", padding: "40px 24px" }}>
         <div style={{ marginBottom: 32 }}>
           <div className="eyebrow" style={{ marginBottom: 6 }}>Welcome back</div>
           <h1 className="heading" style={{ fontSize: "2rem" }}>{currentUser.firstName}</h1>

@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Play, Volume2 } from "lucide-react";
+import { Play } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
+import { HearAudioIcon } from "@/components/icons";
 import { playClip, playSynthetic } from "@/lib/audioPlayback";
 import { HIDDEN_SCORE_THRESHOLD } from "@/components/VariantChips";
 
@@ -42,7 +43,7 @@ const COMPACT_STYLE = { display: "inline-flex", alignItems: "center", gap: 5, ba
 // `hideDisclaimer` suppresses the "Computer voice" line — use it only
 // where several of these render side by side (e.g. StoryQuiz's dialogue
 // options) so the same disclaimer doesn't repeat three or four times on one
-// screen; the Volume2 icon still marks each one as synthetic.
+// screen; the speaker icon still marks each one as synthetic.
 //
 // `hideName` keeps the speaker's name for screen readers only, where the
 // name is already shown nearby (dictionary cards).
@@ -75,7 +76,7 @@ export default function HearItButton({ wordId, dialect, phrase, label = "Hear it
   return (
     <span style={{ display: "inline-flex", flexDirection: "column", alignItems: align, textAlign: align === "center" ? "center" : undefined, gap: 4 }}>
       <Trigger onClick={handleClick} className={className} style={buttonStyle} {...triggerProps}>
-        {clip ? <Play size={iconSize} fill="currentColor" /> : <Volume2 size={iconSize} />}
+        {clip ? <Play size={iconSize} fill="currentColor" /> : <HearAudioIcon size={iconSize + 3} />}
         {label}
         {clip && <span className={hideName ? "sr-only" : undefined}> — {clip.contributor_name || "a contributor"}</span>}
       </Trigger>

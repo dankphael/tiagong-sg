@@ -96,7 +96,7 @@ export default function MessagesPage({ searchParams }) {
   );
 
   return (
-    <div className="messages-page fade-up">
+    <div className="messages-page">
       <Signboard className="page-signboard" chinese="信" eyebrow="Inbox" title="Messages" align="left">
         Chat with your Sin Sehs and fellow learners, and answer connection requests.
       </Signboard>
@@ -201,7 +201,7 @@ export default function MessagesPage({ searchParams }) {
       )}
 
       {removeConfirm && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 200, display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}
+        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 100, display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}
           onClick={closeRemove}>
           <div ref={removeRef} role="dialog" aria-modal="true" aria-labelledby={removeTitleId} tabIndex={-1} className="card"
             style={{ padding: 32, maxWidth: 420, width: "100%", outline: "none" }} onClick={e => e.stopPropagation()}>

@@ -9,7 +9,7 @@ import { dialects } from "@/data/staticData";
 import { resolveLearnMode, hasLearnMode, LEARN_MODE_LABELS } from "@/lib/learnModes";
 
 export default function LearnIndexPage() {
-  const { progress } = useApp();
+  const { progress, dialect } = useApp();
   // /learn?mode=fill-in-blank (and the other modes) has no dialect yet: carry
   // the mode into each dialect's link so picking one opens that game rather
   // than the Flashcards default. Read after mount so the page stays static.
@@ -20,7 +20,7 @@ export default function LearnIndexPage() {
   }, []);
 
   return (
-    <div style={{ maxWidth: 960, margin: "0 auto", padding: "40px 20px 0" }} className="fade-up">
+    <div style={{ maxWidth: 960, margin: "0 auto", padding: "40px 20px 0" }}>
       <Signboard chinese="学方言" title="Choose a dialect" eyebrow="Start learning">
         Flashcards, fill-in-the-blank and a daily challenge for each one. Pick the dialect your family speaks, or the one you&apos;re curious about.
       </Signboard>
@@ -28,6 +28,11 @@ export default function LearnIndexPage() {
         <p className="learn-mode-hint" role="status">
           Pick a dialect to start <strong>{LEARN_MODE_LABELS[mode]}</strong>.
         </p>
+      )}
+      {dialect && !mode && (
+        <Link href={`/learn/${dialect.id}`} className="learn-continue" style={{ "--seal-color": dialect.color }}>
+          Continue {dialect.name} →
+        </Link>
       )}
       <div className="divider-clouds" role="presentation" />
       <div className="learn-grid">

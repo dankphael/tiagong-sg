@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <div className="not-found">
       <div className="not-found-img">
-        <Image src="/images/404-empty-lane.webp" alt="A quiet, empty Singapore shophouse walkway in afternoon sunlight, with red paper lanterns" fill sizes="(max-width: 768px) 100vw, 480px" preload />
+        <Image src="/images/404-empty-lane.webp" alt="A quiet empty Singapore shophouse corridor lit by afternoon sunlight and red paper lanterns" fill sizes="(max-width: 768px) 92vw, 480px" preload />
       </div>
       <div>
         <div className="eyebrow" style={{ marginBottom: 8 }}>404 · 找不到</div>

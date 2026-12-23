@@ -33,7 +33,7 @@ export default function SignedOutStudio({ next }) {
     <>
       <section className="art-panel" style={{ marginBottom: 20 }} aria-labelledby="studio-title">
         <div className="art-panel-img">
-          <Image src="/images/contribute-record-guide.webp" alt="An older man speaking into a microphone at a kopitiam table, with a pot of tea" fill sizes="(max-width: 640px) 100vw, 390px" priority />
+          <Image src="/images/contribute-record-guide.webp" alt="A smiling elderly Singaporean speaker comfortably recording a phrase over tea" fill sizes="(max-width: 768px) 92vw, 440px" preload />
         </div>
         <div className="art-panel-body">
           <h2 id="studio-title"><Zh>您的声音，能让方言传下去。</Zh>Your voice keeps a dialect alive.</h2>
@@ -85,7 +85,7 @@ export default function SignedOutStudio({ next }) {
 
       <section className="card" style={{ ...card, padding: 0, overflow: "hidden" }} aria-labelledby="family-title">
         <div style={{ position: "relative", aspectRatio: "16 / 9", maxHeight: 280, width: "100%" }}>
-          <Image src="/images/family-whatsapp-invite.webp" alt="" fill sizes="(max-width: 900px) 100vw, 860px" style={{ objectFit: "cover" }} />
+          <Image src="/images/family-whatsapp-invite.webp" alt="Two generations' hands resting across a kopitiam table connected by warm golden soundwaves" fill sizes="(max-width: 768px) 92vw, 560px" style={{ objectFit: "cover" }} />
         </div>
         <div style={{ padding: 20 }}>
           <h2 id="family-title" style={heading}><Zh>您家里有会说方言的长辈吗？</Zh>Have a parent or grandparent who speaks dialect?</h2>

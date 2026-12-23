@@ -49,7 +49,7 @@ export function ResultsScreen({ title, subtitle, score, total, extraLine, dialec
   const pct = total > 0 ? Math.round((score / total) * 100) : 0;
   const grade = gradeFor(pct);
   return (
-    <div style={{ textAlign: "center" }} className="fade-up">
+    <div style={{ textAlign: "center" }}>
       <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Trophy size={56} /></div>
       <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(1.625rem, 7vw, 2.25rem)", color: "#1B1511", marginBottom: 8 }}>{title}</h2>
       {subtitle && <p style={{ color: "#5E4F3E", fontSize: "0.9375rem", marginBottom: 32 }}>{subtitle}</p>}

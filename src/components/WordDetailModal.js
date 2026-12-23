@@ -65,7 +65,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
   const relatedWords = fullWord?.related_words || [];
 
   return createPortal(
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 150, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
+    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 100, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
       onClick={onClose}>
       {/* Title and buttons stay at the top, Hear it and Record it at the
           bottom; only the part between them scrolls. */}

@@ -42,7 +42,7 @@ const PAGE_SIZE = 60;
 // 60-card pages: each card is tall on a narrow screen, and Previous/Next
 // at the bottom of a very long page is easy to miss.
 const PHONE_BATCH = 15;
-const PHONE_QUERY = "(max-width: 768px)";
+const PHONE_QUERY = "(max-width: 767px)";
 
 // True on phone-width screens. Starts false so the server render and the
 // first client render agree, then follows the media query.
@@ -383,7 +383,7 @@ export default function DictionaryPage() {
   }, []);
 
   return (
-    <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px" }} className="fade-up">
+    <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px" }}>
 
       {/* Page header */}
       <Signboard className="page-signboard dictionary-board" chinese="词典" eyebrow="Dictionary" title="Search all five dialects">
@@ -421,7 +421,7 @@ export default function DictionaryPage() {
           onChange={e => setSearchQuery(e.target.value)}
           placeholder={isPhone ? "Search a word" : "Search meanings, romanisation, or Chinese characters in any dialect…"}
           aria-label="Search all dialects"
-          style={{ width: "100%", padding: "15px 52px 15px 48px", borderRadius: "var(--radius-md)", border: "2px solid var(--color-border)", fontSize: "1rem", fontFamily: "inherit", background: "var(--color-surface)", outline: "none", transition: "border-color 0.2s, box-shadow 0.2s" }}
+          style={{ width: "100%", padding: "15px 52px 15px 48px", borderRadius: "var(--radius-md)", border: "2px solid var(--color-border)", fontSize: "1rem", fontFamily: "inherit", background: "var(--color-surface)", transition: "border-color 0.2s, box-shadow 0.2s" }}
         />
         {searchQuery && (
           <button onClick={() => { setSearchQuery(""); setSearchDebouncedQuery(""); }}

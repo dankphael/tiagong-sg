@@ -24,7 +24,7 @@ export default function SinglishPage() {
   const cardPhrase = filtered[disCard] || filtered[0];
 
   return (
-    <div style={{ maxWidth: 1100, margin: "0 auto", padding: "40px 24px" }} className="fade-up">
+    <div style={{ maxWidth: 1100, margin: "0 auto", padding: "40px 24px" }}>
       {/* Header */}
       <Signboard className="page-signboard" chinese="星式英语" eyebrow="Singapore heritage" title="Dialects in Singlish">
         The Singlish we speak every day, at the market, in NS, at the kopitiam, is woven through with dialect. Find out where your favourite phrases really come from.
@@ -112,7 +112,7 @@ export default function SinglishPage() {
 
           {/* Expanded Detail Panel */}
           {disExpanded === cardPhrase.id && (
-            <div style={{ background: "white", borderRadius: 20, padding: 28, boxShadow: "0 4px 20px rgba(0,0,0,0.07)", border: "1px solid #EBE1CF", marginBottom: 24 }} className="fade-up">
+            <div style={{ background: "white", borderRadius: 20, padding: 28, boxShadow: "0 4px 20px rgba(0,0,0,0.07)", border: "1px solid #EBE1CF", marginBottom: 24 }}>
               <div style={{ display: "flex", gap: 12, marginBottom: 16, flexWrap: "wrap" }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.875rem", background: cardPhrase.dialectColor + "18", color: cardPhrase.dialectColor, padding: "5px 14px", borderRadius: 20, fontWeight: 700 }}><Mic size={13} /> {cardPhrase.dialect}</span>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.875rem", background: "#EBE1CF", color: "#5E4F3E", padding: "5px 14px", borderRadius: 20 }}><FolderOpen size={13} /> {cardPhrase.category}</span>
@@ -144,7 +144,7 @@ export default function SinglishPage() {
               value={disSearch}
               onChange={e => { setDisSearch(e.target.value); setDisExpanded(null); }}
               placeholder="Search phrases, meanings, or contexts (e.g. 'NS', 'food', 'sian')..."
-              style={{ width: "100%", padding: "16px 56px 16px 20px", borderRadius: 16, border: "2px solid " + (disSearch ? "#A3271F" : "#E3D7C3"), fontSize: "0.9375rem", fontFamily: "inherit", background: "white", outline: "none", boxShadow: "0 4px 20px rgba(0,0,0,0.06)", transition: "border 0.2s" }}
+              style={{ width: "100%", padding: "16px 56px 16px 20px", borderRadius: 16, border: "2px solid " + (disSearch ? "#A3271F" : "#E3D7C3"), fontSize: "0.9375rem", fontFamily: "inherit", background: "white", boxShadow: "0 4px 20px rgba(0,0,0,0.06)", transition: "border 0.2s" }}
             />
             <Search size={20} style={{ position: "absolute", right: 20, top: "50%", transform: "translateY(-50%)", color: "var(--color-text-faint)" }} />
           </div>
@@ -186,7 +186,7 @@ export default function SinglishPage() {
                     <div style={{ fontSize: "0.875rem", color: "#6E5B46", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{p.fullExplanation}</div>
                   )}
                   {disExpanded === p.id && (
-                    <div className="fade-up">
+                    <div>
                       <div style={{ fontSize: "0.875rem", color: "#5E4F3E", lineHeight: 1.7, marginBottom: 16 }}>{p.fullExplanation}</div>
                       <div style={{ fontSize: "0.875rem", color: "#6E5B46", fontWeight: 700, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>Examples:</div>
                       {p.examples.map((ex, i) => (

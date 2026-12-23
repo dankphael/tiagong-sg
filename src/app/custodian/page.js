@@ -71,10 +71,10 @@ export default function CustodianPage() {
 
   if (!isCustodian) {
     return (
-      <div style={{ maxWidth: 900, margin: "0 auto", padding: "48px 20px 0" }} className="fade-up">
+      <div style={{ maxWidth: 900, margin: "0 auto", padding: "48px 20px 0" }}>
         <div className="art-panel">
           <div className="art-panel-img">
-            <Image src="/images/page-custodian.webp" alt="" fill sizes="(max-width: 640px) 100vw, 450px" />
+            <Image src="/images/page-custodian.webp" alt="" fill sizes="(max-width: 640px) 100vw, 450px" preload />
           </div>
           <div className="art-panel-body">
             <div className="eyebrow">Language Custodians</div>
@@ -90,7 +90,7 @@ export default function CustodianPage() {
   }
 
   return (
-    <div style={{ maxWidth: 780, margin: "0 auto", padding: "48px 24px" }} className="fade-up">
+    <div style={{ maxWidth: 780, margin: "0 auto", padding: "48px 24px" }}>
       <CheckWordsCard style={{ marginTop: 0 }} />
       <Link href="/custodian/listen" className="card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 56, padding: "14px 18px", margin: "0 0 20px", textDecoration: "none", color: "var(--color-ink, #1B1511)", fontSize: "1.0625rem", fontWeight: 600 }}>
         <span>Listen to new recordings: {guestRecordingOn() ? "family links and guests" : "family links"}, one at a time</span><span aria-hidden="true">→</span>

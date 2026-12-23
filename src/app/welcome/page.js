@@ -88,7 +88,7 @@ export default function WelcomePage() {
   }
 
   return (
-    <div style={{ maxWidth: 640, margin: "0 auto", padding: "48px 24px", minHeight: "70vh" }} className="fade-up">
+    <div style={{ maxWidth: 640, margin: "0 auto", padding: "48px 24px", minHeight: "70vh" }}>
       {/* Progress dots */}
       <div style={{ display: "flex", gap: 8, justifyContent: "center", marginBottom: 40 }}>
         {STEPS.map((s, i) => (
@@ -150,7 +150,7 @@ export default function WelcomePage() {
                     wordId={staticPhraseId(dialect.id, "greetings", microCards[cardIndex]?.phrase || "")}
                     dialect={dialect.id} phrase={microCards[cardIndex]?.phrase}
                     className="btn-tts" mutedColor="rgba(255,255,255,0.6)"
-                    style={{ padding: "8px 20px", minHeight: 48, background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-pill)", color: "white" }} />
+                    style={{ padding: "8px 20px", minHeight: 48, background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-btn)", color: "white" }} />
                 </span>
               </div>
               <div className="card-face card-back" {...hiddenFaceProps(!flipped)} style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>
@@ -174,7 +174,7 @@ export default function WelcomePage() {
       {step === 2 && (
         <div style={{ textAlign: "center" }}>
           <div className="welcome-art">
-            <Image src="/images/welcome-complete-voices.webp" alt="A grandmother and her grandchild smiling over kopi, recording a greeting on a phone" fill sizes="(max-width: 640px) 100vw, 592px" />
+            <Image src="/images/welcome-complete-voices.webp" alt="A Singaporean grandmother and grandchild smiling over kopi while recording a dialect greeting together" fill sizes="(max-width: 768px) 92vw, 520px" preload />
           </div>
           <div className="eyebrow" style={{ marginBottom: 8 }}>Nice work!</div>
           <h1 className="display-1" style={{ fontSize: "2rem", marginBottom: 12 }}>You earned {earnedXp} points</h1>

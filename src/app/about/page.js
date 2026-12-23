@@ -50,7 +50,7 @@ export default function AboutPage() {
       {/* 1. HERO */}
       <div style={{ textAlign: "center", marginBottom: 56 }}>
         <div style={{ marginBottom: 28 }}>
-          <Image src="/logo/02-vertical-cropped.png" alt="tiagongSG" width={280} height={248} priority style={{ width: "100%", height: "auto", maxWidth: 280, margin: "0 auto" }} />
+          <Image src="/logo/02-vertical-cropped.png" alt="tiagongSG" width={280} height={248} preload style={{ width: "100%", height: "auto", maxWidth: 280, margin: "0 auto" }} />
         </div>
         <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2.75rem", fontWeight: 700, color: "#1B1511", lineHeight: 1.15, marginBottom: 14 }}>
           A language lost is a <em style={{ color: "#A3271F" }}>worldview lost.</em>
@@ -298,7 +298,7 @@ Best regards,
               const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject.replace(/^Subject: /, ""))}&body=${encodeURIComponent(rest.join("\n").trim())}`;
               return (
                 <a key={label} href={href}
-                  style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 48, padding: "0 18px", borderRadius: 999, background: "#FDF6EE", border: "1px solid #CDB894", color: "#1B1511", fontSize: "1rem", fontWeight: 600, textDecoration: "none" }}>
+                  style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 48, padding: "0 18px", borderRadius: "var(--radius-btn)", background: "#FDF6EE", border: "1px solid #CDB894", color: "#1B1511", fontSize: "1rem", fontWeight: 600, textDecoration: "none" }}>
                   <Mail size={18} color="#A3271F" aria-hidden="true" /> {label}
                 </a>
               );

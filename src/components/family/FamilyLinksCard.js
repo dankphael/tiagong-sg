@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from "react";
-import { Mic, Play, Copy, Send, X, UserPlus } from "lucide-react";
+import { Play, Copy, Send, X, UserPlus } from "lucide-react";
+import { FamilyLinkIcon } from "@/components/icons";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import { withVia } from "@/lib/referralClient";
@@ -185,7 +186,7 @@ export default function FamilyLinksCard() {
   return (
     <section id="family-link" className="card" style={{ padding: 20, marginTop: 16, scrollMarginTop: 80 }} aria-labelledby="family-links-title">
       <h2 id="family-links-title" style={{ fontSize: "1.25rem", color: "#1B1511", margin: "0 0 6px", display: "flex", alignItems: "center", gap: 8 }}>
-        <Mic size={20} color="#A3271F" aria-hidden="true" /><span style={{ fontFamily: "var(--font-chinese)", whiteSpace: "nowrap" }}>录音</span> Record with your family
+        <FamilyLinkIcon size={24} color="#A3271F" /><span style={{ fontFamily: "var(--font-chinese)", whiteSpace: "nowrap" }}>录音</span> Record with your family
       </h2>
       <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.55 }}>
         Help an older family member record words in their dialect. Make a link and send it to them on WhatsApp.

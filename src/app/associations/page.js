@@ -5,7 +5,7 @@ import { huayKuan } from "@/data/staticData";
 import Signboard from "@/components/Signboard";
 import Image from "next/image";
 
-// Each association's seal (public/icons/ui/seal-*.svg), by its dialect.
+// Each association's seal (public/icons/seal-*.svg), by its dialect.
 const SEALS = ["hokkien", "teochew", "cantonese", "hakka", "hainanese", "foochow"];
 
 // "+65 6222 8212 (Main)" -> { number: "+65 6222 8212", note: "Main" }
@@ -50,7 +50,7 @@ export default function AssociationsPage() {
             {/* Card header */}
             <div style={{ display: "flex", gap: 12, alignItems: "flex-start", marginBottom: 14 }}>
               {SEALS.includes(hk.dialect) && (
-                <Image src={`/icons/ui/seal-${hk.dialect}.svg`} alt="" width={48} height={48} unoptimized style={{ flexShrink: 0 }} />
+                <Image src={`/icons/seal-${hk.dialect}.svg`} alt="" width={48} height={48} unoptimized style={{ flexShrink: 0 }} />
               )}
               <div style={{ flex: 1 }}>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.0625rem", fontWeight: 700, color: "#1B1511", lineHeight: 1.3, margin: "0 0 4px" }}>{hk.name}</h3>

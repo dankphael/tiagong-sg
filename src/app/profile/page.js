@@ -76,11 +76,11 @@ export default function ProfilePage() {
   }
 
   return (
-    <div style={{ maxWidth: 680, margin: "0 auto", padding: "48px 24px" }} className="fade-up">
+    <div style={{ maxWidth: 680, margin: "0 auto", padding: "48px 24px" }}>
       {!ready ? (
         <div className="card shimmer" style={{ padding: 36, height: 220, background: "#EBE1CF" }} />
       ) : currentUser ? (
-        <div className="fade-up">
+        <div>
           {profileEditMode ? (
             <div className="card" style={{ padding: 32 }}>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "#1B1511", marginBottom: 20 }}>Edit Profile</div>

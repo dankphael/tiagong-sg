@@ -170,7 +170,7 @@ export default function PeoplePage({ searchParams }) {
     return (
       <div className="art-panel" style={{ maxWidth: 900, margin: "0 auto" }}>
         <div className="art-panel-img">
-          <Image src="/images/record-elder.webp" alt="" fill sizes="(max-width: 640px) 100vw, 450px" />
+          <Image src="/images/record-elder.webp" alt="" fill sizes="(max-width: 640px) 100vw, 450px" preload />
         </div>
         <div className="art-panel-body">
           <h2>Meet a Sin Seh</h2>
@@ -248,7 +248,7 @@ export default function PeoplePage({ searchParams }) {
       )}
 
       {requestTo && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 200, display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}
+        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 100, display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}
           onClick={closeRequest}>
           <div ref={requestRef} role="dialog" aria-modal="true" aria-labelledby={requestTitleId} tabIndex={-1} className="card"
             style={{ padding: 32, maxWidth: 480, width: "100%", maxHeight: "85vh", overflowY: "auto", outline: "none" }}

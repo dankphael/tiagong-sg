@@ -208,7 +208,7 @@ export default function ContributePage({ searchParams }) {
   ];
 
   return (
-    <div className="contribute-page fade-up">
+    <div className="contribute-page">
       <Signboard className="page-signboard" chinese="一字一音" eyebrow="Add what you know" title="Contribute">
         This dictionary is written by everyone who speaks it. Every word, recording and example you add is credited to you and earns Builder points.
       </Signboard>

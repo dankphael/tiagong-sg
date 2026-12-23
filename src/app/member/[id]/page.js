@@ -71,7 +71,7 @@ export default function MemberPage() {
   const memberSince = profile.memberSince ? new Date(profile.memberSince).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : null;
 
   return (
-    <div style={{ maxWidth: 640, margin: '0 auto', padding: '32px 20px' }} className="fade-up">
+    <div style={{ maxWidth: 640, margin: '0 auto', padding: '32px 20px' }}>
       <div className="card" style={{ padding: 32, marginBottom: 20, textAlign: 'center' }}>
         <div style={{ fontSize: "3.5rem", marginBottom: 10 }}>{getAvatar(profile.gender, profile.role)}</div>
         <div style={{ fontFamily: 'var(--font-serif)', fontSize: "1.625rem", color: 'var(--color-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, flexWrap: 'wrap' }}>

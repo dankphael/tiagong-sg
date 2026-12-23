@@ -104,7 +104,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
       </div>
       <div style={{ textAlign: "center", marginBottom: 20 }}>
         <HearItButton dialect={dialectId} phrase={exercise.sentence.replace('___', exercise.options[exercise.correctIndex] || '')} label="Hear full sentence"
-          style={{ padding: "8px 20px", background: "white", border: `2px solid ${dialect.color}40`, borderRadius: 20, color: dialect.color, display: "inline-flex" }} />
+          style={{ padding: "8px 20px", background: "white", border: `2px solid ${dialect.color}40`, borderRadius: "var(--radius-btn)", color: dialect.color, display: "inline-flex" }} />
       </div>
 
       {/* Result feedback */}

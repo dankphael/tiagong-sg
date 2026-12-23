@@ -115,7 +115,7 @@ export default function ReverseCards({ dialect, dialectId, selectedCategory, onS
             <span onClick={(e) => e.stopPropagation()} style={{ display: "flex", justifyContent: "center", marginTop: 10 }}>
               <HearItButton wordId={cardWordId} dialect={dialectId} phrase={card.phrase} label="Hear pronunciation" align="center"
                 className="btn-tts" mutedColor="rgba(255,255,255,0.92)"
-                style={{ minHeight: 44, padding: "8px 20px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 20, color: "white" }} />
+                style={{ minHeight: 44, padding: "8px 20px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-btn)", color: "white" }} />
             </span>
           </>
         )}
