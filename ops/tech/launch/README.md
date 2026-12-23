@@ -2,14 +2,17 @@
 
 For the release PR from `integration/next` to `main`. Written by Engineer 2, 23 Dec 2026. The database steps are explained in `ops/tech/migration-day.md`.
 
-**Nothing here runs until the owner says yes to the merge.**
+**Nothing here runs until the owner says yes to the merge.** The owner decided on 23 Dec that the launch waits for the new design (`ux/prescription`), so the release carries both.
 
 ## Before the day
 
-- [ ] The switch that turns guest recording off is in `integration/next`, and the click-through has passed.
+- [x] The switch that turns guest recording off is in `integration/next`.
 - [x] The real contact email is in `src/lib/contact.js`, the only place it is set. Every page reads it from there.
 - [ ] The dates on /privacy and /terms are the launch date.
-- [ ] The owner has done the phone test (`phone-test.md`).
+- [ ] #211, the separate fix, is live, and `main` is merged back into `integration/next`.
+- [ ] The new design is merged into `integration/next`, and Part 5 passes at all three sizes (`scripts/local-e2e/part5.sh`), apart from anything the GM has ruled on.
+- [ ] The click-through is done again on the finished design. The one on 23 Dec was before it.
+- [ ] The phone-test copy is moved to the finished design and rehearsed there. Then the owner does the phone test once (`phone-test.md`).
 - [x] `CRON_SECRET` is set for the live site in Vercel (checked 23 Dec, name only). Whether the daily job runs can only be seen after launch.
 
 ## The day, in order
