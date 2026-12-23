@@ -14,7 +14,7 @@ import PrivateVoiceNote from "@/components/PrivateVoiceNote";
 import { ensureGuidelines } from "@/lib/guidelines";
 import { guestRecordingOn } from "@/lib/guestRecording";
 import { useTextScale } from "@/lib/useTextScale";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import ContactLink from "@/components/ContactLink";
 import { readVisit, saveVisit, updateVisit, endVisit, visitOver } from "@/lib/guestVisit";
 import { Ask, WhoHears, SomeoneElse } from "@/components/record/GuestVisit";
 import { countRecording } from "@/lib/referralClient";
@@ -377,8 +377,8 @@ export default function RecordWord({ word, dialect }) {
                     <strong>{sentCount === 1 ? "This code deletes this recording." : `This one code deletes these ${sentCount} recordings.`}</strong>{" "}It stays the same if you record more within 30 minutes. After that you get a new code, and this one still deletes {sentCount === 1 ? "this recording" : "these recordings"}. Write it down or copy it before you close or refresh this page: we can&apos;t show it to you again.
                   </p>
                   <p style={{ ...t20, color: "#5E4F3E", margin: 0 }}>
-                    <span style={{ ...zh, display: "block" }}>以后想删除录音，请把删除码用电邮发到 {CONTACT_EMAIL}。如果只想删除一个词，请告诉我们是哪个词。</span>
-                    To delete your recordings later, email the code to {CONTACT_EMAIL}. If you want only one word deleted, tell us which.
+                    <span style={{ ...zh, display: "block" }}>以后想删除录音，请把删除码用电邮发到 <ContactLink />。如果只想删除一个词，请告诉我们是哪个词。</span>
+                    To delete your recordings later, email the code to <ContactLink />. If you want only one word deleted, tell us which.
                   </p>
                 </div>
               </>

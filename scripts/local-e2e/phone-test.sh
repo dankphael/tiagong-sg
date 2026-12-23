@@ -5,6 +5,9 @@
 # separate step in that file. Ctrl-C stops it and deletes the recordings.
 set -e
 cd "$(dirname "$0")"
+# Start again with an empty environment, so no setting from this Terminal
+# (a live database, a key) can reach the test site.
+[ -n "$PHONE_TEST_CLEAN" ] || exec env -i PHONE_TEST_CLEAN=1 HOME="$HOME" PATH="$PATH" TMPDIR="${TMPDIR:-/tmp}" LANG="${LANG:-en_US.UTF-8}" /bin/sh "$PWD/$(basename "$0")"
 export E2E_DB_PORT=54790 E2E_PORT=3790
 . ./env.sh
 # env.sh's secret is in this public repo, so use one made up for this run.
