@@ -17,10 +17,12 @@ const KIND_LABELS = {
 // strip: accepted contributions (word_variants, which only exist for
 // accepted ones) plus new members. Two separate queries unioned in JS
 // (simpler than a SQL UNION across differently-shaped tables) and merged by
-// timestamp, newest first, capped at 30.
-export async function GET() {
+// timestamp, newest first, capped at 30. With ?total=1 it answers
+// { items, members }, where members is how many people have joined.
+export async function GET(req) {
   try {
-    const [variants, members] = await Promise.all([
+    const wantTotal = new URL(req.url).searchParams.get('total') === '1';
+    const [variants, members, total] = await Promise.all([
       query(
         `SELECT wv.word_id, wv.dialect, wv.variant_type, wv.contributor_name, wv.created_at, c.family_link_id, c.payload->>'source' AS clip_source,
                 u.id AS member_id, u.first_name, u.last_name, ${creditColumns('u')}
@@ -34,6 +36,7 @@ export async function GET() {
          WHERE NOT COALESCE(u.deactivated, false)
          ORDER BY created_at DESC LIMIT 10`
       ),
+      wantTotal ? query(`SELECT COUNT(*)::int AS n FROM users WHERE NOT COALESCE(deactivated, false)`) : null,
     ]);
 
     const items = [
@@ -62,7 +65,7 @@ export async function GET() {
       })),
     ].sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 30);
 
-    return Response.json(items, {
+    return Response.json(wantTotal ? { items, members: total.rows[0].n } : items, {
       status: 200,
       headers: { 'Cache-Control': 'public, max-age=60' },
     });

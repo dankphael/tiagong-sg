@@ -17,16 +17,16 @@ import SpeedRound from "@/components/games/SpeedRound";
 import DailyChallenge from "@/components/games/DailyChallenge";
 import ReverseCards from "@/components/games/ReverseCards";
 import Review from "@/components/games/Review";
-import { ArrowLeft, ArrowUp, Flame } from "lucide-react";
+import { ArrowLeft, Flame } from "lucide-react";
 
 const ALL_MODES = [
-  { mode: "flashcards", art: "game-flashcards", label: "Flashcards", desc: "Tap to flip & learn" },
-  { mode: "situational-quiz", art: "game-story-quiz", label: "Story Quiz", desc: "Real-life scenarios" },
-  { mode: "completing-sentence", art: "game-fill-blank", label: "Fill in the blank", desc: "Complete sentences" },
-  { mode: "speed-round", art: "game-speed-round", label: "Speed round", desc: "60 seconds" },
-  { mode: "daily-challenge", art: "game-daily", label: "Daily Challenge", desc: "10 questions" },
-  { mode: "reverse-cards", art: "game-reverse", label: "English to dialect", desc: "See English, pick the dialect" },
-  { mode: "review", art: "game-review", label: "Review", desc: "Cards you don't know yet" },
+  { mode: "flashcards", label: "Flashcards" },
+  { mode: "situational-quiz", label: "Story Quiz" },
+  { mode: "completing-sentence", label: "Fill in Blank" },
+  { mode: "speed-round", label: "Speed Round" },
+  { mode: "daily-challenge", label: "Daily" },
+  { mode: "reverse-cards", label: "Reverse" },
+  { mode: "review", label: "Review" },
 ];
 
 function LearnDialectContent() {
@@ -39,7 +39,7 @@ function LearnDialectContent() {
   // Story Quiz only shows where there are checked stories (learnModes.js).
   const MODES = ALL_MODES.filter(m => hasLearnMode(m.mode, dialectId));
 
-  const { xp, streak, setSelectedDialect, loadDictionary, currentUser } = useApp();
+  const { xp, streak, setSelectedDialect, loadDictionary } = useApp();
 
   useEffect(() => {
     if (dialect) setSelectedDialect(dialect.id);
@@ -52,29 +52,22 @@ function LearnDialectContent() {
   // Which mode (if any) should auto-start itself from a deep link, e.g.
   // /learn/hokkien?mode=daily-challenge from the home dashboard's "Today's
   // Challenge" card. Read once — after that, switching modes normally
-  // via the mode grid should never auto-start anything.
+  // via the mode bar should never auto-start anything.
   const [autoStartMode, setAutoStartMode] = useState(null);
 
-  // On a phone the game sits below the tile grid, a screen or more down,
-  // so picking a tile used to look like nothing happened. Picking one now
-  // brings its game into view (and focus, for keyboard/screen-reader users).
-  const tilesRef = useRef(null);
+  // The bar sits right above the game. A switch from further down the page
+  // (such as "Try Story Quiz") brings it back into view.
+  const barRef = useRef(null);
   const gameRef = useRef(null);
-  const [jumpToGame, setJumpToGame] = useState(0);
-  useEffect(() => {
-    if (!jumpToGame || !gameRef.current) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    gameRef.current.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    gameRef.current.focus({ preventScroll: true });
-  }, [jumpToGame]);
   function pickMode(mode) {
     setLessonMode(mode);
-    setJumpToGame(n => n + 1);
+    if (barRef.current?.getBoundingClientRect().top < 64) barRef.current.scrollIntoView({ behavior: "instant", block: "start" });
+    gameRef.current?.focus({ preventScroll: true });
   }
-  function backToTiles() {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    tilesRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  }
+  useEffect(() => {
+    const bar = barRef.current, on = bar?.querySelector('[aria-pressed="true"]');
+    if (on) bar.scrollLeft = on.offsetLeft - bar.offsetLeft - 16;
+  }, [lessonMode]);
 
   useEffect(() => {
     // Accepts the names used in links too (?mode=fill-in-blank and so on).
@@ -92,53 +85,26 @@ function LearnDialectContent() {
   }
 
   return (
-    <div style={{ maxWidth: 760, margin: "0 auto", padding: "32px 20px" }}>
+    <div style={{ maxWidth: 760, margin: "0 auto", padding: "16px 20px 32px" }}>
 
-      {/* Dialect header */}
-      <h1 className="sr-only">Learn {dialect.name}</h1>
-      <div className="learn-header" style={{ "--seal-color": dialect.color }}>
-        <Image src={`/images/emblem-${dialect.id}.webp`} alt="" width={72} height={72} className="learn-header-emblem" preload />
+      <div className="learn-header learn-header--compact" style={{ "--seal-color": dialect.color }}>
+        <Image src={`/images/emblem-${dialect.id}.webp`} alt="" width={48} height={48} className="learn-header-emblem" preload />
         <DialectSwitcher dialect={dialect} />
-        <button className="btn-secondary" onClick={() => router.push("/learn")} style={{ fontSize: "0.875rem", padding: "8px 16px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6 }}>
+        <button className="btn-secondary learn-all" onClick={() => router.push("/learn")}>
           <ArrowLeft size={15} aria-hidden /> All dialects
         </button>
       </div>
 
-      {/* A first step for signed-out beginners, who otherwise face seven
-          games and thirty topics with no obvious place to start. */}
-      {!currentUser && (
-        <p className="learn-first-step">
-          New to {dialect.name}?{" "}
-          <button type="button" onClick={() => { setSelectedCategory("greetings"); pickMode("flashcards"); }}>
-            Start with Greetings
-          </button>
-          : a few cards, about two minutes.
-        </p>
-      )}
-
-      {/* Mode picker: one illustrated tile per game */}
-      <div className="game-tiles" role="group" aria-label="Choose a way to learn" ref={tilesRef}>
-        {MODES.map(({ mode, art, label, desc }) => (
-          <button key={mode} type="button" aria-pressed={lessonMode === mode}
-            className={`game-tile${lessonMode === mode ? " active" : ""}`}
-            style={{ "--seal-color": dialect.color }}
-            onClick={() => pickMode(mode)}>
-            <Image src={`/images/${art}.webp`} alt="" width={88} height={88} className="game-tile-art" />
-            <span className="game-tile-label">{label}</span>
-            <span className="game-tile-desc">{desc}</span>
-          </button>
+      <div className="pill-strip mode-bar" role="group" aria-label="Choose a way to learn" ref={barRef} style={{ "--seal-color": dialect.color }}>
+        {MODES.map(({ mode, label }) => (
+          <button key={mode} type="button" className="strip-pill" aria-pressed={lessonMode === mode} onClick={() => pickMode(mode)}>{label}</button>
         ))}
       </div>
 
       {/* Every game mounts exclusively — switching modes unmounts the
           previous game, which resets all of its state for free. */}
       <section ref={gameRef} tabIndex={-1} className="game-area" aria-label={MODES.find(m => m.mode === lessonMode)?.label}>
-      <div className="game-area-head">
-        <h2>{MODES.find(m => m.mode === lessonMode)?.label}</h2>
-        <button type="button" className="game-area-back" onClick={backToTiles}>
-          <ArrowUp size={16} aria-hidden /> Choose another game
-        </button>
-      </div>
+      <h2 className="sr-only">{MODES.find(m => m.mode === lessonMode)?.label}</h2>
       {lessonMode === "flashcards" && (
         <Flashcards dialect={dialect} dialectId={dialectId} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} onSwitchMode={pickMode} />
       )}
@@ -158,7 +124,7 @@ function LearnDialectContent() {
         <ReverseCards dialect={dialect} dialectId={dialectId} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} autoStart={autoStartMode === "reverse-cards"} onSwitchMode={pickMode} />
       )}
       {lessonMode === "review" && (
-        <Review dialect={dialect} dialectId={dialectId} autoStart={autoStartMode === "review"} />
+        <Review dialect={dialect} dialectId={dialectId} autoStart={autoStartMode === "review"} onSwitchMode={pickMode} />
       )}
       </section>
 

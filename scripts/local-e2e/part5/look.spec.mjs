@@ -112,9 +112,10 @@ one(`5.5 /dictionary?word=${WORD}: scrolling reaches Comment, nothing cut off`, 
 
 one('5.5 messages stay 12px inside the screen', async page => {
   await open(page, '/dictionary'); await page.evaluate(() => { Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); });
-  // Signed out, "Suggest an edit" shows the "Sign in to…" message.
+  // Signed out, Save shows "Sign in to save entries" and stays on the page.
+  // ("Suggest an edit" moves to /signin, and a change of page clears the message.)
   await open(page, `/dictionary?word=${WORD}`);
-  await page.getByRole('dialog').getByRole('button', { name: /suggest an edit/i }).click();
+  await page.getByRole('dialog').getByRole('button', { name: /^save|bookmark/i }).first().click();
   const toast = page.locator('.toast-region .toast, .toast-in').first();
   await toast.waitFor({ timeout: 4000 }).catch(() => fail('no message appeared'));
   await page.waitForTimeout(350);

@@ -99,7 +99,7 @@ async function fetchVoices(from, to, signedIn) {
 }
 
 // GET ?board=learners|builders&dialect=<display name, optional> — public
-// weekly leaderboard. If an auth token is present, includes the caller's
+// weekly leaderboard; &period=all counts every week instead of this one. If an auth token is present, includes the caller's
 // own rank even when outside the top 10.
 export async function GET(req) {
   try {
@@ -111,7 +111,8 @@ export async function GET(req) {
     const currentWeekStart = weekStartUtc(0).toISOString();
     const prevWeekStart = weekStartUtc(1).toISOString();
 
-    const currentRows = await fetchBoard(board, dialect, currentWeekStart);
+    const allTime = searchParams.get('period') === 'all';
+    const currentRows = await fetchBoard(board, dialect, allTime ? '1970-01-01T00:00:00Z' : currentWeekStart);
 
     // Last week's champions use the closed window [prevWeekStart, currentWeekStart).
     const [champRows, voices] = await Promise.all([
