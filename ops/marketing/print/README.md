@@ -11,7 +11,6 @@
 - [x] Screenshots retaken on 21 Dec from a local copy of #135 (at `32c763d`, which includes #134) with #130 and #132 merged in. The question reads 大家 / everyone. Retake them if the `/r` or Profile screens change again before launch.
 - [ ] The real QR code is in, opening `tiagongsg.com/sprint?from=poster` (needs #115 and #118 live), and test-scanned from 1 m.
 - [x] The CLO has checked the QR sheet's new Chinese lines (#104 §2).
-- [x] The contact address is on both sheets and in the app (`src/lib/contact.js`). "Delete any time" depends on it: a guest who deletes later emails in the delete code, which the app shows only once.
 - [ ] The venue's name is filled in on the QR sheet.
 - [ ] The owner has approved both, and the red "draft" box is removed.
 
