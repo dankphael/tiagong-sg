@@ -1,8 +1,8 @@
 # Elder-first copy (drafts)
 
-> ⚠️ **No guest recording at launch (owner, 23 Dec):** people sign in to record, or use a family link, which needs no account. Every line below about recording without an account is out of date: don't use it. See `ux-handoff-copy.md` section 15.
+> ⚠️ **No guest recording at launch (owner, 23 Dec):** people sign in to record, or use a family link, which needs no account. The lines below were corrected on 23 Dec. See `ux-handoff-copy.md` section 15.
 
-> ⚠️ **Family links (owner decision, 21 Dec):** a Yes recording is public straight away; No stays private. The consent text below says this. **Guests (no account):** the owner decided their recordings are checked before they go public. For guests only, say "We check it before anyone else hears it" / 别人听到之前，检查的人会先听. Don't use the family-link consent text for guests. For signed-in recording, the app's wording (#98) wins.
+> ⚠️ **Family links (owner decision, 21 Dec):** a Yes recording is public straight away; No stays private. The consent text below says this. For signed-in recording, the app's wording (#98) wins.
 
 For the new focus in `ops/status/elder-first-plan.md` (PR #42): get older native speakers recording and checking words. These are drafts only. The owner approves anything public, and nothing here is posted.
 
@@ -41,7 +41,7 @@ Small line: *Record with your parents or grandparents. It takes 2 minutes.*
 - On phones both buttons sit above the bottom tab bar; the plan lists this fix.
 - Main button labels to choose from: "Record a word" (A), "Add your voice" (B), or "Record 5 words" (goes with the sprint and the QR sheet).
 - Secondary: "Start learning" or "Learn a dialect".
-- Record leads to sign-in today, and to the family link or guest path once the CTO builds them.
+- Record opens a choice of dialects, then a word. People sign in to record it, or make a family link for an older relative.
 
 **Progress line once recordings exist:** "**12 of N words** recorded by real speakers. Thank you, Founding Contributors." Change "0" to "only 3" style wording at 1–9 only if the owner wants it.
 
@@ -59,7 +59,7 @@ Show it beside every Record button (short version) and on `/signin` and the firs
 > - **What we do with it:** we keep your voice recording so people can hear how the word is really said. If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only the family member who sent you this link and the people checking words can hear it.
 >   *(True for the family link. Today's signed-in recording is public straight away, so the app uses #98's wording; follow #98.)*
 > - **Your name:** you choose what we show: your name, a nickname, or nothing at all.
-> - **Deleting:** you can delete any of your recordings yourself, any time, from your profile. Or email [project email] and we'll do it for you.
+> - **Deleting:** you can delete any of your recordings yourself, any time, from your profile. Or email tiagongsingapore@gmail.com and we'll do it for you.
 > - **We never** sell your voice, use it for adverts or share it with other companies.
 > - Under 18? Ask a parent first.
 >
@@ -91,8 +91,8 @@ Used at clan associations, Active Ageing Centres and community centres. Print on
 │  drafts. We need real voices like yours.      │
 │                                               │
 │  ┌─────────────┐   1. Scan with your phone    │
-│  │             │   2. Say 5 words             │
-│  │  [QR CODE]  │   3. Done! About 2 minutes   │
+│  │             │   2. Sign in with Google      │
+│  │  [QR CODE]  │   3. Say 5 words             │
 │  │  4 × 4 cm+  │   [CLO 中文 for the 3 steps] │
 │  └─────────────┘                              │
 │  tiagongsg.com/sprint?from=poster             │  ← printed URL for typing
@@ -101,13 +101,20 @@ Used at clan associations, Active Ageing Centres and community centres. Print on
 │  ✓ Delete any time  [CLO 中文]                │
 │                                               │
 │  Need help? Ask a grandchild, or:             │
-│  [venue/host name] · [project email]          │  ← blank box to fill in
+│  [venue/host name]                            │
+│  tiagongsingapore@gmail.com                   │  ← blank box to fill in
 └──────────────────────────────────────────────┘
 ```
 
-- **QR:** placeholder. It will open `tiagongsg.com/sprint?from=poster`: the first-100 list, where anyone can pick a dialect and record without an account (needs #115 and #118 live). Print the line "No account needed: we check those recordings before anyone else hears them." Test-scan from 1 m before printing.
+- **QR:** placeholder. It will open `tiagongsg.com/sprint?from=poster`: the first-100 list, where a member picks a dialect and records. Test-scan from 1 m before printing.
+- **Signing in:** the sheet must say that you sign in with Google to record, and that an older relative can record through a family link without an account. New lines, replacing "No account needed" and "Done! About 2 minutes" (**[中文]**):
+  - Step 1: Scan with your phone
+  - Step 2: Sign in with Google. It's free.
+  - Step 3: Pick your dialect and say 5 words
+  - Under the web address: Your recording is public as soon as you send it, with your first name. You can change the name in your profile.
+  - In the help box: **No Google account?** Ask a family member to sign in at tiagongsg.com and send you a link. You tap it and record, without signing in.
 - **Text:** no photos of people, no dialect words on the sheet (each would need its own CLO check).
-- **Under 18:** the sheet says "Please ask an adult in your family to record" / 请让家里的大人来录音, the same as the app, which doesn't let under-18s record without an account.
+- **Under 18:** the sheet says "Please ask an adult in your family to record" / 请让家里的大人来录音. Members aged 13 to 17 can record, but only the people checking words can hear them.
 - **中文 for the sheet:** in PR #104 (`ops/linguistics/elder-first-zh.md`). The headline stays 您的方言，值得被听见.
 - Pairs with the earlier "Record our elders" event poster (PR #62); this sheet is the standing one for a notice board.
 
@@ -216,7 +223,7 @@ Two conditions carried over from the English:
 | Paragraph (22 pt) | tiagongSG 是一个免费网站，教大家学福建话、潮州话、广东话、客家话和海南话。现在网站上的词语都是电脑写的草稿。我们需要像您这样真正会说的人来录音。 | tiagongSG is a free website… We need real voices like yours. |
 | Step 1 | 1. 用手机扫描二维码 | Scan with your phone |
 | Step 2 | 2. 说 5 个词 | Say 5 words |
-| Step 3 | 3. 完成！大约 2 分钟 | Done! About 2 minutes |
+| ~~Step 3~~ | ~~3. 完成！大约 2 分钟~~ | ~~Done! About 2 minutes~~ Replaced: see section 3 |
 | Ticks | ✓ 免费　✓ 没有广告　✓ 可以用化名　✓ 随时可以删除 | Free · No adverts · Use a nickname · Delete any time |
 | Help | 需要帮忙？可以请孙儿帮忙，或者联系： | Need help? Ask a grandchild, or: |
 | Under 18 (optional) | 未满 18 岁？请先问父母。 | Under 18? Ask a parent first. |

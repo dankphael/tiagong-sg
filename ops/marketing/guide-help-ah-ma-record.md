@@ -62,7 +62,7 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 ---
 
 **Small print at the bottom (both languages, 16 pt): [CLO 中文]**
-> If you tapped Yes, your recordings are public as soon as you send them. No name is shown unless your family chose one or you added one. Your family member can delete these recordings for you, any time. tiagongsg.com · [project email]
+> If you tapped Yes, your recordings are public as soon as you send them. No name is shown unless your family chose one or you added one. Your family member can delete these recordings for you, any time. tiagongsg.com · tiagongsingapore@gmail.com
 
 ---
 
