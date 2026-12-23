@@ -1,5 +1,6 @@
 'use client';
 
+import InAppNotice from "@/components/InAppNotice";
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
@@ -22,8 +23,10 @@ export function AgeGatedSignIn({ children }) {
   const answered = useSyncExternalStore(noop, () => !!readAgeAnswer(), () => false);
 
   if (under13) return <Under13Note />;
-  if (answered) return children;
+  if (answered) return <><InAppNotice />{children}</>;
   return (
+    <>
+    <InAppNotice />
     <AgeQuestion
       onAnswer={({ birthYear, birthMonth }) => {
         const age = ageFromBirth(birthYear, birthMonth);
@@ -35,6 +38,7 @@ export function AgeGatedSignIn({ children }) {
         rerender(n => n + 1);
       }}
     />
+    </>
   );
 }
 
