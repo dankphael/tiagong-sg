@@ -34,7 +34,7 @@ This is for Community's clan association outreach. Chinese comes first. Make it 
 > 免费参加。录音前会先征求同意，不愿意录可以只来听。
 > Free. We always ask before recording, and you're welcome just to listen.
 
-**8. Footer:** tiagongSG logo, a QR code to `tiagongsg.com/?from=poster`, and **[project email]**.
+**8. Footer:** tiagongSG logo, a QR code to `tiagongsg.com/?from=poster`, and **tiagongsingapore@gmail.com**.
 
 ## Notes
 - The QR code uses the referral label `poster`, already on the CTO's list, so the count shows how many people came from posters.

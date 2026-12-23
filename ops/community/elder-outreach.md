@@ -144,7 +144,7 @@ Chinatown AACs.
 > We'd bring printed sheets, do all the setting up, and send everyone a
 > thank-you. Could I call or visit to explain? Thank you very much.
 >
-> [owner's first name], tiagongSG · [project email]
+> [owner's first name], tiagongSG · tiagongsingapore@gmail.com
 
 ### 中文 (checked by the CLO, 2026-12-22)
 
@@ -164,7 +164,7 @@ Chinatown AACs.
 > 我们会带打印好的资料，负责所有准备工作，也会向每一位表示感谢。可否让我打电话或登门说明？
 > 非常感谢！
 >
-> [名字]，tiagongSG · [project email]
+> [名字]，tiagongSG · tiagongsingapore@gmail.com
 
 **Follow-up** after 7 days if no reply: one short polite line, or a phone
 call. Then wait a month. Never more than two follow-ups.
@@ -194,7 +194,7 @@ call. Then wait a month. Never more than two follow-ups.
   [centre]" for centre sessions). They may choose a nickname if they want.
 - We don't take their phone number, IC, address or photo.
 - Anyone can ask us to delete a recording, any time, no reason needed:
-  tell the person who made the link, the centre staff, or [project email].
+  tell the person who made the link, the centre staff, or tiagongsingapore@gmail.com.
 - The recording is used only on the tiagongSG website and app. We ask before
   using it anywhere else.
 

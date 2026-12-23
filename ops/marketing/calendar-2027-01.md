@@ -24,7 +24,7 @@
 
 ## Week 0: 4–10 Jan (set-up, nothing posted)
 
-- [ ] Owner: create the Instagram account, the linked Facebook Page and the TikTok account (decided 19 Dec). Use the bio below; put [project email] in each profile's contact field once that address exists.
+- [ ] Owner: create the Instagram account, the linked Facebook Page and the TikTok account (decided 19 Dec). Use the bio below; put tiagongsingapore@gmail.com in each profile's contact field.
 - [ ] Owner: make two Canva templates: square word card (1080×1080) and vertical video cover (1080×1920), in the site's cream, deep red and gold.
 - [x] CLO: sign-off done on 19 Dec (see the rules above). Still open: the Teochew 食飽未 spelling (`[CLO hold]`, week 1) and 新年快乐 (week 4).
 - [x] CLO: Teochew 食飽未 approved as ziah8 ba2 bhuê7 (20 Dec).

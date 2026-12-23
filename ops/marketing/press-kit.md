@@ -1,6 +1,6 @@
 # tiagongSG press and partner kit
 
-For journalists, clan associations, schools and community partners. Facts are as of **20 December 2026**; update the numbers before each use. Contact: **[project email]**.
+For journalists, clan associations, schools and community partners. Facts are as of **20 December 2026**; update the numbers before each use. Contact: **tiagongsingapore@gmail.com**.
 
 ## In 50 words
 tiagongSG (tiagongsg.com) is a free website, with no ads, that helps Singapore families learn Hokkien, Teochew, Cantonese, Hakka and Hainanese. Learners use flashcards, quizzes and a dictionary. Native speakers correct words and record their pronunciation, so the dialects our grandparents spoke are still heard, and spoken, by the grandchildren.
@@ -44,16 +44,16 @@ Please don't describe tiagongSG as "verified", "authoritative" or "recorded by n
   - free use of the site and its material for their own programmes.
 
 ## Images and links
-- Website: tiagongsg.com. Logo and illustrations: ask at [project email]. Please don't take them from the site.
+- Website: tiagongsg.com. Logo and illustrations: ask at tiagongsingapore@gmail.com. Please don't take them from the site.
 - People's photos or voices appear only with their written consent.
 
-**Contact:** [project email]
+**Contact:** tiagongsingapore@gmail.com
 
 ---
 
 # 中文版（供会馆等华文单位使用）
 
-以下中文由英文版翻译，正式使用前需请 CLO 审阅 `[CLO check: Chinese]`。数据截至 **2026 年 12 月 20 日**。联系电邮：**[project email]**。
+以下中文由英文版翻译，正式使用前需请 CLO 审阅 `[CLO check: Chinese]`。数据截至 **2026 年 12 月 20 日**。联系电邮：**tiagongsingapore@gmail.com**。
 
 ## 50 字简介
 tiagongSG（tiagongsg.com）是一个免费、无广告的网站，帮助新加坡家庭一起学习福建话、潮州话、广东话、客家话和海南话。学习者用字卡、小测验和词典学习；会讲方言的人可以修正词条、录下读音，让孙辈也能听到、说出祖辈的乡音。

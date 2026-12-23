@@ -9,6 +9,8 @@ import { CountUp } from "@/components/ui";
 import { useApp } from "@/components/AppProvider";
 import { dialects, huayKuan } from "@/data/staticData";
 import { dictionaryWordCount } from "@/lib/wordCount";
+import { CONTACT_EMAIL } from "@/lib/contact";
+import ContactLink from "@/components/ContactLink";
 
 export default function AboutPage() {
   const router = useRouter();
@@ -233,7 +235,7 @@ export default function AboutPage() {
           <p style={{ color: "#5E4F3E", fontSize: "1rem", lineHeight: 1.7, marginBottom: 16, maxWidth: "65ch" }}>
             Spotted a translation error? Flag it directly on the entry in the <Link href="/dictionary" style={{ color: "#A3271F", fontWeight: 700 }}>Dictionary</Link> — no email needed.
             For everything else, email us directly at{" "}
-            <a href="mailto:raphaeleeingwi@gmail.com" style={{ color: "#A3271F", fontWeight: 700, textDecoration: "none" }}>raphaeleeingwi@gmail.com</a>
+            <ContactLink />
             {" "}or tap one of these:
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
@@ -293,7 +295,7 @@ Best regards,
               }
             ].map(({ label, template }) => {
               const [subject, ...rest] = template.split("\n");
-              const href = `mailto:raphaeleeingwi@gmail.com?subject=${encodeURIComponent(subject.replace(/^Subject: /, ""))}&body=${encodeURIComponent(rest.join("\n").trim())}`;
+              const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject.replace(/^Subject: /, ""))}&body=${encodeURIComponent(rest.join("\n").trim())}`;
               return (
                 <a key={label} href={href}
                   style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 48, padding: "0 18px", borderRadius: 999, background: "#FDF6EE", border: "1px solid #CDB894", color: "#1B1511", fontSize: "1rem", fontWeight: 600, textDecoration: "none" }}>

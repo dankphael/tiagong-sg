@@ -3,7 +3,7 @@
 This is ready to paste for the owner. Nothing here creates an account or posts anything: the owner does both. The approved channels are Instagram, a linked Facebook Page and TikTok (owner decision, 19 Dec). The dialect spellings use the CLO's 19 Dec verdicts (`ops/linguistics/signoff-cmo-2027-01.md`).
 
 ## Before you start
-- **Contact address:** replace **[project email]** with the new project address once it exists.
+- **Contact address:** tiagongsingapore@gmail.com (set up 23 Dec 2026).
 - **Referral links:** the `?from=` links count visits only after the CTO's referral count is live. Until then they work as normal links, so use them from day one anyway.
 - **Bio limits:** check each bio fits when you paste it. The limits I'm working to are Instagram 150 characters, the Facebook Page bio 101 and TikTok 80. The apps change these, and the app will stop you if a bio is too long.
 
@@ -19,7 +19,7 @@ This is ready to paste for the owner. Nothing here creates an account or posts a
 Hear the dialects your grandparents spoke. Hokkien, Teochew, Cantonese, Hakka, Hainanese. Free, no ads. 乡音无改 · 方言长存
 ```
 - Link: `https://tiagongsg.com/?from=ig`
-- Category: Education. Contact email: [project email].
+- Category: Education. Contact email: tiagongsingapore@gmail.com.
 
 ### Facebook Page
 - Bio (86 characters):
@@ -27,7 +27,7 @@ Hear the dialects your grandparents spoke. Hokkien, Teochew, Cantonese, Hakka, H
 Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with your family. Free, no ads.
 ```
 - Website: `https://tiagongsg.com/?from=fb`
-- Category: Education website. Email: [project email].
+- Category: Education website. Email: tiagongsingapore@gmail.com.
 - Link the Page to the Instagram account in Meta Business Suite, so one post goes to both.
 
 ### TikTok

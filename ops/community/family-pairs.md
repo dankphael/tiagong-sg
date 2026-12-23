@@ -95,7 +95,7 @@ account can become a Founding Contributor while places are open.
 - Don't record other people talking in the room, or anyone's name, address
   or phone number.
 - If the speaker changes their mind, the helper deletes the clips straight
-  away (Profile → Record with your family), or emails [project email].
+  away (Profile → Record with your family), or emails tiagongsingapore@gmail.com.
   Choosing No later doesn't hide a Yes recording already sent.
 
 ## Thank-you

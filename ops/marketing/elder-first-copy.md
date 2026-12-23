@@ -57,7 +57,7 @@ Show it beside every Record button (short version) and on `/signin` and the firs
 > - **What we do with it:** we keep your voice recording so people can hear how the word is really said. If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only the family member who sent you this link and the people checking words can hear it.
 >   *(True for the family link. Today's signed-in recording is public straight away, so the app uses #98's wording; follow #98.)*
 > - **Your name:** you choose what we show: your name, a nickname, or nothing at all.
-> - **Deleting:** you can delete any of your recordings yourself, any time, from your profile. Or email [project email] and we'll do it for you.
+> - **Deleting:** you can delete any of your recordings yourself, any time, from your profile. Or email tiagongsingapore@gmail.com and we'll do it for you.
 > - **We never** sell your voice, use it for adverts or share it with other companies.
 > - Under 18? Ask a parent first.
 >
@@ -99,7 +99,7 @@ Used at clan associations, Active Ageing Centres and community centres. Print on
 │  ✓ Delete any time  [CLO 中文]                │
 │                                               │
 │  Need help? Ask a grandchild, or:             │
-│  [venue/host name] · [project email]          │  ← blank box to fill in
+│  [venue/host name] · tiagongsingapore@gmail.com          │  ← blank box to fill in
 └──────────────────────────────────────────────┘
 ```
 
@@ -187,7 +187,7 @@ If #104 changes, it wins. The consent note's app version lives in #98.
 > **录音之前，请先看一看**
 > - **录音做什么用：** 我们会保存您的录音，让大家听到这个词真正怎么说。按"可以"，录音一发送，大家就能听到。按"不可以"，只有您的家人和检查的人能听到。
 > - **您的名字：** 显示什么由您决定：真名、化名，或者不显示名字。
-> - **删除：** 您随时可以在"我的资料"里自己删除录音，也可以写电邮到［项目电邮］，我们帮您删除。
+> - **删除：** 您随时可以在"我的资料"里自己删除录音，也可以写电邮到tiagongsingapore@gmail.com，我们帮您删除。
 > - **我们绝不** 出售您的声音，不拿来做广告，也不交给其他公司。
 > - 未满 18 岁？请先问父母。
 >
@@ -196,7 +196,7 @@ If #104 changes, it wins. The consent note's app version lives in #98.
 Two conditions carried over from the English:
 - **"From your profile."** Until a working delete button exists, replace the
   删除 line with:
-  > - **删除：** 写电邮到［项目电邮］告诉我们，我们会在 7 天内删除您的录音。
+  > - **删除：** 写电邮到tiagongsingapore@gmail.com告诉我们，我们会在 7 天内删除您的录音。
 - **"We never."** Use the 我们绝不 line only once the CTO and `/privacy`
   confirm it is true. If they don't, drop the line.
 

@@ -54,7 +54,7 @@ Priority **P1** = needed before the Play submission (Google policy);
 | 10 | **Flags with no custodian for a dialect go to nobody** | Today there are no custodians; flags sit unseen | Show the admin all pending flags for dialects without an active custodian (admin already passes the dialect check; add an admin view or include them in the Reports tab). | P2 |
 | 11 | **Accepted flag doesn't change the entry** | Confirmed errors stay live | A "Fix this word" link on the accepted flag that opens a correction pre-filled (or the CLO's fix list in `vetting.md`). | P3 |
 | 12 | **No log of moderation actions** | Can't answer "why was this removed?" or spot a rogue custodian | `moderation_log` (who, what, when, why) written by remove/delete/deactivate routes; read-only list in `/admin`. | P3 |
-| 13 | **No appeals path** | Members can't contest a removal | Policy only: "reply to us at [project email]; someone else will look again" (in `guidelines.md`). No code. | P3 |
+| 13 | **No appeals path** | Members can't contest a removal | Policy only: "reply to us at tiagongsingapore@gmail.com; someone else will look again" (in `guidelines.md`). No code. | P3 |
 | 14 | **Custodians can't be removed** | A bad custodian keeps powers | Admin "remove custodian" toggle (also in the CLO's `vetting.md`). | P3 |
 
 Child-safety items (age check, teens hidden from adults, safety reminder

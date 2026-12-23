@@ -23,7 +23,7 @@ something different, those win and this text changes with them. CLO,
 > **录音之前，请先看一看**
 > - **录音做什么用：** 我们会保存您的录音，让大家听到这个词真正怎么说。检查的人会先听，批准以后才会给别人听到。
 > - **您的名字：** 显示什么由您决定：真名、化名，或者不显示名字。
-> - **删除：** 您随时可以在"我的资料"里自己删除录音，也可以写电邮到［项目电邮］，我们帮您删除。
+> - **删除：** 您随时可以在"我的资料"里自己删除录音，也可以写电邮到tiagongsingapore@gmail.com，我们帮您删除。
 > - **我们绝不** 出售您的声音，不拿来做广告，也不交给其他公司。
 > - 未满 18 岁？请先问父母。
 >
@@ -32,7 +32,7 @@ something different, those win and this text changes with them. CLO,
 Two conditions carried over from the English:
 - **"From your profile."** Until a working delete button exists, replace the
   删除 line with:
-  > - **删除：** 写电邮到［项目电邮］告诉我们，我们会在 7 天内删除您的录音。
+  > - **删除：** 写电邮到tiagongsingapore@gmail.com告诉我们，我们会在 7 天内删除您的录音。
 - **"We never."** Use the 我们绝不 line only once the CTO and `/privacy`
   confirm it is true. If they don't, drop the line.
 
@@ -90,7 +90,7 @@ copy.
 > 想停就按【停一下】。屏幕会出现"谢谢您！"。还想多录几个，就按【再录几个】。
 
 **Small print at the bottom (16 pt):**
-> 如果您按了"可以"，录音一发送就会公开。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
+> 如果您按了"可以"，录音一发送就会公开。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · tiagongsingapore@gmail.com
 
 Notes:
 - **"Checker" is 检查的人** everywhere an older speaker reads it, on the app

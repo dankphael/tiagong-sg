@@ -25,6 +25,31 @@ If step 4 doesn't ask, the phone may remember an earlier answer. iPhone: **aA** 
 
 ---
 
+## For the owner: opening and closing the test
+
+You don't need to type anything on the Mac. Engineer 2 does that part.
+
+**Before**
+1. **Say yes to one install.** It's a free program called cloudflared, from Cloudflare. It gives the test site on your Mac a temporary web address, so your phones can open it. No account, no payment, and nothing changes on the real site.
+2. Pick a time, about 30 minutes. Keep the Mac on, plugged in, connected to the internet and open.
+3. Have one iPhone and one Android phone ready.
+
+**During**
+1. You get one long web address. Send it to both phones, for example by WhatsApp. **Don't pass it to anyone else:** anyone who has it can open the test site while it's on.
+2. Open it in **Safari** on the iPhone and **Chrome** on the Android phone. If it opens inside WhatsApp, use the menu to open it in Safari or Chrome.
+3. You'll see the title "tiagongSG phone test" and three buttons for each phone. Follow the table at the top of this page. Go back to the web address for each button.
+
+**After**
+1. Say "**finished**". Engineer 2 closes the address and deletes your test recordings from the Mac.
+2. Open the address once more. It should no longer work. If it still does, say so. Shutting down the Mac also closes it.
+
+**Good to know**
+- **It never touches the real site.** Each test starts with a new, empty list of made-up people on your Mac. Nothing you record or delete there reaches real members.
+- **Your test recordings** travel through Cloudflare, encrypted, on their way to your Mac.
+- **Signing in with Google won't work on the test.** Use the **Signed in** button, which signs you in as a made-up person. We check real Google sign-in on the real site right after launch.
+
+---
+
 ## For the team: how to open the test version
 
 **Don't use the Vercel preview links.** Previews use the same database entry as the live site, so a recording made there goes into live data. They also need a Vercel login, and Google sign-in isn't set up on them. (Setting names checked 23 Dec; no values read.)
