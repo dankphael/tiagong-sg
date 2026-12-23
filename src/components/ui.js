@@ -150,10 +150,11 @@ export function RealVoiceBadge() {
 export function DraftNote({ onFix }) {
   return (
     <div className="draft-note">
-      <strong>AI draft.</strong> {DRAFT_EXPLAINER}{" "}
-      {onFix && <button type="button" onClick={onFix}>Suggest a correction</button>}
-      {onFix && " · "}
-      <Link href="/about#sourcing">How the dictionary is made</Link>
+      <strong>AI draft.</strong> {DRAFT_EXPLAINER}
+      <div className="draft-note-links">
+        {onFix && <button type="button" onClick={onFix}>Suggest a correction</button>}
+        <Link href="/about#sourcing">How it&apos;s made</Link>
+      </div>
     </div>
   );
 }

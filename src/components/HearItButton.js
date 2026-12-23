@@ -45,9 +45,11 @@ const COMPACT_STYLE = { display: "inline-flex", alignItems: "center", gap: 5, ba
 // options) so the same disclaimer doesn't repeat three or four times on one
 // screen; the speaker icon still marks each one as synthetic.
 //
+// `tag` adds a small line saying which voice this is.
+//
 // `hideName` keeps the speaker's name for screen readers only, where the
 // name is already shown nearby (dictionary cards).
-export default function HearItButton({ wordId, dialect, phrase, label = "Hear it", compact = false, style, className, onRecord, recordHref, mutedColor = "var(--color-text-muted)", as = "button", hideDisclaimer = false, hideName = false, align = "flex-start" }) {
+export default function HearItButton({ wordId, dialect, phrase, label = "Hear it", compact = false, style, className, onRecord, recordHref, mutedColor = "var(--color-text-muted)", as = "button", hideDisclaimer = false, hideName = false, tag = false, align = "flex-start" }) {
   const { overlay, showToast } = useApp();
   const clip = wordId ? topPronunciation(overlay.variants[wordId]) : null;
 
@@ -66,7 +68,8 @@ export default function HearItButton({ wordId, dialect, phrase, label = "Hear it
     }
   }
 
-  const buttonStyle = { ...(compact ? COMPACT_STYLE : DEFAULT_STYLE), color: clip ? "#2F6B5A" : "#6E5B46", ...style };
+  // A class on its own brings the whole look.
+  const buttonStyle = className && !style ? undefined : { ...(compact ? COMPACT_STYLE : DEFAULT_STYLE), color: clip ? "#2F6B5A" : "#6E5B46", ...style };
   const iconSize = compact ? 11 : 15;
   const Trigger = as === "span" ? "span" : "button";
   const triggerProps = as === "span"
@@ -74,10 +77,10 @@ export default function HearItButton({ wordId, dialect, phrase, label = "Hear it
     : { type: "button" };
 
   return (
-    <span style={{ display: "inline-flex", flexDirection: "column", alignItems: align, textAlign: align === "center" ? "center" : undefined, gap: 4 }}>
+    <span className="hear-it" style={{ display: "inline-flex", flexDirection: "column", alignItems: align, textAlign: align === "center" ? "center" : undefined, gap: 4 }}>
       <Trigger onClick={handleClick} className={className} style={buttonStyle} {...triggerProps}>
         {clip ? <Play size={iconSize} fill="currentColor" /> : <HearAudioIcon size={iconSize + 3} />}
-        {label}
+        {tag ? <span className="hear-tagged">{label}<small>{clip ? "Real voice" : "Computer voice"}</small></span> : label}
         {clip && <span className={hideName ? "sr-only" : undefined}> — {clip.contributor_name || "a contributor"}</span>}
       </Trigger>
       {!clip && !hideDisclaimer && silentFor === phrase && (

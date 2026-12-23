@@ -205,14 +205,14 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
     const votes = (
       <div className="vc-votes" style={{ display: "inline-flex", alignItems: "center", gap: 0, flexShrink: 0, paddingTop: isPronunciation ? 0 : 1 }}>
         <button onClick={() => castVote(v.id, 1)} aria-label="Upvote this contribution"
-          style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 36, minHeight: 44, justifyContent: "center", color: vs.myVote === 1 ? "#2F6B5A" : "var(--color-text-muted)" }}>
+          style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 44, minHeight: 44, justifyContent: "center", color: vs.myVote === 1 ? "#2F6B5A" : "var(--color-text-muted)" }}>
           <ChevronUp size={16} />
         </button>
         <span style={{ fontSize: "0.875rem", fontWeight: 700, color: vs.score > 0 ? "#2F6B5A" : vs.score < 0 ? "#A3271F" : "var(--color-text-muted)", minWidth: 14, textAlign: "center" }}>
           {vs.score}
         </span>
         <button onClick={() => castVote(v.id, -1)} aria-label="Downvote this contribution"
-          style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 36, minHeight: 44, justifyContent: "center", color: vs.myVote === -1 ? "#A3271F" : "var(--color-text-muted)" }}>
+          style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 44, minHeight: 44, justifyContent: "center", color: vs.myVote === -1 ? "#A3271F" : "var(--color-text-muted)" }}>
           <ChevronDown size={16} />
         </button>
       </div>
