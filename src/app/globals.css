@@ -23,6 +23,13 @@
   --dialect-teochew: #2F6B5A;
   --dialect-hakka: #845A15;
   --dialect-hainanese: #2E5E7E;
+  --dialect-foochow: #7A3F28;
+  /* The same dialects on the dark surfaces (#1B1511, #2A1F18): 6.5:1 or more. */
+  --dialect-hokkien-on-dark: #F08A7E;
+  --dialect-cantonese-on-dark: #E69CC4;
+  --dialect-teochew-on-dark: #7FD4BA;
+  --dialect-hakka-on-dark: #E8C06F;
+  --dialect-hainanese-on-dark: #8EC5E8;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -40,6 +47,11 @@
   --radius-lg: 16px;
   --radius-xl: 20px;
   --radius-pill: 9999px;
+  /* What to use where */
+  --radius-btn: 10px;      /* every action button */
+  --radius-card: 16px;     /* content cards and panels */
+  --radius-modal: 20px;    /* dialogs and bottom sheets */
+  --radius-chip: 9999px;   /* filter pills, badges, tabs: never an action button */
 
   --font-serif: var(--font-fraunces), Georgia, 'Times New Roman', serif;
   /* Chinese text (words, examples, cards): the phone's own font, nothing to
@@ -129,11 +141,14 @@ html {
 }
 .app-shell > .skip-link:focus { transform: none; }
 
-:focus-visible {
-  outline: 2px solid var(--color-primary);
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--color-primary);
   outline-offset: 2px;
-  border-radius: 4px;
 }
+/* Vermilion is only about 2:1 on the dark surfaces, so gold there. */
+:is(.site-nav, .site-footer, .tabbar, .signboard) :is(a, button, input, [tabindex]):focus-visible { outline-color: var(--color-gold-light); }
+/* Dialogs and page areas that are focused by script, not by the reader. */
+:is([role="dialog"], #main-content):focus-visible { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -248,14 +263,14 @@ html {
   width: 100%; font-family: var(--font-sans); font-size: var(--text-base);
   color: var(--color-text); background: var(--color-surface);
   border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
-  padding: 12px 14px; transition: border-color 0.2s, box-shadow 0.2s;
+  min-height: 48px; padding: 12px 14px; transition: border-color 0.2s, box-shadow 0.2s;
 }
 /* 16px at every width: easier to read, and iOS Safari zooms the page in on
    anything smaller. !important beats the inline sizes some fields carry. */
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
 textarea, select { font-size: 1rem !important; }
 .input::placeholder { color: var(--color-text-faint); }
-.input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(163,39,31,0.12); }
+.input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(163,39,31,0.12); }
 
 
 /* ── Pill toggle group ── */
@@ -356,48 +371,41 @@ textarea, select { font-size: 1rem !important; }
 .section-header { margin-bottom: var(--space-8); }
 .section-header .eyebrow { display: block; margin-bottom: var(--space-2); }
 
-/* ── Button system ── */
-.btn-primary {
-  background: var(--color-primary);
-  color: var(--color-cream);
-  border: none;
-  padding: 13px 28px;
-  border-radius: 10px;
+/* ── Button system ──
+   Every action button has 10px corners and is at least 44px tall. Fully
+   round corners are only for filter pills, badges and tabs. Sizes are in rem
+   so the A+ setting makes them bigger (15px = 0.9375rem). */
+.btn, .btn-primary, .btn-secondary, .btn-on-dark, .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: var(--radius-btn);
+  font-family: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
   cursor: pointer;
-  font-family: inherit;
-  transition: background 0.2s, transform 0.15s;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
 }
+.btn-primary { background: var(--color-primary); color: var(--color-surface); }
 .btn-primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); }
-
-.btn-secondary {
-  background: var(--color-surface);
-  color: var(--color-text);
-  border: 1.5px solid var(--color-border);
-  padding: 11px 24px;
-  border-radius: 10px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-  transition: border-color 0.2s, transform 0.15s;
-}
+.btn-secondary { background: var(--color-surface); color: var(--color-text); border: 1.5px solid var(--color-border); }
 .btn-secondary:hover { border-color: var(--color-border-medium); transform: translateY(-1px); }
-
-.btn-ghost {
-  min-height: 44px;
-  background: none;
-  color: var(--color-text-secondary);
-  border: none;
-  padding: 8px 14px;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  cursor: pointer;
-  font-family: inherit;
-  transition: background 0.15s;
-}
+.btn-ghost { background: none; color: var(--color-text-secondary); }
 .btn-ghost:hover { background: var(--color-surface-warm); }
+.btn-on-dark {
+  background: rgba(244, 237, 225, 0.08);
+  color: var(--color-on-dark);
+  border: 1.5px solid rgba(241, 228, 204, 0.38);
+  text-decoration: none;
+}
+.btn-on-dark:hover { background: rgba(244, 237, 225, 0.16); border-color: var(--color-gold-light); }
+.btn-lg { min-height: 48px; padding: 12px 24px; font-size: 1rem; }
 
 /* ── Surface card ── */
 .surface-card {
@@ -427,15 +435,27 @@ textarea, select { font-size: 1rem !important; }
 .footer-blurb { color: var(--color-on-dark-muted); font-size: 0.9375rem; line-height: 1.65; max-width: 340px; }
 .footer-base { max-width: 1120px; margin: 0 auto; padding-top: 22px; border-top: 1px solid rgba(244,237,225,0.1); text-align: center; color: var(--color-on-dark-muted); font-size: 0.875rem; }
 
-/* ── Responsive: Hero ── */
-/* Pages don't fade in: content is readable at once. (.fade-up on page
-   wrappers no longer does anything.) Toasts still slide in. */
-@keyframes toast-in {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* ── Toast (XpToast.js): one at a time ──
+   Above every dialog (100 to 115) and the bottom bar (90). */
+.toast-region {
+  position: fixed; z-index: 120; pointer-events: none;
+  display: flex; flex-direction: column; gap: 8px;
+  right: 24px; bottom: 24px; width: min(360px, calc(100vw - 32px));
 }
-.toast-in { animation: toast-in 0.25s ease both; }
-
+@media (max-width: 767px) {
+  .toast-region { left: 16px; right: 16px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+.toast {
+  pointer-events: auto;
+  background: var(--color-dark); color: var(--color-on-dark);
+  border: 1px solid rgba(217, 180, 106, 0.35); border-radius: 12px;
+  padding: 12px 16px; font-size: 0.875rem; line-height: 1.4;
+  box-shadow: 0 10px 28px rgba(27, 21, 17, 0.28);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes toast-in { from { transform: translateY(16px); } to { transform: none; } }
+  .toast { animation: toast-in 0.25s ease both; }
+}
 
 /* ── Responsive: Lesson ── */
 .mode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
@@ -448,6 +468,10 @@ textarea, select { font-size: 1rem !important; }
 .flashcard .card-inner.flipped .card-back { position: relative; height: auto; min-height: 100%; }
 
 /* ── Responsive: Nav ── */
+/* The phone menu's dimmed backdrop: covers the page, under the top bar. */
+.nav-scrim { display: none; }
+.nav-cta-slot { display: inline-flex; justify-content: flex-end; min-width: 96px; }
+.nav-cta { width: 100%; padding: 0 16px; font-size: min(0.9375rem, 17px); text-decoration: none; }
 .nav-hamburger { display: none; background: none; border: none; color: var(--color-cream); font-size: 1.5rem; cursor: pointer; padding: 4px 8px; line-height: 1; }
 .nav-links { display: flex; gap: 6px; align-items: center; }
 /* Text size (A− / A+), header on computers and top of the phone menu. */
@@ -464,7 +488,7 @@ textarea, select { font-size: 1rem !important; }
 .nav-link {
   color: var(--color-on-dark-muted); font-family: var(--font-sans); font-size: 0.9375rem;
   letter-spacing: 0.2px; cursor: pointer; font-weight: 500;
-  min-height: 44px; padding: 7px 14px; border-radius: 20px;
+  min-height: 44px; padding: 0 14px; border-radius: 20px;
   border: 1px solid transparent; background: transparent;
   text-decoration: none; display: inline-flex; align-items: center;
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
@@ -477,7 +501,7 @@ textarea, select { font-size: 1rem !important; }
   font-weight: 600;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   /* Nav */
   .nav-hamburger { display: block; }
   .nav-links {
@@ -490,7 +514,8 @@ textarea, select { font-size: 1rem !important; }
     border-bottom: 3px solid var(--color-primary);
     z-index: 99;
   }
-  .nav-links.open { display: flex; gap: 2px; padding: 8px; }
+  .nav-links.open { display: flex; gap: 2px; padding: 8px; max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; }
+  .nav-scrim { display: block; position: fixed; inset: 64px 0 0; z-index: 98; border: 0; background: rgba(27, 21, 17, 0.55); backdrop-filter: blur(2px); }
   .nav-links .nav-link {
     padding: 14px 18px;
     width: 100%;
@@ -625,6 +650,7 @@ textarea, select { font-size: 1rem !important; }
    ═══════════════════════════════════════════════════════════════ */
 
 h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
+h1, h2, .signboard-title, .signboard-sub, .signboard-subtitle { text-wrap: balance; }
 
 /* ── Signboard (page titles) ── */
 .signboard {
@@ -723,16 +749,6 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .home-hero-bar > span { display: block; height: 100%; background: var(--color-gold-light); }
 .home-hero-note { margin-top: 6px; font-size: 1rem; line-height: 1.5; color: var(--color-on-dark); }
 .home-hero-intro { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 1rem; color: var(--color-on-dark); text-decoration: underline; text-underline-offset: 3px; }
-.btn-on-dark {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
-  padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 0.9375rem;
-  color: var(--color-cream); text-decoration: none;
-  border: 1.5px solid rgba(244,237,225,0.45); background: rgba(27,21,17,0.35);
-  backdrop-filter: blur(4px);
-  transition: background-color 0.2s, border-color 0.2s;
-}
-.btn-on-dark:hover { background: rgba(27,21,17,0.6); border-color: var(--color-gold-light); }
-
 /* ── Home: sections ── */
 .home-section { max-width: 1120px; margin: 0 auto; padding: 72px 24px 0; }
 .home-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
@@ -806,14 +822,14 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 /* ── Dictionary card ── */
 .card-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border-top: 1px solid var(--color-border); padding-top: 10px; margin-top: 4px; }
 .card-action-primary {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border-radius: var(--radius-btn);
   border: 1.5px solid var(--color-primary); background: transparent; color: var(--color-primary);
   font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
 }
 .card-action-primary:hover { background: var(--color-primary); color: #fff; }
 .card-more { position: relative; margin-left: auto; }
 .card-more-btn {
-  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 7px 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 7px 10px; border-radius: var(--radius-btn);
   border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-secondary);
   font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
 }
@@ -833,7 +849,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 @media (max-width: 1024px) {
   .dialect-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .nav-mobile-only { display: block; }
   .nav-desktop-only { display: none !important; }
   .home-hero { min-height: 0; display: block; }
@@ -887,6 +903,8 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 }
 
 /* ── /learn chooser ── */
+.learn-continue { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 16px; padding: 10px 20px; border-radius: var(--radius-card); border: 1px solid var(--color-border); border-left: 4px solid var(--seal-color); background: var(--color-surface); color: var(--seal-color); font-size: 1rem; font-weight: 600; text-decoration: none; }
+.learn-continue:hover { border-color: var(--seal-color); }
 .learn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; }
 .learn-card {
   display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: start;
@@ -913,14 +931,14 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 /* ── 404 ── */
 .not-found { max-width: 960px; margin: 0 auto; padding: 48px 20px 0; display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; }
 .not-found-img { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-md); }
-@media (max-width: 768px) { .not-found { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .not-found { grid-template-columns: 1fr; } }
 
 /* ── Sign in ── */
 .signin-wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 0; display: grid; grid-template-columns: 1fr 420px; gap: 0; align-items: stretch; }
 .signin-art { position: relative; border-radius: 16px 0 0 16px; overflow: hidden; min-height: 420px; }
 .signin-art img { object-fit: cover; }
 .signin-card { border-radius: 0 16px 16px 0 !important; display: flex; flex-direction: column; justify-content: center; }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .signin-wrap { grid-template-columns: 1fr; padding-top: 24px; }
   .signin-art { min-height: 180px; border-radius: 16px 16px 0 0; }
   .signin-card { border-radius: 0 0 16px 16px !important; }
@@ -985,7 +1003,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 
 /* Phones: page banners were close to 300px tall at 375px wide, pushing the
    page itself below the fold. Same content, tighter spacing and type. */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .signboard { padding: 16px 16px 14px; }
   .signboard-eyebrow { font-size: 0.875rem; margin-bottom: 2px; }
   .signboard-cn { font-size: 1.5rem; letter-spacing: 0.16em; margin-right: -0.16em; }
@@ -1285,7 +1303,7 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 /* Dictionary on phones: the board shrinks to its title, so the search box is
    the first thing on the page. "Add a new word" moves below the results. */
 .dictionary-add-phone { display: none; }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .dictionary-board.signboard { background: none; border: 0; box-shadow: none; outline: 0; padding: 0; margin-bottom: 12px; text-align: left; }
   .dictionary-board > :not(.signboard-title) { display: none; }
   .dictionary-board > .signboard-title { color: var(--color-text); margin: 0; }
@@ -1309,13 +1327,13 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .game-area-head h2 { font-family: var(--font-serif); font-size: 1.375rem; margin: 0; color: var(--color-text); }
 .game-area-back {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
-  background: white; border: 1.5px solid #E3D7C3; border-radius: 22px;
+  background: white; border: 1.5px solid #E3D7C3; border-radius: var(--radius-btn);
   font: inherit; font-size: 0.9375rem; font-weight: 600; color: #5E4F3E; cursor: pointer;
 }
 
 /* Bottom tab bar (components/MobileTabBar.js): phones only. */
 .tabbar { display: none; }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .tabbar {
     display: grid; grid-template-columns: repeat(5, 1fr);
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
@@ -1346,14 +1364,14 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
     border-radius: 9px; background: var(--color-primary); color: white;
     font-size: 0.6875rem; font-weight: 700; line-height: 18px; text-align: center; /* small ok */
   }
-  /* Room for the bar so it never covers the end of a page. */
-  body.app-shell { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  /* The footer ends every page, and its last line has to clear the bar. */
+  .site-footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 340px) { .tabbar-item { font-size: 0.875rem; } }
 
 /* Phones: every control at least 44px tall (Apple/Google guidance; much
    easier for older hands). */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
 
   .card-action-primary, .card-more-btn, .filter-chip,
   .pill-toggle > button, .community-tabs > a { min-height: 44px; }
@@ -1462,7 +1480,7 @@ body:has([aria-modal="true"]) .name-card { display: none; }
 .name-card-name { display: block; font-size: 1.375rem; color: var(--color-text); overflow-wrap: anywhere; }
 .name-card .input { margin-bottom: 14px; }
 .name-card .app-card-actions > button { line-height: 1.3; }
-@keyframes app-card-in { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes app-card-in { from { transform: translateY(16px); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .app-card { animation: none; } }
 .app-card-close {
   position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: none; background: none;
@@ -1478,7 +1496,7 @@ body:has([aria-modal="true"]) .name-card { display: none; }
 .app-card-steps svg { vertical-align: -3px; color: var(--color-primary); }
 .app-card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .app-card-actions > button { flex: 1 1 140px; min-height: 48px; font-size: 1rem; justify-content: center; }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .app-card { left: 12px; right: 12px; width: auto; bottom: calc(92px + env(safe-area-inset-bottom)); }
 }
 
@@ -1529,7 +1547,7 @@ body:has([aria-modal="true"]) .name-card { display: none; }
 .wotd-actions .btn-primary { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-size: 1rem; }
 .wotd-by { font-weight: 400; opacity: 0.9; }
 .wotd-record, .wotd-more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 0.9375rem; font-weight: 600; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .wotd { padding-top: 28px; }
   .wotd-card { padding: 18px 18px; }
 }
