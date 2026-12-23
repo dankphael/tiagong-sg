@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from "react";
-import { Mic, Square, RotateCcw, Send } from "lucide-react";
+import { Mic, Square, RotateCcw, Send, Play } from "lucide-react";
+import { RecordMicIcon } from "@/components/icons";
 
 // The word-check screen's recorder (spec: ops/linguistics/review-screen.md).
 // One big button: tap to start, tap to stop, stops by itself at 10 seconds.
@@ -10,6 +11,8 @@ import { Mic, Square, RotateCcw, Send } from "lucide-react";
 // `local`: a microphone test. The sound stays in this page's memory: there's
 // no Send button and nothing is prepared for upload. `afterTest` shows once
 // a test has sound in it.
+// `startLabel`, `playLabel`: a test's own words for the first button and for
+// playing it back. The first button is red (record), Stop is dark.
 // `checkSound`: before Send, say if the recording is silent. Sending still
 // works, because a soft voice can be misjudged.
 // `micHelp(kind)`: what to show instead of the short error when the
@@ -46,7 +49,7 @@ async function hasSound(blob) {
   }
 }
 
-export default function BigRecorder({ prompt, onSend, sending, local = false, maxMs = MAX_MS, afterTest = null, checkSound = false, micHelp = null, onChange = null, note = null }) {
+export default function BigRecorder({ prompt, onSend, sending, local = false, maxMs = MAX_MS, afterTest = null, checkSound = false, micHelp = null, onChange = null, note = null, startLabel = null, playLabel = null }) {
   const [state, setState] = useState("idle"); // idle | recording | review | error
   const [clip, setClip] = useState(null);
   const [error, setError] = useState(null);
@@ -152,9 +155,10 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
 
       {state !== "review" && (
         <button type="button" onClick={state === "recording" ? stop : start} disabled={state === "asking"}
-          style={{ ...bigButton, minHeight: 96, background: state === "recording" ? "#A3271F" : "#1B1511", color: "#FFF8EE" }}>
+          style={{ ...bigButton, minHeight: startLabel ? 56 : 96, ...(startLabel ? { fontSize: "1.125rem" } : {}), background: state === "recording" ? "#1B1511" : "#A3271F", color: "#FFF8EE" }}>
           {state === "recording"
             ? <><Square size={28} fill="currentColor" aria-hidden="true" /> 停 Stop</>
+            : startLabel ? <><RecordMicIcon size={24} /> {startLabel}</>
             : <>
                 <Mic size={30} aria-hidden="true" style={{ flexShrink: 0 }} />
                 <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", lineHeight: 1.2 }}>
@@ -179,6 +183,12 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
       {state === "review" && clip && (
         <>
           <audio ref={audioRef} src={clip.url} controls style={{ width: "100%", height: 48 }} />
+          {playLabel && (
+            <button type="button" onClick={() => { const a = audioRef.current; if (a) { a.currentTime = 0; a.play().catch(() => {}); } }}
+              style={{ ...bigButton, minHeight: 56, fontSize: "1.125rem", background: "#2F6B5A", color: "white" }}>
+              <Play size={20} fill="currentColor" aria-hidden="true" /> {playLabel}
+            </button>
+          )}
           {silent && (
             <div role="alert" style={{ fontSize: "1.25rem", color: "#A3271F", lineHeight: 1.45 }}>
               <span lang="zh-Hans" style={{ display: "block", fontFamily: "var(--font-chinese)" }}>我们听不到声音。请把手机拿近一点，再录一次。如果您自己听得到，也可以发送。</span>

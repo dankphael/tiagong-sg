@@ -257,7 +257,7 @@ export default function RecordWord({ word, dialect }) {
             A checker listens first. Everyone can hear it only after a checker approves it, and only if you say yes.
           </li>
           <li>
-            <span style={{ ...zh, display: "block" }}>不会显示您的名字，只写「A tiagongSG visitor」。您也可以在下面加一个名字。</span>
+            <span style={{ ...zh, display: "block" }}>不会显示您的名字，只写“A tiagongSG visitor”。您也可以在下面加一个名字。</span>
             Your name isn&apos;t shown. It says &quot;A tiagongSG visitor&quot;. You can add a name below if you like.
           </li>
           <li>

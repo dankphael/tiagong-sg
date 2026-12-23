@@ -99,7 +99,7 @@ try {
   await expectCredit('place credit', await clip({ place: 'Bedok AAC' }), 'Recorded at Bedok AAC');
   await expectCredit('nickname', await clip({}, 'Ah Huat'), 'Ah Huat (A tiagongSG family)');
   const named = await clip({ creditMaker: true });
-  await expectCredit("maker's family credit", named, `${fullName}'s family`);
+  await expectCredit("maker's family credit", named, `${maker.first_name}'s family`); // never the family name
   ok(isFounder((await seen(named)).founders), "maker's family credit: counts for Founding Contributors");
   await mode('alias');
   await expectCredit('maker uses a nickname', await clip({ creditMaker: true }), "Kopi Kaki's family");

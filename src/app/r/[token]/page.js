@@ -203,7 +203,7 @@ export default function FamilyRecordPage() {
             You decide who can hear your recordings. We ask on the next screen. If you say Yes, anyone can hear them as soon as you send them. If you say No, only {maker.en} and our checkers can.
           </li>
           <li>
-            <span style={{ ...zh, display: "block" }}>{`不会显示您的名字，只写「${data.credit}」。您也可以在下面加一个名字。`}</span>
+            <span style={{ ...zh, display: "block" }}>{`不会显示您的名字，只写“${data.credit}”。您也可以在下面加一个名字。`}</span>
             Your name isn&apos;t shown. It says &quot;{data.credit}&quot;. You can add a name below if you like.
           </li>
           <li>
@@ -362,7 +362,7 @@ export default function FamilyRecordPage() {
         {/* While recording there's one button on screen: Stop. */}
         {!recording && !leaving && !asking && !changing && <div style={{ display: "flex", justifyContent: "space-between", marginTop: "auto", paddingTop: 24, gap: 12 }}>
           <button type="button" onClick={() => tryLeave("skip")} disabled={sending || note === "got" || words.length < 2}
-            style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "white", color: INK, border: "2px solid #CDBFA8" }}>跳过 Skip</button>
+            style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "white", color: INK, border: "2px solid #CDBFA8" }}>下一个词 Next word →</button>
           <button type="button" onClick={() => tryLeave("stop")} disabled={sending || note === "got"}
             style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "white", color: INK, border: "2px solid #CDBFA8" }}>停一下 Stop for now</button>
         </div>}
