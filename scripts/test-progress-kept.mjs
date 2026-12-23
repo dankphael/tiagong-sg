@@ -80,7 +80,8 @@ assert.deepEqual(users[0].progress, LEARNT, "an old page's empty save erases not
 const { createProgressSync, applyProgressChanges } = await import("../src/lib/progressSync.js");
 let device = { token: null }; // localStorage, shared by the tabs of one browser
 let network = "up", sent = 0;
-const tab = () => createProgressSync({
+const tab = (restore = () => {}) => createProgressSync({
+  restore,
   getToken: () => device.token,
   send: (token, changes) => {
     sent++;
@@ -109,6 +110,21 @@ assert.deepEqual(users[0].progress, know(LEARNT, "guest"), "guest progress joins
 // Marking a card as not known still removes it, even right after adding it.
 await Promise.all([t.save(know(LEARNT, "guest", "x")), t.save(LEARNT)]);
 assert.deepEqual(users[0].progress, LEARNT);
+
+// The sign-up form, sent for an account that already exists (made in another
+// tab, or a retry): the reply is that account. Its progress goes on the page
+// before anything can be saved, so the empty page doesn't remove it.
+reset();
+const again = await (await call(google.POST, { credential: "one", profileData: { firstName: "One" } })).json();
+assert.deepEqual(again.user.progress, LEARNT);
+let page = know(EMPTY, "guest"); // what the sign-up page holds
+device.token = again.token;
+const form = tab(p => { page = { ...page, ...p }; });
+assert.equal(form.loaded(again.user.id, again.user.progress), true);
+assert.deepEqual(page, LEARNT, "loading puts the saved progress on the page");
+page = know(page, "guest");
+assert.equal(await form.save(page), "saved");
+assert.deepEqual(users[0].progress, know(LEARNT, "guest"));
 
 // Two tabs, same member: each keeps the other's work.
 reset();

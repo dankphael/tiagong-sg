@@ -52,10 +52,12 @@ export function tokenUserId(token) {
   }
 }
 
-// One per page. loaded() when the server's progress for a member arrives;
-// until then, and after clear(), save() does nothing.
+// One per page. loaded() when the server's progress for a member arrives:
+// it puts that progress on the page with restore(), then allows saving. The
+// two must go together, or cards the page never showed look removed.
+// Until then, and after clear(), save() does nothing.
 // save() resolves to "nothing", "saved", "expired" or "failed".
-export function createProgressSync({ getToken, send }) {
+export function createProgressSync({ getToken, send, restore }) {
   let current = null; // { userId, base, queue }
 
   async function run(mine, now) {
@@ -77,6 +79,7 @@ export function createProgressSync({ getToken, send }) {
     // False if the reply had no progress in it: then nothing may be saved.
     loaded(userId, progress) {
       const ok = userId != null && !!progress && typeof progress === "object";
+      if (ok) restore(progress);
       current = ok ? { userId, base: tidy(progress), queue: Promise.resolve() } : null;
       return ok;
     },

@@ -112,6 +112,7 @@ export function AppProvider({ children }) {
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify({ changes }),
     }),
+    restore: restoreProgress,
   }));
 
   const dialect = dialects.find(d => d.id === selectedDialect) || null;
@@ -249,7 +250,6 @@ export function AppProvider({ children }) {
           localStorage.setItem("auth_token", data.token);
           sessionExpiredRef.current = false;
           setCurrentUser(data.user);
-          restoreProgress(data.user.progress);
           const loaded = progressSync.loaded(data.user.id, data.user.progress);
           if (data.user.xp != null) setXp(data.user.xp);
           if (data.user.streak != null) setStreak(data.user.streak);
@@ -462,7 +462,6 @@ export function AppProvider({ children }) {
         .then(data => {
           if (data?.user) {
             setCurrentUser(data.user);
-            restoreProgress(data.user.progress);
             progressSync.loaded(data.user.id, data.user.progress);
             if (data.user.xp != null) setXp(data.user.xp);
             if (data.user.streak != null) setStreak(data.user.streak);
