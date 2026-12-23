@@ -20,6 +20,10 @@ export const CONTRIB_XP = {
 // it only arrives once someone else has vouched for the work.
 export const DAILY_SUBMIT_XP_CAP = 100;
 
+// Checking words (/check) counts as building too, up to this much in any
+// rolling 24 hours. After that, checks still save, but earn nothing.
+export const DAILY_CHECK_XP_CAP = 100;
+
 // Weekly goal shown on the Contribute page.
 export const WEEKLY_RECORDING_GOAL = 5;
 

@@ -55,12 +55,39 @@ await earn({ type: 'pronunciation_audio', ...sound }, 25);
 await earn({ type: 'usage_example', payload: { exampleText: 'Li ho', translation: 'Hello' } }, 15);
 await earn({ type: 'correction', payload: { field: 'spelling', proposedValue: 'better' }, reason: 'It means this' }, 15);
 
+// Checking words: Builder points, up to the day's limit.
+const LB = await import('../src/app/api/community/leaderboard/route.js');
+const board = async (d, user) => (await (await LB.GET(new Request('http://t/?board=builders' + (d ? '&dialect=' + d : ''), user ? { headers: req('GET', undefined, user).headers } : undefined))).json());
+const score = async d => (await board(d)).top.find(x => x.userId === 2)?.score || 0;
 const b = await xp(2);
-const r = await (await RA.POST(req('POST', { entryId: hk[0], answer: 'correct' }, 2))).json();
-ok(await xp(2) - b === 10, `checking a word: ${await xp(2) - b}`);
-// One paid before the change, undone after it, gives back what it paid.
-await db.query(`UPDATE xp_events SET amount = 5 WHERE source = $1`, [`review:${r.id}`]);
-await db.query(`UPDATE users SET xp = xp - 5 WHERE id = 2`);
-await RU.DELETE(req('DELETE', undefined, 2), P({ id: String(r.id) }));
-ok(await xp(2) === b, 'undoing an older check takes back only what it paid');
+const check = async id => (await RA.POST(req('POST', { entryId: id, answer: 'correct' }, 2))).json();
+const undo = r => RU.DELETE(req('DELETE', undefined, 2), P({ id: String(r.id) }));
+const r = await check(hk[0]);
+ok(r.xpAwarded === 10 && await xp(2) - b === 10 && await score() === 10, 'a check earns 10, on the Builders board too');
+await check(tc[0]);
+ok(await score('Hokkien') === 10 && await score('Teochew') === 10 && await score('Hakka') === 0, 'each check counts for its own dialect');
+await undo(r);
+ok(await xp(2) - b === 10 && await score() === 10 && await score('Hokkien') === 0, 'undoing one takes its 10 back');
+const rs = [];
+for (let i = 20; i < 31; i++) rs.push(await check(hk[i]));
+ok(await xp(2) - b === 100 && rs.at(-1).xpAwarded === 0 && rs.at(-1).id > 0, `no more than 100 a day (${await xp(2) - b}); later checks still save`);
+await undo(rs.at(-1));
+ok(await xp(2) - b === 100, 'undoing one that earned nothing takes nothing');
+
+// Family names: signed-in members only, even for someone who chose "full name".
+await db.query(`UPDATE users SET last_name = 'Lim', credit_name_mode = 'full' WHERE id = 1`);
+await db.query(`INSERT INTO word_comments (word_id, dialect, user_id, body) VALUES ($1, 'hokkien', 1, 'Nice word')`, [hk[9]]);
+const get = async (path, url, user, params) => {
+  const m = await import('../src/app/api/' + path + '/route.js');
+  const res = await m.GET(new Request('http://t/' + url, user ? { headers: req('GET', undefined, user).headers } : undefined), params);
+  return { text: await res.text(), cache: res.headers.get('cache-control') };
+};
+for (const [what, ...a] of [['recordings', 'contributions/overlay', ''], ['comments', 'comments', '?wordId=' + hk[9]], ['leaderboard', 'community/leaderboard', '?board=builders'], ['member page', 'users/[id]/public', '']]) {
+  const [path, url] = a, p = P({ id: '1' });
+  const out = await get(path, url, null, p), member = await get(path, url, 2, p);
+  ok(out.text.includes('Mei') && !out.text.includes('Lim') && /public/.test(out.cache), `${what}, signed out: first name only`);
+  ok(member.text.includes('Lim') && /no-store/.test(member.cache), `${what}, signed in: full name, never cached for others`);
+}
+for (const path of ['community/activity', 'community/founders']) ok(!(await get(path, '')).text.includes('Lim'), `${path}: never a family name`);
+ok((await db.query(`SELECT 1 FROM word_variants WHERE contributor_name LIKE '%Lim%'`)).rows.length === 0, 'no family name is saved with a recording');
 finish();

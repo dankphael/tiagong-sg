@@ -8,15 +8,11 @@ import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
 // with "contrib", see src/lib/contribXp.js), so it weighs a recorded new
 // word above a one-letter fix and drops anything a custodian removed.
 // Learners counts every other XP event (lessons and games).
-function displayName(row) {
-  return publicName(row);
-}
-
-// Gender is for signed-in members only (it picks the avatar).
+// Gender and family names are for signed-in members only (it picks the avatar).
 function rowToEntry(row, signedIn) {
   return {
     userId: row.id,
-    name: displayName(row),
+    name: publicName(row, undefined, { signedIn }),
     // false when the member shows a nickname or no name.
     linkable: linksToProfile(row),
     ...(signedIn ? { gender: row.gender } : {}),
@@ -32,6 +28,10 @@ const ACTIVE_MEMBER = `NOT COALESCE(u.leaderboard_opt_out, false) AND NOT COALES
 // The contribution an XP row belongs to, as text (NULL for older rows that
 // don't name one) — compared as text so no cast can fail.
 const CONTRIB_ID_OF_SOURCE = `substring(xe.source from '^contrib_[a-z]+:([0-9]+)$')`;
+// Each XP row's dialect: a word check's own, or its contribution's.
+const DIALECT_OF_SOURCE = `CASE WHEN xe.source LIKE 'contrib_check:%'
+  THEN (SELECT r.dialect FROM entry_reviews r WHERE r.id::text = split_part(xe.source, ':', 2))
+  ELSE (SELECT c.dialect FROM contributions c WHERE c.id::text = ${CONTRIB_ID_OF_SOURCE}) END`;
 
 // One board for the window [from, to). `dialect` is a display name
 // ("Hokkien"): Learners filters by the member's own dialect, Builders by
@@ -43,18 +43,17 @@ async function fetchBoard(board, dialect, from, to = null, limit = null) {
   const limitClause = limit ? `LIMIT ${Number(limit)}` : '';
 
   if (board === 'builders') {
-    let dialectJoin = '';
+    let dialectClause = '';
     if (dialect) {
       params.push(DIALECT_ID_BY_NAME[dialect] || dialect);
-      dialectJoin = `JOIN contributions c ON c.id::text = ${CONTRIB_ID_OF_SOURCE} AND c.dialect = $${params.length}`;
+      dialectClause = `AND ${DIALECT_OF_SOURCE} = $${params.length}`;
     }
     const result = await query(
       `SELECT u.id, u.first_name, u.last_name, ${creditColumns('u', { grouped: true })}, u.gender, u.role, u.verified,
               SUM(xe.amount) AS score, RANK() OVER (ORDER BY SUM(xe.amount) DESC) AS rank
        FROM xp_events xe
        JOIN users u ON u.id = xe.user_id
-       ${dialectJoin}
-       WHERE xe.source LIKE 'contrib%' AND xe.created_at >= $1 ${windowClause} AND ${ACTIVE_MEMBER}
+       WHERE xe.source LIKE 'contrib%' AND xe.created_at >= $1 ${windowClause} AND ${ACTIVE_MEMBER} ${dialectClause}
        GROUP BY u.id
        HAVING SUM(xe.amount) > 0
        ORDER BY score DESC ${limitClause}`,
@@ -84,15 +83,15 @@ async function fetchBoard(board, dialect, from, to = null, limit = null) {
 // Last week's top builder in each dialect: the "Voice of Hokkien" and so on.
 async function fetchVoices(from, to, signedIn) {
   const result = await query(
-    `SELECT DISTINCT ON (c.dialect) c.dialect, u.id, u.first_name, u.last_name, ${creditColumns('u', { grouped: true })}, u.gender, u.role, u.verified,
+    `SELECT DISTINCT ON (d.dialect) d.dialect, u.id, u.first_name, u.last_name, ${creditColumns('u', { grouped: true })}, u.gender, u.role, u.verified,
             SUM(xe.amount) AS score, 1 AS rank
      FROM xp_events xe
      JOIN users u ON u.id = xe.user_id
-     JOIN contributions c ON c.id::text = ${CONTRIB_ID_OF_SOURCE}
+     JOIN LATERAL (SELECT ${DIALECT_OF_SOURCE} AS dialect) d ON d.dialect IS NOT NULL
      WHERE xe.source LIKE 'contrib%' AND xe.created_at >= $1 AND xe.created_at < $2 AND ${ACTIVE_MEMBER}
-     GROUP BY c.dialect, u.id
+     GROUP BY d.dialect, u.id
      HAVING SUM(xe.amount) > 0
-     ORDER BY c.dialect, score DESC`,
+     ORDER BY d.dialect, score DESC`,
     [from, to]
   );
   return result.rows.map(r => ({ dialect: r.dialect, ...rowToEntry(r, signedIn) }));

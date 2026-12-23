@@ -47,9 +47,9 @@ export async function GET(req, { params }) {
     return Response.json({
       id: u.id,
       // The public page follows the member's credit-name choice: first
-      // name unless they chose their full name, a nickname or no name.
+      // name, a nickname or no name; a full name for signed-in members only.
       firstName: creditMode(u) === 'full' ? u.first_name : publicName(u),
-      lastName: creditMode(u) === 'full' ? u.last_name : '',
+      lastName: signedIn && creditMode(u) === 'full' ? u.last_name : '',
       role: u.role || 'mentee',
       languageInterest: u.dialect_group,
       verified: !!u.verified,

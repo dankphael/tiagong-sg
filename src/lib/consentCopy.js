@@ -53,7 +53,7 @@ export const CONSENT_COPY = {
       {
         publicOnly: true,
         label: { en: "Your name:", zh: "您的名字：" },
-        text: { en: "we show your first name. In your profile, you can choose your full name, a nickname or no name instead. You can change this any time.", zh: "我们会显示您的名字，不显示姓氏。您可以在个人资料里改成全名、化名，或者不显示名字，随时都可以改。" },
+        text: { en: "we show your first name. In your profile, you can choose a nickname, no name, or your full name instead. Only signed-in members see a full name. You can change this any time.", zh: "我们会显示您的名字，不显示姓氏。您可以在个人资料里改成化名、不显示名字，或者全名，随时都可以改。只有已登入的会员看得到全名。" },
       },
       {
         label: { en: "Deleting:", zh: "删除：" },
