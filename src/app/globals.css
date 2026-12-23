@@ -1687,7 +1687,7 @@ body:has([aria-modal="true"]) .name-card { display: none; }
 .flashcard-example { background: var(--color-bg); border-left: 3px solid; border-radius: 8px; padding: 8px 12px; margin-top: 4px; font-size: 0.9375rem; color: var(--color-text); }
 .card-more-details { font-size: 0.875rem; color: var(--color-text-secondary); }
 .card-more-details summary { cursor: pointer; font-weight: 600; min-height: 44px; line-height: 44px; }
-.btn-tts.flashcard-hear, .btn-tts.quiz-hear { min-height: 44px; padding: 8px 20px !important; margin-inline: auto; border: 1.5px solid var(--color-border-medium) !important; border-radius: var(--radius-btn); background: var(--color-surface) !important; font-size: 1rem !important; justify-content: center; }
+.btn-tts.flashcard-hear, .btn-tts.quiz-hear { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-weight: 600; color: var(--color-text-secondary); cursor: pointer; min-height: 44px; padding: 8px 20px !important; margin-inline: auto; border: 1.5px solid var(--color-border-medium) !important; border-radius: var(--radius-btn); background: var(--color-surface) !important; font-size: 1rem !important; justify-content: center; }
 .flip-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; background: none; border: 0; color: var(--color-text-secondary); font: inherit; font-size: 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .game-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 600px; margin: 0 auto 24px; }
 .game-pair > button { min-height: 52px; padding-inline: 8px; white-space: nowrap; }
