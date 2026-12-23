@@ -51,7 +51,7 @@ export default function PublicCreditName({ credit, onSaved, onChangeName }) {
   const fullName = `${currentUser?.firstName || ""} ${currentUser?.lastName || ""}`.trim() || "Your name";
   const options = [
     { id: "first", label: `My first name: ${currentUser?.firstName || "Your first name"}` },
-    { id: "full", label: `My full name: ${fullName}` },
+    { id: "full", label: `Full name (only signed-in members see it): ${fullName}` },
     { id: "alias", label: "A nickname" },
     { id: "none", label: "No name (shows as “A community member”)" },
   ];
@@ -77,6 +77,9 @@ export default function PublicCreditName({ credit, onSaved, onChangeName }) {
           <span>{o.label}</span>
         </label>
       ))}
+      {mode === "full" && currentUser?.firstName && (
+        <p className="credit-name-help">Anyone who isn&apos;t signed in sees only: <strong>{currentUser.firstName}</strong></p>
+      )}
       {mode === "alias" && (
         <input className="input credit-name-alias" aria-label="Nickname" placeholder="e.g. Ah Hock from Bedok"
           value={alias} maxLength={ALIAS_MAX} onChange={e => setDraft({ mode, alias: e.target.value })} />

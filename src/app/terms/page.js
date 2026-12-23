@@ -55,7 +55,7 @@ export default function TermsPage() {
         to and use it for their own learning.
       </p>
       <p style={p}><strong>We ask before using it elsewhere.</strong>{" "}We won&apos;t use your recording or your words in social media posts, videos or printed material without asking you first.</p>
-      <p style={p}><strong>You choose the name on your recordings.</strong>{" "}Recordings show your first name, unless you choose your full name, a nickname or no name in your profile. You can change this any time.</p>
+      <p style={p}><strong>You choose the name on your recordings.</strong>{" "}Recordings show your first name, unless you choose your full name, a nickname or no name in your profile. Only signed-in members ever see a full name. You can change this any time.</p>
       <p style={p}><strong>Most recordings are public.</strong>{" "}Anyone using the site can hear them. If you said No to everyone hearing your voice, only the people checking words can hear yours. If your account doesn&apos;t show that you&apos;re 18 or over, only they can hear new recordings you make. Any that are already public stay public until you make them private in your profile, or delete them.</p>
       <p style={p}>
         <strong>Taking it down.</strong>{" "}You can delete your own comments, and your own words and recordings: tap

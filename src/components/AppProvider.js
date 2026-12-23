@@ -255,6 +255,7 @@ export function AppProvider({ children }) {
           sessionExpiredRef.current = false;
           setCurrentUser(data.user);
           const loaded = progressSync.loaded(data.user.id, data.user.progress);
+          refreshOverlay();
           if (data.user.xp != null) setXp(data.user.xp);
           if (data.user.streak != null) setStreak(data.user.streak);
           if (data.user.lastDailyDate) {
@@ -301,6 +302,7 @@ export function AppProvider({ children }) {
         sessionExpiredRef.current = false;
         setCurrentUser(data.user);
         if (progressSync.loaded(data.user.id, data.user.progress)) mergeGuestProgress();
+        refreshOverlay();
         loadBookmarks(data.token);
         setRegisteredUsers(prev => prev.some(u => u.id === data.user.id) ? prev : [...prev, data.user]);
         setPendingGoogle(null);
@@ -374,6 +376,8 @@ export function AppProvider({ children }) {
     // The member directory is for signed-in members only.
     setRegisteredUsers([]);
     profilesRequestedRef.current = false;
+    // So are family names: reload the credits as a visitor sees them.
+    refreshOverlay();
   }
 
   // The JWT is valid for 30 days with no refresh; nothing else in the app
@@ -406,7 +410,9 @@ export function AppProvider({ children }) {
   // The response is cached for 30 seconds, so a refresh has to skip the
   // browser's copy; only the first load may use it.
   const refreshOverlay = useCallback(({ cached = false } = {}) => {
-    return fetch("/api/contributions/overlay", { cache: cached ? "default" : "reload" })
+    // Signed-in members get full names where people chose to show them.
+    const token = localStorage.getItem("auth_token");
+    return fetch("/api/contributions/overlay", { cache: cached ? "default" : "reload", ...(token ? { headers: { Authorization: `Bearer ${token}` } } : {}) })
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data && data.variants) {

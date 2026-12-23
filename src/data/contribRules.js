@@ -7,11 +7,11 @@
 // types) or a custodian approves it (new words, flags). A new word that
 // arrives with its own recording earns `audioBonus` on approval too.
 export const CONTRIB_XP = {
-  pronunciation_audio: { now: 10, confirmed: 30 },
+  pronunciation_audio: { now: 10, confirmed: 15 },
   new_word: { now: 10, confirmed: 50, audioBonus: 20 },
-  usage_example: { now: 5, confirmed: 20 },
+  usage_example: { now: 5, confirmed: 10 },
   interpretation: { now: 5, confirmed: 15 },
-  correction: { now: 5, confirmed: 15 },
+  correction: { now: 5, confirmed: 10 },
   error_flag: { now: 0, confirmed: 10 },
 };
 
@@ -19,6 +19,10 @@ export const CONTRIB_XP = {
 // low-effort submissions can't farm the board. Confirmed XP is uncapped:
 // it only arrives once someone else has vouched for the work.
 export const DAILY_SUBMIT_XP_CAP = 100;
+
+// Checking words (/check) counts as building too, up to this much in any
+// rolling 24 hours. After that, checks still save, but earn nothing.
+export const DAILY_CHECK_XP_CAP = 100;
 
 // Weekly goal shown on the Contribute page.
 export const WEEKLY_RECORDING_GOAL = 5;
