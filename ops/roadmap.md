@@ -25,7 +25,7 @@ Next = this quarter, Later = when the numbers justify it.
 - [ ] **CTO** Remaining mobile audit items: shorter dictionary pages (15 at a time + "Show more"), slimmer page banners, faint text, plainer labels.
 - [ ] **CLO** Weekly Qwen batch per dialect (rotate Hokkien, Cantonese, Teochew, Hakka, Hainanese); topics chosen from search terms with no results.
 - [ ] **CLO** Game ideas backlog: Word of the day, listening quiz from real recordings, family-phrase challenges for grandparent + grandchild.
-- [ ] **Community** Moderation guidelines for comments and messages; support inbox process. Draft: `ops/community/guidelines.md` (support contact: [project email]).
+- [ ] **Community** Moderation guidelines for comments and messages; support inbox process. Draft: `ops/community/guidelines.md` (support contact: tiagongsingapore@gmail.com).
 - [x] **Community** Grants and sponsorship shortlist (heritage, arts and community funds), with deadlines: `ops/community/grants.md`.
 - [ ] **CTO** Error alerts, database backups check, uptime check.
 

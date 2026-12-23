@@ -131,7 +131,7 @@ policy [6]. Singapore's PDPA also expects a named contact (data protection
 officer) people can reach [8]; for a one-person project the owner can be that
 contact using a project email.
 
-1. Who we are: tiagongSG, run by [owner name or project name], Singapore. Contact: [project email].
+1. Who we are: tiagongSG, run by [owner name or project name], Singapore. Contact: tiagongsingapore@gmail.com.
 2. What we keep and why: the table in section 4, in everyday words.
 3. What others can see: your name, dialects, town area, recordings, comments and contributions are public on the site; email and age are never shown.
 4. Who we use: Google (sign-in), Vercel (hosting, Seoul), Supabase (database, Seoul), browser push services (notifications). We don't sell data or show ads.

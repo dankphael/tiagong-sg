@@ -48,7 +48,7 @@ Show my name as (tick one):
 I understand that:
 - People anywhere can see or hear it once it's online.
 - I can ask for it to be taken down at any time by writing to
-  [project email] or telling [owner's name]. It will be removed within 3
+  tiagongsingapore@gmail.com or telling [owner's name]. It will be removed within 3
   days.
 - I'm not being paid, and saying no is completely fine.
 
@@ -81,7 +81,7 @@ tiagongSG（tiagongsg.com）是一个免费学习新加坡华族方言的网站�
 
 我明白：
 - 放上网以后，任何人都可以看到或听到。
-- 我随时可以要求删除，只要写信到 [project email] 或告诉 [负责人姓名]，
+- 我随时可以要求删除，只要写信到 tiagongsingapore@gmail.com 或告诉 [负责人姓名]，
   三天内会删除。
 - 这是没有报酬的，不同意也完全没关系。
 

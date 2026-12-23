@@ -32,7 +32,7 @@ PR #45), so this is for teens and adults.
 > make the dictionary real.
 >
 > Be kind; we're all learning. Our community guidelines are here: [link].
-> Questions? [project email]
+> Questions? tiagongsingapore@gmail.com
 
 ### 中文
 
@@ -48,7 +48,7 @@ PR #45), so this is for teens and adults.
 > 这里很多词最初是电脑写的，标着 **"AI draft"（AI 草稿）**。如果你会说这个方言，
 > 你的更正和录音会让词典更真实。
 >
-> 大家都在学习，请互相友善。社区守则：[link]。有问题请写信到 [project email]。
+> 大家都在学习，请互相友善。社区守则：[link]。有问题请写信到 tiagongsingapore@gmail.com。
 
 ---
 

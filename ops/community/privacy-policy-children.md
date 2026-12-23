@@ -83,7 +83,7 @@ Your data is kept by the companies that run our database and website.
 
 ### What you and your parents can do
 
-Write to **[project email]** (a parent can write for you):
+Write to **tiagongsingapore@gmail.com** (a parent can write for you):
 
 - See what we hold about you.
 - Delete any recording, word or comment you added, or ask us to.

@@ -72,7 +72,7 @@ comments. Use the app's messages instead.
 - **A wrong word, meaning or recording:** open the word, tap **Flag issue**.
   A custodian for that dialect will look at it.
 - **An unkind comment, a worrying message, or a person:** email us at
-  [project email] with the person's name and what happened. A screenshot
+  tiagongsingapore@gmail.com with the person's name and what happened. A screenshot
   helps.
 - **Anything involving a child:** say so in the subject line. We act on it
   first.
@@ -138,6 +138,6 @@ should exist before the public Play launch):
 **Consent for photos and videos** (social media, events): `consent-form.md`,
 used with the CMO's content calendar.
 
-**Support channel:** a new project email the owner creates, written as
-[project email] in drafts. It goes in the CTO's footer and the Play listing.
+**Support channel:** the project email,
+tiagongsingapore@gmail.com. It goes in the CTO's footer and the Play listing.
 Never a personal number.

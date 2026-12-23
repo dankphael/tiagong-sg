@@ -1,7 +1,7 @@
 # Partner outreach pack: first five organisations
 
 Owner: Community. Drafts only. **Nothing is sent**: the owner sends from
-[project email], when the owner decides the app is ready to show. (The owner
+tiagongsingapore@gmail.com, when the owner decides the app is ready to show. (The owner
 plans to invite people only once the app is fully working and easy to use;
 these emails ask for a meeting and a demo, so send them after that point.)
 
@@ -73,7 +73,7 @@ Hokkien class students about the site as practice between lessons.
 >
 > 谨此致谢
 > [姓名]，tiagongSG
-> [project email]
+> tiagongsingapore@gmail.com
 
 > Dear Cultural Academy team, Singapore Hokkien Huay Kuan,
 >
@@ -96,7 +96,7 @@ Hokkien class students about the site as practice between lessons.
 > May I visit for 15 minutes to show you how it works?
 >
 > With thanks,
-> [Owner's name], tiagongSG · [project email]
+> [Owner's name], tiagongSG · tiagongsingapore@gmail.com
 
 ---
 
@@ -125,7 +125,7 @@ for older members; mention the founder's Teochew family.
 >
 > 谨此致谢
 > [姓名]，tiagongSG
-> [project email]
+> tiagongsingapore@gmail.com
 
 > Dear Culture and Education Committee, Teochew Poit Ip Huay Kuan,
 >
@@ -146,7 +146,7 @@ for older members; mention the founder's Teochew family.
 > May I visit for 15 minutes to show you?
 >
 > With thanks,
-> [Owner's name], tiagongSG · [project email]
+> [Owner's name], tiagongSG · tiagongsingapore@gmail.com
 
 (Check the founder lines match the owner's own words in the CMO's founder
 clip before sending.)
@@ -178,7 +178,7 @@ stress urgency gently.
 >
 > 谨此致谢
 > [姓名]，tiagongSG
-> [project email]
+> tiagongsingapore@gmail.com
 
 > Dear Singapore Hainan Hwee Kuan,
 >
@@ -197,7 +197,7 @@ stress urgency gently.
 > May I visit for 15 minutes to show you?
 >
 > With thanks,
-> [Owner's name], tiagongSG · [project email]
+> [Owner's name], tiagongSG · tiagongsingapore@gmail.com
 
 ---
 
@@ -227,7 +227,7 @@ member associations; any Cantonese classes or opera groups they know.
 >
 > 谨此致谢
 > [姓名]，tiagongSG
-> [project email]
+> tiagongsingapore@gmail.com
 
 > Dear Singapore Kwangtung Hui Kuan,
 >
@@ -248,7 +248,7 @@ member associations; any Cantonese classes or opera groups they know.
 > May I visit for 15 minutes to show you?
 >
 > With thanks,
-> [Owner's name], tiagongSG · [project email]
+> [Owner's name], tiagongSG · tiagongsingapore@gmail.com
 
 ---
 
@@ -277,7 +277,7 @@ members as recorders (song lyrics are rich in everyday words).
 >
 > 谨此致谢
 > [姓名]，tiagongSG
-> [project email]
+> tiagongsingapore@gmail.com
 
 > Dear Nanyang Hakka Federation,
 >
@@ -296,7 +296,7 @@ members as recorders (song lyrics are rich in everyday words).
 > May I visit for 15 minutes to show you?
 >
 > With thanks,
-> [Owner's name], tiagongSG · [project email]
+> [Owner's name], tiagongSG · tiagongsingapore@gmail.com
 
 ---
 
@@ -304,7 +304,7 @@ members as recorders (song lyrics are rich in everyday words).
 
 - [ ] The app is ready to show (the owner's call), and a phone is ready for a
       15-minute demo.
-- [ ] [project email] exists; replace [姓名] / [Owner's name].
+- [ ] Replace [姓名] / [Owner's name].
 - [ ] Remove any "planned" offer that the owner doesn't want to promise yet.
 - [ ] The CLO glances at the Chinese (dialect names, polite forms).
 - [ ] Send to 1 and 2 first; wait a week before 3–5.

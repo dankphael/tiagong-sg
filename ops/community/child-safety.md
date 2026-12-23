@@ -144,11 +144,11 @@ uniform** shown or said.
 
 ## Reports involving a child
 
-Same channel as all reports ([project email] or the in-app report button
+Same channel as all reports (tiagongsingapore@gmail.com or the in-app report button
 once built), but handled first:
 
 1. **Same day, within a few hours where possible.** The owner checks
-   [project email] at least twice a day once the app is public.
+   tiagongsingapore@gmail.com at least twice a day once the app is public.
 2. If it suggests a child is **in danger now**: tell the reporter to call
    **999**; the owner also reports to the Singapore Police Force.
 3. **Suspend the adult's account at once** (`/admin` → deactivate) while we

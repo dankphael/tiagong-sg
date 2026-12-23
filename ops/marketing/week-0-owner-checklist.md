@@ -5,7 +5,7 @@ One page, for you (the owner). Tick each box as you go. The first post goes out 
 ## 1. Create the project email (15 min)
 - [ ] Make a new address just for tiagongSG (for example on Gmail). Use it for all three accounts below.
 - [ ] Turn on two-step sign-in for it.
-- [ ] Tell the GM the address, so the team can swap it in wherever drafts say **[project email]** (launch kit, press kit, poster, Play listing, the About page).
+- [x] Tell the GM the address, so the team can swap it into the drafts and the site. Done 23 Dec: tiagongsingapore@gmail.com.
 
 ## 2. Open the three accounts (45 min)
 The text to paste is in `ops/marketing/launch-kit.md` (PR #43): bios, links and display name.

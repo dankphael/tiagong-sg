@@ -17,7 +17,7 @@ design (under 13: no account; 13–17: hidden from adults), the CTO's
   app really does.
 - The owner should ask someone with legal training to read this once. It's
   written in plain words on purpose; a lawyer may tighten sections 7 and 9.
-- Replace [project email] and set the date.
+- Set the date.
 
 ---
 
@@ -45,7 +45,7 @@ There are no ads and nothing to buy.
   [hidden from adults]
 - **One account per person,** signed in with your own Google account. Tell
   us your real age group when asked. [age check]
-- Keep your account to yourself, and tell us at [project email] if someone
+- Keep your account to yourself, and tell us at tiagongsingapore@gmail.com if someone
   else gets into it.
 
 ## 3. Your words and recordings
@@ -73,7 +73,7 @@ change your answer any time.] Until that choice exists, every recording on the
 site is public.
 
 **Taking it down.** You can delete your own comments. To remove a word or
-recording you added, ask us at [project email] and we'll do it within 7 days
+recording you added, ask us at tiagongsingapore@gmail.com and we'll do it within 7 days
 [or tap Delete on it]. When you delete your account, we delete your words, comments and
 recordings (see the privacy policy for how long backups take).
 
@@ -116,11 +116,11 @@ Depending on what happened, we may:
 Threats, scams, harassment, and anything sexual involving a young person mean
 the account is closed straight away, and we may tell the police.
 
-**Report** anything worrying [with the Report button, or] at [project email].
+**Report** anything worrying [with the Report button, or] at tiagongsingapore@gmail.com.
 Reports involving young members are handled first, the same day. You can
 **block** anyone you don't want to hear from. [report and block buttons]
 
-**Think we got it wrong?** Reply to us at [project email]. Someone other than
+**Think we got it wrong?** Reply to us at tiagongsingapore@gmail.com. Someone other than
 the person who removed it will look again.
 
 ## 7. The dictionary is a work in progress
@@ -157,7 +157,7 @@ we'll tell you on the site [and ask you to agree again] before they apply.
 
 ## 11. Contact
 
-Questions, reports or requests: **[project email]**.
+Questions, reports or requests: **tiagongsingapore@gmail.com**.
 
 ---
 

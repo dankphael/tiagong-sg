@@ -116,9 +116,9 @@ needed.
 | Who asks | How | We do |
 |---|---|---|
 | Link maker | Deletes it themself (Profile → Record with your family) | Done at once |
-| Speaker | Tells the maker, centre staff, or [project email] | Owner deletes all that speaker's clips within **3 days**, confirms back the same way |
-| Family of a speaker who died or can't decide | [project email] or the maker | Same; we don't ask for proof of the relationship unless the request looks like abuse |
-| Anyone else (e.g. "that's my neighbour") | [project email] | Owner listens, takes the clip down while checking, decides within 3 days |
+| Speaker | Tells the maker, centre staff, or tiagongsingapore@gmail.com | Owner deletes all that speaker's clips within **3 days**, confirms back the same way |
+| Family of a speaker who died or can't decide | tiagongsingapore@gmail.com or the maker | Same; we don't ask for proof of the relationship unless the request looks like abuse |
+| Anyone else (e.g. "that's my neighbour") | tiagongsingapore@gmail.com | Owner listens, takes the clip down while checking, decides within 3 days |
 
 - If a speaker can't be matched to clips with certainty, delete everything
   from that link rather than guess.
@@ -131,7 +131,7 @@ needed.
   and only if the guest said Yes.
 - The same "I am 18 or older" step; under 18 saves nothing.
 - Guests can tap "Delete it now" on the thank-you screen. They also get a
-  **delete code**, shown once: they email it to [project email] and we delete
+  **delete code**, shown once: they email it to tiagongsingapore@gmail.com and we delete
   within 3 days.
 - Be stricter: approve only clear, single-word recordings.
 

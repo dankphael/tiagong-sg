@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import ContactLink from "@/components/ContactLink";
 import { buildMetadata } from "@/lib/pageMetadata";
 import { TERMS_UPDATED } from "@/lib/terms";
 
@@ -43,7 +43,7 @@ export default function TermsPage() {
         <li><strong>13 and over.</strong>{" "}Anyone can use the dictionary, games and lessons without an account. Accounts are for people 13 and over. If you&apos;re under 13, please don&apos;t make one; if a parent finds one, we&apos;ll delete it.</li>
         <li><strong>13 to 17:</strong>{" "}you can have your own account. Read these terms with a parent if anything is unclear.</li>
         <li><strong>One account per person,</strong>{" "}signed in with your own Google account.</li>
-        <li>Keep your account to yourself, and tell us at {CONTACT_EMAIL}{" "}if someone else gets into it.</li>
+        <li>Keep your account to yourself, and tell us at <ContactLink />{" "}if someone else gets into it.</li>
       </ul>
 
       <h2 style={h2}>3. Your words and recordings</h2>
@@ -59,7 +59,7 @@ export default function TermsPage() {
       <p style={p}><strong>Most recordings are public.</strong>{" "}Anyone using the site can hear them. If you said No to everyone hearing your voice, only the people checking words can hear yours. If your account doesn&apos;t show that you&apos;re 18 or over, only they can hear new recordings you make. Any that are already public stay public until you make them private in your profile, or delete them.</p>
       <p style={p}>
         <strong>Taking it down.</strong>{" "}You can delete your own comments, and your own words and recordings: tap
-        Delete on it. Or ask us at {CONTACT_EMAIL}{" "}and we&apos;ll do it within 7 days. When you delete your account, we
+        Delete on it. Or ask us at <ContactLink />{" "}and we&apos;ll do it within 7 days. When you delete your account, we
         delete your words, comments and recordings (see the privacy policy for how long backups take).
       </p>
 
@@ -94,10 +94,10 @@ export default function TermsPage() {
       </ul>
       <p style={p}>Threats, scams, harassment, and anything sexual involving a young person mean the account is closed straight away, and we may tell the police.</p>
       <p style={p}>
-        <strong>Report</strong>{" "}anything worrying with the Report button, or at {CONTACT_EMAIL}. Reports involving
+        <strong>Report</strong>{" "}anything worrying with the Report button, or at <ContactLink />. Reports involving
         young members are handled first, the same day. You can <strong>block</strong>{" "}anyone you don&apos;t want to hear from.
       </p>
-      <p style={p}><strong>Think we got it wrong?</strong>{" "}Reply to us at {CONTACT_EMAIL}. Someone other than the person who removed it will look again.</p>
+      <p style={p}><strong>Think we got it wrong?</strong>{" "}Reply to us at <ContactLink />. Someone other than the person who removed it will look again.</p>
 
       <h2 style={h2}>7. The dictionary is a work in progress</h2>
       <p style={p}>
@@ -125,7 +125,7 @@ export default function TermsPage() {
       <p style={p}>If we change these terms, we&apos;ll update the date at the top. For big changes, we&apos;ll tell you on the site and ask you to agree again before they apply.</p>
 
       <h2 style={h2}>11. Contact</h2>
-      <p style={p}>Questions, reports or requests: <strong>{CONTACT_EMAIL}</strong>.</p>
+      <p style={p}>Questions, reports or requests: <strong><ContactLink /></strong>.</p>
     </div>
   );
 }

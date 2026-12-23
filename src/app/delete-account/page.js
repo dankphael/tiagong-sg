@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import ContactLink from "@/components/ContactLink";
 import { buildMetadata } from "@/lib/pageMetadata";
 
 // The web page Google Play asks for: how to delete a tiagongSG account
@@ -29,7 +29,7 @@ export default function DeleteAccountPage() {
 
       <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", margin: "28px 0 10px" }}>By email</h2>
       <p style={p}>
-        Can&apos;t sign in? Email {CONTACT_EMAIL} from the email address you sign in with, and ask us to delete your
+        Can&apos;t sign in? Email <ContactLink /> from the email address you sign in with, and ask us to delete your
         account. We do it within 7 days and tell you when it&apos;s done. You don&apos;t need the app.
       </p>
 

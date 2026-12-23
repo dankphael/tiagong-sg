@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import ContactLink from "@/components/ContactLink";
 import { guestRecordingOn } from "@/lib/guestRecording";
 import { buildMetadata } from "@/lib/pageMetadata";
 
@@ -158,7 +158,7 @@ export default function PrivacyPage() {
         <li style={li}><strong>Delete anything you added</strong> in <Link href="/contribute">Contribute</Link>, under &ldquo;Your contributions&rdquo;. This deletes the recording itself, even one we turned down or took down.</li>
         <li style={li}><strong>Turn notifications off</strong> in Profile, or in your phone&apos;s settings.</li>
         <li style={li}><strong>See what we hold, or correct it:</strong> email us.</li>
-        <li style={li}><strong>Delete your account and everything in it:</strong> open <Link href="/profile">Profile</Link>, scroll to the bottom and tap &ldquo;Delete my account…&rdquo;. It happens straight away. Can&apos;t sign in? Email us at {CONTACT_EMAIL} from the address you sign in with, and we&apos;ll do it within 7 days.</li>
+        <li style={li}><strong>Delete your account and everything in it:</strong> open <Link href="/profile">Profile</Link>, scroll to the bottom and tap &ldquo;Delete my account…&rdquo;. It happens straight away. Can&apos;t sign in? Email us at <ContactLink /> from the address you sign in with, and we&apos;ll do it within 7 days.</li>
       </ul>
 
       <h2 style={h2}>Children and young people</h2>
@@ -191,7 +191,7 @@ export default function PrivacyPage() {
 
       <h2 style={h2}>Contact</h2>
       <p style={p}>
-        Questions, or a request about your data: {CONTACT_EMAIL}. This address is also our data protection contact under
+        Questions, or a request about your data: <ContactLink />. This address is also our data protection contact under
         Singapore&apos;s Personal Data Protection Act. We reply within 3 working days, and act on safety concerns the same day.
       </p>
     </div>

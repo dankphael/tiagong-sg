@@ -7,7 +7,7 @@ For the release PR from `integration/next` to `main`. Written by Engineer 2, 23 
 ## Before the day
 
 - [ ] The switch that turns guest recording off is in `integration/next`, and the click-through has passed.
-- [ ] The real contact email replaces `[project email]` in five files: privacy, terms and delete-account pages, `src/lib/consentCopy.js`, `src/lib/contact.js`.
+- [x] The real contact email is in `src/lib/contact.js`, the only place it is set. Every page reads it from there.
 - [ ] The dates on /privacy and /terms are the launch date.
 - [ ] The owner has done the phone test (`phone-test.md`).
 - [x] `CRON_SECRET` is set for the live site in Vercel (checked 23 Dec, name only). Whether the daily job runs can only be seen after launch.

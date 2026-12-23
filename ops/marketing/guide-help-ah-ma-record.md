@@ -62,7 +62,7 @@ It follows the CTO's **family link** as built in draft PR #100 (`ops/tech/family
 ---
 
 **Small print at the bottom (both languages, 16 pt): [CLO 中文]**
-> If you tapped Yes, your recordings are public as soon as you send them. No name is shown unless your family chose one or you added one. Your family member can delete these recordings for you, any time. tiagongsg.com · [project email]
+> If you tapped Yes, your recordings are public as soon as you send them. No name is shown unless your family chose one or you added one. Your family member can delete these recordings for you, any time. tiagongsg.com · tiagongsingapore@gmail.com
 
 ---
 
@@ -107,7 +107,7 @@ copy.
 > 想停就按【停一下】。屏幕会出现"谢谢您！"。还想多录几个，就按【再录几个】。
 
 **Small print at the bottom (16 pt):**
-> 如果您按了"可以"，录音一发送就会公开。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · ［项目电邮］
+> 如果您按了"可以"，录音一发送就会公开。除非您的家人选择显示名字，或者您自己加上名字，否则不会显示任何名字。您的家人随时可以帮您删除这些录音。tiagongsg.com · tiagongsingapore@gmail.com
 
 Notes:
 - **Step ② wording** matches the app's screens in #135, with 大家 / "everyone" in the question.

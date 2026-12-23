@@ -2,7 +2,7 @@
 
 Ready for the owner to paste into Play Console when the CTO has the Play package ready (roadmap: App Phase 2). Written 19 Dec 2026 and updated the same day with the owner's decisions (`../decisions.md`). On the day you submit, check every feature line against the app; if something isn't live, cut the line.
 
-**Owner decisions applied:** the app name is `tiagongSG: Learn SG Dialects`. The **target audience is all ages**, so Google's Families policy applies (see below). The contact email is a new project address, shown here as **[project email]**.
+**Owner decisions applied:** the app name is `tiagongSG: Learn SG Dialects`. The **target audience is all ages**, so Google's Families policy applies (see below). The contact email is a new project address, shown here as **tiagongsingapore@gmail.com**.
 
 ## Limits checked
 
@@ -146,7 +146,7 @@ Order matters: people see the first few before they scroll, so lead with what ma
 - **Category:** Education. **Tags:** language learning, dictionary.
 - **Target audience:** all ages (owner decision). See the Families section above.
 - **Contains ads:** No.
-- **Contact email:** [project email]. The owner is creating it; replace this before submitting.
+- **Contact email:** tiagongsingapore@gmail.com.
 - **Privacy policy URL:** the page the CTO builds in App Phase 2. It must cover children's data.
 - **Content rating and data safety:** CTO, with Community for the child-safety answers.
 - **Translations:** start with English (Singapore). Add a Simplified Chinese listing in a later release so Mandarin-reading parents and grandparents find the app too.
