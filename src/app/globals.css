@@ -737,14 +737,13 @@ h1, h2, .signboard-title, .signboard-sub, .signboard-subtitle { text-wrap: balan
   max-width: 13ch; color: #FFF8EC;
   font-variation-settings: "SOFT" 100, "opsz" 144;
 }
-.home-hero-lede { margin-top: 18px; max-width: 560px; font-size: clamp(1rem, 1.6vw, 1.1875rem); line-height: 1.6; color: var(--color-on-dark); }
+.home-hero-lede { margin-top: 18px; max-width: 52ch; text-wrap: balance; font-size: clamp(1rem, 1.6vw, 1.1875rem); line-height: 1.6; color: var(--color-on-dark); }
 .home-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
-.home-hero-record { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; font-size: 1rem; text-decoration: none; }
 /* Chinese and English side by side; one above the other if they can't fit. */
 .home-hero-record-words { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 8px; }
 .home-hero-record-words > span { white-space: nowrap; }
 .home-hero-record-zh { font-family: var(--font-chinese); }
-.home-hero-ctas > .btn-on-dark { min-height: 48px; font-size: 1rem; }
+.home-hero-ctas a { text-decoration: none; }
 .home-hero-progress { max-width: 420px; margin-top: 22px; font-size: 1rem; line-height: 1.5; color: var(--color-on-dark); }
 .home-hero-bar { height: 8px; margin-bottom: 8px; border-radius: 4px; overflow: hidden; background: rgba(241,228,204,0.22); }
 .home-hero-bar > span { display: block; height: 100%; background: var(--color-gold-light); }
@@ -757,11 +756,17 @@ h1, h2, .signboard-title, .signboard-sub, .signboard-subtitle { text-wrap: balan
 .home-h2-cn { font-family: var(--font-chinese-display); color: var(--color-primary); font-size: 0.6em; margin-left: 10px; letter-spacing: 0.1em; }
 .home-section-lede { max-width: 520px; color: var(--color-text-secondary); font-size: 1rem; line-height: 1.6; }
 
+/* ── Home: "Just happened" rows ── */
+.happening-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 12px; margin: 0 -12px; border-radius: 10px; font-size: 1rem; line-height: 1.4; color: var(--color-text-muted); text-decoration: none; }
+a.happening-row:hover { background: var(--color-surface-warm); }
+.happening-row svg { flex-shrink: 0; }
+.happening-row strong { font-weight: 600; color: var(--color-text); }
+
 /* ── Dialect image cards ── */
 .dialect-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .dialect-photo-card {
   position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit;
-  background: var(--color-surface); border-radius: 14px; overflow: hidden;
+  background: var(--color-surface); border-radius: var(--radius-card); overflow: hidden;
   border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
@@ -860,23 +865,31 @@ h1, h2, .signboard-title, .signboard-sub, .signboard-subtitle { text-wrap: balan
      picture is a shorter band (it was 1080:894, ~310px) and the buttons go
      full width with 48px tap targets. <picture> is inline by default, so
      it needs display: block for the height to apply. */
-  .home-hero-img { position: relative; inset: auto; z-index: 0; display: block; height: clamp(120px, 21vh, 210px);
+  .home-hero-img { position: relative; inset: auto; z-index: 0; display: block; height: clamp(220px, 27vh, 240px);
     -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
-  .home-hero-img img { object-position: center 62%; }
+  .home-hero-img img { object-position: center 45%; }
   .home-hero-inner { padding: 4px 20px 32px; margin-top: -20px; position: relative; }
   .home-hero-cn { font-size: 1.125rem; margin-bottom: 6px; }
   .home-hero-title { font-size: 2.25rem; line-height: 1.04; }
   .home-hero-lede { margin-top: 12px; font-size: 1rem; line-height: 1.55; }
   .home-hero-ctas { margin-top: 18px; gap: 10px; }
-  .home-hero-ctas > .btn-primary, .home-hero-ctas > .btn-on-dark { display: flex; flex: 1 1 100%; justify-content: center; padding-left: 12px; padding-right: 12px; min-height: 48px; font-size: 1rem; }
+  .home-hero-ctas > a { flex: 1 1 100%; padding-left: 12px; padding-right: 12px; }
+  .home-hero-take { display: none; }
   .home-section { padding-top: 56px; }
   .dialect-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  /* Five cards in two columns: the last one is a full-width row. */
+  .dialect-photo-card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 112px 1fr; align-items: center; text-align: left; }
+  .dialect-photo-card:last-child .dialect-photo-body { border-top: 0; border-left: 3px solid var(--seal-color); align-self: stretch; justify-content: center; }
   .dialect-photo-name { font-size: 1.125rem; }
   .dialect-photo-meta { display: none; }
   .record-band { grid-template-columns: 1fr; }
   .record-band-img { min-height: 240px; }
   .signboard::before, .signboard::after { display: none; }
 }
+
+/* Short phones (iPhone SE): a shorter picture, so both buttons still clear
+   the bottom bar on the first screen. */
+@media (max-width: 767px) and (max-height: 760px) { .home-hero-img { height: clamp(120px, 21vh, 160px); } }
 
 /* Computers: the pale street picture, drawn with empty paper on its left for
    the words. So the hero is dark ink on cream here, not light on dark. */
