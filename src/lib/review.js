@@ -11,7 +11,7 @@ import { query } from '@/lib/db';
 export const ANSWERS = ['correct', 'not_quite', 'dont_know'];
 export const PROBLEMS = ['word', 'sound', 'meaning'];
 export const QUEUE_SIZE = 10;
-export const REVIEW_XP = 5;            // per check (vetting.md)
+export const REVIEW_XP = 10;           // per check (vetting.md)
 export const REVIEWS_PER_DAY = 200;
 export const UNDO_WINDOW_MS = 30 * 60 * 1000;
 

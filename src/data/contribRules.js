@@ -7,11 +7,11 @@
 // types) or a custodian approves it (new words, flags). A new word that
 // arrives with its own recording earns `audioBonus` on approval too.
 export const CONTRIB_XP = {
-  pronunciation_audio: { now: 10, confirmed: 30 },
+  pronunciation_audio: { now: 10, confirmed: 15 },
   new_word: { now: 10, confirmed: 50, audioBonus: 20 },
-  usage_example: { now: 5, confirmed: 20 },
+  usage_example: { now: 5, confirmed: 10 },
   interpretation: { now: 5, confirmed: 15 },
-  correction: { now: 5, confirmed: 15 },
+  correction: { now: 5, confirmed: 10 },
   error_flag: { now: 0, confirmed: 10 },
 };
 

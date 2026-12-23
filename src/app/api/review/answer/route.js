@@ -21,7 +21,7 @@ import { ANSWERS, PROBLEMS, REVIEW_XP, REVIEWS_PER_DAY, getEntry, entryHash } fr
 //   checker said learners may hear their voice AND is known to be 18+.
 //   Otherwise it's saved 'review_only': custodians of that dialect can hear
 //   it, the public never can.
-// - 5 XP per check, and the day counts for the streak.
+// - REVIEW_XP per check, and the day counts for the streak.
 export async function POST(req) {
   const { error, status, decoded } = await requireActiveAuth(req);
   if (error) return Response.json({ error }, { status });
