@@ -19,7 +19,7 @@ export const dialects = [
     id: "cantonese",
     name: "Cantonese",
     chinese: "广东话",
-    seal: "廣",
+    seal: "广",
     color: "#6E2E4F",
     accent: "#8F4A6C",
     bg: "#F3E8EC",
