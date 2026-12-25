@@ -35,6 +35,25 @@ const CATEGORY_ICONS = {
 };
 
 const PAGE_SIZE = 60;
+// Phones get a shorter list that grows with "Show more" instead of
+// 60-card pages: each card is tall on a narrow screen, and Previous/Next
+// at the bottom of a very long page is easy to miss.
+const PHONE_BATCH = 15;
+const PHONE_QUERY = "(max-width: 768px)";
+
+// True on phone-width screens. Starts false so the server render and the
+// first client render agree, then follows the media query.
+function useIsPhone() {
+  const [isPhone, setIsPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE_QUERY);
+    const update = () => setIsPhone(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return isPhone;
+}
 
 // Secondary contribution actions for a dictionary card, folded into one
 // menu so "Hear it" and "Record it" are the obvious next steps. Closes on
@@ -89,13 +108,21 @@ export default function DictionaryPage() {
   const [searchFilterOpen, setSearchFilterOpen] = useState(false);
   const [searchPage, setSearchPage] = useState(1);
   const [searchSort, setSearchSort] = useState("relevance");
+  const isPhone = useIsPhone();
+  const [phoneVisible, setPhoneVisible] = useState(PHONE_BATCH);
+
+  // /dictionary?q=<word> opens with that search already typed and applied.
+  useEffect(() => {
+    const initial = new URLSearchParams(window.location.search).get("q");
+    if (initial) { setSearchQuery(initial); setSearchDebouncedQuery(initial); }
+  }, []);
 
   useEffect(() => {
     const t = setTimeout(() => setSearchDebouncedQuery(searchQuery), 250);
     return () => clearTimeout(t);
   }, [searchQuery]);
 
-  useEffect(() => { setSearchPage(1); }, [searchDebouncedQuery, searchDialects, searchCategory, searchSort, savedOnly]);
+  useEffect(() => { setSearchPage(1); setPhoneVisible(PHONE_BATCH); }, [searchDebouncedQuery, searchDialects, searchCategory, searchSort, savedOnly]);
 
   // The signed-in caller's own error-flag reports, so a card can show
   // "You reported this — pending/accepted/rejected" rather than the reporter
@@ -220,9 +247,11 @@ export default function DictionaryPage() {
     return result;
   }, [allPhrases, searchDialects, searchCategory, savedOnly, bookmarks, q, searchSort]);
 
-  const totalPages = Math.ceil(filteredPhrases.length / PAGE_SIZE);
-  const start = (searchPage - 1) * PAGE_SIZE;
-  const end = Math.min(start + PAGE_SIZE, filteredPhrases.length);
+  const totalPages = isPhone ? 1 : Math.ceil(filteredPhrases.length / PAGE_SIZE);
+  const start = isPhone ? 0 : (searchPage - 1) * PAGE_SIZE;
+  const end = isPhone
+    ? Math.min(phoneVisible, filteredPhrases.length)
+    : Math.min(start + PAGE_SIZE, filteredPhrases.length);
   const pageResults = filteredPhrases.slice(start, end);
   const pageWordIds = pageResults.map(p => p.wordId).filter(Boolean).join(',');
 
@@ -279,13 +308,16 @@ export default function DictionaryPage() {
   function openWordModal(word) {
     setWordModal(word);
     if (word.wordId) {
-      window.history.replaceState(null, '', `?word=${word.wordId}`);
+      const q = new URLSearchParams(window.location.search).get('q');
+      window.history.replaceState(null, '', `?${q ? `q=${encodeURIComponent(q)}&` : ''}word=${word.wordId}`);
     }
   }
 
   function closeWordModal() {
     setWordModal(null);
-    window.history.replaceState(null, '', window.location.pathname);
+    // Keep a ?q= search in the address so a reload or share still shows it.
+    const q = new URLSearchParams(window.location.search).get('q');
+    window.history.replaceState(null, '', q ? `${window.location.pathname}?q=${encodeURIComponent(q)}` : window.location.pathname);
   }
 
   return (
@@ -584,6 +616,14 @@ export default function DictionaryPage() {
                   </div>
                 ))}
               </div>
+              {isPhone && end < filteredPhrases.length && (
+                <div style={{ display: "flex", justifyContent: "center", marginTop: 24 }}>
+                  <button type="button" onClick={() => setPhoneVisible(n => n + PHONE_BATCH)}
+                    style={{ padding: "12px 24px", minHeight: 48, width: "100%", maxWidth: 360, borderRadius: 10, border: "1.5px solid #E3D7C3", background: "white", color: "#1B1511", fontWeight: 600, fontSize: 15, cursor: "pointer", fontFamily: "inherit" }}>
+                    Show more ({filteredPhrases.length - end} left)
+                  </button>
+                </div>
+              )}
               {totalPages > 1 && (
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, marginTop: 24 }}>
                   <button onClick={() => { setSearchPage(p => p - 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}
