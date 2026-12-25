@@ -53,8 +53,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
           <Flame size={16} /> {streak} day streak • {xp} points total
         </div>
         <br />
-        <button className="btn-hover" onClick={start}
-          style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: "1rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+        <button type="button" className="btn-primary btn-lg" style={{ background: dialect.color }} onClick={start}>
           {dailyCompleted ? "Practice Again" : "Start Challenge"} <ArrowRight size={15} />
         </button>
       </div>
@@ -95,15 +94,15 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
       {/* Question */}
       <div style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, borderRadius: 20, padding: "30px 28px", textAlign: "center", marginBottom: 24, position: "relative" }}>
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
-          <ReportButton dialectId={dialectId} card={{ phrase: q.options[q.correctIndex], chinese: q.chinese, meaning: q.english, romanisation: q.romanisation, staticSource: q.staticSource, wordId: q.wordId }} gameMode="daily-challenge" />
+          <ReportButton dialectId={dialectId} card={{ phrase: q.options[q.correctIndex], chinese: q.chinese, meaning: q.english, romanisation: q.romanisation, staticSource: q.staticSource, wordId: q.wordId }} gameMode="daily-challenge" style={{ color: "white" }} />
         </div>
-        <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Translate</div>
+        <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.92)", marginBottom: 16, textTransform: "uppercase" }}>Translate</div>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", fontWeight: 700, color: "white" }}>{q.english}</div>
-        {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.125rem", color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{q.chinese}</div>}
+        {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.125rem", color: "rgba(255,255,255,0.92)", marginTop: 8 }}>{q.chinese}</div>}
       </div>
       <div style={{ textAlign: "center", marginBottom: 16 }}>
         <HearItButton wordId={q.wordId} dialect={dialectId} phrase={q.options[q.correctIndex] || ''} label="Hear answer"
-          style={{ padding: "6px 16px", background: "white", border: `2px solid ${dialect.color}30`, borderRadius: 16, color: dialect.color, display: "inline-flex" }} />
+          align="center" className="btn-tts flashcard-hear" />
       </div>
 
       {/* Options */}
@@ -133,7 +132,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
 
       {/* Next button */}
       {showResult && (
-        <button className="btn-hover" onClick={() => {
+        <button type="button" className="btn-primary btn-lg btn-wide" style={{ background: dialect.color }} onClick={() => {
           if (index < questions.length - 1) {
             setIndex(i => i + 1);
             setSelectedAnswer(null);
@@ -145,8 +144,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
             }
             setDone(true);
           }
-        }}
-          style={{ width: "100%", padding: "14px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: "0.9375rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+        }}>
           {index < questions.length - 1 ? <>Next <ArrowRight size={15} /></> : <>View Results <ArrowRight size={15} /></>}
         </button>
       )}

@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from "react";
-import { AnnotatedText, DialectTooltip, DraftBadge } from "@/components/ui";
+import { AnnotatedText, DraftBadge } from "@/components/ui";
 import { ArrowRight, MessageCircle, Repeat } from "lucide-react";
 import { checkedStoryQuizzes } from "@/data/storyQuizzesChecked";
+import feedback from "@/data/storyQuizFeedback.json";
 import { ResultsScreen } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
 import HearItButton from "@/components/HearItButton";
@@ -13,6 +14,19 @@ import HearItButton from "@/components/HearItButton";
 function mixOptions(cue) {
   const rank = (text) => { let h = 7; for (const ch of text) h = (h * 31 + ch.codePointAt(0)) % 1000003; return h; };
   return [...cue.dialogues].sort((a, b) => rank(cue.context + a.phrase) - rank(cue.context + b.phrase));
+}
+
+// What a phrase means, shown only after answering.
+function Breakdown({ dialectId, dialogue }) {
+  const more = feedback[dialectId]?.[dialogue.phrase];
+  return (
+    <div className="quiz-breakdown">
+      <div><strong className="romanized">{dialogue.phrase}</strong> {more && <span className="quiz-hanzi">{more.chinese}</span>}</div>
+      <div>&quot;{dialogue.meaning}&quot;</div>
+      {more && <div>Word by word: {more.literal}</div>}
+      {more?.note && <div>{more.note}</div>}
+    </div>
+  );
 }
 
 export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
@@ -79,7 +93,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
         <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: `${dialect.color}15`, border: `1.5px solid ${dialect.color}35`, borderRadius: 20, padding: "4px 12px", marginBottom: 12 }}>
           <span style={{ fontSize: "0.875rem", fontWeight: 700, color: dialect.color, textTransform: "uppercase", letterSpacing: 1 }}>Scene {cueIndex + 1} of {totalScenes}</span>
         </div>
-        <div style={{ background: "#F9F5EE", borderRadius: 14, padding: "18px 20px", border: `2px solid ${dialect.color}25`, position: "relative" }}>
+        <div style={{ background: "#F9F5EE", borderRadius: 14, padding: "18px 64px 18px 20px", border: `2px solid ${dialect.color}25`, position: "relative" }}>
           <div style={{ position: "absolute", top: 10, right: 10, zIndex: 2 }}>
             <ReportButton dialectId={dialectId} card={{ phrase: cue.context, meaning: quiz.title, staticSource: "storyQuizzes" }} gameMode="story-quiz"
               style={{ background: `${dialect.color}15`, border: `1px solid ${dialect.color}40`, color: dialect.color }} />
@@ -91,69 +105,46 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
         </div>
       </div>
 
-      {/* Result feedback banner */}
-      {showResult && (
-        <div style={{
-          background: cue.dialogues[selectedAnswer]?.correct ? "#EAFAF1" : "#FDEDEC",
-          border: `2px solid ${cue.dialogues[selectedAnswer]?.correct ? "#27AE60" : "#E74C3C"}`,
-          borderRadius: 12, padding: "12px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 10
-        }}>
-          <span style={{ fontSize: "1.375rem" }}>{cue.dialogues[selectedAnswer]?.correct ? "✅" : "❌"}</span>
-          <div>
-            <div style={{ fontWeight: 700, fontSize: "0.875rem", color: cue.dialogues[selectedAnswer]?.correct ? "#2F6B5A" : "#A3271F" }}>
-              {cue.dialogues[selectedAnswer]?.correct ? "Correct!" : `Not quite. "${cue.dialogues[selectedAnswer]?.meaning}" doesn't fit here.`}
-            </div>
-            {!cue.dialogues[selectedAnswer]?.correct && (
-              <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginTop: 2 }}>
-                Correct: <strong><DialectTooltip phrase={cue.dialogues.find(d => d.correct)?.phrase || ""} meaning={cue.dialogues.find(d => d.correct)?.meaning || ""} color={dialect.color} /></strong> — &quot;{cue.dialogues.find(d => d.correct)?.meaning}&quot;
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Dialogue options */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 20 }}>
+      {/* Answers: the English stays hidden until one is checked */}
+      <div className="quiz-options">
         {cue.dialogues.map((dialogue, idx) => {
-          const isSelected = selectedAnswer === idx;
-          const isCorrect = dialogue.correct;
-          let bg = "white", border = "#E3D7C3", color = "#1B1511", shadow = "none";
-          if (!showResult && isSelected) { border = dialect.color; bg = `${dialect.color}12`; shadow = `0 2px 8px ${dialect.color}30`; }
-          if (showResult) {
-            if (isCorrect) { bg = "#EAFAF1"; border = "#27AE60"; color = "#2F6B5A"; }
-            else if (isSelected) { bg = "#FDEDEC"; border = "#E74C3C"; color = "#A3271F"; }
-          }
+          const picked = selectedAnswer === idx;
+          const state = showResult ? (dialogue.correct ? " right" : picked ? " wrong" : "") : picked ? " picked" : "";
           return (
-            <button key={idx} className="btn-hover" onClick={() => !showResult && setSelectedAnswer(idx)}
-              style={{ padding: "14px 16px", background: bg, border: `2px solid ${border}`, borderRadius: 12, fontSize: "0.875rem", cursor: showResult ? "default" : "pointer", color, fontFamily: "inherit", textAlign: "left", transition: "all 0.2s", boxShadow: shadow }}>
-              <div style={{ fontWeight: 700, marginBottom: 3 }}>
-                <DialectTooltip phrase={dialogue.phrase} meaning={dialogue.meaning} color={dialect.color} />
-              </div>
-              <div style={{ fontSize: "0.875rem", opacity: 0.65 }}>&quot;{dialogue.meaning}&quot;</div>
-              <span onClick={(e) => e.stopPropagation()} style={{ display: "inline-block", marginTop: 6 }}>
-                <HearItButton dialect={dialectId} phrase={dialogue.phrase} label="Hear" compact as="span" hideDisclaimer
-                  className="btn-tts"
-                  style={{ minHeight: 44, padding: "4px 14px", background: `${dialect.color}10`, border: `1px solid ${dialect.color}30`, borderRadius: 12, color: dialect.color }} />
-              </span>
-              {showResult && isCorrect && <span style={{ float: "right", fontSize: "1.125rem", marginTop: -20 }}>✓</span>}
-              {showResult && isSelected && !isCorrect && <span style={{ float: "right", fontSize: "1.125rem", marginTop: -20 }}>✗</span>}
-            </button>
+            <div key={dialogue.phrase} className={`quiz-option${state}`} style={{ "--seal-color": dialect.color }}>
+              <button type="button" className="quiz-pick romanized" aria-pressed={picked} disabled={showResult} onClick={() => setSelectedAnswer(idx)}>
+                {dialogue.phrase}
+                {showResult && dialogue.correct && <span aria-label="Right answer"> ✓</span>}
+                {showResult && picked && !dialogue.correct && <span aria-label="Your answer, wrong"> ✗</span>}
+              </button>
+              <HearItButton dialect={dialectId} phrase={dialogue.phrase} label="Hear" hideDisclaimer className="btn-tts quiz-hear" />
+            </div>
           );
         })}
       </div>
 
+      {showResult && (
+        <div role="status" className={`quiz-feedback ${cue.dialogues[selectedAnswer]?.correct ? "right" : "wrong"}`}>
+          <strong>{cue.dialogues[selectedAnswer]?.correct ? "Correct!" : `Not quite. "${cue.dialogues[selectedAnswer]?.meaning}" doesn't fit here.`}</strong>
+          <Breakdown dialectId={dialectId} dialogue={cue.dialogues.find(d => d.correct)} />
+          {!cue.dialogues[selectedAnswer]?.correct && <>
+            <div className="quiz-yours">You picked:</div>
+            <Breakdown dialectId={dialectId} dialogue={cue.dialogues[selectedAnswer]} />
+          </>}
+        </div>
+      )}
+
       {/* Action button */}
       {!showResult ? (
-        <button className="btn-hover" onClick={() => {
+        <button type="button" className="btn-primary btn-lg btn-wide" style={{ background: dialect.color }} onClick={() => {
           const correct = cue.dialogues[selectedAnswer]?.correct;
           if (correct) setScore(s => s + 1);
           setShowResult(true);
-        }} disabled={selectedAnswer === null}
-          style={{ width: "100%", padding: "14px", background: selectedAnswer !== null ? dialect.color : "#E3D7C3", color: selectedAnswer !== null ? "white" : "var(--color-text-muted)", border: "none", borderRadius: 12, fontSize: "0.9375rem", fontWeight: 600, cursor: selectedAnswer !== null ? "pointer" : "default", fontFamily: "inherit" }}>
+        }} disabled={selectedAnswer === null}>
           Check Answer
         </button>
       ) : (
-        <button className="btn-hover" onClick={() => {
+        <button type="button" className="btn-primary btn-lg btn-wide" style={{ background: dialect.color }} onClick={() => {
           const isLastCue = cueIndex >= quiz.cues.length - 1;
           const isLastScenario = quizIndex >= quizzes.length - 1;
           if (!isLastCue) {
@@ -165,8 +156,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
           } else {
             setDone(true);
           }
-        }}
-          style={{ width: "100%", padding: "14px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: "0.9375rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+        }}>
           {cueIndex < quiz.cues.length - 1 ? <>Next Scene <ArrowRight size={15} /></> : quizIndex < quizzes.length - 1 ? <>Next Story <ArrowRight size={15} /></> : <>View Results <ArrowRight size={15} /></>}
         </button>
       )}

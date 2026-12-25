@@ -3,7 +3,7 @@
 import {
   Trophy, Languages, Users, Heart, Home, Smile, Plane, Clock,
   Utensils, Briefcase, MapPin, PawPrint, Coffee, User, CupSoda, Handshake,
-  Hash, Waves, Car, Palette, Ruler, Flag, PersonStanding, Package, Sparkles,
+  Hash, Car, Palette, Ruler, Flag, PersonStanding, Package, Sparkles,
   Repeat, MessageCircle, ScrollText, BookOpen,
 } from "lucide-react";
 
@@ -12,7 +12,7 @@ export const CATEGORY_ICONS = {
   time: Clock, hawker: Utensils, hawker_culture: Utensils, profession: Briefcase,
   place: MapPin, animal: PawPrint, beverage: Coffee, language: Languages,
   other: BookOpen, person: User, drink: CupSoda, politeness: Handshake,
-  food: Utensils, numbers: Hash, greetings: Waves, transport: Car, color: Palette,
+  food: Utensils, numbers: Hash, greetings: MessageCircle, verbs: PersonStanding, transport: Car, color: Palette,
   size: Ruler, singapore: Flag, verb: PersonStanding, noun: Package,
   adjective: Sparkles, adverb: Repeat, interjection: MessageCircle,
   by_pos: ScrollText,
@@ -24,7 +24,7 @@ export const CATEGORY_ICONS = {
 const TOPIC_LABELS = {
   emotions: "Feelings", interrogative: "Questions", daily_life: "Daily life",
   hawker: "Hawker", hawker_culture: "Hawker",
-  more_words: "More words",
+  person: "People",
 };
 export function topicLabel(id, fallback) {
   if (TOPIC_LABELS[id]) return TOPIC_LABELS[id];
@@ -61,10 +61,8 @@ export function ResultsScreen({ title, subtitle, score, total, extraLine, dialec
       </div>
       <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
         {actions.map((a, i) => (
-          <button key={i} className="btn-hover" onClick={a.onClick}
+          <button key={i} className="btn-primary btn-lg" onClick={a.onClick}
             style={{
-              padding: "12px 24px", borderRadius: 10, fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
-              display: "inline-flex", alignItems: "center", gap: 6,
               background: a.primary ? dialectColor : "white",
               color: a.primary ? "white" : dialectColor,
               border: a.primary ? "none" : `2px solid ${dialectColor}`,

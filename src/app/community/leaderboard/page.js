@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from "react";
+import { use, useState, useEffect } from "react";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
@@ -39,15 +39,18 @@ function LeaderboardRow({ entry, highlight }) {
   );
 }
 
-export default function LeaderboardPage() {
+export default function LeaderboardPage({ searchParams }) {
+  const asked = use(searchParams);
   const { currentUser, ready } = useApp();
   const founders = useFounders();
-  const [board, setBoard] = useState('learners');
+  const [board, setBoard] = useState(asked?.board === 'builders' ? 'builders' : 'learners');
+  // /community links here with ?period=all for everyone who has ever built.
+  const [period, setPeriod] = useState(asked?.period === 'all' ? 'all' : 'week');
   const [dialectFilter, setDialectFilter] = useState(null);
   // The board is "loading" until a response for the current board and
   // dialect arrives, derived from the key rather than set in the effect.
   // Signing in or out also changes what the server sends.
-  const key = `${board}|${dialectFilter || ''}|${currentUser?.id || ''}`;
+  const key = `${board}|${period}|${dialectFilter || ''}|${currentUser?.id || ''}`;
   const [result, setResult] = useState({ key: null, data: null, error: false });
   const lbLoading = result.key !== key;
   const lbError = !lbLoading && result.error;
@@ -58,13 +61,14 @@ export default function LeaderboardPage() {
     let cancelled = false;
     const token = localStorage.getItem('auth_token');
     const params = new URLSearchParams({ board });
+    if (period === 'all') params.set('period', 'all');
     if (dialectFilter) params.set('dialect', dialectFilter);
     fetch(`/api/community/leaderboard?${params}`, token ? { headers: { Authorization: `Bearer ${token}` } } : undefined)
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(data => { if (!cancelled) setResult({ key, data, error: false }); })
       .catch(() => { if (!cancelled) setResult({ key, data: null, error: true }); });
     return () => { cancelled = true; };
-  }, [board, dialectFilter, key, ready]);
+  }, [board, period, dialectFilter, key, ready]);
 
   return (
     <div style={{ maxWidth: 720, margin: '0 auto' }}>
@@ -78,12 +82,17 @@ export default function LeaderboardPage() {
         <Link href="/contribute" className="builder-points-link">How to earn Builder points</Link>
       </p>
       <div className="card leaderboard-card" style={{ padding: 24 }}>
-        <div className="pill-toggle" style={{ marginBottom: 16 }}>
+        <div className="board-head">
+        <div className="pill-toggle">
           <button onClick={() => setBoard('learners')} aria-pressed={board === 'learners'} className={board === 'learners' ? 'active' : ''}>Learners</button>
           <button onClick={() => setBoard('builders')} aria-pressed={board === 'builders'} className={board === 'builders' ? 'active' : ''}>Builders</button>
         </div>
+        <button type="button" className="btn-ghost" aria-pressed={period === 'all'} onClick={() => setPeriod(p => (p === 'all' ? 'week' : 'all'))}>
+          {period === 'all' ? "Show this week" : "Show all time"}
+        </button>
+        </div>
 
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 18 }}>
+        <div className="pill-row pill-row--board" role="group" aria-label="Dialect">
           <button onClick={() => setDialectFilter(null)} aria-pressed={!dialectFilter} className="tab-btn"
             style={{ minWidth: 48, padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: "0.875rem", fontWeight: 600, border: `2px solid ${!dialectFilter ? 'var(--color-primary)' : 'var(--color-border)'}`, background: !dialectFilter ? 'var(--color-primary)' : 'var(--color-surface)', color: !dialectFilter ? 'white' : 'var(--color-text)' }}>
             All
@@ -106,7 +115,7 @@ export default function LeaderboardPage() {
           </div>
         ) : (
           <>
-            {board === 'builders' && leaderboard?.voices?.length > 0 && (
+            {period === 'week' && board === 'builders' && leaderboard?.voices?.length > 0 && (
               <div className="voices-panel">
                 <div className="voices-title"><Mic size={13} aria-hidden /> Last week&apos;s voices</div>
                 <ul>
@@ -126,7 +135,7 @@ export default function LeaderboardPage() {
               </div>
             )}
 
-            {leaderboard?.champions?.length > 0 && (
+            {period === 'week' && leaderboard?.champions?.length > 0 && (
               <div style={{ background: 'linear-gradient(135deg, #FEF3E2, #FEF9E7)', border: '1px solid #D4860B30', borderRadius: 12, padding: '12px 14px', marginBottom: 16 }}>
                 <div style={{ fontSize: "0.875rem", fontWeight: 700, color: '#8B6020', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 5 }}>
                   <Crown size={13} />{" "}Last week&apos;s champions
@@ -142,9 +151,12 @@ export default function LeaderboardPage() {
             )}
 
             {(!leaderboard?.top || leaderboard.top.length === 0) ? (
-              <p style={{ textAlign: 'center', padding: '16px 12px', margin: 0, color: 'var(--color-text-muted)', fontSize: "0.9375rem" }}>
-                No one on this board yet this week{dialectFilter ? ` in ${dialectFilter}` : ''}.
-              </p>
+              <div style={{ textAlign: 'center', padding: '16px 12px', color: 'var(--color-text-secondary)', fontSize: "1rem" }}>
+                <p style={{ margin: '0 0 14px' }}>No one on this board yet{period === 'week' ? ' this week' : ''}{dialectFilter ? ` in ${dialectFilter}` : ''}.</p>
+                {board === 'learners'
+                  ? <Link href="/learn" className="btn-primary" style={{ textDecoration: 'none' }}>Start a 2-minute lesson →</Link>
+                  : <Link href="/contribute" className="btn-primary" style={{ textDecoration: 'none' }}>Record your first word →</Link>}
+              </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 {leaderboard.top.map(entry => (

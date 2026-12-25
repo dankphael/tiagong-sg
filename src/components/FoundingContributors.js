@@ -35,13 +35,12 @@ export default function FoundingContributors({ data, compact = false }) {
           alt="A brass microphone beside an open blank ledger notebook and kopi cup waiting for founding speakers" />
       </div>
       <h2 id="founders-title" className="founders-title">
-        {full ? "Our first 10 Founding Contributors" : "Founding Contributors"}
+        {full ? "Our first 10 Founding Contributors" : `Founding Contributors — ${open} of ${places} places open`}
       </h2>
       {full ? (
         <p className="founders-lede">Thank you.</p>
       ) : (
         <>
-          <p className="founders-open">{open} {open === 1 ? "place" : "places"} open</p>
           <p className="founders-lede">
             The first {places} members with a public recording become Founding Contributors. Your name (or nickname) stays here for good.
           </p>
@@ -66,12 +65,13 @@ export default function FoundingContributors({ data, compact = false }) {
 
       {!full && (
         <Link href="/contribute?mode=record" className="btn-primary founders-cta">
-          <Mic size={16} aria-hidden /> Record a word
+          <Mic size={16} aria-hidden /> Record a word →
         </Link>
       )}
       {!compact && !full && (
         <p className="founders-small">A place goes to any member with at least one public recording. A recording made through your family link counts if it&apos;s credited to your name. One place per person.</p>
       )}
+      {compact && <Link href="/community/leaderboard?board=builders&period=all" className="builder-points-link">See all-time contributors</Link>}
       <p className="founders-small">You can change or remove your name any time from your profile.</p>
     </section>
   );

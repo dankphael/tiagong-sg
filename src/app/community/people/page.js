@@ -177,8 +177,8 @@ export default function PeoplePage({ searchParams }) {
           <p>A <strong>Sin Seh</strong> (先生) is a fluent speaker who mentors learners for free. Sign in to see who&apos;s here and ask one to mentor you.</p>
           <SinSehCount />
           <div><Link href={signinHref} className="btn-primary" style={{ textDecoration: "none" }}>Sign in to see who&apos;s here</Link></div>
-          <h3 className="sinseh-invite">Speak a dialect well? We&apos;re looking for Sin Sehs.</h3>
-          <p>Sign in, then choose &ldquo;Mentor&rdquo; in your profile. Learners can then find you and send you a request. You decide whether to accept.</p>
+          <h3 className="sinseh-invite">We&apos;re looking for fluent dialect speakers to mentor learners for free. Become a Sin Seh.</h3>
+          <p>Sign in, then choose &ldquo;Sin Seh&rdquo; in your profile. Learners can then find you and send you a request. You decide whether to accept.</p>
           <div><Link href="/signin?next=%2Fprofile" className="btn-secondary" style={{ textDecoration: "none" }}>Become a Sin Seh</Link></div>
           <p style={{ fontSize: "0.875rem" }}>Only members can see the list, to keep people&apos;s details private.</p>
         </div>
