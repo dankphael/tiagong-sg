@@ -1978,7 +1978,7 @@ export const singlishPhrases = [
     dialect: "hokkien",
     dialectColor: "#A3271F",
     meaning: "To slack off; to skive; eating snake (being lazy on the job)",
-    fullExplanation: "'Jiak' means 'to eat' and 'zua' means 'snake'. The phrase originates from the Hokkien expression of slacking like a snake hidden in the grass. Very common in NS and work contexts.",
+    fullExplanation: "'Jiak' is Hokkien tsia̍h (食), to eat, and 'zua' is tsuâ (蛇), snake. 'Eating snake' means slacking off when no one is watching. Very common in NS and at work.",
     examples: [
       "Wah, he never come for duty — confirm jiak zua at the back.",
       "That new colleague always jiak zua during work hours.",
@@ -2022,11 +2022,11 @@ export const singlishPhrases = [
   {
     id: 5,
     phrase: "Kaypoh",
-    chinese: "鷄婆",
+    chinese: "家婆",
     dialect: "hokkien",
     dialectColor: "#A3271F",
     meaning: "Nosy; busybody; interfering in others' affairs",
-    fullExplanation: "Literally 'chicken woman' — a Hokkien term for a woman who meddles in other people's business. Now gender-neutral and universally used in Singlish to describe anyone who is nosy or overly curious.",
+    fullExplanation: "From Hokkien ke-pô (家婆), a woman who meddles in other people's business (Wiktionary). Not 'chicken woman'. Now used for anyone, man or woman, who is nosy.",
     examples: [
       "Why are you so kaypoh? Mind your own business lah.",
       "The kaypoh aunty next door knows everything about everyone.",
@@ -2054,11 +2054,11 @@ export const singlishPhrases = [
   {
     id: 7,
     phrase: "Sian",
-    chinese: "仙",
+    chinese: "𤺪",
     dialect: "hokkien",
     dialectColor: "#A3271F",
     meaning: "Bored; tired; fed up; sick of something",
-    fullExplanation: "From the Hokkien word 'sian' originally referring to a magical/immortal being detached from worldly matters. In Singlish, it evolved to mean boredom, fatigue, or being completely over something.",
+    fullExplanation: "From Hokkien siān (𤺪), tired of something or worn out (Wiktionary). It is a different word from 仙 (immortal), which only sounds similar.",
     examples: [
       "Sian ah, same thing every day.",
       "Three more hours of guard duty — super sian.",
@@ -2070,7 +2070,7 @@ export const singlishPhrases = [
   {
     id: 8,
     phrase: "Buay Tahan",
-    chinese: "袂擔",
+    chinese: "袂 + tahan",
     dialect: "hokkien",
     dialectColor: "#A3271F",
     meaning: "Cannot take it; unbearable; can't stand it",
@@ -2134,27 +2134,27 @@ export const singlishPhrases = [
   {
     id: 12,
     phrase: "Lao Kui",
-    chinese: "老龜",
+    chinese: "落氣",
     dialect: "hokkien",
     dialectColor: "#A3271F",
-    meaning: "Old-fashioned; outdated; embarrassing; uncool",
-    fullExplanation: "Literally 'old tortoise' in Hokkien. Used to describe something embarrassingly outdated, or a person who is out of touch with current trends. Similar to the English 'dinosaur' or 'fossil'.",
+    meaning: "Embarrassing; to lose face",
+    fullExplanation: "From Hokkien làu-khùi (落氣), to lose face (Wiktionary). Said when someone embarrasses themselves, or you, in front of others.",
     examples: [
-      "You still using that phone? So lao kui.",
-      "That hairstyle very lao kui leh, change already.",
-      "Dad's jokes are super lao kui but we still laugh."
+      "Fell down in front of the whole class, so lao kui.",
+      "Don't wear that to the wedding, later lao kui.",
+      "He sang off-key at karaoke and lao kui until cannot."
     ],
     tags: ["style", "everyday", "school"],
-    category: "Culture & Mindset"
+    category: "Feelings & Attitudes"
   },
   {
     id: 13,
     phrase: "Steady Pom Pi Pi",
-    chinese: "穩陣",
+    chinese: "歕觱觱",
     dialect: "hokkien",
     dialectColor: "#A3271F",
     meaning: "Very cool; reliable; composure under pressure; well done",
-    fullExplanation: "'Steady' from English, 'pom pi pi' is an onomatopoeic Hokkien filler for emphasis. Used to praise someone who handled something impressively or stayed calm under pressure.",
+    fullExplanation: "'Steady' is English for cool-headed and reliable. 'Pom pi pi' is from Hokkien pûn pi-pi (歕觱觱), to blow a whistle (Wiktionary). Together it's high praise for someone who handled things well.",
     examples: [
       "You finish everything in one day? Steady pom pi pi!",
       "He never panic during the fire drill — steady pom pi pi.",
@@ -2164,29 +2164,13 @@ export const singlishPhrases = [
     category: "Exclamations"
   },
   {
-    id: 14,
-    phrase: "Shiok",
-    chinese: "爽",
-    dialect: "hokkien",
-    dialectColor: "#A3271F",
-    meaning: "Feels great; satisfying; delicious; awesome",
-    fullExplanation: "Believed to derive from Hokkien 'shuang' or Punjabi 'shikar'. Used to describe intense pleasure or satisfaction — from food, rest, a massage, or good news.",
-    examples: [
-      "This laksa damn shiok!",
-      "After gym then mandi — so shiok.",
-      "The air con so shiok after the hot weather."
-    ],
-    tags: ["food", "mood", "classic", "everyday"],
-    category: "Feelings & Attitudes"
-  },
-  {
     id: 15,
     phrase: "Walao Eh",
-    chinese: "我老耶",
+    chinese: "我老爸",
     dialect: "hokkien",
     dialectColor: "#A3271F",
     meaning: "Oh my goodness; expressing shock, disbelief, or exasperation",
-    fullExplanation: "'Wa' means 'I/me', 'lao' means 'old', and 'eh' is an exclamatory suffix from Hokkien. The phrase loosely means 'my father!' used as an expletive of surprise. Ubiquitous in Singaporean speech.",
+    fullExplanation: "From Hokkien: 'wa' is guá (我), my, and 'lao' is probably lāu-pē (老爸), father, so roughly 'my father!' (Wiktionary; the origin is not certain). 'Eh' adds emphasis. Used everywhere in Singapore for shock or exasperation.",
     examples: [
       "Walao eh, you ate the whole thing by yourself?!",
       "Walao, the queue so long!",
@@ -2198,11 +2182,11 @@ export const singlishPhrases = [
   {
     id: 16,
     phrase: "Chio Bu",
-    chinese: "笑美",
+    chinese: "𪁎母",
     dialect: "hokkien",
     dialectColor: "#A3271F",
     meaning: "Attractive woman; pretty girl",
-    fullExplanation: "'Chio' means 'to laugh/smile' and 'bu' means 'woman' in Hokkien. A 'smiling woman' became shorthand for an attractive girl. Widely used by young Singaporeans, especially in NS.",
+    fullExplanation: "From Hokkien chhio-bú (𪁎母) (Wiktionary). It does not mean 'smiling woman': chhio first meant 'in heat', so it began as a crude word. Today it just means a pretty girl, but it is still casual slang.",
     examples: [
       "Wah, that chio bu over there — dare to intro?",
       "NS guys all talk about chio bu one.",
@@ -2212,29 +2196,13 @@ export const singlishPhrases = [
     category: "People & Relationships"
   },
   {
-    id: 17,
-    phrase: "Lanjiao",
-    chinese: "膦鳥",
-    dialect: "hokkien",
-    dialectColor: "#A3271F",
-    meaning: "Vulgar expletive (male anatomy); used broadly as an intensifier",
-    fullExplanation: "Hokkien vulgar term widely used in Singlish as a strong expletive or intensifier, similar to how English speakers use certain words. Very common in casual male speech, NS, and comedy.",
-    examples: [
-      "Cannot find parking — lan jiao la!",
-      "Talk lanjiao only, no action.",
-      "Lanjiao weather today."
-    ],
-    tags: ["vulgar", "NS", "adult", "classic"],
-    category: "Expletives & Intensifiers"
-  },
-  {
     id: 18,
     phrase: "Chao Keng",
-    chinese: "臭羹",
-    dialect: "hokkien",
-    dialectColor: "#A3271F",
+    chinese: "臭經",
+    dialect: "teochew",
+    dialectColor: "#2F6B5A",
     meaning: "To fake illness or injury; to skive by pretending to be sick",
-    fullExplanation: "'Chao' means 'smelly' and 'keng' refers to a crafty trick or dodge. Originally a NS term for soldiers faking injury to avoid duties. Now broadly used for anyone pretending to be incapable.",
+    fullExplanation: "From Teochew (Wiktionary): 'chao' (臭) means dirty or ill-reputed, and 'keng' (經) means to dodge or pass the buck. Started in NS for soldiers faking illness to avoid duties. Now used for anyone pretending to be unable.",
     examples: [
       "He chao keng every Monday, confirm fake headache.",
       "NS staple: chao keng at the medical centre.",
@@ -2242,38 +2210,6 @@ export const singlishPhrases = [
     ],
     tags: ["NS", "work", "classic"],
     category: "Work & Effort"
-  },
-  {
-    id: 19,
-    phrase: "Sabo",
-    chinese: "破壞",
-    dialect: "hokkien",
-    dialectColor: "#A3271F",
-    meaning: "To sabotage someone; to set someone up; to get someone into trouble",
-    fullExplanation: "Shortened from English 'sabotage', but the Hokkien oral culture of playful betrayal and mischief shaped how it's used in Singlish — often for light-hearted pranks or setting someone up.",
-    examples: [
-      "Eh don't sabo me — I never do anything to you!",
-      "He sabo his friend by telling the teacher.",
-      "Classic NS move: sabo your buddy for a laugh."
-    ],
-    tags: ["NS", "school", "friends", "everyday"],
-    category: "Actions & Behaviours"
-  },
-  {
-    id: 20,
-    phrase: "Tok Kong",
-    chinese: "督工",
-    dialect: "hokkien",
-    dialectColor: "#A3271F",
-    meaning: "The best; top-tier; outstanding quality",
-    fullExplanation: "From Hokkien 'tok' (sole/exceptional) and 'kong' (of a kind/calibre). Used to describe someone or something that is simply the best — in skill, quality, or character.",
-    examples: [
-      "This chicken rice tok kong — best in Singapore.",
-      "Your freestyle dance tok kong sia!",
-      "He the tok kong in our platoon, always steady."
-    ],
-    tags: ["praise", "food", "NS", "everyday"],
-    category: "Exclamations"
   },
   {
     id: 21,
@@ -2292,29 +2228,13 @@ export const singlishPhrases = [
     category: "Exclamations"
   },
   {
-    id: 22,
-    phrase: "Orbi Quek",
-    chinese: "活該",
-    dialect: "hokkien",
-    dialectColor: "#A3271F",
-    meaning: "Serves you right; you deserved it",
-    fullExplanation: "'Orbi' comes from Hokkien 'ur bi' meaning 'serves right/proper fate' and 'quek' (sometimes spelt 'good') is added for emphasis. Said when someone suffers consequences they brought upon themselves.",
-    examples: [
-      "Orbi quek — I told you not to eat so much.",
-      "Didn't study and failed? Orbi quek.",
-      "Orbi quek, who ask you never listen?"
-    ],
-    tags: ["friends", "school", "everyday", "classic"],
-    category: "Reactions & Responses"
-  },
-  {
     id: 23,
     phrase: "Pek Chek",
-    chinese: "薄脊",
+    chinese: "迫促",
     dialect: "hokkien",
     dialectColor: "#A3271F",
     meaning: "Frustrated; annoyed; irritated",
-    fullExplanation: "From Hokkien, originally describing the uncomfortable feeling of being pressed thin. Now used broadly to describe frustration, irritation, or feeling exasperated by a situation or person.",
+    fullExplanation: "From Hokkien pek-chhek (迫促), feeling pressed and rushed (Wiktionary). Now used for feeling frustrated or annoyed by a situation or a person.",
     examples: [
       "Damn pek chek — waited 40 minutes for the bus.",
       "He pek chek until cannot talk already.",
@@ -2326,11 +2246,11 @@ export const singlishPhrases = [
   {
     id: 24,
     phrase: "Wah Piang",
-    chinese: "我評",
+    chinese: "",
     dialect: "hokkien",
     dialectColor: "#A3271F",
     meaning: "Oh wow; expressing disbelief, awe, or frustration",
-    fullExplanation: "A Hokkien exclamation of strong emotion — could be surprise, disbelief, or exasperation. A softer alternative to 'Walao eh' and commonly used by older generations and in heartland communities.",
+    fullExplanation: "A Hokkien-flavoured exclamation of strong feeling: surprise, disbelief or exasperation. It has no fixed characters. A softer alternative to 'walao eh', common among older Singaporeans.",
     examples: [
       "Wah piang, the price jump so much?",
       "Wah piang eh — you only tell me now?",
@@ -2388,38 +2308,6 @@ export const singlishPhrases = [
     category: "Actions & Behaviours"
   },
   {
-    id: 28,
-    phrase: "Lepak",
-    chinese: "歇",
-    dialect: "Malay/Hokkien blend",
-    dialectColor: "#A3271F",
-    meaning: "To hang out; to chill; to loaf around with no agenda",
-    fullExplanation: "Originally Malay, but absorbed deeply into Hokkien-influenced Singlish culture. 'Lepak' describes the very Singaporean habit of hanging out at void decks, kopitiams, or mamak stalls with friends doing nothing in particular.",
-    examples: [
-      "Tonight lepak at the void deck?",
-      "We just lepak at the kopitiam the whole Sunday.",
-      "NS life is all about lepak then kena arrow."
-    ],
-    tags: ["lifestyle", "friends", "NS", "classic"],
-    category: "Actions & Behaviours"
-  },
-  {
-    id: 29,
-    phrase: "Tekan",
-    chinese: "壓",
-    dialect: "Malay/Hokkien blend",
-    dialectColor: "#A3271F",
-    meaning: "To press / bully / give someone a hard time intentionally",
-    fullExplanation: "From Malay 'tekan' meaning to press or oppress. In Singlish (especially NS), it means to deliberately give someone more work, punishment, or a hard time — often by a superior.",
-    examples: [
-      "The sergeant always tekan us for fun.",
-      "He tekan the new guy every day.",
-      "Why you tekan me only, others never do anything also."
-    ],
-    tags: ["NS", "school", "work", "classic"],
-    category: "Actions & Behaviours"
-  },
-  {
     id: 30,
     phrase: "Bojio",
     chinese: "無招",
@@ -2442,7 +2330,7 @@ export const singlishPhrases = [
     dialect: "hokkien",
     dialectColor: "#A3271F",
     meaning: "To invite someone; to ask someone to join",
-    fullExplanation: "From Hokkien 'jioh' meaning to invite or beckon. The positive counterpart to 'bojio'. Used casually to mean inviting or asking someone along.",
+    fullExplanation: "From Hokkien tsio (招), to invite or beckon. The positive side of 'bojio'. Used casually for inviting or asking someone along.",
     examples: [
       "Can jio me along? I want to eat too!",
       "He jio all his NS friends to the gathering.",
@@ -2450,22 +2338,6 @@ export const singlishPhrases = [
     ],
     tags: ["friends", "everyday", "school"],
     category: "Actions & Behaviours"
-  },
-  {
-    id: 32,
-    phrase: "Sotong",
-    chinese: "魷魚",
-    dialect: "Malay/Hokkien",
-    dialectColor: "#A3271F",
-    meaning: "Blur like sotong; confused; clueless; forgetful",
-    fullExplanation: "'Sotong' is the Malay word for squid. Squids squirt ink and escape in a cloud — used metaphorically for someone who is perpetually confused or doesn't know what's going on. Beloved expression in NS.",
-    examples: [
-      "He damn sotong — asked him to buy red marker came back with blue.",
-      "Don't be sotong la, I told you three times already.",
-      "First day of camp everyone is sotong."
-    ],
-    tags: ["NS", "school", "everyday", "character"],
-    category: "Character & Personality"
   },
   {
     id: 33,
@@ -2484,29 +2356,13 @@ export const singlishPhrases = [
     category: "Reactions & Responses"
   },
   {
-    id: 34,
-    phrase: "Gahmen",
-    chinese: "政府",
-    dialect: "hokkien",
-    dialectColor: "#A3271F",
-    meaning: "The government (Singaporean government)",
-    fullExplanation: "A phonetic Hokkien rendering of the English word 'government'. Widely used across generations in Singapore as a casual, affectionate, or slightly irreverent way to refer to the authorities or state.",
-    examples: [
-      "Gahmen say cannot, so cannot lor.",
-      "The gahmen give out vouchers again.",
-      "Gahmen everything also want to regulate."
-    ],
-    tags: ["culture", "everyday", "classic"],
-    category: "Culture & Mindset"
-  },
-  {
     id: 35,
     phrase: "Wah Lau",
-    chinese: "我老",
+    chinese: "我老爸",
     dialect: "hokkien",
     dialectColor: "#A3271F",
     meaning: "Oh my! (expression of surprise or exasperation)",
-    fullExplanation: "Shortened form of 'Walao eh'. 'Wa' is 'I/me' and 'lau' means 'old' in Hokkien — originally an exclamation invoking one's father. Used freely as a general exclamation of shock, disbelief or mild irritation.",
+    fullExplanation: "Short for 'walao eh'. 'Wa' is guá (我), my, and 'lau' is probably lāu-pē (老爸), father (the origin is not certain). Used freely for shock, disbelief or mild irritation.",
     examples: [
       "Wah lau, you scared me!",
       "Wah lau eh, how come so expensive one.",
@@ -2516,61 +2372,13 @@ export const singlishPhrases = [
     category: "Exclamations"
   },
   {
-    id: 36,
-    phrase: "Makan",
-    chinese: "食",
-    dialect: "Malay/Hokkien",
-    dialectColor: "#A3271F",
-    meaning: "To eat; food; a meal",
-    fullExplanation: "Malay for 'eat', deeply embedded in Singlish through Hokkien-Malay interaction in Singapore's early hawker culture. Singaporeans say 'go makan' instead of 'go eat' as naturally as breathing.",
-    examples: [
-      "Where to makan tonight?",
-      "Let's go makan at the hawker centre.",
-      "He always makan then disappear."
-    ],
-    tags: ["food", "everyday", "classic"],
-    category: "Food & Eating"
-  },
-  {
-    id: 37,
-    phrase: "Lobang",
-    chinese: "洞",
-    dialect: "Malay/Hokkien",
-    dialectColor: "#A3271F",
-    meaning: "An opportunity; a good tip-off; a lucrative deal or inside information",
-    fullExplanation: "'Lobang' is Malay for 'hole/cavity', but in Singlish (heavily shaped by Hokkien business culture) it evolved to mean a good opportunity, business deal, or insider information. Very NS and kopitiam in usage.",
-    examples: [
-      "You got any lobang for cheap parking?",
-      "He got lobang for contract jobs.",
-      "Share the lobang la, brother!"
-    ],
-    tags: ["work", "NS", "everyday", "friends"],
-    category: "Work & Effort"
-  },
-  {
-    id: 38,
-    phrase: "Kena",
-    chinese: "著",
-    dialect: "Malay/Hokkien",
-    dialectColor: "#A3271F",
-    meaning: "To get hit; to receive (usually something bad); to be subjected to",
-    fullExplanation: "From Malay, but cemented in Singlish through Hokkien passive voice constructions. Used almost exclusively for negative outcomes — getting punished, hit, cheated, or unlucky. Singaporeans instinctively say 'kena' for anything that befalls them.",
-    examples: [
-      "I kena scolded by the boss.",
-      "You kena caught playing phone in class.",
-      "Kena arrow for duty again — so suay."
-    ],
-    tags: ["NS", "school", "everyday", "classic"],
-    category: "Actions & Behaviours"
-  },
-  {
     id: 39,
     phrase: "Suay",
     chinese: "衰",
     dialect: "hokkien",
     dialectColor: "#A3271F",
     meaning: "Unlucky; unfortunate; having bad luck",
-    fullExplanation: "From Hokkien 'soe' or 'suai' meaning unlucky or inauspicious. A core vocabulary word in Singapore — used whenever something goes wrong or someone has a string of bad luck.",
+    fullExplanation: "From Hokkien sue (衰), unlucky. A core word in Singapore, used whenever something goes wrong or someone has a run of bad luck.",
     examples: [
       "So suay — rain only when I forget umbrella.",
       "Kena parking summon, damn suay.",
@@ -2578,134 +2386,6 @@ export const singlishPhrases = [
     ],
     tags: ["everyday", "classic", "NS"],
     category: "Feelings & Attitudes"
-  },
-  {
-    id: 40,
-    phrase: "Ownself Check Ownself",
-    chinese: "自己查自己",
-    dialect: "Hokkien/Singlish",
-    dialectColor: "#A3271F",
-    meaning: "Self-regulation; to check oneself; originally used politically but now ironic",
-    fullExplanation: "A phrase made famous in Singaporean political discourse — rooted in the Hokkien concept of self-accountability ('jiaji'). Now used satirically or humorously in everyday speech to call out double standards.",
-    examples: [
-      "You make the rule then you ownself check ownself?",
-      "Ownself check ownself — very the reliable.",
-      "Classic Singaporean government move: ownself check ownself."
-    ],
-    tags: ["culture", "irony", "classic", "everyday"],
-    category: "Culture & Mindset"
-  },
-  {
-    id: 41,
-    phrase: "Wayang",
-    chinese: "戲",
-    dialect: "Malay/Hokkien",
-    dialectColor: "#A3271F",
-    meaning: "To put on a show; to act for appearances; insincere performance",
-    fullExplanation: "Malay for 'theatre/performance', absorbed into Singlish via Hokkien-Peranakan culture. In Singapore it means performing for show without sincerity — especially common in NS contexts when acting hardworking for superiors.",
-    examples: [
-      "He only works hard when the boss is around — pure wayang.",
-      "Wayang until like that — don't waste my time.",
-      "NS full of people wayang during inspection."
-    ],
-    tags: ["NS", "work", "culture", "classic"],
-    category: "Actions & Behaviours"
-  },
-  {
-    id: 42,
-    phrase: "Chope",
-    chinese: "佔",
-    dialect: "hokkien",
-    dialectColor: "#A3271F",
-    meaning: "To reserve / claim a seat; typically with a tissue packet",
-    fullExplanation: "Derived from Hokkien 'chhiap' meaning to cut in or stake a claim. The uniquely Singaporean practice of placing tissue packets to 'chope' (reserve) a seat at hawker centres. A beloved national custom.",
-    examples: [
-      "Quick, chope that table before the aunties do.",
-      "He choped the seat with tissue — classic Singapore.",
-      "Can you chope a seat for me? I go order first."
-    ],
-    tags: ["food", "culture", "hawker", "classic"],
-    category: "Culture & Mindset"
-  },
-  {
-    id: 43,
-    phrase: "Hao Lian",
-    chinese: "好臉",
-    dialect: "hokkien",
-    dialectColor: "#A3271F",
-    meaning: "Show-off; boastful; arrogant; full of oneself",
-    fullExplanation: "'Hao' means 'good/wanting' and 'lian' means 'face'. Literally 'wanting face (status)'. Describes someone who shows off, brags, or acts superior. Very common playground and NS vocabulary.",
-    examples: [
-      "Don't hao lian la — everyone also can do.",
-      "He buy new car then drive around — so hao lian.",
-      "Damn hao lian sia, keep showing off his rank."
-    ],
-    tags: ["character", "NS", "school", "everyday"],
-    category: "Character & Personality"
-  },
-  {
-    id: 44,
-    phrase: "Suka Suka",
-    chinese: "隨便",
-    dialect: "Malay/Hokkien",
-    dialectColor: "#A3271F",
-    meaning: "Do as you like; anyhow; without care or discipline",
-    fullExplanation: "From Malay 'suka' meaning 'to like/enjoy'. In Singlish, 'suka suka' means doing something however you feel, without regard for rules or others. Often used to call out reckless or inconsiderate behaviour.",
-    examples: [
-      "You cannot suka suka park here lah.",
-      "Don't suka suka change the plan without telling us.",
-      "He suka suka put his stuff everywhere."
-    ],
-    tags: ["attitude", "everyday", "NS"],
-    category: "Actions & Behaviours"
-  },
-  {
-    id: 45,
-    phrase: "Anyhow",
-    chinese: "隨便",
-    dialect: "Hokkien influenced",
-    dialectColor: "#A3271F",
-    meaning: "Carelessly; recklessly; without proper thought",
-    fullExplanation: "Though English in origin, 'anyhow' in Singlish carries strong Hokkien flavour from 'boh pian' (no choice) and 'luan luan' (chaotic) culture. In Singlish it means doing something carelessly or without proper consideration.",
-    examples: [
-      "Don't anyhow say things about people.",
-      "He anyhow cut the queue.",
-      "Cannot anyhow do — must follow the SOP."
-    ],
-    tags: ["attitude", "everyday", "NS", "classic"],
-    category: "Actions & Behaviours"
-  },
-  {
-    id: 46,
-    phrase: "Mati",
-    chinese: "死",
-    dialect: "Malay/Hokkien",
-    dialectColor: "#A3271F",
-    meaning: "Dead; done for; finished; you're in deep trouble",
-    fullExplanation: "Malay for 'dead/die', used in Singlish (with heavy Hokkien expressive culture) to describe being done for or in terrible trouble. Often used dramatically for minor inconveniences.",
-    examples: [
-      "Left my wallet at home — mati liao.",
-      "Forget to submit assignment? Mati.",
-      "If sergeant find out we mati liao."
-    ],
-    tags: ["exclamation", "NS", "school", "everyday"],
-    category: "Exclamations"
-  },
-  {
-    id: 47,
-    phrase: "Blur Like Sotong",
-    chinese: "模糊如魷魚",
-    dialect: "Hokkien/Malay blend",
-    dialectColor: "#A3271F",
-    meaning: "Completely clueless; confused and disoriented",
-    fullExplanation: "A full Singlish idiom combining English 'blur', Malay 'sotong' (squid), all shaped by Hokkien expressive style. Squids become clouded when confused. Used to describe someone totally lost in a situation.",
-    examples: [
-      "First day at new job — blur like sotong.",
-      "He blur like sotong, doesn't know what's happening.",
-      "Don't be blur like sotong, wake up!"
-    ],
-    tags: ["NS", "school", "classic", "character"],
-    category: "Character & Personality"
   },
   {
     id: 48,
@@ -2727,10 +2407,10 @@ export const singlishPhrases = [
     id: 49,
     phrase: "Gam Siah",
     chinese: "感謝",
-    dialect: "cantonese",
-    dialectColor: "#8E44AD",
+    dialect: "hokkien",
+    dialectColor: "#A3271F",
     meaning: "Thank you; heartfelt gratitude",
-    fullExplanation: "Cantonese for 'grateful' or 'thank you'. While 'doh jeh' and 'mm goi' are more common in Cantonese-speaking families, 'gam siah' has entered Singlish as a warm, slightly formal expression of genuine thanks.",
+    fullExplanation: "From Hokkien kám-siā (感謝), heartfelt thanks. It is not Cantonese: Cantonese says gam2 ze6. In Hokkien the everyday 'thank you' is to-siā (多謝); kám-siā is warmer and a little more formal.",
     examples: [
       "Gam siah ah, you really helped me a lot.",
       "Gam siah for the ang pow, auntie!",
@@ -2754,7 +2434,7 @@ export const singlishPhrases = [
     ],
     tags: ["culture", "identity", "classic", "everyday"],
     category: "People & Relationships"
-  },
+  }
 ];
 
 
