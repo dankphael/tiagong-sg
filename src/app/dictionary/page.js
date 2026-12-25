@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from "react";
+import { Fragment, useState, useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
   Search, X, ChevronUp, ChevronDown, Filter, ArrowLeft, ArrowRight,
@@ -22,6 +22,7 @@ import Link from "next/link";
 import { formatCount } from "@/lib/wordCount";
 import Signboard from "@/components/Signboard";
 import EmptyState from "@/components/EmptyState";
+import { buildKeys, spellingSearch } from "@/lib/spellingSearch";
 
 const CATEGORY_ICONS = {
   family: Users, body: Heart, daily_life: Home, emotions: Smile, travel: Plane,
@@ -74,7 +75,7 @@ function CardMoreMenu({ onPick }) {
 
 export default function DictionaryPage() {
   const router = useRouter();
-  const { apiWords, wordsLoading, wordsError, loadDictionary, overlay, currentUser, showToast, bookmarks, toggleBookmark, refreshOverlay } = useApp();
+  const { apiWords, wordsLoading, wordsError, loadDictionary, overlay, currentUser, showToast, bookmarks, toggleBookmark, refreshOverlay, selectedDialect } = useApp();
   useEffect(() => { loadDictionary(); }, [loadDictionary]);
   const [contributionModal, setContributionModal] = useState(null); // { word, type } when composing
   const [wordModal, setWordModal] = useState(null); // flattened phrase object when viewing an entry
@@ -142,6 +143,8 @@ export default function DictionaryPage() {
             category,
             variants: overlay.variants[wordId] || [],
             verifiedBy: p.verifiedBy || null,
+            // Lesson phrases keep a Singapore-style spelling in `romanisation`.
+            search: { romanisations: [p.phrase, p.romanisation], chinese: [p.chinese], meanings: [p.meaning] },
           });
         }
       }
@@ -162,6 +165,17 @@ export default function DictionaryPage() {
         category: cat,
         variants: overlay.variants[word.id] || [],
         verifiedBy: word.verified_by || null,
+        frequency: word.frequency || null,
+        sgSpelling: Array.isArray(word.headword?.sg_spelling) ? word.headword.sg_spelling.filter(Boolean) : [],
+        search: {
+          romanisations: [
+            word.headword?.romanized,
+            ...(word.pronunciations || []).map(pr => pr.romanization || pr.romanized),
+            ...(Array.isArray(word.headword?.sg_spelling) ? word.headword.sg_spelling : []),
+          ],
+          chinese: [word.headword?.traditional, word.headword?.simplified],
+          meanings: (word.definitions || []).flatMap(d => [d.english, d.mandarin]),
+        },
       });
     }
     for (const nw of overlay.newWords || []) {
@@ -181,6 +195,11 @@ export default function DictionaryPage() {
         variants: overlay.variants[wordId] || [],
         isCommunity: true,
         contributorName: nw.contributor_name,
+        search: {
+          romanisations: [nw.payload?.romanized],
+          chinese: [nw.payload?.traditional, nw.payload?.simplified],
+          meanings: [nw.payload?.english],
+        },
       });
     }
     return result;
@@ -201,24 +220,39 @@ export default function DictionaryPage() {
   }, [allPhrases.length]);
 
   const q = searchDebouncedQuery.toLowerCase().trim();
-  const filteredPhrases = useMemo(() => {
-    const result = allPhrases.filter(p => {
+
+  // Search keys for every card, built once per dictionary load (see
+  // src/lib/spellingSearch.js): any romanisation, Singapore spelling or
+  // tone-free typing finds the word.
+  const searchIndex = useMemo(
+    () => allPhrases.map(entry => ({ entry, keys: buildKeys({ dialect: entry.dialect, ...entry.search }) })),
+    [allPhrases],
+  );
+
+  const { filteredPhrases, closeIds } = useMemo(() => {
+    const inFilters = searchIndex.filter(({ entry: p }) => {
       if (!searchDialects.includes(p.dialect)) return false;
       if (searchCategory !== "all" && p.category !== searchCategory) return false;
       if (savedOnly && !bookmarks[p.wordId]) return false;
-      if (!q) return true;
-      return (
-        p.meaning.toLowerCase().includes(q) ||
-        p.romanisation.toLowerCase().includes(q) ||
-        p.chinese.includes(q) ||
-        p.phrase.toLowerCase().includes(q)
-      );
+      return true;
     });
+
+    let result;
+    const close = new Set();
+    if (q) {
+      // Ranked: exact, starts with, contains, same sounds, then "Close
+      // matches" (only when the first levels find fewer than 5).
+      const hits = spellingSearch(inFilters, searchDebouncedQuery, { preferredDialect: selectedDialect });
+      result = hits.map(h => h.entry);
+      for (const h of hits) if (h.close) close.add(h.entry.wordId);
+    } else {
+      result = inFilters.map(({ entry }) => entry);
+    }
 
     if (searchSort === "a-z") result.sort((a, b) => a.phrase.localeCompare(b.phrase));
     else if (searchSort === "z-a") result.sort((a, b) => b.phrase.localeCompare(a.phrase));
-    return result;
-  }, [allPhrases, searchDialects, searchCategory, savedOnly, bookmarks, q, searchSort]);
+    return { filteredPhrases: result, closeIds: close };
+  }, [searchIndex, searchDialects, searchCategory, savedOnly, bookmarks, q, searchDebouncedQuery, searchSort, selectedDialect]);
 
   const totalPages = Math.ceil(filteredPhrases.length / PAGE_SIZE);
   const start = (searchPage - 1) * PAGE_SIZE;
@@ -523,8 +557,12 @@ export default function DictionaryPage() {
           ) : (
             <>
               <div className="search-results-grid">
-                {pageResults.map((p) => (
-                  <div key={p.wordId} className="result-card btn-hover" onClick={() => openWordModal(p)}
+                {pageResults.map((p, i) => (
+                  <Fragment key={p.wordId}>
+                  {closeIds.has(p.wordId) && (i === 0 || !closeIds.has(pageResults[i - 1].wordId)) && (
+                    <h3 className="close-matches-heading">Close matches</h3>
+                  )}
+                  <div className="result-card btn-hover" onClick={() => openWordModal(p)}
                     role="button" tabIndex={0} aria-label={`View details for ${p.phrase}`}
                     onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openWordModal(p); } }}
                     style={{ background: "white", borderRadius: 14, padding: "16px", border: "1.5px solid #E3D7C3", cursor: "pointer", transition: "all 0.2s", position: "relative" }}>
@@ -550,6 +588,9 @@ export default function DictionaryPage() {
                     <div className="romanized" style={{ fontSize: 22, fontWeight: 700, color: "#1B1511", marginBottom: 2 }}>
                       {p.phrase}
                     </div>
+                    {p.sgSpelling?.length > 0 && (
+                      <div className="often-written">Often written: {p.sgSpelling.join(", ")}</div>
+                    )}
                     <div lang="zh" style={{ fontFamily: "var(--font-chinese)", fontSize: 17, color: "#5E4F3E", marginBottom: 6 }}>
                       {p.chinese}
                     </div>
@@ -582,6 +623,7 @@ export default function DictionaryPage() {
                       <WordComments wordId={p.wordId} dialect={p.dialect} count={commentCounts[p.wordId] || 0} />
                     </div>
                   </div>
+                  </Fragment>
                 ))}
               </div>
               {totalPages > 1 && (
