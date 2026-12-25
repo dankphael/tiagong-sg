@@ -1,3 +1,4 @@
+import { memberRef } from '@/lib/memberCode';
 import { query } from '@/lib/db';
 import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
 import { requireActiveAuth, hasActiveSession, sessionCacheHeaders } from '@/lib/auth';
@@ -46,7 +47,7 @@ export async function GET(req) {
       id: r.id,
       body: r.body,
       createdAt: r.created_at,
-      authorId: r.user_id,
+      authorId: memberRef(r.user_id, signedIn),
       authorName: publicName(r, undefined, { signedIn }),
       authorLinkable: linksToProfile(r),
     }));

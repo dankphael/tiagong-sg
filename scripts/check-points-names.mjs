@@ -13,6 +13,7 @@ const C = await import('../src/app/api/contributions/route.js');
 const V = await import('../src/app/api/recordings/vote/route.js');
 const RA = await import('../src/app/api/review/answer/route.js');
 const RU = await import('../src/app/api/review/answer/[id]/route.js');
+const { memberCode } = await import('../src/lib/memberCode.js');
 const { MAX_CLIPS, wordCard } = await import('../src/lib/familyLink.js');
 
 const words = JSON.parse(readFileSync(new URL('../public/dictionary.json', import.meta.url))).words;
@@ -58,7 +59,7 @@ await earn({ type: 'correction', payload: { field: 'spelling', proposedValue: 'b
 // Checking words: Builder points, up to the day's limit.
 const LB = await import('../src/app/api/community/leaderboard/route.js');
 const board = async (d, user) => (await (await LB.GET(new Request('http://t/?board=builders' + (d ? '&dialect=' + d : ''), user ? { headers: req('GET', undefined, user).headers } : undefined))).json());
-const score = async d => (await board(d)).top.find(x => x.userId === 2)?.score || 0;
+const score = async d => (await board(d)).top.find(x => x.userId === memberCode(2))?.score || 0;
 const b = await xp(2);
 const check = async id => (await RA.POST(req('POST', { entryId: id, answer: 'correct' }, 2))).json();
 const undo = r => RU.DELETE(req('DELETE', undefined, 2), P({ id: String(r.id) }));
@@ -83,11 +84,23 @@ const get = async (path, url, user, params) => {
   return { text: await res.text(), cache: res.headers.get('cache-control') };
 };
 for (const [what, ...a] of [['recordings', 'contributions/overlay', ''], ['comments', 'comments', '?wordId=' + hk[9]], ['leaderboard', 'community/leaderboard', '?board=builders'], ['member page', 'users/[id]/public', '']]) {
-  const [path, url] = a, p = P({ id: '1' });
+  const [path, url] = a, p = P({ id: memberCode(1) });
   const out = await get(path, url, null, p), member = await get(path, url, 2, p);
   ok(out.text.includes('Mei') && !out.text.includes('Lim') && /public/.test(out.cache), `${what}, signed out: first name only`);
   ok(member.text.includes('Lim') && /no-store/.test(member.cache), `${what}, signed in: full name, never cached for others`);
 }
 for (const path of ['community/activity', 'community/founders']) ok(!(await get(path, '')).text.includes('Lim'), `${path}: never a family name`);
 ok((await db.query(`SELECT 1 FROM word_variants WHERE contributor_name LIKE '%Lim%'`)).rows.length === 0, 'no family name is saved with a recording');
+
+// Member addresses: codes for visitors, and plain numbers tell them nothing.
+const { memberIdFromCode } = await import('../src/lib/memberCode.js');
+const page = (id, user) => get('users/[id]/public', '', user, P({ id }));
+ok(memberIdFromCode(memberCode(1)) === 1 && !['1', 'x', '', 'A'.repeat(22), memberCode(1).slice(0, 21) + (memberCode(1)[21] === 'A' ? 'Q' : 'A')].some(memberIdFromCode), 'a code opens its own member; made-up codes open none');
+ok((await page('1')).text === (await page('999999')).text && /signInToSee/.test((await page('1')).text), 'signed out: every number gets the same answer');
+ok(JSON.parse((await page('1', 2)).text).code === memberCode(1), 'signed in: a number still works and gives the new address');
+ok(!('id' in JSON.parse((await page(memberCode(1))).text)), "signed out: the page doesn't give the number");
+for (const [path, url, key] of [['community/leaderboard', '?board=builders', 'userId'], ['community/activity', '', 'userId'], ['community/founders', '', 'userId'], ['comments', '?wordId=' + hk[9], 'authorId'], ['contributions/overlay', '', 'contributor_id']]) {
+  const { text } = await get(path, url);
+  ok(!new RegExp(`"${key}":\\d`).test(text), `${path}, signed out: no member numbers`);
+}
 finish();

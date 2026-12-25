@@ -11,6 +11,7 @@
 import { createRequire } from 'node:module';
 const jwt = createRequire(import.meta.url)('jsonwebtoken');
 const { default: pg } = await import('pg');
+const { memberIdFromCode } = await import('../src/lib/memberCode.js');
 const { sprintRecordings } = await import('../src/lib/sprintRecordings.js');
 
 const SITE = process.env.SITE || 'http://localhost:3124';
@@ -87,7 +88,7 @@ async function expectPrivate(what, c) {
     ok(!shown && [401, 403].includes(await audioStatus(c)), `${what}, ${when}: not in any feed, audio refused`);
   }
 }
-const isFounder = f => f.some(x => x.userId === maker.id || x.name === fullName);
+const isFounder = f => f.some(x => memberIdFromCode(x.userId) === maker.id || x.name === fullName);
 
 try {
   await mode('full');

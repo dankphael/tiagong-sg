@@ -1,4 +1,5 @@
 import { query } from '@/lib/db';
+import { memberRef } from '@/lib/memberCode';
 import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
 
 const FOUNDING_PLACES = 10;
@@ -25,7 +26,7 @@ export async function GET() {
     );
     const founders = result.rows.map(r => ({
       // A closed account keeps its place, without a name.
-      userId: !r.deactivated && linksToProfile(r) ? r.id : null,
+      userId: !r.deactivated && linksToProfile(r) ? memberRef(r.id, false) : null,
       name: r.deactivated ? 'A contributor' : publicName(r, 'A contributor'),
       at: r.first_at,
     }));
