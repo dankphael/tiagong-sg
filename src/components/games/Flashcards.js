@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useApp } from "@/components/AppProvider";
 import { ArrowLeft, ArrowRight, Repeat, Languages } from "lucide-react";
-import { lessons, categories } from "@/data/staticData";
+import { categories } from "@/data/staticData";
 import { buildCardsForCategory } from "@/lib/gameDecks";
 import { staticPhraseId } from "@/lib/wordId";
 import { CATEGORY_ICONS } from "@/components/games/GameShared";
@@ -59,19 +59,19 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
         const dictOnlyTags = dictTags.filter(t => !staticCats.includes(t)).map(t => ({ id: t, label: capitalize(t) }));
         const allCats = [...categories, ...dictOnlyTags];
 
-        const getCardCount = (catId) => {
-          const staticCount = lessons[dialectId]?.[catId]?.length || 0;
-          const dictCount = apiWords.filter(w => w.dialect === dialectId && (w.tags || []).includes(catId)).length;
-          return staticCount + dictCount;
-        };
+        // Count the deck itself: a dictionary entry that matches a lesson card
+        // is merged into that card, so adding the two lists counted it twice
+        // (the pill said 0/68 while the deck had 67 cards).
+        const deckFor = (catId) => buildCardsForCategory(apiWords, dialectId, catId);
 
         return (
           <div style={{ display: "flex", gap: 8, marginBottom: 20, overflowX: "auto", paddingBottom: 4, width: "100%", minWidth: 0 }}>
             {allCats.map(cat => {
               const key = `${dialectId}-${cat.id}`;
               const done = progress[key];
-              const knownCount = Object.keys(knownCards).filter(k => k.startsWith(`${dialectId}-${cat.id}-`)).length;
-              const total = getCardCount(cat.id);
+              const deck = deckFor(cat.id);
+              const knownCount = deck.filter(c => knownCards[`${dialectId}-${cat.id}-${c.phrase}`]).length;
+              const total = deck.length;
               const CatIcon = CATEGORY_ICONS[cat.id] || Languages;
               return (
                 <button key={cat.id} className="tab-btn" onClick={() => { onSelectCategory(cat.id); setCardIndex(0); setFlipped(false); }}
@@ -95,7 +95,7 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#6E5B46" }}>
             <span>Card {safeCardIndex + 1} / {cards.length}</span>
             <span style={{ color: dialect.color, fontWeight: 600 }}>
-              {Object.keys(knownCards).filter(k => k.startsWith(`${dialectId}-${selectedCategory}-`)).length} known
+              {cards.filter(c => knownCards[`${dialectId}-${selectedCategory}-${c.phrase}`]).length} known
             </span>
           </div>
           <div className="progress" style={{ marginBottom: 24 }}>
