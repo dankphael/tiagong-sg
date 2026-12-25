@@ -32,7 +32,7 @@ export default function SinglishPage() {
 
       {/* Mode Toggle */}
       <div className="pill-toggle" style={{ maxWidth: 360, margin: "0 auto 24px" }}>
-        {[["cards", FolderOpen, "Flashcards"],["search", Search, "Smart Search"]].map(([mode, Icon, label]) => (
+        {[["cards", FolderOpen, "Flashcards"],["search", Search, "Look up a phrase"]].map(([mode, Icon, label]) => (
           <button key={mode} className={disMode === mode ? "active" : ""} onClick={() => { setDisMode(mode); setDisCard(0); setDisFlipped(false); setDisExpanded(null); }}
             style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
             <Icon size={16} /> {label}

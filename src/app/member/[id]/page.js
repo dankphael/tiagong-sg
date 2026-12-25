@@ -136,7 +136,7 @@ export default function MemberPage() {
             <span style={{ fontSize: 20 }}>{level.icon}</span>
             <div>
               <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--color-text)' }}>{level.name}</div>
-              <div style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>{profile.xp} XP</div>
+              <div style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>{profile.xp} points</div>
             </div>
           </div>
           {profile.streak > 0 && (

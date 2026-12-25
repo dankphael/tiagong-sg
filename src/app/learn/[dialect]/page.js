@@ -21,10 +21,10 @@ import { ArrowLeft, ArrowUp, Flame } from "lucide-react";
 const MODES = [
   { mode: "flashcards", art: "game-flashcards", label: "Flashcards", desc: "Tap to flip & learn" },
   { mode: "situational-quiz", art: "game-story-quiz", label: "Story Quiz", desc: "Real-life scenarios" },
-  { mode: "completing-sentence", art: "game-fill-blank", label: "Fill in Blank", desc: "Complete sentences" },
-  { mode: "speed-round", art: "game-speed-round", label: "Speed Round", desc: "60s rapid fire" },
+  { mode: "completing-sentence", art: "game-fill-blank", label: "Fill in the blank", desc: "Complete sentences" },
+  { mode: "speed-round", art: "game-speed-round", label: "Speed round", desc: "60 seconds" },
   { mode: "daily-challenge", art: "game-daily", label: "Daily Challenge", desc: "10 questions" },
-  { mode: "reverse-cards", art: "game-reverse", label: "Reverse Cards", desc: "English → dialect" },
+  { mode: "reverse-cards", art: "game-reverse", label: "English to dialect", desc: "See English, pick the dialect" },
   { mode: "review", art: "game-review", label: "Review", desc: "Cards you don't know yet" },
 ];
 
@@ -37,7 +37,7 @@ function LearnDialectContent() {
   const dialectId = params.dialect;
   const dialect = dialects.find(d => d.id === dialectId);
 
-  const { xp, streak, setSelectedDialect, loadDictionary } = useApp();
+  const { xp, streak, setSelectedDialect, loadDictionary, currentUser } = useApp();
 
   useEffect(() => {
     if (dialect) setSelectedDialect(dialect.id);
@@ -100,6 +100,18 @@ function LearnDialectContent() {
         </button>
       </div>
 
+      {/* A first step for signed-out beginners, who otherwise face seven
+          games and thirty topics with no obvious place to start. */}
+      {!currentUser && (
+        <p className="learn-first-step">
+          New to {dialect.name}?{" "}
+          <button type="button" onClick={() => { setSelectedCategory("greetings"); pickMode("flashcards"); }}>
+            Start with Greetings
+          </button>
+          : a few cards, about two minutes.
+        </p>
+      )}
+
       {/* Mode picker: one illustrated tile per game */}
       <div className="game-tiles" role="group" aria-label="Choose a way to learn" ref={tilesRef}>
         {MODES.map(({ mode, art, label, desc }) => (
@@ -159,10 +171,10 @@ function LearnDialectContent() {
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ fontSize: 20 }}>{getLevel(xp).icon}</span>
             <span style={{ fontWeight: 700, fontSize: 14, color: "#1B1511" }}>{getLevel(xp).name}</span>
-            <span style={{ fontSize: 13, color: "#6E5B46" }}>• {xp} XP</span>
+            <span style={{ fontSize: 13, color: "#6E5B46" }}>• {xp} points</span>
           </div>
           <div style={{ fontSize: 13, color: "#6E5B46" }}>
-            {getNextLevel(xp) ? `${getNextLevel(xp).minXP - xp} XP to ${getNextLevel(xp).name}` : "Max Level!"}
+            {getNextLevel(xp) ? `${getNextLevel(xp).minXP - xp} points to ${getNextLevel(xp).name}` : "Max Level!"}
           </div>
         </div>
         <div style={{ height: 8, background: "#EBE1CF", borderRadius: 4 }}>

@@ -182,13 +182,13 @@ function DialectPlatformContent() {
           <div className="card" style={{ padding: 20 }}>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "var(--color-text-muted)", marginBottom: 6 }}>
               <span>{level?.icon} {level?.name}</span>
-              <span>{xp} XP</span>
+              <span>{xp} points</span>
             </div>
             <div className="progress" style={{ height: 6 }}>
               <div className="progress-fill" style={{ width: levelProgress + "%", background: level?.color || "var(--color-primary)" }} />
             </div>
             {nextLevel && (
-              <div style={{ fontSize: 13, color: "var(--color-text-faint)", marginTop: 6 }}>{nextLevel.minXP - xp} XP to {nextLevel.name}</div>
+              <div style={{ fontSize: 13, color: "var(--color-text-faint)", marginTop: 6 }}>{nextLevel.minXP - xp} points to {nextLevel.name}</div>
             )}
           </div>
         </div>
