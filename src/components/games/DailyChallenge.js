@@ -2,10 +2,10 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useApp } from "@/components/AppProvider";
-import { Trophy, ArrowRight, Repeat, Flame } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { XP_REWARDS } from "@/data/xpSystem";
 import { buildDailyQuestions } from "@/lib/gameDecks";
-import { ResultsScreen } from "@/components/games/GameShared";
+import { Meter, Question, ResultsScreen, StartScreen } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
 import HearItButton from "@/components/HearItButton";
 
@@ -42,21 +42,14 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
 
   if (questions.length === 0 && !done) {
     return (
-      <div style={{ textAlign: "center", padding: "60px 24px" }}>
-        <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Trophy size={56} /></div>
-        <p style={{ color: "#5E4F3E", fontSize: "0.9375rem", marginBottom: 16, maxWidth: 400, margin: "0 auto 16px" }}>
+      <StartScreen image="daily" action={<button type="button" className="btn btn-ink btn-lg" onClick={start}>{dailyCompleted ? "Practice Again" : "Start Challenge"} <ArrowRight size={16} aria-hidden /></button>}>
+        <p>
           {dailyCompleted
-            ? `You've already completed today's challenge. Play again for practice — no points or streak this time.`
+            ? "You've already completed today's challenge. Play again for practice: no points or streak this time."
             : `10 questions in ${dialect.name}. Test your knowledge and earn bonus points.`}
         </p>
-        <div style={{ background: "#FEF9E2", borderRadius: "var(--radius-sharp)", padding: "12px 20px", marginBottom: 32, display: "inline-block", fontSize: "0.875rem", color: "#8B6020" }}>
-          <Flame size={16} /> {streak} day streak • {xp} points total
-        </div>
-        <br />
-        <button type="button" className="btn-primary btn-lg" style={{ background: dialect.color }} onClick={start}>
-          {dailyCompleted ? "Practice Again" : "Start Challenge"} <ArrowRight size={15} />
-        </button>
-      </div>
+        <p className="game-standing">{streak} day streak · {xp} points</p>
+      </StartScreen>
     );
   }
 
@@ -66,11 +59,10 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
         title="Challenge Complete!"
         score={score}
         total={questions.length}
-        dialectColor={dialect.color}
-        extraLine={countsForReward ? `+${score * XP_REWARDS.correctAnswer + XP_REWARDS.dailyComplete} points earned!` : "Practice run — no points or streak awarded"}
+        extraLine={countsForReward ? `+${score * XP_REWARDS.correctAnswer + XP_REWARDS.dailyComplete} points earned` : "Practice run: no points or streak"}
         actions={[
           {
-            label: "Try Again", icon: <Repeat size={15} />, primary: true, onClick: () => {
+            label: "Try Again", primary: true, onClick: () => {
               setDone(false); setQuestions([]); setIndex(0); setScore(0);
             },
           },
@@ -82,49 +74,28 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
   const q = questions[index];
   return (
     <div>
-      {/* Progress */}
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: "0.875rem", color: "#5E4F3E" }}>
-        <span>Question {index + 1} of {questions.length}</span>
-        <span style={{ color: dialect.color, fontWeight: 700 }}>Score: {score}</span>
-      </div>
-      <div style={{ height: 8, background: "#E3D7C3", borderRadius: "var(--radius-sharp)", marginBottom: 24 }}>
-        <div style={{ width: `${((index + 1) / questions.length) * 100}%`, height: "100%", background: dialect.color, borderRadius: "var(--radius-sharp)", transition: "width 0.3s" }} />
-      </div>
+      <Meter left={<>Question {index + 1} of {questions.length}</>} right={`${score} right`} value={index + 1} total={questions.length} />
 
-      {/* Question */}
-      <div style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, borderRadius: "var(--radius-sharp)", padding: "30px 28px", textAlign: "center", marginBottom: 24, position: "relative" }}>
-        <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
-          <ReportButton dialectId={dialectId} card={{ phrase: q.options[q.correctIndex], chinese: q.chinese, meaning: q.english, romanisation: q.romanisation, staticSource: q.staticSource, wordId: q.wordId }} gameMode="daily-challenge" style={{ color: "white" }} />
-        </div>
-        <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.92)", marginBottom: 16, textTransform: "uppercase" }}>Translate</div>
-        <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", fontWeight: 700, color: "white" }}>{q.english}</div>
-        {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.125rem", color: "rgba(255,255,255,0.92)", marginTop: 8 }}>{q.chinese}</div>}
-      </div>
-      <div style={{ textAlign: "center", marginBottom: 16 }}>
-        <HearItButton wordId={q.wordId} dialect={dialectId} phrase={q.options[q.correctIndex] || ''} label="Hear answer"
-          align="center" className="btn-tts flashcard-hear" />
-      </div>
+      <Question label="Translate"
+        report={<ReportButton dialectId={dialectId} card={{ phrase: q.options[q.correctIndex], chinese: q.chinese, meaning: q.english, romanisation: q.romanisation, staticSource: q.staticSource, wordId: q.wordId }} gameMode="daily-challenge" />}>
+        <p className="quiz-big">{q.english}</p>
+        {q.chinese && <p className="flashcard-hanzi">{q.chinese}</p>}
+        <HearItButton wordId={q.wordId} dialect={dialectId} phrase={q.options[q.correctIndex] || ''} label="Hear answer" align="center" className="btn btn-rule" />
+      </Question>
 
-      {/* Options */}
-      <div className="answer-grid" style={{ display: "grid", gap: 10, marginBottom: 20 }}>
+      <div className="answer-grid">
         {q.options.map((opt, idx) => {
-          let bg = "white", border = "#E3D7C3", color = "#1B1511";
-          if (showResult) {
-            if (idx === q.correctIndex) { bg = "#EAFAF1"; border = "#27AE60"; color = "#2F6B5A"; }
-            else if (selectedAnswer === idx) { bg = "#FDEDEC"; border = "#E74C3C"; color = "#A3271F"; }
-          }
+          const state = !showResult ? "" : idx === q.correctIndex ? " right" : selectedAnswer === idx ? " wrong" : "";
           return (
-            <button key={idx} className="btn-hover" onClick={() => {
-              if (showResult) return;
+            <button key={idx} type="button" className={`answer romanized${state}`} disabled={showResult} onClick={() => {
               setSelectedAnswer(idx);
               setShowResult(true);
               if (idx === q.correctIndex) {
                 setScore(s => s + 1);
                 if (countsForReward) awardXp('correctAnswer', 'correct');
               }
-            }}
-              style={{ padding: "14px 16px", background: bg, border: `2px solid ${border}`, borderRadius: "var(--radius-sharp)", fontSize: "0.875rem", cursor: showResult ? "default" : "pointer", color, fontFamily: "inherit", textAlign: "left", transition: "all 0.2s" }}>
-              <div className="romanized" style={{ fontWeight: 700 }}>{opt}</div>
+            }}>
+              {opt}{state === " right" && <span aria-label="Right answer"> ✓</span>}{state === " wrong" && <span aria-label="Your answer, wrong"> ✗</span>}
             </button>
           );
         })}
@@ -132,7 +103,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
 
       {/* Next button */}
       {showResult && (
-        <button type="button" className="btn-primary btn-lg btn-wide" style={{ background: dialect.color }} onClick={() => {
+        <button type="button" className="btn btn-ink btn-lg btn-wide" onClick={() => {
           if (index < questions.length - 1) {
             setIndex(i => i + 1);
             setSelectedAnswer(null);
@@ -145,7 +116,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
             setDone(true);
           }
         }}>
-          {index < questions.length - 1 ? <>Next <ArrowRight size={15} /></> : <>View Results <ArrowRight size={15} /></>}
+          {index < questions.length - 1 ? <>Next <ArrowRight size={16} aria-hidden /></> : <>View Results <ArrowRight size={16} aria-hidden /></>}
         </button>
       )}
     </div>

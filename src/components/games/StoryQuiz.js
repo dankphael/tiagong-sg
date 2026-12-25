@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { AnnotatedText, DraftBadge } from "@/components/ui";
-import { ArrowRight, MessageCircle, Repeat } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { checkedStoryQuizzes } from "@/data/storyQuizzesChecked";
 import feedback from "@/data/storyQuizFeedback.json";
-import { ResultsScreen } from "@/components/games/GameShared";
+import { Meter, Question, ResultsScreen } from "@/components/games/GameShared";
 import ReportButton from "@/components/games/ReportButton";
 import HearItButton from "@/components/HearItButton";
 
@@ -38,7 +38,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
   const [done, setDone] = useState(false);
 
   const quizzes = checkedStoryQuizzes[dialectId] || [];
-  if (quizzes.length === 0) return <div style={{ textAlign: "center", padding: "40px", color: "#6E5B46" }}>No quizzes available for this dialect yet.</div>;
+  if (quizzes.length === 0) return <p className="game-empty">No quizzes available for this dialect yet.</p>;
   const quiz = quizzes[quizIndex];
   const totalScenes = quiz.cues.length;
 
@@ -49,14 +49,13 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
         subtitle={quiz.title}
         score={score}
         total={totalScenes}
-        dialectColor={dialect.color}
         actions={[
           {
-            label: "Try Again", icon: <Repeat size={15} />, onClick: () => {
+            label: "Try Again", onClick: () => {
               setQuizIndex(0); setCueIndex(0); setSelectedAnswer(null); setShowResult(false); setScore(0); setDone(false);
             },
           },
-          { label: "Try Fill in the blank", icon: <ArrowRight size={15} />, primary: true, onClick: () => onSwitchMode("completing-sentence") },
+          { label: "Try Fill in the blank", primary: true, onClick: () => onSwitchMode("completing-sentence") },
         ]}
       />
     );
@@ -65,45 +64,13 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
   const cue = { ...quiz.cues[cueIndex], dialogues: mixOptions(quiz.cues[cueIndex]) };
   return (
     <div>
-      {/* Header: score + progress */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-        <div style={{ fontSize: "0.875rem", color: "#5E4F3E" }}>
-          <span style={{ fontWeight: 700, color: "#1B1511" }}>{quiz.title}</span> <DraftBadge />
-        </div>
-        <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: "var(--radius-sharp)", padding: "4px 14px", fontSize: "0.875rem", fontWeight: 700, color: dialect.color }}>
-          {score} / {totalScenes} ✓
-        </div>
-      </div>
+      <Meter left={<>Scene {cueIndex + 1} of {totalScenes}</>} right={`${score} right`} value={cueIndex + 1} total={totalScenes} />
 
-      {/* Scene progress dots */}
-      <div style={{ display: "flex", gap: 5, marginBottom: 24, alignItems: "center" }}>
-        {quiz.cues.map((_, i) => (
-          <div key={i} style={{
-            flex: i === cueIndex ? 3 : 1,
-            height: 8, borderRadius: "var(--radius-sharp)",
-            background: i < cueIndex ? dialect.color : i === cueIndex ? dialect.color : "#E3D7C3",
-            opacity: i < cueIndex ? 0.45 : 1,
-            transition: "all 0.35s ease"
-          }} />
-        ))}
-      </div>
-
-      {/* Scene badge + context */}
-      <div style={{ marginBottom: 20 }}>
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: `${dialect.color}15`, border: `1.5px solid ${dialect.color}35`, borderRadius: "var(--radius-sharp)", padding: "4px 12px", marginBottom: 12 }}>
-          <span style={{ fontSize: "0.875rem", fontWeight: 700, color: dialect.color, textTransform: "uppercase", letterSpacing: 1 }}>Scene {cueIndex + 1} of {totalScenes}</span>
-        </div>
-        <div style={{ background: "#F9F5EE", borderRadius: "var(--radius-sharp)", padding: "18px 64px 18px 20px", border: `2px solid ${dialect.color}25`, position: "relative" }}>
-          <div style={{ position: "absolute", top: 10, right: 10, zIndex: 2 }}>
-            <ReportButton dialectId={dialectId} card={{ phrase: cue.context, meaning: quiz.title, staticSource: "storyQuizzes" }} gameMode="story-quiz"
-              style={{ background: `${dialect.color}15`, border: `1px solid ${dialect.color}40`, color: dialect.color }} />
-          </div>
-          <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", fontWeight: 700, marginBottom: 8, letterSpacing: 0.5 }}><MessageCircle size={13} /> WHAT WOULD YOU SAY?</div>
-          <div style={{ fontSize: "0.9375rem", color: "#1B1511", lineHeight: 1.6 }}>
-            <AnnotatedText text={cue.context} dialectColor={dialect.color} />
-          </div>
-        </div>
-      </div>
+      <Question label="What would you say?" badge={<DraftBadge />}
+        report={<ReportButton dialectId={dialectId} card={{ phrase: cue.context, meaning: quiz.title, staticSource: "storyQuizzes" }} gameMode="story-quiz" />}>
+        <h3 className="quiz-story">{quiz.title}</h3>
+        <p className="quiz-context"><AnnotatedText text={cue.context} dialectColor={dialect.color} /></p>
+      </Question>
 
       {/* Answers: the English stays hidden until one is checked */}
       <div className="quiz-options">
@@ -111,13 +78,13 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
           const picked = selectedAnswer === idx;
           const state = showResult ? (dialogue.correct ? " right" : picked ? " wrong" : "") : picked ? " picked" : "";
           return (
-            <div key={dialogue.phrase} className={`quiz-option${state}`} style={{ "--seal-color": dialect.color }}>
+            <div key={dialogue.phrase} className={`quiz-option${state}`}>
               <button type="button" className="quiz-pick romanized" aria-pressed={picked} disabled={showResult} onClick={() => setSelectedAnswer(idx)}>
                 {dialogue.phrase}
                 {showResult && dialogue.correct && <span aria-label="Right answer"> ✓</span>}
                 {showResult && picked && !dialogue.correct && <span aria-label="Your answer, wrong"> ✗</span>}
               </button>
-              <HearItButton dialect={dialectId} phrase={dialogue.phrase} label="Hear" hideDisclaimer className="btn-tts quiz-hear" />
+              <HearItButton dialect={dialectId} phrase={dialogue.phrase} label="Hear" hideDisclaimer className="quiz-hear" />
             </div>
           );
         })}
@@ -136,7 +103,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
 
       {/* Action button */}
       {!showResult ? (
-        <button type="button" className="btn-primary btn-lg btn-wide" style={{ background: dialect.color }} onClick={() => {
+        <button type="button" className="btn btn-ink btn-lg btn-wide" onClick={() => {
           const correct = cue.dialogues[selectedAnswer]?.correct;
           if (correct) setScore(s => s + 1);
           setShowResult(true);
@@ -144,7 +111,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
           Check Answer
         </button>
       ) : (
-        <button type="button" className="btn-primary btn-lg btn-wide" style={{ background: dialect.color }} onClick={() => {
+        <button type="button" className="btn btn-ink btn-lg btn-wide" onClick={() => {
           const isLastCue = cueIndex >= quiz.cues.length - 1;
           const isLastScenario = quizIndex >= quizzes.length - 1;
           if (!isLastCue) {
@@ -157,7 +124,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
             setDone(true);
           }
         }}>
-          {cueIndex < quiz.cues.length - 1 ? <>Next Scene <ArrowRight size={15} /></> : quizIndex < quizzes.length - 1 ? <>Next Story <ArrowRight size={15} /></> : <>View Results <ArrowRight size={15} /></>}
+          {cueIndex < quiz.cues.length - 1 ? <>Next Scene <ArrowRight size={16} aria-hidden /></> : quizIndex < quizzes.length - 1 ? <>Next Story <ArrowRight size={16} aria-hidden /></> : <>View Results <ArrowRight size={16} aria-hidden /></>}
         </button>
       )}
     </div>

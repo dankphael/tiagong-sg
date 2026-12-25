@@ -8,7 +8,7 @@ import ContributionModal from "@/components/ContributionModal";
 // card. `card` can be dictionary-backed (has wordId) or static (no wordId,
 // carries staticSource) — ContributionModal snapshots static content into the
 // payload since there's no DB row to attach a correction to.
-export default function ReportButton({ dialectId, card, gameMode, category, staticSource, style, label = "Report an issue with this entry" }) {
+export default function ReportButton({ dialectId, card, gameMode, category, staticSource, className = "", label = "Report an issue with this entry" }) {
   const [open, setOpen] = useState(false);
   if (!card) return null;
 
@@ -31,14 +31,9 @@ export default function ReportButton({ dialectId, card, gameMode, category, stat
         onClick={(e) => { e.stopPropagation(); setOpen(true); }}
         aria-label={label}
         title="Report an issue"
-        style={{
-          display: "inline-flex", alignItems: "center", justifyContent: "center",
-          width: 44, height: 44, borderRadius: "50%",
-          background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.3)",
-          color: "inherit", cursor: "pointer", ...style,
-        }}
+        className={`icon-btn ${className}`.trim()}
       >
-        <FlagIcon size={14} />
+        <FlagIcon size={16} aria-hidden />
       </button>
       {open && <ContributionModal word={word} type="error_flag" onClose={() => setOpen(false)} />}
     </>
