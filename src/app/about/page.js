@@ -230,7 +230,7 @@ export default function AboutPage() {
           <p style={{ color: "#5E4F3E", fontSize: 15, lineHeight: 1.7, marginBottom: 16 }}>
             Spotted a translation error? Flag it directly on the entry in the <Link href="/dictionary" style={{ color: "#A3271F", fontWeight: 700 }}>Dictionary</Link> — no email needed.
             For everything else, email us directly at{" "}
-            <a href="mailto:raphaeleeingwi@gmail.com" style={{ color: "#A3271F", fontWeight: 700, textDecoration: "none" }}>raphaeleeingwi@gmail.com</a>
+            <a href="mailto:tiagongsingapore@gmail.com" style={{ color: "#A3271F", fontWeight: 700, textDecoration: "none" }}>tiagongsingapore@gmail.com</a>
             {" "}— or use one of the prefilled subject lines below:
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
@@ -294,7 +294,7 @@ Best regards,
                 <button
                   key={label}
                   onClick={() => {
-                    const clipboardText = `To: raphaeleeingwi@gmail.com\n\n${template}`;
+                    const clipboardText = `To: tiagongsingapore@gmail.com\n\n${template}`;
                     if (typeof navigator !== "undefined" && navigator.clipboard) {
                       navigator.clipboard.writeText(clipboardText).then(() => {
                         setAboutCopied(label);
@@ -310,7 +310,7 @@ Best regards,
             })}
           </div>
           <div style={{ marginTop: 12, color: "var(--color-text-muted)", fontSize: 13, fontStyle: "italic" }}>
-            Tip: clicking a button copies the full email template to your clipboard. Fill in the bracketed fields and send to raphaeleeingwi@gmail.com
+            Tip: clicking a button copies the full email template to your clipboard. Fill in the bracketed fields and send to tiagongsingapore@gmail.com
           </div>
         </div>
       </div>
