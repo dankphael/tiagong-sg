@@ -19,6 +19,10 @@ function memberRecording(variants) {
   return clips.reduce((best, v) => ((v.score || 0) > (best.score || 0) ? v : best), clips[0]);
 }
 
+// "Nan5." is only the word again, so it isn't an example of its use.
+const letters = t => (t || "").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
+const sameWords = (a, b) => letters(a) === letters(b);
+
 // Signed-in learners see their own dialect. Everyone else gets a different
 // dialect each day, the same for every visitor.
 function dialectFor(words, date, selectedDialect) {
@@ -29,21 +33,34 @@ function dialectFor(words, date, selectedDialect) {
 }
 
 // Home page card: one dictionary word a day, the same for everyone in
-// Singapore that day. Renders nothing until loaded, or if the list isn't
-// deployed yet, so it never looks broken.
+// Singapore that day. Keeps its place while loading, so the page below doesn't
+// jump; shows nothing if the list can't be read or isn't deployed yet.
 export default function WordOfTheDay() {
   const { selectedDialect, overlay, showToast } = useApp();
   const [data, setData] = useState(null);
 
   useEffect(() => {
     fetch("/api/word-of-the-day")
-      .then(r => (r.ok ? r.json() : null))
+      .then(r => (r.ok ? r.json() : {}))
       .then(setData)
-      .catch(() => {});
+      .catch(() => setData({}));
   }, []);
 
-  const words = data?.words || {};
-  const dialectId = data ? dialectFor(words, data.date, selectedDialect) : null;
+  if (!data) {
+    return (
+      <section className="home-section wotd" aria-labelledby="wotd-title">
+        <div className="wotd-entry">
+          <div className="wotd-head"><h2 id="wotd-title" className="wotd-label">Word of the day</h2></div>
+          <div className="wotd-chars">&nbsp;</div>
+          <div><div className="wotd-say">&nbsp;</div><div className="wotd-meaning">&nbsp;</div></div>
+          <div className="wotd-actions"><span className="btn-text-rule" style={{ visibility: "hidden" }}>Loading</span></div>
+        </div>
+      </section>
+    );
+  }
+
+  const words = data.words || {};
+  const dialectId = dialectFor(words, data.date, selectedDialect);
   if (!dialectId) return null;
 
   const word = words[dialectId];
@@ -71,25 +88,25 @@ export default function WordOfTheDay() {
             <span className="wotd-say-label">Say it:</span> <span className="romanized">{word.romanization}</span>
           </div>
           <div className="wotd-meaning">{word.english}</div>
-          {word.example && (
+          {word.example && !sameWords(word.example.text, word.romanization) && (
             <p className="wotd-example">
               <span className="romanized">{word.example.text}</span>
               {word.example.english && <> <span className="wotd-example-en">{word.example.english}</span></>}
             </p>
           )}
-          <div className="wotd-actions">
-            {clip ? (
-              <>
-                <button type="button" className="btn btn-ink" onClick={listen}>
-                  <Play size={16} fill="currentColor" aria-hidden /> Listen
-                  <span className="wotd-by">— {clip.contributor_name || "a member"}</span>
-                </button>
-                <Link href={`/dictionary?word=${encodeURIComponent(word.id)}`} className="btn-text-rule">See the full entry →</Link>
-              </>
-            ) : (
-              <Link href={`/dictionary?word=${encodeURIComponent(word.id)}`} className="btn-text-rule">Know how to say it? Record it →</Link>
-            )}
-          </div>
+        </div>
+        <div className="wotd-actions">
+          {clip ? (
+            <>
+              <button type="button" className="btn btn-ink" onClick={listen}>
+                <Play size={16} fill="currentColor" aria-hidden /> Listen
+                <span className="wotd-by">— {clip.contributor_name || "a member"}</span>
+              </button>
+              <Link href={`/dictionary?word=${encodeURIComponent(word.id)}`} className="btn-text-rule">See the full entry →</Link>
+            </>
+          ) : (
+            <Link href={`/dictionary?word=${encodeURIComponent(word.id)}`} className="btn-text-rule">Know how to say it? Record it →</Link>
+          )}
         </div>
       </div>
     </section>
