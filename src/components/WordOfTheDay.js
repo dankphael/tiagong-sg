@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Play, Mic } from "lucide-react";
+import { Play } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { DraftBadge, isDraftEntry } from "@/components/ui";
 import { HIDDEN_SCORE_THRESHOLD } from "@/components/VariantChips";
@@ -56,7 +56,7 @@ export default function WordOfTheDay() {
 
   return (
     <section className="home-section wotd" aria-labelledby="wotd-title">
-      <div className="card wotd-card" style={{ "--seal-color": dialect?.color || "#A3271F" }}>
+      <div className="wotd-entry">
         <div className="wotd-head">
           <h2 id="wotd-title" className="wotd-label">Word of the day</h2>
           <span className="wotd-dialect">{dialect?.name}</span>
@@ -66,30 +66,30 @@ export default function WordOfTheDay() {
           {word.traditional}
           {word.simplified && <span className="wotd-simp" lang="zh-Hans"> · {word.simplified}</span>}
         </div>
-        <div className="wotd-say">
-          <span className="wotd-say-label">Say it:</span> <span className="romanized">{word.romanization}</span>
-        </div>
-        <div className="wotd-meaning">{word.english}</div>
-        {word.example && (
-          <div className="wotd-example">
-            <span className="romanized">{word.example.text}</span>
-            {word.example.english && <span className="wotd-example-en">{word.example.english}</span>}
+        <div>
+          <div className="wotd-say">
+            <span className="wotd-say-label">Say it:</span> <span className="romanized">{word.romanization}</span>
           </div>
-        )}
-        <div className="wotd-actions">
-          {clip ? (
-            <button type="button" className="btn-primary" onClick={listen}>
-              <Play size={16} fill="currentColor" aria-hidden /> Listen
-              <span className="wotd-by">— {clip.contributor_name || "a member"}</span>
-            </button>
-          ) : (
-            <Link href={`/dictionary?word=${encodeURIComponent(word.id)}`} className="wotd-record">
-              <Mic size={16} aria-hidden /> Know how to say it? Record it
-            </Link>
+          <div className="wotd-meaning">{word.english}</div>
+          {word.example && (
+            <p className="wotd-example">
+              <span className="romanized">{word.example.text}</span>
+              {word.example.english && <> <span className="wotd-example-en">{word.example.english}</span></>}
+            </p>
           )}
-          {clip && (
-            <Link href={`/dictionary?word=${encodeURIComponent(word.id)}`} className="wotd-more">See the full entry →</Link>
-          )}
+          <div className="wotd-actions">
+            {clip ? (
+              <>
+                <button type="button" className="btn btn-ink" onClick={listen}>
+                  <Play size={16} fill="currentColor" aria-hidden /> Listen
+                  <span className="wotd-by">— {clip.contributor_name || "a member"}</span>
+                </button>
+                <Link href={`/dictionary?word=${encodeURIComponent(word.id)}`} className="btn-text-rule">See the full entry →</Link>
+              </>
+            ) : (
+              <Link href={`/dictionary?word=${encodeURIComponent(word.id)}`} className="btn-text-rule">Know how to say it? Record it →</Link>
+            )}
+          </div>
         </div>
       </div>
     </section>

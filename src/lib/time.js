@@ -32,3 +32,9 @@ export function sgToday() {
 export function sgYesterday() {
   return sgDate(Date.now() - 86_400_000);
 }
+
+// "9 Dec", in Singapore time.
+export function shortDate(iso) {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-SG", { timeZone: "Asia/Singapore", day: "numeric", month: "short" });
+}
