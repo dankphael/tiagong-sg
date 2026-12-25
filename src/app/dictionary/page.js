@@ -409,7 +409,7 @@ export default function DictionaryPage() {
                   />
                   <SealChip dialect={d} size="sm" active={searchDialects.includes(d.id)} />
                   <span style={{ fontSize: 14, color: "var(--color-text)", fontWeight: searchDialects.includes(d.id) ? 600 : 400 }}>{d.name}</span>
-                  {!searchDialects.includes(d.id) && <span style={{ fontSize: 13, color: "#8A7866", marginLeft: "auto" }}>off</span>}
+                  {!searchDialects.includes(d.id) && <span style={{ fontSize: 13, color: "#6E5B46", marginLeft: "auto" }}>off</span>}
                 </label>
               ))}
             </div>
@@ -474,7 +474,7 @@ export default function DictionaryPage() {
               {q && <> for &quot;<em>{q}</em>&quot;</>}
             </span>
             {filteredPhrases.length > 0 && !q && searchCategory === "all" && searchDialects.length === 5 && (
-              <span style={{ fontSize: 13, color: "#8A7866" }}>Showing all · use search or filters to narrow</span>
+              <span style={{ fontSize: 13, color: "#6E5B46" }}>Showing all · use search or filters to narrow</span>
             )}
           </div>
 
