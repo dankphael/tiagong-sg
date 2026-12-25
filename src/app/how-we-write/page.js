@@ -5,7 +5,7 @@ import Link from "next/link";
 // word pop-up's spelling line and the recording screens.
 
 const SYSTEMS = [
-  { dialect: "Hokkien", system: "Tâi-lô", source: "the Taiwan Ministry of Education system", example: "食飽未", exampleRom: "tsia̍h-pá--buē", tones: "marks over the vowel: á à â ā a̍" },
+  { dialect: "Hokkien", system: "Tâi-lô", source: "the Taiwan Ministry of Education system", example: "食飽未", exampleRom: "tsia̍h-pá--buē", tones: "marks over the vowel: á à â ā a̍", note: "Hokkien uses tone marks only, never tone numbers." },
   { dialect: "Cantonese", system: "Jyutping", source: "the Linguistic Society of Hong Kong system", example: "唔該", exampleRom: "m4 goi1", tones: "numbers 1 to 6" },
   { dialect: "Teochew", system: "Peng'im", source: "the Guangdong system", example: "多謝", exampleRom: "zoi7 sia7", tones: "numbers 1 to 8" },
   { dialect: "Hakka", system: "Meixian Hakka spelling", source: "the Guangdong system", example: "食飯", exampleRom: "sed6 fan4", tones: "numbers 1 to 6" },
@@ -45,6 +45,7 @@ export default function HowWeWritePage() {
                 <span lang="zh-Hant" className="hww-zh">{s.example}</span> <span className="hww-rom">{s.exampleRom}</span>
               </p>
               <p className="hww-tones">Tones: {s.tones}</p>
+              {s.note && <p>{s.note}</p>}
             </li>
           ))}
         </ul>
@@ -59,6 +60,7 @@ export default function HowWeWritePage() {
       <section aria-labelledby="hww-chars">
         <h2 id="hww-chars">Rules for characters</h2>
         <ul className="hww-rules">
+          <li><strong>Menus and buttons use simplified characters,</strong> as taught in Singapore schools. Dialect words use traditional characters as the main form. The <span lang="zh-Hant">聽G / S講</span> seal is our emblem, so it always stays in traditional characters.</li>
           <li><strong>Use the dialect&apos;s own word,</strong> not the Mandarin one. Teochew porridge is <span lang="zh-Hant">糜</span>, not <span lang="zh-Hant">粥</span>; Cantonese &ldquo;don&apos;t have&rdquo; is <span lang="zh-Hant">冇</span>, not <span lang="zh-Hant">沒有</span>.</li>
           <li><strong>Don&apos;t invent characters that only sound alike.</strong> Many dialect and Singlish words have no agreed characters (wah piang). Then we leave the characters empty, which is better than a guess like <span lang="zh-Hant">我評</span>.</li>
           <li><strong>Loanwords stay as they are.</strong> Words from Malay or English (kopi, sabun, bas) are written in the spelling your family uses, with no characters needed.</li>
