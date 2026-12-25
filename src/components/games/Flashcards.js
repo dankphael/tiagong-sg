@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { useApp } from "@/components/AppProvider";
+import { STORY_QUIZ_ENABLED } from "@/lib/learnModes";
 import { ArrowLeft, ArrowRight, Repeat, Languages } from "lucide-react";
 import { lessons, categories } from "@/data/staticData";
 import { buildCardsForCategory } from "@/lib/gameDecks";
@@ -215,11 +216,11 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
           <div style={{ background: "#1B1511", borderRadius: 14, padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
             <div>
               <div style={{ color: "#F4EDE1", fontSize: 15, fontFamily: "var(--font-serif)" }}>Ready for a challenge?</div>
-              <div style={{ color: "#5E4F3E", fontSize: 13, marginTop: 2 }}>Test yourself with story scenarios</div>
+              <div style={{ color: "var(--color-on-dark-muted)", fontSize: 13, marginTop: 2 }}>{STORY_QUIZ_ENABLED ? "Test yourself with story scenarios" : "Fill in the missing word in real sentences"}</div>
             </div>
-            <button className="btn-hover" onClick={() => onSwitchMode("situational-quiz")}
+            <button className="btn-hover" onClick={() => onSwitchMode(STORY_QUIZ_ENABLED ? "situational-quiz" : "completing-sentence")}
               style={{ background: dialect.color, color: "white", border: "none", padding: "10px 22px", borderRadius: 8, fontSize: 14, cursor: "pointer", fontFamily: "inherit", fontWeight: 600, whiteSpace: "nowrap" }}>
-              Try Story Quiz <ArrowRight size={15} />
+              {STORY_QUIZ_ENABLED ? "Try Story Quiz" : "Try Fill in Blank"} <ArrowRight size={15} />
             </button>
           </div>
         </>

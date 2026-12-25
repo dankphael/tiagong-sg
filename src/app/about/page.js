@@ -115,7 +115,7 @@ export default function AboutPage() {
         <div className="about-steps-grid">
           {[
             { num: "1", color: "#A3271F", title: "Choose your dialect", desc: "Five Singapore dialects to explore — pick where your roots lie, or where curiosity leads.", target: "/learn" },
-            { num: "2", color: "#8E44AD", title: "Learn phrases & idioms", desc: "Flashcards, story quizzes, and fill-in-the-blank exercises to build vocabulary your grandparents would recognise.", target: "/learn" },
+            { num: "2", color: "#8E44AD", title: "Learn phrases & idioms", desc: "Flashcards, fill-in-the-blank exercises and a daily challenge to build vocabulary your grandparents would recognise.", target: "/learn" },
             { num: "3", color: "#2F6B5A", title: "Find a Sin Seh", desc: "Connect with fluent mentors in our community who can guide you through real conversations.", target: "/network" },
             { num: "4", color: "#7A5718", title: "Practice in Singlish", desc: "See how dialect words already live in everyday Singlish — and use them with confidence.", target: "/singlish" },
           ].map(s => (
