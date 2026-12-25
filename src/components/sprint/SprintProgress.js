@@ -15,7 +15,7 @@ export function ProgressBar({ recorded, waiting, total, label }) {
         <span><strong>{recorded}</strong> of {total} recorded{waiting ? ` · ${waiting} waiting for a check` : ""}</span>
       </div>
       <div role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={recorded} aria-label={`${label}: ${recorded} of ${total} recorded`}
-        style={{ height: 14, borderRadius: "var(--radius-sharp)", background: "#EBE1CF", overflow: "hidden", display: "flex" }}>
+        style={{ height: 4, background: "#EBE1CF", overflow: "hidden", display: "flex" }}>
         <div style={{ width: pct(recorded), background: "#2F6B5A" }} />
         <div style={{ width: pct(waiting), background: "#D4A84B" }} />
       </div>
@@ -35,7 +35,7 @@ export default function SprintProgress({ pageTitle }) {
   if (!data?.dialects?.length) return pageTitle ? <h1 style={{ fontSize: "1.25rem", color: "#1B1511", margin: 0 }}>{pageTitle}</h1> : null;
   const name = id => { const d = dialects.find(x => x.id === id); return d ? `${d.chinese} ${d.name}` : id; };
   return (
-    <section className="card" style={{ padding: 20, margin: "16px 0" }} aria-labelledby="sprint-title">
+    <section className="card" style={{ margin: "16px 0" }} aria-labelledby="sprint-title">
       <Title id="sprint-title" style={{ fontSize: "1.25rem", color: "#1B1511", margin: "0 0 4px" }}>{data.title}</Title>
       <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.55 }}>
         Everyday words an older speaker would say at once. Help us record real voices for every one.

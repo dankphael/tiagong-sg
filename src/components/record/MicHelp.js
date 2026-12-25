@@ -45,7 +45,7 @@ export default function MicHelp({ kind, scale = 1, place = null, placeZh = "" })
     }
   }
   return (
-    <div role="alert" style={{ background: "var(--folio)", border: "2px solid #CDBFA8", borderRadius: "var(--radius-sharp)", padding: 16, display: "flex", flexDirection: "column", gap: 12 }}>
+    <div role="alert" style={{ borderBlock: "1px solid var(--rule)", padding: "16px 0", display: "flex", flexDirection: "column", gap: 12 }}>
       {kind === "blocked" ? (
         <>
           <p style={{ ...text, fontWeight: 700 }}><span style={zh}>这个网页还不能使用麦克风。请这样打开：</span>The microphone is off for this page. Here&apos;s how to turn it on:</p>
@@ -65,12 +65,12 @@ export default function MicHelp({ kind, scale = 1, place = null, placeZh = "" })
       ) : (
         <p style={{ ...text, fontWeight: 700 }}><span style={zh}>这里不能录音。请复制链接，用 Safari 或 Chrome 打开。</span>Recording doesn&apos;t work here. Copy the link and open it in Safari or Chrome.</p>
       )}
-      <button type="button" onClick={copy} style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "var(--folio)", color: "#1B1511", border: "2px solid #CDBFA8" }}>
+      <button type="button" onClick={copy} style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "var(--folio)", color: "#1B1511", border: "1px solid var(--ink)" }}>
         {copied ? "✓ 已复制 Copied" : "复制链接 Copy link"}
       </button>
       {copied === false && (
         <input readOnly value={window.location.href} aria-label="Link" onFocus={e => e.target.select()}
-          style={{ fontSize: "1rem", minHeight: 48, width: "100%", padding: "8px 10px", border: "1px solid #CDBFA8", borderRadius: "var(--radius-sharp)" }} />
+          style={{ fontSize: "1rem", minHeight: 48, width: "100%", padding: "8px 10px", border: "1px solid var(--rule-strong)", borderRadius: "var(--radius-sharp)" }} />
       )}
     </div>
   );

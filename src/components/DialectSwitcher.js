@@ -30,7 +30,7 @@ export default function DialectSwitcher({ dialect }) {
         <div style={{ position: "absolute", top: "100%", left: 0, marginTop: 8, background: "var(--folio)", borderRadius: "var(--radius-sharp)", border: "1px solid var(--color-border)", overflow: "hidden", zIndex: 20, minWidth: 240, maxWidth: "calc(100vw - 48px)" }}>
           {dialects.map(d => (
             <button key={d.id} onClick={() => { setOpen(false); router.push(`/learn/${d.id}`); }}
-              style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "10px 14px", background: d.id === dialect.id ? `${d.color}12` : "white", border: "none", borderBottom: "1px solid var(--color-border)", cursor: "pointer", fontFamily: "inherit", textAlign: "left" }}>
+              style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "10px 14px", background: d.id === dialect.id ? `${d.color}12` : "transparent", border: "none", borderBottom: "1px solid var(--color-border)", cursor: "pointer", fontFamily: "inherit", textAlign: "left" }}>
               <SealChip dialect={d} size="sm" />
               <div>
                 <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text)" }}>{d.name}</div>

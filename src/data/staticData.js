@@ -165,6 +165,7 @@ export const huayKuan = [
     shortName: "NHF",
     dialect: "hakka",
     dialectLabel: "Hakka (Kejia)",
+    founded: 1929, // nhf.sg/history
     color: "#845A15",
     icon: "🌾",
     pin: { x: 322, y: 179 },
@@ -201,6 +202,7 @@ export const huayKuan = [
     shortName: "Foochow",
     dialect: "foochow",
     dialectLabel: "Fuzhou (Foochow / Hock Chew)",
+    founded: 1910, // foochow.org, 会馆简介
     color: "#7A3F28",
     icon: "🏛️",
     pin: { x: 340, y: 152 },

@@ -37,8 +37,8 @@ export default function DeleteAccount() {
   }
 
   return (
-    <div className="card" style={{ padding: 24 }}>
-      <div style={{ fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 12 }}>
+    <div className="card" style={{ padding: "24px 0" }}>
+      <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", fontWeight: 600, color: "var(--ink)", marginBottom: 12 }}>
         Delete my account
       </div>
       {!open ? (

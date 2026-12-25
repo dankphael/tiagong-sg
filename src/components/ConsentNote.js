@@ -12,7 +12,7 @@ import PrivateVoiceNote from "@/components/PrivateVoiceNote";
 // `voicePrivate` ("age" | "said_no"): their recordings aren't public, so the
 // lines saying they are, and which name shows, give way to PrivateVoiceNote.
 const link = { color: "#7A5718", fontWeight: 600, textDecoration: "underline", display: "inline-flex", alignItems: "center", minHeight: 44 };
-const box = { background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: "var(--radius-sharp)", padding: "10px 14px", fontSize: "0.875rem", lineHeight: 1.55, color: "#5E4F3E", textAlign: "left" };
+const box = { borderBlock: "1px solid var(--rule)", padding: "10px 0", fontSize: "0.875rem", lineHeight: 1.55, color: "#5E4F3E", textAlign: "left" };
 const zhStyle = { fontFamily: "var(--font-chinese)" };
 
 // The contact address as a link. As plain text it's one long word, wider than

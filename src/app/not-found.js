@@ -16,8 +16,8 @@ export default function NotFound() {
           The page you were looking for has moved or never existed. The words are still here, though.
         </p>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-          <Link href="/" className="btn-primary" style={{ textDecoration: "none" }}>Back to home</Link>
-          <Link href="/dictionary" className="btn-secondary" style={{ textDecoration: "none" }}>Search the dictionary</Link>
+          <Link href="/" className="btn btn-ink">Back to home</Link>
+          <Link href="/dictionary" className="btn btn-rule">Search the dictionary</Link>
         </div>
       </div>
     </div>
