@@ -51,6 +51,7 @@ export default function MemberPage() {
   if (loading) {
     return (
       <div style={{ maxWidth: 640, margin: '0 auto', padding: '48px 24px' }}>
+        <h1 className="sr-only">Member</h1>
         <div className="shimmer" style={{ height: 160, borderRadius: "var(--radius-sharp)", background: '#EBE1CF', marginBottom: 20 }} />
         <div className="shimmer" style={{ height: 80, borderRadius: "var(--radius-sharp)", background: '#EBE1CF' }} />
       </div>

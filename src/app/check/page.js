@@ -31,7 +31,8 @@ function authHeaders(json) {
   return h;
 }
 
-function Shell({ children, dialect, progress }) {
+// Every step has one page heading: its own question (ownHeading), or this one.
+function Shell({ children, dialect, progress, ownHeading }) {
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 100, background: CREAM, overflowY: "auto" }}>
       <div style={{ maxWidth: 520, margin: "0 auto", padding: "20px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
@@ -39,6 +40,7 @@ function Shell({ children, dialect, progress }) {
           <div style={{ ...text20, fontWeight: 700 }}>{dialect ? `${dialect.chinese} ${dialect.name}` : "帮忙看字 Check words"}</div>
           {progress && <div style={{ ...text20, color: "#5E4F3E" }}>{progress}</div>}
         </div>
+        {!ownHeading && <h1 className="sr-only">帮忙看字 Check words</h1>}
         {children}
       </div>
     </div>
@@ -93,7 +95,7 @@ export default function CheckPage() {
     const mine = new Set([...(currentUser.custodianDialects || []), ...(currentUser.dialectsKnown || []).map(d => String(d).toLowerCase())]);
     const ordered = [...dialects].sort((a, b) => (mine.has(b.id) || mine.has(b.name.toLowerCase())) - (mine.has(a.id) || mine.has(a.name.toLowerCase())));
     return (
-      <Shell>
+      <Shell ownHeading>
         <h1 style={{ fontSize: "1.75rem", color: INK, margin: "8px 0 6px" }}>您讲哪一种方言？</h1>
         <p style={{ ...text20, margin: "0 0 20px" }}>Which dialect do you speak?</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -138,7 +140,7 @@ export default function CheckPage() {
       }
     }
     return (
-      <Shell dialect={dialect}>
+      <Shell ownHeading dialect={dialect}>
         <h1 style={{ fontSize: "1.625rem", color: INK, margin: "12px 0 8px", lineHeight: 1.35 }}>可以让大家听到您的声音吗？</h1>
         <p style={{ ...text20, margin: "0 0 10px" }}>Can everyone hear your voice?</p>
         {/* The last sentence for non-adults is a promise: api/review/answer saves
@@ -170,7 +172,7 @@ export default function CheckPage() {
   // 4. After the set (or nothing left).
   if (i >= words.length) {
     return (
-      <Shell dialect={dialect}>
+      <Shell ownHeading dialect={dialect}>
         <h1 style={{ fontSize: "2.125rem", color: INK, margin: "24px 0 8px", textAlign: "center" }}>谢谢您！</h1>
         <p style={{ ...text20, textAlign: "center", fontSize: "1.375rem" }}>
           {words.length === 0
