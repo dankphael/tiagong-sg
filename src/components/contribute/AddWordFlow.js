@@ -216,7 +216,7 @@ export default function AddWordFlow({ initialQuery = "", onCancel, onDone, onRec
         <>
           <h2 id="add-word-title" className="flow-title">Say <span className="romanized">{form.romanized || form.traditional}</span> out loud?</h2>
           <p className="flow-hint" style={{ marginTop: 0 }}>
-            A word with its sound is far more useful to learners. Recording it earns <strong>+{XP.audioBonus} XP</strong> extra when it&apos;s approved.
+            A word with its sound is far more useful to learners. Recording it earns <strong>+{XP.audioBonus} XP</strong>{" "}extra when it&apos;s approved.
           </p>
           <AudioRecorder onAudioReady={setClip} onClear={() => setClip(null)} />
           {error && <div role="alert" className="flow-error">{error}</div>}
