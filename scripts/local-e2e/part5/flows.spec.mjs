@@ -15,17 +15,17 @@ one('5.7 signed out, "Record it" in the pop-up goes to sign-in with the word', a
   await d.getByRole('button', { name: /record it/i }).or(d.getByRole('link', { name: /record it/i })).last().click();
   await toSignIn(page, WORD, shown, 'fdb18a9d-72fd-4293-bc84-826a97b4a584');
 });
-one('5.7 signed out, "Record it" on a card goes to sign-in with the word', async page => {
+one('5.7 signed out, "Record" on a row goes to sign-in with the word', async page => {
   await open(page, '/dictionary');
-  const card = page.locator('.dict-card, .result-card').first();
-  await card.waitFor();
-  const record = card.getByRole('button', { name: /record it/i }).or(card.getByRole('link', { name: /record it/i }));
-  if (!await record.count()) fail('the card has no "Record it"');
+  const row = page.locator('.entry').first();
+  await row.waitFor();
+  const record = row.getByRole('button', { name: /^record( it)?$/i });
+  if (!await record.count()) fail('the row has no "Record"');
   // Open the word once to learn its id, then come back.
-  await card.locator('.card-open, button.text-left').first().click();
+  await row.locator('.card-open').click();
   await page.waitForURL(/word=/, { timeout: 8000 }); const id = new URL(page.url()).searchParams.get('word');
   await open(page, '/dictionary');
-  await page.locator('.dict-card, .result-card').first().getByRole('button', { name: /record it/i }).or(page.locator('.dict-card, .result-card').first().getByRole('link', { name: /record it/i })).first().click();
+  await record.click();
   await toSignIn(page, id);
 });
 
