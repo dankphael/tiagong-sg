@@ -10,7 +10,7 @@ const REASON_LABEL = Object.fromEntries(REPORT_REASONS.map(r => [r.id, r.label])
 const TARGET_LABEL = { comment: "Comment", variant: "Contribution", chat: "Chat", user: "Member" };
 
 const btn = (bg, color, border) => ({
-  minHeight: 44, padding: "0 14px", borderRadius: 10, background: bg, color, border: `1px solid ${border}`,
+  minHeight: 44, padding: "0 14px", borderRadius: "var(--radius-sharp)", background: bg, color, border: `1px solid ${border}`,
   fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
 });
 
@@ -103,7 +103,7 @@ export default function ReportsTab({ onCount }) {
                 </div>
                 {r.note && <div style={{ fontSize: "0.875rem", color: "#1B1511", marginBottom: 8 }}><strong>Note:</strong> {r.note}</div>}
                 {r.snapshot && (
-                  <pre style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", fontFamily: "inherit", fontSize: "0.875rem", color: "#1B1511", background: "#F4EDE1", borderRadius: 10, padding: 12, margin: "0 0 10px", maxHeight: 240, overflowY: "auto" }}>
+                  <pre style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", fontFamily: "inherit", fontSize: "0.875rem", color: "#1B1511", background: "#F4EDE1", borderRadius: "var(--radius-sharp)", padding: 12, margin: "0 0 10px", maxHeight: 240, overflowY: "auto" }}>
                     {r.snapshot}
                   </pre>
                 )}
@@ -111,7 +111,7 @@ export default function ReportsTab({ onCount }) {
                 {chat[r.id] && (
                   <div style={{ marginBottom: 10, display: "flex", flexDirection: "column", gap: 6 }}>
                     {chat[r.id].map(m => (
-                      <div key={m.id} style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", fontSize: "0.875rem", padding: "6px 10px", borderRadius: 8, background: m.removed ? "#FDEDEC" : "white", border: "1px solid #EBE1CF" }}>
+                      <div key={m.id} style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", fontSize: "0.875rem", padding: "6px 10px", borderRadius: "var(--radius-sharp)", background: m.removed ? "#FDEDEC" : "white", border: "1px solid #EBE1CF" }}>
                         <span style={{ minWidth: 0, wordBreak: "break-word" }}>
                           <strong>{m.senderName}:</strong>{" "}
                           {m.type === "meetup_proposal" ? `[meetup: ${m.metadata?.date || ""} at ${m.metadata?.place || ""}]` : m.body}

@@ -5,7 +5,7 @@ An SVG loaded as an image can't use the site's web fonts, so live text would
 fall back to whatever the phone has. Give it a folder holding variable .woff2
 files of Noto Serif SC and Fraunces (both SIL OFL; Google Fonts has them):
 
-    python3 scripts/outline-seals.py <font folder> public/icons/ui/seal-cantonese.svg
+    python3 scripts/outline-seals.py <font folder> public/icons/seal-cantonese.svg
 
 Needs: pip install fonttools brotli. Files without <text> are left alone.
 """

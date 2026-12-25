@@ -12,10 +12,11 @@ import {
   CONTRIB_XP, DAILY_SUBMIT_XP_CAP, WEEKLY_RECORDING_GOAL, CONTRIB_RANKS,
   getContribRank, getNextContribRank,
 } from "@/data/contribRules";
-import Signboard from "@/components/Signboard";
+import Masthead from "@/components/Masthead";
 import ContributionModal from "@/components/ContributionModal";
 import AddWordFlow from "@/components/contribute/AddWordFlow";
 import SignedOutStudio, { MicTestCard } from "@/components/contribute/SignedOutStudio";
+import PointsTable from "@/components/contribute/PointsTable";
 import RecordMode from "@/components/contribute/RecordMode";
 import DeleteMine from "@/components/contribute/DeleteMine";
 
@@ -65,9 +66,9 @@ function summary(s) {
 }
 
 const STATUS_COLORS = {
-  pending: { bg: "#FEF3E2", color: "#7A5718" },
-  accepted: { bg: "#EAFAF1", color: "#2F6B5A" },
-  rejected: { bg: "#FDEDEC", color: "#A3271F" },
+  pending: { color: "#7A5718" },
+  accepted: { color: "#2F6B5A" },
+  rejected: { color: "#A3271F" },
 };
 
 export default function ContributePage({ searchParams }) {
@@ -208,10 +209,10 @@ export default function ContributePage({ searchParams }) {
   ];
 
   return (
-    <div className="contribute-page fade-up">
-      <Signboard className="page-signboard" chinese="一字一音" eyebrow="Add what you know" title="Contribute">
+    <div className={`contribute-page${currentUser ? "" : " contribute-page--guest"}`}>
+      {currentUser && <Masthead title="Contribute" chinese="一字一音">
         This dictionary is written by everyone who speaks it. Every word, recording and example you add is credited to you and earns Builder points.
-      </Signboard>
+      </Masthead>}
 
       {/* Signed out, how to record comes first; these follow it. */}
       {currentUser && <CheckWordsCard />}
@@ -260,7 +261,7 @@ export default function ContributePage({ searchParams }) {
                 <span>{goal >= WEEKLY_RECORDING_GOAL ? "Weekly goal done!" : `Record ${WEEKLY_RECORDING_GOAL} this week`}</span>
               </div>
             </div>
-            {atCap && <p className="standing-cap">You&apos;ve earned today&apos;s {DAILY_SUBMIT_XP_CAP} right-away XP. Keep going: the rest still pays when your work is confirmed.</p>}
+            {atCap && <p className="standing-cap">You&apos;ve earned today&apos;s {DAILY_SUBMIT_XP_CAP} right-away points. Keep going: the rest still pays when your work is confirmed.</p>}
           </section>
 
           <h2 className="contribute-heading">Pick a task</h2>
@@ -286,8 +287,10 @@ export default function ContributePage({ searchParams }) {
 
           <MicTestCard after={<button type="button" className="btn-primary" onClick={openRecord}><span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)" }}>录一个词</span> <span style={{ whiteSpace: "nowrap" }}>Record a word</span></button>} />
 
+          <PointsTable />
+
           <details className="card rewards-details">
-            <summary>How Builder points work</summary>
+            <summary>More about Builder points</summary>
             <table>
               <thead><tr><th scope="col">You</th><th scope="col">Right away</th><th scope="col">Later</th></tr></thead>
               <tbody>
@@ -309,11 +312,11 @@ export default function ContributePage({ searchParams }) {
             </ul>
           </details>
 
-          <section className="card" style={{ padding: 24, marginBottom: 28 }} aria-labelledby="mine-title">
+          <section className="card" style={{ marginBottom: 28 }} aria-labelledby="mine-title">
             <h2 id="mine-title" className="contribute-heading" style={{ margin: "0 0 14px" }}>Your contributions</h2>
             {mine.submissions === null ? (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                {[0, 1].map(i => <div key={i} className="shimmer" style={{ background: "#EBE1CF", borderRadius: 10, height: 56 }} />)}
+                {[0, 1].map(i => <div key={i} className="shimmer" style={{ background: "#EBE1CF", borderRadius: "var(--radius-sharp)", height: 56 }} />)}
               </div>
             ) : submissions.length === 0 ? (
               <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", margin: 0 }}>Nothing yet. Pick a task above: recording a word takes about 30 seconds.</p>
@@ -356,20 +359,20 @@ export default function ContributePage({ searchParams }) {
           </section>
 
           {/* Become a custodian */}
-          <div className="card" style={{ padding: 28 }}>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "#1B1511", marginBottom: 8 }}>Become a Language Custodian</div>
+          <div className="card">
+            <h2 className="contribute-heading" style={{ margin: "0 0 8px" }}>Become a Language Custodian</h2>
             <p style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 20 }}>
               Custodians are trusted dialect experts who approve new-word submissions for their dialect(s), handle flagged issues, and can remove any published contribution that shouldn&apos;t be up.
             </p>
 
             {applicationLoading ? (
-              <div className="shimmer" style={{ background: "#EBE1CF", borderRadius: 10, height: 56 }} />
+              <div className="shimmer" style={{ background: "#EBE1CF", borderRadius: "var(--radius-sharp)", height: 56 }} />
             ) : isCustodian ? (
-              <div style={{ padding: "14px 16px", borderRadius: 10, background: "#EAFAF1", border: "1px solid #2F6B5A40", fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 600 }}>
+              <div style={{ fontSize: "1rem", color: "#2F6B5A", fontWeight: 600 }}>
                 You&apos;re a Language Custodian for {currentUser.custodianDialects.join(", ")}. Visit the Custodian console to review new words and flagged issues.
               </div>
             ) : application ? (
-              <div style={{ padding: "14px 16px", borderRadius: 10, background: STATUS_COLORS[application.status]?.bg || "#FEF3E2", border: "1px solid #E3D7C3", fontSize: "0.875rem", color: STATUS_COLORS[application.status]?.color || "#7A5718", fontWeight: 600 }}>
+              <div style={{ fontSize: "1rem", color: STATUS_COLORS[application.status]?.color || "#7A5718", fontWeight: 600 }}>
                 Your application is {application.status}.
               </div>
             ) : (
@@ -382,8 +385,8 @@ export default function ContributePage({ searchParams }) {
                       return (
                         <button key={d.id} type="button"
                           onClick={() => setApplicationForm(f => ({ ...f, dialects: checked ? f.dialects.filter(x => x !== d.id) : [...f.dialects, d.id] }))}
-                          style={{ padding: "8px 16px", borderRadius: 20, border: "2px solid " + (checked ? "#A3271F" : "#E3D7C3"), background: checked ? "#F8E9E4" : "white", color: checked ? "#A3271F" : "#5E4F3E", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-                          {checked ? "✓ " : ""}{d.name}
+                          aria-pressed={checked} className="filter-chip">
+                          {d.name}
                         </button>
                       );
                     })}

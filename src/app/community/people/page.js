@@ -1,19 +1,19 @@
 'use client';
 
-import { use, useState, useEffect, useMemo } from "react";
+import { use, useState, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Search, BadgeCheck, MessageCircle, ArrowRight, SlidersHorizontal } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
-import { useModalA11y } from "@/lib/useModalA11y";
 import { useConnections } from "@/lib/useConnections";
 import { rankSinSehs, INTENTS } from "@/lib/matching";
 import { dialects, huayKuan } from "@/data/staticData";
+import Drawer from "@/components/Drawer";
+import DialectSeal from "@/components/DialectSeal";
 import EmptyState from "@/components/EmptyState";
 import ContribRank from "@/components/ContribRank";
 
 const HUAY_KUAN_BY_ID = Object.fromEntries(huayKuan.map(h => [h.id, h]));
-const DIALECT_COLOR = Object.fromEntries(dialects.map(d => [d.name, d.color]));
+const DIALECT_BY_NAME = Object.fromEntries(dialects.map(d => [d.name, d]));
 const SHOW = [["everyone", "Everyone"], ["sinsehs", "Sin Sehs"], ["learners", "Learners"]];
 const AGES = ["18–24", "25–34", "35–44", "45+"];
 const ROLE_LABEL = { mentor: "Sin Seh", both: "Sin Seh · learner", mentee: "Learner", none: "Member" };
@@ -21,11 +21,11 @@ const ROLE_LABEL = { mentor: "Sin Seh", both: "Sin Seh · learner", mentee: "Lea
 const isSinSeh = u => u.role === "mentor" || u.role === "both";
 const isLearner = u => u.role === "mentee" || u.role === "both";
 
-function Chips({ label, options, value, onChange }) {
+function Chips({ label, options, value, onChange, className = "dialect-strip" }) {
   return (
-    <div className="chip-row" role="group" aria-label={label}>
+    <div className={className} role="group" aria-label={label}>
       {options.map(([id, text]) => (
-        <button key={id} type="button" className="filter-chip" aria-pressed={value === id} onClick={() => onChange(id)}>
+        <button key={id} type="button" className={className === "tabs" ? undefined : "filter-chip"} aria-pressed={value === id} onClick={() => onChange(id)}>
           {text}
         </button>
       ))}
@@ -90,8 +90,8 @@ export default function PeoplePage({ searchParams }) {
     };
   }, [registeredUsers, currentUser, show, query, dialect, gender, age, intent]);
 
-  const closeRequest = () => { setRequestTo(null); setRequestMessage(""); conn.setError(null); };
-  const { containerRef: requestRef, titleId: requestTitleId } = useModalA11y(closeRequest, { active: !!requestTo });
+  const setConnError = conn.setError;
+  const closeRequest = useCallback(() => { setRequestTo(null); setRequestMessage(""); setConnError(null); }, [setConnError]);
 
   async function submitRequest() {
     const ok = await conn.sendRequest(requestTo.id, requestMessage, requestTo.firstName);
@@ -102,64 +102,38 @@ export default function PeoplePage({ searchParams }) {
   const total = sinSehs.length + others.length;
 
   function action(m) {
-    if (!currentUser) {
-      return <Link href={signinHref} className="person-action person-action--quiet">Sign in to connect</Link>;
-    }
     const status = conn.statusWith(m.id);
-    if (status === "accepted") {
-      return (
-        <Link href={`/messages?c=${conn.acceptedConnectionId(m.id)}`} className="person-action person-action--chat">
-          <MessageCircle size={15} aria-hidden /> Message
-        </Link>
-      );
-    }
-    if (status === "sent") return <div className="person-action person-action--done">Request sent ✓</div>;
-    if (status === "received") {
-      return (
-        <Link href="/messages?view=requests" className="person-action person-action--respond">
-          Respond to their request <ArrowRight size={15} aria-hidden />
-        </Link>
-      );
-    }
+    if (status === "accepted") return <Link href={`/messages?c=${conn.acceptedConnectionId(m.id)}`} className="btn-text-rule">Message →</Link>;
+    if (status === "sent") return <span className="stamp stamp--jade">Request sent ✓</span>;
+    if (status === "received") return <Link href="/messages?view=requests" className="btn-text-rule">Respond to their request →</Link>;
     return (
-      <button type="button" className="person-action person-action--primary" onClick={() => { setRequestTo(m); setRequestMessage(""); }}>
+      <button type="button" className="btn btn-rule" onClick={() => { setRequestTo(m); setRequestMessage(""); }}>
         {isSinSeh(m) ? "Ask to be my Sin Seh" : "Connect"}
       </button>
     );
   }
 
-  function card(m) {
-    const color = DIALECT_COLOR[m.languageInterest] || "#6E5B46";
+  function person(m) {
+    const d = DIALECT_BY_NAME[m.languageInterest];
     const hk = m.huayKuan ? HUAY_KUAN_BY_ID[m.huayKuan] : null;
-    const great = currentUser && isSinSeh(m) && m._matchScore >= 50;
-    const sameDialect = currentUser && isSinSeh(m) && currentUser.languageInterest === m.languageInterest;
+    const match = !isSinSeh(m) ? null : m._matchScore >= 50 ? "Great match" : currentUser.languageInterest === m.languageInterest ? "Your dialect" : null;
+    const facts = [ROLE_LABEL[m.role] || "Member", m.languageInterest, m.ageBand, m.occupation, hk && (hk.shortName || hk.name),
+      m.menteeCount > 0 && `${m.menteeCount} mentee${m.menteeCount > 1 ? "s" : ""}`].filter(Boolean);
     return (
-      <article key={m.id} className="card person-card">
-        {great ? <span className="person-match">⭐ Great match</span>
-          : sameDialect ? <span className="person-match person-match--dialect">Your dialect ✓</span> : null}
-        <div className="person-card-head">
-          <div className="person-avatar" aria-hidden>{m.avatar}</div>
-          <div style={{ minWidth: 0 }}>
-            <div className="person-name">
-              <Link prefetch={false} href={`/member/${m.id}`}>{m.firstName} {m.lastName}</Link>
-              {m.verified && <span title="Verified Sin Seh" style={{ display: "inline-flex", color: "#7A5718" }}><BadgeCheck size={16} aria-label="Verified" /></span>}
-            </div>
-            {m.username && <div className="person-meta">@{m.username}</div>}
-            <div className="person-meta">{[m.ageBand, m.occupation].filter(Boolean).join(" · ")}</div>
-          </div>
-        </div>
-        <div className="person-tags">
-          {m.languageInterest && <span className="person-tag" style={{ background: color + "18", color }}>{m.languageInterest}</span>}
-          <span className={`person-tag${isSinSeh(m) ? " person-tag--sinseh" : ""}`}>{ROLE_LABEL[m.role] || "Member"}</span>
-          {m.menteeCount > 0 && <span className="person-tag">{m.menteeCount} mentee{m.menteeCount > 1 ? "s" : ""}</span>}
-          {hk && <span className="person-tag">{hk.shortName || hk.name}</span>}
+      <article key={m.id} className="person">
+        {d && <DialectSeal dialect={d} size={44} />}
+        <div className="person-main">
+          <h3>
+            <Link prefetch={false} href={`/member/${m.id}`}>{m.firstName} {m.lastName}</Link>
+            {m.verified && <span className="fact fact--jade">✓ Verified</span>}
+            {match && <span className="fact fact--jade">{match}</span>}
+          </h3>
+          <p>{facts.join(" · ")}{m.username ? ` · @${m.username}` : ""}</p>
+          {m.bio && <p className="person-bio">{m.bio}</p>}
+          {m._matchReasons?.length > 0 && <p className="person-why">{m._matchReasons.join(" · ")}</p>}
           <ContribRank xp={m.contribXp} />
+          <div>{action(m)}</div>
         </div>
-        {m.bio && <p className="person-bio">{m.bio}</p>}
-        {currentUser && m._matchReasons?.length > 0 && (
-          <div className="person-reasons">{m._matchReasons.map((r, i) => <span key={i}>{r}</span>)}</div>
-        )}
-        {action(m)}
       </article>
     );
   }
@@ -168,19 +142,19 @@ export default function PeoplePage({ searchParams }) {
   // names, age brackets and occupations can't be scraped).
   if (!currentUser) {
     return (
-      <div className="art-panel" style={{ maxWidth: 900, margin: "0 auto" }}>
-        <div className="art-panel-img">
-          <Image src="/images/record-elder.webp" alt="" fill sizes="(max-width: 640px) 100vw, 450px" />
-        </div>
-        <div className="art-panel-body">
+      <div className="people-door">
+        <div className="people-door-art"><Image src="/images/record-elder.webp" alt="" fill sizes="(max-width: 767px) 100vw, 520px" preload /></div>
+        <div>
           <h2>Meet a Sin Seh</h2>
           <p>A <strong>Sin Seh</strong> (先生) is a fluent speaker who mentors learners for free. Sign in to see who&apos;s here and ask one to mentor you.</p>
           <SinSehCount />
-          <div><Link href={signinHref} className="btn-primary" style={{ textDecoration: "none" }}>Sign in to see who&apos;s here</Link></div>
-          <h3 className="sinseh-invite">Speak a dialect well? We&apos;re looking for Sin Sehs.</h3>
-          <p>Sign in, then choose &ldquo;Mentor&rdquo; in your profile. Learners can then find you and send you a request. You decide whether to accept.</p>
-          <div><Link href="/signin?next=%2Fprofile" className="btn-secondary" style={{ textDecoration: "none" }}>Become a Sin Seh</Link></div>
-          <p style={{ fontSize: "0.875rem" }}>Only members can see the list, to keep people&apos;s details private.</p>
+          <Link href={signinHref} className="btn btn-ink">Sign in to see who&apos;s here</Link>
+          <p>Only members can see the list, to keep people&apos;s details private.</p>
+          <div className="people-door-invite">
+            <h3>We&apos;re looking for fluent dialect speakers to mentor learners for free. Become a Sin Seh.</h3>
+            <p>Sign in, then choose &ldquo;Sin Seh&rdquo; in your profile. Learners can then find you and send you a request. You decide whether to accept.</p>
+            <Link href="/signin?next=%2Fprofile" className="btn-text-rule">Become a Sin Seh →</Link>
+          </div>
         </div>
       </div>
     );
@@ -195,15 +169,14 @@ export default function PeoplePage({ searchParams }) {
       </p>
 
       <div className="people-toolbar">
-        <div className="people-search">
-          <Search size={16} aria-hidden />
-          <input type="search" value={query} onChange={e => setQuery(e.target.value)}
+        <Chips label="Which people" options={SHOW} value={show} onChange={setShow} className="tabs" />
+        <div>
+          <input type="search" className="input" value={query} onChange={e => setQuery(e.target.value)}
             placeholder="Search by name or username" aria-label="Search people" />
         </div>
-        <Chips label="Show" options={SHOW} value={show} onChange={setShow} />
         <Chips label="Dialect" options={[["All", "All dialects"], ...dialects.map(d => [d.name, d.name])]} value={dialect} onChange={setDialect} />
         <details className="people-more">
-          <summary><SlidersHorizontal size={14} aria-hidden /> More filters{moreFilters > 0 ? ` (${moreFilters})` : ""}</summary>
+          <summary>More filters{moreFilters > 0 ? ` (${moreFilters})` : ""}</summary>
           <Chips label="Gender" options={[["All", "Any gender"], ["male", "Male"], ["female", "Female"]]} value={gender} onChange={setGender} />
           <Chips label="Age" options={[["All", "Any age"], ...AGES.map(a => [a, a])]} value={age} onChange={setAge} />
           {show === "sinsehs" && (
@@ -213,14 +186,12 @@ export default function PeoplePage({ searchParams }) {
       </div>
 
       {profilesLoading ? (
-        <div className="people-grid">
-          {[0, 1, 2].map(i => <div key={i} className="card shimmer" style={{ height: 180, background: "#EBE1CF" }} />)}
-        </div>
+        <p role="status" className="board-wait">Loading people…</p>
       ) : profilesError ? (
-        <div style={{ textAlign: "center", padding: "48px 24px", color: "var(--color-text-muted)" }}>
-          <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "var(--color-text)", marginBottom: 8 }}>Couldn&apos;t load the directory</div>
-          <p style={{ fontSize: "0.875rem", marginBottom: 20 }}>Something went wrong on our end. Please try again.</p>
-          <button type="button" className="btn-primary" onClick={loadProfiles}>Retry</button>
+        <div className="board-empty">
+          <h2>Couldn&apos;t load the directory</h2>
+          <p>Something went wrong on our end. Please try again.</p>
+          <button type="button" className="btn btn-ink" onClick={loadProfiles}>Retry</button>
         </div>
       ) : total === 0 ? (
         <EmptyState image="radio" title={anyFilter ? "Nobody matches those filters" : "Nobody here yet"}>
@@ -230,56 +201,38 @@ export default function PeoplePage({ searchParams }) {
         <>
           {sinSehs.length > 0 && (
             <section className="people-group" aria-labelledby="sinsehs-title">
-              <h2 id="sinsehs-title" className="people-group-title">
-                Sin Sehs ({sinSehs.length}){currentUser && !isSinSeh(currentUser) ? " · best matches first" : ""}
+              <h2 id="sinsehs-title">
+                Sin Sehs ({sinSehs.length}){!isSinSeh(currentUser) ? ", best matches first" : ""}
               </h2>
-              <div className="people-grid">{sinSehs.map(card)}</div>
+              <div className="people-list">{sinSehs.map(person)}</div>
             </section>
           )}
           {others.length > 0 && (
             <section className="people-group" aria-labelledby="others-title">
-              <h2 id="others-title" className="people-group-title" style={{ color: "var(--color-text-muted)" }}>
+              <h2 id="others-title">
                 {show === "learners" ? "Learners" : "Learners and members"} ({others.length})
               </h2>
-              <div className="people-grid">{others.map(card)}</div>
+              <div className="people-list">{others.map(person)}</div>
             </section>
           )}
         </>
       )}
 
       {requestTo && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 200, display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}
-          onClick={closeRequest}>
-          <div ref={requestRef} role="dialog" aria-modal="true" aria-labelledby={requestTitleId} tabIndex={-1} className="card"
-            style={{ padding: 32, maxWidth: 480, width: "100%", maxHeight: "85vh", overflowY: "auto", outline: "none" }}
-            onClick={e => e.stopPropagation()}>
-            <div style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: 20 }}>
-              <div className="person-avatar" aria-hidden>{requestTo.avatar}</div>
-              <div>
-                <h2 id={requestTitleId} style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "var(--color-text)", margin: 0 }}>
-                  {isSinSeh(requestTo) ? `Ask ${requestTo.firstName} to be your Sin Seh` : `Connect with ${requestTo.firstName}`}
-                </h2>
-                <div className="person-meta">{[ROLE_LABEL[requestTo.role], requestTo.languageInterest].filter(Boolean).join(" · ")}</div>
-              </div>
-            </div>
-            <label htmlFor="request-message" style={{ display: "block", fontSize: "0.875rem", color: "var(--color-text-muted)", fontWeight: 600, marginBottom: 8 }}>
-              Say hello (optional)
-            </label>
-            <textarea id="request-message" value={requestMessage} onChange={e => setRequestMessage(e.target.value)} maxLength={500} rows={4}
-              placeholder={isSinSeh(requestTo) ? "A little about you, and what you'd like to learn" : "Why you'd like to connect"}
-              className="input" style={{ width: "100%", resize: "vertical", marginBottom: 16 }} />
-            {conn.error && (
-              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: "0.875rem", marginBottom: 16 }}>{conn.error}</div>
-            )}
-            <p style={{ fontSize: "0.875rem", color: "var(--color-text-faint)", margin: "0 0 16px" }}>
-              Once they accept, a private chat opens in your Messages.
-            </p>
-            <div style={{ display: "flex", gap: 12 }}>
-              <button type="button" className="btn-secondary" style={{ flex: 1 }} onClick={closeRequest}>Cancel</button>
-              <button type="button" className="btn-primary" style={{ flex: 1 }} onClick={submitRequest}>Send request</button>
-            </div>
+        <Drawer sheet title={isSinSeh(requestTo) ? `Ask ${requestTo.firstName} to be your Sin Seh` : `Connect with ${requestTo.firstName}`} onClose={closeRequest}
+          foot={<>
+            <button type="button" className="btn btn-rule" onClick={closeRequest}>Cancel</button>
+            <button type="button" className="btn btn-ink" onClick={submitRequest}>Send request</button>
+          </>}>
+          <div className="request">
+            <p>{[ROLE_LABEL[requestTo.role], requestTo.languageInterest].filter(Boolean).join(" · ")}</p>
+            <label htmlFor="request-message">Say hello (optional)</label>
+            <textarea id="request-message" value={requestMessage} onChange={e => setRequestMessage(e.target.value)} maxLength={500} rows={5}
+              placeholder={isSinSeh(requestTo) ? "A little about you, and what you'd like to learn" : "Why you'd like to connect"} className="input" />
+            {conn.error && <p role="alert" className="request-error">{conn.error}</p>}
+            <p>Once they accept, a private chat opens in your Messages.</p>
           </div>
-        </div>
+        </Drawer>
       )}
     </div>
   );

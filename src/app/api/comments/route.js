@@ -1,6 +1,7 @@
+import { memberRef } from '@/lib/memberCode';
 import { query } from '@/lib/db';
 import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
-import { requireActiveAuth } from '@/lib/auth';
+import { requireActiveAuth, hasActiveSession, sessionCacheHeaders } from '@/lib/auth';
 import { canonicalWordId, sameWordIds } from '@/lib/mergedWords';
 import { assertUnderLimit } from '@/lib/rateLimit';
 import { requireGuidelines, guidelinesResponse } from '@/lib/safety';
@@ -32,6 +33,7 @@ export async function GET(req) {
     const wordId = searchParams.get('wordId');
     if (!wordId) return Response.json({ error: 'wordId is required' }, { status: 400 });
 
+    const signedIn = await hasActiveSession(req);
     const result = await query(
       `SELECT wc.id, wc.body, wc.created_at, wc.user_id, u.first_name, u.last_name, ${creditColumns('u')}
        FROM word_comments wc
@@ -45,12 +47,12 @@ export async function GET(req) {
       id: r.id,
       body: r.body,
       createdAt: r.created_at,
-      authorId: r.user_id,
-      authorName: publicName(r),
+      authorId: memberRef(r.user_id, signedIn),
+      authorName: publicName(r, undefined, { signedIn }),
       authorLinkable: linksToProfile(r),
     }));
 
-    return Response.json(comments, { status: 200, headers: { 'Cache-Control': 'public, max-age=30' } });
+    return Response.json(comments, { status: 200, headers: { ...sessionCacheHeaders(signedIn), ...(signedIn ? {} : { 'Cache-Control': 'public, max-age=30' }) } });
   } catch (error) {
     console.error('Error fetching comments:', error);
     return Response.json({ error: 'Failed to fetch comments' }, { status: 500 });
@@ -96,7 +98,7 @@ export async function POST(req) {
       body: row.body,
       createdAt: row.created_at,
       authorId: decoded.userId,
-      authorName: publicName(user),
+      authorName: publicName(user, undefined, { signedIn: true }),
       authorLinkable: linksToProfile(user),
     }, { status: 201 });
   } catch (error) {

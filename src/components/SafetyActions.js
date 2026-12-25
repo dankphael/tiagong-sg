@@ -16,10 +16,10 @@ const linkButton = {
 function Dialog({ onClose, title, children }) {
   const { containerRef, titleId } = useModalA11y(onClose);
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 300, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
+    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 110, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
       onClick={onClose}>
       <div ref={containerRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}
-        style={{ background: "white", borderRadius: 20, padding: "clamp(20px, 5vw, 28px)", maxWidth: 440, width: "100%", maxHeight: "88vh", overflowY: "auto", boxShadow: "0 8px 40px rgba(0,0,0,0.2)", outline: "none", textAlign: "left" }}
+        style={{ background: "var(--folio)", borderRadius: "var(--radius-sharp)", padding: "clamp(20px, 5vw, 28px)", maxWidth: 440, width: "100%", maxHeight: "88vh", overflowY: "auto", outline: "none", textAlign: "left" }}
         onClick={e => e.stopPropagation()}>
         <h2 id={titleId} style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "#1B1511", margin: "0 0 8px" }}>{title}</h2>
         {children}
@@ -28,8 +28,8 @@ function Dialog({ onClose, title, children }) {
   );
 }
 
-const secondary = { flex: "1 1 120px", minHeight: 48, borderRadius: 10, background: "white", border: "1px solid #E3D7C3", fontSize: "0.9375rem", color: "#5E4F3E", cursor: "pointer", fontFamily: "inherit" };
-const primary = { flex: "2 1 160px", minHeight: 48, borderRadius: 10, background: "#A3271F", color: "white", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" };
+const secondary = { flex: "1 1 120px", minHeight: 48, borderRadius: "var(--radius-sharp)", background: "var(--folio)", border: "1px solid #E3D7C3", fontSize: "0.9375rem", color: "#5E4F3E", cursor: "pointer", fontFamily: "inherit" };
+const primary = { flex: "2 1 160px", minHeight: 48, borderRadius: "var(--radius-sharp)", background: "#A3271F", color: "white", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" };
 
 // "Report" link + dialog. targetType: comment | variant | chat | user.
 // Reports go to the admin Reports tab (POST /api/reports).
@@ -103,7 +103,7 @@ export function ReportButton({ targetType, targetId, what = "this", style }) {
           <textarea id="report-note" value={note} onChange={e => setNote(e.target.value)} maxLength={500} rows={3}
             className="input" style={{ width: "100%", fontSize: "1rem", padding: 10, marginBottom: 12, resize: "vertical" }} />
           {reason === "child_safety" && (
-            <p style={{ fontSize: "0.875rem", color: "#7A1F18", background: "#FDEDEC", borderRadius: 10, padding: "10px 12px", margin: "0 0 12px", lineHeight: 1.5 }}>
+            <p style={{ fontSize: "0.875rem", color: "#7A1F18", background: "#FDEDEC", borderRadius: "var(--radius-sharp)", padding: "10px 12px", margin: "0 0 12px", lineHeight: 1.5 }}>
               If a child is in danger right now, call the police on <strong>999</strong>.
             </p>
           )}

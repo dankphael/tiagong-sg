@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Masthead from "@/components/Masthead";
 import ContactLink from "@/components/ContactLink";
 import { buildMetadata } from "@/lib/pageMetadata";
 import { TERMS_UPDATED } from "@/lib/terms";
@@ -23,8 +24,8 @@ const a = { color: "#A3271F", fontWeight: 600 };
 
 export default function TermsPage() {
   return (
-    <div style={{ maxWidth: 720, margin: "0 auto", padding: "40px 20px 56px" }}>
-      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", color: "#1B1511", margin: "0 0 6px" }}>Terms of use</h1>
+    <div className="reading">
+      <Masthead title="Terms of use" />
       <p style={{ ...p, color: "#5E4F3E" }}>Last updated: {TERMS_UPDATED}</p>
       <p style={p}>
         These are the rules for using tiagongSG (tiagongsg.com and the tiagongSG app). They&apos;re short and in plain
@@ -54,8 +55,9 @@ export default function TermsPage() {
         word into a game) on the tiagongSG website and app, for as long as it&apos;s on the site. Other members may listen
         to and use it for their own learning.
       </p>
+      <p style={p}><strong>Non-commercial only.</strong>{" "}We use recordings only to preserve and teach Singapore&apos;s dialects, never commercially. We don&apos;t sell them. We don&apos;t use your recordings to train commercial voice-cloning AI, and we don&apos;t give anyone else permission to.</p>
       <p style={p}><strong>We ask before using it elsewhere.</strong>{" "}We won&apos;t use your recording or your words in social media posts, videos or printed material without asking you first.</p>
-      <p style={p}><strong>You choose the name on your recordings.</strong>{" "}Recordings show your first name, unless you choose your full name, a nickname or no name in your profile. You can change this any time.</p>
+      <p style={p}><strong>You choose the name on your recordings.</strong>{" "}Recordings show your first name, unless you choose your full name, a nickname or no name in your profile. Only signed-in members see a full name. You can change this any time.</p>
       <p style={p}><strong>Most recordings are public.</strong>{" "}Anyone using the site can hear them. If you said No to everyone hearing your voice, only the people checking words can hear yours. If your account doesn&apos;t show that you&apos;re 18 or over, only they can hear new recordings you make. Any that are already public stay public until you make them private in your profile, or delete them.</p>
       <p style={p}>
         <strong>Taking it down.</strong>{" "}You can delete your own comments, and your own words and recordings: tap
@@ -76,6 +78,7 @@ export default function TermsPage() {
         <li>Be kind, especially to elders and learners.</li>
         <li>Keep comments about the words.</li>
         <li>Add only what&apos;s true and what you know; don&apos;t copy from books or websites without permission.</li>
+        <li>Don&apos;t copy recordings from tiagongSG to sell them, or to train AI that imitates people&apos;s voices.</li>
         <li>Never ask anyone for money, bank details, NRIC numbers or passwords.</li>
         <li><strong>Never ask a young member for their phone number, school, address or photos, or to move to another app.</strong></li>
         <li>No harassment, threats, hate, sexual content, spam, adverts or scams.</li>

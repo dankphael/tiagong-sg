@@ -7,6 +7,7 @@ import { useApp } from "@/components/AppProvider";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
 import SprintRecordings, { JumpToRecordings } from "@/components/sprint/SprintRecordings";
+import BackToSite from "@/components/BackToSite";
 import TextSizeButtons from "@/components/record/TextSizeButtons";
 import MeaningZh from "@/components/record/MeaningZh";
 import UncheckedNote from "@/components/record/UncheckedNote";
@@ -28,10 +29,10 @@ import { countRecording } from "@/lib/referralClient";
 //   They agree once per visit (lib/guestVisit.js): the next word opens at
 //   the recorder, showing their answer with a way to change it.
 
-const CREAM = "#FFF8EE";
+const CREAM = "var(--color-bg)";
 const INK = "#1B1511";
 const zh = { fontFamily: "var(--font-chinese)" };
-const outline = { ...bigButton, background: "white", color: INK, border: "2px solid #CDBFA8" };
+const outline = { ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)" };
 
 export default function RecordWord({ word, dialect }) {
   const { currentUser, ready, refreshOverlay } = useApp();
@@ -208,7 +209,7 @@ export default function RecordWord({ word, dialect }) {
     body = (
       <>
         <h1 style={{ ...t20, fontSize: 28 * scale, fontWeight: 700 }}><span lang="zh-Hans" style={{ ...zh, display: "block" }}>登入后，就可以录这个词</span>Sign in to record this word</h1>
-        <div style={{ textAlign: "center", background: "white", border: "2px solid #EBE1CF", borderRadius: 16, padding: "12px 14px", marginBottom: 14 }}>
+        <div className="word-plate">
           <div lang="zh-Hant" style={{ ...zh, fontSize: 48 * scale, fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{word.characters}</div>
           <MeaningZh word={word} scale={scale} />
           <div style={{ fontSize: 20 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 4 }}>{word.english}</div>
@@ -218,10 +219,10 @@ export default function RecordWord({ word, dialect }) {
           <span lang="zh-Hans" style={{ ...zh, display: "block" }}>免费的。登入后会回到这个词。录音会保存在您的账户里，您随时可以删除。</span>
           It&apos;s free, and you&apos;ll come straight back to this word. Your recordings stay in your account, so you can delete them any time.
         </p>
-        <Link href={signInHref} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale, textDecoration: "none" }}>
+        <Link href={signInHref} style={{ ...bigButton, background: "var(--vermilion)", color: "var(--folio)", fontSize: 22 * scale, textDecoration: "none" }}>
           <span><span lang="zh-Hans" style={zh}>登入，开始录音</span><br />Sign in to record</span>
         </Link>
-        <section aria-labelledby="family-link-title" style={{ borderTop: "2px solid #EBE1CF", marginTop: 28, paddingTop: 20 }}>
+        <section aria-labelledby="family-link-title" style={{ borderTop: "1px solid var(--rule)", marginTop: 28, paddingTop: 20 }}>
           <h2 id="family-link-title" style={{ ...t20, fontWeight: 700 }}><span lang="zh-Hans" style={{ ...zh, display: "block" }}>是家里的长辈要录音吗？</span>Is an older relative recording?</h2>
           <p style={t20}>
             <span lang="zh-Hans" style={{ ...zh, display: "block" }}>他们不用登入。您做一个家人录音链接，发给他们。他们按一下链接，就可以录音。</span>
@@ -241,7 +242,7 @@ export default function RecordWord({ word, dialect }) {
     body = (
       <>
         <h1 style={{ ...t20, fontSize: 28 * scale, fontWeight: 700 }}><span style={zh}>请您说一遍</span> Say this word for us</h1>
-        <div style={{ textAlign: "center", background: "white", border: "2px solid #EBE1CF", borderRadius: 16, padding: "12px 14px", marginBottom: 14 }}>
+        <div className="word-plate">
           <div lang="zh-Hant" style={{ ...zh, fontSize: 48 * scale, fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{word.characters}</div>
           <MeaningZh word={word} scale={scale} />
           <div style={{ fontSize: 20 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 4 }}>{word.english}</div>
@@ -257,7 +258,7 @@ export default function RecordWord({ word, dialect }) {
             A checker listens first. Everyone can hear it only after a checker approves it, and only if you say yes.
           </li>
           <li>
-            <span style={{ ...zh, display: "block" }}>不会显示您的名字，只写「A tiagongSG visitor」。您也可以在下面加一个名字。</span>
+            <span style={{ ...zh, display: "block" }}>不会显示您的名字，只写“A tiagongSG visitor”。您也可以在下面加一个名字。</span>
             Your name isn&apos;t shown. It says &quot;A tiagongSG visitor&quot;. You can add a name below if you like.
           </li>
           <li>
@@ -275,7 +276,7 @@ export default function RecordWord({ word, dialect }) {
         </ul>
         <NicknameField value={nickname} onChange={setNickname} scale={scale} />
         <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 8 }}>
-          <button type="button" onClick={() => setScreen("voice")} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>
+          <button type="button" onClick={() => setScreen("voice")} style={{ ...bigButton, background: "var(--vermilion)", color: "var(--folio)", fontSize: 22 * scale }}>
             <span><span style={zh}>我已满18岁，同意</span><br />I&apos;m 18 or older and I agree</span>
           </button>
           <button type="button" onClick={() => setScreen("child")} style={{ ...outline, fontSize: 22 * scale }}>
@@ -309,7 +310,7 @@ export default function RecordWord({ word, dialect }) {
           This is your answer for every word this visit. You can change it for any word before you send it.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <button type="button" onClick={() => answer(true)} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>可以 Yes</button>
+          <button type="button" onClick={() => answer(true)} style={{ ...bigButton, background: "var(--vermilion)", color: "var(--folio)", fontSize: 22 * scale }}>可以 Yes</button>
           <button type="button" onClick={() => answer(false)} style={{ ...outline, fontSize: 22 * scale }}>不可以 No</button>
         </div>
       </>
@@ -365,7 +366,7 @@ export default function RecordWord({ word, dialect }) {
                   <span style={{ ...zh, display: "block" }}>您录了 {sentCount} 个词。别人听到之前，检查的人会先听。</span>
                   You&apos;ve recorded {sentCount} {sentCount === 1 ? "word" : "words"} this visit. A checker listens before anyone else hears {sentCount === 1 ? "it" : "them"}.
                 </p>
-                <div style={{ background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: 12, padding: 14, marginBottom: 14 }}>
+                <div style={{ borderBlock: "1px solid var(--rule)", padding: "14px 0", marginBottom: 14 }}>
                   <p style={{ ...t20, margin: "0 0 6px" }}><span style={zh}>您的删除码：</span> Your delete code:</p>
                   <p style={{ fontSize: "1.25rem", fontWeight: 700, fontFamily: "monospace", wordBreak: "break-all", margin: "0 0 8px", color: INK }}>{saved.code}</p>
                   <button type="button" onClick={copyCode} style={{ ...outline, minHeight: 56, fontSize: "1.25rem", marginBottom: 10 }}>
@@ -389,12 +390,12 @@ export default function RecordWord({ word, dialect }) {
         {lookForNext && nextHref !== null && (
           // Holds its place while the next word is looked up, so nothing jumps.
           <Link href={nextHref || "#"} prefetch={false} aria-hidden={!nextHref} tabIndex={nextHref ? undefined : -1}
-            style={{ ...bigButton, marginTop: 14, background: INK, color: CREAM, textDecoration: "none", visibility: nextHref ? "visible" : "hidden" }}>
+            style={{ ...bigButton, marginTop: 14, background: "var(--vermilion)", color: "var(--folio)", textDecoration: "none", visibility: nextHref ? "visible" : "hidden" }}>
             <span style={{ textAlign: "center", lineHeight: 1.3 }}><span lang="zh-Hans" style={{ ...zh, display: "block" }}>再录一个词</span>Record another word</span>
           </Link>
         )}
         {!saved?.member && sentCount > 0 && (deleting ? (
-          <Ask key={deleting} scale={scale} danger busy={sending} onYes={() => deleteGuest(deleting)} onNo={() => setDeleting(null)}
+          <Ask key={deleting} scale={scale} busy={sending} onYes={() => deleteGuest(deleting)} onNo={() => setDeleting(null)}
             title={deleting === "all"
               ? [`确定要把这 ${sentCount} 个录音全部删除吗？`, `Delete all ${sentCount} recordings from this visit?`]
               : [`确定要删除“${word.characters || word.english}”的录音吗？`, `Delete your recording of ${word.characters || word.english}?`]}
@@ -437,8 +438,9 @@ export default function RecordWord({ word, dialect }) {
   }
 
   return (
-    <div style={{ position: "fixed", inset: 0, zIndex: 160, background: CREAM, overflowY: "auto" }}>
-      <div style={{ maxWidth: 520, margin: "0 auto", padding: "16px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
+    <div style={{ position: "fixed", inset: 0, zIndex: 100, background: CREAM, overflowY: "auto" }}>
+      <div style={{ maxWidth: 520, margin: "0 auto", padding: "8px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
+        <BackToSite />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, minHeight: 48, marginBottom: 10 }}>
           <div style={{ fontSize: "1.25rem", fontWeight: 700, color: INK }}><span style={zh}>{dialect.chinese}</span> {dialect.name}</div>
           <div style={{ display: "flex", gap: 8 }}>

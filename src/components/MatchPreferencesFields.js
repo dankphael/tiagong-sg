@@ -11,7 +11,7 @@ function PillGroup({ options, selected, onToggle, multi, labelKey = "label", emo
         const checked = multi ? (selected || []).includes(opt.id) : selected === opt.id;
         return (
           <button key={opt.id} type="button" onClick={() => onToggle(opt.id, checked)}
-            style={{ padding: "8px 16px", borderRadius: 20, border: "2px solid " + (checked ? "#A3271F" : "#E3D7C3"), background: checked ? "#F8E9E4" : "white", color: checked ? "#A3271F" : "#5E4F3E", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
+            style={{ padding: "8px 16px", borderRadius: "var(--radius-sharp)", border: "1px solid " + (checked ? "#A3271F" : "var(--rule-strong)"), background: checked ? "var(--folio)" : "transparent", color: checked ? "#A3271F" : "#5E4F3E", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
             {emojiKey && opt[emojiKey] ? opt[emojiKey] + " " : (checked ? "✓ " : "")}{opt[labelKey]}
           </button>
         );
@@ -66,7 +66,7 @@ function SearchableSelect({ value, onChange, options, placeholder = "— Not spe
         }}
       />
       {open && (
-        <div style={{ position: "absolute", top: "calc(100% + 4px)", left: 0, right: 0, zIndex: 20, maxHeight: 220, overflowY: "auto", background: "var(--color-surface)", border: "1.5px solid var(--color-border)", borderRadius: "var(--radius-md)", boxShadow: "var(--shadow-md, 0 4px 16px rgba(0,0,0,0.1))" }}>
+        <div style={{ position: "absolute", top: "calc(100% + 4px)", left: 0, right: 0, zIndex: 20, maxHeight: 220, overflowY: "auto", background: "var(--color-surface)", border: "1.5px solid var(--color-border)", borderRadius: "var(--radius-sharp)" }}>
           <button type="button" onClick={() => pick(null)}
             style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 14px", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
             {placeholder}

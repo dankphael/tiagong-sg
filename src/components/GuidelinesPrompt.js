@@ -77,10 +77,10 @@ export default function GuidelinesPrompt() {
 
   const item = { margin: "0 0 14px", fontSize: "1rem", lineHeight: 1.55, color: "#1B1511" };
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 300, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
+    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 110, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
       onClick={() => close(false)}>
       <div ref={containerRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}
-        style={{ background: "white", borderRadius: 20, padding: "clamp(20px, 5vw, 28px)", maxWidth: 480, width: "100%", maxHeight: "88vh", overflowY: "auto", boxShadow: "0 8px 40px rgba(0,0,0,0.2)", outline: "none" }}
+        style={{ background: "var(--folio)", borderRadius: "var(--radius-sharp)", padding: "clamp(20px, 5vw, 28px)", maxWidth: 480, width: "100%", maxHeight: "88vh", overflowY: "auto", outline: "none" }}
         onClick={e => e.stopPropagation()}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
           <ShieldCheck size={24} color="#2F6B5A" aria-hidden="true" />
@@ -111,11 +111,11 @@ export default function GuidelinesPrompt() {
 
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <button onClick={() => close(false)}
-            style={{ flex: "1 1 120px", minHeight: 48, borderRadius: 10, background: "white", border: "1px solid #E3D7C3", fontSize: "0.9375rem", color: "#5E4F3E", cursor: "pointer", fontFamily: "inherit" }}>
+            style={{ flex: "1 1 120px", minHeight: 48, borderRadius: "var(--radius-sharp)", background: "var(--folio)", border: "1px solid #E3D7C3", fontSize: "0.9375rem", color: "#5E4F3E", cursor: "pointer", fontFamily: "inherit" }}>
             <span lang="zh-Hans" style={zh}>以后再说</span>Not now
           </button>
           <button onClick={agree} disabled={saving}
-            style={{ flex: "2 1 180px", minHeight: 48, borderRadius: 10, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: saving ? "default" : "pointer", fontFamily: "inherit", opacity: saving ? 0.6 : 1 }}>
+            style={{ flex: "2 1 180px", minHeight: 48, borderRadius: "var(--radius-sharp)", background: "var(--vermilion)", color: "var(--folio)", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: saving ? "default" : "pointer", fontFamily: "inherit", opacity: saving ? 0.6 : 1 }}>
             <span lang="zh-Hans" style={zh}>{saving ? "正在保存…" : "我同意"}</span>{saving ? "Saving…" : "I agree"}
           </button>
         </div>

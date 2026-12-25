@@ -1,0 +1,287 @@
+{
+ "about": "Starter Sprint: 50 everyday greetings, 10 per dialect, all existing dictionary entries. Unchecked AI drafts. showFirst = the words to show first under \"These words still need a voice\"; skip any that already has a recording and take the next in the list.",
+ "words": {
+  "hokkien": [
+   {
+    "id": "fdb18a9d-72fd-4293-bc84-826a97b4a584",
+    "characters": "你好",
+    "english": "Hello"
+   },
+   {
+    "id": "7f4e0a23-ec9d-4679-a7ae-3043f2d1efb8",
+    "characters": "食飽未",
+    "english": "Have you eaten yet?"
+   },
+   {
+    "id": "7fe7ceeb-df8e-41bb-8e82-f6b1fbfe181d",
+    "characters": "早起好",
+    "english": "Good morning"
+   },
+   {
+    "id": "4dc2f378-ab02-45a5-9d31-63dc5d0549d4",
+    "characters": "再見",
+    "english": "Goodbye"
+   },
+   {
+    "id": "b5e9a7bc-07e2-4298-97b7-375a68984e54",
+    "characters": "多謝",
+    "english": "Thank you"
+   },
+   {
+    "id": "7e066a14-9211-4c1b-9da2-e04b75f8c6a3",
+    "characters": "免客氣",
+    "english": "You're welcome (don't be polite)"
+   },
+   {
+    "id": "68afb1d7-a05a-42db-96d6-5c1d195e80f8",
+    "characters": "歹勢",
+    "english": "Sorry; excuse me; pardon"
+   },
+   {
+    "id": "2d54f1a5-e0b0-495a-a3a2-6dda24573723",
+    "characters": "請問",
+    "english": "Excuse me; May I ask"
+   },
+   {
+    "id": "0242d9d7-02b1-4c08-a1d6-25d81265a4fc",
+    "characters": "歡迎",
+    "english": "Welcome"
+   },
+   {
+    "id": "d665a460-f2df-4a7e-abd0-6e269b9932cb",
+    "characters": "晚安",
+    "english": "Good night; Goodbye"
+   }
+  ],
+  "cantonese": [
+   {
+    "id": "0f59f1aa-5218-4abc-a418-1bde22e296dc",
+    "characters": "你好",
+    "english": "Hello"
+   },
+   {
+    "id": "08836b1d-f67a-4604-bd21-8609a7534394",
+    "characters": "食咗飯未",
+    "english": "Have you eaten?"
+   },
+   {
+    "id": "1de0af24-7096-4951-9f2b-7735e8aa3c18",
+    "characters": "早晨",
+    "english": "Good morning"
+   },
+   {
+    "id": "4df78b65-4fa5-4e56-ae18-64f6ce3d1dd2",
+    "characters": "再見",
+    "english": "Goodbye"
+   },
+   {
+    "id": "da33c4ff-4a57-4ff2-907d-01ad6fd1a72b",
+    "characters": "多謝",
+    "english": "Thank you"
+   },
+   {
+    "id": "d491c4ba-f440-4da6-8835-b7e07c70e25c",
+    "characters": "唔該",
+    "english": "Thank you; excuse me; please"
+   },
+   {
+    "id": "7ab7993c-e36d-413d-a4a1-ff31574a05fa",
+    "characters": "唔使客氣",
+    "english": "You're welcome"
+   },
+   {
+    "id": "0b6ca654-5198-4867-b155-4d6aa1608a47",
+    "characters": "對唔住",
+    "english": "I'm sorry"
+   },
+   {
+    "id": "b604673f-64c3-4639-a2e9-f38f26759614",
+    "characters": "好耐冇見",
+    "english": "Long time no see"
+   },
+   {
+    "id": "de5d0ad1-cf23-4bf8-8d07-b1dead605c52",
+    "characters": "歡迎",
+    "english": "Welcome"
+   }
+  ],
+  "teochew": [
+   {
+    "id": "b19c32aa-84ab-4cb1-b498-5a99cd010b52",
+    "characters": "你好",
+    "english": "Hello"
+   },
+   {
+    "id": "264754e0-03b2-4591-b155-6f20bd488a99",
+    "characters": "食飽未",
+    "english": "Have you eaten?"
+   },
+   {
+    "id": "f1c3a0e5-f9d3-4a7c-8114-b2d9e4261a7a",
+    "characters": "早起好",
+    "english": "Good morning"
+   },
+   {
+    "id": "845d0e03-cfc4-42f4-8270-d21c0877a8b1",
+    "characters": "多謝",
+    "english": "Thank you"
+   },
+   {
+    "id": "b24d8625-8fa2-4873-a8d4-410c45f3116e",
+    "characters": "再見",
+    "english": "Goodbye"
+   },
+   {
+    "id": "60148838-582b-42a3-b879-74e511631f1c",
+    "characters": "免客氣",
+    "english": "You're welcome"
+   },
+   {
+    "id": "075f073f-a40c-4579-b488-6384aee7619e",
+    "characters": "好久無見",
+    "english": "Long time no see"
+   },
+   {
+    "id": "c15eb14f-4d4a-422f-9a14-763c22d96711",
+    "characters": "歹勢",
+    "english": "Sorry; embarrassed"
+   },
+   {
+    "id": "722c7260-3bcd-40da-a038-9d670116cb31",
+    "characters": "請問",
+    "english": "Excuse me; May I ask"
+   },
+   {
+    "id": "4230e3eb-b794-4ff6-a6e7-63cf07b71209",
+    "characters": "歡迎",
+    "english": "Welcome"
+   }
+  ],
+  "hakka": [
+   {
+    "id": "5a3dd865-40e4-4870-a39d-72ccfa3ca9b5",
+    "characters": "你好",
+    "english": "Hello; how are you?"
+   },
+   {
+    "id": "37e73600-3566-40ab-ac53-d9eac5fe8a3e",
+    "characters": "食飽吂",
+    "english": "Have you eaten?"
+   },
+   {
+    "id": "650c2430-e03d-4881-89f3-1013ac0a1e08",
+    "characters": "早晨",
+    "english": "Good morning"
+   },
+   {
+    "id": "01ad281a-15fe-44e1-ae01-cde7e918f5b8",
+    "characters": "再見",
+    "english": "Goodbye"
+   },
+   {
+    "id": "3f520bd5-de3d-4628-a1c2-3e1b21e23000",
+    "characters": "多謝",
+    "english": "Thank you"
+   },
+   {
+    "id": "1af1bfd5-0160-4e50-9618-3c5e5edeeaef",
+    "characters": "唔使客氣",
+    "english": "You are welcome; do not be polite"
+   },
+   {
+    "id": "48847368-2cf3-46b8-a14f-a47c73a513bb",
+    "characters": "請問",
+    "english": "Excuse me; May I ask"
+   },
+   {
+    "id": "0fe95cf7-93e8-4808-a6a9-7752b887ac01",
+    "characters": "歡迎",
+    "english": "Welcome"
+   },
+   {
+    "id": "7b712f53-5e1a-4eef-b19f-ba81fd856d0b",
+    "characters": "平安",
+    "english": "Peace; safe journey; take care"
+   },
+   {
+    "id": "c2cc8d46-c162-4ab6-bd74-d4d76860c625",
+    "characters": "好運",
+    "english": "Good luck"
+   }
+  ],
+  "hainanese": [
+   {
+    "id": "10f7c27c-3ef9-411e-91d1-1c2d5db8f898",
+    "characters": "食飽未",
+    "english": "Have you eaten?"
+   },
+   {
+    "id": "8149eb94-3e89-4798-9000-4ca3cd7bfb40",
+    "characters": "早起好",
+    "english": "Good morning"
+   },
+   {
+    "id": "536f5cc3-3e08-4393-802f-471eaa752d6b",
+    "characters": "多謝",
+    "english": "Thank you"
+   },
+   {
+    "id": "c283fd2f-b306-48e8-aa84-abdfaf8de048",
+    "characters": "再見",
+    "english": "Goodbye"
+   },
+   {
+    "id": "c669e77f-0966-462a-81ad-66e5a6d2ada1",
+    "characters": "歡迎",
+    "english": "Welcome"
+   },
+   {
+    "id": "ca77c0b6-b33f-4727-b52d-004ff4dded71",
+    "characters": "請",
+    "english": "Please"
+   },
+   {
+    "id": "c00e8345-0042-4ef3-aa94-82a27dfc8711",
+    "characters": "請問",
+    "english": "Excuse me; May I ask"
+   },
+   {
+    "id": "ad8aa5e4-fadb-48e8-b236-f5c512a14d6d",
+    "characters": "對不起",
+    "english": "Sorry; Excuse me"
+   },
+   {
+    "id": "3b96489b-eee3-4cdd-85f6-4765bc849c94",
+    "characters": "晚安",
+    "english": "Good night; Goodbye"
+   },
+   {
+    "id": "7c4615a1-470a-4d48-a414-deafa22a87a7",
+    "characters": "回頭見",
+    "english": "See you later"
+   }
+  ]
+ },
+ "showFirst": {
+  "hokkien": [
+   "7f4e0a23-ec9d-4679-a7ae-3043f2d1efb8",
+   "68afb1d7-a05a-42db-96d6-5c1d195e80f8"
+  ],
+  "cantonese": [
+   "08836b1d-f67a-4604-bd21-8609a7534394",
+   "d491c4ba-f440-4da6-8835-b7e07c70e25c"
+  ],
+  "teochew": [
+   "264754e0-03b2-4591-b155-6f20bd488a99",
+   "845d0e03-cfc4-42f4-8270-d21c0877a8b1"
+  ],
+  "hakka": [
+   "37e73600-3566-40ab-ac53-d9eac5fe8a3e",
+   "3f520bd5-de3d-4628-a1c2-3e1b21e23000"
+  ],
+  "hainanese": [
+   "10f7c27c-3ef9-411e-91d1-1c2d5db8f898",
+   "536f5cc3-3e08-4393-802f-471eaa752d6b"
+  ]
+ }
+}

@@ -28,7 +28,7 @@ export default function DeleteAccount() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Could not delete the account. Please try again.");
       handleLogout();
-      showToast("Your account and everything in it has been deleted.");
+      showToast("Your account and everything in it has been deleted.", "success", { keep: true });
       router.replace("/");
     } catch (e) {
       setError(e.message);
@@ -37,8 +37,8 @@ export default function DeleteAccount() {
   }
 
   return (
-    <div className="card" style={{ padding: 24 }}>
-      <div style={{ fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 12 }}>
+    <div className="card" style={{ padding: "24px 0" }}>
+      <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", fontWeight: 600, color: "var(--ink)", marginBottom: 12 }}>
         Delete my account
       </div>
       {!open ? (
@@ -66,7 +66,7 @@ export default function DeleteAccount() {
           </p>
           {error && <p role="alert" style={{ fontSize: "0.9375rem", color: "#A3271F", margin: "0 0 12px" }}>{error}</p>}
           <button type="button" onClick={confirmDelete} disabled={busy}
-            style={{ width: "100%", minHeight: 48, fontSize: "1rem", fontWeight: 700, color: "white", background: "#A3271F", border: "none", borderRadius: 12, cursor: "pointer", marginBottom: 10 }}>
+            style={{ width: "100%", minHeight: 48, fontSize: "1rem", fontWeight: 700, color: "white", background: "#A3271F", border: "none", borderRadius: "var(--radius-sharp)", cursor: "pointer", marginBottom: 10 }}>
             {busy ? "Deleting…" : "Yes, delete everything"}
           </button>
           <button type="button" className="btn-secondary" onClick={() => setOpen(false)} disabled={busy}

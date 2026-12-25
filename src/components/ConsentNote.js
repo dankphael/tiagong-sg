@@ -12,7 +12,7 @@ import PrivateVoiceNote from "@/components/PrivateVoiceNote";
 // `voicePrivate` ("age" | "said_no"): their recordings aren't public, so the
 // lines saying they are, and which name shows, give way to PrivateVoiceNote.
 const link = { color: "#7A5718", fontWeight: 600, textDecoration: "underline", display: "inline-flex", alignItems: "center", minHeight: 44 };
-const box = { background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: 10, padding: "10px 14px", fontSize: "0.875rem", lineHeight: 1.55, color: "#5E4F3E", textAlign: "left" };
+const box = { borderTop: "1px solid var(--rule)", paddingTop: 12, fontSize: "1rem", lineHeight: 1.55, color: "var(--ink-2)", textAlign: "left" };
 const zhStyle = { fontFamily: "var(--font-chinese)" };
 
 // The contact address as a link. As plain text it's one long word, wider than
@@ -25,7 +25,7 @@ export default function ConsentNote({ kind = "short", onAccept, voicePrivate = n
     const c = CONSENT_COPY.short;
     return (
       <div className="consent-note" style={{ ...box, ...style }}>
-        {c.zh && <p lang="zh-Hans" style={{ margin: "0 0 4px", ...zhStyle, fontSize: "0.9375rem" }}>{c.zh}</p>}
+        {c.zh && <p lang="zh-Hans" style={{ margin: "0 0 4px", ...zhStyle }}>{c.zh}</p>}
         <p style={{ margin: 0 }}>{c.en}</p>
         <Link href="/privacy" target="_blank" style={link}>How we use it</Link>
       </div>
@@ -34,7 +34,7 @@ export default function ConsentNote({ kind = "short", onAccept, voicePrivate = n
 
   const c = CONSENT_COPY.full;
   return (
-    <div className="consent-note" style={{ ...box, fontSize: "0.9375rem", padding: "14px 16px", ...style }}>
+    <div className="consent-note" style={{ ...box, ...style }}>
       <p style={{ margin: "0 0 8px", fontWeight: 700, color: "#1B1511", fontSize: "1rem" }}>
         {c.title.zh && <span lang="zh-Hans" style={{ ...zhStyle, marginRight: 8 }}>{c.title.zh}</span>}
         {c.title.en}
@@ -56,7 +56,7 @@ export default function ConsentNote({ kind = "short", onAccept, voicePrivate = n
       </div>
       {onAccept && (
         <button type="button" onClick={onAccept}
-          style={{ width: "100%", minHeight: 52, marginTop: 6, borderRadius: 10, border: "none", background: "#A3271F", color: "white", fontSize: "1rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
+          style={{ width: "100%", minHeight: 52, marginTop: 6, borderRadius: "var(--radius-sharp)", border: "none", background: "#A3271F", color: "white", fontSize: "1rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
           {c.button.zh && <span lang="zh-Hans" style={{ ...zhStyle, marginRight: 8 }}>{c.button.zh}</span>}
           {c.button.en}
         </button>

@@ -46,7 +46,9 @@ export default function ContributionModal({ word, type, onClose }) {
   const [submitting, setSubmitting] = useState(false);
   const [audioClip, setAudioClip] = useState(null); // { base64, mimeType, durationMs }
 
-  const { containerRef, titleId } = useModalA11y(onClose, { active: !!word });
+  // Focus the panel, not its first link: that is far down the consent note,
+  // so the form opened half scrolled.
+  const { containerRef, titleId } = useModalA11y(onClose, { active: !!word, focusPanel: true });
 
   if (!word) return null;
 
@@ -113,15 +115,14 @@ export default function ContributionModal({ word, type, onClose }) {
         showToast(data.error || "Failed to submit", "error");
       } else {
         if (audioFields.audioData) countRecording();
+        let lead = "Thanks! A Language Custodian will review your submission.";
         if (data.status === "review_only") {
-          showToast("Thanks! Only the people checking words can hear it.", "success");
+          lead = "Thanks! Only the people checking words can hear it.";
         } else if (INSTANT_PUBLISH_TYPES.includes(type)) {
-          showToast("Published! The community can now see and vote on it.", "success");
+          lead = "Published! The community can now see and vote on it.";
           refreshOverlay();
-        } else {
-          showToast("Thanks! A Language Custodian will review your submission.", "success");
         }
-        giveXp(data, type === "error_flag" ? null : "thanks for adding to the archive");
+        giveXp(data, type === "error_flag" ? null : "thanks for adding to the archive", lead);
         onClose();
       }
     } catch (e) {
@@ -140,15 +141,15 @@ export default function ContributionModal({ word, type, onClose }) {
   }
 
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 200, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
+    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 105, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
       onClick={onClose}>
       <div ref={containerRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}
-        style={{ background: "white", borderRadius: 20, padding: "clamp(20px, 5vw, 32px)", maxWidth: 460, width: "100%", maxHeight: "85vh", overflowY: "auto", boxShadow: "0 8px 40px rgba(0,0,0,0.2)", outline: "none" }}
+        style={{ background: "var(--folio)", borderRadius: "var(--radius-sharp)", padding: "clamp(20px, 5vw, 32px)", maxWidth: 460, width: "100%", maxHeight: "85vh", overflowY: "auto", outline: "none" }}
         onClick={e => e.stopPropagation()}>
         <div id={titleId} style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "#1B1511", marginBottom: 4 }}>{title}</div>
         <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 8 }}>{word.phrase} · {word.meaning}</div>
         {type !== "error_flag" && !privateVoice && (
-          <div style={{ fontSize: "0.875rem", color: "#6E5B46", background: "#F4EDE1", border: "1px solid #EBE1CF", borderRadius: 8, padding: "8px 12px", marginBottom: 16 }}>
+          <div style={{ fontSize: "1rem", color: "var(--ink-2)", borderTop: "1px solid var(--rule)", paddingTop: 10, marginBottom: 16 }}>
             This goes live right away, added alongside the existing entry — it doesn&apos;t replace it. The community votes on it from there; a custodian can still remove anything that shouldn&apos;t be up.
           </div>
         )}
@@ -230,11 +231,10 @@ export default function ContributionModal({ word, type, onClose }) {
         )}
 
         <div style={{ display: "flex", gap: 12 }}>
-          <button onClick={onClose} style={{ flex: 1, padding: "12px", borderRadius: 10, background: "#F5F0EA", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
+          <button type="button" className="btn btn-rule btn-lg" style={{ flex: 1 }} onClick={onClose}>
             Cancel
           </button>
-          <button onClick={handleSubmit} disabled={submitting}
-            style={{ flex: 1, padding: "12px", borderRadius: 10, background: "#A3271F", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: submitting ? "default" : "pointer", fontFamily: "inherit", opacity: submitting ? 0.7 : 1 }}>
+          <button type="button" className="btn btn-ink btn-lg" style={{ flex: 1 }} onClick={handleSubmit} disabled={submitting}>
             {submitting ? "Submitting..." : "Submit"}
           </button>
         </div>

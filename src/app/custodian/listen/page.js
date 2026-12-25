@@ -15,7 +15,7 @@ import { useApp } from "@/components/AppProvider";
 
 const UNDO_MS = 5000;
 const INK = "#1B1511";
-const big = { width: "100%", minHeight: 72, borderRadius: 16, border: "none", fontSize: "1.375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 10 };
+const big = { width: "100%", minHeight: 72, borderRadius: "var(--radius-sharp)", border: "none", fontSize: "1.375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 10 };
 const LABEL = { approve: "Approved", checking: "Checking only", reject: "Rejected" };
 
 function auth(json) {
@@ -214,7 +214,7 @@ export default function ListenPage() {
           </div>
 
           <button type="button" onClick={playNow} disabled={!currentUrl}
-            style={{ ...big, minHeight: 56, fontSize: "1.125rem", background: "white", color: INK, border: "2px solid #CDBFA8", margin: "14px 0" }}>
+            style={{ ...big, minHeight: 56, fontSize: "1.125rem", background: "var(--folio)", color: INK, border: "2px solid #CDBFA8", margin: "14px 0" }}>
             {currentUrl ? "▶ Play again" : "Loading the recording…"}
           </button>
 
@@ -232,7 +232,7 @@ export default function ListenPage() {
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {current.otherVoices.map((clipId, i) => (
                   <button key={clipId} type="button" onClick={() => playOther(clipId)}
-                    style={{ minHeight: 44, padding: "0 14px", borderRadius: 10, border: "1.5px solid #CDBFA8", background: "white", fontSize: "1rem", cursor: "pointer", fontFamily: "inherit" }}>
+                    style={{ minHeight: 44, padding: "0 14px", borderRadius: "var(--radius-sharp)", border: "1.5px solid #CDBFA8", background: "var(--folio)", fontSize: "1rem", cursor: "pointer", fontFamily: "inherit" }}>
                     ▶ Other voice {i + 1}
                   </button>
                 ))}
@@ -241,7 +241,7 @@ export default function ListenPage() {
           )}
 
           {current.nickname && (
-            <label style={{ display: "flex", alignItems: "center", gap: 10, fontSize: "1rem", minHeight: 44, marginBottom: 12, padding: "6px 10px", borderRadius: 10, background: dropNick ? "#FDEDEC" : "#FEF9E7", cursor: "pointer" }}>
+            <label style={{ display: "flex", alignItems: "center", gap: 10, fontSize: "1rem", minHeight: 44, marginBottom: 12, padding: "6px 10px", borderRadius: "var(--radius-sharp)", background: dropNick ? "#FDEDEC" : "#FEF9E7", cursor: "pointer" }}>
               <input type="checkbox" checked={dropNick} onChange={e => setDropNick(e.target.checked)} style={{ width: 22, height: 22 }} />
               <span>Nickname &quot;<strong>{current.nickname}</strong>&quot;: drop it (keep the clip) <span className="key-hint" style={{ color: "#6E5B46" }}>(N)</span></span>
             </label>
@@ -256,7 +256,7 @@ export default function ListenPage() {
                 Checking only <span className="key-hint" style={{ fontSize: "0.9375rem", opacity: 0.8 }}>C</span>
               </button>
             )}
-            <button type="button" onClick={() => decide("reject")} style={{ ...big, background: "white", color: "#A3271F", border: "2px solid #A3271F" }}>
+            <button type="button" onClick={() => decide("reject")} style={{ ...big, background: "var(--folio)", color: "#A3271F", border: "2px solid #A3271F" }}>
               Reject (deletes it) <span className="key-hint" style={{ fontSize: "0.9375rem", opacity: 0.8 }}>R</span>
             </button>
           </div>
@@ -267,9 +267,9 @@ export default function ListenPage() {
       )}
 
       {pending && (
-        <div role="status" style={{ position: "fixed", left: 12, right: 12, bottom: 84, maxWidth: 536, margin: "0 auto", background: INK, color: "#FFF8EE", borderRadius: 14, padding: "10px 12px 10px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, zIndex: 50, fontSize: "1rem" }}>
+        <div role="status" style={{ position: "fixed", left: 12, right: 12, bottom: 84, maxWidth: 536, margin: "0 auto", background: INK, color: "#FFF8EE", borderRadius: "var(--radius-sharp)", padding: "10px 12px 10px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, zIndex: 50, fontSize: "1rem" }}>
           <span>{LABEL[pending.kind]}: {pending.item.word.characters}</span>
-          <button type="button" onClick={undo} style={{ minHeight: 44, padding: "0 16px", borderRadius: 10, border: "none", background: "#FFF8EE", color: INK, fontSize: "1rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Undo<span className="key-hint">&nbsp;(U)</span></button>
+          <button type="button" onClick={undo} style={{ minHeight: 44, padding: "0 16px", borderRadius: "var(--radius-sharp)", border: "none", background: "#FFF8EE", color: INK, fontSize: "1rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Undo<span className="key-hint">&nbsp;(U)</span></button>
         </div>
       )}
     </div>

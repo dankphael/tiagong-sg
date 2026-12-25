@@ -10,11 +10,11 @@ const TABS = [
 ];
 
 // The three Community sections as links (each has its own URL, so a tab can
-// be shared or bookmarked), styled as the site's pill toggle.
+// be shared or bookmarked), on the masthead's rule.
 export default function CommunityTabs() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Community sections" className="pill-toggle community-tabs">
+    <nav aria-label="Community sections" className="tabs community-tabs">
       {TABS.map(([href, label]) => {
         const active = pathname === href;
         return (

@@ -2,11 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, Flame, ChevronDown, User, Inbox } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { useInboxCount } from "@/lib/useConnections";
+import Lockup from "@/components/Lockup";
 import TextSizeControl from "@/components/TextSizeControl";
 
 // Four primary destinations. Singlish, Associations and About live in the
@@ -20,6 +20,8 @@ const PRIMARY = [
 ];
 
 const SECONDARY = [
+  ["/community/people?show=sinsehs", "Find a Sin Seh"],
+  ["/welcome", "2-minute intro"],
   ["/singlish", "Dialects in Singlish"],
   ["/associations", "Clan associations"],
   ["/about", "About"],
@@ -31,6 +33,16 @@ export function Nav() {
   const [queueCount, setQueueCount] = useState(0);
   const accountRef = useRef(null);
   const pathname = usePathname();
+  const router = useRouter();
+
+  // Come back to exactly this page, filters and open word included. The link
+  // itself only knows the path. A missing page isn't worth coming back to.
+  function signIn(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || pathname === "/signin") return;
+    e.preventDefault();
+    const here = document.querySelector(".not-found") ? "/" : window.location.pathname + window.location.search;
+    router.push(`/signin?next=${encodeURIComponent(here)}`);
+  }
   const { currentUser, handleLogout, streak, dailyCompleted, streakKeptToday } = useApp();
   const isAdmin = currentUser?.accountType === 'admin';
   const isCustodian = currentUser?.custodianDialects?.length > 0 || isAdmin;
@@ -56,6 +68,14 @@ export function Nav() {
     setAccountOpen(false);
   }
 
+  // Phone menu: Escape closes it (so does a tap on the dimmed page behind).
+  useEffect(() => {
+    if (!open) return;
+    const onKey = e => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   // Account menu: close on outside click or Escape.
   useEffect(() => {
     if (!accountOpen) return;
@@ -74,15 +94,10 @@ export function Nav() {
   );
 
   return (
-    <nav aria-label="Main" style={{ background: "var(--color-dark)", padding: "0 clamp(16px, 3vw, 32px)", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, position: "sticky", top: 0, zIndex: 100, borderBottom: "3px solid var(--color-primary)" }}>
-      <Link href="/" style={{ minHeight: 44, display: "flex", alignItems: "center", gap: 10, textDecoration: "none", flexShrink: 0 }}>
-        <Image src="/icons/ui/brand-seal.svg" alt="" width={40} height={40} preload style={{ width: 40, height: 40 }} />
-        <div style={{ lineHeight: 1.1 }}>
-          <div style={{ fontFamily: "var(--font-serif)", fontSize: "min(1.25rem, 22px)", fontWeight: 600, color: "var(--color-cream)" }}>tiagongSG</div>
-          <div className="nav-brand-cn" lang="zh">听讲方言</div>
-        </div>
-      </Link>
+    <nav aria-label="Main" className="site-nav">
+      <Lockup size={38} preload />
 
+      {open && <button type="button" className="nav-scrim" tabIndex={-1} aria-label="Close menu" onClick={() => setOpen(false)} />}
       <div id="nav-links" className={`nav-links${open ? " open" : ""}`}>
         {/* First, so the people who need bigger text find it. */}
         <div className="nav-mobile-only" style={{ width: "100%" }}>
@@ -91,7 +106,7 @@ export function Nav() {
         {link("/learn", "Learn", "learn")}
         {PRIMARY.map(([href, label, screen]) => link(href, label, screen))}
         <div className="nav-mobile-only" style={{ width: "100%" }}>
-          {SECONDARY.map(([href, label]) => link(href, label, href.slice(1)))}
+          {SECONDARY.map(([href, label]) => link(href, label, href.includes("?") ? "" : href.slice(1)))}
           {currentUser && (
             <>
               {link("/profile", "Your profile", "profile")}
@@ -125,7 +140,7 @@ export function Nav() {
             <button type="button" className="nav-link" aria-haspopup="menu" aria-expanded={accountOpen}
               onClick={() => setAccountOpen(o => !o)}
               style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--color-cream)" }}>
-              <User size={16} aria-hidden /> {currentUser.firstName}
+              <User size={16} aria-hidden /> <span className="nav-account-name">{currentUser.firstName}</span>
               {queueCount > 0 && <span className="nav-count" aria-label={`${queueCount} awaiting review`}>{queueCount}</span>}
               <ChevronDown size={14} aria-hidden />
             </button>
@@ -144,9 +159,11 @@ export function Nav() {
             )}
           </div>
         ) : (
-          <Link href={`/signin?next=${encodeURIComponent(pathname)}`} className="btn-primary" style={{ padding: "0 16px", minHeight: 44, display: "inline-flex", alignItems: "center", fontSize: "min(0.9375rem, 17px)", textDecoration: "none" }}>
-            Sign in
-          </Link>
+          // In the server's HTML too, and in a fixed-width slot, so nothing
+          // jumps when a signed-in member's name takes its place.
+          <span className="nav-cta-slot">
+            <Link href={pathname === "/_not-found" ? "/signin" : `/signin?next=${encodeURIComponent(pathname)}`} onClick={signIn} className="btn btn-ink nav-cta">Sign in</Link>
+          </span>
         )}
         <button className="nav-hamburger" onClick={() => setOpen(o => !o)} aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open} aria-controls="nav-links">

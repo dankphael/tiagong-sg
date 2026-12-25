@@ -1,42 +1,27 @@
 'use client';
 
 import { useEffect, useRef, useState } from "react";
-import { Mic, Play, Copy, Send, X, UserPlus } from "lucide-react";
+import { Play, Copy, Send, X, UserPlus } from "lucide-react";
+import { FamilyLinkIcon } from "@/components/icons";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import { withVia } from "@/lib/referralClient";
+import { NEUTRAL_CREDIT as NEUTRAL, whatsappHref, readTokens, authHeaders as auth, makeFamilyLink } from "@/lib/familyLinkClient";
 
 // Profile → "录音 Record with your family" (ops/tech/family-link.md).
 // A member makes a link for an older relative, sends it on WhatsApp, and
 // sees, plays and deletes every recording made through it. The token is
 // shown once by the server; this browser keeps a copy so it can be copied
 // again here while the link is open.
-const TOKENS_KEY = "tg_family_tokens";
-const NEUTRAL = "A tiagongSG family";
-// DRAFT for the CMO to replace.
-const whatsappText = (url, dialectName) =>
-  `Can you help me? Tap this link and say a few words in ${dialectName} for tiagongSG. It only takes a few minutes: ${url}`;
-
-function readTokens() {
-  try { return JSON.parse(localStorage.getItem(TOKENS_KEY) || "{}") || {}; } catch { return {}; }
-}
-function saveToken(id, token) {
-  try { localStorage.setItem(TOKENS_KEY, JSON.stringify({ ...readTokens(), [id]: token })); } catch {}
-}
-function auth(json) {
-  const h = { Authorization: `Bearer ${localStorage.getItem("auth_token")}` };
-  if (json) h["Content-Type"] = "application/json";
-  return h;
-}
 const STATUS = {
   pending: "Not public, waiting for a check",
   accepted: "Public",
   published: "Public",
   review_only: "Not public, for checking only",
 };
-const btn = { minHeight: 44, padding: "0 14px", borderRadius: 10, fontSize: "0.9375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "center" };
-const dark = { ...btn, background: "#1B1511", color: "#F4EDE1", border: "none" };
-const light = { ...btn, background: "white", color: "#1B1511", border: "1.5px solid #CDBFA8" };
+const btn = { minHeight: 44, padding: "0 14px", borderRadius: "var(--radius-sharp)", fontSize: "0.9375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "center" };
+const dark = { ...btn, background: "var(--vermilion)", color: "var(--folio)", border: "none" };
+const light = { ...btn, background: "var(--folio)", color: "#1B1511", border: "1px solid var(--rule-strong)" };
 
 export default function FamilyLinksCard() {
   const { currentUser, showToast } = useApp();
@@ -99,54 +84,28 @@ export default function FamilyLinksCard() {
 
   async function make() {
     setBusy(true);
-    try {
-      const res = await fetch("/api/family-links", {
-        method: "POST", headers: auth(true),
-        body: JSON.stringify({
-          dialect, label: label.trim() || null,
-          creditMaker: credit === "name",
-          place: credit === "place" ? place.trim() || null : null,
-        }),
-      });
-      const d = await res.json().catch(() => ({}));
-      if (!res.ok) { showToast(d.error || "Couldn't make the link", "error"); return; }
-      saveToken(d.id, d.token);
-      setReady({
-        url: withVia(`${window.location.origin}${d.path}`), dialectName: dName(d.dialect),
-        credit: d.credit || NEUTRAL,
-      });
-      setMaking(false); setDialect(null); setLabel(""); setCredit("family"); setPlace("");
-      setReload(n => n + 1);
-    } catch {
-      showToast("Network error. Please try again.", "error");
-    } finally {
-      setBusy(false);
-    }
+    const { link: d, url, error } = await makeFamilyLink({
+      dialect, label: label.trim() || null,
+      creditMaker: credit === "name",
+      place: credit === "place" ? place.trim() || null : null,
+    });
+    setBusy(false);
+    if (error) { showToast(error, "error"); return; }
+    setReady({ url, dialectName: dName(d.dialect), credit: d.credit || NEUTRAL, max: d.max_clips });
+    setMaking(false); setDialect(null); setLabel(""); setCredit("family"); setPlace("");
+    setReload(n => n + 1);
   }
 
   // Closes this link and opens one for the next speaker. The server copies
   // only the dialect and the credit choice.
   async function nextPerson() {
     setBusy(true);
-    try {
-      const res = await fetch("/api/family-links", {
-        method: "POST", headers: auth(true),
-        body: JSON.stringify({ replaces: next.id, label: next.label.trim() || null }),
-      });
-      const d = await res.json().catch(() => ({}));
-      if (!res.ok) { setNext(n => ({ ...n, error: d.error || "Couldn't make the new link. Please try again." })); return; }
-      saveToken(d.id, d.token);
-      setReady({
-        url: withVia(`${window.location.origin}${d.path}`), dialectName: dName(d.dialect),
-        credit: d.credit || NEUTRAL, next: true,
-      });
-      setNext(null); setMaking(false);
-      setReload(n => n + 1);
-    } catch {
-      setNext(n => ({ ...n, error: "Network error. Please try again." }));
-    } finally {
-      setBusy(false);
-    }
+    const { link: d, url, error } = await makeFamilyLink({ replaces: next.id, label: next.label.trim() || null });
+    setBusy(false);
+    if (error) { setNext(n => ({ ...n, error })); return; }
+    setReady({ url, dialectName: dName(d.dialect), credit: d.credit || NEUTRAL, max: d.max_clips, next: true });
+    setNext(null); setMaking(false);
+    setReload(n => n + 1);
   }
 
   async function copy(url) {
@@ -183,22 +142,22 @@ export default function FamilyLinksCard() {
   const tokens = typeof window !== "undefined" ? readTokens() : {};
 
   return (
-    <section id="family-link" className="card" style={{ padding: 20, marginTop: 16, scrollMarginTop: 80 }} aria-labelledby="family-links-title">
+    <section id="family-link" className="card" style={{ padding: "20px 0", marginTop: 16, scrollMarginTop: 80 }} aria-labelledby="family-links-title">
       <h2 id="family-links-title" style={{ fontSize: "1.25rem", color: "#1B1511", margin: "0 0 6px", display: "flex", alignItems: "center", gap: 8 }}>
-        <Mic size={20} color="#A3271F" aria-hidden="true" /><span style={{ fontFamily: "var(--font-chinese)", whiteSpace: "nowrap" }}>录音</span> Record with your family
+        <FamilyLinkIcon size={24} color="#A3271F" /><span style={{ fontFamily: "var(--font-chinese)", whiteSpace: "nowrap" }}>录音</span> Record with your family
       </h2>
       <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.55 }}>
         Help an older family member record words in their dialect. Make a link and send it to them on WhatsApp.
       </p>
 
       {quest && (
-        <div style={{ background: quest.done ? "#EAFAF1" : "#FEF9E7", border: `1px solid ${quest.done ? "#2F6B5A40" : "#B7791F40"}`, borderRadius: 12, padding: "12px 14px", marginBottom: 14 }}>
+        <div style={{ borderBlock: "1px solid var(--rule)", padding: "12px 0", marginBottom: 14 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, fontSize: "0.9375rem", color: "#1B1511" }}>
             <strong>Quest: 3 family voices</strong>
-            <span>{quest.done ? `Done · +${quest.xp} XP` : `${Math.min(quest.voices, quest.goal)} of ${quest.goal} · +${quest.xp} XP`}</span>
+            <span>{quest.done ? `Done · +${quest.xp} points` : `${Math.min(quest.voices, quest.goal)} of ${quest.goal} · +${quest.xp} points`}</span>
           </div>
           <div role="progressbar" aria-valuemin={0} aria-valuemax={quest.goal} aria-valuenow={Math.min(quest.voices, quest.goal)} aria-label="Family voices"
-            style={{ height: 10, borderRadius: 999, background: "#EBE1CF", overflow: "hidden", margin: "8px 0 6px" }}>
+            style={{ height: 4, background: "#EBE1CF", overflow: "hidden", margin: "8px 0 6px" }}>
             <div style={{ width: `${(Math.min(quest.voices, quest.goal) / quest.goal) * 100}%`, height: "100%", background: quest.done ? "#2F6B5A" : "#B7791F" }} />
           </div>
           <div style={{ fontSize: "0.875rem", color: "#5E4F3E", lineHeight: 1.5 }}>
@@ -210,18 +169,18 @@ export default function FamilyLinksCard() {
       )}
 
       {ready && (
-        <div ref={readyRef} tabIndex={-1} style={{ scrollMarginTop: 80, background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: 12, padding: 14, marginBottom: 14 }}>
+        <div ref={readyRef} tabIndex={-1} style={{ scrollMarginTop: 80, borderBlock: "1px solid #2F6B5A", padding: "14px 0", marginBottom: 14 }}>
           <div style={{ fontWeight: 700, fontSize: "1rem", color: "#1B1511", marginBottom: 6 }}>{ready.next ? "The next person's link is ready" : "Your link is ready"}</div>
           <div style={{ fontSize: "0.875rem", wordBreak: "break-all", color: "#1B1511", marginBottom: 10 }}>{ready.url}</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            <a href={`https://wa.me/?text=${encodeURIComponent(whatsappText(ready.url, ready.dialectName))}`} target="_blank" rel="noopener noreferrer" style={{ ...dark, background: "#2F6B5A", textDecoration: "none" }}>
+            <a href={whatsappHref(ready.url, ready.dialectName)} target="_blank" rel="noopener noreferrer" style={{ ...dark, textDecoration: "none" }}>
               <Send size={16} aria-hidden="true" /> Send on WhatsApp
             </a>
             <button type="button" onClick={() => copy(ready.url)} style={light}><Copy size={16} aria-hidden="true" /> Copy link</button>
             <a href={ready.url} rel="noreferrer" style={{ ...light, textDecoration: "none" }}>Open on this phone</a>
           </div>
           <p style={{ fontSize: "0.875rem", color: "#5E4F3E", margin: "10px 0 0", lineHeight: 1.5 }}>
-            It works for 14 days or 40 recordings. If the speaker says yes, their recordings are public as soon as they send them. If they say no, only you and our checkers can hear them.
+            It works for 14 days or {ready.max} recordings. If the speaker says yes, their recordings are public as soon as they send them. If they say no, only you and our checkers can hear them.
             The credit will say &quot;{ready.credit}&quot;. The speaker can add their own nickname.
           </p>
         </div>
@@ -230,7 +189,7 @@ export default function FamilyLinksCard() {
       {!making ? (
         <button type="button" onClick={() => { setMaking(true); setReady(null); }} style={dark}>Make a family link</button>
       ) : (
-        <div style={{ border: "1px solid #EBE1CF", borderRadius: 12, padding: 14 }}>
+        <div style={{ borderBlock: "1px solid var(--rule)", padding: "14px 0" }}>
           <div style={{ fontWeight: 700, fontSize: "1rem", marginBottom: 8 }}>Which dialect?</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
             {dialects.map(d => (
@@ -244,7 +203,7 @@ export default function FamilyLinksCard() {
             Who is it for? <span style={{ fontWeight: 400, color: "#5E4F3E" }}>(only you see this)</span>
           </label>
           <input id="family-label" aria-label="Who is it for? Only you see this. For example, Ah Ma" value={label} onChange={e => setLabel(e.target.value)} maxLength={40} placeholder="e.g. Ah Ma"
-            style={{ width: "100%", minHeight: 44, fontSize: "1rem", padding: "8px 12px", borderRadius: 10, border: "1.5px solid #CDBFA8", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box" }} />
+            style={{ width: "100%", minHeight: 44, fontSize: "1rem", padding: "8px 12px", borderRadius: "var(--radius-sharp)", border: "1px solid var(--rule-strong)", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box" }} />
           <fieldset style={{ border: "none", padding: 0, margin: "0 0 14px" }}>
             <legend style={{ fontSize: "0.9375rem", fontWeight: 600, marginBottom: 6 }}>Credit on the recordings</legend>
             {[
@@ -259,7 +218,7 @@ export default function FamilyLinksCard() {
             ))}
             {credit === "place" && (
               <input aria-label="Place name" value={place} onChange={e => setPlace(e.target.value)} maxLength={60} placeholder="e.g. Bedok Active Ageing Centre"
-                style={{ width: "100%", minHeight: 44, fontSize: "1rem", padding: "8px 12px", borderRadius: 10, border: "1.5px solid #CDBFA8", marginTop: 6, fontFamily: "inherit", boxSizing: "border-box" }} />
+                style={{ width: "100%", minHeight: 44, fontSize: "1rem", padding: "8px 12px", borderRadius: "var(--radius-sharp)", border: "1px solid var(--rule-strong)", marginTop: 6, fontFamily: "inherit", boxSizing: "border-box" }} />
             )}
           </fieldset>
           <div style={{ display: "flex", gap: 8 }}>
@@ -294,7 +253,7 @@ export default function FamilyLinksCard() {
                   )}
                 </div>
                 {next?.id === l.id && !l.closed_at && (
-                  <div ref={nextRef} tabIndex={-1} style={{ border: "1px solid #EBE1CF", borderRadius: 12, padding: 14, marginTop: 10 }}>
+                  <div ref={nextRef} tabIndex={-1} style={{ borderBlock: "1px solid var(--rule)", padding: "14px 0", marginTop: 10 }}>
                     <p style={{ fontSize: "1rem", color: "#1B1511", margin: "0 0 10px", lineHeight: 1.5 }}>
                       This closes the link above and makes a new one in {dName(l.dialect)}{l.credit_place ? ` at ${l.credit_place}` : ""}. The recordings stay.
                     </p>
@@ -302,7 +261,7 @@ export default function FamilyLinksCard() {
                       Who&apos;s next? <span style={{ fontWeight: 400, color: "#5E4F3E" }}>(optional, only you see this)</span>
                     </label>
                     <input id="next-label" autoComplete="off" value={next.label} onChange={e => setNext(n => ({ ...n, label: e.target.value }))} maxLength={40} placeholder="e.g. Ah Kong"
-                      style={{ width: "100%", minHeight: 44, fontSize: "1rem", padding: "8px 12px", borderRadius: 10, border: "1.5px solid #CDBFA8", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box" }} />
+                      style={{ width: "100%", minHeight: 44, fontSize: "1rem", padding: "8px 12px", borderRadius: "var(--radius-sharp)", border: "1px solid var(--rule-strong)", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box" }} />
                     {next.error && <p role="alert" style={{ fontSize: "1rem", color: "#A3271F", margin: "0 0 12px", lineHeight: 1.5 }}>{next.error}</p>}
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                       <button type="button" onClick={nextPerson} disabled={busy} style={{ ...dark, opacity: busy ? 0.5 : 1 }}>Close it and make a new link</button>

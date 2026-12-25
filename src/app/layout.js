@@ -2,6 +2,7 @@ import Script from "next/script";
 import { TEXT_SCALE_BOOT } from "@/lib/textSize";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./print-pages.css";
 import { AppProvider } from "@/components/AppProvider";
 import { Nav } from "@/components/Nav";
 import MobileTabBar from "@/components/MobileTabBar";
@@ -75,7 +76,11 @@ export const metadata = {
   title: "Learn Hokkien, Teochew & Cantonese | tiagongSG",
   description: "Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with your family: games, a dictionary of 1,000 words, and your own recordings. Free, no ads.",
   icons: {
-    icon: { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    icon: [
+      { url: "/icons/brand-seal-app-icon.svg", sizes: "any", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    // iPhones can't use an SVG here.
     apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
   // Home-screen app on iPhone: full-screen, with its own name under the icon.
@@ -104,8 +109,8 @@ export default function RootLayout({ children }) {
       className={`${fraunces.variable} ${sourceSans.variable} ${romanisation.variable} ${wenKaiDisplay.variable}`}
     >
       <body className="app-shell">
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         <Script id="text-size" strategy="beforeInteractive">{TEXT_SCALE_BOOT}</Script>
-        <a href="#main-content" className="skip-link">Skip to content</a>
         <AppProvider>
           <Nav />
           {/* The only <main> on the site: pages use a plain wrapper. */}
