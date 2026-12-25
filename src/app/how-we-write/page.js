@@ -17,7 +17,7 @@ export default function HowWeWritePage() {
     <article className="hww">
       <h1 className="hww-title">How we write dialects</h1>
       <p className="hww-lede">
-        You don&apos;t need to know any of this to help. <strong>Your recording matters most.</strong> A checker can add the spelling afterwards.
+        You don&apos;t need to know any of this to help. <strong>Your recording matters most.</strong>{" "}A checker can add the spelling afterwards.
       </p>
 
       <section aria-labelledby="hww-parts">
@@ -25,10 +25,10 @@ export default function HowWeWritePage() {
         <p>Every word has three parts:</p>
         <ol className="hww-parts">
           <li>
-            <strong>Chinese characters.</strong> We use traditional characters (<span lang="zh-Hant">阿嬤, 食飽未</span>) as the main form, and the site works out the simplified form for you. The simplified form is always the same word, never a Mandarin word with the same meaning.
+            <strong>Chinese characters.</strong>{" "}We use traditional characters (<span lang="zh-Hant">阿嬤, 食飽未</span>) as the main form, and the site works out the simplified form for you. The simplified form is always the same word, never a Mandarin word with the same meaning.
           </li>
           <li>
-            <strong>A spelling of the sound</strong> (the romanisation), with the tone. Each dialect has one system, listed below. The tone is part of the word, so we always write it.
+            <strong>A spelling of the sound</strong>{" "}(the romanisation), with the tone. Each dialect has one system, listed below. The tone is part of the word, so we always write it.
           </li>
           <li><strong>The meaning in English.</strong></li>
         </ol>
@@ -40,7 +40,7 @@ export default function HowWeWritePage() {
           {SYSTEMS.map(s => (
             <li key={s.dialect} className="hww-system">
               <h3>{s.dialect}</h3>
-              <p><strong>{s.system}</strong> ({s.source})</p>
+              <p><strong>{s.system}</strong>{" "}({s.source})</p>
               <p className="hww-example">
                 <span lang="zh-Hant" className="hww-zh">{s.example}</span> <span className="hww-rom">{s.exampleRom}</span>
               </p>
@@ -50,20 +50,20 @@ export default function HowWeWritePage() {
           ))}
         </ul>
         <p>
-          <strong>Singapore spellings.</strong> Most of us know words as &ldquo;jiak png&rdquo;, &ldquo;ho seh bo&rdquo; or &ldquo;mo man tai&rdquo;, not in any of these systems. Hokkien and Cantonese words can also store these everyday spellings, so search finds a word however you type it. They are extra; they never replace the standard spelling.
+          <strong>Singapore spellings.</strong>{" "}Most of us know words as &ldquo;jiak png&rdquo;, &ldquo;ho seh bo&rdquo; or &ldquo;mo man tai&rdquo;, not in any of these systems. Hokkien and Cantonese words can also store these everyday spellings, so search finds a word however you type it. They are extra; they never replace the standard spelling.
         </p>
         <p>
-          <strong>Hakka and Teochew differ from town to town.</strong> Singapore Hakka families come from Meixian, Dabu, Huiyang, Hopo and more, and Teochew differs between Chaozhou, Shantou, Chaoyang and other towns. Write the word the way your family says it, and if you know where your family came from, add it. Different versions are welcome; they&apos;re kept side by side and none is &ldquo;wrong&rdquo;.
+          <strong>Hakka and Teochew differ from town to town.</strong>{" "}Singapore Hakka families come from Meixian, Dabu, Huiyang, Hopo and more, and Teochew differs between Chaozhou, Shantou, Chaoyang and other towns. Write the word the way your family says it, and if you know where your family came from, add it. Different versions are welcome; they&apos;re kept side by side and none is &ldquo;wrong&rdquo;.
         </p>
       </section>
 
       <section aria-labelledby="hww-chars">
         <h2 id="hww-chars">Rules for characters</h2>
         <ul className="hww-rules">
-          <li><strong>Menus and buttons use simplified characters,</strong> as taught in Singapore schools. Dialect words use traditional characters as the main form. The <span lang="zh-Hant">聽G / S講</span> seal is our emblem, so it always stays in traditional characters.</li>
-          <li><strong>Use the dialect&apos;s own word,</strong> not the Mandarin one. Teochew porridge is <span lang="zh-Hant">糜</span>, not <span lang="zh-Hant">粥</span>; Cantonese &ldquo;don&apos;t have&rdquo; is <span lang="zh-Hant">冇</span>, not <span lang="zh-Hant">沒有</span>.</li>
-          <li><strong>Don&apos;t invent characters that only sound alike.</strong> Many dialect and Singlish words have no agreed characters (wah piang). Then we leave the characters empty, which is better than a guess like <span lang="zh-Hant">我評</span>.</li>
-          <li><strong>Loanwords stay as they are.</strong> Words from Malay or English (kopi, sabun, bas) are written in the spelling your family uses, with no characters needed.</li>
+          <li><strong>Menus and buttons use simplified characters,</strong>{" "}as taught in Singapore schools. Dialect words use traditional characters as the main form. The <span lang="zh-Hant">聽G / S講</span> seal is our emblem, so it always stays in traditional characters.</li>
+          <li><strong>Use the dialect&apos;s own word,</strong>{" "}not the Mandarin one. Teochew porridge is <span lang="zh-Hant">糜</span>, not <span lang="zh-Hant">粥</span>; Cantonese &ldquo;don&apos;t have&rdquo; is <span lang="zh-Hant">冇</span>, not <span lang="zh-Hant">沒有</span>.</li>
+          <li><strong>Don&apos;t invent characters that only sound alike.</strong>{" "}Many dialect and Singlish words have no agreed characters (wah piang). Then we leave the characters empty, which is better than a guess like <span lang="zh-Hant">我評</span>.</li>
+          <li><strong>Loanwords stay as they are.</strong>{" "}Words from Malay or English (kopi, sabun, bas) are written in the spelling your family uses, with no characters needed.</li>
         </ul>
       </section>
 

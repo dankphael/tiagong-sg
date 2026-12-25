@@ -14,7 +14,7 @@ import { countRecording } from "@/lib/referralClient";
 // (no computer voice). Every answer is saved as it's given, so leaving
 // loses nothing. Server: api/review/*.
 
-const CREAM = "#FFF8EE";
+const CREAM = "var(--color-bg)";
 const INK = "#1B1511";
 const text20 = { fontSize: "1.25rem", color: INK, lineHeight: 1.45 };
 const smallLink = { background: "none", border: "none", fontFamily: "inherit", fontSize: "1.25rem", color: "#5E4F3E", textDecoration: "underline", cursor: "pointer", minHeight: 48, padding: "0 8px" };
@@ -31,7 +31,8 @@ function authHeaders(json) {
   return h;
 }
 
-function Shell({ children, dialect, progress }) {
+// Every step has one page heading: its own question (ownHeading), or this one.
+function Shell({ children, dialect, progress, ownHeading }) {
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 100, background: CREAM, overflowY: "auto" }}>
       <div style={{ maxWidth: 520, margin: "0 auto", padding: "20px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
@@ -39,6 +40,7 @@ function Shell({ children, dialect, progress }) {
           <div style={{ ...text20, fontWeight: 700 }}>{dialect ? `${dialect.chinese} ${dialect.name}` : "帮忙看字 Check words"}</div>
           {progress && <div style={{ ...text20, color: "#5E4F3E" }}>{progress}</div>}
         </div>
+        {!ownHeading && <h1 className="sr-only">帮忙看字 Check words</h1>}
         {children}
       </div>
     </div>
@@ -93,13 +95,13 @@ export default function CheckPage() {
     const mine = new Set([...(currentUser.custodianDialects || []), ...(currentUser.dialectsKnown || []).map(d => String(d).toLowerCase())]);
     const ordered = [...dialects].sort((a, b) => (mine.has(b.id) || mine.has(b.name.toLowerCase())) - (mine.has(a.id) || mine.has(a.name.toLowerCase())));
     return (
-      <Shell>
+      <Shell ownHeading>
         <h1 style={{ fontSize: "1.75rem", color: INK, margin: "8px 0 6px" }}>您讲哪一种方言？</h1>
         <p style={{ ...text20, margin: "0 0 20px" }}>Which dialect do you speak?</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           {ordered.map(d => (
             <button key={d.id} type="button" onClick={() => { setDialectId(d.id); load(d.id); }}
-              style={{ ...bigButton, background: "var(--folio)", color: INK, border: `3px solid ${d.color}` }}>
+              style={{ ...bigButton, background: "var(--folio)", color: INK, border: `1px solid ${d.color}` }}>
               {d.chinese} {d.name}
             </button>
           ))}
@@ -138,7 +140,7 @@ export default function CheckPage() {
       }
     }
     return (
-      <Shell dialect={dialect}>
+      <Shell ownHeading dialect={dialect}>
         <h1 style={{ fontSize: "1.625rem", color: INK, margin: "12px 0 8px", lineHeight: 1.35 }}>可以让大家听到您的声音吗？</h1>
         <p style={{ ...text20, margin: "0 0 10px" }}>Can everyone hear your voice?</p>
         {/* The last sentence for non-adults is a promise: api/review/answer saves
@@ -158,7 +160,7 @@ export default function CheckPage() {
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <button type="button" disabled={saving} onClick={() => answerVoice(true)} style={{ ...bigButton, ...ANSWER_STYLE.correct }}>可以 Yes</button>
-          <button type="button" disabled={saving} onClick={() => answerVoice(false)} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "2px solid #CDBFA8" }}>不可以 No</button>
+          <button type="button" disabled={saving} onClick={() => answerVoice(false)} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)" }}>不可以 No</button>
         </div>
         {saveError && <p role="alert" style={{ ...text20, color: "#A3271F" }}>{saveError}</p>}
       </Shell>
@@ -170,7 +172,7 @@ export default function CheckPage() {
   // 4. After the set (or nothing left).
   if (i >= words.length) {
     return (
-      <Shell dialect={dialect}>
+      <Shell ownHeading dialect={dialect}>
         <h1 style={{ fontSize: "2.125rem", color: INK, margin: "24px 0 8px", textAlign: "center" }}>谢谢您！</h1>
         <p style={{ ...text20, textAlign: "center", fontSize: "1.375rem" }}>
           {words.length === 0
@@ -181,7 +183,7 @@ export default function CheckPage() {
           {words.length > 0 && (
             <button type="button" onClick={() => { setCheckedCount(0); load(dialectId); }} style={{ ...bigButton, ...ANSWER_STYLE.correct }}>再来十个 10 more</button>
           )}
-          <Link href="/" style={{ ...bigButton, background: "var(--folio)", color: INK, border: "2px solid #CDBFA8", textDecoration: "none" }}>今天到这里 Done for today</Link>
+          <Link href="/" style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)", textDecoration: "none" }}>今天到这里 Done for today</Link>
         </div>
       </Shell>
     );
@@ -264,7 +266,7 @@ export default function CheckPage() {
       {phase === "ask" && (
         <>
           {w.listen && (
-            <button type="button" onClick={listen} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "2px solid #CDBFA8", marginBottom: 18 }}>
+            <button type="button" onClick={listen} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)", marginBottom: 18 }}>
               <Play size={26} fill="currentColor" aria-hidden="true" /> 听一听 Listen
             </button>
           )}
@@ -301,7 +303,7 @@ export default function CheckPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {[["word", "字不对", "It's a different word"], ["sound", "读音不一样", "We say it differently"], ["meaning", "意思不对", "The meaning is wrong"]].map(([id, zh, en]) => (
               <button key={id} type="button" onClick={() => { setDraft({ problem: id }); setPhase("fix"); }}
-                style={{ ...bigButton, background: "var(--folio)", color: INK, border: "2px solid #B7791F", flexDirection: "column", gap: 2 }}>
+                style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid #B7791F", flexDirection: "column", gap: 2 }}>
                 <span>{zh}</span><span style={{ fontSize: "1.25rem", fontWeight: 600 }}>{en}</span>
               </button>
             ))}

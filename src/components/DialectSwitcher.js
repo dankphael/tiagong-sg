@@ -1,48 +1,45 @@
 'use client';
 
 import { useState, useRef, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { dialects } from "@/data/staticData";
-import { SealChip } from "@/components/ui";
+import DialectSeal from "@/components/DialectSeal";
 
-// In-header dialect picker: click the dialect name to switch in place. A
-// route change (router.push) fully remounts the learn page, which is what
-// resets every game's state when the learner switches dialects.
+// The page's title is also its dialect picker. Another dialect is another
+// page, so a switch resets every game's state.
 export default function DialectSwitcher({ dialect }) {
-  const router = useRouter();
   const [open, setOpen] = useState(false);
-  const ref = useRef(null);
+  const ref = useRef(null), button = useRef(null);
 
   useEffect(() => {
-    function onDocClick(e) { if (ref.current && !ref.current.contains(e.target)) setOpen(false); }
-    document.addEventListener('mousedown', onDocClick);
-    return () => document.removeEventListener('mousedown', onDocClick);
-  }, []);
+    if (!open) return;
+    const onDown = e => { if (!ref.current?.contains(e.target)) setOpen(false); };
+    const onKey = e => { if (e.key === "Escape") { setOpen(false); button.current?.focus(); } };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [open]);
 
   return (
-    <div ref={ref} style={{ position: "relative", flex: 1, display: "flex", alignItems: "center", gap: 4, minWidth: 0 }}>
-      <h1 className="learn-title">{dialect.name} <span aria-hidden="true">·</span> <span lang="zh" style={{ color: dialect.color, fontFamily: "var(--font-chinese)" }}>{dialect.chinese}</span></h1>
-      <button type="button" className="learn-switch" onClick={() => setOpen(o => !o)} aria-haspopup="menu" aria-expanded={open} aria-label="Switch dialect">
-        <ChevronDown size={22} aria-hidden style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
-      </button>
+    <div ref={ref} className="desk-title">
+      <h1>
+        <button ref={button} type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} title="Switch dialect">
+          {dialect.name} <span lang="zh" style={{ color: dialect.color }}>{dialect.chinese}</span>
+          <ChevronDown size={20} aria-hidden />
+        </button>
+      </h1>
       {open && (
-        <div style={{ position: "absolute", top: "100%", left: 0, marginTop: 8, background: "var(--folio)", borderRadius: "var(--radius-sharp)", border: "1px solid var(--color-border)", overflow: "hidden", zIndex: 20, minWidth: 240, maxWidth: "calc(100vw - 48px)" }}>
+        <ul className="desk-menu">
           {dialects.map(d => (
-            <button key={d.id} onClick={() => { setOpen(false); router.push(`/learn/${d.id}`); }}
-              style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "10px 14px", background: d.id === dialect.id ? `${d.color}12` : "white", border: "none", borderBottom: "1px solid var(--color-border)", cursor: "pointer", fontFamily: "inherit", textAlign: "left" }}>
-              <SealChip dialect={d} size="sm" />
-              <div>
-                <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-text)" }}>{d.name}</div>
-                <div style={{ fontSize: "0.875rem", color: d.color, fontFamily: "var(--font-chinese)" }}>{d.chinese}</div>
-              </div>
-            </button>
+            <li key={d.id}>
+              <Link href={`/learn/${d.id}`} onClick={() => setOpen(false)} aria-current={d.id === dialect.id ? "page" : undefined}>
+                <DialectSeal dialect={d} size={28} /> {d.name} <span lang="zh">{d.chinese}</span>
+              </Link>
+            </li>
           ))}
-          <button onClick={() => { setOpen(false); router.push('/learn'); }}
-            style={{ display: "block", width: "100%", padding: "10px 14px", background: "var(--color-surface)", border: "none", cursor: "pointer", fontFamily: "inherit", textAlign: "left", fontSize: "0.875rem", color: "var(--color-text-secondary)", fontWeight: 600 }}>
-            All dialects →
-          </button>
-        </div>
+          <li><Link href="/learn">All dialects →</Link></li>
+        </ul>
       )}
     </div>
   );

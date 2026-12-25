@@ -48,10 +48,10 @@ one('5.7 /welcome: step 2 starts at the top', async page => {
 
 one('5.7 /learn/hokkien: the Greetings count matches the deck', async page => {
   await openMode(page, 'flashcards');
-  const pill = await page.locator('main button', { hasText: /greetings/i }).filter({ hasText: /\d+\s*\/\s*\d+/ }).first().innerText();
+  const pill = await page.locator('main button', { hasText: /greetings/i }).filter({ hasText: /\d+ cards/ }).first().innerText();
   const deck = await page.locator('main').getByText(/Card\s+\d+\s*(\/|of)\s*\d+/i).first().innerText();
-  const n = Number(pill.match(/\/\s*(\d+)/)?.[1]), total = Number(deck.match(/(?:\/|of)\s*(\d+)/)?.[1]);
-  fail((!n || n !== total) && `the pill says ${n}, the deck ${total}`);
+  const n = Number(pill.match(/(\d+) cards/)?.[1]), total = Number(deck.match(/(?:\/|of)\s*(\d+)/)?.[1]);
+  fail((!n || n !== total) && `the topic button says ${n}, the deck ${total}`);
 });
 
 one('5.7 Speed Round: the question gives no sounds or romanisation', async page => {

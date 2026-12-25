@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Masthead from "@/components/Masthead";
 import ContactLink from "@/components/ContactLink";
 import { buildMetadata } from "@/lib/pageMetadata";
 import { TERMS_UPDATED } from "@/lib/terms";
@@ -23,8 +24,8 @@ const a = { color: "#A3271F", fontWeight: 600 };
 
 export default function TermsPage() {
   return (
-    <div style={{ maxWidth: 720, margin: "0 auto", padding: "40px 20px 56px" }}>
-      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", color: "#1B1511", margin: "0 0 6px" }}>Terms of use</h1>
+    <div className="reading">
+      <Masthead title="Terms of use" />
       <p style={{ ...p, color: "#5E4F3E" }}>Last updated: {TERMS_UPDATED}</p>
       <p style={p}>
         These are the rules for using tiagongSG (tiagongsg.com and the tiagongSG app). They&apos;re short and in plain

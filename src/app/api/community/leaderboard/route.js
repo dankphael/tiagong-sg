@@ -21,6 +21,8 @@ function rowToEntry(row, signedIn) {
     verified: !!row.verified,
     score: Number(row.score),
     rank: Number(row.rank),
+    // Learners: the dialect they chose. Builders: the one they add most to.
+    dialect: DIALECT_ID_BY_NAME[row.dialect] || row.dialect || null,
   };
 }
 
@@ -51,6 +53,7 @@ async function fetchBoard(board, dialect, from, to = null, limit = null) {
     }
     const result = await query(
       `SELECT u.id, u.first_name, u.last_name, ${creditColumns('u', { grouped: true })}, u.gender, u.role, u.verified,
+              MODE() WITHIN GROUP (ORDER BY ${DIALECT_OF_SOURCE}) AS dialect,
               SUM(xe.amount) AS score, RANK() OVER (ORDER BY SUM(xe.amount) DESC) AS rank
        FROM xp_events xe
        JOIN users u ON u.id = xe.user_id
@@ -66,7 +69,7 @@ async function fetchBoard(board, dialect, from, to = null, limit = null) {
   let dialectClause = '';
   if (dialect) { params.push(dialect); dialectClause = `AND u.dialect_group = $${params.length}`; }
   const result = await query(
-    `SELECT u.id, u.first_name, u.last_name, ${creditColumns('u', { grouped: true })}, u.gender, u.role, u.verified,
+    `SELECT u.id, u.first_name, u.last_name, ${creditColumns('u', { grouped: true })}, u.gender, u.role, u.verified, u.dialect_group AS dialect,
             COALESCE(SUM(xe.amount), 0) AS score,
             RANK() OVER (ORDER BY COALESCE(SUM(xe.amount), 0) DESC) AS rank
      FROM users u
@@ -95,7 +98,7 @@ async function fetchVoices(from, to, signedIn) {
      ORDER BY d.dialect, score DESC`,
     [from, to]
   );
-  return result.rows.map(r => ({ dialect: r.dialect, ...rowToEntry(r, signedIn) }));
+  return result.rows.map(r => rowToEntry(r, signedIn));
 }
 
 // GET ?board=learners|builders&dialect=<display name, optional> — public

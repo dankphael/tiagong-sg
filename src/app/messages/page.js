@@ -76,7 +76,7 @@ export default function MessagesPage({ searchParams }) {
   );
 
   const connectionCard = (c, lapsed) => (
-    <div key={c.id} className="card" style={{ padding: 20, opacity: lapsed ? 0.75 : 1 }}>
+    <div key={c.id} className="card" style={{ padding: "20px 0", opacity: lapsed ? 0.75 : 1 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, marginBottom: 10 }}>
         <Link href={`/member/${c.connected_user_id}`} style={{ fontWeight: 700, fontSize: "1rem", color: "var(--color-text)", textDecoration: "none" }}>{c.connected_user_name}</Link>
         <span className={`person-tag${c.connected_user_role === "mentor" || c.connected_user_role === "both" ? " person-tag--sinseh" : ""}`}>
@@ -129,7 +129,7 @@ export default function MessagesPage({ searchParams }) {
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
           {conn.error && !removeConfirm && (
-            <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: "var(--radius-sharp)", padding: "12px 16px", fontSize: "0.875rem" }}>{conn.error}</div>
+            <div role="alert" style={{ color: "#A3271F", padding: "12px 0", fontSize: "0.875rem" }}>{conn.error}</div>
           )}
 
           {incoming.length > 0 && (
@@ -146,7 +146,7 @@ export default function MessagesPage({ searchParams }) {
                         <span className="person-tag">{ROLE_LABEL[r.role] || "Member"}</span>
                       </div>
                       {r.message && (
-                        <blockquote style={{ margin: "10px 0 0", fontSize: "0.875rem", color: "var(--color-text-muted)", fontStyle: "italic", background: "var(--color-surface-warm)", borderRadius: "var(--radius-sharp)", padding: "8px 12px" }}>
+                        <blockquote style={{ margin: "10px 0 0", fontSize: "0.875rem", color: "var(--color-text-muted)", fontStyle: "italic", padding: "8px 0" }}>
                           &ldquo;{r.message}&rdquo;
                         </blockquote>
                       )}
@@ -210,7 +210,7 @@ export default function MessagesPage({ searchParams }) {
               This disconnects you from <strong>{removeConfirm.name}</strong>{" "}and permanently deletes your chat history with them. You can send a new request later, but the old conversation can&apos;t be recovered.
             </p>
             {conn.error && (
-              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: "var(--radius-sharp)", padding: "10px 14px", fontSize: "0.875rem", marginBottom: 16 }}>{conn.error}</div>
+              <div role="alert" style={{ color: "#A3271F", padding: "10px 0", fontSize: "0.875rem", marginBottom: 16 }}>{conn.error}</div>
             )}
             <div style={{ display: "flex", gap: 12 }}>
               <button type="button" className="btn-secondary" style={{ flex: 1 }} onClick={closeRemove}>Cancel</button>

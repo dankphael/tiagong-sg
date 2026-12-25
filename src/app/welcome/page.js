@@ -12,6 +12,8 @@ import { staticPhraseId } from "@/lib/wordId";
 import { guestRecordingOn } from "@/lib/guestRecording";
 import HearItButton from "@/components/HearItButton";
 import FlipCard from "@/components/games/FlipCard";
+import { Meter } from "@/components/games/GameShared";
+import DialectSeal from "@/components/DialectSeal";
 import Image from "next/image";
 
 // "Thank you" in each dialect: the word the last step offers to record with
@@ -84,109 +86,85 @@ export default function WelcomePage() {
     }
   }
 
-  return (
-    <div style={{ maxWidth: 640, margin: "0 auto", padding: "24px 20px 48px", minHeight: "70vh" }}>
-      {/* Progress dots */}
-      <div style={{ display: "flex", gap: 8, justifyContent: "center", marginBottom: 20 }}>
-        {STEPS.map((s, i) => (
-          <div key={s} style={{ width: 8, height: 8, borderRadius: "50%", background: i <= step ? "var(--color-primary)" : "var(--color-border)" }} />
-        ))}
-      </div>
+  const word = microCards[cardIndex];
 
-      {/* Step 0: Pick a dialect */}
+  return (
+    <div className="page-sheet welcome">
+      <p className="stamp" aria-live="polite">Step {step + 1} of {STEPS.length}</p>
+
+      {/* Step 1: pick a dialect */}
       {step === 0 && (
-        <div>
-          <div className="welcome-art welcome-art--short">
-            <Image src="/images/onboard-learn.webp" alt="" fill sizes="(max-width: 640px) 100vw, 592px" preload />
-          </div>
-          <div style={{ textAlign: "center", marginBottom: 32 }}>
-            <div className="eyebrow" style={{ marginBottom: 8 }}>Welcome to tiagongSG</div>
-            <h1 className="display-1" style={{ fontSize: "2.25rem", marginBottom: 12 }}>Pick a dialect to start</h1>
-            <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem" }}>
-              A language lost is a worldview lost — you can always explore the others later.
-            </p>
-          </div>
-          <div className="welcome-dialects">
-            {dialects.map(d => (
-              <button key={d.id} type="button" className="card card-hover welcome-dialect" onClick={() => pickDialect(d)}>
-                <Image src={`/images/emblem-${d.id}.webp`} alt="" width={64} height={64} />
-                <span>
-                  <strong>{d.name}</strong> <span lang="zh" style={{ whiteSpace: "nowrap", display: "inline-block", color: d.color, fontFamily: "var(--font-chinese)" }}>{d.chinese}</span>
-                  <span className="welcome-speakers">{d.speakers}</span>
-                </span>
-              </button>
-            ))}
-          </div>
-          <div style={{ textAlign: "center", marginTop: 24 }}>
-            <button className="btn-ghost" onClick={skip}>Skip for now</button>
+        <div className="welcome-split">
+          <div className="welcome-art"><Image src="/images/onboard-learn.webp" alt="" fill sizes="(max-width: 767px) 100vw, 520px" preload /></div>
+          <div>
+            <h1>Pick a dialect to start</h1>
+            <p>A language lost is a worldview lost. You can always explore the others later.</p>
+            <ul className="ledger">
+              {dialects.map(d => (
+                <li key={d.id}>
+                  <button type="button" className="ledger-row" onClick={() => pickDialect(d)}>
+                    <DialectSeal dialect={d} size={40} />
+                    <span className="ledger-main"><span className="ledger-title">{d.name} <span lang="zh" style={{ color: d.color }}>{d.chinese}</span></span></span>
+                    <span className="ledger-go" aria-hidden>→</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button type="button" className="btn-text-rule" onClick={skip}>Skip for now</button>
           </div>
         </div>
       )}
 
-      {/* Step 1: Micro-lesson */}
-      {step === 1 && dialect && microCards.length > 0 && (
-        <div>
-          <div style={{ textAlign: "center", marginBottom: 20 }}>
-            <h1 className="eyebrow" style={{ marginBottom: 6 }}>{dialect.name} · Greetings</h1>
-            <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Card {cardIndex + 1} of {microCards.length}</div>
-          </div>
-          <div className="progress" style={{ marginBottom: 24 }}>
-            <div className="progress-fill" style={{ width: `${((cardIndex + 1) / microCards.length) * 100}%`, background: dialect.color }} />
-          </div>
+      {/* Step 2: three greetings */}
+      {step === 1 && word && (
+        <div className="welcome-lesson">
+          <h1>{dialect.name} greetings</h1>
+          <Meter value={cardIndex + 1} total={microCards.length} />
           <FlipCard flipped={flipped} onFlip={() => setFlipped(!flipped)}
+            chop={{ name: dialect.chinese, n: cardIndex + 1, total: microCards.length }}
             front={<>
-              <div className="flashcard-hint">Tap to reveal meaning</div>
-              <div className="flashcard-word romanized" style={{ color: dialect.color }}>{microCards[cardIndex]?.phrase}</div>
-              <div className="flashcard-hanzi">{microCards[cardIndex]?.chinese}</div>
+              <div className="flashcard-word romanized">{word.phrase}</div>
+              <div className="flashcard-hanzi">{word.chinese}</div>
             </>}
             back={<>
-              <div className="flashcard-meaning">{microCards[cardIndex]?.meaning}</div>
-              <div className="flashcard-roman" style={{ color: dialect.color }}>{microCards[cardIndex]?.romanisation}</div>
+              <div className="flashcard-meaning">{word.meaning}</div>
+              <div className="flashcard-roman">{word.romanisation}</div>
             </>}
-            audio={<HearItButton align="center" wordId={staticPhraseId(dialect.id, "greetings", microCards[cardIndex]?.phrase || "")}
-              dialect={dialect.id} phrase={microCards[cardIndex]?.phrase} className="btn-tts flashcard-hear" />} />
-          <button className="btn-primary btn-lg btn-wide" onClick={onKnowCard} style={{ marginTop: 16 }}>
-            {cardIndex < microCards.length - 1 ? "Next phrase" : "Finish"} <ArrowRight size={16} />
+            audio={<HearItButton align="center" wordId={staticPhraseId(dialect.id, "greetings", word.phrase)}
+              dialect={dialect.id} phrase={word.phrase} className="btn btn-rule" />} />
+          <button type="button" className="btn btn-ink btn-lg btn-wide" onClick={onKnowCard}>
+            {cardIndex < microCards.length - 1 ? "Next phrase" : "Finish"} <ArrowRight size={16} aria-hidden />
           </button>
         </div>
       )}
 
-      {/* Step 2: You're in — soft finish, no sign-up gate */}
+      {/* Step 3: a soft finish, with no need to sign up */}
       {step === 2 && (
-        <div style={{ textAlign: "center" }}>
-          <div className="welcome-art">
-            <Image src="/images/welcome-complete-voices.webp" alt="A Singaporean grandmother and grandchild smiling over kopi while recording a dialect greeting together" fill sizes="(max-width: 768px) 92vw, 520px" preload />
+        <div className="welcome-split">
+          <div className="welcome-art welcome-art--paper">
+            <Image src="/images/welcome-complete-voices.webp" alt="A Singaporean grandmother and grandchild smiling over kopi while recording a dialect greeting together" fill sizes="(max-width: 767px) 100vw, 520px" preload />
           </div>
-          <div className="eyebrow" style={{ marginBottom: 8 }}>Nice work!</div>
-          <h1 className="display-1" style={{ fontSize: "2rem", marginBottom: 12 }}>+{earnedXp} points earned</h1>
-          <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem", marginBottom: 28 }}>
-            You&apos;re ready to keep going in {dialect?.name || "your dialect"}.
-          </p>
-          <button className="btn-primary" onClick={goLearn} style={{ width: "100%", marginBottom: 12 }}>
-            Start learning {dialect?.name} <ArrowRight size={16} />
-          </button>
-          {FAMILY_WORD[dialectId] && (
-            <Link href={`/record/${FAMILY_WORD[dialectId]}`} onClick={markIntroSeen} className="btn-secondary welcome-record">
-              <Mic size={18} aria-hidden="true" /> Record 1 greeting with your family <span aria-hidden="true">→</span>
-            </Link>
-          )}
-          <p style={{ color: "var(--color-text-secondary)", fontSize: "1rem", lineHeight: 1.55, margin: "10px 0 20px" }}>
-            Ask someone at home how they say &quot;thank you&quot;. {guestRecordingOn() ? "You don't need an account, but the speaker must be 18 or older."
-              : <>Sign in to record it, or <Link href={`/signin?next=${encodeURIComponent("/profile#family-link")}`} onClick={markIntroSeen} style={{ color: "#A3271F", fontWeight: 600 }}>make a family link</Link> so they can record without signing in.</>}
-          </p>
-          <div style={{ paddingTop: 20, borderTop: "1px solid var(--color-border)" }}>
-            <p style={{ color: "var(--color-text-muted)", fontSize: "0.875rem", marginBottom: 14 }}>
-              Want to save this progress across devices? Sign in — totally optional.
-            </p>
-            <AgeGatedSignIn>
-              <div style={{ display: "flex", justifyContent: "center" }}>
-                <GoogleLogin
-                  onSuccess={onSignIn}
-                  onError={() => setAuthError("Google sign-in failed")}
-                  text="signup_with"
-                />
+          <div>
+            <h1>+{earnedXp} points earned</h1>
+            <p>Nice work! You&apos;re ready to keep going in {dialect?.name || "your dialect"}.</p>
+            <button type="button" className="btn btn-ink btn-lg" onClick={goLearn}>Start learning {dialect?.name} <ArrowRight size={16} aria-hidden /></button>
+            {FAMILY_WORD[dialectId] && (
+              <div className="welcome-part">
+                <h2>Record 1 greeting with your family</h2>
+                <p>
+                  Ask someone at home how they say &quot;thank you&quot;. {guestRecordingOn() ? "You don't need an account, but the speaker must be 18 or older."
+                    : <>Sign in to record it, or <Link href={`/signin?next=${encodeURIComponent("/profile#family-link")}`} onClick={markIntroSeen}>make a family link</Link> so they can record without signing in.</>}
+                </p>
+                <Link href={`/record/${FAMILY_WORD[dialectId]}`} onClick={markIntroSeen} className="btn btn-rule"><Mic size={18} aria-hidden /> Record &quot;thank you&quot; →</Link>
               </div>
-            </AgeGatedSignIn>
+            )}
+            <div className="welcome-part">
+              <h2>Keep your progress</h2>
+              <p>Want to save this progress across devices? Sign in. It&apos;s optional.</p>
+              <AgeGatedSignIn>
+                <GoogleLogin onSuccess={onSignIn} onError={() => setAuthError("Google sign-in failed")} text="signup_with" />
+              </AgeGatedSignIn>
+            </div>
           </div>
         </div>
       )}

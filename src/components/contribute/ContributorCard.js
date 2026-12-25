@@ -23,8 +23,8 @@ export default function ContributorCard({ userId }) {
   const rank = getContribRank(xp);
   const next = getNextContribRank(xp);
   return (
-    <div className="card" style={{ padding: 24 }}>
-      <div style={{ fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 12 }}>Contributor</div>
+    <div className="card" style={{ padding: "24px 0" }}>
+      <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", fontWeight: 600, color: "var(--ink)", marginBottom: 12 }}>Contributor</div>
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
         {rank && <span lang="zh" style={{ fontFamily: "var(--font-chinese-display)", fontSize: "1.625rem", color: "var(--color-primary)", lineHeight: 1 }}>{rank.chinese}</span>}
         <div>

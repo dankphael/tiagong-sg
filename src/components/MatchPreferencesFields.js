@@ -11,7 +11,7 @@ function PillGroup({ options, selected, onToggle, multi, labelKey = "label", emo
         const checked = multi ? (selected || []).includes(opt.id) : selected === opt.id;
         return (
           <button key={opt.id} type="button" onClick={() => onToggle(opt.id, checked)}
-            style={{ padding: "8px 16px", borderRadius: "var(--radius-sharp)", border: "2px solid " + (checked ? "#A3271F" : "#E3D7C3"), background: checked ? "#F8E9E4" : "white", color: checked ? "#A3271F" : "#5E4F3E", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
+            style={{ padding: "8px 16px", borderRadius: "var(--radius-sharp)", border: "1px solid " + (checked ? "#A3271F" : "var(--rule-strong)"), background: checked ? "var(--folio)" : "transparent", color: checked ? "#A3271F" : "#5E4F3E", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
             {emojiKey && opt[emojiKey] ? opt[emojiKey] + " " : (checked ? "✓ " : "")}{opt[labelKey]}
           </button>
         );

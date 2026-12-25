@@ -6,7 +6,6 @@ import { GoogleLogin } from "@react-oauth/google";
 import Image from "next/image";
 import VoiceRightsNote from "@/components/VoiceRightsNote";
 import ConsentNote from "@/components/ConsentNote";
-import { BookOpen, PenLine, Handshake } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import SignUpForm, { Bi, SignUpError } from "@/components/SignUpForm";
 import { signUpError, SIGN_IN_LINE } from "@/lib/signUpCopy";
@@ -16,9 +15,9 @@ import { safeNext } from "@/lib/safeNext";
 import { AgeGatedSignIn } from "@/components/AgeGate";
 
 const BENEFITS = [
-  { icon: BookOpen, text: "Save your streak and points across devices" },
-  { icon: PenLine, text: "Contribute words, examples, and recordings" },
-  { icon: Handshake, text: "Learn alongside your family and other learners" },
+  "Save your streak and points across devices",
+  "Contribute words, examples, and recordings",
+  "Learn alongside your family and other learners",
 ];
 
 function SignInContent() {
@@ -76,28 +75,15 @@ function SignInContent() {
   // benefits, so the first question is on the first screen.
   const fromWord = /^\/(record\/|word\/|dictionary\?(.*&)?word=)/.test(next || "");
 
-  return (
-    <div className={`signin-wrap${fromWord ? " signin-wrap--short" : ""}`}>
-      {!fromWord && <div className="signin-art" aria-hidden="true">
-        <Image src="/images/page-signin.webp" alt="" fill sizes="(max-width: 768px) 100vw, 480px" preload />
-      </div>}
-      <div className="card signin-card" style={{ padding: 36, textAlign: "center" }}>
-        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", fontWeight: 600, color: "#1B1511", marginBottom: 8 }}>Sign in to tiagongSG</h1>
-        {!fromWord && <p style={{ color: "#6E5B46", fontSize: "0.9375rem", marginBottom: 24 }}>
-          <Bi t={SIGN_IN_LINE} />
-        </p>}
-
-        {!fromWord && <div style={{ textAlign: "left", marginBottom: 28, display: "flex", flexDirection: "column", gap: 10 }}>
-          {BENEFITS.map(({ icon: Icon, text }, i) => (
-            <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: "0.875rem", color: "#5E4F3E" }}>
-              <Icon size={16} color="#A3271F" style={{ flexShrink: 0 }} /> {text}
-            </div>
-          ))}
-        </div>}
+  const panel = (
+      <div className={`signin-panel${fromWord ? " signin-panel--short" : ""}`}>
+        <h1>Sign in to tiagongSG</h1>
+        {!fromWord && <p className="signin-lead"><Bi t={SIGN_IN_LINE} /></p>}
+        {!fromWord && <ul className="signin-benefits">{BENEFITS.map(text => <li key={text}>{text}</li>)}</ul>}
 
         {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ? (
           <AgeGatedSignIn>
-            <div style={{ display: "flex", justifyContent: "center" }}>
+            <div style={{ display: "flex", justifyContent: "flex-start" }}>
               <GoogleLogin
                 onSuccess={onGoogleSuccess}
                 onError={() => setAuthError("Google sign-in failed")}
@@ -106,9 +92,9 @@ function SignInContent() {
             </div>
           </AgeGatedSignIn>
         ) : (
-          <div style={{ padding: 12, background: "#F5F0EA", borderRadius: "var(--radius-sharp)", color: "#5E4F3E", fontSize: "0.875rem" }}>
+          <p className="signin-lead">
             Sign-in is temporarily unavailable — please check back soon.
-          </div>
+          </p>
         )}
 
         <VoiceRightsNote />
@@ -117,6 +103,14 @@ function SignInContent() {
 
         {authError && <SignUpError error={signUpError(authError)} />}
       </div>
+  );
+  if (fromWord) return panel;
+  return (
+    <div className="signin-split">
+      <div className="signin-split-art" aria-hidden="true">
+        <div><Image src="/images/page-signin.webp" alt="" fill sizes="(max-width: 767px) 100vw, 50vw" preload /></div>
+      </div>
+      {panel}
     </div>
   );
 }

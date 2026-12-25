@@ -17,7 +17,7 @@ export const MODES = [
 export const ROUTES = [
   '/', '/welcome', '/learn', ...DIALECTS.map(d => `/learn/${d}`), '/dictionary', `/dictionary?word=${WORD}`, '/singlish',
   '/associations', '/community', '/community/leaderboard', '/community/people', '/community/people?show=sinsehs', '/about',
-  '/contribute', '/signin', '/family', '/privacy', '/terms', '/how-we-write', '/member/2', '/sprint', '/sprint/hokkien',
+  '/contribute', '/signin', '/family', '/privacy', '/terms', '/how-we-write', '/member/<code>', '/member/2', '/sprint', '/sprint/hokkien',
   `/record/${WORD}`, `/word/fdb18a9d-72fd-4293-bc84-826a97b4a584`, '/delete-account', '/offline', '/check',
 ].map(path => ({ path })).concat(
   [{ path: '/no-such-page', status: 404 }],
@@ -58,7 +58,7 @@ export async function open(page, path, { status = 200, as } = {}) {
     const tokens = JSON.parse(process.env.PART5_TOKENS);
     await page.addInitScript(t => localStorage.setItem('auth_token', t), tokens[as]);
   }
-  const res = await page.goto(path, { waitUntil: 'load' });
+  const res = await page.goto(path.replace('<code>', process.env.PART5_MEMBER), { waitUntil: 'load' });
   if (res.status() !== status) fail(`${path} answered ${res.status()}, not ${status}`);
   await settle(page);
 }

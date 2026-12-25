@@ -20,37 +20,30 @@ export default function LearnIndexPage() {
   }, []);
 
   return (
-    <div style={{ maxWidth: 960, margin: "0 auto", padding: "40px 20px 0" }}>
-      <Masthead title="Choose a dialect" chinese="学方言">
+    <div className="page-sheet">
+      <Masthead title="Choose a dialect" chinese="学方言"
+        action={dialect && !mode && <Link href={`/learn/${dialect.id}`} className="btn btn-ink">Continue {dialect.name} →</Link>}>
         Flashcards, fill-in-the-blank and a daily challenge for each one. Pick the dialect your family speaks, or the one you&apos;re curious about.
       </Masthead>
-      {mode && (
-        <p className="learn-mode-hint" role="status">
-          Pick a dialect to start <strong>{LEARN_MODE_LABELS[mode]}</strong>.
-        </p>
-      )}
-      {dialect && !mode && (
-        <Link href={`/learn/${dialect.id}`} className="learn-continue" style={{ "--seal-color": dialect.color }}>
-          Continue {dialect.name} →
-        </Link>
-      )}
+      {mode && <p className="learn-mode-hint" role="status">Pick a dialect to start <strong>{LEARN_MODE_LABELS[mode]}</strong>.</p>}
       <div className="learn-grid">
         {dialects.map(d => {
           const cardMode = hasLearnMode(mode, d.id) ? mode : null;
           const started = Object.keys(progress).some(k => k.startsWith(d.id));
           return (
-            <Link key={d.id} href={cardMode ? `/learn/${d.id}?mode=${cardMode}` : `/learn/${d.id}`} className="learn-card" style={{ "--seal-color": d.color }}>
-              <Image src={`/images/emblem-${d.id}.webp`} alt="" width={96} height={96} className="learn-card-emblem" />
-              <div>
-                <div className="learn-card-name">{d.name} <span lang="zh">{d.chinese}</span></div>
-                <p className="learn-card-desc">{d.description}</p>
-                <div className="learn-card-meta">{d.origin} · {d.speakers}</div>
-                <div className="learn-card-cta">{cardMode ? `Start ${LEARN_MODE_LABELS[cardMode]} →` : started ? "Continue where you left off →" : "Start →"}</div>
-              </div>
+            <Link key={d.id} href={cardMode ? `/learn/${d.id}?mode=${cardMode}` : `/learn/${d.id}`} className="learn-plate" style={{ "--seal-color": d.color }}>
+              <Image src={`/images/dialect-${d.id}.webp`} alt="" width={240} height={240} sizes="(max-width: 767px) 30vw, 200px" />
+              <span>
+                <strong>{d.name} <span lang="zh">{d.chinese}</span></strong>
+                <span className="learn-plate-desc">{d.description}</span>
+                <span className="learn-plate-meta">{d.homeland} · {d.share}</span>
+                <span className="learn-plate-go">{cardMode ? `Start ${LEARN_MODE_LABELS[cardMode]} →` : started ? "Continue where you left off →" : "Start →"}</span>
+              </span>
             </Link>
           );
         })}
       </div>
+      <p className="learn-source">Share of Singapore&apos;s Chinese residents by dialect group, Census 2020.</p>
     </div>
   );
 }

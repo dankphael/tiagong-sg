@@ -2,6 +2,7 @@ import Script from "next/script";
 import { TEXT_SCALE_BOOT } from "@/lib/textSize";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./print-pages.css";
 import { AppProvider } from "@/components/AppProvider";
 import { Nav } from "@/components/Nav";
 import MobileTabBar from "@/components/MobileTabBar";

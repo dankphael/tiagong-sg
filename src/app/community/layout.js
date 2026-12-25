@@ -10,7 +10,7 @@ export const metadata = buildMetadata({
 
 export default function CommunityLayout({ children }) {
   return (
-    <div className="community-page">
+    <div className="page-sheet community">
       <Masthead title="The tiagongSG kampung" chinese="社群">
         See what everyone is recording, find a Sin Seh or a fellow learner, and keep the dialects alive together.
       </Masthead>
