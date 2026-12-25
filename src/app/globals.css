@@ -1073,6 +1073,7 @@ a.happening-row:hover { background: var(--color-surface-warm); }
 .tab-btn, .pill-toggle button { min-height: 44px; }
 .chip-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .filter-chip {
+  min-height: 44px;
   padding: 7px 14px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-surface);
   color: var(--color-text-muted); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
 }
