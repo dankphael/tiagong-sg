@@ -247,7 +247,6 @@
 .reading { max-width: 760px; margin: 0 auto; padding: 0 20px 56px; }
 
 /* ── Notes that used to be tinted boxes ── */
-.consent-note { padding: 12px 0 0 !important; border: 0 !important; border-top: 1px solid var(--rule) !important; background: none !important; font-size: 1rem !important; }
 .hww .hww-lede { padding: 0; background: none; }
 .hww-systems { gap: 0; border-top: 1px solid var(--rule); }
 .hww-system { padding: 20px 0; border: 0; border-bottom: 1px solid var(--rule); background: none; }
