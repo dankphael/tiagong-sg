@@ -187,7 +187,7 @@ export default function AddWordFlow({ initialQuery = "", onCancel, onDone, onRec
             <div>
               <label htmlFor="aw-traditional" className="flow-label">Chinese characters <span className="flow-optional">if you know them</span></label>
               <input id="aw-traditional" className="input" lang="zh" value={form.traditional} onChange={e => set("traditional", e.target.value)}
-                placeholder={example?.chinese || "漢字"} />
+                placeholder={example?.chinese || "汉字"} />
             </div>
           </div>
           <label htmlFor="aw-english" className="flow-label">What it means in English</label>
@@ -216,7 +216,7 @@ export default function AddWordFlow({ initialQuery = "", onCancel, onDone, onRec
         <>
           <h2 id="add-word-title" className="flow-title">Say <span className="romanized">{form.romanized || form.traditional}</span> out loud?</h2>
           <p className="flow-hint" style={{ marginTop: 0 }}>
-            A word with its sound is far more useful to learners. Recording it earns <strong>+{XP.audioBonus} XP</strong>{" "}extra when it&apos;s approved.
+            A word with its sound is far more useful to learners. Recording it earns <strong>+{XP.audioBonus} points</strong>{" "}extra when it&apos;s approved.
           </p>
           <AudioRecorder onAudioReady={setClip} onClear={() => setClip(null)} />
           {error && <div role="alert" className="flow-error">{error}</div>}
@@ -232,7 +232,7 @@ export default function AddWordFlow({ initialQuery = "", onCancel, onDone, onRec
       )}
 
       <p className="flow-xp">
-        Earns <strong>+{XP.now} XP</strong> now and <strong>+{XP.confirmed}</strong> when a custodian approves it{step === 2 ? <>, plus <strong>+{XP.audioBonus}</strong> with a recording</> : null}.
+        Earns <strong>+{XP.now} points</strong> now and <strong>+{XP.confirmed}</strong> when a custodian approves it{step === 2 ? <>, plus <strong>+{XP.audioBonus}</strong> with a recording</> : null}.
       </p>
     </section>
   );

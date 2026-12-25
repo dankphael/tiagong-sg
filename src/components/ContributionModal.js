@@ -113,15 +113,14 @@ export default function ContributionModal({ word, type, onClose }) {
         showToast(data.error || "Failed to submit", "error");
       } else {
         if (audioFields.audioData) countRecording();
+        let lead = "Thanks! A Language Custodian will review your submission.";
         if (data.status === "review_only") {
-          showToast("Thanks! Only the people checking words can hear it.", "success");
+          lead = "Thanks! Only the people checking words can hear it.";
         } else if (INSTANT_PUBLISH_TYPES.includes(type)) {
-          showToast("Published! The community can now see and vote on it.", "success");
+          lead = "Published! The community can now see and vote on it.";
           refreshOverlay();
-        } else {
-          showToast("Thanks! A Language Custodian will review your submission.", "success");
         }
-        giveXp(data, type === "error_flag" ? null : "thanks for adding to the archive");
+        giveXp(data, type === "error_flag" ? null : "thanks for adding to the archive", lead);
         onClose();
       }
     } catch (e) {
@@ -140,7 +139,7 @@ export default function ContributionModal({ word, type, onClose }) {
   }
 
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 200, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
+    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 105, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
       onClick={onClose}>
       <div ref={containerRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}
         style={{ background: "white", borderRadius: 20, padding: "clamp(20px, 5vw, 32px)", maxWidth: 460, width: "100%", maxHeight: "85vh", overflowY: "auto", boxShadow: "0 8px 40px rgba(0,0,0,0.2)", outline: "none" }}

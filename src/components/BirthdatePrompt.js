@@ -62,7 +62,7 @@ export default function BirthdatePrompt() {
 function Sheet({ children }) {
   return (
     <div role="dialog" aria-modal="true" aria-label="您的年龄 Your age"
-      style={{ position: "fixed", inset: 0, background: "rgba(27,21,17,0.55)", zIndex: 1000, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
+      style={{ position: "fixed", inset: 0, background: "rgba(27,21,17,0.55)", zIndex: 115, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
       <div className="card" style={{ width: "100%", maxWidth: 460, margin: 12, padding: 24, maxHeight: "90vh", overflowY: "auto" }}>
         {children}
       </div>

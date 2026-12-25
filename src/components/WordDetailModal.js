@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { X, Mic, Bookmark, Share2, PenLine, MessageSquarePlus, Flag } from "lucide-react";
+import { X, Bookmark, Share2, PenLine, MessageSquarePlus, Flag, Repeat } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { useModalA11y } from "@/lib/useModalA11y";
 import VariantChips from "@/components/VariantChips";
@@ -11,6 +11,8 @@ import QuickFix from "@/components/check/QuickFix";
 import WordComments from "@/components/WordComments";
 import HearItButton, { topPronunciation } from "@/components/HearItButton";
 import { DraftBadge, DraftNote, RealVoiceBadge, isDraftEntry } from "@/components/ui";
+import { RecordMicIcon } from "@/components/icons";
+import { categoryName } from "@/components/DictionaryFilters";
 import { romanisationSystemName } from "@/lib/romanisation";
 import { useCheckStatus, CheckedBadge } from "@/lib/useCheckStatus";
 
@@ -53,60 +55,57 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  const { containerRef, titleId } = useModalA11y(onClose, { active: mounted && !!word });
+  const { containerRef, titleId } = useModalA11y(onClose, { active: mounted && !!word, focusPanel: true });
 
   if (!word || !mounted) return null;
 
-  const voice = topPronunciation(word.variants);
-  const hasVoice = !!voice;
+  const hasVoice = !!topPronunciation(word.variants);
   const definitions = fullWord?.definitions?.length > 0 ? fullWord.definitions : null;
   const pronunciations = fullWord?.pronunciations || [];
   const synonyms = fullWord?.synonyms || [];
   const relatedWords = fullWord?.related_words || [];
 
   return createPortal(
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 150, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
-      onClick={onClose}>
-      {/* Title and buttons stay at the top, Hear it and Record it at the
-          bottom; only the part between them scrolls. */}
+    <div className="word-modal-backdrop" onClick={onClose}>
+      {/* The labels and round buttons stay at the top, Hear it and Record it
+          at the bottom; only the part between them scrolls. Focus starts on
+          the panel, so no button looks chosen. On phones it's a bottom sheet. */}
       <div ref={containerRef} role="dialog" aria-modal="true" aria-labelledby={word.chinese ? `${titleId} ${titleId}-say` : titleId} tabIndex={-1}
         className="word-modal" onClick={e => e.stopPropagation()}>
         <div className="word-modal-head">
-          {/* Characters first, romanisation once below, as on /word. An entry
-              with no characters has its romanisation as the title. */}
-          {word.chinese
-            ? <h2 id={titleId} lang="zh-Hant" className="word-hanzi word-modal-title">{word.chinese}</h2>
-            : <h2 id={titleId} className="romanized word-modal-title word-modal-title--roman">{word.phrase}</h2>}
+          <div className="dict-card-chips">
+            <span className="tag" style={{ color: word.dialectColor, background: `${word.dialectColor}16`, borderColor: `${word.dialectColor}50` }}>{word.dialectName}</span>
+            <span className="tag">{categoryName(word.category)}</span>
+            {word.isCommunity && <span className="tag tag--jade">Community</span>}
+            {hasVoice && <RealVoiceBadge />}
+            {showDraft && <DraftBadge />}
+            <CheckedBadge status={checkStatus} />
+          </div>
           <div className="word-modal-tools">
-            <button type="button" onClick={onToggleSave} aria-label={isSaved ? "Remove from saved" : "Save this entry"} aria-pressed={!!isSaved}
+            <button type="button" className="round-btn" onClick={onToggleSave} aria-label={isSaved ? "Remove from saved" : "Save this entry"} aria-pressed={!!isSaved}
               style={isSaved ? { color: "var(--color-jade)" } : undefined}>
               <Bookmark size={20} fill={isSaved ? "currentColor" : "none"} />
             </button>
-            <button type="button" onClick={handleShare} aria-label="Send to family" title="Send to family"><Share2 size={20} /></button>
-            <button type="button" onClick={onClose} aria-label="Close"><X size={22} /></button>
+            {/* Phones open the share sheet, which has Copy in it; computers copy the link. */}
+            <button type="button" className="round-btn" onClick={handleShare} aria-label="Copy link or send to family" title="Copy link or send to family"><Share2 size={20} /></button>
+            <button type="button" className="round-btn" onClick={onClose} aria-label="Close"><X size={22} /></button>
           </div>
-          {word.chinese && <p id={`${titleId}-say`} className="romanized word-say word-modal-say">{word.phrase}</p>}
         </div>
 
         {/* Focusable so arrow keys can scroll it. */}
         <div className="word-modal-body" tabIndex={0} role="group" aria-label="Word details">
-        <div style={{ display: "flex", gap: 6, marginBottom: 12, flexWrap: "wrap" }}>
-          <span style={{ background: `${word.dialectColor}16`, border: `1.5px solid ${word.dialectColor}50`, borderRadius: 20, padding: "3px 10px", fontSize: "0.875rem", color: word.dialectColor, fontWeight: 700, letterSpacing: 0.3 }}>
-            {word.dialectName}
-          </span>
-          <span style={{ background: "#EFE6D6", borderRadius: 20, padding: "3px 10px", fontSize: "0.875rem", color: "#6E5B46" }}>{word.category}</span>
-          {word.isCommunity && (
-            <span style={{ background: "#EAFAF1", border: "1.5px solid #2F6B5A50", borderRadius: 20, padding: "3px 10px", fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 700 }}>Community</span>
-          )}
-          {hasVoice && <RealVoiceBadge />}
-          {showDraft && <DraftBadge />}
-          <CheckedBadge status={checkStatus} />
-        </div>
+        {/* Characters first, then the romanisation. An entry with no characters
+            has its romanisation as the title. */}
+        {word.chinese
+          ? <h2 id={titleId} lang="zh-Hant" className="word-modal-title">{word.chinese}</h2>
+          : <h2 id={titleId} className="romanized word-modal-say">{word.phrase}</h2>}
+        {word.chinese && <p id={`${titleId}-say`} className="romanized word-modal-say">{word.phrase}</p>}
+        <p className="word-modal-meaning">{word.meaning}</p>
+        {word.phonetic && word.phonetic !== word.phrase && <p className="romanized word-modal-phonetic">/{word.phonetic}/</p>}
 
         {word.sgSpelling?.length > 0 && (
           <div className="often-written">Often written: {word.sgSpelling.join(", ")}</div>
         )}
-        <div style={{ fontSize: "1.125rem", color: "#2F6B5A", fontWeight: 600, marginBottom: 4 }}>{word.meaning}</div>
         <div style={{ fontSize: "1rem", marginBottom: 12 }}>
           <Link href="/how-we-write" style={{ color: "var(--color-text-secondary)", textUnderlineOffset: 3, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", minHeight: 44 }}>How we spell it</Link>
         </div>
@@ -144,7 +143,6 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
                 <span style={{ textTransform: "capitalize" }}>{pr.type}</span>
                 {pr.romanization_system && <> · {romanisationSystemName(pr.romanization_system)}</>}
                 {pr.romanization && pr.romanization !== word.phrase && <> {pr.romanization}</>}
-                {pr.ipa && <span style={{ color: "var(--color-text-muted)", fontStyle: "italic" }}> {pr.ipa}</span>}
               </div>
             ))}
           </div>
@@ -218,44 +216,32 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
           <VariantChips card variants={word.variants} canModerate={canModerate} onRemove={onRemoveVariant} wordLabel={[word.chinese, word.phrase].filter(Boolean).join(" ")} />
         </div>
 
-        <div style={{ marginTop: 16, padding: 16, borderRadius: 12, background: "#F4EDE1", border: "1px solid #EBE1CF" }}>
-          <div style={{ fontSize: "1rem", fontWeight: 700, color: "#1B1511", marginBottom: 2 }}>Say it or use it differently?</div>
-          <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 12 }}>
-            Add your meaning or an example. It shows next to this entry and doesn&apos;t replace it.
+        <section className="word-help" aria-label="Help with this word">
+          <h3>Say it or use it differently?</h3>
+          <p>Add your meaning or an example. It shows next to this entry and doesn&apos;t replace it.</p>
+          <div className="word-help-grid">
+            {[
+              ["interpretation", PenLine, "Add a meaning or note"],
+              ["usage_example", MessageSquarePlus, "Add an example sentence"],
+              ["correction", Repeat, "Suggest an edit"],
+              ["error_flag", Flag, "Flag a problem"],
+            ].map(([type, Icon, label]) => (
+              <button key={type} type="button" className="btn-secondary" onClick={() => onContribute(word, type)}>
+                <Icon size={16} aria-hidden /> {label}
+              </button>
+            ))}
           </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 8 }}>
-            <button onClick={() => onContribute(word, "interpretation")}
-              style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 14px", minHeight: 44, borderRadius: 10, background: "white", border: "1.5px solid #2F6B5A40", color: "#2F6B5A", fontSize: "0.875rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
-              <PenLine size={16} aria-hidden /> Add your meaning
-            </button>
-            <button onClick={() => onContribute(word, "usage_example")}
-              style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "9px 14px", minHeight: 44, borderRadius: 10, background: "white", border: "1.5px solid #2F6B5A40", color: "#2F6B5A", fontSize: "0.875rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
-              <MessageSquarePlus size={16} aria-hidden /> Add an example
-            </button>
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginLeft: -8 }}>
-            <button onClick={() => onContribute(word, "correction")}
-              style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.875rem", color: "#6E5B46", fontWeight: 600, padding: "8px", minHeight: 44, fontFamily: "inherit" }}>
-              Suggest an edit
-            </button>
-            <button onClick={() => onContribute(word, "error_flag")}
-              style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.875rem", color: "#A3271F", fontWeight: 600, padding: "8px", minHeight: 44, fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 3 }}>
-              <Flag size={16} aria-hidden /> Flag issue
-            </button>
-          </div>
-        </div>
+        </section>
         <div style={{ marginTop: 8 }}>
           <WordComments wordId={word.wordId} dialect={word.dialect} count={commentCount || 0} />
         </div>
         </div>
 
         <div className="word-modal-actions">
-          <HearItButton wordId={word.wordId} dialect={word.dialect} phrase={word.phrase} hideDisclaimer hideName className="word-modal-hear"
-            style={{ fontSize: "1.0625rem", padding: "10px 8px", justifyContent: "center", whiteSpace: "nowrap" }} />
-          <button type="button" className="btn-primary word-modal-record" onClick={() => onContribute(word, "pronunciation_audio")}>
-            <Mic size={18} aria-hidden /> Record it
+          <HearItButton wordId={word.wordId} dialect={word.dialect} phrase={word.phrase} hideDisclaimer hideName tag className="btn-secondary btn-lg" />
+          <button type="button" className="btn-primary btn-lg" onClick={() => onContribute(word, "pronunciation_audio")}>
+            <RecordMicIcon /> Record it
           </button>
-          <p>{hasVoice ? `Voice by ${voice.contributor_name || "a contributor"}` : "Computer voice. No real recording yet."}</p>
         </div>
       </div>
     </div>,

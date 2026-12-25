@@ -25,7 +25,8 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
     setOpen(next);
     if (next && comments === null) {
       setLoading(true);
-      fetch(`/api/comments?wordId=${encodeURIComponent(wordId)}`)
+      const token = localStorage.getItem("auth_token");
+      fetch(`/api/comments?wordId=${encodeURIComponent(wordId)}`, token ? { headers: { Authorization: `Bearer ${token}` } } : undefined)
         .then(r => r.ok ? r.json() : Promise.reject())
         .then(data => setComments(Array.isArray(data) ? data : []))
         .catch(() => setComments([]))

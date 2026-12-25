@@ -2,10 +2,18 @@
 
 import { useState } from "react";
 import { FolderOpen, Search, ArrowLeft, ArrowRight, ChevronUp, ChevronDown, Mic } from "lucide-react";
-import { singlishPhrases } from "@/data/staticData";
+import { dialects, singlishPhrases } from "@/data/staticData";
+import FlipCard from "@/components/games/FlipCard";
+import HearItButton from "@/components/HearItButton";
 import { ContributeCallout } from "@/components/ui";
 import Signboard from "@/components/Signboard";
 import EmptyState from "@/components/EmptyState";
+
+// "Hokkien", dark on a light tint of the dialect's colour: 5.5:1 or more.
+function DialectPill({ phrase }) {
+  const d = dialects.find(x => x.id === phrase.dialect), name = phrase.dialect.charAt(0).toUpperCase() + phrase.dialect.slice(1);
+  return <span className="flashcard-pill" style={{ background: d?.bg || "#F5EAE4", color: `color-mix(in srgb, ${phrase.dialectColor} 85%, #000)` }}>{name}</span>;
+}
 
 export default function SinglishPage() {
   const [disMode, setDisMode] = useState("cards"); // cards | search
@@ -21,10 +29,12 @@ export default function SinglishPage() {
     const searchMatch = disSearch === "" || p.phrase.toLowerCase().includes(disSearch.toLowerCase()) || p.meaning.toLowerCase().includes(disSearch.toLowerCase()) || p.tags.some(t => t.toLowerCase().includes(disSearch.toLowerCase()));
     return catMatch && searchMatch;
   });
-  const cardPhrase = filtered[disCard] || filtered[0];
+  // The search belongs to "Look up a phrase": it never filters the flashcards.
+  const deck = singlishPhrases.filter(p => disFilter === "All" || p.category === disFilter);
+  const cardPhrase = deck[disCard] || deck[0];
 
   return (
-    <div style={{ maxWidth: 1100, margin: "0 auto", padding: "40px 24px" }} className="fade-up">
+    <div style={{ maxWidth: 1100, margin: "0 auto", padding: "40px 24px" }}>
       {/* Header */}
       <Signboard className="page-signboard" chinese="星式英语" eyebrow="Singapore heritage" title="Dialects in Singlish">
         The Singlish we speak every day, at the market, in NS, at the kopitiam, is woven through with dialect. Find out where your favourite phrases really come from.
@@ -63,58 +73,47 @@ export default function SinglishPage() {
           {/* Progress */}
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10, fontSize: "0.875rem", color: "#6E5B46" }}>
             <span>{disFilter !== "All" ? disFilter : "All Categories"}</span>
-            <span style={{ color: "#A3271F" }}>{disCard + 1} / {filtered.length}</span>
+            <span style={{ color: "#A3271F" }}>{disCard + 1} / {deck.length}</span>
           </div>
           <div className="progress" style={{ marginBottom: 28 }}>
-            <div className="progress-fill" style={{ width: filtered.length ? ((disCard + 1) / filtered.length * 100) + "%" : "0%", background: "#A3271F" }} />
+            <div className="progress-fill" style={{ width: deck.length ? ((disCard + 1) / deck.length * 100) + "%" : "0%", background: "#A3271F" }} />
           </div>
 
-          {/* Flashcard */}
-          <button type="button" className="card-3d"
-            style={{ height: 320, marginBottom: 20, cursor: "pointer", display: "block", width: "100%", padding: 0, border: "none", background: "none", textAlign: "left", font: "inherit", color: "inherit" }}
-            onClick={() => setDisFlipped(!disFlipped)}>
-            <div className={"card-inner" + (disFlipped ? " flipped" : "")} style={{ height: "100%", width: "100%" }}>
-              {/* Front */}
-              <div className="card-face" style={{ background: "linear-gradient(135deg, #1B1511 0%, #3D1F10 100%)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 32, textAlign: "center" }}>
-                <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", marginBottom: 20 }}>Tap to reveal meaning</div>
-                <div className="romanized" style={{ fontSize: "3.25rem", fontWeight: 700, color: "#F4EDE1", lineHeight: 1.1, marginBottom: 10 }}>{cardPhrase.phrase}</div>
-                <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.375rem", color: "rgba(245,230,200,0.6)", marginBottom: 16 }}>{cardPhrase.chinese}</div>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
-                  <span style={{ fontSize: "0.875rem", background: cardPhrase.dialectColor + "40", color: cardPhrase.dialectColor, padding: "4px 12px", borderRadius: 12, fontWeight: 600 }}>{cardPhrase.dialect}</span>
-                  <span style={{ fontSize: "0.875rem", background: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.5)", padding: "4px 12px", borderRadius: 12 }}>{cardPhrase.category}</span>
-                </div>
-              </div>
-              {/* Back */}
-              <div className="card-face card-back" style={{ background: "#F4EDE1", border: "3px solid #A3271F", padding: 28, display: "flex", flexDirection: "column", justifyContent: "center", overflowY: "auto" }}>
-                <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "#A3271F", textTransform: "uppercase", marginBottom: 12 }}>Meaning</div>
-                <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", fontWeight: 700, color: "#1B1511", marginBottom: 14, lineHeight: 1.4 }}>{cardPhrase.meaning}</div>
-                <div style={{ fontSize: "0.875rem", color: "#5E4F3E", lineHeight: 1.7, marginBottom: 14 }}>{cardPhrase.fullExplanation}</div>
-                <div style={{ fontSize: "0.875rem", color: "#A3271F", fontStyle: "italic", fontWeight: 600 }}>&quot;{cardPhrase.examples[0]}&quot;</div>
-              </div>
-            </div>
-          </button>
+          <FlipCard flipped={disFlipped} onFlip={() => setDisFlipped(!disFlipped)}
+            front={<>
+              <div className="flashcard-hint">Tap to reveal meaning</div>
+              <div className="flashcard-word romanized">{cardPhrase.phrase}</div>
+              <div className="flashcard-hanzi">{cardPhrase.chinese}</div>
+              <div className="flashcard-pills"><DialectPill phrase={cardPhrase} /><span className="flashcard-pill">{cardPhrase.category}</span></div>
+            </>}
+            back={<>
+              <div className="flashcard-hint">Meaning</div>
+              <div className="flashcard-meaning">{cardPhrase.meaning}</div>
+              <p style={{ margin: 0, color: "var(--color-text-secondary)", lineHeight: 1.6 }}>{cardPhrase.fullExplanation}</p>
+              <div style={{ color: "#A3271F", fontStyle: "italic", fontWeight: 600 }}>&quot;{cardPhrase.examples[0]}&quot;</div>
+            </>}
+            audio={<HearItButton dialect={cardPhrase.dialect} phrase={cardPhrase.phrase} align="center" className="btn-tts flashcard-hear" />} />
 
           {/* Nav + Expand */}
-          <div style={{ display: "flex", gap: 10, marginBottom: 16 }}>
-            <button className="btn-hover" onClick={() => { setDisFlipped(false); setTimeout(() => setDisCard(Math.max(0, disCard - 1)), 150); }} disabled={disCard === 0}
-              style={{ flex: 1, padding: "13px", background: disCard === 0 ? "#E3D7C3" : "white", border: "2px solid #E3D7C3", borderRadius: 12, fontSize: "0.9375rem", cursor: disCard === 0 ? "default" : "pointer", color: disCard === 0 ? "#8A7866" : "#1B1511" }}>
-              <ArrowLeft size={15} /> Prev
+          <div className="game-pair" style={{ marginBottom: 12 }}>
+            <button type="button" className="btn-secondary" disabled={disCard === 0} onClick={() => { setDisFlipped(false); setDisCard(Math.max(0, disCard - 1)); }}>
+              <ArrowLeft size={15} aria-hidden /> Prev
             </button>
-            <button className="btn-hover" onClick={() => setDisExpanded(disExpanded === cardPhrase.id ? null : cardPhrase.id)}
-              style={{ padding: "13px 20px", background: "#EBE1CF", border: "2px solid #E3D7C3", borderRadius: 12, fontSize: "0.875rem", cursor: "pointer", color: "#5E4F3E", fontFamily: "inherit", whiteSpace: "nowrap" }}>
-              {disExpanded === cardPhrase.id ? <><ChevronUp size={14} /> Less</> : <><ChevronDown size={14} /> Full Details</>}
+            <button type="button" className="btn-primary" disabled={disCard >= deck.length - 1} onClick={() => { setDisFlipped(false); setDisCard(Math.min(deck.length - 1, disCard + 1)); }}>
+              Next <ArrowRight size={15} aria-hidden />
             </button>
-            <button className="btn-hover" onClick={() => { setDisFlipped(false); setTimeout(() => setDisCard(Math.min(filtered.length - 1, disCard + 1)), 150); }} disabled={disCard >= filtered.length - 1}
-              style={{ flex: 1, padding: "13px", background: disCard >= filtered.length - 1 ? "#E3D7C3" : "#1B1511", color: disCard >= filtered.length - 1 ? "#8A7866" : "#F4EDE1", border: "none", borderRadius: 12, fontSize: "0.9375rem", fontWeight: 600, cursor: disCard >= filtered.length - 1 ? "default" : "pointer" }}>
-              Next <ArrowRight size={15} />
+          </div>
+          <div style={{ textAlign: "center", marginBottom: 16 }}>
+            <button type="button" className="btn-ghost" aria-expanded={disExpanded === cardPhrase.id} onClick={() => setDisExpanded(disExpanded === cardPhrase.id ? null : cardPhrase.id)}>
+              {disExpanded === cardPhrase.id ? <><ChevronUp size={16} aria-hidden /> Less</> : <><ChevronDown size={16} aria-hidden /> Full details</>}
             </button>
           </div>
 
           {/* Expanded Detail Panel */}
           {disExpanded === cardPhrase.id && (
-            <div style={{ background: "white", borderRadius: 20, padding: 28, boxShadow: "0 4px 20px rgba(0,0,0,0.07)", border: "1px solid #EBE1CF", marginBottom: 24 }} className="fade-up">
+            <div style={{ background: "white", borderRadius: 20, padding: 28, boxShadow: "0 4px 20px rgba(0,0,0,0.07)", border: "1px solid #EBE1CF", marginBottom: 24 }}>
               <div style={{ display: "flex", gap: 12, marginBottom: 16, flexWrap: "wrap" }}>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.875rem", background: cardPhrase.dialectColor + "18", color: cardPhrase.dialectColor, padding: "5px 14px", borderRadius: 20, fontWeight: 700 }}><Mic size={13} /> {cardPhrase.dialect}</span>
+                <DialectPill phrase={cardPhrase} />
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.875rem", background: "#EBE1CF", color: "#5E4F3E", padding: "5px 14px", borderRadius: 20 }}><FolderOpen size={13} /> {cardPhrase.category}</span>
               </div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", fontWeight: 700, color: "#1B1511", marginBottom: 8 }}>{cardPhrase.phrase} <span style={{ fontFamily: "var(--font-chinese)", fontSize: "1.125rem", color: "var(--color-text-muted)" }}>{cardPhrase.chinese}</span></div>
@@ -144,7 +143,7 @@ export default function SinglishPage() {
               value={disSearch}
               onChange={e => { setDisSearch(e.target.value); setDisExpanded(null); }}
               placeholder="Search phrases, meanings, or contexts (e.g. 'NS', 'food', 'sian')..."
-              style={{ width: "100%", padding: "16px 56px 16px 20px", borderRadius: 16, border: "2px solid " + (disSearch ? "#A3271F" : "#E3D7C3"), fontSize: "0.9375rem", fontFamily: "inherit", background: "white", outline: "none", boxShadow: "0 4px 20px rgba(0,0,0,0.06)", transition: "border 0.2s" }}
+              style={{ width: "100%", padding: "16px 56px 16px 20px", borderRadius: 16, border: "2px solid " + (disSearch ? "#A3271F" : "#E3D7C3"), fontSize: "0.9375rem", fontFamily: "inherit", background: "white", boxShadow: "0 4px 20px rgba(0,0,0,0.06)", transition: "border 0.2s" }}
             />
             <Search size={20} style={{ position: "absolute", right: 20, top: "50%", transform: "translateY(-50%)", color: "var(--color-text-faint)" }} />
           </div>
@@ -179,14 +178,14 @@ export default function SinglishPage() {
                       <div className="romanized" style={{ fontSize: "1.625rem", fontWeight: 700, color: "#1B1511", lineHeight: 1 }}>{p.phrase}</div>
                       <div style={{ fontFamily: "var(--font-chinese)", fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 2 }}>{p.chinese}</div>
                     </div>
-                    <span style={{ fontSize: "0.875rem", background: p.dialectColor + "18", color: p.dialectColor, padding: "4px 10px", borderRadius: 10, fontWeight: 700, whiteSpace: "nowrap", marginLeft: 8 }}>{p.dialect}</span>
+                    <DialectPill phrase={p} />
                   </div>
                   <div style={{ fontSize: "0.875rem", color: "#A3271F", fontWeight: 600, marginBottom: 8 }}>{p.meaning}</div>
                   {disExpanded !== p.id && (
                     <div style={{ fontSize: "0.875rem", color: "#6E5B46", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{p.fullExplanation}</div>
                   )}
                   {disExpanded === p.id && (
-                    <div className="fade-up">
+                    <div>
                       <div style={{ fontSize: "0.875rem", color: "#5E4F3E", lineHeight: 1.7, marginBottom: 16 }}>{p.fullExplanation}</div>
                       <div style={{ fontSize: "0.875rem", color: "#6E5B46", fontWeight: 700, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>Examples:</div>
                       {p.examples.map((ex, i) => (
@@ -212,7 +211,7 @@ export default function SinglishPage() {
       <div style={{ marginTop: 56, background: "linear-gradient(135deg, #1B1511, #3D1F10)", borderRadius: 20, padding: "36px 32px", textAlign: "center" }}>
         <div style={{ display: "flex", justifyContent: "center", marginBottom: 12, color: "var(--color-cream)" }}><Mic size={32} /></div>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "#F4EDE1", marginBottom: 8 }}>Singlish is dialect in disguise</div>
-        <p style={{ color: "#6E5B46", fontSize: "0.875rem", lineHeight: 1.8, maxWidth: 600, margin: "0 auto" }}>
+        <p style={{ color: "var(--color-on-dark-muted)", fontSize: "0.9375rem", lineHeight: 1.7, maxWidth: 600, margin: "0 auto" }}>
           From &quot;bojio&quot; to &quot;jialat&quot;, the phrases that make Singlish uniquely ours are rooted in Hokkien, Cantonese, Teochew, Hakka and Hainanese. Every time you say &quot;walao&quot; or &quot;paiseh&quot;, you&apos;re speaking dialect — and keeping it alive.
         </p>
       </div>

@@ -33,7 +33,7 @@ function authHeaders(json) {
 
 function Shell({ children, dialect, progress }) {
   return (
-    <div style={{ position: "fixed", inset: 0, zIndex: 160, background: CREAM, overflowY: "auto" }}>
+    <div style={{ position: "fixed", inset: 0, zIndex: 100, background: CREAM, overflowY: "auto" }}>
       <div style={{ maxWidth: 520, margin: "0 auto", padding: "20px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: 48, marginBottom: 8 }}>
           <div style={{ ...text20, fontWeight: 700 }}>{dialect ? `${dialect.chinese} ${dialect.name}` : "帮忙看字 Check words"}</div>

@@ -25,6 +25,10 @@ export default function SpeedRound({ dialect, dialectId }) {
     setActive(true);
   }
 
+  function exit() {
+    setActive(false); setQuestions([]); setScore(0); setQuestionIdx(0); setTimeLeft(60);
+  }
+
   // Stop the clock once every question has been answered, so the timer
   // doesn't keep ticking behind the results screen.
   useEffect(() => {
@@ -53,10 +57,9 @@ export default function SpeedRound({ dialect, dialectId }) {
       <div style={{ textAlign: "center", padding: "60px 24px" }}>
         <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Zap size={56} /></div>
         <p style={{ color: "#5E4F3E", fontSize: "0.9375rem", marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
-          Answer as many questions as you can in 60 seconds! +10 points for each right answer, +15 for a fast one.
+          Answer as many questions as you can in 60 seconds! +{XP_REWARDS.speedRoundCorrect} points for each right answer.
         </p>
-        <button className="btn-hover" onClick={start}
-          style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: "1rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+        <button type="button" className="btn-primary btn-lg" style={{ background: dialect.color }} onClick={start}>
           Start speed round <ArrowRight size={15} />
         </button>
       </div>
@@ -70,12 +73,10 @@ export default function SpeedRound({ dialect, dialectId }) {
         score={score}
         total={questions.length}
         dialectColor={dialect.color}
-        extraLine={`+${score * XP_REWARDS.speedRoundCorrect} XP earned!`}
+        extraLine={`+${score * XP_REWARDS.speedRoundCorrect} points earned!`}
         actions={[
           {
-            label: "Try Again", icon: <Repeat size={15} />, primary: true, onClick: () => {
-              setActive(false); setQuestions([]); setScore(0); setQuestionIdx(0); setTimeLeft(60);
-            },
+            label: "Try Again", icon: <Repeat size={15} />, primary: true, onClick: exit,
           },
         ]}
       />
@@ -87,9 +88,10 @@ export default function SpeedRound({ dialect, dialectId }) {
     <div>
       {/* Timer bar */}
       <div style={{ marginBottom: 20 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: "0.875rem", color: "#5E4F3E" }}>
+        <div className="speed-head">
           <span>Question {questionIdx + 1} of {questions.length}</span>
-          <span style={{ color: timeLeft <= 10 ? "#A3271F" : dialect.color, fontWeight: 700, fontSize: "1rem" }}>{timeLeft}s</span>
+          <span style={{ marginLeft: "auto", color: timeLeft <= 10 ? "#A3271F" : dialect.color, fontWeight: 700, fontSize: "1rem" }}>{timeLeft}s</span>
+          <button type="button" className="btn-secondary" onClick={exit}>Exit</button>
         </div>
         <div style={{ height: 8, background: "#E3D7C3", borderRadius: 4 }}>
           <div style={{ width: `${(timeLeft / 60) * 100}%`, height: "100%", background: timeLeft <= 10 ? "#A3271F" : dialect.color, borderRadius: 4, transition: "width 1s linear" }} />
@@ -106,20 +108,15 @@ export default function SpeedRound({ dialect, dialectId }) {
       {/* Question */}
       <div style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, borderRadius: 20, padding: "30px 28px", textAlign: "center", marginBottom: 24, position: "relative" }}>
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
-          <ReportButton dialectId={dialectId} card={{ phrase: q.answerPhrase, chinese: q.chinese, meaning: q.english, romanisation: q.romanisation, staticSource: q.staticSource, wordId: q.wordId }} gameMode="speed-round" />
+          <ReportButton dialectId={dialectId} card={{ phrase: q.answerPhrase, chinese: q.chinese, meaning: q.english, romanisation: q.romanisation, staticSource: q.staticSource, wordId: q.wordId }} gameMode="speed-round" style={{ color: "white" }} />
         </div>
         {isUncheckedCard(q) && (
           <div style={{ position: "absolute", top: 14, left: 14, zIndex: 2 }}><UncheckedBadge /></div>
         )}
-        <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>What is this in {dialect.name}?</div>
+        <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.92)", marginBottom: 16, textTransform: "uppercase" }}>What is this in {dialect.name}?</div>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", fontWeight: 700, color: "white" }}>{q.english}</div>
-        {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.25rem", color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{q.chinese}</div>}
-        {(q.ipa || q.pos) && (
-          <div style={{ display: "flex", gap: 6, justifyContent: "center", marginTop: 10 }}>
-            {q.ipa && <span style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.6)", fontStyle: "italic" }}>{q.ipa}</span>}
-            {q.pos && <span style={{ fontSize: "0.875rem", background: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.7)", padding: "2px 8px", borderRadius: 8 }}>{q.pos}</span>}
-          </div>
-        )}
+        {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.25rem", color: "rgba(255,255,255,0.92)", marginTop: 8 }}>{q.chinese}</div>}
+        {q.pos && <span style={{ display: "inline-block", marginTop: 10, fontSize: "0.875rem", background: "rgba(255,255,255,0.15)", color: "white", padding: "2px 8px", borderRadius: 8 }}>{q.pos}</span>}
       </div>
 
       {/* Options */}

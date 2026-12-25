@@ -15,6 +15,7 @@ export default function sitemap() {
     { path: "/about", priority: 0.6 },
     { path: "/how-we-write", priority: 0.5 },
     { path: "/contribute", priority: 0.6 },
+    { path: "/family", priority: 0.5 },
     { path: "/welcome", priority: 0.5 },
     { path: "/privacy", priority: 0.3 },
     { path: "/delete-account", priority: 0.2 },

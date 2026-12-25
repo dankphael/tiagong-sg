@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { GoogleLogin } from "@react-oauth/google";
@@ -11,7 +11,7 @@ import { dialects, lessons } from "@/data/staticData";
 import { staticPhraseId } from "@/lib/wordId";
 import { guestRecordingOn } from "@/lib/guestRecording";
 import HearItButton from "@/components/HearItButton";
-import FlipToggle, { hiddenFaceProps } from "@/components/games/FlipToggle";
+import FlipCard from "@/components/games/FlipCard";
 import Image from "next/image";
 
 // "Thank you" in each dialect: the word the last step offers to record with
@@ -40,29 +40,26 @@ export default function WelcomePage() {
   const dialect = dialects.find(d => d.id === dialectId);
   const microCards = dialect ? (lessons[dialect.id]?.greetings || []).slice(0, 3) : [];
 
-  function goTo(idx) {
-    setStep(idx);
-    // Each step starts at the top: on a phone, picking a dialect from lower
-    // down the list left the first card half off the screen.
-    window.scrollTo({ top: 0 });
-  }
+  // Each step starts at the top, at once: on a phone, picking a dialect from
+  // lower down the list left the first card half off the screen.
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [step]);
 
   function pickDialect(d) {
     setDialectId(d.id);
     setSelectedDialect(d.id);
-    goTo(1);
+    setStep(1);
   }
 
   function onKnowCard() {
     setEarnedXp(x => x + 10);
-    // No toast: this screen counts the points itself ("You earned 30 XP" at
+    // No toast: this screen counts the points itself ("+30 points earned" at
     // the end), and three toasts in a row covered the step dots.
     awardXp('greetingLearned', 'greeting learned', { toast: false });
     if (cardIndex < microCards.length - 1) {
       setFlipped(false);
       setTimeout(() => setCardIndex(i => i + 1), 150);
     } else {
-      setTimeout(() => goTo(2), 400);
+      setTimeout(() => setStep(2), 400);
     }
   }
 
@@ -88,9 +85,9 @@ export default function WelcomePage() {
   }
 
   return (
-    <div style={{ maxWidth: 640, margin: "0 auto", padding: "48px 24px", minHeight: "70vh" }} className="fade-up">
+    <div style={{ maxWidth: 640, margin: "0 auto", padding: "24px 20px 48px", minHeight: "70vh" }}>
       {/* Progress dots */}
-      <div style={{ display: "flex", gap: 8, justifyContent: "center", marginBottom: 40 }}>
+      <div style={{ display: "flex", gap: 8, justifyContent: "center", marginBottom: 20 }}>
         {STEPS.map((s, i) => (
           <div key={s} style={{ width: 8, height: 8, borderRadius: "50%", background: i <= step ? "var(--color-primary)" : "var(--color-border)" }} />
         ))}
@@ -99,7 +96,7 @@ export default function WelcomePage() {
       {/* Step 0: Pick a dialect */}
       {step === 0 && (
         <div>
-          <div className="welcome-art">
+          <div className="welcome-art welcome-art--short">
             <Image src="/images/onboard-learn.webp" alt="" fill sizes="(max-width: 640px) 100vw, 592px" preload />
           </div>
           <div style={{ textAlign: "center", marginBottom: 32 }}>
@@ -109,14 +106,14 @@ export default function WelcomePage() {
               A language lost is a worldview lost — you can always explore the others later.
             </p>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 16 }}>
+          <div className="welcome-dialects">
             {dialects.map(d => (
-              <button key={d.id} type="button" className="card card-hover"
-                style={{ padding: 20, cursor: "pointer", textAlign: "center", width: "100%", font: "inherit", color: "inherit" }}
-                onClick={() => pickDialect(d)}>
-                <Image src={`/images/emblem-${d.id}.webp`} alt="" width={72} height={72} style={{ display: "block", margin: "0 auto 10px" }} />
-                <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.125rem", fontWeight: 700 }}>{d.name}</div>
-                <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 4 }}>{d.speakers}</div>
+              <button key={d.id} type="button" className="card card-hover welcome-dialect" onClick={() => pickDialect(d)}>
+                <Image src={`/images/emblem-${d.id}.webp`} alt="" width={64} height={64} />
+                <span>
+                  <strong>{d.name}</strong> <span lang="zh" style={{ whiteSpace: "nowrap", display: "inline-block", color: d.color, fontFamily: "var(--font-chinese)" }}>{d.chinese}</span>
+                  <span className="welcome-speakers">{d.speakers}</span>
+                </span>
               </button>
             ))}
           </div>
@@ -136,35 +133,19 @@ export default function WelcomePage() {
           <div className="progress" style={{ marginBottom: 24 }}>
             <div className="progress-fill" style={{ width: `${((cardIndex + 1) / microCards.length) * 100}%`, background: dialect.color }} />
           </div>
-          <div className="card-3d flashcard" style={{ marginBottom: 20, cursor: "pointer" }} onClick={() => setFlipped(!flipped)}>
-            <div className={`card-inner ${flipped ? "flipped" : ""}`} style={{ height: "100%", width: "100%" }}>
-              <div className="card-face" {...hiddenFaceProps(flipped)} style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", borderRadius: 20 }}>
-                <div className="romanized" style={{ fontSize: "2.25rem", fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>
-                  {microCards[cardIndex]?.phrase}
-                </div>
-                <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.375rem", color: "rgba(255,255,255,0.75)", marginTop: 8 }}>
-                  {microCards[cardIndex]?.chinese}
-                </div>
-                <span onClick={(e) => e.stopPropagation()} style={{ display: "flex", justifyContent: "center", marginTop: 16 }}>
-                  <HearItButton align="center"
-                    wordId={staticPhraseId(dialect.id, "greetings", microCards[cardIndex]?.phrase || "")}
-                    dialect={dialect.id} phrase={microCards[cardIndex]?.phrase}
-                    className="btn-tts" mutedColor="rgba(255,255,255,0.6)"
-                    style={{ padding: "8px 20px", minHeight: 48, background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-pill)", color: "white" }} />
-                </span>
-              </div>
-              <div className="card-face card-back" {...hiddenFaceProps(!flipped)} style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>
-                <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.5rem", fontWeight: 700, color: "var(--color-text)", textAlign: "center" }}>
-                  {microCards[cardIndex]?.meaning}
-                </div>
-                <div style={{ fontSize: "0.875rem", color: dialect.color, marginTop: 8, fontWeight: 600 }}>
-                  {microCards[cardIndex]?.romanisation}
-                </div>
-              </div>
-            </div>
-          </div>
-          <FlipToggle flipped={flipped} onToggle={() => setFlipped(!flipped)} />
-          <button className="btn-primary" onClick={onKnowCard} style={{ width: "100%" }}>
+          <FlipCard flipped={flipped} onFlip={() => setFlipped(!flipped)}
+            front={<>
+              <div className="flashcard-hint">Tap to reveal meaning</div>
+              <div className="flashcard-word romanized" style={{ color: dialect.color }}>{microCards[cardIndex]?.phrase}</div>
+              <div className="flashcard-hanzi">{microCards[cardIndex]?.chinese}</div>
+            </>}
+            back={<>
+              <div className="flashcard-meaning">{microCards[cardIndex]?.meaning}</div>
+              <div className="flashcard-roman" style={{ color: dialect.color }}>{microCards[cardIndex]?.romanisation}</div>
+            </>}
+            audio={<HearItButton align="center" wordId={staticPhraseId(dialect.id, "greetings", microCards[cardIndex]?.phrase || "")}
+              dialect={dialect.id} phrase={microCards[cardIndex]?.phrase} className="btn-tts flashcard-hear" />} />
+          <button className="btn-primary btn-lg btn-wide" onClick={onKnowCard} style={{ marginTop: 16 }}>
             {cardIndex < microCards.length - 1 ? "Next phrase" : "Finish"} <ArrowRight size={16} />
           </button>
         </div>
@@ -174,10 +155,10 @@ export default function WelcomePage() {
       {step === 2 && (
         <div style={{ textAlign: "center" }}>
           <div className="welcome-art">
-            <Image src="/images/welcome-complete-voices.webp" alt="A grandmother and her grandchild smiling over kopi, recording a greeting on a phone" fill sizes="(max-width: 640px) 100vw, 592px" />
+            <Image src="/images/welcome-complete-voices.webp" alt="A Singaporean grandmother and grandchild smiling over kopi while recording a dialect greeting together" fill sizes="(max-width: 768px) 92vw, 520px" preload />
           </div>
           <div className="eyebrow" style={{ marginBottom: 8 }}>Nice work!</div>
-          <h1 className="display-1" style={{ fontSize: "2rem", marginBottom: 12 }}>You earned {earnedXp} points</h1>
+          <h1 className="display-1" style={{ fontSize: "2rem", marginBottom: 12 }}>+{earnedXp} points earned</h1>
           <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem", marginBottom: 28 }}>
             You&apos;re ready to keep going in {dialect?.name || "your dialect"}.
           </p>
@@ -186,7 +167,7 @@ export default function WelcomePage() {
           </button>
           {FAMILY_WORD[dialectId] && (
             <Link href={`/record/${FAMILY_WORD[dialectId]}`} onClick={markIntroSeen} className="btn-secondary welcome-record">
-              <Mic size={18} aria-hidden="true" /> Now record 1 greeting with your family <ArrowRight size={16} aria-hidden="true" />
+              <Mic size={18} aria-hidden="true" /> Record 1 greeting with your family <span aria-hidden="true">→</span>
             </Link>
           )}
           <p style={{ color: "var(--color-text-secondary)", fontSize: "1rem", lineHeight: 1.55, margin: "10px 0 20px" }}>

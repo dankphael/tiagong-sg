@@ -9,7 +9,7 @@ import ReportButton from "@/components/games/ReportButton";
 import HearItButton from "@/components/HearItButton";
 
 export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
-  const { apiWords } = useApp();
+  const { apiWords, wordsLoading, wordsError } = useApp();
   const [sentenceIndex, setSentenceIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [showResult, setShowResult] = useState(false);
@@ -27,6 +27,9 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exercises.length]);
 
+  // Half the questions come from the dictionary, so wait for it: otherwise the
+  // question on screen changes when it arrives.
+  if (apiWords.length === 0 && (wordsLoading || !wordsError)) return <div role="status" style={{ textAlign: "center", padding: "40px", color: "#6E5B46" }}>Loading the questions…</div>;
   if (exercises.length === 0) return <div style={{ textAlign: "center", padding: "40px", color: "#6E5B46" }}>No exercises available yet.</div>;
 
   if (done) {
@@ -73,9 +76,9 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
       {/* Sentence card */}
       <div style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, borderRadius: 20, padding: "30px 28px", textAlign: "center", marginBottom: 24, position: "relative" }}>
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
-          <ReportButton dialectId={dialectId} card={{ phrase: exercise.sentence, meaning: exercise.meaning, staticSource: exercise.staticSource, wordId: exercise.wordId }} gameMode="fill-in-blank" />
+          <ReportButton dialectId={dialectId} card={{ phrase: exercise.sentence, meaning: exercise.meaning, staticSource: exercise.staticSource, wordId: exercise.wordId }} gameMode="fill-in-blank" style={{ color: "white" }} />
         </div>
-        <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Fill in the blank</div>
+        <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.92)", marginBottom: 16, textTransform: "uppercase" }}>Fill in the blank</div>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: "2.25rem", fontWeight: 700, color: "white", lineHeight: 1.8, flexWrap: "wrap" }}>
           {parts.map((part, idx) => (
             <span key={idx}>
@@ -97,14 +100,14 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
           ))}
         </div>
         {showResult && (
-          <div style={{ marginTop: 14, fontSize: "0.875rem", color: "rgba(255,255,255,0.8)", fontStyle: "italic" }}>
+          <div style={{ marginTop: 14, fontSize: "0.875rem", color: "rgba(255,255,255,0.92)", fontStyle: "italic" }}>
             &quot;{exercise.meaning}&quot;
           </div>
         )}
       </div>
       <div style={{ textAlign: "center", marginBottom: 20 }}>
         <HearItButton dialect={dialectId} phrase={exercise.sentence.replace('___', exercise.options[exercise.correctIndex] || '')} label="Hear full sentence"
-          style={{ padding: "8px 20px", background: "white", border: `2px solid ${dialect.color}40`, borderRadius: 20, color: dialect.color, display: "inline-flex" }} />
+          align="center" className="btn-tts flashcard-hear" />
       </div>
 
       {/* Result feedback */}
@@ -129,7 +132,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
       )}
 
       {/* Options */}
-      <div className="answer-grid" style={{ display: "grid", gap: 10, marginBottom: 20 }}>
+      <div className="answer-stack">
         {exercise.options.map((opt, idx) => {
           const isSelected = selectedAnswer === idx;
           const isCorrect = idx === exercise.correctIndex;
@@ -152,24 +155,22 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
 
       {/* Action button */}
       {!showResult ? (
-        <button className="btn-hover" onClick={() => {
+        <button type="button" className="btn-primary btn-lg btn-wide" style={{ background: dialect.color }} onClick={() => {
           const correct = selectedAnswer === exercise.correctIndex;
           if (correct) setScore(s => s + 1);
           setShowResult(true);
-        }} disabled={selectedAnswer === null}
-          style={{ width: "100%", padding: "14px", background: selectedAnswer !== null ? dialect.color : "#E3D7C3", color: selectedAnswer !== null ? "white" : "var(--color-text-muted)", border: "none", borderRadius: 12, fontSize: "0.9375rem", fontWeight: 600, cursor: selectedAnswer !== null ? "pointer" : "default", fontFamily: "inherit" }}>
+        }} disabled={selectedAnswer === null}>
           Check Answer
         </button>
       ) : (
-        <button className="btn-hover" onClick={() => {
+        <button type="button" className="btn-primary btn-lg btn-wide" style={{ background: dialect.color }} onClick={() => {
           if (sentenceIndex < exercises.length - 1) {
             setSentenceIndex(i => i + 1);
             setSelectedAnswer(null); setShowResult(false);
           } else {
             setDone(true);
           }
-        }}
-          style={{ width: "100%", padding: "14px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: "0.9375rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+        }}>
           {sentenceIndex < exercises.length - 1 ? <>Next <ArrowRight size={15} /></> : <>View Results <ArrowRight size={15} /></>}
         </button>
       )}

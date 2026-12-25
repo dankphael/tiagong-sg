@@ -15,8 +15,7 @@ import teochewImg from "../../public/images/dialect-teochew.webp";
 import hakkaImg from "../../public/images/dialect-hakka.webp";
 import hainaneseImg from "../../public/images/dialect-hainanese.webp";
 
-// One alt for all three crops, so it says only what is in each of them.
-const HERO_ALT = "Illustration: a street of old Singapore shophouses with green shutters and red lanterns.";
+const HERO_ALT = "Watercolor illustration of a sunlit Singapore heritage shophouse five-foot way and kopitiam tables";
 
 const DIALECT_PICTURES = {
   hokkien: { src: hokkienImg, alt: "Illustration: a plate of Hokkien prawn noodles on a marble kopitiam table, in front of a temple roof with dragons." },
@@ -25,12 +24,13 @@ const DIALECT_PICTURES = {
   hakka: { src: hakkaImg, alt: "Illustration: Hakka thunder tea rice with a mortar and pestle, in front of a round earthen house." },
   hainanese: { src: hainaneseImg, alt: "Illustration: Hainanese chicken rice with chilli and dark soy sauce, and a cup of kopi from a coffee pot." },
 };
-import { Flame, ArrowRight, Sparkles, Mic, UserPlus, PenLine } from "lucide-react";
+import { Flame, ArrowRight, Search, Sparkles, Mic, UserPlus, PenLine } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
 import { relativeTime } from "@/lib/time";
 import DialectSeal from "@/components/DialectSeal";
+import { RecordMicIcon } from "@/components/icons";
 import WordOfTheDay from "@/components/WordOfTheDay";
 import { recordedDictionaryWordCount, DICTIONARY_WORD_COUNT } from "@/lib/recordedCount";
 import { formatCount } from "@/lib/wordCount";
@@ -54,9 +54,9 @@ function ProfileNudge() {
         <strong style={{ color: "#1B1511" }}>Finish setting up your profile</strong> — add your availability and interests so Sin Sehs can find you.
       </div>
       <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-        <Link href="/profile" style={{ fontSize: "0.875rem", fontWeight: 600, color: "#7A5718", textDecoration: "none" }}>Complete profile →</Link>
+        <Link href="/profile" style={{ fontSize: "0.875rem", fontWeight: 600, color: "#7A5718", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>Complete profile →</Link>
         <button onClick={() => { localStorage.setItem(NUDGE_DISMISSED_KEY, '1'); setDismissed(true); }}
-          style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-text-muted)", fontSize: "0.875rem", fontFamily: "inherit" }}>
+          style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-text-muted)", fontSize: "0.875rem", fontFamily: "inherit", minHeight: 44, minWidth: 44 }}>
           Dismiss
         </button>
       </div>
@@ -87,20 +87,16 @@ function CommunityStrip() {
         </div>
         <Link href="/community" style={{ fontSize: "0.875rem", fontWeight: 600, color: "#7A5718", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44 }}>See all →</Link>
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <div>
         {activity.map((item, i) => {
           const Icon = ACTIVITY_ICONS[item.kind] || Sparkles;
+          const Row = item.userId ? Link : "div";
           return (
-            <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: "0.875rem" }}>
-              <Icon size={14} style={{ marginTop: 2, flexShrink: 0, color: "#6E5B46" }} />
-              <div style={{ flex: 1, minWidth: 0 }}>
-                {item.userId
-                  ? <Link href={`/member/${item.userId}`} prefetch={false} style={{ fontWeight: 600, color: "var(--color-text)", textDecoration: "none" }}>{item.name}</Link>
-                  : <span style={{ fontWeight: 600 }}>{item.name}</span>}
-                <span style={{ color: "var(--color-text-muted)" }}> {item.label}</span>
-                <span style={{ fontSize: "0.875rem", color: "var(--color-text-faint)" }}> · {relativeTime(item.at)}</span>
-              </div>
-            </div>
+            <Row key={i} className="happening-row" {...(item.userId ? { href: `/member/${item.userId}`, prefetch: false } : {})}>
+              <Icon size={16} aria-hidden />
+              {/* The name the member chose to show: first name unless they changed it. */}
+              <span><strong>{item.name}</strong> {item.label} · {relativeTime(item.at)}</span>
+            </Row>
           );
         })}
       </div>
@@ -146,7 +142,7 @@ function DialectPlatformContent() {
     const reviewDue = Object.keys(progress).length;
 
     return (
-      <div style={{ maxWidth: 900, margin: "0 auto", padding: "40px 24px" }} className="fade-up">
+      <div style={{ maxWidth: 900, margin: "0 auto", padding: "40px 24px" }}>
         <div style={{ marginBottom: 32 }}>
           <div className="eyebrow" style={{ marginBottom: 6 }}>Welcome back</div>
           <h1 className="heading" style={{ fontSize: "2rem" }}>{currentUser.firstName}</h1>
@@ -181,7 +177,7 @@ function DialectPlatformContent() {
         <Link href={`/learn/${dialect.id}?mode=daily-challenge`} style={{ textDecoration: "none" }}>
           <div className="card card-hover" style={{ padding: 28, marginBottom: 20, background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 100%)", border: "1px solid #3D2A18", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
             <div>
-              <div style={{ fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 6 }}>
+              <div style={{ fontSize: "0.875rem", letterSpacing: 2, color: "var(--color-gold-light)", textTransform: "uppercase", fontWeight: 700, marginBottom: 6 }}>
                 {dailyCompleted ? "Done for today" : "Today's Challenge"}
               </div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.5rem", color: "#F4EDE1" }}>
@@ -246,7 +242,7 @@ function HeroImage() {
   return (
     <picture className="home-hero-img">
       <source media="(min-width: 1024px)" srcSet={desktop} sizes="(min-width: 1351px) 1351px, 100vw" />
-      <source media="(min-width: 769px)" srcSet={tablet} sizes="100vw" />
+      <source media="(min-width: 768px)" srcSet={tablet} sizes="100vw" />
       {/* srcSet goes back on <img>: without it phones only had `src`, the
           largest width (w=3840 on the live site). */}
       <img {...rest} srcSet={mobile} alt={HERO_ALT} />
@@ -266,22 +262,20 @@ function GuestHome({ progress }) {
           {/* Words: ops/marketing/ux-handoff-copy.md, section 1. */}
           <h1 id="home-title" className="home-hero-title">Our dialects, in real Singaporean voices</h1>
           <p className="home-hero-lede">
-            Help build a community-recorded archive of Singapore&apos;s dialects: Hokkien, Teochew, Cantonese, Hakka and Hainanese.
+            Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese — and help replace computer voices with real Singaporean ones (<strong>{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)}</strong> recorded so far).
           </p>
           <div className="home-hero-ctas">
-            <Link href="/contribute?mode=record" className="btn-primary home-hero-record"><Mic size={18} aria-hidden /> <span className="home-hero-record-words"><span lang="zh-Hans" className="home-hero-record-zh">录一个词</span> <span>Record a word</span></span></Link>
-            <Link href="/learn" className="btn-on-dark">Learn a dialect</Link>
+            <Link href="/contribute" className="btn-primary btn-lg"><RecordMicIcon /> <span className="home-hero-record-words"><span lang="zh-Hans" className="home-hero-record-zh">录一个词</span> <span>Record a word →</span></span></Link>
+            <Link href="/dictionary" className="btn-on-dark btn-lg"><Search size={20} aria-hidden /> Search dictionary</Link>
           </div>
-          <div className="home-hero-progress">
-            {/* A sliver shows from the first recording on. */}
-            <div className="home-hero-bar" aria-hidden>
+          <Link href="/welcome" className="home-hero-intro"><span>New here? <span className="home-hero-take">Take the </span>2-minute intro →</span></Link>
+          {/* The numbers are in the intro. A sliver shows from the first recording on. */}
+          <div className="home-hero-progress" aria-hidden>
+            <div className="home-hero-bar">
               <span style={{ width: `${recorded ? Math.max(1, (recorded / DICTIONARY_WORD_COUNT) * 100) : 0}%` }} />
             </div>
-            <p>{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)} words recorded.</p>
           </div>
-          {/* "Record a word" opens a choice of all five dialects, signed in or out. */}
           <p className="home-hero-note">Speak one of these dialects? Five words is enough to help.</p>
-          <Link href="/welcome" className="home-hero-intro">New here? Take the 2-minute intro</Link>
         </div>
       </section>
 
@@ -300,15 +294,15 @@ function GuestHome({ progress }) {
                 style={{ "--seal-color": d.color }}>
                 <div className="dialect-photo-img">
                   {DIALECT_PICTURES[d.id] ? (
-                    <Image src={DIALECT_PICTURES[d.id].src} alt={DIALECT_PICTURES[d.id].alt} placeholder="blur" fill sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 220px" />
+                    <Image src={DIALECT_PICTURES[d.id].src} alt={DIALECT_PICTURES[d.id].alt} placeholder="blur" loading="eager" fill sizes="(max-width: 767px) 160px, 220px" />
                   ) : (
-                    <Image src={`/images/dialect-${d.id}.webp`} alt="" fill sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 220px" />
+                    <Image src={`/images/dialect-${d.id}.webp`} alt="" loading="eager" fill sizes="(max-width: 767px) 160px, 220px" />
                   )}
                 </div>
                 <div className="dialect-photo-body">
                   <div className="dialect-photo-name"><DialectSeal dialect={d} size={24} /> {d.name}</div>
                   <div className="dialect-photo-cn" lang="zh">{d.chinese}</div>
-                  <div className="dialect-photo-meta">{d.origin} · {d.speakers.replace("~", "about ").replace(" of Chinese Singaporeans", "")}</div>
+                  <div className="dialect-photo-meta">{d.origin.replace(" Province", "")} ·{"\u00a0"}{d.speakers.match(/~?\d+%/)?.[0]}</div>
                   {done > 0 && (
                     <div className="dialect-photo-progress" aria-label={`${done} categories started`}>
                       <span style={{ width: `${Math.min(100, (done / 3) * 100)}%` }} />

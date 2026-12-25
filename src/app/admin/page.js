@@ -158,7 +158,7 @@ export default function AdminPage() {
   }
 
   return (
-    <div style={{ maxWidth: 900, margin: "0 auto", padding: "48px 24px" }} className="fade-up">
+    <div style={{ maxWidth: 900, margin: "0 auto", padding: "48px 24px" }}>
       <Signboard className="page-signboard" chinese="管理" eyebrow="Admin console" title="Manage tiagongSG" align="left">
         <Link href="/custodian" style={{ color: "var(--color-gold-light)", fontWeight: 600 }}>Review the contribution queue for all dialects →</Link>
         <br />

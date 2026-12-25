@@ -28,7 +28,7 @@ export default function DeleteAccount() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Could not delete the account. Please try again.");
       handleLogout();
-      showToast("Your account and everything in it has been deleted.");
+      showToast("Your account and everything in it has been deleted.", "success", { keep: true });
       router.replace("/");
     } catch (e) {
       setError(e.message);

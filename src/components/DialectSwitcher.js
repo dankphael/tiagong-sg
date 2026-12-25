@@ -21,17 +21,10 @@ export default function DialectSwitcher({ dialect }) {
   }, []);
 
   return (
-    <div ref={ref} style={{ position: "relative", flex: 1 }}>
-      <button type="button" onClick={() => setOpen(o => !o)} aria-haspopup="menu" aria-expanded={open}
-        aria-label={`${dialect.name}: switch dialect`}
-        style={{ display: "flex", alignItems: "center", gap: 8, background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", padding: 0, textAlign: "left" }}>
-        <div>
-          <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", fontWeight: 700, color: "var(--color-text)", display: "flex", alignItems: "center", gap: 8 }}>
-            {dialect.name}
-            <ChevronDown size={20} style={{ opacity: 0.6, transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
-          </div>
-          <div style={{ fontSize: "1.125rem", color: dialect.color, fontFamily: "var(--font-chinese)" }}>{dialect.chinese}</div>
-        </div>
+    <div ref={ref} style={{ position: "relative", flex: 1, display: "flex", alignItems: "center", gap: 4, minWidth: 0 }}>
+      <h1 className="learn-title">{dialect.name} <span aria-hidden="true">·</span> <span lang="zh" style={{ color: dialect.color, fontFamily: "var(--font-chinese)" }}>{dialect.chinese}</span></h1>
+      <button type="button" className="learn-switch" onClick={() => setOpen(o => !o)} aria-haspopup="menu" aria-expanded={open} aria-label="Switch dialect">
+        <ChevronDown size={22} aria-hidden style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
       </button>
       {open && (
         <div style={{ position: "absolute", top: "100%", left: 0, marginTop: 8, background: "white", borderRadius: 14, boxShadow: "0 8px 32px rgba(0,0,0,0.15)", border: "1px solid var(--color-border)", overflow: "hidden", zIndex: 20, minWidth: 240, maxWidth: "calc(100vw - 48px)" }}>

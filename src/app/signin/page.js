@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { GoogleLogin } from "@react-oauth/google";
 import Image from "next/image";
+import VoiceRightsNote from "@/components/VoiceRightsNote";
 import ConsentNote from "@/components/ConsentNote";
 import { BookOpen, PenLine, Handshake } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
@@ -54,7 +55,7 @@ function SignInContent() {
   if (pendingGoogle) {
     const birth = readAgeAnswer();
     return (
-      <div style={{ maxWidth: 520, margin: "0 auto", padding: "32px 16px 48px" }} className="fade-up">
+      <div style={{ maxWidth: 520, margin: "0 auto", padding: "32px 16px 48px" }}>
         <SignUpForm
           email={pendingGoogle.googleData?.email}
           initial={{
@@ -76,9 +77,9 @@ function SignInContent() {
   const fromWord = /^\/(record\/|word\/|dictionary\?(.*&)?word=)/.test(next || "");
 
   return (
-    <div className={`signin-wrap fade-up${fromWord ? " signin-wrap--short" : ""}`}>
+    <div className={`signin-wrap${fromWord ? " signin-wrap--short" : ""}`}>
       {!fromWord && <div className="signin-art" aria-hidden="true">
-        <Image src="/images/page-signin.webp" alt="" fill sizes="(max-width: 768px) 100vw, 480px" />
+        <Image src="/images/page-signin.webp" alt="" fill sizes="(max-width: 768px) 100vw, 480px" preload />
       </div>}
       <div className="card signin-card" style={{ padding: 36, textAlign: "center" }}>
         <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", fontWeight: 600, color: "#1B1511", marginBottom: 8 }}>Sign in to tiagongSG</h1>
@@ -109,6 +110,8 @@ function SignInContent() {
             Sign-in is temporarily unavailable — please check back soon.
           </div>
         )}
+
+        <VoiceRightsNote />
 
         <ConsentNote kind="full" style={{ marginTop: 20 }} />
 

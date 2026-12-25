@@ -2,6 +2,7 @@
 
 import { canonicalWordId, shareMergedVariants } from "@/lib/mergedWords";
 import { markNameNoteSeen } from "@/lib/nameNote";
+import { usePathname } from "next/navigation";
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { getAvatar } from "@/lib/avatar";
@@ -98,7 +99,15 @@ export function AppProvider({ children }) {
   const [successMessage, setSuccessMessage] = useState(null);
   const [pendingGoogle, setPendingGoogle] = useState(null);
   const [ready, setReady] = useState(false);
-  const [toasts, setToasts] = useState([]);
+  const [toast, setToast] = useState(null);
+  const toastTimer = useRef(null);
+  // A message belongs to the page it was shown on: moving on clears it.
+  const pathname = usePathname();
+  const [toastPath, setToastPath] = useState(pathname);
+  if (pathname !== toastPath) {
+    setToastPath(pathname);
+    setToast(t => (t?.keep ? { ...t, keep: false } : null));
+  }
   const [profilesLoading, setProfilesLoading] = useState(false);
   const [overlay, setOverlay] = useState({ variants: {}, newWords: [] });
   const [introDismissed, setIntroDismissed] = useState(false);
@@ -146,15 +155,11 @@ export function AppProvider({ children }) {
   // and is what actually persists; the client never sends a raw number.
   // { toast: false } skips the "+N" toast, for screens that show their own
   // running total (/welcome), where three toasts in a row covered the page.
-  const awardXp = useCallback((source, label, { toast = true } = {}) => {
+  const awardXp = useCallback((source, label, { toast: showIt = true } = {}) => {
     const amount = XP_REWARDS[source];
     if (!amount) return;
     setXp(x => x + amount);
-    if (toast) {
-      const id = ++toastId;
-      setToasts(t => [...t, { id, text: `+${amount} points${label ? ` — ${label}` : ""}`, type: "xp" }]);
-      setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 1800);
-    }
+    if (showIt) showToast(`+${amount} points${label ? ` — ${label}` : ""}`, "xp");
 
     // No-op for guests (no token yet) — their XP stays purely local until
     // they sign in, at which point it is NOT merged in (see
@@ -174,15 +179,14 @@ export function AppProvider({ children }) {
 
   // Generic feedback toast — 'success' | 'error' | 'xp'. Reuses the same
   // toast host as awardXp so there's one visual system for transient feedback.
-  const showToast = useCallback((text, type = "success") => {
+  // A new one replaces the last. { keep: true } lets it survive one change of
+  // page, for something the next page can't show by itself.
+  const showToast = useCallback((text, type = "success", { keep = false } = {}) => {
     const id = ++toastId;
-    setToasts(t => [...t, { id, text, type }]);
-    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 3500);
+    setToast({ id, text, type, keep });
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(t => (t?.id === id ? null : t)), 2600);
   }, []);
-
-  function dismissToast(id) {
-    setToasts(t => t.filter(x => x.id !== id));
-  }
 
   function loadBookmarks(token) {
     fetch("/api/bookmarks", { headers: { Authorization: `Bearer ${token}` } })
@@ -251,6 +255,7 @@ export function AppProvider({ children }) {
           sessionExpiredRef.current = false;
           setCurrentUser(data.user);
           const loaded = progressSync.loaded(data.user.id, data.user.progress);
+          refreshOverlay();
           if (data.user.xp != null) setXp(data.user.xp);
           if (data.user.streak != null) setStreak(data.user.streak);
           if (data.user.lastDailyDate) {
@@ -297,6 +302,7 @@ export function AppProvider({ children }) {
         sessionExpiredRef.current = false;
         setCurrentUser(data.user);
         if (progressSync.loaded(data.user.id, data.user.progress)) mergeGuestProgress();
+        refreshOverlay();
         loadBookmarks(data.token);
         setRegisteredUsers(prev => prev.some(u => u.id === data.user.id) ? prev : [...prev, data.user]);
         setPendingGoogle(null);
@@ -370,6 +376,8 @@ export function AppProvider({ children }) {
     // The member directory is for signed-in members only.
     setRegisteredUsers([]);
     profilesRequestedRef.current = false;
+    // So are family names: reload the credits as a visitor sees them.
+    refreshOverlay();
   }
 
   // The JWT is valid for 30 days with no refresh; nothing else in the app
@@ -402,7 +410,9 @@ export function AppProvider({ children }) {
   // The response is cached for 30 seconds, so a refresh has to skip the
   // browser's copy; only the first load may use it.
   const refreshOverlay = useCallback(({ cached = false } = {}) => {
-    return fetch("/api/contributions/overlay", { cache: cached ? "default" : "reload" })
+    // Signed-in members get full names where people chose to show them.
+    const token = localStorage.getItem("auth_token");
+    return fetch("/api/contributions/overlay", { cache: cached ? "default" : "reload", ...(token ? { headers: { Authorization: `Bearer ${token}` } } : {}) })
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data && data.variants) {
@@ -585,7 +595,7 @@ export function AppProvider({ children }) {
     successMessage, setSuccessMessage,
     pendingGoogle, setPendingGoogle,
     ready,
-    awardXp, toasts, dismissToast, showToast,
+    awardXp, toast, showToast,
     handleGoogleSuccess, completeProfile, saveProfile, handleLogout, restoreProgress,
     XP_REWARDS,
   };

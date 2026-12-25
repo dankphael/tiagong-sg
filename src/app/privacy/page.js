@@ -46,8 +46,8 @@ export default function PrivacyPage() {
       </p>
       <p style={p}>
         <strong>The short version:</strong>{" "}you can use the dictionary and games without an account. If you make one, we
-        keep only what the site needs. We don&apos;t show ads, we don&apos;t sell your data, and we don&apos;t use outside
-        tracking or analytics.
+        keep only what the site needs. We don&apos;t show ads, we don&apos;t sell your data, we don&apos;t use voice
+        recordings to train commercial voice-cloning AI, and we don&apos;t use outside tracking or analytics.
       </p>
 
       <h2 style={h2}>Without an account</h2>
@@ -108,8 +108,8 @@ export default function PrivacyPage() {
 
       <h2 style={h2}>Who can see what</h2>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
-        <li style={li}><strong>Everyone:</strong> words and comments you add, and your recordings if you&apos;re 18 or over and haven&apos;t said No to everyone hearing your voice (if you&apos;re under 18, only ones that were already public), with your first name (or your full name, a nickname or no name, if you choose that in your profile); your member page, with your name, dialect, points and streak; your place on the leaderboard (you can hide yourself from the leaderboard in your profile).</li>
-        <li style={li}><strong>Signed-in members:</strong> your gender, bio and family story on your member page. If you&apos;re 18 or over, your profile is in the people list too, with your full name, town area, occupation, interests, availability, clan association and an age group (such as &ldquo;25–34&rdquo;), never your exact age.</li>
+        <li style={li}><strong>Everyone:</strong> words and comments you add, and your recordings if you&apos;re 18 or over and haven&apos;t said No to everyone hearing your voice (if you&apos;re under 18, only ones that were already public), with your first name (or a nickname or no name, if you choose that in your profile); your member page, with your name, dialect, points and streak; your place on the leaderboard (you can hide yourself from the leaderboard in your profile).</li>
+        <li style={li}><strong>Signed-in members:</strong> your full name on what you add, if you choose that in your profile; your gender, bio and family story on your member page. If you&apos;re 18 or over, your profile is in the people list too, with your full name, town area, occupation, interests, availability, clan association and an age group (such as &ldquo;25–34&rdquo;), never your exact age.</li>
         <li style={li}><strong>Only the people in the chat:</strong> your messages. We look at a message only if someone reports it or the law requires it.</li>
         <li style={li}><strong>Never shown to other members:</strong> your email address, your month and year of birth, and your exact age. The people who run the site can see your email address.</li>
       </ul>
@@ -126,7 +126,7 @@ export default function PrivacyPage() {
       <h2 style={h2}>How long we keep it</h2>
       <p style={p}>
         As long as you have an account. When you delete your account, we delete your profile, learning, messages,
-        comments, recordings and contributions.
+        comments, recordings and contributions. Backup copies are deleted after 30 days.
       </p>
       <p style={{ ...p, marginBottom: 6 }}>
         <strong>Recordings made {guests ? "without an account" : "through a link"}</strong>{" "}have no end date. We keep them until one of these happens:

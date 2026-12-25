@@ -170,15 +170,15 @@ export default function PeoplePage({ searchParams }) {
     return (
       <div className="art-panel" style={{ maxWidth: 900, margin: "0 auto" }}>
         <div className="art-panel-img">
-          <Image src="/images/record-elder.webp" alt="" fill sizes="(max-width: 640px) 100vw, 450px" />
+          <Image src="/images/record-elder.webp" alt="" fill sizes="(max-width: 640px) 100vw, 450px" preload />
         </div>
         <div className="art-panel-body">
           <h2>Meet a Sin Seh</h2>
           <p>A <strong>Sin Seh</strong> (先生) is a fluent speaker who mentors learners for free. Sign in to see who&apos;s here and ask one to mentor you.</p>
           <SinSehCount />
           <div><Link href={signinHref} className="btn-primary" style={{ textDecoration: "none" }}>Sign in to see who&apos;s here</Link></div>
-          <h3 className="sinseh-invite">Speak a dialect well? We&apos;re looking for Sin Sehs.</h3>
-          <p>Sign in, then choose &ldquo;Mentor&rdquo; in your profile. Learners can then find you and send you a request. You decide whether to accept.</p>
+          <h3 className="sinseh-invite">We&apos;re looking for fluent dialect speakers to mentor learners for free. Become a Sin Seh.</h3>
+          <p>Sign in, then choose &ldquo;Sin Seh&rdquo; in your profile. Learners can then find you and send you a request. You decide whether to accept.</p>
           <div><Link href="/signin?next=%2Fprofile" className="btn-secondary" style={{ textDecoration: "none" }}>Become a Sin Seh</Link></div>
           <p style={{ fontSize: "0.875rem" }}>Only members can see the list, to keep people&apos;s details private.</p>
         </div>
@@ -248,7 +248,7 @@ export default function PeoplePage({ searchParams }) {
       )}
 
       {requestTo && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 200, display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}
+        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 100, display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}
           onClick={closeRequest}>
           <div ref={requestRef} role="dialog" aria-modal="true" aria-labelledby={requestTitleId} tabIndex={-1} className="card"
             style={{ padding: 32, maxWidth: 480, width: "100%", maxHeight: "85vh", overflowY: "auto", outline: "none" }}
