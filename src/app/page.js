@@ -4,6 +4,25 @@ import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image, { getImageProps } from "next/image";
+// Static imports give each picture a tiny blurred preview (placeholder="blur"),
+// so phones show the picture's colours at once instead of a blank box.
+import heroDesktopImg from "../../public/images/hero-street.webp";
+import heroMobileImg from "../../public/images/hero-street-mobile.webp";
+import hokkienImg from "../../public/images/dialect-hokkien.webp";
+import cantoneseImg from "../../public/images/dialect-cantonese.webp";
+import teochewImg from "../../public/images/dialect-teochew.webp";
+import hakkaImg from "../../public/images/dialect-hakka.webp";
+import hainaneseImg from "../../public/images/dialect-hainanese.webp";
+
+const HERO_ALT = "Illustration: a row of Singapore shophouses with green shutters and red lanterns; an older man and a boy sit talking on a bench in the five-foot way.";
+
+const DIALECT_PICTURES = {
+  hokkien: { src: hokkienImg, alt: "Illustration: a plate of Hokkien prawn noodles on a marble kopitiam table, in front of a temple roof with dragons." },
+  cantonese: { src: cantoneseImg, alt: "Illustration: dim sum in a bamboo steamer beside a Cantonese opera headdress and an old radio." },
+  teochew: { src: teochewImg, alt: "Illustration: Teochew porridge with salted egg and small side dishes, and a tea set, before a carved gold screen." },
+  hakka: { src: hakkaImg, alt: "Illustration: Hakka thunder tea rice with a mortar and pestle, in front of a round earthen house." },
+  hainanese: { src: hainaneseImg, alt: "Illustration: Hainanese chicken rice with chilli and dark soy sauce, and a cup of kopi from a coffee pot." },
+};
 import { Flame, ArrowRight, BookOpen, X, Sparkles, Mic, UserPlus, PenLine } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
@@ -234,13 +253,16 @@ function DialectPlatformContent() {
 }
 
 function HeroImage() {
-  const common = { alt: "", sizes: "100vw" };
-  const { props: { srcSet: desktop } } = getImageProps({ ...common, width: 2400, height: 938, src: "/images/hero-street.webp" });
-  const { props: { srcSet: mobile, ...rest } } = getImageProps({ ...common, width: 1080, height: 894, src: "/images/hero-street-mobile.webp", fetchPriority: "high" });
+  const common = { alt: HERO_ALT, sizes: "100vw", placeholder: "blur" };
+  const { props: { srcSet: desktop } } = getImageProps({ ...common, src: heroDesktopImg });
+  // The hero is the first thing on screen: load it eagerly, not lazily.
+  const { props: { srcSet: mobile, ...rest } } = getImageProps({ ...common, src: heroMobileImg, fetchPriority: "high", loading: "eager" });
   return (
     <picture className="home-hero-img">
       <source media="(min-width: 769px)" srcSet={desktop} />
-      <img {...rest} alt="" />
+      {/* srcSet goes back on <img>: without it phones only had `src`, the
+          largest width (w=3840 on the live site). */}
+      <img {...rest} srcSet={mobile} alt={HERO_ALT} />
     </picture>
   );
 }
@@ -250,14 +272,14 @@ function GuestHome({ progress }) {
     <main>
       <section className="home-hero" aria-labelledby="home-title">
         <HeroImage />
-        <div className="home-hero-inner fade-up">
+        <div className="home-hero-inner">
           <div className="home-hero-cn" lang="zh">乡音无改 · 方言长存</div>
           <h1 id="home-title" className="home-hero-title">Hear the dialects your grandparents spoke.</h1>
           <p className="home-hero-lede">
             Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with words recorded by native speakers across Singapore, then add your own voice.
           </p>
           <div className="home-hero-ctas">
-            <Link href="/learn" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: 15 }}>
+            <Link href="/learn" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: 16 }}>
               Start learning <ArrowRight size={16} aria-hidden />
             </Link>
             <Link href="/dictionary" className="btn-on-dark"><BookOpen size={16} aria-hidden /> Search the dictionary</Link>
@@ -272,13 +294,17 @@ function GuestHome({ progress }) {
           <p className="home-section-lede">Each one came with a different wave of migrants and still lives in Singapore&apos;s kitchens, markets and temples.</p>
         </div>
         <div className="dialect-cards">
-          {dialects.map((d, i) => {
+          {dialects.map((d) => {
             const done = Object.keys(progress).filter(k => k.startsWith(d.id)).length;
             return (
-              <Link key={d.id} href={`/learn/${d.id}`} className="dialect-photo-card fade-up"
-                style={{ "--seal-color": d.color, animationDelay: `${0.05 * i}s` }}>
+              <Link key={d.id} href={`/learn/${d.id}`} className="dialect-photo-card"
+                style={{ "--seal-color": d.color }}>
                 <div className="dialect-photo-img">
-                  <Image src={`/images/dialect-${d.id}.webp`} alt="" fill sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 220px" />
+                  {DIALECT_PICTURES[d.id] ? (
+                    <Image src={DIALECT_PICTURES[d.id].src} alt={DIALECT_PICTURES[d.id].alt} placeholder="blur" fill sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 220px" />
+                  ) : (
+                    <Image src={`/images/dialect-${d.id}.webp`} alt="" fill sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 220px" />
+                  )}
                 </div>
                 <div className="dialect-photo-body">
                   <div className="dialect-photo-name"><DialectSeal dialect={d} size={24} /> {d.name}</div>
