@@ -4,6 +4,7 @@ import { dialects } from "@/data/staticData";
 import DialectSeal from "@/components/DialectSeal";
 
 const EXPLORE = [
+  ["/welcome", "2-minute intro"],
   ["/learn", "Learn a dialect"],
   ["/dictionary", "Dictionary"],
   ["/contribute", "Contribute"],
@@ -13,7 +14,6 @@ const EXPLORE = [
 const MORE = [
   ["/singlish", "Dialects in Singlish"],
   ["/associations", "Clan associations"],
-  ["/welcome", "2-minute intro"],
   ["/about", "About tiagongSG"],
   ["/how-we-write", "How we write dialects"],
   ["/privacy", "Privacy Policy"],
@@ -48,8 +48,8 @@ export function Footer() {
         <nav aria-label="Dialects">
           <div className="footer-heading">Dialects</div>
           {dialects.map(d => (
-            <Link key={d.id} href={`/learn/${d.id}`} prefetch={false} className="footer-link" style={{ gap: 8 }}>
-              <DialectSeal dialect={d} size={20} /> {d.name} <span lang="zh" style={{ fontFamily: "var(--font-chinese)", opacity: 0.75 }}>{d.chinese}</span>
+            <Link key={d.id} href={`/learn/${d.id}`} prefetch={false} className="footer-link footer-dialect">
+              <DialectSeal dialect={d} size={20} /> {d.name} <span lang="zh">{d.chinese}</span>
             </Link>
           ))}
         </nav>

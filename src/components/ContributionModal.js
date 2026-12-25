@@ -46,7 +46,9 @@ export default function ContributionModal({ word, type, onClose }) {
   const [submitting, setSubmitting] = useState(false);
   const [audioClip, setAudioClip] = useState(null); // { base64, mimeType, durationMs }
 
-  const { containerRef, titleId } = useModalA11y(onClose, { active: !!word });
+  // Focus the panel, not its first link: that is far down the consent note,
+  // so the form opened half scrolled.
+  const { containerRef, titleId } = useModalA11y(onClose, { active: !!word, focusPanel: true });
 
   if (!word) return null;
 
@@ -147,7 +149,7 @@ export default function ContributionModal({ word, type, onClose }) {
         <div id={titleId} style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "#1B1511", marginBottom: 4 }}>{title}</div>
         <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 8 }}>{word.phrase} · {word.meaning}</div>
         {type !== "error_flag" && !privateVoice && (
-          <div style={{ fontSize: "0.875rem", color: "#6E5B46", background: "#F4EDE1", border: "1px solid #EBE1CF", borderRadius: "var(--radius-sharp)", padding: "8px 12px", marginBottom: 16 }}>
+          <div style={{ fontSize: "1rem", color: "var(--ink-2)", borderTop: "1px solid var(--rule)", paddingTop: 10, marginBottom: 16 }}>
             This goes live right away, added alongside the existing entry — it doesn&apos;t replace it. The community votes on it from there; a custodian can still remove anything that shouldn&apos;t be up.
           </div>
         )}
@@ -229,11 +231,10 @@ export default function ContributionModal({ word, type, onClose }) {
         )}
 
         <div style={{ display: "flex", gap: 12 }}>
-          <button onClick={onClose} style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-sharp)", background: "#F5F0EA", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
+          <button type="button" className="btn btn-rule btn-lg" style={{ flex: 1 }} onClick={onClose}>
             Cancel
           </button>
-          <button onClick={handleSubmit} disabled={submitting}
-            style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-sharp)", background: "#A3271F", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: submitting ? "default" : "pointer", fontFamily: "inherit", opacity: submitting ? 0.7 : 1 }}>
+          <button type="button" className="btn btn-ink btn-lg" style={{ flex: 1 }} onClick={handleSubmit} disabled={submitting}>
             {submitting ? "Submitting..." : "Submit"}
           </button>
         </div>

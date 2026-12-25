@@ -1,5 +1,6 @@
 'use client';
 
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useModalA11y } from "@/lib/useModalA11y";
 
@@ -12,22 +13,25 @@ import { useModalA11y } from "@/lib/useModalA11y";
 //     …
 //   </Drawer>
 //
-// `heading` replaces the plain title: give it the id it is passed.
+// `head` replaces the plain title; pass `labelledBy` with the id of the title
+// inside the panel. Render it only after the first paint (it uses document).
 // Keep onClose stable (useCallback), as useModalA11y asks.
-export default function Drawer({ title, heading, tools, foot, sheet = false, onClose, className = "", children }) {
+export default function Drawer({ id, title, head, labelledBy, tools, foot, sheet = false, onClose, className = "", children }) {
   const { containerRef, titleId } = useModalA11y(onClose, { focusPanel: true });
-  return (
+  return createPortal(
     <div className="drawer-scrim" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-      <div ref={containerRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}
+      <div ref={containerRef} id={id} role="dialog" aria-modal="true" aria-labelledby={labelledBy || titleId} tabIndex={-1}
         className={`drawer${sheet ? " drawer--sheet" : ""} ${className}`.trim()}>
         <div className="drawer-head">
-          {heading ? heading(titleId) : <h2 id={titleId} className="drawer-title">{title}</h2>}
+          {head || <h2 id={titleId} className="drawer-title">{title}</h2>}
           {tools}
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close"><X size={22} aria-hidden /></button>
         </div>
-        <div className="drawer-body" tabIndex={0}>{children}</div>
+        {/* Focusable so arrow keys can scroll it. */}
+        <div className="drawer-body" tabIndex={0} role="group" aria-label="Details">{children}</div>
         {foot && <div className="drawer-foot">{foot}</div>}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
