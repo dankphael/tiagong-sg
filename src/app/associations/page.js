@@ -2,7 +2,7 @@
 
 import { Landmark, MapPin, Phone, MessageCircle, Printer, Clock, Mail, Globe, Building2 } from "lucide-react";
 import Link from "next/link";
-import { dialects, huayKuan } from "@/data/staticData";
+import { dialects, huayKuan, sfcca } from "@/data/staticData";
 import Signboard from "@/components/Signboard";
 import Image from "next/image";
 
@@ -107,6 +107,10 @@ export default function AssociationsPage() {
       <div style={{ marginTop: 36, padding: "18px 22px", background: "#FDF6EE", borderRadius: 14, border: "1px solid #EDE0CC", fontSize: "1rem", color: "#5E4F3E", lineHeight: 1.7 }}>
         <strong style={{ color: "#1B1511" }}><Landmark size={16} /> Singapore Federation of Chinese Clan Associations (SFCCA)</strong><br/>
         The umbrella body that unites over 200 Chinese clan associations in Singapore. Most of the huay kuan listed here are founding or key member associations of the SFCCA, which works to preserve Chinese culture, language, and heritage across all dialect groups.
+        <div className="assoc-contacts" style={{ marginTop: 14, maxWidth: 420 }}>
+          <ContactButton icon={Phone} label="Call" detail={sfcca.tel} href={`tel:+${digits(sfcca.tel)}`} />
+          <ContactButton icon={Globe} label="Website" detail={sfcca.website} href={sfcca.websiteUrl} target="_blank" rel="noopener noreferrer" />
+        </div>
       </div>
 
       {/* Non-affiliation disclaimer */}

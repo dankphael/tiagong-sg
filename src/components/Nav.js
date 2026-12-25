@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, Flame, ChevronDown, User, Inbox } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { useInboxCount } from "@/lib/useConnections";
@@ -33,6 +33,16 @@ export function Nav() {
   const [queueCount, setQueueCount] = useState(0);
   const accountRef = useRef(null);
   const pathname = usePathname();
+  const router = useRouter();
+
+  // Come back to exactly this page, filters and open word included. The link
+  // itself only knows the path. A missing page isn't worth coming back to.
+  function signIn(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || pathname === "/signin") return;
+    e.preventDefault();
+    const here = document.querySelector(".not-found") ? "/" : window.location.pathname + window.location.search;
+    router.push(`/signin?next=${encodeURIComponent(here)}`);
+  }
   const { currentUser, handleLogout, streak, dailyCompleted, streakKeptToday } = useApp();
   const isAdmin = currentUser?.accountType === 'admin';
   const isCustodian = currentUser?.custodianDialects?.length > 0 || isAdmin;
@@ -158,7 +168,7 @@ export function Nav() {
           // In the server's HTML too, and in a fixed-width slot, so nothing
           // jumps when a signed-in member's name takes its place.
           <span className="nav-cta-slot">
-            <Link href={`/signin?next=${encodeURIComponent(pathname)}`} className="btn-primary nav-cta">Sign in</Link>
+            <Link href={pathname === "/_not-found" ? "/signin" : `/signin?next=${encodeURIComponent(pathname)}`} onClick={signIn} className="btn-primary nav-cta">Sign in</Link>
           </span>
         )}
         <button className="nav-hamburger" onClick={() => setOpen(o => !o)} aria-label={open ? "Close menu" : "Open menu"}

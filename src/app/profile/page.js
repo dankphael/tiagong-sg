@@ -78,12 +78,13 @@ export default function ProfilePage() {
   return (
     <div style={{ maxWidth: 680, margin: "0 auto", padding: "48px 24px" }}>
       {!ready ? (
-        <div className="card shimmer" style={{ padding: 36, height: 220, background: "#EBE1CF" }} />
+        <><h1 className="sr-only">Your profile</h1>
+        <div className="card shimmer" style={{ padding: 36, height: 220, background: "#EBE1CF" }} /></>
       ) : currentUser ? (
         <div>
           {profileEditMode ? (
             <div className="card" style={{ padding: 32 }}>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "#1B1511", marginBottom: 20 }}>Edit Profile</div>
+              <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "#1B1511", margin: "0 0 20px", fontWeight: 400 }}>Edit Profile</h1>
 
               <div className="form-grid-2" style={{ display: "grid", gap: 12, marginBottom: 16 }}>
                 {[[credit.ok && credit.mode === "first" ? "Name people will see" : "First name", "text", "profile-first-name", profileForm.firstName, v => setProfileForm(f => ({ ...f, firstName: v }))],
@@ -222,7 +223,7 @@ export default function ProfilePage() {
                           <div style={{ fontSize: "3.5rem", zIndex: 1 }}>{currentUser.avatar}</div>
                         </div>
                         <div style={{ flex: 1 }}>
-                          <div style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", color: "#1B1511", marginBottom: 2 }}>{currentUser.firstName} {currentUser.lastName}</div>
+                          <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", color: "#1B1511", margin: "0 0 2px", fontWeight: 400 }}>{currentUser.firstName} {currentUser.lastName}</h1>
                           {currentUser.username && <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 2 }}>@{currentUser.username}</div>}
                           <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 12 }}>{currentUser.occupation}</div>
                           <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 16, flexWrap: "wrap" }}>
@@ -355,9 +356,9 @@ export default function ProfilePage() {
         </div>
       ) : (
         <div className="card" style={{ padding: 36, textAlign: "center" }}>
-          <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", color: "#1B1511", marginBottom: 12 }}>
+          <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", color: "#1B1511", margin: "0 0 12px", fontWeight: 400 }}>
             {pendingGoogle ? "Almost there" : "Welcome to tiagongSG"}
-          </div>
+          </h1>
           <p style={{ color: "#6E5B46", fontSize: "0.875rem", marginBottom: 32 }}>
             {pendingGoogle
               ? "Just a few essentials left to finish setting up your account."
