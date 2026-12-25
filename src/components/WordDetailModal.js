@@ -9,6 +9,7 @@ import VariantChips from "@/components/VariantChips";
 import WordComments from "@/components/WordComments";
 import HearItButton from "@/components/HearItButton";
 import { DraftBadge, DraftNote, isDraftEntry } from "@/components/ui";
+import { romanisationSystemName } from "@/lib/romanisation";
 
 const FREQUENCY_LABELS = { very_common: "Very common", common: "Common", uncommon: "Uncommon", rare: "Rare" };
 const REPORT_STATUS_COLORS = { pending: "#7A5718", accepted: "#2F6B5A", rejected: "#A3271F" };
@@ -125,7 +126,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
             {pronunciations.map((pr, i) => (
               <div key={i} style={{ fontSize: 14, color: "#5E4F3E", marginBottom: 2 }}>
                 <span style={{ textTransform: "capitalize" }}>{pr.type}</span>
-                {pr.romanization_system && <> · {pr.romanization_system.toUpperCase()}</>}
+                {pr.romanization_system && <> · {romanisationSystemName(pr.romanization_system)}</>}
                 {pr.romanization && <> {pr.romanization}</>}
                 {pr.ipa && <span style={{ color: "var(--color-text-muted)", fontStyle: "italic" }}> {pr.ipa}</span>}
               </div>
