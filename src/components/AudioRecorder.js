@@ -270,8 +270,10 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
 
       {recording && (
         <button type="button" onClick={stopRecording}
-          style={{ width: "100%", padding: "14px", borderRadius: "var(--radius-sharp)", background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-          <Square size={14} fill="currentColor" /> Recording… {(elapsedMs / 1000).toFixed(1)}s / 10s
+          style={{ width: "100%", minHeight: 56, padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "1.25rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "2px 14px" }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 10, whiteSpace: "nowrap" }}><Square size={18} fill="currentColor" aria-hidden /> <span><span lang="zh-Hans">停</span> Stop</span></span>
+          {/* Hidden from screen readers: it changes ten times a second. */}
+          <span aria-hidden style={{ fontSize: "0.9375rem", fontWeight: 400, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{(elapsedMs / 1000).toFixed(1)}s / 10s</span>
         </button>
       )}
 

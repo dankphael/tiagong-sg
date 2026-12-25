@@ -37,7 +37,7 @@ export function useContribXpFeedback() {
     const xp = data?.xpAwarded || 0;
     if (xp > 0) {
       setXp(x => x + xp);
-      parts.push(`+${xp} XP${label ? `: ${label}` : ""}`);
+      parts.push(`+${xp} ${xp === 1 ? "point" : "points"}${label ? `: ${label}` : ""}`);
     }
     if (data?.streak) {
       noteStreakDay(data.streak);

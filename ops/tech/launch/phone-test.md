@@ -8,14 +8,14 @@ Write ✓ or ✗ beside each line. For a ✗, take a screenshot and carry on.
 |---|---|---|---|---|
 | 1 | Tap **1. The Yes link** | Show large, clear words. Nothing is cut off | | |
 | 2 | Tap **A+** until the text is largest, and scroll | Still fit; no sliding sideways | | |
-| 3 | Agree, and answer **Yes** to people hearing your voice | Show the first word, with its meaning in Chinese | | |
-| 4 | Tap to record | **The phone asks to use the microphone.** Tap Allow | | |
-| 5 | Say the word, stop, then listen | Play your own voice, clear and loud enough | | |
-| 6 | Send it, and finish | Say thank you and list your word | | |
-| 7 | Tap **Delete** on it | Ask first, then say it's deleted | | |
-| 8 | Tap **2. The No link** and agree. Choose **No** when asked if everyone can hear you, then tap to record. When the phone asks for the microphone, tap **Don't Allow** | Explain in plain words how to allow it. Not get stuck. (It says to look for tiagongsg.com; on this test, look for the long test address) | | |
-| 9 | Allow the microphone again (see below). Tap **3. Signed in**, then **Record words**. Read the yellow box, tap **I understand**, record, then send. Tap **I agree** when the terms show | Record, play back, and say 1 recorded | | |
-| 10 | Start another recording, lock the phone, wait 10 seconds, unlock | Let you listen or record again. Not freeze | | |
+| 3 | Scroll down and tap **I'm 18 or older and I agree**. When asked if everyone can hear your voice, tap **Yes** | Show the first word, with its meaning in Chinese | | |
+| 4 | Tap **Tap and speak** | **The phone asks to use the microphone.** Tap Allow | | |
+| 5 | Say the word, tap **Stop**, then press play to listen | Play your own voice, clear and loud enough | | |
+| 6 | Tap **Send**, then **Stop for now** | Say thank you and list your word | | |
+| 7 | Tap **Delete** beside your word, then **Delete** again | Ask first, then say it's deleted | | |
+| 8 | Tap **2. The No link** and agree. Choose **No** when asked if everyone can hear you, then tap **Tap and speak**. When the phone asks for the microphone, tap **Don't Allow** | Explain in plain words how to allow it. Not get stuck. (On Android it says to look for tiagongsg.com; on this test, look for the long test address) | | |
+| 9 | Allow the microphone again (see below). Tap **3. Signed in**, then **Record words**. Read **Before you record** under the word, and tap **I understand, start recording**. Tap **Start Recording**, say the word and tap **Stop**. Tap **Preview** to listen, then **Send and next word**. Tap **I agree** when **Before you start** shows | Play your voice back, then say +10 points. The top of the page says 1 recorded | | |
+| 10 | Tap **Start Recording** again, lock the phone, wait 10 seconds, unlock | Let you listen or record again. Not freeze | | |
 
 **Last question:** would an older person in your family manage steps 1 to 7 alone? Where would they stop?
 
@@ -84,7 +84,7 @@ A phone only allows the microphone on an `https` address, so the Mac's plain Wi-
 
 **What's exposed while it's open:** anyone with the address could open the test site, and use the made-up members if they had the full page address. The owner's voice recordings from the test pass through Cloudflare and stay on the Mac until step 7.
 
-**Rehearsed on the Mac (23 Dec):** steps 2 and 7, both sets of buttons and all ten lines, with a pretend microphone. The site's only connection was to its own test database, even with a made-up live address set in the Terminal. Not tried: steps 3 to 6, because no link has been opened, and anything only a real phone shows, such as its own microphone question, how the voice sounds and locking the screen.
+**Rehearsed on the Mac (23 Dec, and all ten lines again on the new design, 25 Dec):** steps 2 and 7, both sets of buttons and all ten lines, with a pretend microphone. The site's only connection was to its own test database, even with a made-up live address set in the Terminal. Not tried: steps 3 to 6, because no link has been opened, and anything only a real phone shows, such as its own microphone question, how the voice sounds and locking the screen.
 
 ### The three options
 
