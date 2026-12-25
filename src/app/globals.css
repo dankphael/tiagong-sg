@@ -587,7 +587,9 @@ h1, h2 { text-wrap: balance; }
 .source-note { margin-top: 12px; font-size: 0.875rem; line-height: 1.5; color: var(--ink-3); }
 
 /* ── Dialect plates: a printed picture and a caption, ruled apart ── */
-.plates { --gap: 32px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--gap); border-block: 1px solid var(--rule); }
+/* Five in a row; at the largest text on a tablet they wrap, so no name is
+   squeezed. The clip hides the line before the first one in each row. */
+.plates { --gap: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(max(8rem, 16%), 1fr)); column-gap: var(--gap); overflow-x: clip; border-block: 1px solid var(--rule); }
 .plate { position: relative; display: block; padding: 20px 0 18px; color: inherit; text-decoration: none; }
 .plate + .plate::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) / -2); border-left: 1px solid var(--rule); }
 .plate-img { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: var(--radius-sharp); overflow: hidden; background: var(--paper-warm); }
@@ -1276,7 +1278,7 @@ body:has([aria-modal="true"]) .name-card { display: none; }
 .desk-menu li + li { border-top: 1px solid var(--rule-subtle); }
 .desk-menu a:is(:hover, [aria-current]) { color: var(--vermilion); }
 .desk-menu a > span:last-child:not(:first-child) { font-family: var(--font-chinese); font-weight: 400; color: var(--ink-3); }
-.desk-modes { min-width: 0; margin: 0; border: 0; }
+.desk-modes { min-width: 0; margin: 0; border: 0; flex-wrap: wrap; }
 .index-button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
 .index-button:hover { color: var(--vermilion); }
 .index-button strong { font-weight: 600; }
@@ -1414,7 +1416,7 @@ body:has([aria-modal="true"]) .name-card { display: none; }
 .board-head .tabs { flex: none; }
 .community h2:not(.stamp) { font-family: var(--font-serif); font-weight: 600; font-size: 1.5rem; line-height: 1.2; }
 .community p { line-height: 1.6; color: var(--ink-2); }
-.coverage { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin-top: 8px; border-block: 1px solid var(--rule); }
+.coverage { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(9.5rem, 18%), 1fr)); list-style: none; margin-top: 8px; border-block: 1px solid var(--rule); }
 .coverage li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 10px; padding: 14px 16px; border-left: 1px solid var(--rule); }
 .coverage li:first-child { padding-left: 0; border-left: 0; }
 .coverage-seal { grid-row: 1 / 3; align-self: center; font-family: var(--font-chinese-display); font-size: 2.5rem; line-height: 1; }
@@ -1431,7 +1433,7 @@ body:has([aria-modal="true"]) .name-card { display: none; }
 .broadsheet > div:first-child { padding-right: 32px; }
 .broadsheet > div + div { padding-left: 32px; border-left: 1px solid var(--rule); }
 .broadsheet section + section { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
-.broadsheet .tabs { margin-bottom: 0; }
+.broadsheet .tabs { flex-wrap: wrap; margin-bottom: 0; }
 .broadsheet .tabs + .ledger, .broadsheet .tabs + p + .ledger { border-top: 0; }
 .broadsheet h2 + :is(p, .ledger) { margin-top: 8px; }
 .broadsheet .ledger-row a:not(.btn-text-rule) { color: var(--ink); font-weight: 600; text-decoration: none; }
