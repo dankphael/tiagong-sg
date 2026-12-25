@@ -16,10 +16,12 @@ export default defineConfig({
   testMatch: '*.spec.mjs',
   fullyParallel: true,
   workers: Number(process.env.PART5_WORKERS || 5),
-  retries: 0,
+  // Only for a browser that didn't start: a failed assertion is a row, not a
+  // failed test, so it is never tried again.
+  retries: 1,
   timeout: 45_000,
   outputDir: process.env.PART5_OUT + '/artifacts',
   reporter: [['./reporter.mjs']],
-  use: { baseURL: url, channel: 'chrome', headless: true, serviceWorkers: 'block', locale: 'en-SG', timezoneId: 'Asia/Singapore', actionTimeout: 8_000, trace: 'off' },
+  use: { baseURL: url, channel: 'chrome', headless: true, serviceWorkers: 'block', launchOptions: { timeout: 30_000 }, locale: 'en-SG', timezoneId: 'Asia/Singapore', actionTimeout: 8_000, trace: 'off' },
   projects: [size('1280x800', 1280, 800), size('1440x900', 1440, 900), size('390x844', 390, 844, true)],
 });
