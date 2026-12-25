@@ -1,0 +1,10 @@
+id,field,old,new,reason
+36d88ea6-69e3-4b9d-8be4-9b1e7e057493,headword.romanized,ghuē-kong,guā-kong,"外公 is gōa-kong in church spelling (Wiktionary 外公), guā-kong in Tâi-lô; ghuē- is not a Hokkien syllable"
+36d88ea6-69e3-4b9d-8be4-9b1e7e057493,pronunciations.0.romanization,ghuē-kong,guā-kong,"外公 is gōa-kong in church spelling (Wiktionary 外公), guā-kong in Tâi-lô; ghuē- is not a Hokkien syllable"
+36d88ea6-69e3-4b9d-8be4-9b1e7e057493,pronunciations.0.ipa,[ghuē˧˥ kong˧˥],,IPA was built on the wrong spelling; left empty until checked
+36d88ea6-69e3-4b9d-8be4-9b1e7e057493,definitions.0.examples.0.text_source_lang,Ghuē-kong.,Guā-kong.,"外公 is gōa-kong in church spelling (Wiktionary 外公), guā-kong in Tâi-lô; ghuē- is not a Hokkien syllable"
+c6b4471c-cc4a-4fd6-9ee8-a735ef05c6ca,headword.romanized,ghuē-má,guā-má,"外媽/外嬤 is gōa-má (Wiktionary 外媽), guā-má in Tâi-lô; ghuē- is not a Hokkien syllable"
+c6b4471c-cc4a-4fd6-9ee8-a735ef05c6ca,headword.simplified,外婆,外嬷,simplified must be the same word: 外嬤 → 外嬷 (外婆 is Mandarin)
+c6b4471c-cc4a-4fd6-9ee8-a735ef05c6ca,pronunciations.0.romanization,ghuē-má,guā-má,"外媽/外嬤 is gōa-má (Wiktionary 外媽), guā-má in Tâi-lô; ghuē- is not a Hokkien syllable"
+c6b4471c-cc4a-4fd6-9ee8-a735ef05c6ca,pronunciations.0.ipa,[ghuē˧˥ ma˧˥],,IPA was built on the wrong spelling; left empty until checked
+c6b4471c-cc4a-4fd6-9ee8-a735ef05c6ca,definitions.0.examples.0.text_source_lang,Ghuē-má.,Guā-má.,"外媽/外嬤 is gōa-má (Wiktionary 外媽), guā-má in Tâi-lô; ghuē- is not a Hokkien syllable"
