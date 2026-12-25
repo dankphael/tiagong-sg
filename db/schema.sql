@@ -38,6 +38,9 @@ CREATE TABLE users (
   -- Notifications (see push_subscriptions)
   notify_streak BOOLEAN NOT NULL DEFAULT true,
   notify_messages BOOLEAN NOT NULL DEFAULT true,
+  -- neutral age screen: month and year only (migration 20261220010000)
+  birth_year SMALLINT,
+  birth_month SMALLINT CHECK (birth_month BETWEEN 1 AND 12),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

@@ -7,6 +7,7 @@ import { sgToday, sgYesterday } from "@/lib/time";
 import { XP_REWARDS } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
 import { forgetDevice } from "@/lib/pushClient";
+import { readAgeAnswer } from "@/lib/age";
 import { createProgressSync } from "@/lib/progressSync";
 
 // Fired when today's streak is kept for the first time (contribution or
@@ -197,7 +198,8 @@ export function AppProvider({ children }) {
     return fetch("/api/auth/google", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ credential }),
+      // The age-screen answer from this tab (see components/AgeGate.js).
+      body: JSON.stringify({ credential, birth: readAgeAnswer() }),
     })
       .then(res => res.json().then(data => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
@@ -243,7 +245,7 @@ export function AppProvider({ children }) {
     return fetch("/api/auth/google", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ credential: pendingGoogle.credential, profileData }),
+      body: JSON.stringify({ credential: pendingGoogle.credential, profileData, birth: readAgeAnswer() }),
     })
       .then(res => res.json().then(data => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {

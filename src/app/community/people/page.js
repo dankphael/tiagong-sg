@@ -15,7 +15,7 @@ import ContribRank from "@/components/ContribRank";
 const HUAY_KUAN_BY_ID = Object.fromEntries(huayKuan.map(h => [h.id, h]));
 const DIALECT_COLOR = Object.fromEntries(dialects.map(d => [d.name, d.color]));
 const SHOW = [["everyone", "Everyone"], ["sinsehs", "Sin Sehs"], ["learners", "Learners"]];
-const AGES = ["Under 18", "18–24", "25–34", "35–44", "45+"];
+const AGES = ["18–24", "25–34", "35–44", "45+"];
 const ROLE_LABEL = { mentor: "Sin Seh", both: "Sin Seh · learner", mentee: "Learner", none: "Exploring" };
 
 const isSinSeh = u => u.role === "mentor" || u.role === "both";

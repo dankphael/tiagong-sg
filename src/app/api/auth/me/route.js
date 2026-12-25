@@ -9,7 +9,7 @@ export async function GET(req) {
 
   try {
     const result = await query(
-      `SELECT id, email, username, first_name, last_name, age, occupation, dialect_group, role, gender, progress, dialects_known, xp, streak, to_char(last_daily_date, 'YYYY-MM-DD') AS last_daily_date,
+      `SELECT id, email, username, first_name, last_name, age, birth_year, occupation, dialect_group, role, gender, progress, dialects_known, xp, streak, to_char(last_daily_date, 'YYYY-MM-DD') AS last_daily_date,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified, custodian_dialects, account_type, deactivated,
        heritage_story, leaderboard_opt_out, ${CHALLENGE_DONE_TODAY_SQL} AS challenge_done
        FROM users WHERE id = $1`,
@@ -32,6 +32,7 @@ export async function GET(req) {
         firstName: u.first_name,
         lastName: u.last_name,
         age: u.age,
+        birthYear: u.birth_year,
         occupation: u.occupation,
         role: u.role || 'mentee',
         gender: u.gender,
