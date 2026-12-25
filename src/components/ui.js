@@ -158,21 +158,6 @@ export function DraftNote({ onFix }) {
   );
 }
 
-export function ContributeCallout({ title, body, href = "/contribute", cta = "Contribute →", compact = false, style }) {
-  return (
-    <div className="card" style={{ padding: compact ? "14px 18px" : "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", background: "#FEF9E7", border: "1px solid #D4860B30", ...style }}>
-      <div style={{ fontSize: "0.875rem", color: "#5E4F3E" }}>
-        {title && <strong style={{ color: "#1B1511" }}>{title}</strong>}
-        {title && body && " — "}
-        {body}
-      </div>
-      <Link href={href} style={{ fontSize: "0.9375rem", fontWeight: 600, color: "#7A5718", textDecoration: "none", whiteSpace: "nowrap", minHeight: 44, display: "inline-flex", alignItems: "center" }}>
-        {cta}
-      </Link>
-    </div>
-  );
-}
-
 export function AnnotatedText({ text, dialectColor = "#A3271F" }) {
   const parts = [];
   const regex = /\[\[([^\|]+)\|([^\|]+)(?:\|([^\]]+))?\]\]/g;

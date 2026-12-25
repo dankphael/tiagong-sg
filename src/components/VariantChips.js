@@ -222,7 +222,7 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
         {isPronunciation ? (
           <>
             <button onClick={() => playClip(v.payload?.audioClipId)}
-              style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: "var(--radius-sharp)", minHeight: 44, padding: "4px 14px", fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+              style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "none", border: "1px solid var(--jade)", borderRadius: "var(--radius-sharp)", minHeight: 44, padding: "4px 14px", fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
               <Play size={14} fill="currentColor" /> {v.contributor_name ? "Play" : "Recording"}
             </button>
             {v.contributor_name && (
@@ -284,10 +284,8 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
   }
 
   return (
-    <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid #EBE1CF" }}>
-      <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#6E5B46", textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 6 }}>
-        {heading || <>Community Contributions ({list.length})</>}
-      </div>
+    <div>
+      <h3 className="folio-label">{heading || <>From members ({list.length})</>}</h3>
 
       <div style={{ display: "flex", flexDirection: "column" }}>
         {visible.map(renderVariant)}
