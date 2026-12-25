@@ -3,21 +3,19 @@
 import { Fragment, useState, useEffect, useMemo, useRef, useId, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Search, X, Filter, ArrowLeft, ArrowRight, Repeat, MessageCircle, Mic, Bookmark, MoreHorizontal, PenLine, Quote,
-  AlertTriangle, SquareCheck,
+  Search, X, Filter, ArrowLeft, ArrowRight, Repeat, MessageCircle, Bookmark, MoreHorizontal, PenLine, Quote, AlertTriangle,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
-import { ContributeCallout, DraftBadge, RealVoiceBadge, isDraftEntry } from "@/components/ui";
 import { dialects } from "@/data/staticData";
 import { communityWordId } from "@/lib/wordId";
 import ContributionModal from "@/components/ContributionModal";
 import WordDetailModal from "@/components/WordDetailModal";
-import VariantChips from "@/components/VariantChips";
+import EntryStamp from "@/components/EntryStamp";
 import { ALL_DIALECTS, SORTS, categoryName, FilterFields, FilterSheet } from "@/components/DictionaryFilters";
-import { HearAudioIcon, RecordMicIcon } from "@/components/icons";
+import { RecordMicIcon } from "@/components/icons";
 import { guestRecordingOn } from "@/lib/guestRecording";
 import HearItButton, { topPronunciation } from "@/components/HearItButton";
-import { useCheckMap, isChecked, CheckedBadge } from "@/lib/useCheckStatus";
+import { useCheckMap, isChecked } from "@/lib/useCheckStatus";
 import { canonicalWordId } from "@/lib/mergedWords";
 import { entryForLessonId } from "@/lib/lessonLinks";
 import Link from "next/link";
@@ -32,15 +30,14 @@ const PAGE_SIZE = 60;
 // at the bottom of a very long page is easy to miss.
 const PHONE_BATCH = 15;
 const PHONE_QUERY = "(max-width: 767px)";
-const NARROW_QUERY = "(max-width: 639px)"; // the short search hint
 
-// What the chips under the search box show. The word after ?audio= is kept
-// in the address, so a filtered list can be shared.
+// The tabs beside the search box. The word after ?audio= is kept in the
+// address, so a filtered list can be shared.
 const SHOW = [
-  ["all", "All", null],
-  ["needs-voice", "Needs a voice", Mic],
-  ["real-voice", "Real voice recorded", HearAudioIcon],
-  ["checked", "Checked", SquareCheck],
+  ["all", "All"],
+  ["needs-voice", "Needs a voice"],
+  ["real-voice", "Real voices"],
+  ["checked", "Checked"],
 ];
 const NO_FILTERS = { dialects: ALL_DIALECTS, category: "all", sort: "relevance", saved: false };
 
@@ -108,7 +105,7 @@ function CardMoreMenu({ onPick, onComments, commentCount = 0 }) {
   );
   return (
     <div className="card-more" ref={ref}>
-      <button type="button" className="btn-card card-more-btn" aria-label="More actions" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(o => !o)}>
+      <button type="button" className="entry-tool card-more-btn" aria-label="More actions" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(o => !o)}>
         <MoreHorizontal size={20} aria-hidden />
       </button>
       {open && (
@@ -125,6 +122,9 @@ function CardMoreMenu({ onPick, onComments, commentCount = 0 }) {
     </div>
   );
 }
+
+// Meanings, examples and notes members added; recordings are in the stamp.
+const memberNotes = p => (p.variants || []).filter(v => v.variant_type !== "pronunciation").length;
 
 function ActiveChip({ label, color = "var(--color-text-secondary)", onRemove }) {
   return (
@@ -143,7 +143,6 @@ export default function DictionaryPage() {
   const [contributionModal, setContributionModal] = useState(null); // { word, type } when composing
   const [wordModal, setWordModal] = useState(null); // flattened phrase object when viewing an entry
   const [commentCounts, setCommentCounts] = useState({});
-  const [voteMap, setVoteMap] = useState({}); // { [variantId]: myVote } — bulk-fetched once per page instead of per card
   const [myReports, setMyReports] = useState({}); // { [wordId]: { status, reviewNote } } — latest error_flag per word
   const [searchQuery, setSearchQuery] = useState("");
   const [searchDebouncedQuery, setSearchDebouncedQuery] = useState("");
@@ -154,7 +153,6 @@ export default function DictionaryPage() {
   const [searchFilterOpen, setSearchFilterOpen] = useState(false);
   const [searchPage, setSearchPage] = useState(1);
   const isPhone = useMedia(PHONE_QUERY);
-  const isNarrow = useMedia(NARROW_QUERY);
   const [phoneVisible, setPhoneVisible] = useState(PHONE_BATCH);
 
   // Opens the way the address says: ?q=, dialect=, cat=, audio=, sort=, page=
@@ -379,20 +377,6 @@ export default function DictionaryPage() {
       .catch(() => {});
   }, [pageWordIds]);
 
-  // Bulk-fetch the caller's own votes for every variant on this page in one
-  // request — VariantChips would otherwise fire its own request per card
-  // (up to PAGE_SIZE requests just to load one page of results).
-  const pageVariantIds = pageResults.flatMap(p => (p.variants || []).map(v => v.id)).join(',');
-  useEffect(() => {
-    if (!pageVariantIds || !currentUser) { setVoteMap({}); return; }
-    const token = localStorage.getItem("auth_token");
-    if (!token) { setVoteMap({}); return; }
-    fetch(`/api/recordings/vote?variantIds=${pageVariantIds}`, { headers: { Authorization: `Bearer ${token}` } })
-      .then(r => r.ok ? r.json() : {})
-      .then(setVoteMap)
-      .catch(() => {});
-  }, [pageVariantIds, currentUser]);
-
   function openContribution(word, type) {
     if (!currentUser) {
       // Keep the word: after signing in they come back to it with the same
@@ -407,10 +391,6 @@ export default function DictionaryPage() {
       return;
     }
     setContributionModal({ word, type });
-  }
-
-  function canModerateDialect(dialect) {
-    return !!currentUser && (currentUser.accountType === 'admin' || (currentUser.custodianDialects || []).includes(dialect));
   }
 
   // Custodian/admin takedown of a published community contribution —
@@ -448,12 +428,11 @@ export default function DictionaryPage() {
   }, []);
 
   return (
-    <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 20px 32px" }} className="dictionary-page">
+    <div className="dictionary-page">
 
-      {/* Page header */}
-      <Masthead title="Dictionary" chinese="词典">
-        <span className="dictionary-board-sub">Search Hokkien, Cantonese, Teochew, Hakka and Hainanese at once.</span>
-        <Link href="/contribute?type=new_word" className="btn-on-dark dictionary-board-add">+ Add a new word</Link>
+      <Masthead className="masthead--tight" title="Dictionary" chinese="词典"
+        action={<Link href="/contribute?type=new_word" className="btn-text-rule">+ Submit a word →</Link>}>
+        Hokkien, Cantonese, Teochew, Hakka and Hainanese, side by side.
       </Masthead>
 
       {openWord && (
@@ -474,39 +453,25 @@ export default function DictionaryPage() {
         <ContributionModal word={contributionModal.word} type={contributionModal.type} onClose={() => setContributionModal(null)} />
       )}
 
-      {/* Search bar */}
-      <div style={{ position: "relative", marginBottom: 16 }}>
-        <Search size={18} style={{ position: "absolute", left: 16, top: "50%", transform: "translateY(-50%)", color: "var(--color-text-faint)", pointerEvents: "none" }} />
-        <input
-          className="search-input"
-          type="text"
-          value={searchQuery}
-          onChange={e => setSearchQuery(e.target.value)}
-          placeholder={isNarrow ? "Search English, Hanzi, or romanisation…" : "Search English meanings, Chinese characters (你好), or romanisation…"}
-          aria-label="Search all dialects"
-          style={{ width: "100%", padding: searchQuery ? "15px 52px 15px 44px" : "15px 12px 15px 44px", borderRadius: "var(--radius-sharp)", border: "2px solid var(--color-border)", fontSize: "1rem", fontFamily: "inherit", background: "var(--color-surface)", transition: "border-color 0.2s, box-shadow 0.2s" }}
-        />
-        {searchQuery && (
-          <button type="button" className="search-clear" aria-label="Clear search" onClick={() => { setSearchQuery(""); setSearchDebouncedQuery(""); }}>
-            <span><X size={18} aria-hidden /></span>
-          </button>
-        )}
+      <div className="dictionary-find">
+        <div className="search-line">
+          <Search size={20} aria-hidden />
+          <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
+            placeholder="Search meaning, romanisation, or 汉字…" aria-label="Search all dialects" />
+          {searchQuery && (
+            <button type="button" className="icon-btn" aria-label="Clear search" onClick={() => { setSearchQuery(""); setSearchDebouncedQuery(""); }}>
+              <X size={22} aria-hidden />
+            </button>
+          )}
+        </div>
+        {/* What the list needs most, and what's most trusted */}
+        <div className="tabs" role="group" aria-label="Show">
+          {SHOW.map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={show === id} onClick={() => setShow(id)}>{label}</button>
+          ))}
+        </div>
       </div>
 
-      {/* What the list needs most, and what's most trusted */}
-      <div className="quick-filters" role="group" aria-label="Show">
-        {SHOW.map(([id, label, Icon]) => (
-          <button key={id} type="button" className="filter-chip" aria-pressed={show === id} onClick={() => setShow(id)}>
-            {Icon && <Icon size={16} aria-hidden />} {label}{id === "all" && allPhrases.length > 0 && ` (${formatCount(allPhrases.length)})`}
-          </button>
-        ))}
-      </div>
-
-      {/* Phones: the filters open in a sheet */}
-      <button type="button" className="btn-secondary search-mobile-toggle" aria-haspopup="dialog" aria-expanded={searchFilterOpen} aria-controls="dictionary-filters"
-        onClick={() => setSearchFilterOpen(true)}>
-        <Filter size={18} aria-hidden /> Filters{filterCount > 0 && ` (${filterCount})`}
-      </button>
       {searchFilterOpen && (
         <FilterSheet onClose={closeFilters} onReset={resetFilters} count={formatCount(filteredPhrases.length)}>{filterFields}</FilterSheet>
       )}
@@ -537,124 +502,89 @@ export default function DictionaryPage() {
           <div className="results-count" role="status">
             <span>
               {filteredPhrases.length === 0
-                ? "Not in the dictionary yet"
-                : <><strong style={{ color: "#1B1511" }}>{start + 1}–{end}</strong> of <strong style={{ color: "#1B1511" }}>{formatCount(filteredPhrases.length)}</strong>{filteredPhrases.length === 1 ? " phrase" : " phrases"}</>
+                ? (wordsLoading ? "Opening the dictionary…" : "Not in the dictionary yet")
+                : <><strong>{start + 1}–{end}</strong> of <strong>{formatCount(filteredPhrases.length)}</strong>{filteredPhrases.length === 1 ? " phrase" : " phrases"}</>
               }
               {q && <> for &quot;<em>{q}</em>&quot;</>}
             </span>
-            {filteredPhrases.length > 0 && !q && show === "all" && filterCount === 0 && (
-              <span>Showing all<span className="dictionary-all-hint"> · use search or filters to narrow</span></span>
-            )}
+            {/* Phones: the filters open in a sheet */}
+            <button type="button" className="btn-text-rule search-mobile-toggle" aria-haspopup="dialog" aria-expanded={searchFilterOpen} aria-controls="dictionary-filters"
+              onClick={() => setSearchFilterOpen(true)}>
+              <Filter size={18} aria-hidden /> Filters{filterCount > 0 && ` (${filterCount})`}
+            </button>
           </div>
 
           {wordsError ? (
-            <div style={{ textAlign: "center", padding: "60px 24px", background: "var(--color-surface)", borderRadius: "var(--radius-sharp)", border: "1.5px solid var(--color-border)" }}>
-              <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "#A3271F" }}><Search size={48} /></div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "#1B1511", marginBottom: 8 }}>Couldn&apos;t load the dictionary</div>
-              <p style={{ color: "#5E4F3E", fontSize: "0.875rem", marginBottom: 20 }}>
-                Something went wrong fetching entries — this isn&apos;t about your search, try again.
-              </p>
-              <button className="btn-hover" onClick={loadDictionary}
-                style={{ padding: "10px 24px", background: "#1B1511", color: "#F4EDE1", border: "none", borderRadius: "var(--radius-sharp)", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-                Retry
-              </button>
+            <div className="dictionary-empty">
+              <h2>Couldn&apos;t load the dictionary</h2>
+              <p>Something went wrong fetching entries. It isn&apos;t about your search.</p>
+              <button type="button" className="btn btn-ink" onClick={loadDictionary}>Try again</button>
             </div>
           ) : wordsLoading && filteredPhrases.length === 0 ? (
-            <div className="search-results-grid">
-              {[0, 1, 2, 3, 4, 5].map(i => (
-                <div key={i} className="shimmer" style={{ height: 180, borderRadius: "var(--radius-sharp)", background: "#EBE1CF" }} />
-              ))}
-            </div>
+            <div className="entries" aria-hidden />
           ) : filteredPhrases.length === 0 ? (
-            <div style={{ background: "var(--color-surface)", borderRadius: "var(--radius-sharp)", border: "1.5px solid var(--color-border)", paddingBottom: 32 }}>
+            <div className="dictionary-empty">
               {show === "checked" ? (
                 <EmptyState image="birdcage" title="Nothing checked here yet">
-                  A word counts as checked once two dialect speakers agree on it. Turn off &quot;Checked&quot; to see the rest.
+                  A word counts as checked once two dialect speakers agree on it. Choose &quot;All&quot; to see the rest.
                 </EmptyState>
               ) : (
                 <EmptyState image="birdcage" title="No matches found">
                   Try a different word or broaden your dialect and category filters.
                 </EmptyState>
               )}
-              <div style={{ fontSize: "0.875rem", color: "#6E5B46" }}>
-                Try: <em>&quot;rice&quot;</em>, <em>&quot;hello&quot;</em>, <em>&quot;thank you&quot;</em>, <em>&quot;morning&quot;</em>, <em>&quot;eat&quot;</em>
-              </div>
-              {searchDialects.length === 0 && (
-                <div style={{ marginTop: 16, fontSize: "0.875rem", color: "#A3271F", fontWeight: 600 }}>
-                   No dialects selected — check at least one dialect in the filter panel.
-                </div>
-              )}
+              <p>Try: <em>rice</em>, <em>hello</em>, <em>thank you</em>, <em>morning</em>, <em>eat</em></p>
+              {searchDialects.length === 0 && <p><strong>No dialects are chosen. Choose at least one in the filters.</strong></p>}
               {q && (
-                <div style={{ marginTop: 24, maxWidth: 460, marginLeft: "auto", marginRight: "auto", textAlign: "left" }}>
-                  <ContributeCallout
-                    title="Know this word?"
-                    body="It's not in the dictionary yet — add it and it'll be here for the next person."
-                    href={`/contribute?type=new_word&q=${encodeURIComponent(q)}`}
-                    cta="Add a new word →"
-                  />
-                </div>
+                <p>Know this word? <Link href={`/contribute?type=new_word&q=${encodeURIComponent(q)}`} className="btn-text-rule">Add it for the next person →</Link></p>
               )}
             </div>
           ) : (
             <>
-              <div className="search-results-grid">
+              <div className="entries">
                 {pageResults.map((p, i) => (
                   <Fragment key={p.wordId}>
                   {closeIds.has(p.wordId) && (i === 0 || !closeIds.has(pageResults[i - 1].wordId)) && (
                     <h3 className="close-matches-heading">Close matches</h3>
                   )}
-                  {/* The card isn't a button itself (it held other buttons, which
-                      screen readers and keyboards can't use). The word is the
-                      "open details" button, stretched over the card by
+                  {/* The row isn't a button itself (it holds other buttons, which
+                      screen readers and keyboards couldn't use). The word is the
+                      "open details" button, stretched over the row by
                       .card-open::after, so a tap anywhere still opens it; the
                       other controls sit above that layer (.card-layer). */}
-                  <article className="dict-card">
-                    <div className="dict-card-top">
-                      <div className="dict-card-chips">
-                        <span className="tag" style={{ color: p.dialectColor, background: `${p.dialectColor}16`, borderColor: `${p.dialectColor}50` }}>{p.dialectName}</span>
-                        <span className="tag">{categoryName(p.category)}</span>
-                        {p.isCommunity && <span className="tag tag--jade">Community</span>}
-                        {/* Two facts, two labels: a recorded word can still be an unchecked draft. */}
-                        {topPronunciation(p.variants) && <RealVoiceBadge />}
-                        {checks[p.wordId] ? <CheckedBadge status={checks[p.wordId]} /> : isDraftEntry(p) && <DraftBadge />}
-                      </div>
-                      <button type="button" className="dict-card-save card-layer" onClick={() => toggleBookmark(p.wordId, p.dialect)}
-                        aria-label={`Save this entry: ${p.phrase}`} aria-pressed={!!bookmarks[p.wordId]}>
-                        <Bookmark size={20} fill={bookmarks[p.wordId] ? "currentColor" : "none"} aria-hidden />
-                      </button>
-                    </div>
-                    {/* Characters first, then the romanisation beside them. An entry
-                        with no characters has its romanisation as the title. */}
-                    <h3 className="dict-card-title">
+                  <article className="entry">
+                    <h3 className="entry-title">
                       <button type="button" className="card-open" onClick={() => openWordModal(p)}>
-                        <span className="dict-card-word">
-                          {p.chinese && <span lang="zh-Hant" className="dict-card-hanzi">{p.chinese}</span>}
-                          <span className="romanized dict-card-roman">{p.phrase}</span>
+                        {/* Characters first. With none, the romanisation is the title. */}
+                        <span className="entry-word">
+                          {p.chinese && <span lang="zh-Hant" className="entry-hanzi">{p.chinese}</span>}
+                          <span className="romanized entry-roman">{p.phrase}</span>
+                          {p.phonetic && p.phonetic !== p.phrase && <span className="romanized entry-phonetic">/{p.phonetic}/</span>}
                         </span>
-                        <span className="dict-card-meaning">{p.meaning}</span>
-                        {p.phonetic && p.phonetic !== p.phrase && <span className="romanized dict-card-phonetic">/{p.phonetic}/</span>}
+                        <span className="entry-meaning">{p.meaning}</span>
                         <span className="sr-only">{p.dialectName}: view details</span>
                       </button>
                     </h3>
-                    {p.sgSpelling?.length > 0 && (
-                      <div className="often-written">Often written: {p.sgSpelling.join(", ")}</div>
+                    <EntryStamp word={p} checkStatus={checks[p.wordId]} short />
+                    {(p.sgSpelling?.length > 0 || p.contributorName || myReports[p.wordId] || memberNotes(p) > 0) && (
+                      <p className="entry-extra">
+                        {[
+                          p.sgSpelling?.length > 0 && `Often written: ${p.sgSpelling.join(", ")}`,
+                          p.isCommunity && p.contributorName && `Added by ${p.contributorName}`,
+                          memberNotes(p) > 0 && `${memberNotes(p)} ${memberNotes(p) === 1 ? "note" : "notes"} from members`,
+                          myReports[p.wordId] && `You reported this: ${myReports[p.wordId].status}`,
+                        ].filter(Boolean).join(" · ")}
+                      </p>
                     )}
-                    {p.isCommunity && p.contributorName && (
-                      <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 10 }}>Contributed by {p.contributorName}</div>
-                    )}
-                    {myReports[p.wordId] && (
-                      <div style={{ fontSize: "0.875rem", color: myReports[p.wordId].status === "rejected" ? "#A3271F" : myReports[p.wordId].status === "accepted" ? "#2F6B5A" : "#7A5718", marginBottom: 10, fontWeight: 600 }}>
-                        You reported this — {myReports[p.wordId].status}
-                      </div>
-                    )}
-                    <div className="card-layer">
-                      <VariantChips variants={p.variants} canModerate={canModerateDialect(p.dialect)} onRemove={handleRemoveVariant} voteMap={voteMap} wordLabel={[p.chinese, p.phrase].filter(Boolean).join(" ")} />
-                    </div>
                     {/* Everything else is in the ••• menu, so the row never wraps. */}
-                    <div className="dict-card-actions card-layer">
-                      <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear it" hideDisclaimer hideName className="btn-card" />
-                      <button type="button" className="btn-card btn-card-primary" onClick={() => openContribution(p, "pronunciation_audio")}>
-                        <RecordMicIcon size={18} /> Record it
+                    <div className="entry-tools card-layer">
+                      <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear" hideDisclaimer hideName className="entry-tool" />
+                      <button type="button" className="entry-tool entry-tool--record" onClick={() => openContribution(p, "pronunciation_audio")}>
+                        <RecordMicIcon size={18} /> Record
+                      </button>
+                      <button type="button" className="entry-tool" onClick={() => toggleBookmark(p.wordId, p.dialect)}
+                        aria-label={`Save this entry: ${p.phrase}`} aria-pressed={!!bookmarks[p.wordId]}>
+                        <Bookmark size={18} fill={bookmarks[p.wordId] ? "currentColor" : "none"} aria-hidden /> <span aria-hidden>{bookmarks[p.wordId] ? "Saved" : "Save"}</span>
                       </button>
                       <CardMoreMenu onPick={type => openContribution(p, type)} onComments={() => openWordModal(p)} commentCount={commentCounts[p.wordId] || 0} />
                     </div>
@@ -663,32 +593,21 @@ export default function DictionaryPage() {
                 ))}
               </div>
               {isPhone && end < filteredPhrases.length && (
-                <div style={{ display: "flex", justifyContent: "center", marginTop: 24 }}>
-                  <button type="button" onClick={() => setPhoneVisible(n => n + PHONE_BATCH)}
-                    style={{ padding: "12px 24px", minHeight: 48, width: "100%", maxWidth: 360, borderRadius: "var(--radius-sharp)", border: "1.5px solid #E3D7C3", background: "var(--folio)", color: "#1B1511", fontWeight: 600, fontSize: "0.9375rem", cursor: "pointer", fontFamily: "inherit" }}>
-                    Show more ({filteredPhrases.length - end} left)
-                  </button>
-                </div>
+                <button type="button" className="btn btn-rule btn-lg entries-more" onClick={() => setPhoneVisible(n => n + PHONE_BATCH)}>
+                  Show more ({filteredPhrases.length - end} left)
+                </button>
               )}
               {totalPages > 1 && (
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, marginTop: 24 }}>
-                  <button onClick={() => { setSearchPage(p => p - 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-                    disabled={searchPage === 1}
-                    style={{ padding: "9px 20px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, borderRadius: "var(--radius-sharp)", border: "1.5px solid #E3D7C3", background: searchPage === 1 ? "#EFE6D6" : "white", color: searchPage === 1 ? "var(--color-text-muted)" : "#1B1511", fontWeight: 600, fontSize: "0.875rem", cursor: searchPage === 1 ? "default" : "pointer", fontFamily: "inherit" }}>
-                    <ArrowLeft size={15} /> Previous
+                <nav className="entries-pages" aria-label="Pages">
+                  <button type="button" className="btn btn-rule" disabled={searchPage === 1} onClick={() => { setSearchPage(p => p - 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                    <ArrowLeft size={16} aria-hidden /> Previous
                   </button>
-                  <span style={{ fontSize: "0.875rem", color: "#5E4F3E" }}>
-                    Page <strong>{searchPage}</strong> of <strong>{totalPages}</strong>
-                  </span>
-                  <button onClick={() => { setSearchPage(p => p + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-                    disabled={searchPage === totalPages}
-                    style={{ padding: "9px 20px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, borderRadius: "var(--radius-sharp)", border: "1.5px solid #E3D7C3", background: searchPage === totalPages ? "#EFE6D6" : "white", color: searchPage === totalPages ? "var(--color-text-muted)" : "#1B1511", fontWeight: 600, fontSize: "0.875rem", cursor: searchPage === totalPages ? "default" : "pointer", fontFamily: "inherit" }}>
-                    Next <ArrowRight size={15} />
+                  <span>Page <strong>{searchPage}</strong> of <strong>{totalPages}</strong></span>
+                  <button type="button" className="btn btn-rule" disabled={searchPage === totalPages} onClick={() => { setSearchPage(p => p + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                    Next <ArrowRight size={16} aria-hidden />
                   </button>
-                </div>
+                </nav>
               )}
-              {/* On phones the board above is just its title, so its button is here. */}
-              <Link href="/contribute?type=new_word" className="btn-secondary dictionary-add-phone">+ Add a new word</Link>
             </>
           )}
         </div>

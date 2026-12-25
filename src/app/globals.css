@@ -355,12 +355,8 @@ textarea, select { font-size: 1rem !important; }
 .card-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; position: absolute; top:0; left:0; width:100%; height:100%; border-radius: var(--radius-sharp); }
 
 /* ── Search layout ── */
-.search-layout { display: grid; grid-template-columns: 240px 1fr; gap: var(--space-6); align-items: start; }
-.search-results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
 /* Dictionary search: "Close matches" divider and Singapore spellings */
 .close-matches-heading { grid-column: 1 / -1; margin: 12px 0 0; font-size: 0.875rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--color-text-secondary); border-top: 1px solid var(--color-border); padding-top: 14px; }
-/* A word's characters, large, with the romanisation under them. */
-.often-written { font-size: 0.875rem; color: var(--color-text-secondary); margin-bottom: 4px; }
 /* Dictionary card: the word is the "open details" button; its ::after
    covers the whole card so a tap anywhere opens it. Other controls sit
    above that layer. Keyboard focus rings the whole card. */
@@ -499,8 +495,6 @@ main:has(> .flush-footer:last-child, > :last-child > .flush-footer:last-child) +
   /* Lesson */
 
   /* Search */
-  .search-layout { grid-template-columns: 1fr !important; }
-  .search-results-grid { grid-template-columns: 1fr !important; }
 
   /* Footer: the name, then two lists of five side by side, then the rest. */
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 24px; }
@@ -520,9 +514,6 @@ main:has(> .flush-footer:last-child, > :last-child > .flush-footer:last-child) +
   .form-grid-2, .form-grid-3 { grid-template-columns: 1fr !important; }
 }
 
-@media (max-width: 480px) {
-  .search-results-grid { grid-template-columns: 1fr; }
-}
 
 @media (max-width: 420px) {
   /* Learning-game answer option grids: two short-word columns are fine down
@@ -1083,142 +1074,123 @@ h1, h2 { text-wrap: balance; }
 .draft-note-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .draft-note :is(button, a) { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--vermilion); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
-/* ── Word details (WordDetailModal) ── */
-/* Computers: a centred panel. Phones: a sheet from the bottom, over the bar. */
-.word-modal-backdrop, .sheet-backdrop {
-  position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
-  background: rgba(27, 21, 17, 0.55);
-}
-.word-modal {
-  position: relative; display: flex; flex-direction: column;
-  width: min(580px, calc(100vw - 48px)); max-height: calc(100dvh - 48px);
-  background: var(--color-surface); border-radius: var(--radius-sharp); box-shadow: var(--shadow-float); overflow: hidden;
-}
-.word-modal-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--color-surface-warm); }
-.word-modal-title { margin: 0; font-family: var(--font-chinese); font-size: 1.75rem; font-weight: 700; line-height: 1.25; color: var(--color-text); overflow-wrap: anywhere; }
-.word-modal-say { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.3; color: var(--color-text-secondary); overflow-wrap: anywhere; }
-.word-modal-meaning { margin-top: 4px; font-size: 1.125rem; font-weight: 600; color: var(--color-jade); }
-.word-modal-phonetic { font-size: 1rem; color: var(--color-text-muted); }
-.word-modal-tools { display: flex; gap: 4px; flex-shrink: 0; }
-.round-btn {
-  width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
-  border: none; border-radius: 50%; background: var(--color-surface-warm); color: var(--color-text-secondary); cursor: pointer;
-}
-.word-help { margin-top: 16px; padding: 16px; border-radius: var(--radius-sharp); background: var(--color-bg); border: 1px solid var(--color-border); }
-.word-help h3 { font-size: 1rem; font-weight: 700; margin: 0 0 2px; }
-.word-help p { font-size: 0.875rem; color: var(--color-text-muted); margin: 0 0 12px; }
-.word-help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.word-help-grid > button { width: 100%; padding: 10px 12px; }
-/* The shadow at the bottom shows only while there is more to scroll to. */
-.word-modal-body {
-  flex: 1; min-height: 0; overflow-y: auto; padding: 20px 20px 24px; font-size: 1.0625rem; line-height: 1.5;
-  background:
-    linear-gradient(rgba(255,252,246,0), var(--color-surface) 75%) 0 100% / 100% 48px no-repeat local,
-    linear-gradient(rgba(27,21,17,0), rgba(27,21,17,0.14)) 0 100% / 100% 12px no-repeat scroll,
-    var(--color-surface);
-}
-.word-modal-body:focus-visible { outline-offset: -2px; }
-.word-modal-actions { flex: none; display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border); background: var(--color-surface); }
-.word-modal-actions > .hear-it, .word-modal-actions .btn-lg { width: 100%; }
-.word-modal-actions .btn-lg { height: 100%; padding: 6px 10px; }
+/* ── Dictionary entry, opened (WordDetailModal in a Drawer) ── */
+.folio .drawer-body { font-size: 1.0625rem; line-height: 1.55; }
+.folio .drawer-body p { margin: 0; }
+.folio-word { font-family: var(--font-chinese); font-weight: 700; font-size: 2.5rem; line-height: 1.2; color: var(--ink); overflow-wrap: anywhere; }
+.folio-say { font-size: 1.5rem; font-weight: 600; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.folio .drawer-body > .folio-quiet { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
+.folio-quiet a { display: inline-flex; align-items: center; min-height: 44px; color: var(--vermilion); font-weight: 600; text-underline-offset: 4px; }
+.folio-quiet { font-size: 1rem; color: var(--ink-3); }
+.folio-grammar { margin-top: 6px !important; font-size: 1rem; font-style: italic; color: var(--ink-2); }
+.folio-defs { margin: 12px 0 0; padding-left: 1.4em; }
+.folio-defs--one { list-style: none; padding-left: 0; }
+.folio-defs li + li { margin-top: 14px; }
+.folio-defs li::marker { color: var(--ink-3); font-weight: 600; }
+.folio-meaning { font-size: 1.1875rem; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.folio-zh { font-family: var(--font-chinese); color: var(--ink-2); }
+/* Hanging indent, the way a printed dictionary sets an example. */
+.folio .drawer-body .folio-example { margin-top: 8px; padding-left: 1.4em; text-indent: -1.4em; }
+.folio-example em { color: var(--ink-2); }
+.folio .drawer-body .folio-line { margin-top: 6px; color: var(--ink-2); }
+.folio .draft-note { margin: 16px 0 6px; }
+.folio-label { margin: 24px 0 4px; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.folio .ledger { margin-top: 10px; }
+.folio .ledger-row { min-height: 48px; font-size: 1.0625rem; }
+.folio .drawer-foot > .hear-it > .btn { width: 100%; height: 100%; }
+.folio .drawer-foot .btn { padding: 6px 12px; }
 .hear-tagged { display: flex; flex-direction: column; text-align: left; }
-.hear-tagged small { font-size: 0.875rem; font-weight: 400; color: var(--color-text-muted); }
-@media (max-width: 639px) {
-  .word-modal-backdrop { align-items: flex-end; }
-  .word-modal { width: 100%; max-height: 92dvh; border-radius: 0; }
-  .word-modal::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--color-border-medium); }
-  .word-help-grid { grid-template-columns: 1fr; }
-}
+.hear-tagged small { font-size: 0.875rem; font-weight: 400; color: var(--ink-3); }
 
-/* ── Dictionary card ── */
-.dict-card {
-  position: relative; display: flex; flex-direction: column; gap: 12px; padding: 20px;
-  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sharp);
-  transition: border-color 0.2s;
-}
-.dict-card:hover { border-color: var(--color-border-medium); }
-.dict-card:has(.card-open:focus-visible) { outline: 2.5px solid var(--color-primary); outline-offset: 2px; }
-.dict-card:has(.card-more-btn[aria-expanded="true"]) { z-index: 5; }
-.dict-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.dict-card-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
-.dict-card-save { flex-shrink: 0; margin: -8px -8px 0 0; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: none; color: #6E5B46; cursor: pointer; }
-.dict-card-save:hover { background: var(--color-surface-warm); }
-.dict-card-save[aria-pressed="true"] { color: var(--color-jade); }
-.dict-card-title { margin: 0; font-weight: inherit; }
-.dict-card-title .card-open { width: 100%; }
-.dict-card-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
-.dict-card-hanzi { font-family: var(--font-chinese); font-size: 1.375rem; font-weight: 700; line-height: 1.375; color: var(--color-text); overflow-wrap: anywhere; }
-.dict-card-roman { font-size: 1.25rem; font-weight: 600; color: var(--color-text-secondary); overflow-wrap: anywhere; }
-.dict-card-meaning { display: block; margin-top: 4px; font-size: 1rem; font-weight: 600; color: var(--color-jade); }
-.dict-card-phonetic { display: block; font-size: 0.875rem; font-weight: 400; color: #6E5B46; }
-.dict-card-actions { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--color-surface-warm); display: flex; align-items: center; gap: 8px; }
-.dict-card-actions > .hear-it, .dict-card-actions > .btn-card { flex: 1 1 0; min-width: 0; }
-.dict-card-actions > .hear-it > .btn-card { width: 100%; }
-.btn-card {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 12px;
-  border: 1.5px solid var(--color-border); border-radius: var(--radius-sharp); background: var(--color-surface); color: var(--color-text);
-  font: inherit; font-size: 0.9375rem; font-weight: 600; line-height: 1.2; cursor: pointer;
-}
-.btn-card:hover, .btn-card[aria-expanded="true"] { border-color: var(--color-border-medium); }
-.btn-card-primary { border-color: var(--color-primary); color: var(--color-primary); }
-.btn-card-primary:hover { background: var(--color-primary); color: var(--color-surface); }
-.tag { display: inline-flex; align-items: center; padding: 3px 10px; border: 1.5px solid transparent; border-radius: var(--radius-sharp); background: var(--color-surface-warm); color: var(--color-text-muted); font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
-.tag--jade { background: #EAFAF1; border-color: #2F6B5A50; color: var(--color-jade); }
+/* ── Dictionary entries: two printed columns ── */
+.entry-stamp { font-size: 0.875rem; line-height: 1.4; color: var(--ink-3); }
+.entry-stamp > .entry-dialect, .entry-stamp > span > span { white-space: nowrap; }
+.entry-dialect { font-weight: 700; letter-spacing: 0.02em; }
+.entry-dialect > b { margin-right: 5px; font-family: var(--font-chinese-display); font-size: 1.125rem; line-height: 1; }
+.drawer-head > .entry-stamp { margin-right: auto; min-width: 0; }
+.entries { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; min-height: 60vh; align-content: start; border-top: 1px solid var(--rule); }
+.entries::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--rule-subtle); }
+.entry { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 0 12px; padding: 12px 0 2px; border-bottom: 1px solid var(--rule-subtle); }
+.entry:has(.card-open:focus-visible) { outline: 2.5px solid var(--vermilion); outline-offset: 2px; }
+.entry:has(.card-more-btn[aria-expanded="true"]) { z-index: 5; }
+.entry:hover .entry-hanzi { color: var(--vermilion); }
+.entry-title { margin: 0; font-weight: inherit; }
+.entry-title .card-open { width: 100%; }
+.entry-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.entry-hanzi { font-family: var(--font-chinese); font-size: 1.375rem; font-weight: 700; line-height: 1.35; color: var(--ink); overflow-wrap: anywhere; }
+.entry-roman { font-size: 1.25rem; line-height: 1.35; color: var(--ink); overflow-wrap: anywhere; }
+.entry-phonetic { font-size: 1rem; font-style: italic; color: var(--ink-3); }
+.entry-meaning { display: block; margin-top: 1px; font-size: 1rem; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
+.entry > .entry-stamp { padding-top: 6px; text-align: right; }
+/* Phones: the topic is left for the open entry, so the word keeps its line. */
+@media (max-width: 767px) { .entry > .entry-stamp > .entry-topic { display: none; } }
+.entry-extra { grid-column: 1 / -1; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-3); }
+.entry-tools { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px 22px; }
+.entry-tools > .card-more { margin-left: auto; }
+.entry-tool { display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.entry-tool svg, .btn-text-rule svg { flex: none; }
+.card-more > .entry-tool { justify-content: flex-end; }
+.entry-tool:hover { color: var(--vermilion); }
+.entry-tool--record { color: var(--vermilion); }
+.entry-tool[aria-pressed="true"] { color: var(--jade); }
+.entries-more { display: flex; width: 100%; margin-top: 24px; }
+.entries-pages { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 28px; font-variant-numeric: tabular-nums; }
+.dictionary-empty { min-height: 60vh; padding: 32px 0; border-top: 1px solid var(--rule); text-align: center; color: var(--ink-2); }
+.dictionary-empty > p { margin-top: 10px; }
+.dictionary-empty > .btn { margin-top: 18px; }
+.dictionary-empty h2 { font-family: var(--font-serif); font-size: 1.625rem; color: var(--ink); }
+@media (max-width: 1023px) { .entries { grid-template-columns: minmax(0, 1fr); } .entries::before { content: none; } }
 
 /* ── Dictionary filters ── */
-/* The board is short, so the search box is on the first screen. */
-.dictionary-page { padding-top: 16px !important; }
-.dictionary-board.signboard { display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: center; gap: 4px 16px; min-height: 136px; padding: 20px 24px; margin-bottom: 16px; }
-.dictionary-board-add { flex-shrink: 0; }
-.dictionary-add-phone { display: none; }
+.dictionary-page { max-width: 1168px; margin: 0 auto; padding: 0 24px 32px; }
+.masthead--tight { padding: 12px 0 8px; margin-bottom: 8px; }
+.masthead--tight .masthead-sub { margin-top: 0; }
+.dictionary-find { display: flex; align-items: flex-end; gap: 4px 40px; margin-bottom: 6px; }
+.search-line { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 48px; border-bottom: 2px solid var(--ink); }
+.search-line > svg { flex: none; color: var(--ink-3); }
+.search-line > input { flex: 1; min-width: 0; min-height: 46px; padding: 0; border: 0; border-radius: 0; outline: none; background: transparent; color: var(--ink); font: inherit; text-overflow: ellipsis; }
+.search-line > input::placeholder { color: var(--ink-3); opacity: 1; }
+/* The whole line shows the focus. */
+.search-line:has(> input:focus-visible) { outline: 2.5px solid var(--vermilion); outline-offset: 2px; }
+.dictionary-find > .tabs { flex: none; margin: 0; }
+.search-mobile-toggle { display: none; }
+@media (max-width: 1023px) { .dictionary-find { display: block; } }
 @media (max-width: 767px) {
-  .dictionary-page { padding-top: 12px !important; }
-  .dictionary-board.signboard { min-height: 104px; margin-bottom: 12px; }
-  .dictionary-all-hint { display: none; }
-  .dictionary-add-phone { display: flex; min-height: 48px; max-width: 360px; margin: 16px auto 0; text-decoration: none; }
+  .dictionary-page { padding: 0 20px 32px; }
+  .masthead--tight { padding: 2px 0 0; margin-bottom: 2px; }
+  .masthead--tight .masthead-row { align-items: center; }
+  .masthead--tight .masthead-sub { display: none; }
+  .dictionary-find { margin-bottom: 0; }
+  .dictionary-find > .tabs { gap: 0 18px; }
+  .search-mobile-toggle { display: inline-flex; flex: none; }
 }
-.search-input:placeholder-shown { text-overflow: ellipsis; }
-.search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: none; cursor: pointer; }
-.search-clear > span { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--color-surface-warm); color: var(--color-text-secondary); }
-/* One row that scrolls sideways. The padding leaves room for the focus ring. */
-.quick-filters { display: flex; gap: 8px; margin: 0 -20px 12px; padding: 4px 20px; overflow-x: auto; scrollbar-width: none; }
-.quick-filters .filter-chip { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; min-height: 44px; font-size: 1rem; white-space: nowrap; }
-.search-mobile-toggle { display: none; width: 100%; margin-bottom: 12px; }
 .active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
-.active-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border: 1.5px solid currentColor; border-radius: var(--radius-sharp); background: var(--color-surface); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
-.results-count { display: flex; align-items: center; justify-content: space-between; gap: 4px 16px; margin-bottom: 14px; font-size: 0.875rem; color: var(--color-text-muted); }
-.results-count strong { color: var(--color-text); }
-@media (max-width: 479px) { .results-count { flex-direction: column; align-items: flex-start; gap: 2px; } }
+.active-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; margin-right: 10px; border: 0; background: none; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.search-layout { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 48px; align-items: start; }
+.results-count { display: flex; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 32px; font-size: 1rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.results-count strong { color: var(--ink); }
 
-/* Dialects and sorting stay put; only the categories scroll. If the text is so
-   large that the first part fills the panel, the whole panel scrolls. */
-.search-filter-panel { position: sticky; top: 80px; max-height: calc(100dvh - 96px); display: flex; flex-direction: column; gap: 12px; padding: 16px; overflow-y: auto; background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-sharp); }
-.filter-pinned { flex: none; display: flex; flex-direction: column; gap: 10px; }
-.filter-head { display: flex; align-items: center; }
+/* The margin rail. Dialects and sorting stay put; only the categories scroll.
+   If the text is so large that the first part fills it, all of it scrolls. */
+.search-filter-panel { position: sticky; top: 72px; max-height: calc(100dvh - 80px); display: flex; flex-direction: column; overflow-y: auto; }
+.filter-pinned { flex: none; }
+.filter-pinned > * + * { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--rule); }
+.filter-head { display: flex; align-items: center; min-height: 32px; }
 .filter-head .filter-heading { margin-right: auto; }
-.filter-heading { font-size: 0.875rem; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-.filter-text-btn { min-width: 44px; min-height: 44px; padding: 6px 10px; border: 0; border-radius: var(--radius-sharp); background: none; color: var(--color-primary); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
-.filter-check { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 8px; font-size: 0.9375rem; cursor: pointer; }
+.filter-heading { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.filter-text-btn { min-width: 44px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--vermilion); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
+.filter-check { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 2px 0 2px 3px; font-size: 1rem; cursor: pointer; }
 .filter-check input { width: 20px; height: 20px; flex-shrink: 0; cursor: pointer; }
-.filter-radio { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-radius: var(--radius-sharp); background: none; color: var(--color-text-secondary); font: inherit; font-size: 0.9375rem; text-align: left; cursor: pointer; }
-.filter-radio:hover { background: var(--color-surface-warm); }
-.filter-radio[aria-checked="true"] { background: var(--color-dark); color: var(--color-cream); font-weight: 700; }
-.filter-categories { flex: 1 1 auto; min-height: 168px; display: flex; flex-direction: column; gap: 6px; }
-.filter-category-list { flex: 1; min-height: 0; overflow-y: auto; padding: 3px 3px 24px; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
-@media (max-width: 767px) { .search-filter-panel { display: none; } .search-mobile-toggle { display: flex; min-height: 48px; } }
-
-.sheet-backdrop { align-items: flex-end; }
-.filter-sheet { display: flex; flex-direction: column; width: 100%; height: 85dvh; background: var(--color-surface); border-radius: 0; overflow: hidden; }
-.filter-sheet-head { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 16px 10px 20px; border-bottom: 1px solid var(--color-border); }
-.filter-sheet-head h2 { margin-right: auto; font-family: var(--font-serif); font-size: 1.375rem; }
-.filter-sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 24px; }
-.filter-sheet-body .filter-check, .filter-sheet-body .filter-radio { min-height: 48px; font-size: 1rem; }
-.filter-sheet-body .filter-sorts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.filter-sheet-body .filter-sorts .filter-radio { justify-content: center; padding: 8px 4px; border: 1px solid var(--color-border); }
-.filter-sheet-body .filter-categories { margin-top: 16px; }
-.filter-sheet-body .filter-category-list { overflow: visible; -webkit-mask-image: none; mask-image: none; padding-bottom: 0; }
-.filter-sheet-foot { flex: none; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border); }
-.filter-sheet-foot > button { width: 100%; }
+.filter-radio { display: flex; align-items: center; width: 100%; min-height: 40px; padding: 4px 3px; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
+.filter-radio:hover { color: var(--vermilion); }
+.filter-radio[aria-checked="true"] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.filter-sorts { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.filter-sorts .filter-radio { width: auto; }
+.filter-categories { flex: 1 1 auto; min-height: 168px; display: flex; flex-direction: column; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.filter-category-list { flex: 1; min-height: 0; overflow-y: auto; padding: 3px 3px 24px 0; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
+.filter-sheet :is(.filter-check, .filter-radio) { min-height: 48px; font-size: 1.0625rem; }
+.filter-sheet .filter-category-list { overflow: visible; -webkit-mask-image: none; mask-image: none; padding-bottom: 0; }
+@media (max-width: 767px) { .search-filter-panel { display: none; } .search-layout { grid-template-columns: minmax(0, 1fr); } .results-count { min-height: 44px; } }
 
 /* ---------- Mobile pass (Dec 2026) ---------- */
 
@@ -1446,11 +1418,7 @@ body:has([aria-modal="true"]) .name-card { display: none; }
 
 /* Record page and word pop-up: each recording is one card. Play and who it's by on top;
    votes, Report and Remove in one row below. */
-.variant-card {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px;
-  background: var(--folio); border: 1px solid #EBE1CF; border-radius: var(--radius-sharp);
-  padding: 12px 12px 4px; margin-bottom: 10px;
-}
+.variant-card { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 10px 0 4px; border-bottom: 1px solid var(--rule-subtle); }
 .big-chips .variant-card > div.vc-main { flex: 1 1 100% !important; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
 .variant-card .vc-main > span { margin-left: 0 !important; }
 .big-chips .variant-card > div.vc-votes { flex: 0 0 auto !important; margin-left: -8px; }

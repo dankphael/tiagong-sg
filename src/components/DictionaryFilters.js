@@ -1,29 +1,12 @@
 'use client';
 
-import { useCallback } from "react";
-import { createPortal } from "react-dom";
-import {
-  X, Users, Heart, Home, Smile, Plane, Clock, Utensils, Briefcase, MapPin, PawPrint, Coffee, Languages, BookOpen,
-  User, CupSoda, Handshake, Hash, MessageCircle, Car, Palette, Ruler, Flag, PersonStanding, Package, Sparkles, Repeat,
-  ScrollText, Bookmark,
-} from "lucide-react";
+import { Bookmark } from "lucide-react";
+import Drawer from "@/components/Drawer";
 import { SealChip } from "@/components/ui";
 import { dialects } from "@/data/staticData";
-import { useModalA11y } from "@/lib/useModalA11y";
 
 export const ALL_DIALECTS = dialects.map(d => d.id);
 export const SORTS = [["relevance", "Relevance"], ["a-z", "A – Z"], ["z-a", "Z – A"]];
-
-const CATEGORY_ICONS = {
-  family: Users, body: Heart, daily_life: Home, emotions: Smile, travel: Plane,
-  time: Clock, hawker: Utensils, hawker_culture: Utensils, profession: Briefcase,
-  place: MapPin, animal: PawPrint, beverage: Coffee, language: Languages,
-  other: BookOpen, person: User, drink: CupSoda, politeness: Handshake,
-  food: Utensils, numbers: Hash, greetings: MessageCircle, transport: Car, color: Palette,
-  size: Ruler, singapore: Flag, verb: PersonStanding, noun: Package,
-  adjective: Sparkles, adverb: Repeat, interjection: MessageCircle,
-  by_pos: ScrollText,
-};
 
 // "daily_life" -> "Daily life"
 export function categoryName(id) {
@@ -37,9 +20,9 @@ export function categoryName(id) {
 export function FilterFields({ filters, setFilters, categories, signedIn }) {
   const { dialects: chosen, category, sort, saved } = filters;
   const set = patch => setFilters(f => ({ ...f, ...patch }));
-  const radio = (checked, onClick, label, key, Icon) => (
+  const radio = (checked, onClick, label, key) => (
     <button key={key} type="button" role="radio" aria-checked={checked} onClick={onClick} className="filter-radio">
-      {Icon && <Icon size={16} aria-hidden />}{label}
+      {label}
     </button>
   );
   return (
@@ -57,7 +40,7 @@ export function FilterFields({ filters, setFilters, categories, signedIn }) {
               <label key={d.id} className="filter-check">
                 <input type="checkbox" checked={on} style={{ accentColor: d.color }}
                   onChange={() => set({ dialects: ALL_DIALECTS.filter(id => (id === d.id ? !on : chosen.includes(id))) })} />
-                <SealChip dialect={d} size="sm" active={on} /> {d.name}
+                <SealChip dialect={d} size={24} active={on} /> {d.name}
               </label>
             );
           })}
@@ -79,7 +62,7 @@ export function FilterFields({ filters, setFilters, categories, signedIn }) {
         <div className="filter-heading">Categories</div>
         <div className="filter-category-list">
           {radio(category === "all", () => set({ category: "all" }), "All categories", "all")}
-          {categories.map(c => radio(category === c, () => set({ category: c }), categoryName(c), c, CATEGORY_ICONS[c] || Languages))}
+          {categories.map(c => radio(category === c, () => set({ category: c }), categoryName(c), c))}
         </div>
       </div>
     </>
@@ -88,23 +71,11 @@ export function FilterFields({ filters, setFilters, categories, signedIn }) {
 
 // Phones: the filters in a sheet from the bottom, over the bottom bar.
 export function FilterSheet({ onClose, onReset, count, children }) {
-  const close = useCallback(() => onClose(), [onClose]);
-  const { containerRef, titleId } = useModalA11y(close, { focusPanel: true });
-  return createPortal(
-    <div className="sheet-backdrop" onClick={close}>
-      <div ref={containerRef} id="dictionary-filters" role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}
-        className="filter-sheet" onClick={e => e.stopPropagation()}>
-        <div className="filter-sheet-head">
-          <h2 id={titleId}>Filters</h2>
-          <button type="button" className="filter-text-btn" onClick={onReset}>Reset</button>
-          <button type="button" className="round-btn" onClick={close} aria-label="Close filters"><X size={22} /></button>
-        </div>
-        <div className="filter-sheet-body">{children}</div>
-        <div className="filter-sheet-foot">
-          <button type="button" className="btn-primary btn-lg" onClick={close}>Show {count} {count === "1" ? "phrase" : "phrases"}</button>
-        </div>
-      </div>
-    </div>,
-    document.body
+  return (
+    <Drawer id="dictionary-filters" className="filter-sheet" sheet title="Filters" onClose={onClose}
+      tools={<button type="button" className="filter-text-btn" onClick={onReset}>Reset</button>}
+      foot={<button type="button" className="btn btn-ink btn-lg" onClick={onClose}>Show {count} {count === "1" ? "phrase" : "phrases"}</button>}>
+      {children}
+    </Drawer>
   );
 }
