@@ -2,7 +2,7 @@ import { dialects } from "@/data/staticData";
 
 /* ── SealChip / DialectSeal ──
    A carved Chinese seal (印章) for a dialect: its representative character
-   (福 广 潮 客 海) reversed in white on the dialect colour, inside a double-line
+   (福 廣 潮 客 海) reversed in white on the dialect colour, inside a double-line
    frame. Culturally grounded, never an emoji (emoji render differently on
    every platform and carried no meaning).
 
@@ -25,7 +25,7 @@ export function SealChip({ dialect, size = "md", active = true, label, style }) 
         display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
         width: dims, height: dims, borderRadius: Math.max(4, Math.round(dims * 0.18)),
         background: d.color, color: "#FFF8EC",
-        fontFamily: "var(--font-chinese)", fontWeight: 700, fontSize: Math.round(dims * 0.54), lineHeight: 1,
+        fontFamily: "var(--font-chinese-display)", fontWeight: 700, fontSize: Math.round(dims * 0.54), lineHeight: 1,
         boxShadow: `inset 0 0 0 ${ring}px #FFF8EC, inset 0 0 0 ${ring + 1.5}px ${d.color}`,
         verticalAlign: "middle",
         filter: active ? undefined : "grayscale(0.5)",

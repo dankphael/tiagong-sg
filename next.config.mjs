@@ -9,6 +9,12 @@ const DICTIONARY_VERSION = createHash('sha256')
   .digest('hex')
   .slice(0, 12);
 
+// The home hero says "0 of N words recorded"; N is counted here, once per
+// build, so the home page doesn't have to fetch the dictionary for it.
+const DICTIONARY_WORD_COUNT = String(
+  JSON.parse(readFileSync(new URL('./public/dictionary.json', import.meta.url), 'utf8')).words?.length || 0,
+);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -18,6 +24,14 @@ const nextConfig = {
   },
   env: {
     DICTIONARY_VERSION,
+    DICTIONARY_WORD_COUNT,
+    // See src/lib/guestRecording.js. Missing or anything else means off.
+    GUEST_RECORDING: process.env.GUEST_RECORDING === 'on' ? 'on' : 'off',
+  },
+  // /api/word-of-the-day reads these with fs, which the file tracer can't
+  // see on its own; without this they'd be missing on Vercel.
+  outputFileTracingIncludes: {
+    '/api/word-of-the-day': ['./public/word-of-the-day.json', './public/dictionary.json'],
   },
   // The old Network page was split up: messages moved to /messages and the
   // directory to Community → People. Keep old links (and the chat links in
@@ -40,6 +54,12 @@ const nextConfig = {
             value: 'same-origin-allow-popups',
           },
         ],
+      },
+      {
+        // Family Recording Links (ops/tech/family-link.md): the token in
+        // the URL must never leave as a referrer.
+        source: '/r/:path*',
+        headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
       },
       {
         // The service worker (public/sw.js) must never be served stale, or

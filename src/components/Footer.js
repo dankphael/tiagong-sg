@@ -15,6 +15,9 @@ const MORE = [
   ["/associations", "Clan associations"],
   ["/welcome", "2-minute intro"],
   ["/about", "About tiagongSG"],
+  ["/how-we-write", "How we write dialects"],
+  ["/privacy", "Privacy"],
+  ["/terms", "Terms of use"],
 ];
 
 function Column({ title, links }) {
@@ -22,7 +25,7 @@ function Column({ title, links }) {
     <nav aria-label={title}>
       <div className="footer-heading">{title}</div>
       {links.map(([href, label]) => (
-        <Link key={href} href={href} className="footer-link">{label}</Link>
+        <Link key={href} href={href} prefetch={false} className="footer-link">{label}</Link>
       ))}
     </nav>
   );
@@ -34,11 +37,11 @@ export function Footer() {
       <div className="footer-grid" style={{ maxWidth: 1120, margin: "0 auto" }}>
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
-            <Image src="/logo/06-seal-only-dark-bg.png" alt="" width={32} height={32} style={{ width: 32, height: 32 }} />
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, fontWeight: 600, color: "var(--color-cream)" }}>tiagongSG</div>
+            <Image src="/icons/ui/brand-seal.svg" alt="" width={34} height={34} style={{ width: 34, height: 34 }} />
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", fontWeight: 600, color: "var(--color-cream)" }}>tiagongSG</div>
           </div>
           <p className="footer-blurb">
-            Singapore&apos;s Chinese dialects, kept alive by the people who still speak them. Learn a word, hear it from a native speaker, record your own.
+            Singapore&apos;s Chinese dialects, kept alive by the people who still speak them. Learn a word, help check it, record your own.
           </p>
         </div>
         <Column title="Explore" links={EXPLORE} />
@@ -46,7 +49,7 @@ export function Footer() {
         <nav aria-label="Dialects">
           <div className="footer-heading">Dialects</div>
           {dialects.map(d => (
-            <Link key={d.id} href={`/learn/${d.id}`} className="footer-link" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <Link key={d.id} href={`/learn/${d.id}`} prefetch={false} className="footer-link" style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <DialectSeal dialect={d} size={20} /> {d.name} <span lang="zh" style={{ fontFamily: "var(--font-chinese)", opacity: 0.75 }}>{d.chinese}</span>
             </Link>
           ))}

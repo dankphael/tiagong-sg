@@ -1,0 +1,11 @@
+# Common entries with garbled spellings that cannot be fixed in place (CLO, 2026-12-21)
+b6803d83-30e6-47b3-9c9e-e09de1f8272e	hokkien 你好嗎 li-ho-buē: 你好嗎 is a Mandarin phrase; Hokkien says lí hó--bô (你好無). Redraft
+dfe6b4be-f6b3-4d58-8da8-d2205383ba54	hokkien 回頭見 hui-thoo-kinn: 回頭見 is a Mandarin phrase, and hui-thoo-kinn is garbled. Redraft
+892ca95a-c6d5-4456-873f-8d2e252e33d9-hainanese	hainanese 囡 kiánn-bué: 囡 is gín, 'child', not 'daughter' (查某囝 tsa-bóo-kiánn); kiánn-bué is garbled. Redraft
+a7d4de88-c250-461e-8cd3-9eedba8bb27a	hokkien 茶 tsuann: Duplicate of 茶 tê, and tsuann is not this word
+ba48f623-ce70-4e16-a44e-f1b994966a53	hokkien 早上好 tsa-tsiunn-hoo: 早上好 is a Mandarin phrase, and tsa-tsiunn-hoo is garbled. Redraft
+e632ea09-22b3-428b-85e4-860deefdd51d	hokkien 對不起 tùi-m̄-khí: Duplicate of 對不起; tùi-m̄-khí mixes in Cantonese 唔
+53dc1c32-16f8-48b9-9abd-c2838c935efd	hokkien 小孩 tsioi-hinn: 小孩 is Mandarin; Hokkien says gín-á (囡仔). tsioi-hinn is garbled. Redraft
+0c6db77b-b4f8-48a0-9884-77482a80129c	hokkien 六 lo̍k: Duplicate of 六 la̍k; lo̍k is a literary reading
+b6d61c0c-6c44-4c57-8f9c-bfb7553038dd	hokkien 八 pa̍t: Duplicate of 八; pa̍t is a literary reading
+d9007d1b-82f1-49b7-b062-85761403e431	cantonese 早晨 zou6 san1: Duplicate of 早晨 zou2 san4; zou6 san1 has the wrong tones

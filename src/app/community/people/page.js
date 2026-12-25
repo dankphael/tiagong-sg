@@ -15,8 +15,8 @@ import ContribRank from "@/components/ContribRank";
 const HUAY_KUAN_BY_ID = Object.fromEntries(huayKuan.map(h => [h.id, h]));
 const DIALECT_COLOR = Object.fromEntries(dialects.map(d => [d.name, d.color]));
 const SHOW = [["everyone", "Everyone"], ["sinsehs", "Sin Sehs"], ["learners", "Learners"]];
-const AGES = ["Under 18", "18–24", "25–34", "35–44", "45+"];
-const ROLE_LABEL = { mentor: "Sin Seh", both: "Sin Seh · learner", mentee: "Learner", none: "Exploring" };
+const AGES = ["18–24", "25–34", "35–44", "45+"];
+const ROLE_LABEL = { mentor: "Sin Seh", both: "Sin Seh · learner", mentee: "Learner", none: "Member" };
 
 const isSinSeh = u => u.role === "mentor" || u.role === "both";
 const isLearner = u => u.role === "mentee" || u.role === "both";
@@ -31,6 +31,21 @@ function Chips({ label, options, value, onChange }) {
       ))}
     </div>
   );
+}
+
+// Signed-out visitors can't open the directory, so say plainly how many
+// Sin Sehs are in it, from 3 up. Below that, or if the count can't load,
+// only the "We're looking for Sin Sehs" invitation shows.
+function SinSehCount() {
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/community/sinsehs").then(r => (r.ok ? r.json() : null)).then(d => { if (!cancelled) setData(d); }).catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
+  if (!data || data.count < 3) return null;
+  const names = new Intl.ListFormat("en-SG").format(data.dialects);
+  return <p><strong>{data.count} Sin Sehs are here{names ? `, for ${names}` : ""}.</strong></p>;
 }
 
 // Community → People: one directory of every member. Sin Sehs (mentors) are
@@ -83,7 +98,7 @@ export default function PeoplePage({ searchParams }) {
     if (ok) closeRequest();
   }
 
-  const signinHref = `/signin?next=${encodeURIComponent("/community/people")}`;
+  const signinHref = `/signin?next=${encodeURIComponent(show === "everyone" ? "/community/people" : `/community/people?show=${show}`)}`;
   const total = sinSehs.length + others.length;
 
   function action(m) {
@@ -126,7 +141,7 @@ export default function PeoplePage({ searchParams }) {
           <div className="person-avatar" aria-hidden>{m.avatar}</div>
           <div style={{ minWidth: 0 }}>
             <div className="person-name">
-              <Link href={`/member/${m.id}`}>{m.firstName} {m.lastName}</Link>
+              <Link prefetch={false} href={`/member/${m.id}`}>{m.firstName} {m.lastName}</Link>
               {m.verified && <span title="Verified Sin Seh" style={{ display: "inline-flex", color: "#7A5718" }}><BadgeCheck size={16} aria-label="Verified" /></span>}
             </div>
             {m.username && <div className="person-meta">@{m.username}</div>}
@@ -159,8 +174,13 @@ export default function PeoplePage({ searchParams }) {
         </div>
         <div className="art-panel-body">
           <h2>Meet a Sin Seh</h2>
-          <p>A <strong>Sin Seh</strong> (先生) is a fluent speaker who mentors learners for free. Sign in to browse Sin Sehs and fellow learners, and ask one to mentor you. To keep members&apos; details private, the directory is for members only.</p>
+          <p>A <strong>Sin Seh</strong> (先生) is a fluent speaker who mentors learners for free. Sign in to see who&apos;s here and ask one to mentor you.</p>
+          <SinSehCount />
           <div><Link href={signinHref} className="btn-primary" style={{ textDecoration: "none" }}>Sign in to see who&apos;s here</Link></div>
+          <h3 className="sinseh-invite">Speak a dialect well? We&apos;re looking for Sin Sehs.</h3>
+          <p>Sign in, then choose &ldquo;Mentor&rdquo; in your profile. Learners can then find you and send you a request. You decide whether to accept.</p>
+          <div><Link href="/signin?next=%2Fprofile" className="btn-secondary" style={{ textDecoration: "none" }}>Become a Sin Seh</Link></div>
+          <p style={{ fontSize: "0.875rem" }}>Only members can see the list, to keep people&apos;s details private.</p>
         </div>
       </div>
     );
@@ -198,8 +218,8 @@ export default function PeoplePage({ searchParams }) {
         </div>
       ) : profilesError ? (
         <div style={{ textAlign: "center", padding: "48px 24px", color: "var(--color-text-muted)" }}>
-          <div style={{ fontFamily: "var(--font-serif)", fontSize: 26, color: "var(--color-text)", marginBottom: 8 }}>Couldn&apos;t load the directory</div>
-          <p style={{ fontSize: 14, marginBottom: 20 }}>Something went wrong on our end. Please try again.</p>
+          <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "var(--color-text)", marginBottom: 8 }}>Couldn&apos;t load the directory</div>
+          <p style={{ fontSize: "0.875rem", marginBottom: 20 }}>Something went wrong on our end. Please try again.</p>
           <button type="button" className="btn-primary" onClick={loadProfiles}>Retry</button>
         </div>
       ) : total === 0 ? (
@@ -236,22 +256,22 @@ export default function PeoplePage({ searchParams }) {
             <div style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: 20 }}>
               <div className="person-avatar" aria-hidden>{requestTo.avatar}</div>
               <div>
-                <h2 id={requestTitleId} style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "var(--color-text)", margin: 0 }}>
+                <h2 id={requestTitleId} style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "var(--color-text)", margin: 0 }}>
                   {isSinSeh(requestTo) ? `Ask ${requestTo.firstName} to be your Sin Seh` : `Connect with ${requestTo.firstName}`}
                 </h2>
                 <div className="person-meta">{[ROLE_LABEL[requestTo.role], requestTo.languageInterest].filter(Boolean).join(" · ")}</div>
               </div>
             </div>
-            <label htmlFor="request-message" style={{ display: "block", fontSize: 14, color: "var(--color-text-muted)", fontWeight: 600, marginBottom: 8 }}>
+            <label htmlFor="request-message" style={{ display: "block", fontSize: "0.875rem", color: "var(--color-text-muted)", fontWeight: 600, marginBottom: 8 }}>
               Say hello (optional)
             </label>
             <textarea id="request-message" value={requestMessage} onChange={e => setRequestMessage(e.target.value)} maxLength={500} rows={4}
               placeholder={isSinSeh(requestTo) ? "A little about you, and what you'd like to learn" : "Why you'd like to connect"}
               className="input" style={{ width: "100%", resize: "vertical", marginBottom: 16 }} />
             {conn.error && (
-              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: 14, marginBottom: 16 }}>{conn.error}</div>
+              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: "0.875rem", marginBottom: 16 }}>{conn.error}</div>
             )}
-            <p style={{ fontSize: 13, color: "var(--color-text-faint)", margin: "0 0 16px" }}>
+            <p style={{ fontSize: "0.875rem", color: "var(--color-text-faint)", margin: "0 0 16px" }}>
               Once they accept, a private chat opens in your Messages.
             </p>
             <div style={{ display: "flex", gap: 12 }}>

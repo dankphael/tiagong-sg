@@ -80,7 +80,7 @@ export default function NotificationSettings() {
 
   return (
     <section className="card" style={{ padding: 24, marginBottom: 20 }} aria-labelledby="notif-title">
-      <h2 id="notif-title" style={{ fontSize: 13, letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, margin: "0 0 14px" }}>
+      <h2 id="notif-title" style={{ fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, margin: "0 0 14px" }}>
         Notifications
       </h2>
 
@@ -102,8 +102,8 @@ export default function NotificationSettings() {
             settings, find tiagongSG under Notifications, and switch it on. Then come back to this page.</p>
         )}
         {device === "ios-install" && (
-          <p>On iPhone, add tiagongSG to your home screen first: tap <strong>Share</strong>, then
-            <strong> Add to Home Screen</strong>. Open it from there and turn notifications on here.</p>
+          <p>On iPhone, add tiagongSG to your home screen first: tap <strong>Share</strong>, then{" "}
+            <strong>Add to Home Screen</strong>. Open it from there and turn notifications on here.</p>
         )}
         {device === "unsupported" && <p>This browser can&apos;t show notifications. Try Chrome or Safari on your phone.</p>}
       </div>

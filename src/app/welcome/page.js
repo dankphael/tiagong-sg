@@ -1,14 +1,29 @@
 'use client';
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { GoogleLogin } from "@react-oauth/google";
-import { ArrowRight } from "lucide-react";
+import { AgeGatedSignIn } from "@/components/AgeGate";
+import { ArrowRight, Mic } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { dialects, lessons } from "@/data/staticData";
 import { staticPhraseId } from "@/lib/wordId";
+import { guestRecordingOn } from "@/lib/guestRecording";
 import HearItButton from "@/components/HearItButton";
+import FlipToggle, { hiddenFaceProps } from "@/components/games/FlipToggle";
 import Image from "next/image";
+
+// "Thank you" in each dialect: the word the last step offers to record with
+// family. Paths under /record/ (100-word list where there is one, else the
+// dictionary entry kept by #143).
+const FAMILY_WORD = {
+  hokkien: "hokkien/thank-you",
+  teochew: "teochew/thank-you",
+  cantonese: "da33c4ff-4a57-4ff2-907d-01ad6fd1a72b",
+  hakka: "3f520bd5-de3d-4628-a1c2-3e1b21e23000",
+  hainanese: "536f5cc3-3e08-4393-802f-471eaa752d6b",
+};
 
 const STEPS = ["pick", "micro-lesson", "done"];
 
@@ -27,6 +42,9 @@ export default function WelcomePage() {
 
   function goTo(idx) {
     setStep(idx);
+    // Each step starts at the top: on a phone, picking a dialect from lower
+    // down the list left the first card half off the screen.
+    window.scrollTo({ top: 0 });
   }
 
   function pickDialect(d) {
@@ -37,7 +55,9 @@ export default function WelcomePage() {
 
   function onKnowCard() {
     setEarnedXp(x => x + 10);
-    awardXp('greetingLearned', 'greeting learned');
+    // No toast: this screen counts the points itself ("You earned 30 XP" at
+    // the end), and three toasts in a row covered the step dots.
+    awardXp('greetingLearned', 'greeting learned', { toast: false });
     if (cardIndex < microCards.length - 1) {
       setFlipped(false);
       setTimeout(() => setCardIndex(i => i + 1), 150);
@@ -84,8 +104,8 @@ export default function WelcomePage() {
           </div>
           <div style={{ textAlign: "center", marginBottom: 32 }}>
             <div className="eyebrow" style={{ marginBottom: 8 }}>Welcome to tiagongSG</div>
-            <h1 className="display-1" style={{ fontSize: 36, marginBottom: 12 }}>Pick a dialect to start</h1>
-            <p style={{ color: "var(--color-text-muted)", fontSize: 15 }}>
+            <h1 className="display-1" style={{ fontSize: "2.25rem", marginBottom: 12 }}>Pick a dialect to start</h1>
+            <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem" }}>
               A language lost is a worldview lost — you can always explore the others later.
             </p>
           </div>
@@ -95,8 +115,8 @@ export default function WelcomePage() {
                 style={{ padding: 20, cursor: "pointer", textAlign: "center", width: "100%", font: "inherit", color: "inherit" }}
                 onClick={() => pickDialect(d)}>
                 <Image src={`/images/emblem-${d.id}.webp`} alt="" width={72} height={72} style={{ display: "block", margin: "0 auto 10px" }} />
-                <div style={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 700 }}>{d.name}</div>
-                <div style={{ fontSize: 13, color: "var(--color-text-muted)", marginTop: 4 }}>{d.speakers}</div>
+                <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.125rem", fontWeight: 700 }}>{d.name}</div>
+                <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 4 }}>{d.speakers}</div>
               </button>
             ))}
           </div>
@@ -110,41 +130,40 @@ export default function WelcomePage() {
       {step === 1 && dialect && microCards.length > 0 && (
         <div>
           <div style={{ textAlign: "center", marginBottom: 20 }}>
-            <div className="eyebrow" style={{ marginBottom: 6 }}>{dialect.name} · Greetings</div>
-            <div style={{ fontSize: 14, color: "var(--color-text-muted)" }}>Card {cardIndex + 1} of {microCards.length}</div>
+            <h1 className="eyebrow" style={{ marginBottom: 6 }}>{dialect.name} · Greetings</h1>
+            <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Card {cardIndex + 1} of {microCards.length}</div>
           </div>
           <div className="progress" style={{ marginBottom: 24 }}>
             <div className="progress-fill" style={{ width: `${((cardIndex + 1) / microCards.length) * 100}%`, background: dialect.color }} />
           </div>
-          <div className="card-3d flashcard" style={{ marginBottom: 20, cursor: "pointer" }} onClick={() => setFlipped(!flipped)}
-            role="button" tabIndex={0} aria-label="Flip card"
-            onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFlipped(!flipped); } }}>
+          <div className="card-3d flashcard" style={{ marginBottom: 20, cursor: "pointer" }} onClick={() => setFlipped(!flipped)}>
             <div className={`card-inner ${flipped ? "flipped" : ""}`} style={{ height: "100%", width: "100%" }}>
-              <div className="card-face" style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", borderRadius: 20 }}>
-                <div className="romanized" style={{ fontSize: 36, fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>
+              <div className="card-face" {...hiddenFaceProps(flipped)} style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", borderRadius: 20 }}>
+                <div className="romanized" style={{ fontSize: "2.25rem", fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>
                   {microCards[cardIndex]?.phrase}
                 </div>
-                <div style={{ fontFamily: "var(--font-chinese)", fontSize: 22, color: "rgba(255,255,255,0.75)", marginTop: 8 }}>
+                <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.375rem", color: "rgba(255,255,255,0.75)", marginTop: 8 }}>
                   {microCards[cardIndex]?.chinese}
                 </div>
-                <span onClick={(e) => e.stopPropagation()} style={{ marginTop: 16 }}>
-                  <HearItButton
+                <span onClick={(e) => e.stopPropagation()} style={{ display: "flex", justifyContent: "center", marginTop: 16 }}>
+                  <HearItButton align="center"
                     wordId={staticPhraseId(dialect.id, "greetings", microCards[cardIndex]?.phrase || "")}
                     dialect={dialect.id} phrase={microCards[cardIndex]?.phrase}
                     className="btn-tts" mutedColor="rgba(255,255,255,0.6)"
-                    style={{ padding: "8px 20px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-pill)", color: "white" }} />
+                    style={{ padding: "8px 20px", minHeight: 48, background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-pill)", color: "white" }} />
                 </span>
               </div>
-              <div className="card-face card-back" style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>
-                <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, fontWeight: 700, color: "var(--color-text)", textAlign: "center" }}>
+              <div className="card-face card-back" {...hiddenFaceProps(!flipped)} style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px" }}>
+                <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.5rem", fontWeight: 700, color: "var(--color-text)", textAlign: "center" }}>
                   {microCards[cardIndex]?.meaning}
                 </div>
-                <div style={{ fontSize: 14, color: dialect.color, marginTop: 8, fontWeight: 600 }}>
+                <div style={{ fontSize: "0.875rem", color: dialect.color, marginTop: 8, fontWeight: 600 }}>
                   {microCards[cardIndex]?.romanisation}
                 </div>
               </div>
             </div>
           </div>
+          <FlipToggle flipped={flipped} onToggle={() => setFlipped(!flipped)} />
           <button className="btn-primary" onClick={onKnowCard} style={{ width: "100%" }}>
             {cardIndex < microCards.length - 1 ? "Next phrase" : "Finish"} <ArrowRight size={16} />
           </button>
@@ -155,27 +174,38 @@ export default function WelcomePage() {
       {step === 2 && (
         <div style={{ textAlign: "center" }}>
           <div className="welcome-art">
-            <Image src="/images/onboard-listen.webp" alt="" fill sizes="(max-width: 640px) 100vw, 592px" />
+            <Image src="/images/welcome-complete-voices.webp" alt="A grandmother and her grandchild smiling over kopi, recording a greeting on a phone" fill sizes="(max-width: 640px) 100vw, 592px" />
           </div>
           <div className="eyebrow" style={{ marginBottom: 8 }}>Nice work!</div>
-          <h1 className="display-1" style={{ fontSize: 32, marginBottom: 12 }}>You earned {earnedXp} XP</h1>
-          <p style={{ color: "var(--color-text-muted)", fontSize: 15, marginBottom: 28 }}>
+          <h1 className="display-1" style={{ fontSize: "2rem", marginBottom: 12 }}>You earned {earnedXp} points</h1>
+          <p style={{ color: "var(--color-text-muted)", fontSize: "0.9375rem", marginBottom: 28 }}>
             You&apos;re ready to keep going in {dialect?.name || "your dialect"}.
           </p>
-          <button className="btn-primary" onClick={goLearn} style={{ width: "100%", marginBottom: 20 }}>
+          <button className="btn-primary" onClick={goLearn} style={{ width: "100%", marginBottom: 12 }}>
             Start learning {dialect?.name} <ArrowRight size={16} />
           </button>
+          {FAMILY_WORD[dialectId] && (
+            <Link href={`/record/${FAMILY_WORD[dialectId]}`} onClick={markIntroSeen} className="btn-secondary welcome-record">
+              <Mic size={18} aria-hidden="true" /> Now record 1 greeting with your family <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          )}
+          <p style={{ color: "var(--color-text-secondary)", fontSize: "1rem", lineHeight: 1.55, margin: "10px 0 20px" }}>
+            Ask someone at home how they say &quot;thank you&quot;. {guestRecordingOn() ? "You don't need an account, but the speaker must be 18 or older."
+              : <>Sign in to record it, or <Link href={`/signin?next=${encodeURIComponent("/profile#family-link")}`} onClick={markIntroSeen} style={{ color: "#A3271F", fontWeight: 600 }}>make a family link</Link> so they can record without signing in.</>}
+          </p>
           <div style={{ paddingTop: 20, borderTop: "1px solid var(--color-border)" }}>
-            <p style={{ color: "var(--color-text-muted)", fontSize: 14, marginBottom: 14 }}>
+            <p style={{ color: "var(--color-text-muted)", fontSize: "0.875rem", marginBottom: 14 }}>
               Want to save this progress across devices? Sign in — totally optional.
             </p>
-            <div style={{ display: "flex", justifyContent: "center" }}>
-              <GoogleLogin
-                onSuccess={onSignIn}
-                onError={() => setAuthError("Google sign-in failed")}
-                text="signup_with"
-              />
-            </div>
+            <AgeGatedSignIn>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <GoogleLogin
+                  onSuccess={onSignIn}
+                  onError={() => setAuthError("Google sign-in failed")}
+                  text="signup_with"
+                />
+              </div>
+            </AgeGatedSignIn>
           </div>
         </div>
       )}

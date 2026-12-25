@@ -57,10 +57,10 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
     <div>
       {/* Header */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-        <div style={{ fontSize: 14, color: "#5E4F3E" }}>
+        <div style={{ fontSize: "0.875rem", color: "#5E4F3E" }}>
           <span style={{ fontWeight: 700, color: "#1B1511" }}>Question {sentenceIndex + 1}</span> of {exercises.length}
         </div>
-        <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: 20, padding: "4px 14px", fontSize: 14, fontWeight: 700, color: dialect.color }}>
+        <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: 20, padding: "4px 14px", fontSize: "0.875rem", fontWeight: 700, color: dialect.color }}>
           {score} / {exercises.length} ✓
         </div>
       </div>
@@ -75,8 +75,8 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={{ phrase: exercise.sentence, meaning: exercise.meaning, staticSource: exercise.staticSource, wordId: exercise.wordId }} gameMode="fill-in-blank" />
         </div>
-        <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Fill in the blank</div>
-        <div style={{ fontFamily: "var(--font-serif)", fontSize: 36, fontWeight: 700, color: "white", lineHeight: 1.8, flexWrap: "wrap" }}>
+        <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Fill in the blank</div>
+        <div style={{ fontFamily: "var(--font-serif)", fontSize: "2.25rem", fontWeight: 700, color: "white", lineHeight: 1.8, flexWrap: "wrap" }}>
           {parts.map((part, idx) => (
             <span key={idx}>
               {part}
@@ -97,7 +97,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
           ))}
         </div>
         {showResult && (
-          <div style={{ marginTop: 14, fontSize: 14, color: "rgba(255,255,255,0.8)", fontStyle: "italic" }}>
+          <div style={{ marginTop: 14, fontSize: "0.875rem", color: "rgba(255,255,255,0.8)", fontStyle: "italic" }}>
             &quot;{exercise.meaning}&quot;
           </div>
         )}
@@ -114,13 +114,13 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
           border: `2px solid ${selectedAnswer === exercise.correctIndex ? "#27AE60" : "#E74C3C"}`,
           borderRadius: 12, padding: "12px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 10
         }}>
-          <span style={{ fontSize: 22 }}>{selectedAnswer === exercise.correctIndex ? "✅" : "❌"}</span>
+          <span style={{ fontSize: "1.375rem" }}>{selectedAnswer === exercise.correctIndex ? "✅" : "❌"}</span>
           <div>
-            <div style={{ fontWeight: 700, fontSize: 14, color: selectedAnswer === exercise.correctIndex ? "#2F6B5A" : "#A3271F" }}>
+            <div style={{ fontWeight: 700, fontSize: "0.875rem", color: selectedAnswer === exercise.correctIndex ? "#2F6B5A" : "#A3271F" }}>
               {selectedAnswer === exercise.correctIndex ? "Correct!" : "Not quite."}
             </div>
             {selectedAnswer !== exercise.correctIndex && (
-              <div style={{ fontSize: 13, color: "#5E4F3E", marginTop: 2 }}>
+              <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginTop: 2 }}>
                 Answer: <strong>{exercise.options[exercise.correctIndex]}</strong>
               </div>
             )}
@@ -141,10 +141,10 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
           }
           return (
             <button key={idx} className="btn-hover" onClick={() => !showResult && setSelectedAnswer(idx)}
-              style={{ padding: "15px", background: bg, border: `2px solid ${border}`, borderRadius: 12, fontSize: 16, fontWeight: 700, cursor: showResult ? "default" : "pointer", color, fontFamily: "inherit", transition: "all 0.2s", boxShadow: shadow, position: "relative" }}>
+              style={{ padding: "15px", background: bg, border: `2px solid ${border}`, borderRadius: 12, fontSize: "1rem", fontWeight: 700, cursor: showResult ? "default" : "pointer", color, fontFamily: "inherit", transition: "all 0.2s", boxShadow: shadow, position: "relative" }}>
               {opt}
-              {showResult && isCorrect && <span style={{ position: "absolute", top: 6, right: 8, fontSize: 14 }}>✓</span>}
-              {showResult && isSelected && !isCorrect && <span style={{ position: "absolute", top: 6, right: 8, fontSize: 14 }}>✗</span>}
+              {showResult && isCorrect && <span style={{ position: "absolute", top: 6, right: 8, fontSize: "0.875rem" }}>✓</span>}
+              {showResult && isSelected && !isCorrect && <span style={{ position: "absolute", top: 6, right: 8, fontSize: "0.875rem" }}>✗</span>}
             </button>
           );
         })}
@@ -157,7 +157,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
           if (correct) setScore(s => s + 1);
           setShowResult(true);
         }} disabled={selectedAnswer === null}
-          style={{ width: "100%", padding: "14px", background: selectedAnswer !== null ? dialect.color : "#E3D7C3", color: selectedAnswer !== null ? "white" : "var(--color-text-muted)", border: "none", borderRadius: 12, fontSize: 15, fontWeight: 600, cursor: selectedAnswer !== null ? "pointer" : "default", fontFamily: "inherit" }}>
+          style={{ width: "100%", padding: "14px", background: selectedAnswer !== null ? dialect.color : "#E3D7C3", color: selectedAnswer !== null ? "white" : "var(--color-text-muted)", border: "none", borderRadius: 12, fontSize: "0.9375rem", fontWeight: 600, cursor: selectedAnswer !== null ? "pointer" : "default", fontFamily: "inherit" }}>
           Check Answer
         </button>
       ) : (
@@ -169,7 +169,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
             setDone(true);
           }
         }}
-          style={{ width: "100%", padding: "14px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: 15, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+          style={{ width: "100%", padding: "14px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: "0.9375rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
           {sentenceIndex < exercises.length - 1 ? <>Next <ArrowRight size={15} /></> : <>View Results <ArrowRight size={15} /></>}
         </button>
       )}

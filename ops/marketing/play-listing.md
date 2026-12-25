@@ -2,7 +2,7 @@
 
 Ready for the owner to paste into Play Console when the CTO has the Play package ready (roadmap: App Phase 2). Written 19 Dec 2026 and updated the same day with the owner's decisions (`../decisions.md`). On the day you submit, check every feature line against the app; if something isn't live, cut the line.
 
-**Owner decisions applied:** the app name is `tiagongSG: Learn SG Dialects`. The **target audience is all ages**, so Google's Families policy applies (see below). The contact email is a new project address, shown here as **[project email]**.
+**Owner decisions applied:** the app name is `tiagongSG: Learn SG Dialects`. The **target audience is all ages**, so Google's Families policy applies (see below). The contact email is a new project address, shown here as **tiagongsingapore@gmail.com**.
 
 ## Limits checked
 
@@ -119,7 +119,7 @@ Checks before pasting:
 - **Caption band:** each screenshot gets a short caption band at the top (6 words max, in the site's fonts and colours).
 - **Demo account only:** take them on a demo account with no real members' names, photos or voices in view.
 - **Nothing social:** no messages, no member profiles, no Sin Seh list.
-- **No Hokkien yet:** show Teochew, Cantonese, Hakka or Hainanese until the CLO settles the Hokkien spelling system, so we don't publish spellings that are about to change.
+- **Hokkien in Tâi-lô:** the owner settled the Hokkien spelling system on 19 Dec (`ops/decisions.md`). Show only CLO-approved words (see `play-shot-list.md`).
 - **Pictures that suit all ages:** grandparent and grandchild together is right. Avoid cartoon styles that read as "for young children only".
 
 | # | Screen | Caption |
@@ -146,7 +146,7 @@ Order matters: people see the first few before they scroll, so lead with what ma
 - **Category:** Education. **Tags:** language learning, dictionary.
 - **Target audience:** all ages (owner decision). See the Families section above.
 - **Contains ads:** No.
-- **Contact email:** [project email]. The owner is creating it; replace this before submitting.
+- **Contact email:** tiagongsingapore@gmail.com.
 - **Privacy policy URL:** the page the CTO builds in App Phase 2. It must cover children's data.
 - **Content rating and data safety:** CTO, with Community for the child-safety answers.
 - **Translations:** start with English (Singapore). Add a Simplified Chinese listing in a later release so Mandarin-reading parents and grandparents find the app too.

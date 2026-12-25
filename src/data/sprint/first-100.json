@@ -1,0 +1,1918 @@
+{
+  "title": "First 100 Kopitiam & Family Words",
+  "version": 1,
+  "updated": "2026-12-23",
+  "about": "Everyday words an older speaker would say at once. \"characters\" is the common written form of the idea; each dialect has its own characters and romanisation. Teochew is filled first (Peng'im); Hokkien (Tâi-lô) second. \"mandarin\" is the meaning in everyday Singapore Mandarin, simplified; a dialect block may have its own \"mandarin\", which is used instead. A non-empty \"doubt\" means a speaker must confirm it before it is shown as checked. Nothing here is custodian-checked yet.",
+  "romanisation": {
+    "teochew": "Peng'im (Wiktionary's Teochew)",
+    "hokkien": "Tâi-lô (owner decision, 2026-12-19); Singapore readings from Wiktionary where it marks them"
+  },
+  "categories": {
+    "family": "Family",
+    "greetings": "Greetings and talk",
+    "food": "Food and kopitiam",
+    "home": "Home and daily life"
+  },
+  "concepts": [
+    {
+      "id": "grandfather-paternal",
+      "category": "family",
+      "english": "Grandfather (father's father)",
+      "mandarin": "爷爷（爸爸的爸爸）",
+      "characters": "阿公",
+      "teochew": {
+        "characters": "阿公",
+        "romanisation": "a1 gong1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿公",
+        "romanisation": "a-kong",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "grandmother-paternal",
+      "category": "family",
+      "english": "Grandmother (father's mother)",
+      "mandarin": "奶奶（爸爸的妈妈）",
+      "characters": "阿嬤",
+      "teochew": {
+        "characters": "阿媽",
+        "romanisation": "a1 ma2",
+        "source": "wiktionary",
+        "doubt": "Wiktionary gives a1 ma2 and a1 ma5; ask which your family says"
+      },
+      "hokkien": {
+        "characters": "阿嬤",
+        "romanisation": "a-má",
+        "source": "golden standard",
+        "doubt": null
+      }
+    },
+    {
+      "id": "grandfather-maternal",
+      "category": "family",
+      "english": "Grandfather (mother's father)",
+      "mandarin": "外公（妈妈的爸爸）",
+      "characters": "外公",
+      "teochew": {
+        "characters": "外公",
+        "romanisation": "ghua7 gong1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "外公",
+        "romanisation": "guā-kong",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "grandmother-maternal",
+      "category": "family",
+      "english": "Grandmother (mother's mother)",
+      "mandarin": "外婆（妈妈的妈妈）",
+      "characters": "外婆",
+      "teochew": {
+        "characters": "外媽",
+        "romanisation": "ghua7 ma2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "外嬤",
+        "romanisation": "guā-má",
+        "source": "CLO fix table #52",
+        "doubt": null
+      }
+    },
+    {
+      "id": "father",
+      "category": "family",
+      "english": "Father",
+      "mandarin": "爸爸",
+      "characters": "爸爸",
+      "teochew": {
+        "characters": "阿爸",
+        "romanisation": "a1 ba5",
+        "source": "wiktionary",
+        "doubt": "Wiktionary gives a1 ba5 and a1 ba1"
+      },
+      "hokkien": {
+        "characters": "阿爸",
+        "romanisation": "a-pâ",
+        "source": "wiktionary",
+        "doubt": "Singapore reading per Wiktionary; also a-pa, a-pā"
+      }
+    },
+    {
+      "id": "mother",
+      "category": "family",
+      "english": "Mother",
+      "mandarin": "妈妈",
+      "characters": "媽媽",
+      "teochew": {
+        "characters": "阿母",
+        "romanisation": "a1 bho2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿母",
+        "romanisation": "a-bú",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "older-brother",
+      "category": "family",
+      "english": "Older brother",
+      "mandarin": "哥哥",
+      "characters": "哥哥",
+      "teochew": {
+        "characters": "阿兄",
+        "romanisation": "a1 hian1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿兄",
+        "romanisation": "a-hiann",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "older-sister",
+      "category": "family",
+      "english": "Older sister",
+      "mandarin": "姐姐",
+      "characters": "姐姐",
+      "teochew": {
+        "characters": "阿姐",
+        "romanisation": "a1 zê2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿姊",
+        "romanisation": "a-tsí",
+        "source": "wiktionary",
+        "doubt": "Also a-tsé (other towns)"
+      }
+    },
+    {
+      "id": "younger-brother",
+      "category": "family",
+      "english": "Younger brother",
+      "mandarin": "弟弟",
+      "characters": "弟弟",
+      "teochew": {
+        "characters": "阿弟",
+        "romanisation": "a1 di6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "小弟",
+        "romanisation": "sió-tī",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "younger-sister",
+      "category": "family",
+      "english": "Younger sister",
+      "mandarin": "妹妹",
+      "characters": "妹妹",
+      "teochew": {
+        "characters": "阿妹",
+        "romanisation": "a1 muê7",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "小妹",
+        "romanisation": "sió-bē",
+        "source": "wiktionary",
+        "doubt": "Also sió-muē; both are heard in Singapore"
+      }
+    },
+    {
+      "id": "son",
+      "category": "family",
+      "english": "Son",
+      "mandarin": "儿子",
+      "characters": "兒子",
+      "teochew": {
+        "characters": "囝",
+        "romanisation": "gian2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "後生",
+        "romanisation": "hāu-senn",
+        "source": "wiktionary",
+        "doubt": "Also hāu-sinn (other towns)"
+      }
+    },
+    {
+      "id": "daughter",
+      "category": "family",
+      "english": "Daughter",
+      "mandarin": "女儿",
+      "characters": "女兒",
+      "teochew": {
+        "characters": "姿娘囝",
+        "romanisation": "",
+        "source": null,
+        "doubt": "No source; expected zu1 niê5 gian2. Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "查某囝",
+        "romanisation": "tsa-bóo-kiánn",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "grandchild",
+      "category": "family",
+      "english": "Grandchild",
+      "mandarin": "孙子；孙女",
+      "characters": "孫",
+      "teochew": {
+        "characters": "孫",
+        "romanisation": "sung1",
+        "source": "wiktionary",
+        "doubt": "Wiktionary also gives seng1 (other towns)"
+      },
+      "hokkien": {
+        "characters": "孫",
+        "romanisation": "sun",
+        "source": "wiktionary",
+        "doubt": "Also sng"
+      }
+    },
+    {
+      "id": "husband",
+      "category": "family",
+      "english": "Husband",
+      "mandarin": "丈夫",
+      "characters": "丈夫",
+      "teochew": {
+        "characters": "翁",
+        "romanisation": "ang1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "翁",
+        "romanisation": "ang",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "wife",
+      "category": "family",
+      "english": "Wife",
+      "mandarin": "妻子",
+      "characters": "妻子",
+      "teochew": {
+        "characters": "某",
+        "romanisation": "bhou2",
+        "source": "wiktionary",
+        "doubt": "Wiktionary lists mou2/mong2 for 某; many families say 老婆 instead. Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "某",
+        "romanisation": "bóo",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "uncle-fathers-older-brother",
+      "category": "family",
+      "english": "Uncle (father's older brother)",
+      "mandarin": "伯伯（爸爸的哥哥）",
+      "characters": "伯伯",
+      "teochew": {
+        "characters": "阿伯",
+        "romanisation": "a1 bêh4",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿伯",
+        "romanisation": "a-peh",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "uncle-fathers-younger-brother",
+      "category": "family",
+      "english": "Uncle (father's younger brother)",
+      "mandarin": "叔叔（爸爸的弟弟）",
+      "characters": "叔叔",
+      "teochew": {
+        "characters": "阿叔",
+        "romanisation": "a1 zêg4",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿叔",
+        "romanisation": "a-tsik",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "aunt-fathers-sister",
+      "category": "family",
+      "english": "Aunt (father's sister)",
+      "mandarin": "姑姑（爸爸的姐妹）",
+      "characters": "姑姑",
+      "teochew": {
+        "characters": "阿姑",
+        "romanisation": "a1 gou1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿姑",
+        "romanisation": "a-koo",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "uncle-mothers-brother",
+      "category": "family",
+      "english": "Uncle (mother's brother)",
+      "mandarin": "舅舅（妈妈的兄弟）",
+      "characters": "舅舅",
+      "teochew": {
+        "characters": "阿舅",
+        "romanisation": "a1 gu6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿舅",
+        "romanisation": "a-kū",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "aunt-mothers-sister",
+      "category": "family",
+      "english": "Aunt (mother's sister)",
+      "mandarin": "阿姨（妈妈的姐妹）",
+      "characters": "阿姨",
+      "teochew": {
+        "characters": "阿姨",
+        "romanisation": "a1 i5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "阿姨",
+        "romanisation": "a-î",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "child",
+      "category": "family",
+      "english": "Child",
+      "mandarin": "小孩",
+      "characters": "小孩",
+      "teochew": {
+        "characters": "孥囝",
+        "romanisation": "nou1 gian2",
+        "source": "wiktionary",
+        "doubt": "Also nao1 gian2"
+      },
+      "hokkien": {
+        "characters": "囡仔",
+        "romanisation": "gín-á",
+        "source": "wiktionary",
+        "doubt": "Also kín-á; both are Singapore readings"
+      }
+    },
+    {
+      "id": "friend",
+      "category": "family",
+      "english": "Friend",
+      "mandarin": "朋友",
+      "characters": "朋友",
+      "teochew": {
+        "characters": "朋友",
+        "romanisation": "pêng5 iu2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "朋友",
+        "romanisation": "pîng-iú",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "man",
+      "category": "family",
+      "english": "Man",
+      "mandarin": "男人",
+      "characters": "男人",
+      "teochew": {
+        "characters": "安囝",
+        "romanisation": "",
+        "source": null,
+        "doubt": "No source, and the characters are uncertain (安囝 or 打捕人). Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "查埔人",
+        "romanisation": "tsa-poo-lâng",
+        "source": "built from parts",
+        "doubt": "No Wiktionary entry for 查埔人; built from 查埔 + 人"
+      }
+    },
+    {
+      "id": "woman",
+      "category": "family",
+      "english": "Woman",
+      "mandarin": "女人",
+      "characters": "女人",
+      "teochew": {
+        "characters": "姿娘",
+        "romanisation": "",
+        "source": null,
+        "doubt": "No source; expected zu1 niê5. Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "查某人",
+        "romanisation": "tsa-bóo-lâng",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "have-you-eaten",
+      "category": "greetings",
+      "english": "Have you eaten? (everyday hello)",
+      "mandarin": "吃饱了吗？（打招呼）",
+      "characters": "吃飽了嗎",
+      "teochew": {
+        "characters": "食飽未",
+        "romanisation": "ziah8 ba2 bhuê7",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "食飽未",
+        "romanisation": "tsia̍h-pá--buē",
+        "source": "wiktionary",
+        "doubt": "Also tsia̍h-pá--bē; both are Singapore readings"
+      }
+    },
+    {
+      "id": "thank-you",
+      "category": "greetings",
+      "english": "Thank you",
+      "mandarin": "谢谢",
+      "characters": "謝謝",
+      "teochew": {
+        "characters": "多謝",
+        "romanisation": "zoi7 sia7",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "多謝",
+        "romanisation": "to-siā",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "hello",
+      "category": "greetings",
+      "english": "Hello",
+      "mandarin": "你好",
+      "characters": "你好",
+      "teochew": {
+        "characters": "汝好",
+        "romanisation": "lu2 ho2",
+        "source": "wiktionary",
+        "doubt": "Also le2 ho2"
+      },
+      "hokkien": {
+        "characters": "你好",
+        "romanisation": "lí hó",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "sorry",
+      "category": "greetings",
+      "english": "Sorry; excuse me",
+      "mandarin": "对不起；不好意思",
+      "characters": "不好意思",
+      "teochew": {
+        "characters": "歹勢",
+        "romanisation": "pain2 sê3",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "歹勢",
+        "romanisation": "pháinn-sè",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "never-mind",
+      "category": "greetings",
+      "english": "Never mind; it's all right",
+      "mandarin": "没关系",
+      "characters": "沒關係",
+      "teochew": {
+        "characters": "無要緊",
+        "romanisation": "bho5 iou3 ging2",
+        "source": "wiktionary",
+        "doubt": "Also bho5 iao3 ging2"
+      },
+      "hokkien": {
+        "characters": "無要緊",
+        "romanisation": "bô-iàu-kín",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "yes-correct",
+      "category": "greetings",
+      "english": "Yes; that's right",
+      "mandarin": "是；对",
+      "characters": "是",
+      "teochew": {
+        "characters": "是",
+        "romanisation": "si6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "是",
+        "romanisation": "sī",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "no-not",
+      "category": "greetings",
+      "english": "No; not",
+      "mandarin": "不",
+      "characters": "不",
+      "teochew": {
+        "characters": "唔",
+        "romanisation": "m6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "毋",
+        "romanisation": "m̄",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "have",
+      "category": "greetings",
+      "english": "To have; there is",
+      "mandarin": "有",
+      "characters": "有",
+      "teochew": {
+        "characters": "有",
+        "romanisation": "u6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "有",
+        "romanisation": "ū",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "have-not",
+      "category": "greetings",
+      "english": "Not have; there isn't",
+      "mandarin": "没有",
+      "characters": "沒有",
+      "teochew": {
+        "characters": "無",
+        "romanisation": "bho5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "無",
+        "romanisation": "bô",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "dont-know",
+      "category": "greetings",
+      "english": "I don't know",
+      "mandarin": "我不知道",
+      "characters": "不知道",
+      "teochew": {
+        "characters": "唔知",
+        "romanisation": "m6 zai1",
+        "source": "built from single characters",
+        "doubt": "Built from 唔 m6 + 知 zai1; no entry for the whole word"
+      },
+      "hokkien": {
+        "characters": "毋知",
+        "romanisation": "m̄-tsai",
+        "source": "built from parts",
+        "doubt": "Built from 毋 m̄ + 知 tsai; no entry for the whole word"
+      }
+    },
+    {
+      "id": "good",
+      "category": "greetings",
+      "english": "Good",
+      "mandarin": "好",
+      "characters": "好",
+      "teochew": {
+        "characters": "好",
+        "romanisation": "ho2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "好",
+        "romanisation": "hó",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "come",
+      "category": "greetings",
+      "english": "To come",
+      "mandarin": "来",
+      "characters": "來",
+      "teochew": {
+        "characters": "來",
+        "romanisation": "lai5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "來",
+        "romanisation": "lâi",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "go",
+      "category": "greetings",
+      "english": "To go",
+      "mandarin": "去",
+      "characters": "去",
+      "teochew": {
+        "characters": "去",
+        "romanisation": "ke3",
+        "source": "wiktionary",
+        "doubt": "Wiktionary also gives ku3 (other towns)"
+      },
+      "hokkien": {
+        "characters": "去",
+        "romanisation": "khì",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "sit",
+      "category": "greetings",
+      "english": "To sit",
+      "mandarin": "坐",
+      "characters": "坐",
+      "teochew": {
+        "characters": "坐",
+        "romanisation": "zo6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "坐",
+        "romanisation": "tsē",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "i",
+      "category": "greetings",
+      "english": "I; me",
+      "mandarin": "我",
+      "characters": "我",
+      "teochew": {
+        "characters": "我",
+        "romanisation": "ua2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "我",
+        "romanisation": "guá",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "you",
+      "category": "greetings",
+      "english": "You",
+      "mandarin": "你",
+      "characters": "你",
+      "teochew": {
+        "characters": "汝",
+        "romanisation": "lu2",
+        "source": "wiktionary",
+        "doubt": "Also le2"
+      },
+      "hokkien": {
+        "characters": "你",
+        "romanisation": "lí",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "he-she",
+      "category": "greetings",
+      "english": "He; she",
+      "mandarin": "他；她",
+      "characters": "他",
+      "teochew": {
+        "characters": "伊",
+        "romanisation": "i1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "伊",
+        "romanisation": "i",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "eat",
+      "category": "food",
+      "english": "To eat",
+      "mandarin": "吃",
+      "characters": "吃",
+      "teochew": {
+        "characters": "食",
+        "romanisation": "ziah8",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "食",
+        "romanisation": "tsia̍h",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "drink-tea",
+      "category": "food",
+      "english": "To drink tea",
+      "mandarin": "喝茶",
+      "characters": "喝茶",
+      "teochew": {
+        "characters": "食茶",
+        "romanisation": "ziah8 dê5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "啉茶",
+        "romanisation": "lim-tê",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "tea",
+      "category": "food",
+      "english": "Tea",
+      "mandarin": "茶",
+      "characters": "茶",
+      "teochew": {
+        "characters": "茶",
+        "romanisation": "dê5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "茶",
+        "romanisation": "tê",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "coffee",
+      "category": "food",
+      "english": "Coffee (kopi)",
+      "mandarin": "咖啡",
+      "characters": "咖啡",
+      "teochew": {
+        "characters": "咖啡",
+        "romanisation": "go1 bi1",
+        "source": "wiktionary",
+        "doubt": "Wiktionary gives go1 bi5 / gu1 bi5; Singapore kopitiams say \"kopi\". Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "咖啡",
+        "romanisation": "ko-pi",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "water",
+      "category": "food",
+      "english": "Water",
+      "mandarin": "水",
+      "characters": "水",
+      "teochew": {
+        "characters": "水",
+        "romanisation": "zui2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "水",
+        "romanisation": "tsuí",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "rice-cooked",
+      "category": "food",
+      "english": "Cooked rice",
+      "mandarin": "饭",
+      "characters": "飯",
+      "teochew": {
+        "characters": "飯",
+        "romanisation": "bung7",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "飯",
+        "romanisation": "pn̄g",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "porridge",
+      "category": "food",
+      "english": "Porridge (Teochew-style rice porridge)",
+      "mandarin": "粥（潮州粥）",
+      "characters": "粥",
+      "teochew": {
+        "characters": "糜",
+        "romanisation": "muê5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "糜",
+        "romanisation": "bê",
+        "source": "wiktionary",
+        "doubt": "Also muê, bôe (other towns)"
+      }
+    },
+    {
+      "id": "noodles",
+      "category": "food",
+      "english": "Noodles",
+      "mandarin": "面（吃的面）",
+      "characters": "麵",
+      "teochew": {
+        "characters": "麵",
+        "romanisation": "min7",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "麵",
+        "romanisation": "mī",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "kway-teow",
+      "category": "food",
+      "english": "Flat rice noodles (kway teow)",
+      "mandarin": "粿条",
+      "characters": "粿條",
+      "teochew": {
+        "characters": "粿條",
+        "romanisation": "guê2 diao5",
+        "source": "wiktionary",
+        "doubt": "Also guê2 diou5"
+      },
+      "hokkien": {
+        "characters": "粿條",
+        "romanisation": "kué-tiâu",
+        "source": "wiktionary",
+        "doubt": "Also ké-tiâu; both are Singapore readings"
+      }
+    },
+    {
+      "id": "fish",
+      "category": "food",
+      "english": "Fish",
+      "mandarin": "鱼",
+      "characters": "魚",
+      "teochew": {
+        "characters": "魚",
+        "romanisation": "he5",
+        "source": "wiktionary",
+        "doubt": "Also hu5 (other towns)"
+      },
+      "hokkien": {
+        "characters": "魚",
+        "romanisation": "hî",
+        "source": "wiktionary",
+        "doubt": "Also hîr (Quanzhou-style), heard in Singapore"
+      }
+    },
+    {
+      "id": "fish-ball",
+      "category": "food",
+      "english": "Fish ball",
+      "mandarin": "鱼圆（鱼丸）",
+      "characters": "魚丸",
+      "teochew": {
+        "characters": "魚丸",
+        "romanisation": "he5 in5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "魚丸",
+        "romanisation": "hî-uân",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "pork",
+      "category": "food",
+      "english": "Pork",
+      "mandarin": "猪肉",
+      "characters": "豬肉",
+      "teochew": {
+        "characters": "豬肉",
+        "romanisation": "du1 nêg8",
+        "source": "wiktionary",
+        "doubt": "Also de1 nêg8"
+      },
+      "hokkien": {
+        "characters": "豬肉",
+        "romanisation": "ti-bah",
+        "source": "wiktionary",
+        "doubt": "Also tu-bah, tir-bah"
+      }
+    },
+    {
+      "id": "chicken",
+      "category": "food",
+      "english": "Chicken",
+      "mandarin": "鸡",
+      "characters": "雞",
+      "teochew": {
+        "characters": "雞",
+        "romanisation": "goi1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "雞",
+        "romanisation": "kue",
+        "source": "wiktionary",
+        "doubt": "Also ke; both are heard in Singapore"
+      }
+    },
+    {
+      "id": "duck",
+      "category": "food",
+      "english": "Duck",
+      "mandarin": "鸭",
+      "characters": "鴨",
+      "teochew": {
+        "characters": "鴨",
+        "romanisation": "ah4",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "鴨",
+        "romanisation": "ah",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "braised-duck",
+      "category": "food",
+      "english": "Braised duck",
+      "mandarin": "卤鸭",
+      "characters": "滷鴨",
+      "teochew": {
+        "characters": "滷鴨",
+        "romanisation": "lou2 ah4",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "滷鴨",
+        "romanisation": "lóo-ah",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "egg",
+      "category": "food",
+      "english": "Egg",
+      "mandarin": "蛋",
+      "characters": "蛋",
+      "teochew": {
+        "characters": "卵",
+        "romanisation": "neng6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "卵",
+        "romanisation": "nn̄g",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "vegetables",
+      "category": "food",
+      "english": "Vegetables",
+      "mandarin": "青菜",
+      "characters": "菜",
+      "teochew": {
+        "characters": "菜",
+        "romanisation": "cai3",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "菜",
+        "romanisation": "tshài",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "preserved-radish",
+      "category": "food",
+      "english": "Preserved radish (chai poh)",
+      "mandarin": "菜脯（萝卜干）",
+      "characters": "菜脯",
+      "teochew": {
+        "characters": "菜脯",
+        "romanisation": "cai3 bou2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "菜脯",
+        "romanisation": "tshài-póo",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "soup",
+      "category": "food",
+      "english": "Soup",
+      "mandarin": "汤",
+      "characters": "湯",
+      "teochew": {
+        "characters": "湯",
+        "romanisation": "teng1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "湯",
+        "romanisation": "thng",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "salt",
+      "category": "food",
+      "english": "Salt",
+      "mandarin": "盐",
+      "characters": "鹽",
+      "teochew": {
+        "characters": "鹽",
+        "romanisation": "iam5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "鹽",
+        "romanisation": "iâm",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "sugar",
+      "category": "food",
+      "english": "Sugar",
+      "mandarin": "糖",
+      "characters": "糖",
+      "teochew": {
+        "characters": "糖",
+        "romanisation": "teng5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "糖",
+        "romanisation": "thn̂g",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "ice",
+      "category": "food",
+      "english": "Ice",
+      "mandarin": "冰",
+      "characters": "冰",
+      "teochew": {
+        "characters": "冰",
+        "romanisation": "bian1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "冰",
+        "romanisation": "ping",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "hot",
+      "category": "food",
+      "english": "Hot (food or drink)",
+      "mandarin": "热（吃的、喝的）",
+      "characters": "熱",
+      "teochew": {
+        "characters": "燒",
+        "romanisation": "sio1",
+        "source": "wiktionary",
+        "doubt": "Also siê1"
+      },
+      "hokkien": {
+        "characters": "燒",
+        "romanisation": "sio",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "sweet",
+      "category": "food",
+      "english": "Sweet",
+      "mandarin": "甜",
+      "characters": "甜",
+      "teochew": {
+        "characters": "甜",
+        "romanisation": "diam5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "甜",
+        "romanisation": "tinn",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "salty",
+      "category": "food",
+      "english": "Salty",
+      "mandarin": "咸",
+      "characters": "鹹",
+      "teochew": {
+        "characters": "鹹",
+        "romanisation": "giam5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "鹹",
+        "romanisation": "kiâm",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "delicious",
+      "category": "food",
+      "english": "Delicious",
+      "mandarin": "好吃",
+      "characters": "好吃",
+      "teochew": {
+        "characters": "好食",
+        "romanisation": "ho2 ziah8",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "好食",
+        "romanisation": "hó-tsia̍h",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "full",
+      "category": "food",
+      "english": "Full (after eating)",
+      "mandarin": "饱（吃饱了）",
+      "characters": "飽",
+      "teochew": {
+        "characters": "飽",
+        "romanisation": "ba2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "飽",
+        "romanisation": "pá",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "hungry",
+      "category": "food",
+      "english": "Hungry",
+      "mandarin": "饿",
+      "characters": "餓",
+      "teochew": {
+        "characters": "腹肚枵",
+        "romanisation": "",
+        "source": null,
+        "doubt": "No source for 腹肚枵 as a whole (枵 is iao1). Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "腹肚枵",
+        "romanisation": "pak-tóo iau",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "chopsticks",
+      "category": "food",
+      "english": "Chopsticks",
+      "mandarin": "筷子",
+      "characters": "筷子",
+      "teochew": {
+        "characters": "箸",
+        "romanisation": "du7",
+        "source": "wiktionary",
+        "doubt": "Also de7"
+      },
+      "hokkien": {
+        "characters": "箸",
+        "romanisation": "tī",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "bowl",
+      "category": "food",
+      "english": "Bowl",
+      "mandarin": "碗",
+      "characters": "碗",
+      "teochew": {
+        "characters": "碗",
+        "romanisation": "uan2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "碗",
+        "romanisation": "uánn",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "spoon",
+      "category": "food",
+      "english": "Spoon",
+      "mandarin": "汤匙",
+      "characters": "湯匙",
+      "teochew": {
+        "characters": "湯匙",
+        "romanisation": "teng1 si5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "湯匙",
+        "romanisation": "thng-sî",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "money",
+      "category": "food",
+      "english": "Money",
+      "mandarin": "钱",
+      "characters": "錢",
+      "teochew": {
+        "characters": "錢",
+        "romanisation": "zin5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "錢",
+        "romanisation": "tsînn",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "how-much",
+      "category": "food",
+      "english": "How much (money)?",
+      "mandarin": "多少钱？",
+      "characters": "多少錢",
+      "teochew": {
+        "characters": "若多錢",
+        "romanisation": "",
+        "source": null,
+        "doubt": "No source for 若多錢. Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "偌濟錢",
+        "romanisation": "luā-tsē tsînn",
+        "source": "wiktionary",
+        "doubt": "Several forms (guā-tsē, luā-tsuē). Needs a speaker"
+      }
+    },
+    {
+      "id": "buy",
+      "category": "food",
+      "english": "To buy",
+      "mandarin": "买",
+      "characters": "買",
+      "teochew": {
+        "characters": "買",
+        "romanisation": "bhoi2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "買",
+        "romanisation": "bué",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "sell",
+      "category": "food",
+      "english": "To sell",
+      "mandarin": "卖",
+      "characters": "賣",
+      "teochew": {
+        "characters": "賣",
+        "romanisation": "bhoi7",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "賣",
+        "romanisation": "buē",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "cheap",
+      "category": "food",
+      "english": "Cheap",
+      "mandarin": "便宜",
+      "characters": "便宜",
+      "teochew": {
+        "characters": "俗",
+        "romanisation": "sog8",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "俗",
+        "romanisation": "sio̍k",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "expensive",
+      "category": "food",
+      "english": "Expensive",
+      "mandarin": "贵",
+      "characters": "貴",
+      "teochew": {
+        "characters": "貴",
+        "romanisation": "gui3",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "貴",
+        "romanisation": "kuì",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "house",
+      "category": "home",
+      "english": "House; home",
+      "mandarin": "家；房子",
+      "characters": "家",
+      "teochew": {
+        "characters": "厝",
+        "romanisation": "cu3",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "厝",
+        "romanisation": "tshù",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "door",
+      "category": "home",
+      "english": "Door",
+      "mandarin": "门",
+      "characters": "門",
+      "teochew": {
+        "characters": "門",
+        "romanisation": "mung5",
+        "source": "wiktionary",
+        "doubt": "Also meng5"
+      },
+      "hokkien": {
+        "characters": "門",
+        "romanisation": "mn̂g",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "bed",
+      "category": "home",
+      "english": "Bed",
+      "mandarin": "床",
+      "characters": "床",
+      "teochew": {
+        "characters": "眠床",
+        "romanisation": "mêng5 ceng5",
+        "source": "wiktionary",
+        "doubt": "Also ming5 ceng5"
+      },
+      "hokkien": {
+        "characters": "眠床",
+        "romanisation": "bîn-tshn̂g",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "sleep",
+      "category": "home",
+      "english": "To sleep",
+      "mandarin": "睡觉",
+      "characters": "睡覺",
+      "teochew": {
+        "characters": "睏",
+        "romanisation": "kung3",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "睏",
+        "romanisation": "khùn",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "bathe",
+      "category": "home",
+      "english": "To bathe; to shower",
+      "mandarin": "洗澡；冲凉",
+      "characters": "洗澡",
+      "teochew": {
+        "characters": "洗浴",
+        "romanisation": "soi2 êg8",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "洗浴",
+        "romanisation": "sé-i̍k",
+        "source": "wiktionary",
+        "doubt": "Several forms (sué-i̍k, sé-e̍k). Needs a speaker"
+      }
+    },
+    {
+      "id": "clothes",
+      "category": "home",
+      "english": "Clothes",
+      "mandarin": "衣服",
+      "characters": "衣服",
+      "teochew": {
+        "characters": "衫",
+        "romanisation": "san1",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "衫",
+        "romanisation": "sann",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "shoes",
+      "category": "home",
+      "english": "Shoes",
+      "mandarin": "鞋子",
+      "characters": "鞋",
+      "teochew": {
+        "characters": "鞋",
+        "romanisation": "oi5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "鞋",
+        "romanisation": "uê",
+        "source": "wiktionary",
+        "doubt": "Also ê"
+      }
+    },
+    {
+      "id": "chair",
+      "category": "home",
+      "english": "Chair",
+      "mandarin": "椅子",
+      "characters": "椅子",
+      "teochew": {
+        "characters": "椅",
+        "romanisation": "in2",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "椅仔",
+        "romanisation": "í-á",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "table",
+      "category": "home",
+      "english": "Table",
+      "mandarin": "桌子",
+      "characters": "桌子",
+      "teochew": {
+        "characters": "桌",
+        "romanisation": "doh4",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "桌仔",
+        "romanisation": "toh-á",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "today",
+      "category": "home",
+      "english": "Today",
+      "mandarin": "今天",
+      "characters": "今天",
+      "teochew": {
+        "characters": "今日",
+        "romanisation": "gim1 rig8",
+        "source": "wiktionary",
+        "doubt": "Also ging1 rig8"
+      },
+      "hokkien": {
+        "characters": "今仔日",
+        "romanisation": "kin-á-ji̍t",
+        "source": "wiktionary",
+        "doubt": "Several Singapore forms (kin-ná-li̍t, kiann-li̍t). Needs a speaker"
+      }
+    },
+    {
+      "id": "tomorrow",
+      "category": "home",
+      "english": "Tomorrow",
+      "mandarin": "明天",
+      "characters": "明天",
+      "teochew": {
+        "characters": "明日",
+        "romanisation": "ma3 rig8",
+        "source": "wiktionary",
+        "doubt": "Several forms (mua3 rêg8, muan3 rig8). Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "明仔載",
+        "romanisation": "miâ-tsài",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "yesterday",
+      "category": "home",
+      "english": "Yesterday",
+      "mandarin": "昨天",
+      "characters": "昨天",
+      "teochew": {
+        "characters": "昨日",
+        "romanisation": "za1 rig8",
+        "source": "wiktionary",
+        "doubt": "Several forms (za2 rig8, zao1 rêg8). Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "昨昏",
+        "romanisation": "tsa-hng",
+        "source": "wiktionary",
+        "doubt": "Several forms (tsā-hng, tsānn-hng). Needs a speaker"
+      }
+    },
+    {
+      "id": "morning",
+      "category": "home",
+      "english": "Morning",
+      "mandarin": "早上",
+      "characters": "早上",
+      "teochew": {
+        "characters": "早起",
+        "romanisation": "",
+        "source": null,
+        "doubt": "No source for 早起 (早 is za2). Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "早起",
+        "romanisation": "tsá-khí",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "night",
+      "category": "home",
+      "english": "Night; evening",
+      "mandarin": "晚上",
+      "characters": "晚上",
+      "teochew": {
+        "characters": "暝昏",
+        "romanisation": "mê5 heng1",
+        "source": "wiktionary",
+        "doubt": "Also mê5 hen1"
+      },
+      "hokkien": {
+        "characters": "暗時",
+        "romanisation": "àm-sî",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "rain",
+      "category": "home",
+      "english": "Rain; to rain",
+      "mandarin": "雨；下雨",
+      "characters": "下雨",
+      "teochew": {
+        "characters": "落雨",
+        "romanisation": "loh8 hou6",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "落雨",
+        "romanisation": "lo̍h-hōo",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "hot-weather",
+      "category": "home",
+      "english": "Hot (weather)",
+      "mandarin": "热（天气）",
+      "characters": "熱",
+      "teochew": {
+        "characters": "熱",
+        "romanisation": "ruah8",
+        "source": "wiktionary",
+        "doubt": "Several forms (riêg8, riag8)"
+      },
+      "hokkien": {
+        "characters": "熱",
+        "romanisation": "jua̍h",
+        "source": "wiktionary",
+        "doubt": "Also lua̍h"
+      }
+    },
+    {
+      "id": "cold",
+      "category": "home",
+      "english": "Cold",
+      "mandarin": "冷",
+      "characters": "冷",
+      "teochew": {
+        "characters": "凊",
+        "romanisation": "cing3",
+        "source": "wiktionary",
+        "doubt": "Also cêng3"
+      },
+      "hokkien": {
+        "characters": "寒",
+        "romanisation": "kuânn",
+        "source": "wiktionary",
+        "doubt": "Colloquial kuânn; Wiktionary also lists hân"
+      }
+    },
+    {
+      "id": "big",
+      "category": "home",
+      "english": "Big",
+      "mandarin": "大",
+      "characters": "大",
+      "teochew": {
+        "characters": "大",
+        "romanisation": "dua7",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "大",
+        "romanisation": "tuā",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "small",
+      "category": "home",
+      "english": "Small",
+      "mandarin": "小",
+      "characters": "小",
+      "teochew": {
+        "characters": "細",
+        "romanisation": "soi3",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "細",
+        "romanisation": "suè",
+        "source": "wiktionary",
+        "doubt": "Also sè"
+      }
+    },
+    {
+      "id": "look",
+      "category": "home",
+      "english": "To look; to see",
+      "mandarin": "看；看见",
+      "characters": "看",
+      "teochew": {
+        "characters": "睇",
+        "romanisation": "toin2",
+        "source": "wiktionary",
+        "doubt": "睇 has several readings; toin2 is \"look\". Needs a speaker"
+      },
+      "hokkien": {
+        "characters": "看",
+        "romanisation": "khuànn",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "speak",
+      "category": "home",
+      "english": "To speak; to say",
+      "mandarin": "说；讲",
+      "characters": "說",
+      "teochew": {
+        "characters": "呾",
+        "romanisation": "dan3",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "講",
+        "romanisation": "kóng",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    },
+    {
+      "id": "walk",
+      "category": "home",
+      "english": "To walk",
+      "mandarin": "走路",
+      "characters": "走路",
+      "teochew": {
+        "characters": "行",
+        "romanisation": "gian5",
+        "source": "wiktionary",
+        "doubt": null
+      },
+      "hokkien": {
+        "characters": "行",
+        "romanisation": "kiânn",
+        "source": "wiktionary",
+        "doubt": null
+      }
+    }
+  ]
+}

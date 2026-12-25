@@ -11,7 +11,7 @@ function PillGroup({ options, selected, onToggle, multi, labelKey = "label", emo
         const checked = multi ? (selected || []).includes(opt.id) : selected === opt.id;
         return (
           <button key={opt.id} type="button" onClick={() => onToggle(opt.id, checked)}
-            style={{ padding: "8px 16px", borderRadius: 20, border: "2px solid " + (checked ? "#A3271F" : "#E3D7C3"), background: checked ? "#F8E9E4" : "white", color: checked ? "#A3271F" : "#5E4F3E", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
+            style={{ padding: "8px 16px", borderRadius: 20, border: "2px solid " + (checked ? "#A3271F" : "#E3D7C3"), background: checked ? "#F8E9E4" : "white", color: checked ? "#A3271F" : "#5E4F3E", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
             {emojiKey && opt[emojiKey] ? opt[emojiKey] + " " : (checked ? "✓ " : "")}{opt[labelKey]}
           </button>
         );
@@ -68,15 +68,15 @@ function SearchableSelect({ value, onChange, options, placeholder = "— Not spe
       {open && (
         <div style={{ position: "absolute", top: "calc(100% + 4px)", left: 0, right: 0, zIndex: 20, maxHeight: 220, overflowY: "auto", background: "var(--color-surface)", border: "1.5px solid var(--color-border)", borderRadius: "var(--radius-md)", boxShadow: "var(--shadow-md, 0 4px 16px rgba(0,0,0,0.1))" }}>
           <button type="button" onClick={() => pick(null)}
-            style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 14px", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: 14, color: "var(--color-text-muted)" }}>
+            style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 14px", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
             {placeholder}
           </button>
           {filtered.length === 0 && (
-            <div style={{ padding: "9px 14px", fontSize: 14, color: "var(--color-text-muted)" }}>No matches</div>
+            <div style={{ padding: "9px 14px", fontSize: "0.875rem", color: "var(--color-text-muted)" }}>No matches</div>
           )}
           {filtered.map(opt => (
             <button key={opt.id} type="button" onClick={() => pick(opt)}
-              style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 14px", background: opt.id === value ? "#F8E9E4" : "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: 14, color: opt.id === value ? "#A3271F" : "#1B1511", fontWeight: opt.id === value ? 600 : 400 }}>
+              style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 14px", background: opt.id === value ? "#F8E9E4" : "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "0.875rem", color: opt.id === value ? "#A3271F" : "#1B1511", fontWeight: opt.id === value ? 600 : 400 }}>
               {opt.label}
             </button>
           ))}
@@ -94,7 +94,7 @@ function Field({ label, children }) {
   const labelId = `field-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   return (
     <div style={{ marginBottom: 20 }}>
-      <div id={labelId} style={{ fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>{label}</div>
+      <div id={labelId} style={{ fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>{label}</div>
       <div role="group" aria-labelledby={labelId}>{children}</div>
     </div>
   );
@@ -163,7 +163,7 @@ export default function MatchPreferencesFields({ form, setForm }) {
         <textarea value={form.bio || ""} onChange={e => setForm(f => ({ ...f, bio: e.target.value.slice(0, 500) }))} className="input"
           placeholder="Share a bit about your dialect journey or what you're hoping to find here..."
           style={{ minHeight: 90, resize: "vertical", fontFamily: "inherit", padding: 12 }} />
-        <div style={{ fontSize: 13, color: "var(--color-text-muted)", marginTop: 4, textAlign: "right" }}>{(form.bio || "").length}/500</div>
+        <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 4, textAlign: "right" }}>{(form.bio || "").length}/500</div>
       </Field>
     </div>
   );

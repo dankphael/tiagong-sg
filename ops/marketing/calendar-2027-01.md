@@ -24,10 +24,10 @@
 
 ## Week 0: 4–10 Jan (set-up, nothing posted)
 
-- [ ] Owner: create the Instagram account, the linked Facebook Page and the TikTok account (decided 19 Dec). Use the bio below; put [project email] in each profile's contact field once that address exists.
+- [ ] Owner: create the Instagram account, the linked Facebook Page and the TikTok account (decided 19 Dec). Use the bio below; put tiagongsingapore@gmail.com in each profile's contact field.
 - [ ] Owner: make two Canva templates: square word card (1080×1080) and vertical video cover (1080×1920), in the site's cream, deep red and gold.
 - [x] CLO: sign-off done on 19 Dec (see the rules above). Still open: the Teochew 食飽未 spelling (`[CLO hold]`, week 1) and 新年快乐 (week 4).
-- [ ] Owner (optional): ask a Teochew-speaking family member how they say 食飽未, especially the last syllable 未. The CLO thinks it may be `bhuê7` or `bhoi7`. Tell the CLO the answer, through the GM.
+- [x] CLO: Teochew 食飽未 approved as ziah8 ba2 bhuê7 (20 Dec).
 - [ ] Owner: film the week 2 founder clip this week, while there's time for retakes (script in week 2).
 - [ ] Owner: schedule week 1 on Sun 10 Jan.
 
@@ -55,12 +55,12 @@ Scene: steaming bowl of rice or a kopitiam table. Text slides, one per second or
 1. "How do Singapore grandparents say 'I love you'?"
 2. "Hokkien: 食飽未 tsia̍h-pá-buē" `[CLO ✓ corrected: 7f4e0a23]`
 3. "Cantonese: 食咗飯未 sik6 zo2 faan6 mei6" `[CLO ✓: 08836b1d]`
-4. (Only if the owner's family confirms it; otherwise skip this slide.) "Teochew: 食飽未 ziah8 ba2 …" `[CLO hold: 264754e0]`. Use the confirmed spelling of the last syllable, not the stored `boi6`.
-5. "Teochew? Hakka? Hainanese? How does your family ask? Tell us."
+4. "Teochew: 食飽未 ziah8 ba2 bhuê7" `[CLO ✓ corrected: 264754e0]` (the dictionary still says `boi6` until PR #52 merges; post bhuê7 either way)
+5. "Hakka? Hainanese? How does your family ask? Tell us."
 6. "Have you eaten? tiagongsg.com"
 Caption:
-> Five dialects, one question. We're sure of two. For the rest, we'd rather ask you than guess: if your family speaks Teochew, Hakka or Hainanese, tell us how they ask. 🍚
-Note: our Hakka (`37e73600`) and Hainanese (`10f7c27c`) entries failed the CLO's check, so they aren't shown. Teochew is held until a speaker confirms it.
+> Five dialects, one question. We're sure of three. For the rest, we'd rather ask you than guess: if your family speaks Hakka or Hainanese, tell us how they ask. 🍚
+Note: our Hakka (`37e73600`) and Hainanese (`10f7c27c`) entries failed the CLO's check, so they aren't shown. The CLO approved Teochew ziah8 ba2 bhuê7 from sources on 20 Dec. Hakka is left as a question on purpose: the CLO has a sourced form, 食飽吂 sed6 bau3 mang2, which we can show in a later post.
 
 **Sat 16 Jan · family challenge**
 Caption:
@@ -132,7 +132,7 @@ Dictionary example: **新年收到好多紅包。** *san1 nin4 sau1 dou2 hou2 do
 > (3–12 s) "This is the one sentence I'm learning for reunion dinner:" (read it slowly from the screen) *san1 nin4 sau1 dou2 hou2 do1 hung4 baau1* `[CLO ✓: b98a317a]`
 > (12–20 s) "It means: I got lots of red packets at Chinese New Year. Cantonese speakers, how did I do? Correct me in the comments."
 > (end card) "Learn one sentence for reunion dinner: tiagongsg.com"
-Before filming, ask the CLO, or a Cantonese-speaking relative, to say it for you once. The point is an honest attempt, not a perfect one.
+Before filming, check how it sounds (for example from a Cantonese speaker you know, or a recording the CLO points you to). The point is an honest attempt, not a perfect one.
 Caption:
 > Learning one Cantonese sentence for reunion dinner. Be kind, and correct me 😅 What's yours?
 
@@ -206,7 +206,7 @@ Consent line for the caption: *"Ask them first, and only record if they're happy
 |---|---|---|---|---|---|---|
 | 1 | Hokkien | 食飽未 | tsia̍h-pá-buē (POJ: chia̍h-pá-buē) | Have you eaten yet? | corrected (stored: chiah-pá-buē) | 7f4e0a23 |
 | 1 | Hokkien | (example) | Lí tsia̍h-pá-buē? | Have you eaten? | corrected | 7f4e0a23 |
-| 1 | Teochew | 食飽未 | ziah8 ba2 + last syllable unconfirmed | Have you eaten? | **hold** | 264754e0 |
+| 1 | Teochew | 食飽未 | ziah8 ba2 bhuê7 | Have you eaten? | corrected 20 Dec (stored: ziah8 ba2 boi6) | 264754e0 |
 | 1 | Cantonese | 食咗飯未 | sik6 zo2 faan6 mei6 | Have you eaten? | approved | 08836b1d |
 | 1 | Hainanese | 食飽未 | n/a | Have you eaten? | **dropped**: "help us?" | 10f7c27c |
 | 2 | Teochew | 阿嬤 | a1 ma2 | Grandmother | approved | de7945f4 |

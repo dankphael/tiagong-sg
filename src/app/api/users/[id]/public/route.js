@@ -1,4 +1,5 @@
 import { query } from '@/lib/db';
+import { creditColumns, creditMode, publicName } from '@/lib/publicName';
 import { hasActiveSession, sessionCacheHeaders } from '@/lib/auth';
 
 // GET — public member profile. Deliberately excludes contact/private fields
@@ -16,9 +17,10 @@ export async function GET(req, { params }) {
 
     const signedIn = await hasActiveSession(req);
     const result = await query(
-      `SELECT id, first_name, last_name, gender, role, dialect_group, verified,
-              custodian_dialects, heritage_story, bio, xp, streak, created_at, deactivated
-       FROM users WHERE id = $1`,
+      `SELECT u.id, u.first_name, u.last_name, u.gender, u.role, u.dialect_group, u.verified,
+              u.custodian_dialects, u.heritage_story, u.bio, u.xp, u.streak, u.created_at, u.deactivated,
+              ${creditColumns('u')}
+       FROM users u WHERE u.id = $1`,
       [userId]
     );
     if (result.rows.length === 0 || result.rows[0].deactivated) {
@@ -44,8 +46,10 @@ export async function GET(req, { params }) {
 
     return Response.json({
       id: u.id,
-      firstName: u.first_name,
-      lastName: u.last_name,
+      // The public page follows the member's credit-name choice: first
+      // name unless they chose their full name, a nickname or no name.
+      firstName: creditMode(u) === 'full' ? u.first_name : publicName(u),
+      lastName: creditMode(u) === 'full' ? u.last_name : '',
       role: u.role || 'mentee',
       languageInterest: u.dialect_group,
       verified: !!u.verified,

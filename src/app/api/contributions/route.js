@@ -7,6 +7,11 @@ import { awardSubmitXp, xpByContribution } from '@/lib/contribXp';
 import { CONTRIB_XP, RECORDINGS_PER_HOUR, RECORDINGS_PER_DAY, CONTRIBUTIONS_PER_HOUR } from '@/data/contribRules';
 import { safely } from '@/lib/savepoint';
 import { keepStreak } from '@/lib/streak';
+import { requireGuidelines, guidelinesResponse } from '@/lib/safety';
+import { recordableEntry } from '@/lib/recordable';
+import { sprintCard, isSprintId, SPRINT_PREFIX } from '@/lib/sprint';
+import { VOICE_COLUMNS, voicePrivateBecause } from '@/lib/voice';
+import { normalizeAudioMimeType, validateAudioFields } from '@/lib/audioUpload';
 
 const VALID_DIALECTS = dialects.map(d => d.id);
 const VALID_TYPES = ['correction', 'new_word', 'usage_example', 'error_flag', 'pronunciation_audio', 'interpretation'];
@@ -18,17 +23,6 @@ const VALID_CORRECTION_FIELDS = ['spelling', 'romanisation', 'definition', 'usag
 // 'error_flag' is a takedown report, so both still need a human at
 // api/contributions/[id]/review/route.js.
 const INSTANT_PUBLISH_TYPES = ['correction', 'usage_example', 'pronunciation_audio', 'interpretation'];
-// Base audio types accepted from either MediaRecorder or a user-picked file;
-// a `;codecs=…` parameter (as MediaRecorder produces) is stripped before
-// comparing, so e.g. "audio/webm;codecs=opus" matches "audio/webm" here.
-const VALID_AUDIO_BASE_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/aac', 'audio/x-m4a', 'audio/wav', 'audio/x-wav', 'audio/flac'];
-const MAX_AUDIO_BASE64_CHARS = 1_400_000; // ~1MB decoded — generous for a ~10s clip, recorded or uploaded
-const MAX_AUDIO_DURATION_MS = 11_000;
-
-function normalizeAudioMimeType(mimeType) {
-  return typeof mimeType === 'string' ? mimeType.split(';')[0].trim().toLowerCase() : '';
-}
-
 function validatePayload(type, payload) {
   if (!payload || typeof payload !== 'object') return 'Missing payload';
   if (type === 'correction') {
@@ -46,14 +40,6 @@ function validatePayload(type, payload) {
   // pronunciation_audio: payload only carries an optional contextNote —
   // the actual audio is validated separately in POST (audioData/
   // audioMimeType/durationMs are top-level fields, not part of payload).
-  return null;
-}
-
-function validateAudioFields(audioData, audioMimeType, durationMs) {
-  if (typeof audioData !== 'string' || audioData.length === 0) return 'audioData is required';
-  if (audioData.length > MAX_AUDIO_BASE64_CHARS) return 'Recording is too large (max ~10 seconds)';
-  if (!VALID_AUDIO_BASE_TYPES.includes(normalizeAudioMimeType(audioMimeType))) return 'Invalid audio format';
-  if (typeof durationMs !== 'number' || durationMs <= 0 || durationMs > MAX_AUDIO_DURATION_MS) return 'Invalid recording duration';
   return null;
 }
 
@@ -75,10 +61,20 @@ export async function POST(req) {
     // audioClipId is only ever set by the server, after it stores the clip;
     // never accept one from the client (it could point at someone else's).
     const payload = body.payload && typeof body.payload === 'object' ? { ...body.payload } : body.payload;
-    if (payload && typeof payload === 'object') delete payload.audioClipId;
+    if (payload && typeof payload === 'object') {
+      delete payload.audioClipId;
+      delete payload.audioPrivate; // set below, from the member's age and voice answer
+      delete payload.fix; // only api/review/fix may mark a custodian's fix
+    }
 
     if (!VALID_TYPES.includes(type)) {
       return Response.json({ error: 'Invalid contribution type' }, { status: 400 });
+    }
+    // Anything that can go public needs the guidelines first. A flag on a
+    // word only reaches custodians, so it doesn't.
+    if (type !== 'error_flag') {
+      const g = await requireGuidelines(decoded.userId);
+      if (g) return guidelinesResponse(g);
     }
     if (!VALID_DIALECTS.includes(dialect)) {
       return Response.json({ error: 'Invalid dialect' }, { status: 400 });
@@ -104,6 +100,11 @@ export async function POST(req) {
       if (audioError) return Response.json({ error: audioError }, { status: 400 });
     }
 
+    // Their own voice: public, or only for the people checking words.
+    const voicePrivate = (type === 'pronunciation_audio' || newWordAudio)
+      ? voicePrivateBecause((await query(`SELECT ${VOICE_COLUMNS} FROM users WHERE id = $1`, [decoded.userId])).rows[0])
+      : null;
+
     if (type === 'pronunciation_audio') {
       const audioRateLimited = await assertUnderLimit({
         userId: decoded.userId, table: 'contributions', windowMs: 60 * 60 * 1000, max: RECORDINGS_PER_HOUR,
@@ -121,15 +122,16 @@ export async function POST(req) {
 
       // Server builds the payload itself — only contextNote comes from the
       // client; audioClipId is set after the clip is inserted, never trusted
-      // from the request. pronunciation_audio always publishes instantly
-      // (it's in INSTANT_PUBLISH_TYPES), so the word_variants row is created
-      // in the same transaction as the contribution + clip, never orphaned.
+      // from the request. A public recording publishes instantly, so its
+      // word_variants row is created in the same transaction as the
+      // contribution + clip, never orphaned. A private one (lib/voice.js) is
+      // 'review_only' and never gets one.
       const contribution = await withTransaction(async (client) => {
         const contributionResult = await client.query(
           `INSERT INTO contributions (user_id, type, word_id, dialect, payload, reason, status)
-           VALUES ($1, $2, $3, $4, $5, $6, 'published')
+           VALUES ($1, $2, $3, $4, $5, $6, $7)
            RETURNING id`,
-          [decoded.userId, type, wordId, dialect, JSON.stringify({ contextNote: payload?.contextNote || null }), reason || null]
+          [decoded.userId, type, wordId, dialect, JSON.stringify({ contextNote: payload?.contextNote || null }), reason || null, voicePrivate ? 'review_only' : 'published']
         );
         const contributionId = contributionResult.rows[0].id;
 
@@ -146,12 +148,21 @@ export async function POST(req) {
         );
         const contribution = updated.rows[0];
 
-        const contributorName = await resolveContributorName(decoded.userId, client);
-        await insertVariant(contribution, contributorName, {}, client);
+        // Said No while this was being saved? Then nothing goes public.
+        // (Waits for that answer, which hides only what was already saved.)
+        const now = voicePrivateBecause((await client.query(`SELECT ${VOICE_COLUMNS} FROM users WHERE id = $1 FOR UPDATE`, [decoded.userId])).rows[0]);
+        if (now && !voicePrivate) {
+          await client.query(`UPDATE contributions SET status = 'review_only' WHERE id = $1`, [contributionId]);
+          contribution.status = 'review_only';
+        }
+        if (!voicePrivate && !now) {
+          const contributorName = await resolveContributorName(decoded.userId, client);
+          await insertVariant(contribution, contributorName, {}, client);
+        }
 
         const xpAwarded = await awardSubmitXp(client, decoded.userId, contribution);
         const streak = await keepStreakSafely(client, decoded.userId);
-        return { ...contribution, xpAwarded, xpOnConfirm: CONTRIB_XP[type].confirmed, streak };
+        return { ...contribution, xpAwarded, xpOnConfirm: contribution.status === 'review_only' ? 0 : CONTRIB_XP[type].confirmed, streak };
       });
 
       return Response.json(contribution, { status: 201 });
@@ -178,7 +189,8 @@ export async function POST(req) {
         const updated = await client.query(
           `UPDATE contributions SET payload = payload || $1::jsonb WHERE id = $2
            RETURNING id, user_id, type, word_id, dialect, payload, reason, status, review_note, reviewed_at, created_at`,
-          [JSON.stringify({ audioClipId: clip.rows[0].id }), contribution.id]
+          // audioPrivate: approving the word never publishes this recording.
+          [JSON.stringify({ audioClipId: clip.rows[0].id, ...(voicePrivate ? { audioPrivate: true } : {}) }), contribution.id]
         );
         contribution = updated.rows[0];
       }
@@ -230,7 +242,18 @@ export async function GET(req) {
     // Net XP each submission has earned so far (both shares, minus any
     // clawback), so the list can say exactly what each one paid.
     const earned = await xpByContribution(query, result.rows.map(r => r.id));
-    const rows = result.rows.map(r => ({ ...r, xp_earned: earned[r.id] || 0 }));
+    // The word's name for the member's list: lesson phrases and sprint words
+    // aren't in the dictionary the page loads, so name them here.
+    const wordLabel = r => {
+      if (!r.word_id) return null;
+      if (isSprintId(r.word_id)) {
+        const c = sprintCard(r.dialect, r.word_id.slice(SPRINT_PREFIX.length));
+        return c ? [c.characters, c.romanisation || c.english].filter(Boolean).join(' ') : null;
+      }
+      const w = recordableEntry(r.word_id);
+      return w ? [w.headword?.traditional, w.headword?.romanized].filter(Boolean).join(' ') : null;
+    };
+    const rows = result.rows.map(r => ({ ...r, xp_earned: earned[r.id] || 0, word_label: wordLabel(r) }));
     return Response.json(rows, { status: 200 });
   } catch (err) {
     console.error('Error fetching contributions:', err);

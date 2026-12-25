@@ -1,0 +1,29 @@
+{
+  "about": "Lesson phrases that are the same word as a dictionary entry. The dictionary page shows only the entry (into). Anything saved under the old id (comments, bookmarks, recordings, shared links) belongs to the entry. Never remove a line: old links depend on it.",
+  "merged": {
+    "s_1ibuvwn": {
+      "into": "b9830862-b5d1-4676-b6da-82f6c5f1107e",
+      "dialect": "hokkien",
+      "category": "family",
+      "phrase": "a-hiaⁿ"
+    },
+    "s_1ibx64l": {
+      "into": "bc6b7a37-9c5c-4507-a8e9-94eaf2880f71",
+      "dialect": "hokkien",
+      "category": "family",
+      "phrase": "a-kong"
+    },
+    "s_1e0go6c": {
+      "into": "33d06689-89c4-4249-a79d-41de2d2675c4",
+      "dialect": "hokkien",
+      "category": "family",
+      "phrase": "a-má"
+    },
+    "s_gy3xdl": {
+      "into": "7f4daa56-532c-4539-8afe-459e31c2a4da",
+      "dialect": "hokkien",
+      "category": "family",
+      "phrase": "kiánn"
+    }
+  }
+}

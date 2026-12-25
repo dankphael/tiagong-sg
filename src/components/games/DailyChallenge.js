@@ -44,18 +44,17 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
     return (
       <div style={{ textAlign: "center", padding: "60px 24px" }}>
         <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Trophy size={56} /></div>
-        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 32, color: "#1B1511", marginBottom: 12 }}>Daily Challenge</h2>
-        <p style={{ color: "#5E4F3E", fontSize: 15, marginBottom: 16, maxWidth: 400, margin: "0 auto 16px" }}>
+        <p style={{ color: "#5E4F3E", fontSize: "0.9375rem", marginBottom: 16, maxWidth: 400, margin: "0 auto 16px" }}>
           {dailyCompleted
-            ? `You've already completed today's challenge. Play again for practice — no XP or streak this time.`
-            : `10 questions in ${dialect.name}. Test your knowledge and earn bonus XP!`}
+            ? `You've already completed today's challenge. Play again for practice — no points or streak this time.`
+            : `10 questions in ${dialect.name}. Test your knowledge and earn bonus points.`}
         </p>
-        <div style={{ background: "#FEF9E2", borderRadius: 12, padding: "12px 20px", marginBottom: 32, display: "inline-block", fontSize: 14, color: "#8B6020" }}>
-          <Flame size={16} /> {streak} day streak • {xp} XP total
+        <div style={{ background: "#FEF9E2", borderRadius: 12, padding: "12px 20px", marginBottom: 32, display: "inline-block", fontSize: "0.875rem", color: "#8B6020" }}>
+          <Flame size={16} /> {streak} day streak • {xp} points total
         </div>
         <br />
         <button className="btn-hover" onClick={start}
-          style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: 16, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+          style={{ padding: "14px 36px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: "1rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
           {dailyCompleted ? "Practice Again" : "Start Challenge"} <ArrowRight size={15} />
         </button>
       </div>
@@ -69,7 +68,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
         score={score}
         total={questions.length}
         dialectColor={dialect.color}
-        extraLine={countsForReward ? `+${score * XP_REWARDS.correctAnswer + XP_REWARDS.dailyComplete} XP earned!` : "Practice run — no XP or streak awarded"}
+        extraLine={countsForReward ? `+${score * XP_REWARDS.correctAnswer + XP_REWARDS.dailyComplete} points earned!` : "Practice run — no points or streak awarded"}
         actions={[
           {
             label: "Try Again", icon: <Repeat size={15} />, primary: true, onClick: () => {
@@ -85,7 +84,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
   return (
     <div>
       {/* Progress */}
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 14, color: "#5E4F3E" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: "0.875rem", color: "#5E4F3E" }}>
         <span>Question {index + 1} of {questions.length}</span>
         <span style={{ color: dialect.color, fontWeight: 700 }}>Score: {score}</span>
       </div>
@@ -98,9 +97,9 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={{ phrase: q.options[q.correctIndex], chinese: q.chinese, meaning: q.english, romanisation: q.romanisation, staticSource: q.staticSource, wordId: q.wordId }} gameMode="daily-challenge" />
         </div>
-        <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Translate</div>
-        <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 700, color: "white" }}>{q.english}</div>
-        {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: 18, color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{q.chinese}</div>}
+        <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.55)", marginBottom: 16, textTransform: "uppercase" }}>Translate</div>
+        <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", fontWeight: 700, color: "white" }}>{q.english}</div>
+        {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.125rem", color: "rgba(255,255,255,0.7)", marginTop: 8 }}>{q.chinese}</div>}
       </div>
       <div style={{ textAlign: "center", marginBottom: 16 }}>
         <HearItButton wordId={q.wordId} dialect={dialectId} phrase={q.options[q.correctIndex] || ''} label="Hear answer"
@@ -125,7 +124,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
                 if (countsForReward) awardXp('correctAnswer', 'correct');
               }
             }}
-              style={{ padding: "14px 16px", background: bg, border: `2px solid ${border}`, borderRadius: 12, fontSize: 14, cursor: showResult ? "default" : "pointer", color, fontFamily: "inherit", textAlign: "left", transition: "all 0.2s" }}>
+              style={{ padding: "14px 16px", background: bg, border: `2px solid ${border}`, borderRadius: 12, fontSize: "0.875rem", cursor: showResult ? "default" : "pointer", color, fontFamily: "inherit", textAlign: "left", transition: "all 0.2s" }}>
               <div className="romanized" style={{ fontWeight: 700 }}>{opt}</div>
             </button>
           );
@@ -147,7 +146,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
             setDone(true);
           }
         }}
-          style={{ width: "100%", padding: "14px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: 15, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+          style={{ width: "100%", padding: "14px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: "0.9375rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
           {index < questions.length - 1 ? <>Next <ArrowRight size={15} /></> : <>View Results <ArrowRight size={15} /></>}
         </button>
       )}

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from "next/link";
 import { useState, useMemo, useEffect } from "react";
 import { ArrowLeft, SkipForward, Send } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
@@ -56,7 +57,7 @@ export default function RecordMode({ onExit }) {
     });
     setSending(false);
     if (!res.ok) { setError(res.error); return; }
-    giveXp(res.data, "recording published");
+    giveXp(res.data, currentUser?.voicePrivate ? "recording sent" : "recording published");
     setSessionXp(x => x + (res.data.xpAwarded || 0));
     setDone(d => [...d, word.id]);
     setClip(null);
@@ -68,11 +69,11 @@ export default function RecordMode({ onExit }) {
       <div className="flow-head">
         <button type="button" className="flow-back" onClick={onExit}><ArrowLeft size={16} aria-hidden /> All tasks</button>
         <div className="record-tally" aria-live="polite">
-          {done.length > 0 ? <>{done.length} recorded{sessionXp > 0 ? ` · +${sessionXp} XP` : ""}</> : "Record mode"}
+          {done.length > 0 ? <>{done.length} recorded{sessionXp > 0 ? ` · +${sessionXp} points` : ""}</> : "Record mode"}
         </div>
       </div>
 
-      <h2 id="record-title" className="flow-title">Give these words a voice</h2>
+      <h2 id="record-title" tabIndex={-1} className="flow-title">Give these words a voice</h2>
       <div className="chip-row" role="group" aria-label="Dialect" style={{ justifyContent: "flex-start", marginBottom: 18 }}>
         {dialects.map(d => (
           <button key={d.id} type="button" className="filter-chip" aria-pressed={dialect === d.id} onClick={() => chooseDialect(d.id)}>{d.name}</button>
@@ -104,15 +105,18 @@ export default function RecordMode({ onExit }) {
               <Send size={16} aria-hidden /> {sending ? "Sending…" : "Send and next word"}
             </button>
             <button type="button" className="btn-secondary" onClick={skip} disabled={sending}>
-              <SkipForward size={16} aria-hidden /> I don&apos;t know this one
+              <SkipForward size={16} aria-hidden />{" "}I don&apos;t know this one
             </button>
           </div>
           <p className="flow-hint">{queue.length} word{queue.length === 1 ? "" : "s"} in {dialects.find(d => d.id === dialect)?.name} still need a voice.</p>
         </div>
       )}
 
+      <p className="flow-hint">
+        Not sure how it&apos;s spelled? That&apos;s fine: your voice matters most. <Link href="/how-we-write">How we write dialects</Link>
+      </p>
       <p className="flow-xp">
-        Each recording earns <strong>+{XP.now} XP</strong> now and <strong>+{XP.confirmed}</strong> when someone upvotes it. Your first contribution each day keeps your streak going.
+        Each recording earns <strong>+{XP.now} XP</strong> now{currentUser?.voicePrivate ? "" : <> and <strong>+{XP.confirmed}</strong> when someone upvotes it</>}. Your first contribution each day keeps your streak going.
       </p>
     </section>
   );

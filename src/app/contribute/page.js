@@ -1,8 +1,9 @@
 'use client';
 
-import { use, useState, useEffect, useMemo } from "react";
+import { use, useState, useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import CheckWordsCard from "@/components/check/CheckWordsCard";
+import SprintProgress from "@/components/sprint/SprintProgress";
 import Link from "next/link";
 import { Mic, PenLine, Quote, Wrench, ChevronRight } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
@@ -14,7 +15,9 @@ import {
 import Signboard from "@/components/Signboard";
 import ContributionModal from "@/components/ContributionModal";
 import AddWordFlow from "@/components/contribute/AddWordFlow";
+import SignedOutStudio, { MicTestCard } from "@/components/contribute/SignedOutStudio";
 import RecordMode from "@/components/contribute/RecordMode";
+import DeleteMine from "@/components/contribute/DeleteMine";
 
 const TYPE_LABELS = {
   correction: "Correction",
@@ -48,7 +51,8 @@ function describe(s) {
       ? { label: "Live · the community upvoted it", tone: "ok" }
       : { label: `Live${s.score ? ` · score ${s.score > 0 ? "+" : ""}${s.score}` : ""}`, tone: "live", more, when: "with its first upvote" };
     case "rejected": return { label: "Not added", tone: "no" };
-    case "removed": return { label: "Removed by a custodian", tone: "no" };
+    case "removed": return { label: "Taken down by a checker (not public)", tone: "no" };
+    case "review_only": return { label: "Kept for checking only (not public)", tone: "ok" };
     default: return { label: s.status, tone: "wait" };
   }
 }
@@ -69,10 +73,36 @@ const STATUS_COLORS = {
 export default function ContributePage({ searchParams }) {
   const params = use(searchParams);
   const router = useRouter();
-  const { currentUser, showToast, apiWords, overlay, loadDictionary } = useApp();
+  const { currentUser, showToast, apiWords, overlay, loadDictionary, refreshOverlay, setXp, ready } = useApp();
   useEffect(() => { if (currentUser) loadDictionary(); }, [currentUser, loadDictionary]);
 
   const [view, setView] = useState(params?.type === "new_word" ? "add" : params?.mode === "record" ? "record" : "menu");
+
+  // "Record a word" (home page) links here with ?mode=record. Open at the
+  // dialect choice, not the top: at large text sizes it's screens down.
+  // Signed out that's the studio's "Pick a word"; signed in, record mode.
+  // Once only, so going back to the menu later doesn't jump.
+  const scrolledToRecord = useRef(false);
+  // "Record words" and the mic test's "Record a word" swap the menu for the
+  // record task: jump to it, or it opens below the fold on a phone.
+  const [openedRecord, setOpenedRecord] = useState(0);
+  const openRecord = () => { setView("record"); setOpenedRecord(n => n + 1); };
+  useEffect(() => {
+    if (!openedRecord) return;
+    const title = document.getElementById("record-title");
+    title?.scrollIntoView({ block: "start", behavior: "instant" });
+    // The button that was pressed is gone, so focus would fall back to the page.
+    title?.focus({ preventScroll: true });
+  }, [openedRecord]);
+  useEffect(() => {
+    if (!ready || params?.mode !== "record" || scrolledToRecord.current) return;
+    const target = document.getElementById(currentUser ? "record-title" : "pick-title");
+    if (!target) return;
+    scrolledToRecord.current = true;
+    // Jump, not glide: the page has smooth scrolling on, and gliding past
+    // several screens on arrival is slow and can make people feel sick.
+    target.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [ready, currentUser, view, params?.mode]);
   const [version, setVersion] = useState(0); // bump to reload after a submission
   const [mine, setMine] = useState({ submissions: null, stats: null });
   const [showAll, setShowAll] = useState(false);
@@ -157,6 +187,9 @@ export default function ContributePage({ searchParams }) {
     }
   }
 
+  // This address with its ?type=, ?q= or ?mode=, to come back to after signing in.
+  const kept = new URLSearchParams(["type", "q", "mode"].filter(k => typeof params?.[k] === "string").map(k => [k, params[k]])).toString();
+  const here = kept ? `/contribute?${kept}` : "/contribute";
   const isCustodian = currentUser?.custodianDialects?.length > 0;
   const stats = mine.stats;
   const rank = stats ? getContribRank(stats.lifetimeXp) : null;
@@ -168,7 +201,7 @@ export default function ContributePage({ searchParams }) {
   const submissions = mine.submissions || [];
 
   const tasks = [
-    { id: "record", icon: Mic, title: "Record words", blurb: "Say a word that has no recording yet. About 30 seconds each.", xp: CONTRIB_XP.pronunciation_audio, when: "upvoted", onClick: () => setView("record") },
+    { id: "record", icon: Mic, title: "Record words", blurb: "Say a word that has no recording yet. About 30 seconds each.", xp: CONTRIB_XP.pronunciation_audio, when: "upvoted", onClick: openRecord },
     { id: "add", icon: PenLine, title: "Add a missing word", blurb: "A word your family uses that isn't in the dictionary.", xp: CONTRIB_XP.new_word, when: "approved", onClick: () => setView("add") },
     { id: "example", icon: Quote, title: "Add an example sentence", blurb: "Show how a word is really used. We'll pick a word for you.", xp: CONTRIB_XP.usage_example, when: "upvoted", onClick: suggestExampleWord },
     { id: "fix", icon: Wrench, title: "Fix or explain a word", blurb: "Spotted a mistake? Open any word and tap More.", xp: CONTRIB_XP.correction, when: "upvoted", href: "/dictionary" },
@@ -180,19 +213,17 @@ export default function ContributePage({ searchParams }) {
         This dictionary is written by everyone who speaks it. Every word, recording and example you add is credited to you and earns Builder points.
       </Signboard>
 
+      {/* Signed out, how to record comes first; these follow it. */}
+      {currentUser && <CheckWordsCard />}
+      {currentUser && <SprintProgress />}
+
       {!currentUser ? (
-        <div className="art-panel">
-          <div className="art-panel-img">
-            <Image src="/images/onboard-record.webp" alt="" fill sizes="(max-width: 640px) 100vw, 390px" />
-          </div>
-          <div className="art-panel-body">
-            <h2>Sign in to contribute</h2>
-            <p>Record how a word sounds, add a missing word, or share an example sentence. Each one earns XP and climbs you up the weekly Builders board.</p>
-            <div><Link href="/signin?next=%2Fcontribute" className="btn-primary" style={{ textDecoration: "none" }}>Sign in</Link></div>
-          </div>
-        </div>
+        <>
+          <SignedOutStudio next={here} />
+          <SprintProgress />
+        </>
       ) : view === "add" ? (
-        <AddWordFlow initialQuery={params?.q || ""} onCancel={() => setView("menu")} onDone={refresh} onRecordMode={() => setView("record")} />
+        <AddWordFlow initialQuery={params?.q || ""} onCancel={() => setView("menu")} onDone={refresh} onRecordMode={openRecord} />
       ) : view === "record" ? (
         <RecordMode onExit={() => { setView("menu"); refresh(); }} />
       ) : (
@@ -215,7 +246,7 @@ export default function ContributePage({ searchParams }) {
                     <div className="standing-bar" role="progressbar" aria-label={`Progress to ${next.name}`} aria-valuenow={rankPct} aria-valuemin={0} aria-valuemax={100}>
                       <span style={{ width: `${rankPct}%` }} />
                     </div>
-                    <div className="standing-note">{next.minXp - stats.lifetimeXp} XP to <strong>{next.name}</strong> <span lang="zh">{next.chinese}</span></div>
+                    <div className="standing-note">{next.minXp - stats.lifetimeXp} points to <strong>{next.name}</strong> <span lang="zh">{next.chinese}</span></div>
                   </>
                 ) : <div className="standing-note">The highest rank. Thank you for all you&apos;ve given.</div>}
               </div>
@@ -242,7 +273,7 @@ export default function ContributePage({ searchParams }) {
                   <span className="task-text">
                     <strong>{t.title}</strong>
                     <span>{t.blurb}</span>
-                    <span className="task-xp">+{t.xp.now} XP now · +{t.xp.confirmed} when {t.when}</span>
+                    <span className="task-xp">+{t.xp.now} points now · +{t.xp.confirmed} when {t.when}</span>
                   </span>
                   <ChevronRight size={18} aria-hidden className="task-arrow" />
                 </>
@@ -252,6 +283,8 @@ export default function ContributePage({ searchParams }) {
                 : <button key={t.id} type="button" className="card task-card" onClick={t.onClick}>{inner}</button>;
             })}
           </div>
+
+          <MicTestCard after={<button type="button" className="btn-primary" onClick={openRecord}><span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)" }}>录一个词</span> <span style={{ whiteSpace: "nowrap" }}>Record a word</span></button>} />
 
           <details className="card rewards-details">
             <summary>How Builder points work</summary>
@@ -268,11 +301,11 @@ export default function ContributePage({ searchParams }) {
               </tbody>
             </table>
             <ul>
-              <li>Right-away XP is capped at {DAILY_SUBMIT_XP_CAP} a day. XP for confirmed work has no cap.</li>
-              <li>If a custodian removes something, or turns a new word down, the XP it earned is taken back.</li>
-              <li>Contributing anything keeps your daily streak going, just like the daily challenge. The challenge&apos;s own XP is still there to earn.</li>
+              <li>Right-away points are capped at {DAILY_SUBMIT_XP_CAP} a day. Points for confirmed work have no cap.</li>
+              <li>If a custodian removes something, or turns a new word down, the points it earned are taken back.</li>
+              <li>Contributing anything keeps your daily streak going, just like the daily challenge. The challenge&apos;s own points are still there to earn.</li>
               <li>Builder points reset every Monday. Last week&apos;s top builder in each dialect becomes its <Link href="/community/leaderboard">Voice</Link>.</li>
-              <li>Ranks: {CONTRIB_RANKS.map(r => `${r.name} (${r.minXp} XP)`).join(", ")}.</li>
+              <li>Ranks: {CONTRIB_RANKS.map(r => `${r.name} (${r.minXp} points)`).join(", ")}.</li>
             </ul>
           </details>
 
@@ -283,13 +316,14 @@ export default function ContributePage({ searchParams }) {
                 {[0, 1].map(i => <div key={i} className="shimmer" style={{ background: "#EBE1CF", borderRadius: 10, height: 56 }} />)}
               </div>
             ) : submissions.length === 0 ? (
-              <p style={{ fontSize: 14, color: "var(--color-text-muted)", margin: 0 }}>Nothing yet. Pick a task above: recording a word takes about 30 seconds.</p>
+              <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", margin: 0 }}>Nothing yet. Pick a task above: recording a word takes about 30 seconds.</p>
             ) : (
               <>
                 <ul className="mine-list">
                   {(showAll ? submissions : submissions.slice(0, 8)).map(s => {
                     const d = describe(s);
-                    const text = s.type === "pronunciation_audio" && wordName[s.word_id] ? `Recording of ${wordName[s.word_id]}` : summary(s);
+                    const name = s.word_label || wordName[s.word_id];
+                    const text = s.type === "pronunciation_audio" && name ? `Recording of ${name}` : summary(s);
                     return (
                       <li key={s.id}>
                         <div className="mine-main">
@@ -300,10 +334,16 @@ export default function ContributePage({ searchParams }) {
                         <div className="mine-side">
                           <span className={`mine-status mine-status--${d.tone}`}>{d.label}</span>
                           <span className="mine-xp">
-                            {s.xp_earned > 0 ? `+${s.xp_earned} XP` : s.xp_earned < 0 ? `${s.xp_earned} XP` : ""}
-                            {d.more ? <span> · +{d.more} {d.when}</span> : null}
+                            {s.xp_earned > 0 ? `+${s.xp_earned} points` : s.xp_earned < 0 ? `${s.xp_earned} points` : ""}
+                            {d.more ? <span>{s.xp_earned ? " · " : ""}+{d.more} points {d.when}</span> : null}
                           </span>
                         </div>
+                        <DeleteMine id={s.id} what={text || TYPE_LABELS[s.type]} isRecording={s.type === "pronunciation_audio"} earned={s.xp_earned || 0}
+                          onDeleted={() => {
+                            if (s.xp_earned > 0) setXp(x => Math.max(0, x - s.xp_earned));
+                            showToast("Deleted", "success");
+                            refresh(); refreshOverlay();
+                          }} />
                       </li>
                     );
                   })}
@@ -317,32 +357,32 @@ export default function ContributePage({ searchParams }) {
 
           {/* Become a custodian */}
           <div className="card" style={{ padding: 28 }}>
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: 22, color: "#1B1511", marginBottom: 8 }}>Become a Language Custodian</div>
-            <p style={{ fontSize: 14, color: "#6E5B46", marginBottom: 20 }}>
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "#1B1511", marginBottom: 8 }}>Become a Language Custodian</div>
+            <p style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 20 }}>
               Custodians are trusted dialect experts who approve new-word submissions for their dialect(s), handle flagged issues, and can remove any published contribution that shouldn&apos;t be up.
             </p>
 
             {applicationLoading ? (
               <div className="shimmer" style={{ background: "#EBE1CF", borderRadius: 10, height: 56 }} />
             ) : isCustodian ? (
-              <div style={{ padding: "14px 16px", borderRadius: 10, background: "#EAFAF1", border: "1px solid #2F6B5A40", fontSize: 14, color: "#2F6B5A", fontWeight: 600 }}>
+              <div style={{ padding: "14px 16px", borderRadius: 10, background: "#EAFAF1", border: "1px solid #2F6B5A40", fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 600 }}>
                 You&apos;re a Language Custodian for {currentUser.custodianDialects.join(", ")}. Visit the Custodian console to review new words and flagged issues.
               </div>
             ) : application ? (
-              <div style={{ padding: "14px 16px", borderRadius: 10, background: STATUS_COLORS[application.status]?.bg || "#FEF3E2", border: "1px solid #E3D7C3", fontSize: 14, color: STATUS_COLORS[application.status]?.color || "#7A5718", fontWeight: 600 }}>
+              <div style={{ padding: "14px 16px", borderRadius: 10, background: STATUS_COLORS[application.status]?.bg || "#FEF3E2", border: "1px solid #E3D7C3", fontSize: "0.875rem", color: STATUS_COLORS[application.status]?.color || "#7A5718", fontWeight: 600 }}>
                 Your application is {application.status}.
               </div>
             ) : (
               <>
                 <div style={{ marginBottom: 16 }}>
-                  <div id="ca-dialects-label" style={{ fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>Dialects you&apos;re an expert in</div>
+                  <div id="ca-dialects-label" style={{ fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>Dialects you&apos;re an expert in</div>
                   <div role="group" aria-labelledby="ca-dialects-label" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                     {dialects.map(d => {
                       const checked = applicationForm.dialects.includes(d.id);
                       return (
                         <button key={d.id} type="button"
                           onClick={() => setApplicationForm(f => ({ ...f, dialects: checked ? f.dialects.filter(x => x !== d.id) : [...f.dialects, d.id] }))}
-                          style={{ padding: "8px 16px", borderRadius: 20, border: "2px solid " + (checked ? "#A3271F" : "#E3D7C3"), background: checked ? "#F8E9E4" : "white", color: checked ? "#A3271F" : "#5E4F3E", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                          style={{ padding: "8px 16px", borderRadius: 20, border: "2px solid " + (checked ? "#A3271F" : "#E3D7C3"), background: checked ? "#F8E9E4" : "white", color: checked ? "#A3271F" : "#5E4F3E", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                           {checked ? "✓ " : ""}{d.name}
                         </button>
                       );
@@ -350,17 +390,17 @@ export default function ContributePage({ searchParams }) {
                   </div>
                 </div>
                 <div style={{ marginBottom: 16 }}>
-                  <label htmlFor="ca-background" style={{ display: "block", fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Your dialect background</label>
+                  <label htmlFor="ca-background" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Your dialect background</label>
                   <textarea id="ca-background" value={applicationForm.background} onChange={e => setApplicationForm(f => ({ ...f, background: e.target.value }))} rows={3}
                     placeholder="e.g. native speaker, grew up speaking this at home, studied linguistics..."
                     className="input" style={{ resize: "vertical", padding: 12 }} />
                 </div>
                 <div style={{ marginBottom: 16 }}>
-                  <label htmlFor="ca-credentials" style={{ display: "block", fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Credentials (optional)</label>
+                  <label htmlFor="ca-credentials" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Credentials (optional)</label>
                   <input id="ca-credentials" type="text" value={applicationForm.credentials} onChange={e => setApplicationForm(f => ({ ...f, credentials: e.target.value }))} className="input" />
                 </div>
                 <div style={{ marginBottom: 20 }}>
-                  <label htmlFor="ca-huay-kuan" style={{ display: "block", fontSize: 14, color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Huay kuan affiliation (optional)</label>
+                  <label htmlFor="ca-huay-kuan" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Huay kuan affiliation (optional)</label>
                   <input id="ca-huay-kuan" type="text" value={applicationForm.huayKuan} onChange={e => setApplicationForm(f => ({ ...f, huayKuan: e.target.value }))} className="input" />
                 </div>
                 <button className="btn-primary" onClick={submitApplication} disabled={submittingApplication} style={{ width: "100%" }}>

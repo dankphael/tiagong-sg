@@ -1,6 +1,9 @@
 import { query } from '@/lib/db';
+import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
 import { requireActiveAuth } from '@/lib/auth';
+import { canonicalWordId, sameWordIds } from '@/lib/mergedWords';
 import { assertUnderLimit } from '@/lib/rateLimit';
+import { requireGuidelines, guidelinesResponse } from '@/lib/safety';
 
 const RATE_LIMIT_MS = 10_000;
 
@@ -16,10 +19,13 @@ export async function GET(req) {
       if (ids.length === 0) return Response.json({}, { status: 200 });
       const result = await query(
         `SELECT word_id, COUNT(*) AS n FROM word_comments WHERE word_id = ANY($1) AND NOT deleted GROUP BY word_id`,
-        [ids]
+        [ids.flatMap(sameWordIds)]
       );
       const map = {};
-      for (const row of result.rows) map[row.word_id] = Number(row.n);
+      for (const row of result.rows) {
+        const id = canonicalWordId(row.word_id);
+        map[id] = (map[id] || 0) + Number(row.n);
+      }
       return Response.json(map, { status: 200, headers: { 'Cache-Control': 'public, max-age=60' } });
     }
 
@@ -27,12 +33,12 @@ export async function GET(req) {
     if (!wordId) return Response.json({ error: 'wordId is required' }, { status: 400 });
 
     const result = await query(
-      `SELECT wc.id, wc.body, wc.created_at, wc.user_id, u.first_name, u.last_name
+      `SELECT wc.id, wc.body, wc.created_at, wc.user_id, u.first_name, u.last_name, ${creditColumns('u')}
        FROM word_comments wc
        JOIN users u ON u.id = wc.user_id
-       WHERE wc.word_id = $1 AND NOT wc.deleted
+       WHERE wc.word_id = ANY($1) AND NOT wc.deleted AND NOT COALESCE(u.deactivated, false)
        ORDER BY wc.created_at ASC`,
-      [wordId]
+      [sameWordIds(wordId)]
     );
 
     const comments = result.rows.map(r => ({
@@ -40,7 +46,8 @@ export async function GET(req) {
       body: r.body,
       createdAt: r.created_at,
       authorId: r.user_id,
-      authorName: `${r.first_name || ''} ${r.last_name || ''}`.trim() || 'A community member',
+      authorName: publicName(r),
+      authorLinkable: linksToProfile(r),
     }));
 
     return Response.json(comments, { status: 200, headers: { 'Cache-Control': 'public, max-age=30' } });
@@ -66,12 +73,15 @@ export async function POST(req) {
       return Response.json({ error: 'Comment must be between 3 and 500 characters' }, { status: 400 });
     }
 
+    const g = await requireGuidelines(decoded.userId);
+    if (g) return guidelinesResponse(g);
+
     const rateLimited = await assertUnderLimit({
       userId: decoded.userId, table: 'word_comments', windowMs: RATE_LIMIT_MS, max: 1,
     });
     if (rateLimited) return Response.json({ error: 'You are posting too quickly — please wait a moment' }, { status: 429 });
 
-    const userResult = await query(`SELECT first_name, last_name FROM users WHERE id = $1`, [decoded.userId]);
+    const userResult = await query(`SELECT u.first_name, u.last_name, ${creditColumns('u')} FROM users u WHERE u.id = $1`, [decoded.userId]);
     const user = userResult.rows[0];
 
     const inserted = await query(
@@ -86,7 +96,8 @@ export async function POST(req) {
       body: row.body,
       createdAt: row.created_at,
       authorId: decoded.userId,
-      authorName: `${user.first_name || ''} ${user.last_name || ''}`.trim() || 'A community member',
+      authorName: publicName(user),
+      authorLinkable: linksToProfile(user),
     }, { status: 201 });
   } catch (error) {
     console.error('Error posting comment:', error);

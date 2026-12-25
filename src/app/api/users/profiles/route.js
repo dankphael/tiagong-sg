@@ -1,11 +1,13 @@
 import { query } from '@/lib/db';
 import { getAvatar } from '@/lib/avatar';
 import { requireActiveAuth, sessionCacheHeaders } from '@/lib/auth';
+import { ageSql, ADULT_AGE } from '@/lib/age';
+import { notBlockedSql } from '@/lib/safety';
 
 function ageBand(age) {
   const n = Number(age);
   if (!Number.isFinite(n) || n <= 0) return null;
-  if (n < 18) return 'Under 18';
+  if (n < 18) return null; // never listed (see the query)
   if (n <= 24) return '18–24';
   if (n <= 34) return '25–34';
   if (n <= 44) return '35–44';
@@ -28,14 +30,16 @@ export async function GET(req) {
     const role = searchParams.get('role');
     const dialectGroup = searchParams.get('dialect');
 
-    let sql = `SELECT id, username, first_name, last_name, age, occupation, dialect_group, dialects_known,
+    let sql = `SELECT id, username, first_name, last_name, ${ageSql()} AS age, occupation, dialect_group, dialects_known,
       role, gender, intent, offerings, availability, formats, region, interests, proficiency,
       bio, huay_kuan, verified, created_at,
       (SELECT COUNT(*) FROM connections c WHERE (c.requester_id = users.id OR c.receiver_id = users.id) AND c.status = 'accepted') AS mentee_count,
       (SELECT COALESCE(SUM(xe.amount), 0) FROM xp_events xe WHERE xe.user_id = users.id AND xe.source LIKE 'contrib%') AS contrib_xp
-      FROM users WHERE 1=1 AND NOT COALESCE(deactivated, false)`;
-    const params = [];
-    let paramCount = 1;
+      FROM users WHERE 1=1 AND NOT COALESCE(deactivated, false)
+      AND ${ageSql()} >= ${ADULT_AGE}
+        AND ${notBlockedSql('users.id', '$1')}`; // under-18s, unknown ages and blocked members are never listed
+    const params = [auth.decoded.userId];
+    let paramCount = 2;
 
     if (role && role !== 'All') {
       sql += ` AND role = $${paramCount}`;

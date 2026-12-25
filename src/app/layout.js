@@ -1,4 +1,5 @@
-import { Fraunces, Source_Sans_3, LXGW_WenKai_TC, Noto_Serif_SC } from "next/font/google";
+import Script from "next/script";
+import { TEXT_SCALE_BOOT } from "@/lib/textSize";
 import localFont from "next/font/local";
 import "./globals.css";
 import { AppProvider } from "@/components/AppProvider";
@@ -7,18 +8,28 @@ import MobileTabBar from "@/components/MobileTabBar";
 import { Footer } from "@/components/Footer";
 import { XpToastHost } from "@/components/XpToast";
 import AppInstall from "@/components/AppInstall";
+import NameCard from "@/components/NameCard";
+import ReferralCounter from "@/components/ReferralCounter";
+import BirthdatePrompt from "@/components/BirthdatePrompt";
+import GuidelinesPrompt from "@/components/GuidelinesPrompt";
+
+// All fonts are committed files in src/fonts (licences in
+// LICENSE-fonts.txt), so builds never download from Google Fonts. Those
+// downloads failed previews more than once.
 
 // Display serif for headings: soft, slightly wonky optical sizes read as
-// hand-set signage rather than a template serif.
-const fraunces = Fraunces({
+// hand-set signage rather than a template serif. Variable: weight, SOFT, opsz.
+const fraunces = localFont({
   variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["SOFT", "opsz"],
+  src: "../fonts/fraunces-latin.woff2",
+  weight: "100 900",
+  adjustFontFallback: "Times New Roman",
 });
 
-const sourceSans = Source_Sans_3({
+const sourceSans = localFont({
   variable: "--font-source-sans",
-  subsets: ["latin"],
+  src: "../fonts/source-sans-3-latin.woff2",
+  weight: "200 900",
 });
 
 // Romanisation (Peh-oe-ji, Jyutping, IPA). Google's pre-split Source Sans 3
@@ -34,21 +45,17 @@ const romanisation = localFont({
   ],
 });
 
-// Brush-like Kai face for Chinese characters. Its CJK glyphs load on demand
-// (per unicode-range), so it is not preloaded.
-const wenKai = LXGW_WenKai_TC({
+// Brush-like Kai face, only for big headings, seals and the logo (~60
+// characters, 17 KB per weight; see scripts/subset_display_font.py). All
+// other Chinese uses the phone's own font (--font-chinese in globals.css),
+// which costs nothing to download.
+const wenKaiDisplay = localFont({
   variable: "--font-wenkai",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  preload: false,
-});
-
-// Fallback for any character WenKai lacks.
-const notoSerifSC = Noto_Serif_SC({
-  variable: "--font-noto-serif-sc",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  preload: false,
+  src: [
+    { path: "../fonts/wenkai-display-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/wenkai-display-700.woff2", weight: "700", style: "normal" },
+  ],
+  adjustFontFallback: false,
 });
 
 export const viewport = {
@@ -63,17 +70,19 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://tiagongsg.com"),
-  title: "tiagongSG",
-  description: "Learn, hear and record Singapore\u2019s Hokkien, Teochew, Cantonese, Hakka and Hainanese.",
+  // The home page's title and description (ops/marketing/seo-and-sharing.md);
+  // other pages set their own in their layout.js.
+  title: "Learn Hokkien, Teochew & Cantonese | tiagongSG",
+  description: "Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with your family: games, a dictionary of 1,000 words, and your own recordings. Free, no ads.",
   icons: {
-    icon: { url: "/logo/08-app-icon-large.png", type: "image/png" },
+    icon: { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
     apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
   // Home-screen app on iPhone: full-screen, with its own name under the icon.
   appleWebApp: { capable: true, title: "tiagongSG", statusBarStyle: "black-translucent" },
   openGraph: {
-    title: "tiagongSG",
-    description: "Preserve Singapore's Chinese dialect heritage",
+    title: "Learn Hokkien, Teochew & Cantonese | tiagongSG",
+    description: "Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with your family: games, a dictionary of 1,000 words, and your own recordings. Free, no ads.",
     type: "website",
     url: "/",
     siteName: "tiagongSG",
@@ -81,8 +90,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "tiagongSG",
-    description: "Preserve Singapore's Chinese dialect heritage",
+    title: "Learn Hokkien, Teochew & Cantonese | tiagongSG",
+    description: "Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with your family: games, a dictionary of 1,000 words, and your own recordings. Free, no ads.",
     images: ["/images/og-image.jpg"],
   },
 };
@@ -91,16 +100,24 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${sourceSans.variable} ${romanisation.variable} ${wenKai.variable} ${notoSerifSC.variable}`}
+      suppressHydrationWarning /* the text-size script sets its font size before React starts */
+      className={`${fraunces.variable} ${sourceSans.variable} ${romanisation.variable} ${wenKaiDisplay.variable}`}
     >
       <body className="app-shell">
+        <Script id="text-size" strategy="beforeInteractive">{TEXT_SCALE_BOOT}</Script>
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <AppProvider>
           <Nav />
-          {children}
+          {/* The only <main> on the site: pages use a plain wrapper. */}
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
           <MobileTabBar />
           <XpToastHost />
           <AppInstall />
+          <NameCard />
+          <ReferralCounter />
+          <BirthdatePrompt />
+          <GuidelinesPrompt />
         </AppProvider>
       </body>
     </html>

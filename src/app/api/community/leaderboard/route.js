@@ -2,13 +2,14 @@ import { query } from '@/lib/db';
 import { hasActiveSession, requireAuth, sessionCacheHeaders } from '@/lib/auth';
 import { weekStartUtc } from '@/lib/sgWeek';
 import { dialects } from '@/data/staticData';
+import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
 
 // The Builders board counts contribution XP (xp_events whose source starts
 // with "contrib", see src/lib/contribXp.js), so it weighs a recorded new
 // word above a one-letter fix and drops anything a custodian removed.
 // Learners counts every other XP event (lessons and games).
 function displayName(row) {
-  return `${row.first_name || ''} ${row.last_name || ''}`.trim() || 'A community member';
+  return publicName(row);
 }
 
 // Gender is for signed-in members only (it picks the avatar).
@@ -16,6 +17,8 @@ function rowToEntry(row, signedIn) {
   return {
     userId: row.id,
     name: displayName(row),
+    // false when the member shows a nickname or no name.
+    linkable: linksToProfile(row),
     ...(signedIn ? { gender: row.gender } : {}),
     role: row.role,
     verified: !!row.verified,
@@ -46,7 +49,7 @@ async function fetchBoard(board, dialect, from, to = null, limit = null) {
       dialectJoin = `JOIN contributions c ON c.id::text = ${CONTRIB_ID_OF_SOURCE} AND c.dialect = $${params.length}`;
     }
     const result = await query(
-      `SELECT u.id, u.first_name, u.last_name, u.gender, u.role, u.verified,
+      `SELECT u.id, u.first_name, u.last_name, ${creditColumns('u', { grouped: true })}, u.gender, u.role, u.verified,
               SUM(xe.amount) AS score, RANK() OVER (ORDER BY SUM(xe.amount) DESC) AS rank
        FROM xp_events xe
        JOIN users u ON u.id = xe.user_id
@@ -63,7 +66,7 @@ async function fetchBoard(board, dialect, from, to = null, limit = null) {
   let dialectClause = '';
   if (dialect) { params.push(dialect); dialectClause = `AND u.dialect_group = $${params.length}`; }
   const result = await query(
-    `SELECT u.id, u.first_name, u.last_name, u.gender, u.role, u.verified,
+    `SELECT u.id, u.first_name, u.last_name, ${creditColumns('u', { grouped: true })}, u.gender, u.role, u.verified,
             COALESCE(SUM(xe.amount), 0) AS score,
             RANK() OVER (ORDER BY COALESCE(SUM(xe.amount), 0) DESC) AS rank
      FROM users u
@@ -81,7 +84,7 @@ async function fetchBoard(board, dialect, from, to = null, limit = null) {
 // Last week's top builder in each dialect: the "Voice of Hokkien" and so on.
 async function fetchVoices(from, to, signedIn) {
   const result = await query(
-    `SELECT DISTINCT ON (c.dialect) c.dialect, u.id, u.first_name, u.last_name, u.gender, u.role, u.verified,
+    `SELECT DISTINCT ON (c.dialect) c.dialect, u.id, u.first_name, u.last_name, ${creditColumns('u', { grouped: true })}, u.gender, u.role, u.verified,
             SUM(xe.amount) AS score, 1 AS rank
      FROM xp_events xe
      JOIN users u ON u.id = xe.user_id

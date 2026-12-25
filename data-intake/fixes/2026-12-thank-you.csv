@@ -1,0 +1,6 @@
+id,field,old,new,reason
+3f520bd5-de3d-4628-a1c2-3e1b21e23000,headword.simplified,多謝,多谢,the simplified form is 多谢
+3f520bd5-de3d-4628-a1c2-3e1b21e23000,headword.romanized,do1 jia6,do1 qia4,多謝 is do1 qia4 in Meixian Hakka (Wiktionary 多謝); do1 jia6 was wrong
+3f520bd5-de3d-4628-a1c2-3e1b21e23000,pronunciations.0.romanization,do1 jia6,do1 qia4,多謝 is do1 qia4 in Meixian Hakka (Wiktionary 多謝); do1 jia6 was wrong
+3f520bd5-de3d-4628-a1c2-3e1b21e23000,pronunciations.0.ipa,[do˥˧ ʑia˧˩],,IPA was built on the wrong spelling; left empty until checked
+3f520bd5-de3d-4628-a1c2-3e1b21e23000,definitions.0.examples.0.text_source_lang,do1 jia6!,do1 qia4!,多謝 is do1 qia4 in Meixian Hakka (Wiktionary 多謝); do1 jia6 was wrong

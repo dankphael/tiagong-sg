@@ -9,8 +9,10 @@ const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), textarea, input, se
 // returns to whatever triggered it on close, and Tab is trapped inside the
 // modal's own focusable elements. Returns a ref for the modal's content
 // container (needs role="dialog" aria-modal="true" aria-labelledby={titleId}
-// tabIndex={-1}) and an id to put on the title element.
-export function useModalA11y(onClose, { active = true } = {}) {
+// tabIndex={-1}) and an id to put on the title element. focusPanel starts on
+// the panel itself, for long text whose first link is far down: focusing that
+// link would open the panel scrolled past what people should read.
+export function useModalA11y(onClose, { active = true, focusPanel = false } = {}) {
   const containerRef = useRef(null);
   const titleId = useId();
   const previouslyFocusedRef = useRef(null);
@@ -24,7 +26,7 @@ export function useModalA11y(onClose, { active = true } = {}) {
 
     const container = containerRef.current;
     const initialFocusable = container?.querySelectorAll(FOCUSABLE_SELECTOR);
-    (initialFocusable?.[0] || container)?.focus();
+    ((!focusPanel && initialFocusable?.[0]) || container)?.focus();
 
     function onKeyDown(e) {
       if (e.key === "Escape") {
@@ -37,7 +39,7 @@ export function useModalA11y(onClose, { active = true } = {}) {
       if (items.length === 0) return;
       const first = items[0];
       const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === container)) {
         e.preventDefault();
         last.focus();
       } else if (!e.shiftKey && document.activeElement === last) {
@@ -52,7 +54,7 @@ export function useModalA11y(onClose, { active = true } = {}) {
       document.body.style.overflow = prevOverflow;
       previouslyFocusedRef.current?.focus?.();
     };
-  }, [active, onClose]);
+  }, [active, onClose, focusPanel]);
 
   return { containerRef, titleId };
 }

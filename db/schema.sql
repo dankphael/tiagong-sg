@@ -35,9 +35,23 @@ CREATE TABLE users (
   -- Community Pulse
   heritage_story TEXT,
   leaderboard_opt_out BOOLEAN DEFAULT false,
+  credit_name_mode TEXT NOT NULL DEFAULT 'first' CHECK (credit_name_mode IN ('first', 'full', 'alias', 'none')),
+  credit_alias VARCHAR(40),
   -- Notifications (see push_subscriptions)
   notify_streak BOOLEAN NOT NULL DEFAULT true,
   notify_messages BOOLEAN NOT NULL DEFAULT true,
+  -- neutral age screen: month and year only (migration 20261220010000)
+  birth_year SMALLINT,
+  birth_month SMALLINT CHECK (birth_month BETWEEN 1 AND 12),
+  -- Agreed to the community guidelines + safety reminder (asked once,
+  -- before the first comment, contribution, request or message)
+  guidelines_accepted_at TIMESTAMP,
+  -- Terms of use version agreed to (src/lib/terms.js) and when
+  terms_version VARCHAR(20),
+  terms_accepted_at TIMESTAMP,
+  -- Word-check screen: "Can learners hear your voice?" (null = not asked)
+  voice_public BOOLEAN,
+  voice_consent_at TIMESTAMPTZ,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -63,23 +77,27 @@ CREATE TABLE messages (
   body TEXT,
   metadata JSONB DEFAULT '{}',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  read_at TIMESTAMP
+  read_at TIMESTAMP,
+  removed_at TIMESTAMP -- taken down by an admin after a report
 );
 
 -- Contributions Table (Language Custodian program — corrections, new words,
 -- usage examples, error flags; polymorphic via type + payload)
 CREATE TABLE contributions (
   id SERIAL PRIMARY KEY,
-  user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  -- NULL only for a guest's "Record 1 word" clip (payload source 'guest')
+  user_id INT REFERENCES users(id) ON DELETE CASCADE,
   type VARCHAR(30) NOT NULL,
   word_id VARCHAR(64),
   dialect VARCHAR(50) NOT NULL,
   payload JSONB DEFAULT '{}',
   reason TEXT,
   status VARCHAR(20) DEFAULT 'pending',
-  reviewer_id INT REFERENCES users(id),
+  reviewer_id INT REFERENCES users(id) ON DELETE SET NULL,
   review_note TEXT,
   reviewed_at TIMESTAMP,
+  -- Set for a clip recorded through a Family Recording Link (family_links)
+  family_link_id INT,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -212,3 +230,94 @@ CREATE TABLE push_subscriptions (
   last_success_at TIMESTAMPTZ
 );
 CREATE INDEX idx_push_subscriptions_user ON push_subscriptions(user_id);
+
+-- A member reports a comment, a published contribution (variant), a chat
+-- or another member. snapshot keeps the reported text as it was, so the
+-- admin still sees it if the author edits or deletes it.
+CREATE TABLE reports (
+  id SERIAL PRIMARY KEY,
+  reporter_id INT REFERENCES users(id) ON DELETE SET NULL,
+  target_type VARCHAR(20) NOT NULL CHECK (target_type IN ('comment', 'variant', 'chat', 'user')),
+  target_id INT NOT NULL,
+  target_user_id INT REFERENCES users(id) ON DELETE SET NULL,
+  reason VARCHAR(30) NOT NULL CHECK (reason IN ('child_safety', 'harassment', 'inappropriate', 'personal_info', 'spam', 'other')),
+  note TEXT,
+  snapshot TEXT,
+  status VARCHAR(20) NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'dismissed', 'actioned')),
+  resolved_by INT REFERENCES users(id) ON DELETE SET NULL,
+  resolved_at TIMESTAMP,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX idx_reports_open ON reports(status, created_at DESC);
+CREATE INDEX idx_reports_reporter_time ON reports(reporter_id, created_at);
+ALTER TABLE reports ENABLE ROW LEVEL SECURITY;
+
+-- blocker_id has blocked blocked_id. Either direction stops requests,
+-- messages and Find people between the two.
+CREATE TABLE blocks (
+  blocker_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  blocked_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (blocker_id, blocked_id),
+  CHECK (blocker_id <> blocked_id)
+);
+CREATE INDEX idx_blocks_blocked ON blocks(blocked_id);
+ALTER TABLE blocks ENABLE ROW LEVEL SECURITY;
+-- Word-check answers (see migration 20261220030000_entry_reviews.sql)
+CREATE TABLE entry_reviews (
+  id SERIAL PRIMARY KEY,
+  entry_id VARCHAR(64) NOT NULL,              -- dictionary.json "id"
+  entry_hash CHAR(16) NOT NULL,               -- fingerprint of characters + spelling + meaning when answered
+  dialect VARCHAR(50) NOT NULL,
+  reviewer_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  screen VARCHAR(10) NOT NULL DEFAULT 'family' CHECK (screen IN ('family', 'full')),
+  counted BOOLEAN NOT NULL,                   -- reviewer was a custodian of this dialect when answering
+  heard_contribution_id INT REFERENCES contributions(id) ON DELETE SET NULL, -- the recording they listened to
+  heard_other BOOLEAN NOT NULL DEFAULT false, -- ...and it was someone else's
+  answer VARCHAR(12) NOT NULL CHECK (answer IN ('correct', 'not_quite', 'dont_know')),
+  problem VARCHAR(10) CHECK (problem IN ('word', 'sound', 'meaning')),
+  others_say_it_too BOOLEAN,
+  recording_id INT REFERENCES contributions(id) ON DELETE SET NULL,
+  covers TEXT[] NOT NULL DEFAULT '{}',        -- word, meaning, sound, spelling
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+CREATE INDEX idx_entry_reviews_entry ON entry_reviews (entry_id, dialect);
+CREATE INDEX idx_entry_reviews_reviewer_time ON entry_reviews (reviewer_id, created_at DESC);
+ALTER TABLE entry_reviews ENABLE ROW LEVEL SECURITY;
+
+-- Family Recording Links (ops/tech/family-link.md): a member makes a link,
+-- an older relative records with no sign-in, clips held for review.
+CREATE TABLE family_links (
+  id SERIAL PRIMARY KEY,
+  token_hash CHAR(64) NOT NULL UNIQUE,
+  maker_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  dialect VARCHAR(50) NOT NULL,
+  label VARCHAR(40),
+  word_ids TEXT[] NOT NULL,
+  max_clips INT NOT NULL DEFAULT 40,
+  credit_maker BOOLEAN NOT NULL DEFAULT false,
+  credit_place VARCHAR(60),
+  voice_public BOOLEAN,
+  consent_version VARCHAR(20),
+  consent_at TIMESTAMP,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  expires_at TIMESTAMP NOT NULL,
+  closed_at TIMESTAMP
+);
+CREATE INDEX idx_family_links_maker ON family_links(maker_id);
+ALTER TABLE contributions ADD CONSTRAINT contributions_family_link_fk
+  FOREIGN KEY (family_link_id) REFERENCES family_links(id) ON DELETE SET NULL;
+CREATE INDEX idx_contributions_family_link ON contributions(family_link_id) WHERE family_link_id IS NOT NULL;
+ALTER TABLE contributions ADD CONSTRAINT contributions_owner_or_guest
+  CHECK (user_id IS NOT NULL OR COALESCE(payload->>'source', '') = 'guest');
+
+-- Private referral count: daily totals per link label (?from=ig etc.), no
+-- personal data. See supabase/migrations/20261219120000_referral_counts.sql.
+CREATE TABLE referral_daily (
+  day DATE NOT NULL,
+  label VARCHAR(20) NOT NULL,
+  visits INT NOT NULL DEFAULT 0,
+  signups INT NOT NULL DEFAULT 0,
+  recordings INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, label)
+);

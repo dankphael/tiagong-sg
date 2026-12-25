@@ -109,8 +109,8 @@ export default function AddWordFlow({ initialQuery = "", onCancel, onDone, onRec
         <h2>Thank you. Your word is in.</h2>
         <p>
           A {dialectInfo?.name} custodian will check <strong>{form.romanized || form.traditional}</strong> and publish it.
-          {result.xpAwarded > 0 ? <> You&apos;ve earned <strong>+{result.xpAwarded} XP</strong> already,</> : <> You&apos;ve reached today&apos;s limit for right-away XP,</>}
-          {" "}and you&apos;ll get <strong>+{result.xpOnConfirm} XP</strong>{" "}more when it&apos;s approved.
+          {result.xpAwarded > 0 ? <> You&apos;ve earned <strong>+{result.xpAwarded} points</strong> already,</> : <> You&apos;ve reached today&apos;s limit for right-away points,</>}
+          {" "}and you&apos;ll get <strong>+{result.xpOnConfirm} points</strong>{" "}more when it&apos;s approved.
         </p>
         <div className="flow-actions">
           <button type="button" className="btn-primary" onClick={onRecordMode}><Mic size={16} aria-hidden /> Record words that need a voice</button>
@@ -216,7 +216,7 @@ export default function AddWordFlow({ initialQuery = "", onCancel, onDone, onRec
         <>
           <h2 id="add-word-title" className="flow-title">Say <span className="romanized">{form.romanized || form.traditional}</span> out loud?</h2>
           <p className="flow-hint" style={{ marginTop: 0 }}>
-            A word with its sound is far more useful to learners. Recording it earns <strong>+{XP.audioBonus} XP</strong> extra when it&apos;s approved.
+            A word with its sound is far more useful to learners. Recording it earns <strong>+{XP.audioBonus} XP</strong>{" "}extra when it&apos;s approved.
           </p>
           <AudioRecorder onAudioReady={setClip} onClear={() => setClip(null)} />
           {error && <div role="alert" className="flow-error">{error}</div>}
