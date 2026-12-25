@@ -460,6 +460,15 @@ main:has(> .flush-footer:last-child, > :last-child > .flush-footer:last-child) +
   border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none;
   color: var(--on-dark-muted); font-family: var(--font-sans); font-size: 1rem; font-weight: 500; text-decoration: none; cursor: pointer;
 }
+/* Tablets: the links grow with the text size only as far as the bar has room,
+   so Sign in is never pushed off the edge. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .nav-links { gap: 0; }
+  .site-nav .nav-link { margin: 0 clamp(4px, 2.4vw - 14px, 12px); font-size: min(1rem, max(16px, 2.1vw)); }
+}
+.nav-account-name { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Tablets: the person icon alone; the name is still read out. */
+@media (min-width: 768px) and (max-width: 1199px) { .nav-account-name { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); } }
 .nav-link:hover { color: var(--on-dark); }
 .nav-link.active { color: var(--on-dark); border-bottom-color: var(--gold-light); font-weight: 600; }
 .site-nav {
@@ -945,7 +954,8 @@ h1, h2 { text-wrap: balance; }
 .search-line > input::placeholder { color: var(--ink-3); opacity: 1; }
 /* The whole line shows the focus. */
 .search-line:has(> input:focus-visible) { outline: 2.5px solid var(--vermilion); outline-offset: 2px; }
-.dictionary-find > .tabs { flex: none; margin: 0; }
+/* One line, but at the largest text it wraps rather than hide "Checked". */
+.dictionary-find > .tabs { flex: none; flex-wrap: wrap; margin: 0; }
 .search-mobile-toggle { display: none; }
 @media (max-width: 1023px) { .dictionary-find { display: block; } }
 @media (max-width: 767px) {

@@ -140,7 +140,7 @@ export function Nav() {
             <button type="button" className="nav-link" aria-haspopup="menu" aria-expanded={accountOpen}
               onClick={() => setAccountOpen(o => !o)}
               style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--color-cream)" }}>
-              <User size={16} aria-hidden /> {currentUser.firstName}
+              <User size={16} aria-hidden /> <span className="nav-account-name">{currentUser.firstName}</span>
               {queueCount > 0 && <span className="nav-count" aria-label={`${queueCount} awaiting review`}>{queueCount}</span>}
               <ChevronDown size={14} aria-hidden />
             </button>
