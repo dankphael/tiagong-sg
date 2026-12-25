@@ -36,7 +36,7 @@ one('5.4 contrast: /about "Join the Team" and its 5 cards', async page => {
   await open(page, '/about'); await addTools(page);
   const { eyebrow, cards } = await page.evaluate(() => {
     const e = [...document.querySelectorAll('main *')].find(x => !x.children.length && /^join the team$/i.test(x.textContent.trim()));
-    return { eyebrow: e ? P5.texts(e) : [], cards: [...document.querySelectorAll('.about-curator-card')].map(c => P5.texts(c)) };
+    return { eyebrow: e ? P5.texts(e) : [], cards: [...document.querySelectorAll('.monograph-custodians li')].map(c => P5.texts(c)) };
   });
   const low = t => t.ratio < (t.large ? 3 : 4.5);
   fail([!eyebrow.length && 'no "Join the Team" line', cards.length !== 5 && `${cards.length} cards, not 5`, ...[...eyebrow, ...cards.flat()].filter(low).map(t => `"${t.text}" ${t.ratio.toFixed(2)}:1`)]);
