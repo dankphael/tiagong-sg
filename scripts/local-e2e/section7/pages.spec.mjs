@@ -21,7 +21,7 @@ const RULES = {
 for (const p of PAGES) {
   const name = p.name || p.path + (p.as ? ` (signed in, ${p.as})` : '');
   test(`${name} `, async ({ page }, info) => {
-    const size = info.project.name, large = size === '360-largest';
+    const size = info.project.name, large = size.endsWith('-largest');
     const missing = new Set(), dropped = [], widths = new Set();
     page.on('response', r => { const u = new URL(r.url()); if (r.status() === 404 && u.pathname !== p.path) missing.add(u.pathname); });
     page.on('requestfailed', r => { if (r.url().includes('_rsc=')) dropped.push(r.url()); });
@@ -45,7 +45,7 @@ for (const p of PAGES) {
     }
     if (answered) {
       await seeAll(page);
-      if (large) await check(page, info, `360 at Largest: ${name}: nothing cut off, nothing slides sideways`, async () => fail(await cutOff(page)));
+      if (large) await check(page, info, `Largest text: ${name}: nothing cut off, nothing slides sideways`, async () => fail(await cutOff(page)));
       else {
         await check(page, info, `network: ${name}: nothing stays invisible`, async () => fail(await page.evaluate(() => {
           const bad = [...document.querySelectorAll('main *')].filter(e => !e.children.length && e.textContent.trim() && !e.closest('[aria-hidden="true"], .sr-only') && e.checkVisibility() && !e.checkVisibility({ opacityProperty: true }));
