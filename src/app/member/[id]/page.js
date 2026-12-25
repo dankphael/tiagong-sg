@@ -63,8 +63,8 @@ export default function MemberPage() {
     return (
       <div className="dossier">
         <h1>Sign in to see this member</h1>
-        <p>Member pages at this kind of address are for signed-in members.</p>
-        <Link href={`/signin?next=${encodeURIComponent(`/member/${params.id}`)}`} className="btn btn-ink btn-lg">Sign in</Link>
+        {/* The header has the Sign in button, and it comes back here after. */}
+        <p>Member pages at this kind of address are for signed-in members. Use the button at the top of the page, and you&apos;ll come straight back here.</p>
       </div>
     );
   }

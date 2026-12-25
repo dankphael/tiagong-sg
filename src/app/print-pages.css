@@ -79,8 +79,11 @@
 @media (max-width: 560px) {
   .monograph-steps { grid-template-columns: 1fr; }
   .monograph-steps a { display: grid; grid-template-columns: 3.25rem 1fr; }
-  .monograph-steps a > :not(.monograph-step-n) { grid-column: 2; }
-  .monograph-step-n { grid-row: 1 / span 3; margin: 0; }
+  .monograph-steps a > :is(p, .monograph-go) { grid-column: 1 / -1; }
+  .monograph-steps h3 { align-self: center; }
+  .monograph-step-n { margin: 0; }
+  /* The rule sits in the margin, so the note keeps the full text width. */
+  .monograph-founder { margin-left: -20px; padding-left: 18px; }
 }
 
 /* ── Clan associations ── */
