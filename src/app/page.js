@@ -276,7 +276,7 @@ function GuestHome({ progress }) {
           <div className="home-hero-cn" lang="zh">乡音无改 · 方言长存</div>
           <h1 id="home-title" className="home-hero-title">Hear the dialects your grandparents spoke.</h1>
           <p className="home-hero-lede">
-            Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with words recorded by native speakers across Singapore, then add your own voice.
+            Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese from a growing dictionary that speakers across Singapore check and record. Add your own voice.
           </p>
           <div className="home-hero-ctas">
             <Link href="/learn" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: 16 }}>
