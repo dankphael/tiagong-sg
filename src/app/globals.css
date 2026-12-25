@@ -196,6 +196,9 @@ html {
 
 /* ── Learning-game answer option grids ── */
 .answer-grid { grid-template-columns: 1fr 1fr; }
+/* An odd number of answers (Fill in Blank's starter sentences have 3): the
+   last one spans both columns instead of leaving an empty slot beside it. */
+.answer-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* ── Inputs ── */
 .input {
