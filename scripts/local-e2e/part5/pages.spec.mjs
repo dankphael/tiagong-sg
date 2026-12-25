@@ -44,7 +44,7 @@ for (const { path, status, as } of ROUTES) {
     await row('5.8 no broken copy', () => copy(page));
     await row('5.6 main buttons are 44px tall', async () => {
       if (info.project.name !== '390x844') notAsked('the spec asks this at 390x844');
-      fail(await page.locator('.btn-primary, .btn-card-primary').evaluateAll(els => [...new Set(els.filter(e => e.checkVisibility({ visibilityProperty: true }) && e.getBoundingClientRect().height < 43.99)
+      fail(await page.locator('.btn-primary, .btn-ink, .entry-tool--record').evaluateAll(els => [...new Set(els.filter(e => e.checkVisibility({ visibilityProperty: true }) && e.getBoundingClientRect().height < 43.99)
         .map(e => `"${e.innerText.trim().replace(/\s+/g, ' ').slice(0, 32)}" ${e.getBoundingClientRect().height.toFixed(1)}px`))]));
     });
   });
