@@ -247,6 +247,17 @@ html {
 .search-input:focus { border-color: var(--color-primary) !important; box-shadow: 0 0 0 3px rgba(163,39,31,0.12); }
 .result-card { transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
 .result-card:hover { border-color: var(--color-border-medium) !important; box-shadow: var(--shadow-md); transform: translateY(-2px); }
+/* Dictionary card: the word is the "open details" button; its ::after
+   covers the whole card so a tap anywhere opens it. Other controls sit
+   above that layer. Keyboard focus rings the whole card. */
+.card-open {
+  background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit;
+  text-align: left; cursor: pointer;
+}
+.card-open::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.card-open:focus-visible { outline: none; }
+.result-card:has(.card-open:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.card-layer { position: relative; z-index: 1; }
 
 /* ── Shimmer (loading) ── */
 .shimmer { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); animation: shimmer 2s infinite; background-size: 200% 100%; }
@@ -1164,7 +1175,8 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
   .card-action-primary, .card-more-btn, .filter-chip,
   .pill-toggle > button, .community-tabs > a { min-height: 44px; }
   .card-action-primary, .card-more-btn, .filter-chip, .community-tabs > a { display: inline-flex; align-items: center; }
-  .card-actions > button, .card-actions > a { min-height: 44px; }
+  /* Dictionary card controls: 48px for older hands. */
+  .card-actions > button, .card-actions > a, .card-actions .card-more-btn, .card-more-menu > button { min-height: 48px; }
   .nav-inbox { width: 44px; height: 44px; }
   .nav-hamburger { min-width: 44px; min-height: 44px; }
   .tab-btn { min-height: 44px; }

@@ -69,8 +69,8 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
 
   return (
     <div>
-      <button onClick={toggleOpen}
-        style={{ background: "none", border: "none", cursor: "pointer", fontSize: 14, color: "#6E5B46", fontWeight: 600, padding: "0 8px", minHeight: 44, fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 4 }}>
+      <button type="button" onClick={toggleOpen} aria-expanded={open}
+        style={{ background: "none", border: "none", cursor: "pointer", fontSize: 14, color: "#6E5B46", fontWeight: 600, padding: "0 8px", minHeight: 48, fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 4 }}>
         <MessageSquare size={11} /> {localCount > 0 ? `${localCount} comment${localCount === 1 ? '' : 's'}` : 'Comment'}
       </button>
 
