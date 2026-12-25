@@ -463,7 +463,7 @@ main:has(> .flush-footer:last-child, > :last-child > .flush-footer:last-child) +
 .text-size-btn:disabled { opacity: 0.4; cursor: default; }
 .text-size-btn:focus-visible { outline: 3px solid var(--color-gold-light, #E8D4A8); outline-offset: 2px; }
 .text-size-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.text-size--menu { width: 100%; justify-content: flex-start; gap: 8px; padding: 8px 12px 12px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 6px; }
+.text-size--menu { width: 100%; justify-content: flex-start; gap: 8px; padding: 8px 0 12px; border-bottom: 1px solid var(--rule-on-dark); margin-bottom: 6px; }
 .text-size--menu .text-size-btn { min-width: 56px; min-height: 48px; }
 .text-size-title { color: var(--color-cream); font-weight: 700; font-size: 1rem; margin-right: auto; white-space: nowrap; }
 .text-size--menu .text-size-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; color: var(--color-cream); font-size: 1rem; min-width: 3.9em; text-align: center; }
