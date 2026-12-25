@@ -146,7 +146,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
   return (
     <div className="chat-layout" style={{ gap: 20, minHeight: 480 }}>
       <div className={`card${active ? " chat-list-col-hidden-mobile" : ""}`} style={{ padding: 0, overflow: "hidden" }}>
-        <div style={{ padding: "16px 18px", borderBottom: "1px solid #E3D7C3", fontSize: "0.875rem", letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700 }}>Chats</div>
+        <div style={{ padding: "14px 0", borderBottom: "1px solid var(--rule)", fontFamily: "var(--font-serif)", fontSize: "1.1875rem", fontWeight: 600 }}>Chats</div>
         {connectionsLoading ? (
           <div style={{ padding: "10px 18px" }}>
             {[0, 1, 2].map(i => (
@@ -161,7 +161,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
           <div>
             {accepted.map(c => (
               <button key={c.id} onClick={() => { setActiveId(c.id); onOpenConnection?.(c.id); }}
-                style={{ width: "100%", textAlign: "left", padding: "14px 18px", border: "none", borderBottom: "1px solid #EBE1CF", background: activeId === c.id ? "#F4EDE1" : "white", cursor: "pointer", fontFamily: "inherit" }}>
+                style={{ width: "100%", textAlign: "left", padding: "14px 0", border: "none", borderBottom: "1px solid var(--rule-subtle)", background: "none", textDecoration: activeId === c.id ? "underline" : "none", textUnderlineOffset: 4, cursor: "pointer", fontFamily: "inherit" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
                   <div style={{ fontWeight: 700, fontSize: "0.875rem", color: "#1B1511" }}>{c.connected_user_name}</div>
                   {c.connected_user_verified && <span style={{ fontSize: "0.875rem", color: "#7A5718" }}>✓</span>}
@@ -185,7 +185,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
           <>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid #E3D7C3", fontWeight: 700, fontSize: "0.9375rem", color: "#1B1511", display: "flex", alignItems: "center", gap: 10 }}>
               <button className="chat-mobile-back" onClick={() => setActiveId(null)} title="Back to chats"
-                style={{ alignItems: "center", justifyContent: "center", width: 44, height: 44, borderRadius: "var(--radius-sharp)", background: "#F4EDE1", border: "1px solid #E3D7C3", color: "#5E4F3E", cursor: "pointer", flexShrink: 0 }}>
+                style={{ alignItems: "center", justifyContent: "center", width: 44, height: 44, background: "none", border: "none", color: "var(--ink-2)", cursor: "pointer", flexShrink: 0 }}>
                 <ArrowLeft size={16} />
               </button>
               <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0 }}>{active.connected_user_name}</span>
@@ -208,7 +208,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                   <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                     {icebreakers.map((text, i) => (
                       <button key={i} onClick={() => sendMessage("text", text)}
-                        style={{ textAlign: "left", padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#F4EDE1", border: "1px solid #E3D7C3", fontSize: "0.875rem", color: "#5E4F3E", cursor: "pointer", fontFamily: "inherit" }}>
+                        style={{ textAlign: "left", padding: "12px 0", minHeight: 44, background: "none", border: "none", borderBottom: "1px solid var(--rule-subtle)", fontSize: "1rem", color: "#5E4F3E", cursor: "pointer", fontFamily: "inherit" }}>
                         {text}
                       </button>
                     ))}
@@ -227,7 +227,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                 if (m.type === "meetup_proposal") {
                   const st = m.metadata?.status || "proposed";
                   return (
-                    <div key={m.id} style={{ alignSelf: "center", maxWidth: "min(320px, 100%)", width: "100%", padding: 16, borderRadius: "var(--radius-sharp)", background: st === "accepted" ? "#EAFAF1" : st === "declined" ? "#FDEDEC" : "#FEF3E2", border: "1px solid " + (st === "accepted" ? "#2F6B5A40" : st === "declined" ? "#A3271F40" : "#D4860B40") }}>
+                    <div key={m.id} style={{ alignSelf: "center", maxWidth: "min(320px, 100%)", width: "100%", padding: 16, borderRadius: "var(--radius-sharp)", background: "var(--folio)", border: "1px solid " + (st === "accepted" ? "#2F6B5A40" : st === "declined" ? "#A3271F40" : "#D4860B40") }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8, fontWeight: 700, fontSize: "0.875rem", color: "#1B1511" }}>
                         <Calendar size={16} /> Meetup Proposal
                       </div>
@@ -242,11 +242,11 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                       ) : (
                         <div style={{ display: "flex", gap: 8 }}>
                           <button onClick={() => respondToProposal(m.id, "decline_meetup")}
-                            style={{ flex: 1, padding: "8px", borderRadius: "var(--radius-sharp)", background: "#FDEDEC", color: "#A3271F", border: "1px solid #A3271F40", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                            style={{ flex: 1, minHeight: 44, padding: "8px", borderRadius: "var(--radius-sharp)", background: "none", color: "var(--vermilion)", border: "1px solid var(--vermilion)", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                             <X size={13} /> Decline
                           </button>
                           <button onClick={() => respondToProposal(m.id, "accept_meetup")}
-                            style={{ flex: 1, padding: "8px", borderRadius: "var(--radius-sharp)", background: "#2F6B5A", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                            style={{ flex: 1, minHeight: 44, padding: "8px", borderRadius: "var(--radius-sharp)", background: "#2F6B5A", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                             <Check size={13} /> Accept
                           </button>
                         </div>
@@ -256,7 +256,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                 }
                 return (
                   <div key={m.id} style={{ alignSelf: isMe ? "flex-end" : "flex-start", maxWidth: "75%" }}>
-                    <div style={{ padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: isMe ? "#1B1511" : "#F4EDE1", color: isMe ? "#F4EDE1" : "#1B1511", fontSize: "0.875rem", opacity: m._pending ? 0.6 : 1 }}>
+                    <div style={{ padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: isMe ? "var(--ink)" : "var(--folio)", border: "1px solid " + (isMe ? "var(--ink)" : "var(--rule)"), color: isMe ? "var(--folio)" : "var(--ink)", fontSize: "1rem", opacity: m._pending ? 0.6 : 1 }}>
                       {m.body}
                     </div>
                     <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 3, textAlign: isMe ? "right" : "left" }}>{fmtTime(m.created_at)}</div>
@@ -278,13 +278,13 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                 </div>
                 <input type="text" value={proposal.place} onChange={e => setProposal(p => ({ ...p, place: e.target.value }))} placeholder="Where? e.g. Toa Payoh Kopitiam" className="input" style={{ width: "100%", height: 38, marginBottom: 8 }} />
                 <div style={{ display: "flex", gap: 8 }}>
-                  <button onClick={() => setProposing(false)} style={{ flex: 1, padding: "8px", borderRadius: "var(--radius-sharp)", background: "var(--folio)", border: "1px solid #E3D7C3", fontSize: "0.875rem", cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>Cancel</button>
+                  <button onClick={() => setProposing(false)} style={{ flex: 1, minHeight: 44, padding: "8px", borderRadius: "var(--radius-sharp)", background: "var(--folio)", border: "1px solid #E3D7C3", fontSize: "0.875rem", cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>Cancel</button>
                   <button onClick={() => {
                     if (!proposal.date || !proposal.place) { setError("Date and place are required"); return; }
                     sendMessage("meetup_proposal", null, proposal);
                     setProposing(false);
                     setProposal({ date: "", time: "", place: "" });
-                  }} style={{ flex: 1, padding: "8px", borderRadius: "var(--radius-sharp)", background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>Propose Meetup</button>
+                  }} style={{ flex: 1, minHeight: 44, padding: "8px", borderRadius: "var(--radius-sharp)", background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>Propose Meetup</button>
                 </div>
               </div>
             )}

@@ -203,7 +203,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
             </button>
           )}
           <button type="button" onClick={again} disabled={sending}
-            style={{ ...bigButton, background: "var(--folio)", color: "#1B1511", border: "2px solid #CDBFA8" }}>
+            style={{ ...bigButton, background: "var(--folio)", color: "#1B1511", border: "1px solid var(--ink)" }}>
             <RotateCcw size={24} aria-hidden="true" /> {local ? "再试一次 Try again" : "再录 Again"}
           </button>
           {local && heard && afterTest}

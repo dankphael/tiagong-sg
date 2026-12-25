@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Masthead from "@/components/Masthead";
 import ContactLink from "@/components/ContactLink";
 import { guestRecordingOn } from "@/lib/guestRecording";
 import { buildMetadata } from "@/lib/pageMetadata";
@@ -36,8 +37,8 @@ const KEPT = [
 export default function PrivacyPage() {
   const guests = guestRecordingOn();
   return (
-    <div style={{ maxWidth: 720, margin: "0 auto", padding: "48px 20px 72px", color: "var(--color-text, #2B2118)" }}>
-      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "2.125rem", margin: "0 0 8px" }}>Privacy policy</h1>
+    <div className="reading">
+      <Masthead title="Privacy policy" />
       <p style={{ ...p, color: "var(--color-text-muted)" }}>Last updated {LAST_UPDATED}</p>
 
       <p style={p}>

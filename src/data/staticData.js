@@ -96,6 +96,10 @@ export const interestTags = [
   { id: "games", label: "Games", emoji: "🎲" },
 ];
 
+// Phone numbers: only ones each association publishes itself, read from its own
+// pages on 25 Dec 2026: shhk.com.sg/join-us, skthk.sg, nhf.sg/contact-us,
+// hainan.org.sg, foochow.org, foochowbuilding.com. teochew.sg blocks automated
+// visits, so Poit Ip's comes from its 2024 constitution (a PDF on teochew.sg).
 export const huayKuan = [
   {
     id: "shhk",
@@ -109,9 +113,10 @@ export const huayKuan = [
     icon: "🏮",
     pin: { x: 367, y: 132 },
     address: "5 Sennett Road, Singapore 466781",
-    tel: ["+65 6222 8212 (Main)", "+65 6589 9500 (Cultural Academy)"],
+    tel: ["+65 6222 8212 (Main)", "+65 6589 9500 (Cultural Academy)", "+65 6589 9502 (Arts & Cultural Troupe)", "+65 6589 9501 (Chinese Dance Theatre)"],
+    fax: "+65 6225 7303",
     website: "shhk.com.sg",
-    websiteUrl: "http://shhk.com.sg",
+    websiteUrl: "https://shhk.com.sg",
     email: "membership@shhk.com.sg",
     description: "The oldest and largest Chinese clan association in Singapore, founded in 1840 on the grounds of the Thian Hock Keng Temple. It now has over 5,000 members and runs pre-schools, cultural academies, and arts programmes. It relocated its headquarters from Telok Ayer to Sennett Road in 2014 — the first move in 174 years.",
   },
@@ -132,7 +137,7 @@ export const huayKuan = [
     whatsapp: "+65 9653 7718",
     email: "poitip@teochew.sg",
     website: "teochew.sg",
-    websiteUrl: "http://teochew.sg",
+    websiteUrl: "https://teochew.sg",
     hours: "Mon–Fri, 9AM–6PM · Closed weekends & PH",
     description: "Established in 1929, Poit Ip refers to the eight Teochew districts of Guangdong province. It has approximately 5,000 members as of 2022 and maintains close ties with Ngee Ann Kongsi.",
   },
@@ -151,7 +156,7 @@ export const huayKuan = [
     fax: "+65 6235 4681",
     email: "skthk@singnet.com.sg",
     website: "skthk.sg",
-    websiteUrl: "http://skthk.sg",
+    websiteUrl: "https://skthk.sg",
     description: "Founded in 1937, it serves Chinese from Guangdong province and represents a community that speaks Cantonese, Teochew, Hainanese, and Hakka. It is one of the founding members of the Singapore Federation of Chinese Clan Associations (SFCCA).",
   },
   {
@@ -160,6 +165,7 @@ export const huayKuan = [
     shortName: "NHF",
     dialect: "hakka",
     dialectLabel: "Hakka (Kejia)",
+    founded: 1929, // nhf.sg/history
     color: "#845A15",
     icon: "🌾",
     pin: { x: 322, y: 179 },
@@ -168,7 +174,7 @@ export const huayKuan = [
     fax: "+65 6221 6898",
     email: "nykcg@singnet.com.sg",
     website: "nhf.sg",
-    websiteUrl: "http://nhf.sg",
+    websiteUrl: "https://nhf.sg",
     description: "The Hakka association (also known as Nanyang Khek Community Guild), representing approximately 8% of Singapore's Chinese population, is headquartered at Peck Seah Street in Tanjong Pagar.",
   },
   {
@@ -181,8 +187,13 @@ export const huayKuan = [
     color: "#2E5E7E",
     icon: "🌊",
     pin: { x: 355, y: 162 },
-    address: "47 Beach Road, Singapore 189683",
-    tel: ["+65 6336 0682"],
+    address: "47 Beach Road, #06-01/02, Singapore 189683",
+    tel: ["+65 6336 3457", "+65 6336 1971"],
+    whatsapp: "+65 9177 6984",
+    email: "secretary@hainan.org.sg",
+    website: "hainan.org.sg",
+    websiteUrl: "https://hainan.org.sg",
+    hours: "Mon–Fri, 9AM–7PM · Sat–Sun, 9AM–1PM · Closed PH",
     description: "One of the oldest registered societies in Singapore, founded in 1854 by clansmen from Qiongzhou (Hainan). Its name was officially changed from Kiung Chow Hwee Kuan to Hainan Hwee Kuan in 1994 to reflect the creation of Hainan province in China.",
   },
   {
@@ -191,20 +202,25 @@ export const huayKuan = [
     shortName: "Foochow",
     dialect: "foochow",
     dialectLabel: "Fuzhou (Foochow / Hock Chew)",
+    founded: 1910, // foochow.org, 会馆简介
     color: "#7A3F28",
     icon: "🏛️",
     pin: { x: 340, y: 152 },
     address: "21 Tyrwhitt Road, #04-01 Foochow Building, Singapore 207530",
     tel: ["+65 6293 9852"],
-    hallRental: ["+65 6396 5295", "+65 6293 4666"],
+    hallRental: ["+65 6396 5295", "+65 8875 3476"],
     fax: "+65 6292 7886",
     email: "sfa@foochow.org",
     website: "foochow.org",
-    websiteUrl: "http://foochow.org",
+    websiteUrl: "https://foochow.org",
     description: "The association for the Fuzhou-speaking community, housed in the Foochow Building on Tyrwhitt Road in Jalan Besar.",
   },
 ];
 
+
+// The umbrella body. sfcca.sg blocks automated visits; its organisation-structure
+// page gives this number in search results (25 Dec 2026).
+export const sfcca = { tel: "+65 6354 4078", website: "sfcca.sg", websiteUrl: "https://sfcca.sg" };
 
 export const lessons = {
   hokkien: {

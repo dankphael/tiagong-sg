@@ -34,7 +34,7 @@ export default function DeleteMine({ id, what, isRecording, earned, onDeleted })
     );
   }
   return (
-    <div role="alertdialog" aria-labelledby={`del-${id}`} style={{ flex: "1 1 100%", padding: 14, borderRadius: "var(--radius-sharp)", background: "#FDF1EF", border: "2px solid #A3271F" }}>
+    <div role="alertdialog" aria-labelledby={`del-${id}`} style={{ flex: "1 1 100%", padding: "14px 0", borderBlock: "1px solid #A3271F" }}>
       <p id={`del-${id}`} style={{ margin: "0 0 12px", fontSize: "1.0625rem", lineHeight: 1.5, color: "#1B1511" }}>
         <strong lang="zh-Hans" style={{ ...zh, display: "block" }}>{isRecording ? "确定要删除这个录音吗？" : "确定要删除吗？"}删除以后不能恢复。</strong>
         <strong>Delete this {isRecording ? "recording" : "contribution"}?</strong>{" "}You can&apos;t get it back.

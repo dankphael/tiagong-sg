@@ -17,7 +17,7 @@ import { countRecording } from "@/lib/referralClient";
 // you. Yes: each clip is public as soon as it's sent. No: only the family
 // member and our checkers ever hear it. Consent is asked each time the link is opened.
 
-const CREAM = "#FFF8EE";
+const CREAM = "var(--color-bg)";
 const INK = "#1B1511";
 
 function Shell({ children, scale, setScale, progress, title }) {
@@ -145,14 +145,14 @@ export default function FamilyRecordPage() {
     }
   }
   const askDelete = clip => (
-    <div role="alertdialog" aria-labelledby="delete-title" style={{ marginTop: 12, padding: 16, borderRadius: "var(--radius-sharp)", background: "var(--folio)", border: "2px solid #A3271F" }}>
+    <div role="alertdialog" aria-labelledby="delete-title" style={{ marginTop: 12, padding: "16px 0", borderBlock: "1px solid #A3271F" }}>
       <p id="delete-title" style={{ ...t20, fontWeight: 700 }}>
         <span style={{ ...zh, display: "block" }}>确定要删除“{clip.word.characters}”的录音吗？删除以后不能恢复。</span>
         Delete your recording of {clip.word.characters}? You can&apos;t get it back.
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <button type="button" disabled={deleting} onClick={() => remove(clip)} style={{ ...bigButton, background: "#A3271F", color: "white" }}>删除 Delete</button>
-        <button type="button" autoFocus disabled={deleting} onClick={() => { setAsking(null); setDeleteNote(null); }} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "2px solid #CDBFA8" }}>不删除 Keep it</button>
+        <button type="button" autoFocus disabled={deleting} onClick={() => { setAsking(null); setDeleteNote(null); }} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)" }}>不删除 Keep it</button>
       </div>
     </div>
   );
@@ -166,7 +166,7 @@ export default function FamilyRecordPage() {
     setData(null); setAttempt(a => a + 1);
   }
   const someoneElse = changing ? (
-    <div role="alertdialog" aria-labelledby="change-title" style={{ marginTop: 16, padding: 16, borderRadius: "var(--radius-sharp)", background: "var(--folio)", border: "2px solid #2F6B5A" }}>
+    <div role="alertdialog" aria-labelledby="change-title" style={{ marginTop: 16, padding: "16px 0", borderBlock: "1px solid #2F6B5A" }}>
       <p id="change-title" style={{ ...t20, fontWeight: 700 }}><span style={{ ...zh, display: "block" }}>现在换别人录音了吗？</span>Is someone else recording now?</p>
       <p style={t20}>
         <span style={{ ...zh, display: "block" }}>新来的人要自己同意，所以我们会再问一次这些问题。这部手机不会再显示之前的录音。{maker.zh}还是可以删除那些录音。</span>
@@ -174,7 +174,7 @@ export default function FamilyRecordPage() {
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <button type="button" onClick={startAgain} style={{ ...bigButton, background: "#2F6B5A", color: "white" }}>是，重新开始 Yes, start again</button>
-        <button type="button" autoFocus onClick={() => setChanging(false)} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "2px solid #CDBFA8" }}>不是，还是我 No, it&apos;s still me</button>
+        <button type="button" autoFocus onClick={() => setChanging(false)} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)" }}>不是，还是我 No, it&apos;s still me</button>
       </div>
     </div>
   ) : (
@@ -216,7 +216,7 @@ export default function FamilyRecordPage() {
           <button type="button" onClick={() => setScreen("voice")} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>
             <span><span style={zh}>我已满18岁，同意</span><br />I&apos;m 18 or older and I agree</span>
           </button>
-          <button type="button" onClick={() => setScreen("child")} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "2px solid #CDBFA8", fontSize: 22 * scale }}>
+          <button type="button" onClick={() => setScreen("child")} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)", fontSize: 22 * scale }}>
             <span><span style={zh}>我未满18岁</span><br />I&apos;m under 18</span>
           </button>
         </div>
@@ -229,7 +229,7 @@ export default function FamilyRecordPage() {
       <Shell scale={scale} setScale={setScale}>
         <h1 style={{ ...t20, ...zh, fontSize: 26 * scale, fontWeight: 700 }}>{data.place ? "请让大人来录音。谢谢！" : "请让家里的大人来录音。谢谢！"}</h1>
         <p style={t20}>{data.place ? "Please ask an adult to record. Thank you!" : "Please ask an adult in your family to record. Thank you!"}</p>
-        <button type="button" onClick={() => setScreen("hello")} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "2px solid #CDBFA8" }}>返回 Back</button>
+        <button type="button" onClick={() => setScreen("hello")} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)" }}>返回 Back</button>
       </Shell>
     );
   }
@@ -263,7 +263,7 @@ export default function FamilyRecordPage() {
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <button type="button" disabled={sending} onClick={() => answer(true)} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>可以 Yes</button>
-          <button type="button" disabled={sending} onClick={() => answer(false)} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "2px solid #CDBFA8", fontSize: 22 * scale }}>不可以 No</button>
+          <button type="button" disabled={sending} onClick={() => answer(false)} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)", fontSize: 22 * scale }}>不可以 No</button>
         </div>
         {note && <p role="alert" style={{ ...t20, color: "#A3271F", marginTop: 12 }}>{note}</p>}
       </Shell>
@@ -343,18 +343,18 @@ export default function FamilyRecordPage() {
         )}
         {note && note !== "got" && <p role="alert" style={{ ...t20, color: "#A3271F", textAlign: "center", marginTop: 12 }}>{note}</p>}
         {leaving && unsent && (
-          <div role="alertdialog" aria-labelledby="leave-title" style={{ marginTop: 16, padding: 16, borderRadius: "var(--radius-sharp)", background: "var(--folio)", border: "2px solid #2F6B5A" }}>
+          <div role="alertdialog" aria-labelledby="leave-title" style={{ marginTop: 16, padding: "16px 0", borderBlock: "1px solid #2F6B5A" }}>
             <p id="leave-title" style={{ ...t20, fontWeight: 700 }}><span style={{ ...zh, display: "block" }}>先发送这个录音，好吗？</span>Send this one first?</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <button type="button" autoFocus disabled={sending} onClick={() => send(rec.clip, leaving)} style={{ ...bigButton, background: "#2F6B5A", color: "white" }}>发送 Send it</button>
-              <button type="button" disabled={sending} onClick={() => leave(leaving)} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "2px solid #CDBFA8" }}>不发送 Don&apos;t send it</button>
+              <button type="button" disabled={sending} onClick={() => leave(leaving)} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)" }}>不发送 Don&apos;t send it</button>
             </div>
           </div>
         )}
         {quiet && deleteResult}
         {quiet && !changing && last && (asking === last.id ? askDelete(last) : (
           <button type="button" onClick={() => { setAsking(last.id); setDeleteNote(null); }}
-            style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", marginTop: 16, background: "var(--folio)", color: "#A3271F", border: "2px solid #A3271F55" }}>
+            style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", marginTop: 16, background: "var(--folio)", color: "#A3271F", border: "1px solid #A3271F" }}>
             <span><span style={zh}>删除刚才“{last.word.characters}”的录音</span><br />Delete the last one ({last.word.characters})</span>
           </button>
         ))}
@@ -362,9 +362,9 @@ export default function FamilyRecordPage() {
         {/* While recording there's one button on screen: Stop. */}
         {!recording && !leaving && !asking && !changing && <div style={{ display: "flex", justifyContent: "space-between", marginTop: "auto", paddingTop: 24, gap: 12 }}>
           <button type="button" onClick={() => tryLeave("skip")} disabled={sending || note === "got" || words.length < 2}
-            style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "var(--folio)", color: INK, border: "2px solid #CDBFA8" }}>下一个词 Next word →</button>
+            style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "var(--folio)", color: INK, border: "1px solid var(--ink)" }}>下一个词 Next word →</button>
           <button type="button" onClick={() => tryLeave("stop")} disabled={sending || note === "got"}
-            style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "var(--folio)", color: INK, border: "2px solid #CDBFA8" }}>停一下 Stop for now</button>
+            style={{ ...bigButton, minHeight: 56, fontSize: "1.25rem", background: "var(--folio)", color: INK, border: "1px solid var(--ink)" }}>停一下 Stop for now</button>
         </div>}
       </Shell>
     );
@@ -401,13 +401,13 @@ export default function FamilyRecordPage() {
           </p>
           <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {sent.map(c => (
-              <li key={c.id} style={{ borderTop: "1px solid #CDBFA8", padding: "10px 0" }}>
+              <li key={c.id} style={{ borderTop: "1px solid var(--rule-strong)", padding: "10px 0" }}>
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px 12px" }}>
                   <span style={{ ...t20, margin: 0, minWidth: 0 }}><strong lang="zh-Hant" style={{ ...zh, fontSize: 26 * scale }}>{c.word.characters}</strong> {c.word.english}</span>
                   {asking !== c.id && (
                     <button type="button" disabled={deleting} onClick={() => { setAsking(c.id); setDeleteNote(null); }}
                       aria-label={`删除 Delete ${c.word.characters}`}
-                      style={{ minHeight: 56, padding: "0 16px", borderRadius: "var(--radius-sharp)", flexShrink: 0, marginLeft: "auto", background: "var(--folio)", color: "#A3271F", border: "2px solid #A3271F55", fontSize: "1.125rem", fontWeight: 700, fontFamily: "inherit", cursor: "pointer" }}>删除 Delete</button>
+                      style={{ minHeight: 56, padding: "0 16px", borderRadius: "var(--radius-sharp)", flexShrink: 0, marginLeft: "auto", background: "var(--folio)", color: "#A3271F", border: "1px solid #A3271F", fontSize: "1.125rem", fontWeight: 700, fontFamily: "inherit", cursor: "pointer" }}>删除 Delete</button>
                   )}
                 </div>
                 {asking === c.id && askDelete(c)}

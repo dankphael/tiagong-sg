@@ -9,7 +9,7 @@ import { ensureGuidelines } from "@/lib/guidelines";
 // admins: characters, romanisation and meaning in one form, already filled
 // in. Server: api/review/fix. `entry` is the dictionary.json entry.
 const label = { display: "block", fontSize: "0.9375rem", fontWeight: 700, color: "#1B1511", margin: "0 0 4px" };
-const input = { width: "100%", minHeight: 48, fontSize: "1.0625rem", padding: "8px 12px", borderRadius: "var(--radius-sharp)", border: "1.5px solid #CDBFA8", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box", background: "var(--folio)", color: "#1B1511" };
+const input = { width: "100%", minHeight: 48, fontSize: "1.0625rem", padding: "8px 12px", borderRadius: "var(--radius-sharp)", border: "1px solid var(--rule-strong)", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box", background: "var(--folio)", color: "#1B1511" };
 const btn = { minHeight: 48, padding: "0 18px", borderRadius: "var(--radius-sharp)", fontSize: "1rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 };
 
 export default function QuickFix({ entry }) {
@@ -56,7 +56,7 @@ export default function QuickFix({ entry }) {
     );
   }
   return (
-    <form onSubmit={save} aria-label="Fix this word" style={{ background: "#F4EDE1", border: "1px solid #E3D7C3", borderRadius: "var(--radius-sharp)", padding: 16, marginBottom: 16 }}>
+    <form onSubmit={save} aria-label="Fix this word" style={{ borderBlock: "1px solid var(--rule)", padding: "16px 0", marginBottom: 16 }}>
       <label style={label} htmlFor="fix-characters">Characters</label>
       <input id="fix-characters" lang="zh" maxLength={60} value={form.characters} onChange={set("characters")} style={{ ...input, fontFamily: "var(--font-chinese)", fontSize: "1.375rem" }} />
       <label style={label} htmlFor="fix-romanisation">Romanisation</label>
@@ -70,7 +70,7 @@ export default function QuickFix({ entry }) {
       </p>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
         <button type="submit" disabled={!changed || saving} style={{ ...btn, background: "#2F6B5A", color: "white", border: "none", opacity: !changed || saving ? 0.55 : 1 }}>{saving ? "Saving…" : "Save fix"}</button>
-        <button type="button" disabled={saving} onClick={() => { setOpen(false); setForm(was); setNote(""); }} style={{ ...btn, background: "var(--folio)", color: "#1B1511", border: "1.5px solid #CDBFA8" }}>Cancel</button>
+        <button type="button" disabled={saving} onClick={() => { setOpen(false); setForm(was); setNote(""); }} style={{ ...btn, background: "var(--folio)", color: "#1B1511", border: "1px solid var(--rule-strong)" }}>Cancel</button>
       </div>
     </form>
   );
