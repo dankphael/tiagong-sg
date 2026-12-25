@@ -1,4 +1,5 @@
 import { query } from '@/lib/db';
+import { memberRef } from '@/lib/memberCode';
 import { hasActiveSession, requireAuth, sessionCacheHeaders } from '@/lib/auth';
 import { weekStartUtc } from '@/lib/sgWeek';
 import { dialects } from '@/data/staticData';
@@ -11,7 +12,7 @@ import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
 // Gender and family names are for signed-in members only (it picks the avatar).
 function rowToEntry(row, signedIn) {
   return {
-    userId: row.id,
+    userId: memberRef(row.id, signedIn),
     name: publicName(row, undefined, { signedIn }),
     // false when the member shows a nickname or no name.
     linkable: linksToProfile(row),

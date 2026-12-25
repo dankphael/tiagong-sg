@@ -1,4 +1,5 @@
 import { query } from '@/lib/db';
+import { memberRef } from '@/lib/memberCode';
 import { creditColumns } from '@/lib/publicName';
 import { publicCredit } from '@/lib/publicCredit';
 import { hasActiveSession, sessionCacheHeaders } from '@/lib/auth';
@@ -37,7 +38,7 @@ export async function GET(req) {
       // credit. The raw name fields don't leave the server.
       const credit = publicCredit(row, 'a contributor', { signedIn });
       row.contributor_name = credit.name;
-      row.contributor_id = credit.userId;
+      row.contributor_id = memberRef(credit.userId, signedIn);
       delete row.family_link_id; delete row.clip_source;
       delete row.member_id; delete row.first_name; delete row.last_name;
       delete row.credit_name_mode; delete row.credit_alias;

@@ -1,7 +1,8 @@
 'use client';
 
 import { Landmark, MapPin, Phone, MessageCircle, Printer, Clock, Mail, Globe, Building2 } from "lucide-react";
-import { huayKuan } from "@/data/staticData";
+import Link from "next/link";
+import { dialects, huayKuan } from "@/data/staticData";
 import Signboard from "@/components/Signboard";
 import Image from "next/image";
 
@@ -22,6 +23,18 @@ function ContactButton({ icon: Icon, label, detail, ...props }) {
       <span className="assoc-contact-label">{label}</span>
       <span className="assoc-contact-detail">{detail}</span>
     </a>
+  );
+}
+
+// Not for Foochow: we don't teach it.
+function DialectLinks({ id }) {
+  const d = dialects.find(x => x.id === id);
+  if (!d) return null;
+  return (
+    <div className="assoc-learn">
+      <Link href={`/learn/${d.id}`}>Learn {d.name} →</Link>
+      <Link href={`/record/start/${d.id}`} prefetch={false}>Record {d.name} words →</Link>
+    </div>
   );
 }
 
@@ -85,6 +98,7 @@ export default function AssociationsPage() {
               {hk.email && <ContactButton icon={Mail} label="Email" detail={hk.email} href={`mailto:${hk.email}`} />}
               {hk.website && <ContactButton icon={Globe} label="Website" detail={hk.website} href={hk.websiteUrl} target="_blank" rel="noopener noreferrer" />}
             </div>
+            <DialectLinks id={hk.dialect} />
           </div>
         ))}
       </div>
@@ -97,7 +111,7 @@ export default function AssociationsPage() {
 
       {/* Non-affiliation disclaimer */}
       <div style={{ marginTop: 16, padding: "16px 22px", background: "#FBF2F0", borderRadius: 14, border: "1px solid #E9D3CD", fontSize: "0.9375rem", color: "#7A5C55", lineHeight: 1.7 }}>
-        <strong style={{ color: "#8A3324" }}>Disclaimer:</strong> tiagongSG is an independent, community-driven social project. We are <strong>not affiliated with, endorsed by, or officially connected to</strong> any of the huay kuan listed above, the Singapore Federation of Chinese Clan Associations (SFCCA), or any of their member associations. All association details are shared for public reference and heritage-awareness purposes only. If you represent one of these organisations and would like something corrected or removed, please reach out to us.
+        <strong style={{ color: "#8A3324" }}>Disclaimer:</strong> tiagongSG is an independent, community-driven social project. We are <strong>not affiliated with, endorsed by, or officially connected to</strong> any of the huay kuan listed above, the Singapore Federation of Chinese Clan Associations (SFCCA), or any of their member associations. All association details are shared for public reference and heritage-awareness purposes only. If you represent one of these organisations and would like something corrected or removed, please <Link href="/about#contact" style={{ color: "#A3271F", fontWeight: 700, textDecoration: "underline", padding: "10px 0" }}>reach out to us</Link>.
       </div>
     </div>
   );
