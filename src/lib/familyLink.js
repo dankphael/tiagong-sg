@@ -142,6 +142,15 @@ export function wordCards(ids, dialect) {
   return ids.map(id => wordCard(id, dialect)).filter(Boolean);
 }
 
+// Words a member chose for a link (/family?words=…): real, recordable words
+// in that dialect, in the order given, no repeats. Null if any of them isn't.
+export function chosenWords(ids, dialect) {
+  if (!Array.isArray(ids) || !ids.length || ids.length > MAX_CLIPS) return null;
+  const out = [...new Set(ids)];
+  const ok = id => typeof id === 'string' && !!wordCard(id, dialect) && (isSprintId(id) || getEntry(id)?.dialect === dialect);
+  return out.every(ok) ? out : null;
+}
+
 // A speaker's optional nickname (ops/community/review-queue-rules.md):
 // up to 30 characters, no line breaks or control characters, and nothing
 // that looks like a phone number. On family links it's public as soon as

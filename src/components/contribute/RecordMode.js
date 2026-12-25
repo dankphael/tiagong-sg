@@ -116,7 +116,7 @@ export default function RecordMode({ onExit }) {
         Not sure how it&apos;s spelled? That&apos;s fine: your voice matters most. <Link href="/how-we-write">How we write dialects</Link>
       </p>
       <p className="flow-xp">
-        Each recording earns <strong>+{XP.now} XP</strong> now{currentUser?.voicePrivate ? "" : <> and <strong>+{XP.confirmed}</strong> when someone upvotes it</>}. Your first contribution each day keeps your streak going.
+        Each recording earns <strong>+{XP.now} points</strong> now{currentUser?.voicePrivate ? "" : <> and <strong>+{XP.confirmed}</strong> when someone upvotes it</>}. Your first contribution each day keeps your streak going.
       </p>
     </section>
   );

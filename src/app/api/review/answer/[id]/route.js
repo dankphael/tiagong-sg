@@ -1,7 +1,7 @@
 import { query, withTransaction } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
-import { clawbackXp } from '@/lib/contribXp';
-import { REVIEW_XP, UNDO_WINDOW_MS } from '@/lib/review';
+import { clawbackXp, undoCheckXp } from '@/lib/contribXp';
+import { UNDO_WINDOW_MS } from '@/lib/review';
 
 // DELETE — "上一个 Back": the checker undoes their own answer within 30
 // minutes. Its recording (if any) goes too, and the XP comes back off.
@@ -31,8 +31,7 @@ export async function DELETE(req, { params }) {
         await client.query(`DELETE FROM contributions WHERE id = $1 AND user_id = $2`, [review.recording_id, decoded.userId]);
       }
       await client.query(`DELETE FROM entry_reviews WHERE id = $1`, [review.id]);
-      await client.query(`UPDATE users SET xp = GREATEST(0, xp - $1) WHERE id = $2`, [REVIEW_XP, decoded.userId]);
-      await client.query(`INSERT INTO xp_events (user_id, amount, source) VALUES ($1, $2, $3)`, [decoded.userId, -REVIEW_XP, `review_undo:${review.id}`]);
+      await undoCheckXp(client, decoded.userId, review.id);
     });
     return Response.json({ undone: true });
   } catch (err) {

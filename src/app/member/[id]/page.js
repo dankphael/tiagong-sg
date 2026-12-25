@@ -37,9 +37,14 @@ export default function MemberPage() {
     let cancelled = false;
     const token = localStorage.getItem('auth_token');
     fetch(`/api/users/${params.id}/public`, token ? { headers: { Authorization: `Bearer ${token}` } } : undefined)
-      .then(r => r.ok ? r.json() : null)
+      .then(r => (r.ok || r.status === 401 ? r.json() : null))
       .catch(() => null)
-      .then(data => { if (!cancelled) setResult({ key, profile: data }); });
+      .then(data => {
+        if (cancelled) return;
+        // An old link with a number in it: show the private address instead.
+        if (data?.code && data.code !== params.id) window.history.replaceState(null, '', `/member/${data.code}`);
+        setResult({ key, profile: data });
+      });
     return () => { cancelled = true; };
   }, [params.id, key, ready]);
 
@@ -48,6 +53,16 @@ export default function MemberPage() {
       <div style={{ maxWidth: 640, margin: '0 auto', padding: '48px 24px' }}>
         <div className="shimmer" style={{ height: 160, borderRadius: 20, background: '#EBE1CF', marginBottom: 20 }} />
         <div className="shimmer" style={{ height: 80, borderRadius: 14, background: '#EBE1CF' }} />
+      </div>
+    );
+  }
+
+  if (profile?.signInToSee) {
+    return (
+      <div style={{ maxWidth: 640, margin: '0 auto', padding: '64px 24px', textAlign: 'center' }}>
+        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: "1.75rem", color: 'var(--color-text)', marginBottom: 8 }}>Sign in to see this member</h1>
+        <p style={{ color: 'var(--color-text-secondary)', fontSize: "1rem", marginBottom: 20 }}>Member pages at this kind of address are for signed-in members.</p>
+        <Link href={`/signin?next=${encodeURIComponent(`/member/${params.id}`)}`} className="btn-primary btn-lg" style={{ textDecoration: 'none' }}>Sign in</Link>
       </div>
     );
   }
@@ -62,7 +77,7 @@ export default function MemberPage() {
     );
   }
 
-  const isOwn = currentUser?.id === profile.id;
+  const isOwn = !!currentUser && currentUser.id === profile.id;
   const level = getLevel(profile.xp);
   const badges = computeBadges(profile.contributions, { xp: profile.xp, streak: profile.streak, isCustodian: (profile.custodianDialects || []).length > 0, role: profile.role });
   const memberDialects = (profile.custodianDialects || []).map(id => dialects.find(d => d.id === id)).filter(Boolean);
@@ -74,10 +89,10 @@ export default function MemberPage() {
     <div style={{ maxWidth: 640, margin: '0 auto', padding: '32px 20px' }}>
       <div className="card" style={{ padding: 32, marginBottom: 20, textAlign: 'center' }}>
         <div style={{ fontSize: "3.5rem", marginBottom: 10 }}>{getAvatar(profile.gender, profile.role)}</div>
-        <div style={{ fontFamily: 'var(--font-serif)', fontSize: "1.625rem", color: 'var(--color-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, flexWrap: 'wrap' }}>
+        <h1 style={{ margin: 0, fontWeight: 600, fontFamily: 'var(--font-serif)', fontSize: "1.625rem", color: 'var(--color-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, flexWrap: 'wrap' }}>
           {profile.firstName} {profile.lastName}
           {profile.verified && <span style={{ color: '#7A5718', fontSize: "1.125rem" }} title="Verified">✓</span>}
-        </div>
+        </h1>
         {profile.languageInterest && (
           <div style={{ fontSize: "0.875rem", color: 'var(--color-text-muted)', marginTop: 4 }}>Learning {profile.languageInterest}</div>
         )}
@@ -110,7 +125,7 @@ export default function MemberPage() {
       {profile.signInForMore && (
         <div className="card" style={{ padding: 24, marginBottom: 20, textAlign: 'center' }}>
           <p style={{ fontSize: "0.9375rem", color: 'var(--color-text)', margin: '0 0 14px' }}>Members can read more about each other here.</p>
-          <Link href={`/signin?next=${encodeURIComponent(`/member/${profile.id}`)}`} className="btn-primary" style={{ textDecoration: 'none' }}>Sign in to see more</Link>
+          <Link href={`/signin?next=${encodeURIComponent(`/member/${profile.code}`)}`} className="btn-primary" style={{ textDecoration: 'none' }}>Sign in to see more</Link>
         </div>
       )}
 
@@ -153,11 +168,8 @@ export default function MemberPage() {
           )}
         </div>
 
-        <div className="card" style={{ padding: 20 }}>
+        {totalContributions > 0 && <div className="card" style={{ padding: 20 }}>
           <div style={{ fontSize: "0.875rem", fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Contributing</div>
-          {totalContributions === 0 ? (
-            <div style={{ fontSize: "0.875rem", color: 'var(--color-text-faint)' }}>No contributions yet.</div>
-          ) : (
             <>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
                 <PenLine size={16} color="#A3271F" />
@@ -169,8 +181,7 @@ export default function MemberPage() {
                 ))}
               </div>
             </>
-          )}
-        </div>
+        </div>}
       </div>
     </div>
   );

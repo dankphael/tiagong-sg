@@ -1,4 +1,5 @@
 import { query } from '@/lib/db';
+import { memberRef } from '@/lib/memberCode';
 import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
 import { publicCredit } from '@/lib/publicCredit';
 
@@ -47,7 +48,7 @@ export async function GET(req) {
         // or none),
         // not the name saved when they contributed; family and guest
         // recordings keep their saved credit.
-        userId: credit.userId,
+        userId: memberRef(credit.userId, false),
         name: credit.name,
         dialect: r.dialect,
         wordId: r.word_id,
@@ -56,7 +57,7 @@ export async function GET(req) {
       ...members.rows.map(r => ({
         kind: 'new_member',
         label: 'joined tiagongSG',
-        userId: linksToProfile(r) ? r.id : null,
+        userId: linksToProfile(r) ? memberRef(r.id, false) : null,
         // First name only for "joined", as before, unless they chose otherwise.
         name: publicName({ ...r, last_name: null }, 'A new member'),
         dialect: r.dialect_group || null,

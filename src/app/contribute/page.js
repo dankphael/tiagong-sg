@@ -16,6 +16,7 @@ import Signboard from "@/components/Signboard";
 import ContributionModal from "@/components/ContributionModal";
 import AddWordFlow from "@/components/contribute/AddWordFlow";
 import SignedOutStudio, { MicTestCard } from "@/components/contribute/SignedOutStudio";
+import PointsTable from "@/components/contribute/PointsTable";
 import RecordMode from "@/components/contribute/RecordMode";
 import DeleteMine from "@/components/contribute/DeleteMine";
 
@@ -208,10 +209,10 @@ export default function ContributePage({ searchParams }) {
   ];
 
   return (
-    <div className="contribute-page">
-      <Signboard className="page-signboard" chinese="一字一音" eyebrow="Add what you know" title="Contribute">
+    <div className={`contribute-page${currentUser ? "" : " contribute-page--guest"}`}>
+      {currentUser && <Signboard className="page-signboard" chinese="一字一音" eyebrow="Add what you know" title="Contribute">
         This dictionary is written by everyone who speaks it. Every word, recording and example you add is credited to you and earns Builder points.
-      </Signboard>
+      </Signboard>}
 
       {/* Signed out, how to record comes first; these follow it. */}
       {currentUser && <CheckWordsCard />}
@@ -260,7 +261,7 @@ export default function ContributePage({ searchParams }) {
                 <span>{goal >= WEEKLY_RECORDING_GOAL ? "Weekly goal done!" : `Record ${WEEKLY_RECORDING_GOAL} this week`}</span>
               </div>
             </div>
-            {atCap && <p className="standing-cap">You&apos;ve earned today&apos;s {DAILY_SUBMIT_XP_CAP} right-away XP. Keep going: the rest still pays when your work is confirmed.</p>}
+            {atCap && <p className="standing-cap">You&apos;ve earned today&apos;s {DAILY_SUBMIT_XP_CAP} right-away points. Keep going: the rest still pays when your work is confirmed.</p>}
           </section>
 
           <h2 className="contribute-heading">Pick a task</h2>
@@ -286,8 +287,10 @@ export default function ContributePage({ searchParams }) {
 
           <MicTestCard after={<button type="button" className="btn-primary" onClick={openRecord}><span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)" }}>录一个词</span> <span style={{ whiteSpace: "nowrap" }}>Record a word</span></button>} />
 
+          <PointsTable />
+
           <details className="card rewards-details">
-            <summary>How Builder points work</summary>
+            <summary>More about Builder points</summary>
             <table>
               <thead><tr><th scope="col">You</th><th scope="col">Right away</th><th scope="col">Later</th></tr></thead>
               <tbody>

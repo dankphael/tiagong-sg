@@ -6,29 +6,13 @@ import { FamilyLinkIcon } from "@/components/icons";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import { withVia } from "@/lib/referralClient";
+import { NEUTRAL_CREDIT as NEUTRAL, whatsappHref, readTokens, authHeaders as auth, makeFamilyLink } from "@/lib/familyLinkClient";
 
 // Profile → "录音 Record with your family" (ops/tech/family-link.md).
 // A member makes a link for an older relative, sends it on WhatsApp, and
 // sees, plays and deletes every recording made through it. The token is
 // shown once by the server; this browser keeps a copy so it can be copied
 // again here while the link is open.
-const TOKENS_KEY = "tg_family_tokens";
-const NEUTRAL = "A tiagongSG family";
-// DRAFT for the CMO to replace.
-const whatsappText = (url, dialectName) =>
-  `Can you help me? Tap this link and say a few words in ${dialectName} for tiagongSG. It only takes a few minutes: ${url}`;
-
-function readTokens() {
-  try { return JSON.parse(localStorage.getItem(TOKENS_KEY) || "{}") || {}; } catch { return {}; }
-}
-function saveToken(id, token) {
-  try { localStorage.setItem(TOKENS_KEY, JSON.stringify({ ...readTokens(), [id]: token })); } catch {}
-}
-function auth(json) {
-  const h = { Authorization: `Bearer ${localStorage.getItem("auth_token")}` };
-  if (json) h["Content-Type"] = "application/json";
-  return h;
-}
 const STATUS = {
   pending: "Not public, waiting for a check",
   accepted: "Public",
@@ -100,54 +84,28 @@ export default function FamilyLinksCard() {
 
   async function make() {
     setBusy(true);
-    try {
-      const res = await fetch("/api/family-links", {
-        method: "POST", headers: auth(true),
-        body: JSON.stringify({
-          dialect, label: label.trim() || null,
-          creditMaker: credit === "name",
-          place: credit === "place" ? place.trim() || null : null,
-        }),
-      });
-      const d = await res.json().catch(() => ({}));
-      if (!res.ok) { showToast(d.error || "Couldn't make the link", "error"); return; }
-      saveToken(d.id, d.token);
-      setReady({
-        url: withVia(`${window.location.origin}${d.path}`), dialectName: dName(d.dialect),
-        credit: d.credit || NEUTRAL,
-      });
-      setMaking(false); setDialect(null); setLabel(""); setCredit("family"); setPlace("");
-      setReload(n => n + 1);
-    } catch {
-      showToast("Network error. Please try again.", "error");
-    } finally {
-      setBusy(false);
-    }
+    const { link: d, url, error } = await makeFamilyLink({
+      dialect, label: label.trim() || null,
+      creditMaker: credit === "name",
+      place: credit === "place" ? place.trim() || null : null,
+    });
+    setBusy(false);
+    if (error) { showToast(error, "error"); return; }
+    setReady({ url, dialectName: dName(d.dialect), credit: d.credit || NEUTRAL, max: d.max_clips });
+    setMaking(false); setDialect(null); setLabel(""); setCredit("family"); setPlace("");
+    setReload(n => n + 1);
   }
 
   // Closes this link and opens one for the next speaker. The server copies
   // only the dialect and the credit choice.
   async function nextPerson() {
     setBusy(true);
-    try {
-      const res = await fetch("/api/family-links", {
-        method: "POST", headers: auth(true),
-        body: JSON.stringify({ replaces: next.id, label: next.label.trim() || null }),
-      });
-      const d = await res.json().catch(() => ({}));
-      if (!res.ok) { setNext(n => ({ ...n, error: d.error || "Couldn't make the new link. Please try again." })); return; }
-      saveToken(d.id, d.token);
-      setReady({
-        url: withVia(`${window.location.origin}${d.path}`), dialectName: dName(d.dialect),
-        credit: d.credit || NEUTRAL, next: true,
-      });
-      setNext(null); setMaking(false);
-      setReload(n => n + 1);
-    } catch {
-      setNext(n => ({ ...n, error: "Network error. Please try again." }));
-    } finally {
-      setBusy(false);
-    }
+    const { link: d, url, error } = await makeFamilyLink({ replaces: next.id, label: next.label.trim() || null });
+    setBusy(false);
+    if (error) { setNext(n => ({ ...n, error })); return; }
+    setReady({ url, dialectName: dName(d.dialect), credit: d.credit || NEUTRAL, max: d.max_clips, next: true });
+    setNext(null); setMaking(false);
+    setReload(n => n + 1);
   }
 
   async function copy(url) {
@@ -196,7 +154,7 @@ export default function FamilyLinksCard() {
         <div style={{ background: quest.done ? "#EAFAF1" : "#FEF9E7", border: `1px solid ${quest.done ? "#2F6B5A40" : "#B7791F40"}`, borderRadius: 12, padding: "12px 14px", marginBottom: 14 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, fontSize: "0.9375rem", color: "#1B1511" }}>
             <strong>Quest: 3 family voices</strong>
-            <span>{quest.done ? `Done · +${quest.xp} XP` : `${Math.min(quest.voices, quest.goal)} of ${quest.goal} · +${quest.xp} XP`}</span>
+            <span>{quest.done ? `Done · +${quest.xp} points` : `${Math.min(quest.voices, quest.goal)} of ${quest.goal} · +${quest.xp} points`}</span>
           </div>
           <div role="progressbar" aria-valuemin={0} aria-valuemax={quest.goal} aria-valuenow={Math.min(quest.voices, quest.goal)} aria-label="Family voices"
             style={{ height: 10, borderRadius: 999, background: "#EBE1CF", overflow: "hidden", margin: "8px 0 6px" }}>
@@ -215,14 +173,14 @@ export default function FamilyLinksCard() {
           <div style={{ fontWeight: 700, fontSize: "1rem", color: "#1B1511", marginBottom: 6 }}>{ready.next ? "The next person's link is ready" : "Your link is ready"}</div>
           <div style={{ fontSize: "0.875rem", wordBreak: "break-all", color: "#1B1511", marginBottom: 10 }}>{ready.url}</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            <a href={`https://wa.me/?text=${encodeURIComponent(whatsappText(ready.url, ready.dialectName))}`} target="_blank" rel="noopener noreferrer" style={{ ...dark, background: "#2F6B5A", textDecoration: "none" }}>
+            <a href={whatsappHref(ready.url, ready.dialectName)} target="_blank" rel="noopener noreferrer" style={{ ...dark, background: "#2F6B5A", textDecoration: "none" }}>
               <Send size={16} aria-hidden="true" /> Send on WhatsApp
             </a>
             <button type="button" onClick={() => copy(ready.url)} style={light}><Copy size={16} aria-hidden="true" /> Copy link</button>
             <a href={ready.url} rel="noreferrer" style={{ ...light, textDecoration: "none" }}>Open on this phone</a>
           </div>
           <p style={{ fontSize: "0.875rem", color: "#5E4F3E", margin: "10px 0 0", lineHeight: 1.5 }}>
-            It works for 14 days or 40 recordings. If the speaker says yes, their recordings are public as soon as they send them. If they say no, only you and our checkers can hear them.
+            It works for 14 days or {ready.max} recordings. If the speaker says yes, their recordings are public as soon as they send them. If they say no, only you and our checkers can hear them.
             The credit will say &quot;{ready.credit}&quot;. The speaker can add their own nickname.
           </p>
         </div>

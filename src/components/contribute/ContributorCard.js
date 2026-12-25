@@ -30,7 +30,7 @@ export default function ContributorCard({ userId }) {
         <div>
           <div style={{ fontWeight: 700, fontSize: "1rem", color: "var(--color-text)" }}>{rank ? rank.name : "Not ranked yet"}</div>
           <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
-            {stats ? <>{xp} Builder XP{next ? ` · ${next.minXp - xp} to ${next.name}` : ""} · {stats.weekXp} this week</> : " "}
+            {stats ? <>{xp} Builder points{next ? ` · ${next.minXp - xp} to ${next.name}` : ""} · {stats.weekXp} this week</> : " "}
           </div>
         </div>
       </div>
