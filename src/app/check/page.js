@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, X, HelpCircle, Play } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
+import BackToSite from "@/components/BackToSite";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import { countRecording } from "@/lib/referralClient";
 
@@ -19,6 +20,8 @@ const INK = "#1B1511";
 const text20 = { fontSize: "1.25rem", color: INK, lineHeight: 1.45 };
 const smallLink = { background: "none", border: "none", fontFamily: "inherit", fontSize: "1.25rem", color: "#5E4F3E", textDecoration: "underline", cursor: "pointer", minHeight: 48, padding: "0 8px" };
 
+const MAIN = { background: "var(--vermilion)", color: "var(--folio)" };
+// The three answers keep a colour each, so they can be told apart at a glance.
 const ANSWER_STYLE = {
   correct: { background: "#2F6B5A", color: "white" },
   not_quite: { background: "#B7791F", color: "white" },
@@ -35,7 +38,8 @@ function authHeaders(json) {
 function Shell({ children, dialect, progress, ownHeading }) {
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 100, background: CREAM, overflowY: "auto" }}>
-      <div style={{ maxWidth: 520, margin: "0 auto", padding: "20px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
+      <div style={{ maxWidth: 520, margin: "0 auto", padding: "8px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
+        <BackToSite />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: 48, marginBottom: 8 }}>
           <div style={{ ...text20, fontWeight: 700 }}>{dialect ? `${dialect.chinese} ${dialect.name}` : "帮忙看字 Check words"}</div>
           {progress && <div style={{ ...text20, color: "#5E4F3E" }}>{progress}</div>}
@@ -85,7 +89,7 @@ export default function CheckPage() {
     return (
       <Shell>
         <p style={{ ...text20, fontSize: "1.375rem" }}>请先登入。<br />Please sign in first.</p>
-        <Link href="/signin?next=/check" style={{ ...bigButton, background: INK, color: CREAM, textDecoration: "none", marginTop: 16 }}>登入 Sign in</Link>
+        <Link href="/signin?next=/check" style={{ ...bigButton, ...MAIN, textDecoration: "none", marginTop: 16 }}>登入 Sign in</Link>
       </Shell>
     );
   }
@@ -117,7 +121,7 @@ export default function CheckPage() {
     return (
       <Shell dialect={dialect}>
         <p role="alert" style={{ ...text20, color: "#A3271F" }}>{loadError}</p>
-        <button type="button" onClick={() => load(dialectId)} style={{ ...bigButton, background: INK, color: CREAM, marginTop: 16 }}>再试 Try again</button>
+        <button type="button" onClick={() => load(dialectId)} style={{ ...bigButton, ...MAIN, marginTop: 16 }}>再试 Try again</button>
       </Shell>
     );
   }
@@ -159,7 +163,7 @@ export default function CheckPage() {
           )}
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <button type="button" disabled={saving} onClick={() => answerVoice(true)} style={{ ...bigButton, ...ANSWER_STYLE.correct }}>可以 Yes</button>
+          <button type="button" disabled={saving} onClick={() => answerVoice(true)} style={{ ...bigButton, ...MAIN }}>可以 Yes</button>
           <button type="button" disabled={saving} onClick={() => answerVoice(false)} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)" }}>不可以 No</button>
         </div>
         {saveError && <p role="alert" style={{ ...text20, color: "#A3271F" }}>{saveError}</p>}
@@ -181,7 +185,7 @@ export default function CheckPage() {
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 24 }}>
           {words.length > 0 && (
-            <button type="button" onClick={() => { setCheckedCount(0); load(dialectId); }} style={{ ...bigButton, ...ANSWER_STYLE.correct }}>再来十个 10 more</button>
+            <button type="button" onClick={() => { setCheckedCount(0); load(dialectId); }} style={{ ...bigButton, ...MAIN }}>再来十个 10 more</button>
           )}
           <Link href="/" style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)", textDecoration: "none" }}>今天到这里 Done for today</Link>
         </div>

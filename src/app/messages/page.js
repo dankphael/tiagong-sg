@@ -153,7 +153,7 @@ export default function MessagesPage({ searchParams }) {
                     </div>
                     <div className="request-actions">
                       <button type="button" className="btn-secondary" onClick={() => conn.declineRequest(r.id)}>Decline</button>
-                      <button type="button" className="btn-primary" style={{ background: "#2F6B5A" }} onClick={() => conn.acceptRequest(r.id)}>Accept</button>
+                      <button type="button" className="btn-primary" onClick={() => conn.acceptRequest(r.id)}>Accept</button>
                     </div>
                   </div>
                 ))}

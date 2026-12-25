@@ -54,7 +54,7 @@ export default function NeedsAFixPage() {
         Custodians&apos; answers sort first.
       </p>
       <button type="button" onClick={downloadCsv}
-        style={{ minHeight: 44, padding: "0 18px", borderRadius: "var(--radius-sharp)", background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", marginBottom: 16 }}>
+        style={{ minHeight: 44, padding: "0 18px", borderRadius: "var(--radius-sharp)", background: "var(--vermilion)", color: "var(--folio)", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", marginBottom: 16 }}>
         Download CSV for the CLO
       </button>
 

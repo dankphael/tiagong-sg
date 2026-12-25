@@ -6,7 +6,7 @@ import { Send } from "lucide-react";
 // "Send to family": opens the phone's share sheet with a pre-filled message
 // and the word's link (tagged ?from=share for the referral count). Without
 // a share sheet (most desktops), copies the message and link instead.
-export default function SendToFamily({ path, text, style, compact = false }) {
+export default function SendToFamily({ path, text, style }) {
   const [copied, setCopied] = useState(false);
 
   async function share() {
@@ -29,13 +29,7 @@ export default function SendToFamily({ path, text, style, compact = false }) {
   }
 
   return (
-    <button type="button" onClick={share}
-      style={{
-        display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
-        minHeight: 48, padding: compact ? "0 14px" : "0 20px", borderRadius: "var(--radius-sharp)",
-        background: "#2F6B5A", color: "white", border: "none", fontSize: "0.9375rem", fontWeight: 700,
-        cursor: "pointer", fontFamily: "inherit", ...style,
-      }}>
+    <button type="button" className="btn btn-rule btn-lg" onClick={share} style={style}>
       <Send size={16} aria-hidden="true" /> {copied ? "Copied. Paste it in your chat" : "Send to family"}
     </button>
   );

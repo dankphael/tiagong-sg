@@ -99,10 +99,10 @@ export default async function WordPage({ params }) {
         )}
 
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 24 }}>
-          <SendToFamily path={`/word/${w.id}`} text={wordShareText(w)} style={{ flex: "1 1 180px" }} />
           <Link href={`/dictionary?word=${encodeURIComponent(w.id)}`} className="btn btn-ink btn-lg" style={{ flex: "1 1 180px" }}>
             Hear it, add yours
           </Link>
+          <SendToFamily path={`/word/${w.id}`} text={wordShareText(w)} style={{ flex: "1 1 180px" }} />
         </div>
       </article>
 

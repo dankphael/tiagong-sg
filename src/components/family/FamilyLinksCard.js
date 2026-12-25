@@ -173,7 +173,7 @@ export default function FamilyLinksCard() {
           <div style={{ fontWeight: 700, fontSize: "1rem", color: "#1B1511", marginBottom: 6 }}>{ready.next ? "The next person's link is ready" : "Your link is ready"}</div>
           <div style={{ fontSize: "0.875rem", wordBreak: "break-all", color: "#1B1511", marginBottom: 10 }}>{ready.url}</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            <a href={whatsappHref(ready.url, ready.dialectName)} target="_blank" rel="noopener noreferrer" style={{ ...dark, background: "#2F6B5A", textDecoration: "none" }}>
+            <a href={whatsappHref(ready.url, ready.dialectName)} target="_blank" rel="noopener noreferrer" style={{ ...dark, textDecoration: "none" }}>
               <Send size={16} aria-hidden="true" /> Send on WhatsApp
             </a>
             <button type="button" onClick={() => copy(ready.url)} style={light}><Copy size={16} aria-hidden="true" /> Copy link</button>

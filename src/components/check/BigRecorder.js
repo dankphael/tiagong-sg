@@ -12,7 +12,8 @@ import { RecordMicIcon } from "@/components/icons";
 // no Send button and nothing is prepared for upload. `afterTest` shows once
 // a test has sound in it.
 // `startLabel`, `playLabel`: a test's own words for the first button and for
-// playing it back. The first button is red (record), Stop is dark.
+// playing it back. A test's buttons are outlined, so the page's own main button
+// stays the only red one; a real Record is red, and Stop is dark.
 // `checkSound`: before Send, say if the recording is silent. Sending still
 // works, because a soft voice can be misjudged.
 // `micHelp(kind)`: what to show instead of the short error when the
@@ -155,7 +156,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
 
       {state !== "review" && (
         <button type="button" onClick={state === "recording" ? stop : start} disabled={state === "asking"}
-          style={{ ...bigButton, minHeight: startLabel ? 56 : 96, ...(startLabel ? { fontSize: "1.125rem" } : {}), background: state === "recording" ? "#1B1511" : "#A3271F", color: "#FFF8EE" }}>
+          style={{ ...bigButton, minHeight: startLabel ? 56 : 96, ...(startLabel ? { fontSize: "1.125rem" } : {}), ...(state === "recording" ? { background: "#1B1511", color: "#FFF8EE" } : startLabel ? { background: "transparent", color: "#1B1511", border: "1px solid var(--ink)" } : { background: "var(--vermilion)", color: "var(--folio)" }) }}>
           {state === "recording"
             ? <><Square size={28} fill="currentColor" aria-hidden="true" /> 停 Stop</>
             : startLabel ? <><RecordMicIcon size={24} /> {startLabel}</>
@@ -185,7 +186,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
           <audio ref={audioRef} src={clip.url} controls style={{ width: "100%", height: 48 }} />
           {playLabel && (
             <button type="button" onClick={() => { const a = audioRef.current; if (a) { a.currentTime = 0; a.play().catch(() => {}); } }}
-              style={{ ...bigButton, minHeight: 56, fontSize: "1.125rem", background: "#2F6B5A", color: "white" }}>
+              style={{ ...bigButton, minHeight: 56, fontSize: "1.125rem", background: "var(--folio)", color: "#1B1511", border: "1px solid var(--ink)" }}>
               <Play size={20} fill="currentColor" aria-hidden="true" /> {playLabel}
             </button>
           )}
@@ -198,7 +199,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
           {note}
           {!local && (
             <button type="button" onClick={() => onSend(clip)} disabled={sending}
-              style={{ ...bigButton, background: "#2F6B5A", color: "white", opacity: sending ? 0.6 : 1 }}>
+              style={{ ...bigButton, background: "var(--vermilion)", color: "var(--folio)", opacity: sending ? 0.6 : 1 }}>
               <Send size={24} aria-hidden="true" /> 发送 Send
             </button>
           )}

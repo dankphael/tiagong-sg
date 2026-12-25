@@ -115,7 +115,7 @@ export default function GuidelinesPrompt() {
             <span lang="zh-Hans" style={zh}>以后再说</span>Not now
           </button>
           <button onClick={agree} disabled={saving}
-            style={{ flex: "2 1 180px", minHeight: 48, borderRadius: "var(--radius-sharp)", background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: saving ? "default" : "pointer", fontFamily: "inherit", opacity: saving ? 0.6 : 1 }}>
+            style={{ flex: "2 1 180px", minHeight: 48, borderRadius: "var(--radius-sharp)", background: "var(--vermilion)", color: "var(--folio)", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: saving ? "default" : "pointer", fontFamily: "inherit", opacity: saving ? 0.6 : 1 }}>
             <span lang="zh-Hans" style={zh}>{saving ? "正在保存…" : "我同意"}</span>{saving ? "Saving…" : "I agree"}
           </button>
         </div>

@@ -246,7 +246,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                             <X size={13} /> Decline
                           </button>
                           <button onClick={() => respondToProposal(m.id, "accept_meetup")}
-                            style={{ flex: 1, minHeight: 44, padding: "8px", borderRadius: "var(--radius-sharp)", background: "#2F6B5A", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                            style={{ flex: 1, minHeight: 44, padding: "8px", borderRadius: "var(--radius-sharp)", background: "var(--vermilion)", color: "var(--folio)", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                             <Check size={13} /> Accept
                           </button>
                         </div>
@@ -284,7 +284,7 @@ export default function ChatPanel({ currentUser, connections, openConnectionId, 
                     sendMessage("meetup_proposal", null, proposal);
                     setProposing(false);
                     setProposal({ date: "", time: "", place: "" });
-                  }} style={{ flex: 1, minHeight: 44, padding: "8px", borderRadius: "var(--radius-sharp)", background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>Propose Meetup</button>
+                  }} style={{ flex: 1, minHeight: 44, padding: "8px", borderRadius: "var(--radius-sharp)", background: "var(--vermilion)", color: "var(--folio)", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>Propose Meetup</button>
                 </div>
               </div>
             )}

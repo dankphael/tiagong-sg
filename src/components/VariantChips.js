@@ -82,7 +82,7 @@ function RemoveConfirm({ v, wordLabel, onKeep, onRemove }) {
       </p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
         <button ref={keepRef} type="button" onClick={onKeep}
-          style={{ ...big, background: "#2F6B5A", color: "white", border: "none" }}>Keep it</button>
+          style={{ ...big, background: "var(--folio)", color: "#1B1511", border: "1px solid var(--ink)" }}>Keep it</button>
         <button type="button" onClick={onRemove}
           style={{ ...big, background: "var(--folio)", color: "#A3271F", border: "2px solid #A3271F" }}>Take it down</button>
       </div>

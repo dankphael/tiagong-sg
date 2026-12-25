@@ -1,4 +1,7 @@
+import dictionary from '../../../../../public/dictionary.json';
 import { query } from '@/lib/db';
+import { countRecorded } from '@/lib/recordedCount';
+import { shareMergedVariants } from '@/lib/mergedWords';
 import { memberRef } from '@/lib/memberCode';
 import { creditColumns } from '@/lib/publicName';
 import { publicCredit } from '@/lib/publicCredit';
@@ -56,7 +59,7 @@ export async function GET(req) {
       variants[wordId].sort((a, b) => (b.score || 0) - (a.score || 0));
     }
 
-    return Response.json({ variants, newWords }, {
+    return Response.json({ variants, newWords, recorded: countRecorded(dictionary.words || [], shareMergedVariants(variants)) }, {
       status: 200,
       // Short TTL — most contribution types now publish instantly (see
       // api/contributions/route.js), and a submitter should see their own

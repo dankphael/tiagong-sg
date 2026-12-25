@@ -416,7 +416,7 @@ export function AppProvider({ children }) {
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data && data.variants) {
-          setOverlay({ variants: shareMergedVariants(data.variants || {}), newWords: Array.isArray(data.newWords) ? data.newWords : [] });
+          setOverlay({ variants: shareMergedVariants(data.variants || {}), newWords: Array.isArray(data.newWords) ? data.newWords : [], recorded: data.recorded || {} });
         }
       })
       .catch(() => {});

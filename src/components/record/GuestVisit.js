@@ -6,7 +6,6 @@ import { bigButton } from "@/components/check/BigRecorder";
 // Parts of a guest's visit on /record. Wording: the CMO's and CLO's,
 // ops/marketing/ux-handoff-copy.md sections 11 and 14.
 const INK = "#1B1511";
-const RED = "#A3271F";
 const outline = { ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)" };
 
 function Two({ zh, en, block = true }) {
@@ -15,7 +14,7 @@ function Two({ zh, en, block = true }) {
 
 // A question that opens in place, with two big answers. Moves focus to
 // itself and into view.
-export function Ask({ title, children, yes, no, onYes, onNo, busy, danger, scale }) {
+export function Ask({ title, children, yes, no, onYes, onNo, busy, scale }) {
   const ref = useRef(null);
   useEffect(() => {
     ref.current?.focus({ preventScroll: true });
@@ -27,7 +26,7 @@ export function Ask({ title, children, yes, no, onYes, onNo, busy, danger, scale
       <p style={{ ...text, fontWeight: 700 }}><Two zh={title[0]} en={title[1]} /></p>
       {children && <div style={text}>{children}</div>}
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <button type="button" onClick={onYes} disabled={busy} style={{ ...bigButton, minHeight: 60, background: danger ? RED : "#2F6B5A", color: "white", fontSize: 20 * scale }}><span><Two zh={yes[0]} en={yes[1]} block={false} /></span></button>
+        <button type="button" onClick={onYes} disabled={busy} style={{ ...bigButton, minHeight: 60, background: "var(--vermilion)", color: "var(--folio)", fontSize: 20 * scale }}><span><Two zh={yes[0]} en={yes[1]} block={false} /></span></button>
         <button type="button" onClick={onNo} disabled={busy} style={{ ...outline, minHeight: 60, fontSize: 20 * scale }}><span><Two zh={no[0]} en={no[1]} block={false} /></span></button>
       </div>
     </div>

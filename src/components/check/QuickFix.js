@@ -50,7 +50,7 @@ export default function QuickFix({ entry }) {
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} style={{ ...btn, width: "100%", background: "#1B1511", color: "#F4EDE1", border: "none", marginBottom: 16 }}>
+      <button type="button" onClick={() => setOpen(true)} style={{ ...btn, width: "100%", background: "var(--vermilion)", color: "var(--folio)", border: "none", marginBottom: 16 }}>
         <Wrench size={18} aria-hidden="true" /> Fix this word
       </button>
     );
@@ -69,7 +69,7 @@ export default function QuickFix({ entry }) {
         Your fix shows beside the word straight away. We then check it, and update the dictionary if it&apos;s right.
       </p>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-        <button type="submit" disabled={!changed || saving} style={{ ...btn, background: "#2F6B5A", color: "white", border: "none", opacity: !changed || saving ? 0.55 : 1 }}>{saving ? "Saving…" : "Save fix"}</button>
+        <button type="submit" disabled={!changed || saving} style={{ ...btn, background: "var(--vermilion)", color: "var(--folio)", border: "none", opacity: !changed || saving ? 0.55 : 1 }}>{saving ? "Saving…" : "Save fix"}</button>
         <button type="button" disabled={saving} onClick={() => { setOpen(false); setForm(was); setNote(""); }} style={{ ...btn, background: "var(--folio)", color: "#1B1511", border: "1px solid var(--rule-strong)" }}>Cancel</button>
       </div>
     </form>

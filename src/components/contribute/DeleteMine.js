@@ -42,7 +42,7 @@ export default function DeleteMine({ id, what, isRecording, earned, onDeleted })
       </p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
         <button type="button" autoFocus disabled={busy} onClick={() => { setAsking(false); setFailed(false); }}
-          style={{ ...button, flex: "1 1 130px", background: "#2F6B5A", color: "white", border: "none" }}>
+          style={{ ...button, flex: "1 1 130px", background: "var(--folio)", color: "#1B1511", border: "1px solid var(--ink)" }}>
           <span lang="zh-Hans" style={zh}>不删除</span>Keep it
         </button>
         <button type="button" disabled={busy} onClick={remove} style={{ ...button, ...red, flex: "1 1 130px" }}>

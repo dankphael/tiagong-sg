@@ -159,7 +159,7 @@ export function MicTestCard({ after, sample = false }) {
         </div>
       )}
       <BigRecorder local maxMs={TEST_MS}
-        startLabel={<span><Zh>试一试麦克风（录音只留在您的手机里）</Zh>Test your microphone (stays on your device)</span>}
+        startLabel={<span><Zh>试一试麦克风</Zh>Test your microphone</span>}
         playLabel={<span><Zh inline>听我的录音</Zh> Play back my test</span>}
         afterTest={<div role="status" className="mic-ok"><Zh>可以听到您的声音。</Zh>Your microphone works.{!sample && after}</div>} />
       <p className="contribute-note">

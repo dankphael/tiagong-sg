@@ -173,7 +173,7 @@ export default function FamilyRecordPage() {
         They need to agree for themselves, so we&apos;ll ask them the questions again. This phone will stop showing the recordings made so far. {Maker} can still delete them.
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <button type="button" onClick={startAgain} style={{ ...bigButton, background: "#2F6B5A", color: "white" }}>是，重新开始 Yes, start again</button>
+        <button type="button" onClick={startAgain} style={{ ...bigButton, background: "var(--vermilion)", color: "var(--folio)" }}>是，重新开始 Yes, start again</button>
         <button type="button" autoFocus onClick={() => setChanging(false)} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)" }}>不是，还是我 No, it&apos;s still me</button>
       </div>
     </div>
@@ -213,7 +213,7 @@ export default function FamilyRecordPage() {
         </ul>
         <NicknameField value={nickname} onChange={setNickname} scale={scale} instant />
         <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 8 }}>
-          <button type="button" onClick={() => setScreen("voice")} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>
+          <button type="button" onClick={() => setScreen("voice")} style={{ ...bigButton, background: "var(--vermilion)", color: "var(--folio)", fontSize: 22 * scale }}>
             <span><span style={zh}>我已满18岁，同意</span><br />I&apos;m 18 or older and I agree</span>
           </button>
           <button type="button" onClick={() => setScreen("child")} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)", fontSize: 22 * scale }}>
@@ -262,7 +262,7 @@ export default function FamilyRecordPage() {
           If you say Yes, anyone on tiagongSG can hear your recording straight away. If you say No, only {data.place ? maker.en : "the family member who sent you this link"} and the people checking words can hear it.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <button type="button" disabled={sending} onClick={() => answer(true)} style={{ ...bigButton, background: "#2F6B5A", color: "white", fontSize: 22 * scale }}>可以 Yes</button>
+          <button type="button" disabled={sending} onClick={() => answer(true)} style={{ ...bigButton, background: "var(--vermilion)", color: "var(--folio)", fontSize: 22 * scale }}>可以 Yes</button>
           <button type="button" disabled={sending} onClick={() => answer(false)} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)", fontSize: 22 * scale }}>不可以 No</button>
         </div>
         {note && <p role="alert" style={{ ...t20, color: "#A3271F", marginTop: 12 }}>{note}</p>}
@@ -346,7 +346,7 @@ export default function FamilyRecordPage() {
           <div role="alertdialog" aria-labelledby="leave-title" style={{ marginTop: 16, padding: "16px 0", borderBlock: "1px solid #2F6B5A" }}>
             <p id="leave-title" style={{ ...t20, fontWeight: 700 }}><span style={{ ...zh, display: "block" }}>先发送这个录音，好吗？</span>Send this one first?</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <button type="button" autoFocus disabled={sending} onClick={() => send(rec.clip, leaving)} style={{ ...bigButton, background: "#2F6B5A", color: "white" }}>发送 Send it</button>
+              <button type="button" autoFocus disabled={sending} onClick={() => send(rec.clip, leaving)} style={{ ...bigButton, background: "var(--vermilion)", color: "var(--folio)" }}>发送 Send it</button>
               <button type="button" disabled={sending} onClick={() => leave(leaving)} style={{ ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)" }}>不发送 Don&apos;t send it</button>
             </div>
           </div>

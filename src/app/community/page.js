@@ -54,9 +54,10 @@ export default function HappeningPage() {
   const builders = board?.top?.slice(0, 5) || [];
 
   const coverage = useMemo(() => dialects.map(d => {
-    // Same words /about and /dictionary count (see lib/wordCount).
+    // The totals match /about and /dictionary (lib/wordCount), the recordings
+    // match the home page (lib/recordedCount).
     const words = apiWords.filter(w => w.dialect === d.id);
-    return { ...d, total: words.length, withAudio: words.filter(w => hasRecording(overlay, w.id)).length };
+    return { ...d, total: words.length, withAudio: overlay?.recorded?.[d.id] || 0 };
   }), [apiWords, overlay]);
 
   // The first 50 greetings: how many have a recording.
