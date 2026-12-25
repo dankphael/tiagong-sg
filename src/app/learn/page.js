@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useApp } from "@/components/AppProvider";
-import Signboard from "@/components/Signboard";
+import Masthead from "@/components/Masthead";
 import { dialects } from "@/data/staticData";
 import { resolveLearnMode, hasLearnMode, LEARN_MODE_LABELS } from "@/lib/learnModes";
 
@@ -21,9 +21,9 @@ export default function LearnIndexPage() {
 
   return (
     <div style={{ maxWidth: 960, margin: "0 auto", padding: "40px 20px 0" }}>
-      <Signboard chinese="学方言" title="Choose a dialect" eyebrow="Start learning">
+      <Masthead title="Choose a dialect" chinese="学方言">
         Flashcards, fill-in-the-blank and a daily challenge for each one. Pick the dialect your family speaks, or the one you&apos;re curious about.
-      </Signboard>
+      </Masthead>
       {mode && (
         <p className="learn-mode-hint" role="status">
           Pick a dialect to start <strong>{LEARN_MODE_LABELS[mode]}</strong>.
@@ -34,7 +34,6 @@ export default function LearnIndexPage() {
           Continue {dialect.name} →
         </Link>
       )}
-      <div className="divider-clouds" role="presentation" />
       <div className="learn-grid">
         {dialects.map(d => {
           const cardMode = hasLearnMode(mode, d.id) ? mode : null;

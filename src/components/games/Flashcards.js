@@ -64,7 +64,7 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
         onSelect={id => { onSelectCategory(id); setCardIndex(0); setFlipped(false); }} />
 
       {cards.length === 0 ? (
-        <div style={{ textAlign: "center", padding: "48px 24px", color: "#6E5B46", background: "var(--color-surface)", border: "1px solid var(--color-border)", borderRadius: "var(--radius-lg)" }}>
+        <div style={{ textAlign: "center", padding: "48px 24px", color: "#6E5B46", background: "var(--color-surface)", border: "1px solid var(--color-border)", borderRadius: "var(--radius-sharp)" }}>
           No cards in this category yet. Pick another category above, or contribute words to help grow it.
         </div>
       ) : (
@@ -160,7 +160,7 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
           )}
 
           {/* Bottom CTA */}
-          <div style={{ background: "#1B1511", borderRadius: 14, padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+          <div style={{ background: "#1B1511", borderRadius: "var(--radius-sharp)", padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
             <div>
               <div style={{ color: "#F4EDE1", fontSize: "0.9375rem", fontFamily: "var(--font-serif)" }}>Ready for a challenge?</div>
               <div style={{ color: "var(--color-on-dark-muted)", fontSize: "0.875rem", marginTop: 2 }}>{hasStories ? "Pick the right thing to say in a short story" : "Fill in the missing word in real sentences"}</div>

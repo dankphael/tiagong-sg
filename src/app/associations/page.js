@@ -3,7 +3,7 @@
 import { Landmark, MapPin, Phone, MessageCircle, Printer, Clock, Mail, Globe, Building2 } from "lucide-react";
 import Link from "next/link";
 import { dialects, huayKuan } from "@/data/staticData";
-import Signboard from "@/components/Signboard";
+import Masthead from "@/components/Masthead";
 import Image from "next/image";
 
 // Each association's seal (public/icons/seal-*.svg), by its dialect.
@@ -46,9 +46,9 @@ export default function AssociationsPage() {
       <div className="assoc-banner">
         <Image src="/images/page-associations.webp" alt="Illustration: the courtyard of a clan association hall, with red lanterns and an ancestral altar" fill sizes="(max-width: 1100px) 100vw, 1060px" preload />
       </div>
-      <Signboard className="page-signboard" chinese="会馆" eyebrow="Huay kuan" title="Clan associations">
+      <Masthead title="Clan associations" chinese="会馆">
         The huay kuan of Singapore&apos;s dialect communities, guardians of language, culture and identity since the 1800s.
-      </Signboard>
+      </Masthead>
 
       {/* DIRECTORY */}
       <div style={{ marginBottom: 16 }}>
@@ -58,7 +58,7 @@ export default function AssociationsPage() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(340px, 100%), 1fr))", gap: 20 }}>
         {huayKuan.map(hk => (
           <div key={hk.id}
-            style={{ background: "white", borderRadius: 18, border: "1.5px solid #E3D7C3", padding: "22px 24px", boxShadow: "0 2px 8px rgba(0,0,0,0.04)", transition: "all 0.2s" }}
+            style={{ background: "var(--folio)", borderRadius: "var(--radius-sharp)", border: "1.5px solid #E3D7C3", padding: "22px 24px", transition: "all 0.2s" }}
             className="btn-hover">
             {/* Card header */}
             <div style={{ display: "flex", gap: 12, alignItems: "flex-start", marginBottom: 14 }}>
@@ -68,7 +68,7 @@ export default function AssociationsPage() {
               <div style={{ flex: 1 }}>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.0625rem", fontWeight: 700, color: "#1B1511", lineHeight: 1.3, margin: "0 0 4px" }}>{hk.name}</h3>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                  <span style={{ background: `${hk.color}18`, border: `1.5px solid ${hk.color}44`, borderRadius: 20, padding: "2px 9px", fontSize: "0.875rem", color: hk.color, fontWeight: 700 }}>{hk.dialectLabel}</span>
+                  <span style={{ background: `${hk.color}18`, border: `1.5px solid ${hk.color}44`, borderRadius: "var(--radius-sharp)", padding: "2px 9px", fontSize: "0.875rem", color: hk.color, fontWeight: 700 }}>{hk.dialectLabel}</span>
                   {hk.founded && <span style={{ fontSize: "0.875rem", color: "#6E5B46", padding: "2px 0" }}>est. {hk.founded}</span>}
                   {hk.members && <span style={{ fontSize: "0.875rem", color: "#6E5B46", padding: "2px 0" }}>· {hk.members} members</span>}
                 </div>
@@ -104,13 +104,13 @@ export default function AssociationsPage() {
       </div>
 
       {/* SFCCA footnote */}
-      <div style={{ marginTop: 36, padding: "18px 22px", background: "#FDF6EE", borderRadius: 14, border: "1px solid #EDE0CC", fontSize: "1rem", color: "#5E4F3E", lineHeight: 1.7 }}>
+      <div style={{ marginTop: 36, padding: "18px 22px", background: "#FDF6EE", borderRadius: "var(--radius-sharp)", border: "1px solid #EDE0CC", fontSize: "1rem", color: "#5E4F3E", lineHeight: 1.7 }}>
         <strong style={{ color: "#1B1511" }}><Landmark size={16} /> Singapore Federation of Chinese Clan Associations (SFCCA)</strong><br/>
         The umbrella body that unites over 200 Chinese clan associations in Singapore. Most of the huay kuan listed here are founding or key member associations of the SFCCA, which works to preserve Chinese culture, language, and heritage across all dialect groups.
       </div>
 
       {/* Non-affiliation disclaimer */}
-      <div style={{ marginTop: 16, padding: "16px 22px", background: "#FBF2F0", borderRadius: 14, border: "1px solid #E9D3CD", fontSize: "0.9375rem", color: "#7A5C55", lineHeight: 1.7 }}>
+      <div style={{ marginTop: 16, padding: "16px 22px", background: "#FBF2F0", borderRadius: "var(--radius-sharp)", border: "1px solid #E9D3CD", fontSize: "0.9375rem", color: "#7A5C55", lineHeight: 1.7 }}>
         <strong style={{ color: "#8A3324" }}>Disclaimer:</strong> tiagongSG is an independent, community-driven social project. We are <strong>not affiliated with, endorsed by, or officially connected to</strong> any of the huay kuan listed above, the Singapore Federation of Chinese Clan Associations (SFCCA), or any of their member associations. All association details are shared for public reference and heritage-awareness purposes only. If you represent one of these organisations and would like something corrected or removed, please <Link href="/about#contact" style={{ color: "#A3271F", fontWeight: 700, textDecoration: "underline", padding: "10px 0" }}>reach out to us</Link>.
       </div>
     </div>

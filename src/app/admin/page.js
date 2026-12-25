@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import FamilyHeldNotice from "@/components/admin/FamilyHeldNotice";
 import { useApp } from "@/components/AppProvider";
-import Signboard from "@/components/Signboard";
+import Masthead from "@/components/Masthead";
 import ReportsTab from "@/components/admin/ReportsTab";
 
 export default function AdminPage() {
@@ -159,18 +159,18 @@ export default function AdminPage() {
 
   return (
     <div style={{ maxWidth: 900, margin: "0 auto", padding: "48px 24px" }}>
-      <Signboard className="page-signboard" chinese="管理" eyebrow="Admin console" title="Manage tiagongSG" align="left">
-        <Link href="/custodian" style={{ color: "var(--color-gold-light)", fontWeight: 600 }}>Review the contribution queue for all dialects →</Link>
+      <Masthead title="Manage tiagongSG" chinese="管理">
+        <Link href="/custodian" style={{ color: "var(--vermilion)", fontWeight: 600 }}>Review the contribution queue for all dialects →</Link>
         <br />
-        <Link href="/admin/fixes" style={{ color: "var(--color-gold-light)", fontWeight: 600 }}>Words checkers said need a fix →</Link>
-      </Signboard>
+        <Link href="/admin/fixes" style={{ color: "var(--vermilion)", fontWeight: 600 }}>Words checkers said need a fix →</Link>
+      </Masthead>
 
       <FamilyHeldNotice />
 
-      <div className="pill-toggle" style={{ display: "flex", gap: 8, marginBottom: 28, flexWrap: "wrap" }}>
+      <div className="tabs" style={{ display: "flex", gap: 8, marginBottom: 28, flexWrap: "wrap" }}>
         {[["reports", openReports == null ? "Reports" : `Reports (${openReports})`], ["applications", `Applications (${applications.length})`], ["users", "Users"]].map(([id, label]) => (
           <button key={id} onClick={() => setTab(id)} className={tab === id ? "active" : ""}
-            style={{ padding: "9px 18px", borderRadius: 10, background: tab === id ? "#A3271F" : "white", color: tab === id ? "white" : "#5E4F3E", fontSize: "0.875rem", border: "2px solid " + (tab === id ? "#A3271F" : "#E3D7C3"), fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+            style={{ padding: "9px 18px", borderRadius: "var(--radius-sharp)", background: tab === id ? "#A3271F" : "white", color: tab === id ? "white" : "#5E4F3E", fontSize: "0.875rem", border: "2px solid " + (tab === id ? "#A3271F" : "#E3D7C3"), fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
             {label}
           </button>
         ))}
@@ -196,7 +196,7 @@ export default function AdminPage() {
                 </div>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
                   {(Array.isArray(app.dialects) ? app.dialects : []).map(d => (
-                    <span key={d} style={{ fontSize: "0.875rem", background: "#F5F0EA", color: "#5E4F3E", padding: "3px 10px", borderRadius: 8, fontWeight: 600, textTransform: "capitalize" }}>{d}</span>
+                    <span key={d} style={{ fontSize: "0.875rem", background: "#F5F0EA", color: "#5E4F3E", padding: "3px 10px", borderRadius: "var(--radius-sharp)", fontWeight: 600, textTransform: "capitalize" }}>{d}</span>
                   ))}
                 </div>
                 {app.background && (
@@ -212,22 +212,22 @@ export default function AdminPage() {
                 {rejectingId === app.id ? (
                   <div style={{ display: "flex", gap: 8 }}>
                     <button onClick={() => setRejectingId(null)}
-                      style={{ flex: 1, padding: "9px", borderRadius: 8, background: "#F5F0EA", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
+                      style={{ flex: 1, padding: "9px", borderRadius: "var(--radius-sharp)", background: "#F5F0EA", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
                       Cancel
                     </button>
                     <button onClick={() => reviewApplication(app.id, "reject")}
-                      style={{ flex: 1, padding: "9px", borderRadius: 8, background: "#A3271F", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                      style={{ flex: 1, padding: "9px", borderRadius: "var(--radius-sharp)", background: "#A3271F", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                       Confirm Reject
                     </button>
                   </div>
                 ) : (
                   <div style={{ display: "flex", gap: 8 }}>
                     <button onClick={() => setRejectingId(app.id)}
-                      style={{ flex: 1, padding: "9px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", border: "1px solid #A3271F40", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                      style={{ flex: 1, padding: "9px", borderRadius: "var(--radius-sharp)", background: "#FDEDEC", color: "#A3271F", border: "1px solid #A3271F40", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                       Reject
                     </button>
                     <button onClick={() => reviewApplication(app.id, "approve")}
-                      style={{ flex: 1, padding: "9px", borderRadius: 8, background: "#2F6B5A", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                      style={{ flex: 1, padding: "9px", borderRadius: "var(--radius-sharp)", background: "#2F6B5A", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                       Approve
                     </button>
                   </div>
@@ -258,8 +258,8 @@ export default function AdminPage() {
                   <div>
                     <div style={{ fontWeight: 700, fontSize: "0.875rem", color: "#1B1511" }}>
                       {u.first_name} {u.last_name}
-                      {u.account_type === "admin" && <span style={{ marginLeft: 8, fontSize: "0.875rem", background: "#1B1511", color: "#F4EDE1", padding: "2px 8px", borderRadius: 6, fontWeight: 700 }}>ADMIN</span>}
-                      {u.deactivated && <span style={{ marginLeft: 8, fontSize: "0.875rem", background: "#FDEDEC", color: "#A3271F", padding: "2px 8px", borderRadius: 6, fontWeight: 700 }}>DEACTIVATED</span>}
+                      {u.account_type === "admin" && <span style={{ marginLeft: 8, fontSize: "0.875rem", background: "#1B1511", color: "#F4EDE1", padding: "2px 8px", borderRadius: "var(--radius-sharp)", fontWeight: 700 }}>ADMIN</span>}
+                      {u.deactivated && <span style={{ marginLeft: 8, fontSize: "0.875rem", background: "#FDEDEC", color: "#A3271F", padding: "2px 8px", borderRadius: "var(--radius-sharp)", fontWeight: 700 }}>DEACTIVATED</span>}
                     </div>
                     <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>{u.email} · {u.role}</div>
                     {Array.isArray(u.custodian_dialects) && u.custodian_dialects.length > 0 && (
@@ -268,23 +268,23 @@ export default function AdminPage() {
                   </div>
                   <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                     <button onClick={() => toggleVerified(u)}
-                      style={{ padding: "7px 14px", borderRadius: 8, background: u.verified ? "#EAFAF1" : "#F5F0EA", color: u.verified ? "#2F6B5A" : "#5E4F3E", border: "1px solid " + (u.verified ? "#2F6B5A40" : "#E3D7C3"), fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                      style={{ padding: "7px 14px", borderRadius: "var(--radius-sharp)", background: u.verified ? "#EAFAF1" : "#F5F0EA", color: u.verified ? "#2F6B5A" : "#5E4F3E", border: "1px solid " + (u.verified ? "#2F6B5A40" : "#E3D7C3"), fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                       {u.verified ? "✓ Verified" : "Verify"}
                     </button>
                     {confirmDeactivate === u.id ? (
                       <div style={{ display: "flex", gap: 6 }}>
                         <button onClick={() => setConfirmDeactivate(null)}
-                          style={{ padding: "7px 10px", borderRadius: 8, background: "#F5F0EA", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
+                          style={{ padding: "7px 10px", borderRadius: "var(--radius-sharp)", background: "#F5F0EA", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
                           Cancel
                         </button>
                         <button onClick={() => toggleDeactivated(u)}
-                          style={{ padding: "7px 10px", borderRadius: 8, background: "#A3271F", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                          style={{ padding: "7px 10px", borderRadius: "var(--radius-sharp)", background: "#A3271F", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                           Confirm
                         </button>
                       </div>
                     ) : (
                       <button onClick={() => u.deactivated ? toggleDeactivated(u) : setConfirmDeactivate(u.id)}
-                        style={{ padding: "7px 14px", borderRadius: 8, background: u.deactivated ? "#EAFAF1" : "#FDEDEC", color: u.deactivated ? "#2F6B5A" : "#A3271F", border: "1px solid " + (u.deactivated ? "#2F6B5A40" : "#A3271F40"), fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                        style={{ padding: "7px 14px", borderRadius: "var(--radius-sharp)", background: u.deactivated ? "#EAFAF1" : "#FDEDEC", color: u.deactivated ? "#2F6B5A" : "#A3271F", border: "1px solid " + (u.deactivated ? "#2F6B5A40" : "#A3271F40"), fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                         {u.deactivated ? "Reactivate" : "Deactivate"}
                       </button>
                     )}

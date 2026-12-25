@@ -21,7 +21,7 @@ function LeaderboardRow({ entry, highlight }) {
   return (
     <MaybeLink entry={entry} style={{ textDecoration: 'none', color: 'inherit' }}>
       <div style={{
-        display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 10,
+        display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: "var(--radius-sharp)",
         background: highlight ? 'var(--color-surface-warm)' : 'transparent',
       }}>
         <div style={{ width: 24, textAlign: 'center', fontWeight: 700, fontSize: "0.875rem", color: entry.rank <= 3 ? '#7A5718' : 'var(--color-text-muted)' }}>
@@ -83,7 +83,7 @@ export default function LeaderboardPage({ searchParams }) {
       </p>
       <div className="card leaderboard-card" style={{ padding: 24 }}>
         <div className="board-head">
-        <div className="pill-toggle">
+        <div className="tabs">
           <button onClick={() => setBoard('learners')} aria-pressed={board === 'learners'} className={board === 'learners' ? 'active' : ''}>Learners</button>
           <button onClick={() => setBoard('builders')} aria-pressed={board === 'builders'} className={board === 'builders' ? 'active' : ''}>Builders</button>
         </div>
@@ -94,12 +94,12 @@ export default function LeaderboardPage({ searchParams }) {
 
         <div className="pill-row pill-row--board" role="group" aria-label="Dialect">
           <button onClick={() => setDialectFilter(null)} aria-pressed={!dialectFilter} className="tab-btn"
-            style={{ minWidth: 48, padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: "0.875rem", fontWeight: 600, border: `2px solid ${!dialectFilter ? 'var(--color-primary)' : 'var(--color-border)'}`, background: !dialectFilter ? 'var(--color-primary)' : 'var(--color-surface)', color: !dialectFilter ? 'white' : 'var(--color-text)' }}>
+            style={{ minWidth: 48, padding: '6px 12px', borderRadius: "var(--radius-sharp)", fontSize: "0.875rem", fontWeight: 600, border: `2px solid ${!dialectFilter ? 'var(--color-primary)' : 'var(--color-border)'}`, background: !dialectFilter ? 'var(--color-primary)' : 'var(--color-surface)', color: !dialectFilter ? 'white' : 'var(--color-text)' }}>
             All
           </button>
           {dialects.map(d => (
             <button key={d.id} onClick={() => setDialectFilter(d.name)} aria-pressed={dialectFilter === d.name} className="tab-btn"
-              style={{ padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: "0.875rem", fontWeight: 600, border: `2px solid ${dialectFilter === d.name ? d.color : 'var(--color-border)'}`, background: dialectFilter === d.name ? d.color : 'var(--color-surface)', color: dialectFilter === d.name ? 'white' : 'var(--color-text)' }}>
+              style={{ padding: '6px 12px', borderRadius: "var(--radius-sharp)", fontSize: "0.875rem", fontWeight: 600, border: `2px solid ${dialectFilter === d.name ? d.color : 'var(--color-border)'}`, background: dialectFilter === d.name ? d.color : 'var(--color-surface)', color: dialectFilter === d.name ? 'white' : 'var(--color-text)' }}>
               <DialectSeal dialect={d} size={20} /> {d.name}
             </button>
           ))}
@@ -107,7 +107,7 @@ export default function LeaderboardPage({ searchParams }) {
 
         {lbLoading ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {[0, 1, 2, 3].map(i => <div key={i} className="shimmer" style={{ height: 44, borderRadius: 10, background: '#EBE1CF' }} />)}
+            {[0, 1, 2, 3].map(i => <div key={i} className="shimmer" style={{ height: 44, borderRadius: "var(--radius-sharp)", background: '#EBE1CF' }} />)}
           </div>
         ) : lbError ? (
           <div style={{ textAlign: 'center', padding: '32px 12px', color: 'var(--color-text-muted)', fontSize: "0.875rem" }}>
@@ -136,7 +136,7 @@ export default function LeaderboardPage({ searchParams }) {
             )}
 
             {period === 'week' && leaderboard?.champions?.length > 0 && (
-              <div style={{ background: 'linear-gradient(135deg, #FEF3E2, #FEF9E7)', border: '1px solid #D4860B30', borderRadius: 12, padding: '12px 14px', marginBottom: 16 }}>
+              <div style={{ background: 'linear-gradient(135deg, #FEF3E2, #FEF9E7)', border: '1px solid #D4860B30', borderRadius: "var(--radius-sharp)", padding: '12px 14px', marginBottom: 16 }}>
                 <div style={{ fontSize: "0.875rem", fontWeight: 700, color: '#8B6020', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 5 }}>
                   <Crown size={13} />{" "}Last week&apos;s champions
                 </div>

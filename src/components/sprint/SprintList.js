@@ -57,13 +57,13 @@ export default function SprintList({ dialect, title, categories }) {
                     return (
                       <li key={w.id}>
                         <Link prefetch={false} href={`/record/${dialect.id}/${w.conceptId}`}
-                          style={{ display: "block", minHeight: 44, padding: "12px 12px", borderRadius: 12, background: "white", border: "1px solid #EBE1CF", textDecoration: "none", color: "#1B1511" }}>
+                          style={{ display: "block", minHeight: 44, padding: "12px 12px", borderRadius: "var(--radius-sharp)", background: "var(--folio)", border: "1px solid #EBE1CF", textDecoration: "none", color: "#1B1511" }}>
                           <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.625rem", fontWeight: 700, lineHeight: 1.2 }}>{w.characters}</div>
                           <div style={{ fontSize: "0.9375rem", color: "#2F6B5A", fontWeight: 600, marginTop: 4 }}>{w.english}</div>
                           {w.romanisation && <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginTop: 2 }}>{w.romanisation}</div>}
                           <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 8 }}>
-                            <span style={{ fontSize: "0.875rem", fontWeight: 700, color: s.color, background: s.bg, borderRadius: 999, padding: "2px 8px" }}>{s.label}</span>
-                            {w.unconfirmed && <span style={{ fontSize: "0.875rem", color: "#5E4F3E", background: "#F4EDE1", borderRadius: 999, padding: "2px 8px" }}>Not sure yet</span>}
+                            <span style={{ fontSize: "0.875rem", fontWeight: 700, color: s.color, background: s.bg, borderRadius: "var(--radius-sharp)", padding: "2px 8px" }}>{s.label}</span>
+                            {w.unconfirmed && <span style={{ fontSize: "0.875rem", color: "#5E4F3E", background: "#F4EDE1", borderRadius: "var(--radius-sharp)", padding: "2px 8px" }}>Not sure yet</span>}
                           </div>
                         </Link>
                       </li>

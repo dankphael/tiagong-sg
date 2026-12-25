@@ -231,12 +231,12 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
       <ConsentNote kind="short" voicePrivate={voicePrivate} style={{ marginBottom: 10 }} />
 
       {permissionError && (
-        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", fontSize: "0.875rem", marginBottom: 10 }}>
+        <div style={{ padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#FDEDEC", color: "#A3271F", fontSize: "0.875rem", marginBottom: 10 }}>
           {permissionError}
         </div>
       )}
       {uploadError && (
-        <div style={{ padding: "10px 14px", borderRadius: 8, background: "#FDEDEC", color: "#A3271F", fontSize: "0.875rem", marginBottom: 10 }}>
+        <div style={{ padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#FDEDEC", color: "#A3271F", fontSize: "0.875rem", marginBottom: 10 }}>
           {uploadError}
         </div>
       )}
@@ -245,7 +245,7 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {recordSupported && (
             <button type="button" onClick={startRecording}
-              style={{ width: "100%", padding: "14px", borderRadius: 10, background: "#A3271F", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+              style={{ width: "100%", padding: "14px", borderRadius: "var(--radius-sharp)", background: "#A3271F", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
               <Mic size={16} /> Start Recording
             </button>
           )}
@@ -256,7 +256,7 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
           )}
           <button type="button" onClick={() => fileInputRef.current?.click()}
             style={{
-              width: "100%", padding: "14px", borderRadius: 10,
+              width: "100%", padding: "14px", borderRadius: "var(--radius-sharp)",
               background: recordSupported ? "#F5F0EA" : "#A3271F",
               color: recordSupported ? "#5E4F3E" : "white",
               border: recordSupported ? "1px solid #E3D7C3" : "none",
@@ -270,7 +270,7 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
 
       {recording && (
         <button type="button" onClick={stopRecording}
-          style={{ width: "100%", padding: "14px", borderRadius: 10, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+          style={{ width: "100%", padding: "14px", borderRadius: "var(--radius-sharp)", background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
           <Square size={14} fill="currentColor" /> Recording… {(elapsedMs / 1000).toFixed(1)}s / 10s
         </button>
       )}
@@ -280,17 +280,17 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
           <audio ref={audioElRef} src={previewUrl} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} />
           <div style={{ display: "flex", gap: 8 }}>
             <button type="button" onClick={togglePlay}
-              style={{ flex: 1, padding: "12px", borderRadius: 10, background: "#EAFAF1", color: "#2F6B5A", border: "1px solid #2F6B5A40", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+              style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-sharp)", background: "#EAFAF1", color: "#2F6B5A", border: "1px solid #2F6B5A40", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
               {isPlaying ? <Pause size={14} /> : <Play size={14} />} {isPlaying ? "Playing" : "Preview"}
             </button>
             {audioSource === "upload" ? (
               <button type="button" onClick={chooseAnotherFile}
-                style={{ flex: 1, padding: "12px", borderRadius: 10, background: "#F5F0EA", color: "#5E4F3E", border: "1px solid #E3D7C3", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+                style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-sharp)", background: "#F5F0EA", color: "#5E4F3E", border: "1px solid #E3D7C3", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
                 <Upload size={14} /> Choose a different file
               </button>
             ) : (
               <button type="button" onClick={reRecord}
-                style={{ flex: 1, padding: "12px", borderRadius: 10, background: "#F5F0EA", color: "#5E4F3E", border: "1px solid #E3D7C3", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+                style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-sharp)", background: "#F5F0EA", color: "#5E4F3E", border: "1px solid #E3D7C3", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
                 <RotateCcw size={14} /> Re-record
               </button>
             )}

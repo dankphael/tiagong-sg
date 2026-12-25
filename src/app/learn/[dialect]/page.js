@@ -136,7 +136,7 @@ function LearnDialectContent() {
       </div>
 
       {/* XP Bar */}
-      <div style={{ marginTop: 24, background: "white", borderRadius: 14, padding: "16px 20px", boxShadow: "0 2px 12px rgba(0,0,0,0.04)", border: "1px solid #EBE1CF" }}>
+      <div style={{ marginTop: 24, background: "var(--folio)", borderRadius: "var(--radius-sharp)", padding: "16px 20px", border: "1px solid #EBE1CF" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ fontSize: "1.25rem" }}>{getLevel(xp).icon}</span>
@@ -147,8 +147,8 @@ function LearnDialectContent() {
             {getNextLevel(xp) ? `${getNextLevel(xp).minXP - xp} points to ${getNextLevel(xp).name}` : "Max Level!"}
           </div>
         </div>
-        <div style={{ height: 8, background: "#EBE1CF", borderRadius: 4 }}>
-          <div style={{ width: `${getLevelProgress(xp)}%`, height: "100%", background: getLevel(xp).color, borderRadius: 4, transition: "width 0.5s ease" }} />
+        <div style={{ height: 8, background: "#EBE1CF", borderRadius: "var(--radius-sharp)" }}>
+          <div style={{ width: `${getLevelProgress(xp)}%`, height: "100%", background: getLevel(xp).color, borderRadius: "var(--radius-sharp)", transition: "width 0.5s ease" }} />
         </div>
         {streak > 0 && (
           <div style={{ marginTop: 8, fontSize: "0.875rem", color: "#7A5718", fontWeight: 600 }}>

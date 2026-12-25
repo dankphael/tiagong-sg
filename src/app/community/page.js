@@ -82,7 +82,7 @@ export default function HappeningPage() {
         </h2>
         {activityLoading ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {[0, 1, 2, 3].map(i => <div key={i} className="shimmer" style={{ height: 36, borderRadius: 8, background: '#EBE1CF' }} />)}
+            {[0, 1, 2, 3].map(i => <div key={i} className="shimmer" style={{ height: 36, borderRadius: "var(--radius-sharp)", background: '#EBE1CF' }} />)}
           </div>
         ) : activity.length === 0 && members === 0 ? (
           <EmptyState image="radio" compact>

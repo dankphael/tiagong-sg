@@ -7,7 +7,7 @@ import { bigButton } from "@/components/check/BigRecorder";
 // ops/marketing/ux-handoff-copy.md sections 11 and 14.
 const INK = "#1B1511";
 const RED = "#A3271F";
-const outline = { ...bigButton, background: "white", color: INK, border: "2px solid #CDBFA8" };
+const outline = { ...bigButton, background: "var(--folio)", color: INK, border: "2px solid #CDBFA8" };
 
 function Two({ zh, en, block = true }) {
   return <><span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)", display: block ? "block" : "inline" }}>{zh}</span>{block ? "" : " "}{en}</>;
@@ -23,7 +23,7 @@ export function Ask({ title, children, yes, no, onYes, onNo, busy, danger, scale
   }, []);
   const text = { fontSize: 18 * scale, color: INK, lineHeight: 1.45, margin: "0 0 12px" };
   return (
-    <div ref={ref} tabIndex={-1} role="group" aria-label={title[1]} style={{ scrollMarginTop: 16, marginTop: 14, padding: 16, borderRadius: 16, background: "white", border: "2px solid #2F6B5A" }}>
+    <div ref={ref} tabIndex={-1} role="group" aria-label={title[1]} style={{ scrollMarginTop: 16, marginTop: 14, padding: 16, borderRadius: "var(--radius-sharp)", background: "var(--folio)", border: "2px solid #2F6B5A" }}>
       <p style={{ ...text, fontWeight: 700 }}><Two zh={title[0]} en={title[1]} /></p>
       {children && <div style={text}>{children}</div>}
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -47,7 +47,7 @@ export function WhoHears({ yes, onChange, disabled, scale }) {
     );
   }
   return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, background: "white", border: "2px solid #EBE1CF", borderRadius: 16, padding: "8px 8px 8px 14px" }}>
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, background: "var(--folio)", border: "2px solid #EBE1CF", borderRadius: "var(--radius-sharp)", padding: "8px 8px 8px 14px" }}>
       <p role="status" style={{ fontSize: 16 * scale, color: INK, lineHeight: 1.35, margin: 0 }}>
         {yes
           ? <Two zh="检查的人通过后，大家就能听到这个录音。" en="Once it's checked, everyone can hear this word." />

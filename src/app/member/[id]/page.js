@@ -51,8 +51,8 @@ export default function MemberPage() {
   if (loading) {
     return (
       <div style={{ maxWidth: 640, margin: '0 auto', padding: '48px 24px' }}>
-        <div className="shimmer" style={{ height: 160, borderRadius: 20, background: '#EBE1CF', marginBottom: 20 }} />
-        <div className="shimmer" style={{ height: 80, borderRadius: 14, background: '#EBE1CF' }} />
+        <div className="shimmer" style={{ height: 160, borderRadius: "var(--radius-sharp)", background: '#EBE1CF', marginBottom: 20 }} />
+        <div className="shimmer" style={{ height: 80, borderRadius: "var(--radius-sharp)", background: '#EBE1CF' }} />
       </div>
     );
   }

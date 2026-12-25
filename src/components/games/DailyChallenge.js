@@ -49,7 +49,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
             ? `You've already completed today's challenge. Play again for practice — no points or streak this time.`
             : `10 questions in ${dialect.name}. Test your knowledge and earn bonus points.`}
         </p>
-        <div style={{ background: "#FEF9E2", borderRadius: 12, padding: "12px 20px", marginBottom: 32, display: "inline-block", fontSize: "0.875rem", color: "#8B6020" }}>
+        <div style={{ background: "#FEF9E2", borderRadius: "var(--radius-sharp)", padding: "12px 20px", marginBottom: 32, display: "inline-block", fontSize: "0.875rem", color: "#8B6020" }}>
           <Flame size={16} /> {streak} day streak • {xp} points total
         </div>
         <br />
@@ -87,12 +87,12 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
         <span>Question {index + 1} of {questions.length}</span>
         <span style={{ color: dialect.color, fontWeight: 700 }}>Score: {score}</span>
       </div>
-      <div style={{ height: 8, background: "#E3D7C3", borderRadius: 4, marginBottom: 24 }}>
-        <div style={{ width: `${((index + 1) / questions.length) * 100}%`, height: "100%", background: dialect.color, borderRadius: 4, transition: "width 0.3s" }} />
+      <div style={{ height: 8, background: "#E3D7C3", borderRadius: "var(--radius-sharp)", marginBottom: 24 }}>
+        <div style={{ width: `${((index + 1) / questions.length) * 100}%`, height: "100%", background: dialect.color, borderRadius: "var(--radius-sharp)", transition: "width 0.3s" }} />
       </div>
 
       {/* Question */}
-      <div style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, borderRadius: 20, padding: "30px 28px", textAlign: "center", marginBottom: 24, position: "relative" }}>
+      <div style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, borderRadius: "var(--radius-sharp)", padding: "30px 28px", textAlign: "center", marginBottom: 24, position: "relative" }}>
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={{ phrase: q.options[q.correctIndex], chinese: q.chinese, meaning: q.english, romanisation: q.romanisation, staticSource: q.staticSource, wordId: q.wordId }} gameMode="daily-challenge" style={{ color: "white" }} />
         </div>
@@ -123,7 +123,7 @@ export default function DailyChallenge({ dialect, dialectId, autoStart }) {
                 if (countsForReward) awardXp('correctAnswer', 'correct');
               }
             }}
-              style={{ padding: "14px 16px", background: bg, border: `2px solid ${border}`, borderRadius: 12, fontSize: "0.875rem", cursor: showResult ? "default" : "pointer", color, fontFamily: "inherit", textAlign: "left", transition: "all 0.2s" }}>
+              style={{ padding: "14px 16px", background: bg, border: `2px solid ${border}`, borderRadius: "var(--radius-sharp)", fontSize: "0.875rem", cursor: showResult ? "default" : "pointer", color, fontFamily: "inherit", textAlign: "left", transition: "all 0.2s" }}>
               <div className="romanized" style={{ fontWeight: 700 }}>{opt}</div>
             </button>
           );

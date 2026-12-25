@@ -9,7 +9,7 @@ export default function WordNotFound() {
       <p style={{ fontSize: "1rem", color: "#5E4F3E", lineHeight: 1.6, marginBottom: 24 }}>
         It may be being redrafted by our language team. Try searching for it instead.
       </p>
-      <Link href="/dictionary" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 48, padding: "0 24px", borderRadius: 12, background: "#1B1511", color: "#F4EDE1", fontWeight: 700, textDecoration: "none" }}>
+      <Link href="/dictionary" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 48, padding: "0 24px", borderRadius: "var(--radius-sharp)", background: "#1B1511", color: "#F4EDE1", fontWeight: 700, textDecoration: "none" }}>
         Open the dictionary
       </Link>
     </div>

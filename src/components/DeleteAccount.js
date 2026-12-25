@@ -66,7 +66,7 @@ export default function DeleteAccount() {
           </p>
           {error && <p role="alert" style={{ fontSize: "0.9375rem", color: "#A3271F", margin: "0 0 12px" }}>{error}</p>}
           <button type="button" onClick={confirmDelete} disabled={busy}
-            style={{ width: "100%", minHeight: 48, fontSize: "1rem", fontWeight: 700, color: "white", background: "#A3271F", border: "none", borderRadius: 12, cursor: "pointer", marginBottom: 10 }}>
+            style={{ width: "100%", minHeight: 48, fontSize: "1rem", fontWeight: 700, color: "white", background: "#A3271F", border: "none", borderRadius: "var(--radius-sharp)", cursor: "pointer", marginBottom: 10 }}>
             {busy ? "Deleting…" : "Yes, delete everything"}
           </button>
           <button type="button" className="btn-secondary" onClick={() => setOpen(false)} disabled={busy}

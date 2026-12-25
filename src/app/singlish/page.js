@@ -6,7 +6,7 @@ import { dialects, singlishPhrases } from "@/data/staticData";
 import FlipCard from "@/components/games/FlipCard";
 import HearItButton from "@/components/HearItButton";
 import { ContributeCallout } from "@/components/ui";
-import Signboard from "@/components/Signboard";
+import Masthead from "@/components/Masthead";
 import EmptyState from "@/components/EmptyState";
 
 // "Hokkien", dark on a light tint of the dialect's colour: 5.5:1 or more.
@@ -36,12 +36,12 @@ export default function SinglishPage() {
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "40px 24px" }}>
       {/* Header */}
-      <Signboard className="page-signboard" chinese="星式英语" eyebrow="Singapore heritage" title="Dialects in Singlish">
+      <Masthead title="Dialects in Singlish" chinese="星式英语">
         The Singlish we speak every day, at the market, in NS, at the kopitiam, is woven through with dialect. Find out where your favourite phrases really come from.
-      </Signboard>
+      </Masthead>
 
       {/* Mode Toggle */}
-      <div className="pill-toggle" style={{ maxWidth: 360, margin: "0 auto 24px" }}>
+      <div className="tabs" style={{ maxWidth: 360, margin: "0 auto 24px" }}>
         {[["cards", FolderOpen, "Flashcards"],["search", Search, "Look up a phrase"]].map(([mode, Icon, label]) => (
           <button key={mode} className={disMode === mode ? "active" : ""} onClick={() => { setDisMode(mode); setDisCard(0); setDisFlipped(false); setDisExpanded(null); }}
             style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
@@ -64,7 +64,7 @@ export default function SinglishPage() {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginBottom: 28 }}>
             {disCategories.map(c => (
               <button key={c} className="tab-btn" onClick={() => { setDisFilter(c); setDisCard(0); setDisFlipped(false); }}
-                style={{ padding: "6px 14px", borderRadius: 20, background: disFilter === c ? "#A3271F" : "white", color: disFilter === c ? "white" : "#5E4F3E", fontSize: "0.875rem", border: "1px solid " + (disFilter === c ? "#A3271F" : "#E3D7C3"), fontWeight: disFilter === c ? 600 : 400 }}>
+                style={{ padding: "6px 14px", borderRadius: "var(--radius-sharp)", background: disFilter === c ? "#A3271F" : "white", color: disFilter === c ? "white" : "#5E4F3E", fontSize: "0.875rem", border: "1px solid " + (disFilter === c ? "#A3271F" : "#E3D7C3"), fontWeight: disFilter === c ? 600 : 400 }}>
                 {c}
               </button>
             ))}
@@ -111,22 +111,22 @@ export default function SinglishPage() {
 
           {/* Expanded Detail Panel */}
           {disExpanded === cardPhrase.id && (
-            <div style={{ background: "white", borderRadius: 20, padding: 28, boxShadow: "0 4px 20px rgba(0,0,0,0.07)", border: "1px solid #EBE1CF", marginBottom: 24 }}>
+            <div style={{ background: "var(--folio)", borderRadius: "var(--radius-sharp)", padding: 28, border: "1px solid #EBE1CF", marginBottom: 24 }}>
               <div style={{ display: "flex", gap: 12, marginBottom: 16, flexWrap: "wrap" }}>
                 <DialectPill phrase={cardPhrase} />
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.875rem", background: "#EBE1CF", color: "#5E4F3E", padding: "5px 14px", borderRadius: 20 }}><FolderOpen size={13} /> {cardPhrase.category}</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.875rem", background: "#EBE1CF", color: "#5E4F3E", padding: "5px 14px", borderRadius: "var(--radius-sharp)" }}><FolderOpen size={13} /> {cardPhrase.category}</span>
               </div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", fontWeight: 700, color: "#1B1511", marginBottom: 8 }}>{cardPhrase.phrase} <span style={{ fontFamily: "var(--font-chinese)", fontSize: "1.125rem", color: "var(--color-text-muted)" }}>{cardPhrase.chinese}</span></div>
               <div style={{ fontSize: "0.9375rem", color: "#A3271F", fontWeight: 600, marginBottom: 12 }}>{cardPhrase.meaning}</div>
               <div style={{ fontSize: "0.875rem", color: "#5E4F3E", lineHeight: 1.8, marginBottom: 20 }}>{cardPhrase.fullExplanation}</div>
               <div style={{ fontSize: "0.875rem", color: "#6E5B46", fontWeight: 700, marginBottom: 10, textTransform: "uppercase", letterSpacing: 1 }}>Examples in use:</div>
               {cardPhrase.examples.map((ex, i) => (
-                <div key={i} style={{ background: "#F4EDE1", borderRadius: 10, padding: "12px 16px", marginBottom: 8, fontSize: "0.875rem", color: "#1B1511", fontStyle: "italic", borderLeft: "3px solid #A3271F" }}>
+                <div key={i} style={{ background: "#F4EDE1", borderRadius: "var(--radius-sharp)", padding: "12px 16px", marginBottom: 8, fontSize: "0.875rem", color: "#1B1511", fontStyle: "italic", borderLeft: "3px solid #A3271F" }}>
                   &quot;{ex}&quot;
                 </div>
               ))}
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 16 }}>
-                {cardPhrase.tags.map(t => <span key={t} style={{ fontSize: "0.875rem", background: "#F5F0EA", color: "var(--color-text-muted)", padding: "4px 10px", borderRadius: 8 }}>#{t}</span>)}
+                {cardPhrase.tags.map(t => <span key={t} style={{ fontSize: "0.875rem", background: "#F5F0EA", color: "var(--color-text-muted)", padding: "4px 10px", borderRadius: "var(--radius-sharp)" }}>#{t}</span>)}
               </div>
             </div>
           )}
@@ -143,7 +143,7 @@ export default function SinglishPage() {
               value={disSearch}
               onChange={e => { setDisSearch(e.target.value); setDisExpanded(null); }}
               placeholder="Search phrases, meanings, or contexts (e.g. 'NS', 'food', 'sian')..."
-              style={{ width: "100%", padding: "16px 56px 16px 20px", borderRadius: 16, border: "2px solid " + (disSearch ? "#A3271F" : "#E3D7C3"), fontSize: "0.9375rem", fontFamily: "inherit", background: "white", boxShadow: "0 4px 20px rgba(0,0,0,0.06)", transition: "border 0.2s" }}
+              style={{ width: "100%", padding: "16px 56px 16px 20px", borderRadius: "var(--radius-sharp)", border: "2px solid " + (disSearch ? "#A3271F" : "#E3D7C3"), fontSize: "0.9375rem", fontFamily: "inherit", background: "var(--folio)", transition: "border 0.2s" }}
             />
             <Search size={20} style={{ position: "absolute", right: 20, top: "50%", transform: "translateY(-50%)", color: "var(--color-text-faint)" }} />
           </div>
@@ -152,7 +152,7 @@ export default function SinglishPage() {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginBottom: 28 }}>
             {disCategories.map(c => (
               <button key={c} className="tab-btn" onClick={() => { setDisFilter(c); setDisExpanded(null); }}
-                style={{ padding: "6px 14px", borderRadius: 20, background: disFilter === c ? "#A3271F" : "white", color: disFilter === c ? "white" : "#5E4F3E", fontSize: "0.875rem", border: "1px solid " + (disFilter === c ? "#A3271F" : "#E3D7C3"), fontWeight: disFilter === c ? 600 : 400 }}>
+                style={{ padding: "6px 14px", borderRadius: "var(--radius-sharp)", background: disFilter === c ? "#A3271F" : "white", color: disFilter === c ? "white" : "#5E4F3E", fontSize: "0.875rem", border: "1px solid " + (disFilter === c ? "#A3271F" : "#E3D7C3"), fontWeight: disFilter === c ? 600 : 400 }}>
                 {c}
               </button>
             ))}
@@ -171,7 +171,7 @@ export default function SinglishPage() {
           ) : (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(320px, 100%), 1fr))", gap: 16 }}>
               {filtered.map(p => (
-                <button key={p.id} type="button" style={{ background: "white", borderRadius: 18, padding: 24, boxShadow: "0 2px 16px rgba(0,0,0,0.05)", border: "1px solid " + (disExpanded === p.id ? "#A3271F" : "#EBE1CF"), cursor: "pointer", transition: "all 0.2s", font: "inherit", color: "inherit" }}
+                <button key={p.id} type="button" style={{ background: "var(--folio)", borderRadius: "var(--radius-sharp)", padding: 24, border: "1px solid " + (disExpanded === p.id ? "#A3271F" : "#EBE1CF"), cursor: "pointer", transition: "all 0.2s", font: "inherit", color: "inherit" }}
                   className="dialect-card" onClick={() => setDisExpanded(disExpanded === p.id ? null : p.id)}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
                     <div>
@@ -189,13 +189,13 @@ export default function SinglishPage() {
                       <div style={{ fontSize: "0.875rem", color: "#5E4F3E", lineHeight: 1.7, marginBottom: 16 }}>{p.fullExplanation}</div>
                       <div style={{ fontSize: "0.875rem", color: "#6E5B46", fontWeight: 700, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>Examples:</div>
                       {p.examples.map((ex, i) => (
-                        <div key={i} style={{ background: "#F4EDE1", borderRadius: 8, padding: "10px 14px", marginBottom: 6, fontSize: "0.875rem", color: "#1B1511", fontStyle: "italic", borderLeft: "3px solid " + p.dialectColor }}>
+                        <div key={i} style={{ background: "#F4EDE1", borderRadius: "var(--radius-sharp)", padding: "10px 14px", marginBottom: 6, fontSize: "0.875rem", color: "#1B1511", fontStyle: "italic", borderLeft: "3px solid " + p.dialectColor }}>
                           &quot;{ex}&quot;
                         </div>
                       ))}
                       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 12 }}>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.875rem", background: "#EBE1CF", color: "#6E5B46", padding: "3px 10px", borderRadius: 8 }}><FolderOpen size={11} /> {p.category}</span>
-                        {p.tags.map(t => <span key={t} style={{ fontSize: "0.875rem", background: "#F5F0EA", color: "var(--color-text-muted)", padding: "3px 8px", borderRadius: 8 }}>#{t}</span>)}
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.875rem", background: "#EBE1CF", color: "#6E5B46", padding: "3px 10px", borderRadius: "var(--radius-sharp)" }}><FolderOpen size={11} /> {p.category}</span>
+                        {p.tags.map(t => <span key={t} style={{ fontSize: "0.875rem", background: "#F5F0EA", color: "var(--color-text-muted)", padding: "3px 8px", borderRadius: "var(--radius-sharp)" }}>#{t}</span>)}
                       </div>
                     </div>
                   )}
@@ -208,7 +208,7 @@ export default function SinglishPage() {
       )}
 
       {/* Context banner at bottom */}
-      <div style={{ marginTop: 56, background: "linear-gradient(135deg, #1B1511, #3D1F10)", borderRadius: 20, padding: "36px 32px", textAlign: "center" }}>
+      <div style={{ marginTop: 56, background: "linear-gradient(135deg, #1B1511, #3D1F10)", borderRadius: "var(--radius-sharp)", padding: "36px 32px", textAlign: "center" }}>
         <div style={{ display: "flex", justifyContent: "center", marginBottom: 12, color: "var(--color-cream)" }}><Mic size={32} /></div>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "#F4EDE1", marginBottom: 8 }}>Singlish is dialect in disguise</div>
         <p style={{ color: "var(--color-on-dark-muted)", fontSize: "0.9375rem", lineHeight: 1.7, maxWidth: 600, margin: "0 auto" }}>

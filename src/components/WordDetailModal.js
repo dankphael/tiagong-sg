@@ -163,7 +163,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
                 {def.mandarin && <div style={{ fontSize: "1rem", color: "#6E5B46", fontFamily: "var(--font-chinese)", marginTop: 2 }}>{def.mandarin}</div>}
                 {def.notes && <div style={{ fontSize: "1rem", color: "#6E5B46", fontStyle: "italic", marginTop: 4 }}>{def.notes}</div>}
                 {(def.examples || []).map((ex, j) => (
-                  <div key={j} style={{ background: "#F4EDE1", borderRadius: 8, padding: "8px 12px", marginTop: 6, fontSize: "1.0625rem", borderLeft: `3px solid ${word.dialectColor}` }}>
+                  <div key={j} style={{ background: "#F4EDE1", borderRadius: "var(--radius-sharp)", padding: "8px 12px", marginTop: 6, fontSize: "1.0625rem", borderLeft: `3px solid ${word.dialectColor}` }}>
                     <div style={{ fontStyle: "italic", color: "#1B1511" }}>&quot;{ex.text_source_lang}&quot;</div>
                     {ex.text_source_chars && <div lang="zh" style={{ fontFamily: "var(--font-chinese)", color: "#5E4F3E", marginTop: 2 }}>{ex.text_source_chars}</div>}
                     <div style={{ color: "#6E5B46", marginTop: 2 }}>{ex.text_target_lang}</div>

@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import SubmissionReviewCard from "@/components/SubmissionReviewCard";
-import Signboard from "@/components/Signboard";
+import Masthead from "@/components/Masthead";
 import CheckWordsCard from "@/components/check/CheckWordsCard";
 import Image from "next/image";
 
@@ -96,12 +96,12 @@ export default function CustodianPage() {
         <span>Listen to new recordings: {guestRecordingOn() ? "family links and guests" : "family links"}, one at a time</span><span aria-hidden="true">→</span>
       </Link>
 
-      <Signboard className="page-signboard" chinese="审核" eyebrow="Custodian console" title="Review queue" align="left">
+      <Masthead title="Review queue" chinese="审核">
         Reviewing {currentUser.custodianDialects?.length > 0 ? currentUser.custodianDialects.join(", ") : "all dialects (admin)"} · <strong>{queue.length} pending</strong>
-        <div style={{ fontSize: "0.875rem", marginTop: 6, color: "var(--color-on-dark-muted)" }}>
+        <div style={{ fontSize: "0.875rem", marginTop: 6, color: "var(--ink-3)" }}>
           Pronunciations, meanings, examples and corrections publish instantly and are settled by community votes. This queue is just new-word submissions (which create a new dictionary card) and flagged problems. You can also remove any published contribution from its entry in the Dictionary.
         </div>
-      </Signboard>
+      </Masthead>
 
       {queue.length === 0 ? (
         <div style={{ textAlign: "center", padding: "60px 24px", color: "var(--color-text-muted)" }}>

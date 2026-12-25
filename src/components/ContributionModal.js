@@ -142,12 +142,12 @@ export default function ContributionModal({ word, type, onClose }) {
     <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 105, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
       onClick={onClose}>
       <div ref={containerRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}
-        style={{ background: "white", borderRadius: 20, padding: "clamp(20px, 5vw, 32px)", maxWidth: 460, width: "100%", maxHeight: "85vh", overflowY: "auto", boxShadow: "0 8px 40px rgba(0,0,0,0.2)", outline: "none" }}
+        style={{ background: "var(--folio)", borderRadius: "var(--radius-sharp)", padding: "clamp(20px, 5vw, 32px)", maxWidth: 460, width: "100%", maxHeight: "85vh", overflowY: "auto", outline: "none" }}
         onClick={e => e.stopPropagation()}>
         <div id={titleId} style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "#1B1511", marginBottom: 4 }}>{title}</div>
         <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 8 }}>{word.phrase} · {word.meaning}</div>
         {type !== "error_flag" && !privateVoice && (
-          <div style={{ fontSize: "0.875rem", color: "#6E5B46", background: "#F4EDE1", border: "1px solid #EBE1CF", borderRadius: 8, padding: "8px 12px", marginBottom: 16 }}>
+          <div style={{ fontSize: "0.875rem", color: "#6E5B46", background: "#F4EDE1", border: "1px solid #EBE1CF", borderRadius: "var(--radius-sharp)", padding: "8px 12px", marginBottom: 16 }}>
             This goes live right away, added alongside the existing entry — it doesn&apos;t replace it. The community votes on it from there; a custodian can still remove anything that shouldn&apos;t be up.
           </div>
         )}
@@ -229,11 +229,11 @@ export default function ContributionModal({ word, type, onClose }) {
         )}
 
         <div style={{ display: "flex", gap: 12 }}>
-          <button onClick={onClose} style={{ flex: 1, padding: "12px", borderRadius: 10, background: "#F5F0EA", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
+          <button onClick={onClose} style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-sharp)", background: "#F5F0EA", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
             Cancel
           </button>
           <button onClick={handleSubmit} disabled={submitting}
-            style={{ flex: 1, padding: "12px", borderRadius: 10, background: "#A3271F", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: submitting ? "default" : "pointer", fontFamily: "inherit", opacity: submitting ? 0.7 : 1 }}>
+            style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-sharp)", background: "#A3271F", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: submitting ? "default" : "pointer", fontFamily: "inherit", opacity: submitting ? 0.7 : 1 }}>
             {submitting ? "Submitting..." : "Submit"}
           </button>
         </div>

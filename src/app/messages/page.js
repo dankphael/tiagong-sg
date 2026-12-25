@@ -9,7 +9,7 @@ import { useConnections } from "@/lib/useConnections";
 import { useModalA11y } from "@/lib/useModalA11y";
 import { dialects } from "@/data/staticData";
 import ChatPanel from "@/components/ChatPanel";
-import Signboard from "@/components/Signboard";
+import Masthead from "@/components/Masthead";
 import EmptyState from "@/components/EmptyState";
 
 const DIALECT_COLOR = Object.fromEntries(dialects.map(d => [d.name, d.color]));
@@ -89,7 +89,7 @@ export default function MessagesPage({ searchParams }) {
         {conn.unreadCounts[c.id] > 0 && <span className="inbox-count">{conn.unreadCounts[c.id]}</span>}
       </Link>
       <button type="button" onClick={() => setRemoveConfirm({ id: c.id, name: c.connected_user_name })}
-        style={{ width: "100%", padding: 8, borderRadius: 8, background: "transparent", color: "#A3271F", border: "1px solid #A3271F40", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+        style={{ width: "100%", padding: 8, borderRadius: "var(--radius-sharp)", background: "transparent", color: "#A3271F", border: "1px solid #A3271F40", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
         Remove connection
       </button>
     </div>
@@ -97,11 +97,11 @@ export default function MessagesPage({ searchParams }) {
 
   return (
     <div className="messages-page">
-      <Signboard className="page-signboard" chinese="信" eyebrow="Inbox" title="Messages" align="left">
+      <Masthead title="Messages" chinese="信">
         Chat with your Sin Sehs and fellow learners, and answer connection requests.
-      </Signboard>
+      </Masthead>
 
-      <nav aria-label="Inbox sections" className="pill-toggle community-tabs inbox-tabs" style={{ marginLeft: 0 }}>
+      <nav aria-label="Inbox sections" className="tabs community-tabs inbox-tabs" style={{ marginLeft: 0 }}>
         {tab("chats", "Chats", conn.totalUnread)}
         {tab("requests", "Requests and connections", incoming.length)}
       </nav>
@@ -129,7 +129,7 @@ export default function MessagesPage({ searchParams }) {
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
           {conn.error && !removeConfirm && (
-            <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 10, padding: "12px 16px", fontSize: "0.875rem" }}>{conn.error}</div>
+            <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: "var(--radius-sharp)", padding: "12px 16px", fontSize: "0.875rem" }}>{conn.error}</div>
           )}
 
           {incoming.length > 0 && (
@@ -146,7 +146,7 @@ export default function MessagesPage({ searchParams }) {
                         <span className="person-tag">{ROLE_LABEL[r.role] || "Member"}</span>
                       </div>
                       {r.message && (
-                        <blockquote style={{ margin: "10px 0 0", fontSize: "0.875rem", color: "var(--color-text-muted)", fontStyle: "italic", background: "var(--color-surface-warm)", borderRadius: 8, padding: "8px 12px" }}>
+                        <blockquote style={{ margin: "10px 0 0", fontSize: "0.875rem", color: "var(--color-text-muted)", fontStyle: "italic", background: "var(--color-surface-warm)", borderRadius: "var(--radius-sharp)", padding: "8px 12px" }}>
                           &ldquo;{r.message}&rdquo;
                         </blockquote>
                       )}
@@ -210,7 +210,7 @@ export default function MessagesPage({ searchParams }) {
               This disconnects you from <strong>{removeConfirm.name}</strong>{" "}and permanently deletes your chat history with them. You can send a new request later, but the old conversation can&apos;t be recovered.
             </p>
             {conn.error && (
-              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: "0.875rem", marginBottom: 16 }}>{conn.error}</div>
+              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: "var(--radius-sharp)", padding: "10px 14px", fontSize: "0.875rem", marginBottom: 16 }}>{conn.error}</div>
             )}
             <div style={{ display: "flex", gap: 12 }}>
               <button type="button" className="btn-secondary" style={{ flex: 1 }} onClick={closeRemove}>Cancel</button>

@@ -79,7 +79,7 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
       </button>
 
       {open && (
-        <div style={{ marginTop: 8, padding: "12px 14px", background: "#F4EDE1", borderRadius: 10, border: "1px solid #EBE1CF" }}>
+        <div style={{ marginTop: 8, padding: "12px 14px", background: "#F4EDE1", borderRadius: "var(--radius-sharp)", border: "1px solid #EBE1CF" }}>
           {loading ? (
             <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Loading…</div>
           ) : comments && comments.length > 0 ? (
@@ -118,7 +118,7 @@ export default function WordComments({ wordId, dialect, count = 0 }) {
                 onKeyDown={e => { if (e.key === "Enter" && !posting) post(); }}
                 placeholder="Share a memory, correction, or usage note…" aria-label="Your comment" className="input" style={{ flex: 1, minWidth: 0, minHeight: 44, fontSize: "1rem" }} />
               <button onClick={post} disabled={posting}
-                style={{ padding: "0 14px", minHeight: 44, borderRadius: 8, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: posting ? "default" : "pointer", fontFamily: "inherit", opacity: posting ? 0.6 : 1 }}>
+                style={{ padding: "0 14px", minHeight: 44, borderRadius: "var(--radius-sharp)", background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: posting ? "default" : "pointer", fontFamily: "inherit", opacity: posting ? 0.6 : 1 }}>
                 Post
               </button>
             </div>

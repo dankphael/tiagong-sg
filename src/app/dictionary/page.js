@@ -22,7 +22,7 @@ import { canonicalWordId } from "@/lib/mergedWords";
 import { entryForLessonId } from "@/lib/lessonLinks";
 import Link from "next/link";
 import { formatCount } from "@/lib/wordCount";
-import Signboard from "@/components/Signboard";
+import Masthead from "@/components/Masthead";
 import EmptyState from "@/components/EmptyState";
 import { buildKeys, spellingSearch } from "@/lib/spellingSearch";
 
@@ -451,10 +451,10 @@ export default function DictionaryPage() {
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 20px 32px" }} className="dictionary-page">
 
       {/* Page header */}
-      <Signboard className="dictionary-board" align="left" chinese="词典" title="Dictionary">
+      <Masthead title="Dictionary" chinese="词典">
         <span className="dictionary-board-sub">Search Hokkien, Cantonese, Teochew, Hakka and Hainanese at once.</span>
         <Link href="/contribute?type=new_word" className="btn-on-dark dictionary-board-add">+ Add a new word</Link>
-      </Signboard>
+      </Masthead>
 
       {openWord && (
         <WordDetailModal
@@ -484,7 +484,7 @@ export default function DictionaryPage() {
           onChange={e => setSearchQuery(e.target.value)}
           placeholder={isNarrow ? "Search English, Hanzi, or romanisation…" : "Search English meanings, Chinese characters (你好), or romanisation…"}
           aria-label="Search all dialects"
-          style={{ width: "100%", padding: searchQuery ? "15px 52px 15px 44px" : "15px 12px 15px 44px", borderRadius: "var(--radius-md)", border: "2px solid var(--color-border)", fontSize: "1rem", fontFamily: "inherit", background: "var(--color-surface)", transition: "border-color 0.2s, box-shadow 0.2s" }}
+          style={{ width: "100%", padding: searchQuery ? "15px 52px 15px 44px" : "15px 12px 15px 44px", borderRadius: "var(--radius-sharp)", border: "2px solid var(--color-border)", fontSize: "1rem", fontFamily: "inherit", background: "var(--color-surface)", transition: "border-color 0.2s, box-shadow 0.2s" }}
         />
         {searchQuery && (
           <button type="button" className="search-clear" aria-label="Clear search" onClick={() => { setSearchQuery(""); setSearchDebouncedQuery(""); }}>
@@ -548,25 +548,25 @@ export default function DictionaryPage() {
           </div>
 
           {wordsError ? (
-            <div style={{ textAlign: "center", padding: "60px 24px", background: "var(--color-surface)", borderRadius: "var(--radius-lg)", border: "1.5px solid var(--color-border)" }}>
+            <div style={{ textAlign: "center", padding: "60px 24px", background: "var(--color-surface)", borderRadius: "var(--radius-sharp)", border: "1.5px solid var(--color-border)" }}>
               <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "#A3271F" }}><Search size={48} /></div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "#1B1511", marginBottom: 8 }}>Couldn&apos;t load the dictionary</div>
               <p style={{ color: "#5E4F3E", fontSize: "0.875rem", marginBottom: 20 }}>
                 Something went wrong fetching entries — this isn&apos;t about your search, try again.
               </p>
               <button className="btn-hover" onClick={loadDictionary}
-                style={{ padding: "10px 24px", background: "#1B1511", color: "#F4EDE1", border: "none", borderRadius: 10, fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                style={{ padding: "10px 24px", background: "#1B1511", color: "#F4EDE1", border: "none", borderRadius: "var(--radius-sharp)", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                 Retry
               </button>
             </div>
           ) : wordsLoading && filteredPhrases.length === 0 ? (
             <div className="search-results-grid">
               {[0, 1, 2, 3, 4, 5].map(i => (
-                <div key={i} className="shimmer" style={{ height: 180, borderRadius: 14, background: "#EBE1CF" }} />
+                <div key={i} className="shimmer" style={{ height: 180, borderRadius: "var(--radius-sharp)", background: "#EBE1CF" }} />
               ))}
             </div>
           ) : filteredPhrases.length === 0 ? (
-            <div style={{ background: "var(--color-surface)", borderRadius: "var(--radius-lg)", border: "1.5px solid var(--color-border)", paddingBottom: 32 }}>
+            <div style={{ background: "var(--color-surface)", borderRadius: "var(--radius-sharp)", border: "1.5px solid var(--color-border)", paddingBottom: 32 }}>
               {show === "checked" ? (
                 <EmptyState image="birdcage" title="Nothing checked here yet">
                   A word counts as checked once two dialect speakers agree on it. Turn off &quot;Checked&quot; to see the rest.
@@ -665,7 +665,7 @@ export default function DictionaryPage() {
               {isPhone && end < filteredPhrases.length && (
                 <div style={{ display: "flex", justifyContent: "center", marginTop: 24 }}>
                   <button type="button" onClick={() => setPhoneVisible(n => n + PHONE_BATCH)}
-                    style={{ padding: "12px 24px", minHeight: 48, width: "100%", maxWidth: 360, borderRadius: 10, border: "1.5px solid #E3D7C3", background: "white", color: "#1B1511", fontWeight: 600, fontSize: "0.9375rem", cursor: "pointer", fontFamily: "inherit" }}>
+                    style={{ padding: "12px 24px", minHeight: 48, width: "100%", maxWidth: 360, borderRadius: "var(--radius-sharp)", border: "1.5px solid #E3D7C3", background: "var(--folio)", color: "#1B1511", fontWeight: 600, fontSize: "0.9375rem", cursor: "pointer", fontFamily: "inherit" }}>
                     Show more ({filteredPhrases.length - end} left)
                   </button>
                 </div>
@@ -674,7 +674,7 @@ export default function DictionaryPage() {
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, marginTop: 24 }}>
                   <button onClick={() => { setSearchPage(p => p - 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                     disabled={searchPage === 1}
-                    style={{ padding: "9px 20px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, borderRadius: 10, border: "1.5px solid #E3D7C3", background: searchPage === 1 ? "#EFE6D6" : "white", color: searchPage === 1 ? "var(--color-text-muted)" : "#1B1511", fontWeight: 600, fontSize: "0.875rem", cursor: searchPage === 1 ? "default" : "pointer", fontFamily: "inherit" }}>
+                    style={{ padding: "9px 20px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, borderRadius: "var(--radius-sharp)", border: "1.5px solid #E3D7C3", background: searchPage === 1 ? "#EFE6D6" : "white", color: searchPage === 1 ? "var(--color-text-muted)" : "#1B1511", fontWeight: 600, fontSize: "0.875rem", cursor: searchPage === 1 ? "default" : "pointer", fontFamily: "inherit" }}>
                     <ArrowLeft size={15} /> Previous
                   </button>
                   <span style={{ fontSize: "0.875rem", color: "#5E4F3E" }}>
@@ -682,7 +682,7 @@ export default function DictionaryPage() {
                   </span>
                   <button onClick={() => { setSearchPage(p => p + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                     disabled={searchPage === totalPages}
-                    style={{ padding: "9px 20px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, borderRadius: 10, border: "1.5px solid #E3D7C3", background: searchPage === totalPages ? "#EFE6D6" : "white", color: searchPage === totalPages ? "var(--color-text-muted)" : "#1B1511", fontWeight: 600, fontSize: "0.875rem", cursor: searchPage === totalPages ? "default" : "pointer", fontFamily: "inherit" }}>
+                    style={{ padding: "9px 20px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, borderRadius: "var(--radius-sharp)", border: "1.5px solid #E3D7C3", background: searchPage === totalPages ? "#EFE6D6" : "white", color: searchPage === totalPages ? "var(--color-text-muted)" : "#1B1511", fontWeight: 600, fontSize: "0.875rem", cursor: searchPage === totalPages ? "default" : "pointer", fontFamily: "inherit" }}>
                     Next <ArrowRight size={15} />
                   </button>
                 </div>

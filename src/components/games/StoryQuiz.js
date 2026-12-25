@@ -70,7 +70,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
         <div style={{ fontSize: "0.875rem", color: "#5E4F3E" }}>
           <span style={{ fontWeight: 700, color: "#1B1511" }}>{quiz.title}</span> <DraftBadge />
         </div>
-        <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: 20, padding: "4px 14px", fontSize: "0.875rem", fontWeight: 700, color: dialect.color }}>
+        <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: "var(--radius-sharp)", padding: "4px 14px", fontSize: "0.875rem", fontWeight: 700, color: dialect.color }}>
           {score} / {totalScenes} ✓
         </div>
       </div>
@@ -80,7 +80,7 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
         {quiz.cues.map((_, i) => (
           <div key={i} style={{
             flex: i === cueIndex ? 3 : 1,
-            height: 8, borderRadius: 4,
+            height: 8, borderRadius: "var(--radius-sharp)",
             background: i < cueIndex ? dialect.color : i === cueIndex ? dialect.color : "#E3D7C3",
             opacity: i < cueIndex ? 0.45 : 1,
             transition: "all 0.35s ease"
@@ -90,10 +90,10 @@ export default function StoryQuiz({ dialect, dialectId, onSwitchMode }) {
 
       {/* Scene badge + context */}
       <div style={{ marginBottom: 20 }}>
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: `${dialect.color}15`, border: `1.5px solid ${dialect.color}35`, borderRadius: 20, padding: "4px 12px", marginBottom: 12 }}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: `${dialect.color}15`, border: `1.5px solid ${dialect.color}35`, borderRadius: "var(--radius-sharp)", padding: "4px 12px", marginBottom: 12 }}>
           <span style={{ fontSize: "0.875rem", fontWeight: 700, color: dialect.color, textTransform: "uppercase", letterSpacing: 1 }}>Scene {cueIndex + 1} of {totalScenes}</span>
         </div>
-        <div style={{ background: "#F9F5EE", borderRadius: 14, padding: "18px 64px 18px 20px", border: `2px solid ${dialect.color}25`, position: "relative" }}>
+        <div style={{ background: "#F9F5EE", borderRadius: "var(--radius-sharp)", padding: "18px 64px 18px 20px", border: `2px solid ${dialect.color}25`, position: "relative" }}>
           <div style={{ position: "absolute", top: 10, right: 10, zIndex: 2 }}>
             <ReportButton dialectId={dialectId} card={{ phrase: cue.context, meaning: quiz.title, staticSource: "storyQuizzes" }} gameMode="story-quiz"
               style={{ background: `${dialect.color}15`, border: `1px solid ${dialect.color}40`, color: dialect.color }} />

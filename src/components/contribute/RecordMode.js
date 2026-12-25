@@ -81,7 +81,7 @@ export default function RecordMode({ onExit }) {
       </div>
 
       {apiWords.length === 0 ? (
-        <div className="shimmer" style={{ height: 160, borderRadius: 14, background: "#EBE1CF" }} />
+        <div className="shimmer" style={{ height: 160, borderRadius: "var(--radius-sharp)", background: "#EBE1CF" }} />
       ) : !word ? (
         <div className="record-word" style={{ textAlign: "center" }}>
           <p style={{ margin: 0 }}>

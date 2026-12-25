@@ -125,7 +125,7 @@ export default function ProfilePage() {
 
               <div style={{ marginBottom: 16 }}>
                 <div id="profile-dialects-known-label" style={{ fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>Dialects I already know</div>
-                <div role="group" aria-labelledby="profile-dialects-known-label" className="pill-toggle" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                <div role="group" aria-labelledby="profile-dialects-known-label" className="tabs" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                   {["Hokkien", "Cantonese", "Teochew", "Hakka", "Hainanese"].map(d => {
                     const checked = (profileForm.dialectsKnown || []).includes(d);
                     return (
@@ -137,7 +137,7 @@ export default function ProfilePage() {
                             : [...(f.dialectsKnown || []), d],
                         }))}
                         className={checked ? "active" : ""}
-                        style={{ padding: "8px 16px", borderRadius: 20, border: "2px solid " + (checked ? "#A3271F" : "#E3D7C3"), background: checked ? "#F8E9E4" : "white", color: checked ? "#A3271F" : "#5E4F3E", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
+                        style={{ padding: "8px 16px", borderRadius: "var(--radius-sharp)", border: "2px solid " + (checked ? "#A3271F" : "#E3D7C3"), background: checked ? "#F8E9E4" : "white", color: checked ? "#A3271F" : "#5E4F3E", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
                         {checked ? "✓ " : ""}{d}
                       </button>
                     );
@@ -150,7 +150,7 @@ export default function ProfilePage() {
                 <div role="group" aria-labelledby="profile-gender-label" style={{ display: "flex", gap: 12 }}>
                   {[["male", Mars, "Male"], ["female", Venus, "Female"]].map(([val, Icon, label]) => (
                     <button key={val} type="button" aria-pressed={profileForm.gender === val} onClick={() => setProfileForm(f => ({ ...f, gender: f.gender === val ? "" : val }))}
-                      style={{ flex: 1, padding: "14px 12px", borderRadius: 12, border: "2px solid " + (profileForm.gender === val ? "#A3271F" : "#E3D7C3"), background: profileForm.gender === val ? "#F8E9E4" : "white", cursor: "pointer", fontFamily: "inherit", textAlign: "center", transition: "all 0.2s" }}>
+                      style={{ flex: 1, padding: "14px 12px", borderRadius: "var(--radius-sharp)", border: "2px solid " + (profileForm.gender === val ? "#A3271F" : "#E3D7C3"), background: profileForm.gender === val ? "#F8E9E4" : "white", cursor: "pointer", fontFamily: "inherit", textAlign: "center", transition: "all 0.2s" }}>
                       <div style={{ fontSize: "1.5rem", marginBottom: 4, display: "flex", justifyContent: "center" }}><Icon size={22} /></div>
                       <div style={{ fontWeight: 700, fontSize: "0.875rem", color: profileForm.gender === val ? "#A3271F" : "#1B1511" }}>{label}</div>
                     </button>
@@ -165,7 +165,7 @@ export default function ProfilePage() {
                     const emoji = val === "both" || val === "none" ? "👤" : getAvatar(profileForm.gender, val);
                     return (
                       <button key={val} type="button" aria-pressed={profileForm.role === val} onClick={() => setProfileForm(f => ({ ...f, role: val }))}
-                        style={{ flex: 1, minWidth: 120, padding: "14px 12px", borderRadius: 12, border: "2px solid " + (profileForm.role === val ? "#A3271F" : "#E3D7C3"), background: profileForm.role === val ? "#F8E9E4" : "white", cursor: "pointer", fontFamily: "inherit", textAlign: "center", transition: "all 0.2s" }}>
+                        style={{ flex: 1, minWidth: 120, padding: "14px 12px", borderRadius: "var(--radius-sharp)", border: "2px solid " + (profileForm.role === val ? "#A3271F" : "#E3D7C3"), background: profileForm.role === val ? "#F8E9E4" : "white", cursor: "pointer", fontFamily: "inherit", textAlign: "center", transition: "all 0.2s" }}>
                         <div style={{ fontSize: "1.5rem", marginBottom: 4 }}>{emoji}</div>
                         <div style={{ fontWeight: 700, fontSize: "0.875rem", color: profileForm.role === val ? "#A3271F" : "#1B1511" }}><Bi t={label} /></div>
                         <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 2 }}><Bi t={more} /></div>
@@ -227,11 +227,11 @@ export default function ProfilePage() {
                           <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 12 }}>{currentUser.occupation}</div>
                           <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 16, flexWrap: "wrap" }}>
                             {level && (
-                              <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 10, background: level.color + "20", color: level.color, fontWeight: 700, fontSize: "0.875rem" }}>
+                              <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: "var(--radius-sharp)", background: level.color + "20", color: level.color, fontWeight: 700, fontSize: "0.875rem" }}>
                                 <span>{level.icon}</span>{level.name}
                               </div>
                             )}
-                            <div style={{ fontSize: "0.875rem", background: currentUser.role === "mentor" ? "#FEF3E2" : currentUser.role === "both" ? "#E8D5F2" : currentUser.role === "none" ? "#EBE1CF" : "#EEF2FF", color: currentUser.role === "mentor" ? "#7A5718" : currentUser.role === "both" ? "#6B21A8" : currentUser.role === "none" ? "#5E4F3E" : "#5B21B6", padding: "4px 10px", borderRadius: 8, fontWeight: 700, textTransform: "capitalize" }}>{currentUser.role}</div>
+                            <div style={{ fontSize: "0.875rem", background: currentUser.role === "mentor" ? "#FEF3E2" : currentUser.role === "both" ? "#E8D5F2" : currentUser.role === "none" ? "#EBE1CF" : "#EEF2FF", color: currentUser.role === "mentor" ? "#7A5718" : currentUser.role === "both" ? "#6B21A8" : currentUser.role === "none" ? "#5E4F3E" : "#5B21B6", padding: "4px 10px", borderRadius: "var(--radius-sharp)", fontWeight: 700, textTransform: "capitalize" }}>{currentUser.role}</div>
                           </div>
                         </div>
                       </div>
@@ -276,17 +276,17 @@ export default function ProfilePage() {
                           <div style={{ fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 600 }}>Max level reached!</div>
                         )}
                         <div className="form-grid-3" style={{ display: "grid", gap: 12, marginTop: 16 }}>
-                          <div style={{ background: "#F4EDE1", borderRadius: 10, padding: 12, textAlign: "center" }}>
+                          <div style={{ background: "#F4EDE1", borderRadius: "var(--radius-sharp)", padding: 12, textAlign: "center" }}>
                             <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginBottom: 4 }}>Streak</div>
                             <div style={{ fontSize: "1.25rem", fontWeight: 700, color: "#A3271F" }}>
                               🔥 {streak}
                             </div>
                           </div>
-                          <div style={{ background: "#F4EDE1", borderRadius: 10, padding: 12, textAlign: "center" }}>
+                          <div style={{ background: "#F4EDE1", borderRadius: "var(--radius-sharp)", padding: 12, textAlign: "center" }}>
                             <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginBottom: 4 }}>Total points</div>
                             <div style={{ fontSize: "1.25rem", fontWeight: 700, color: "#1B1511" }}>{xp}</div>
                           </div>
-                          <div style={{ background: "#F4EDE1", borderRadius: 10, padding: 12, textAlign: "center" }}>
+                          <div style={{ background: "#F4EDE1", borderRadius: "var(--radius-sharp)", padding: 12, textAlign: "center" }}>
                             <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginBottom: 4 }}>Dialects</div>
                             <div style={{ fontSize: "1.25rem", fontWeight: 700, color: "#1B1511" }}>{(currentUser.dialectsKnown || []).length}</div>
                           </div>
@@ -370,12 +370,12 @@ export default function ProfilePage() {
       )}
 
       {authError && (
-        <div style={{ marginTop: 16, padding: 12, background: "#F8E9E4", border: "1px solid #A3271F", borderRadius: 10, color: "#A3271F", fontSize: "0.875rem" }}>
+        <div style={{ marginTop: 16, padding: 12, background: "#F8E9E4", border: "1px solid #A3271F", borderRadius: "var(--radius-sharp)", color: "#A3271F", fontSize: "0.875rem" }}>
           {authError}
         </div>
       )}
       {successMessage && (
-        <div style={{ marginTop: 16, padding: 12, background: "#EAFAF1", border: "1px solid #2F6B5A", borderRadius: 10, color: "#2F6B5A", fontSize: "0.875rem" }}>
+        <div style={{ marginTop: 16, padding: 12, background: "#EAFAF1", border: "1px solid #2F6B5A", borderRadius: "var(--radius-sharp)", color: "#2F6B5A", fontSize: "0.875rem" }}>
           {successMessage}
         </div>
       )}

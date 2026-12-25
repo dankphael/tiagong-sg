@@ -93,20 +93,20 @@ export default function SpeedRound({ dialect, dialectId }) {
           <span style={{ marginLeft: "auto", color: timeLeft <= 10 ? "#A3271F" : dialect.color, fontWeight: 700, fontSize: "1rem" }}>{timeLeft}s</span>
           <button type="button" className="btn-secondary" onClick={exit}>Exit</button>
         </div>
-        <div style={{ height: 8, background: "#E3D7C3", borderRadius: 4 }}>
-          <div style={{ width: `${(timeLeft / 60) * 100}%`, height: "100%", background: timeLeft <= 10 ? "#A3271F" : dialect.color, borderRadius: 4, transition: "width 1s linear" }} />
+        <div style={{ height: 8, background: "#E3D7C3", borderRadius: "var(--radius-sharp)" }}>
+          <div style={{ width: `${(timeLeft / 60) * 100}%`, height: "100%", background: timeLeft <= 10 ? "#A3271F" : dialect.color, borderRadius: "var(--radius-sharp)", transition: "width 1s linear" }} />
         </div>
       </div>
 
       {/* Score */}
       <div style={{ textAlign: "center", marginBottom: 24 }}>
-        <span style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: 20, padding: "6px 16px", fontSize: "0.875rem", fontWeight: 700, color: dialect.color }}>
+        <span style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: "var(--radius-sharp)", padding: "6px 16px", fontSize: "0.875rem", fontWeight: 700, color: dialect.color }}>
           Score: {score}
         </span>
       </div>
 
       {/* Question */}
-      <div style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, borderRadius: 20, padding: "30px 28px", textAlign: "center", marginBottom: 24, position: "relative" }}>
+      <div style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, borderRadius: "var(--radius-sharp)", padding: "30px 28px", textAlign: "center", marginBottom: 24, position: "relative" }}>
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={{ phrase: q.answerPhrase, chinese: q.chinese, meaning: q.english, romanisation: q.romanisation, staticSource: q.staticSource, wordId: q.wordId }} gameMode="speed-round" style={{ color: "white" }} />
         </div>
@@ -116,7 +116,7 @@ export default function SpeedRound({ dialect, dialectId }) {
         <div style={{ fontSize: "0.875rem", letterSpacing: 3, color: "rgba(255,255,255,0.92)", marginBottom: 16, textTransform: "uppercase" }}>What is this in {dialect.name}?</div>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: "2rem", fontWeight: 700, color: "white" }}>{q.english}</div>
         {q.chinese && <div style={{ fontFamily: "var(--font-chinese)", fontSize: "1.25rem", color: "rgba(255,255,255,0.92)", marginTop: 8 }}>{q.chinese}</div>}
-        {q.pos && <span style={{ display: "inline-block", marginTop: 10, fontSize: "0.875rem", background: "rgba(255,255,255,0.15)", color: "white", padding: "2px 8px", borderRadius: 8 }}>{q.pos}</span>}
+        {q.pos && <span style={{ display: "inline-block", marginTop: 10, fontSize: "0.875rem", background: "rgba(255,255,255,0.15)", color: "white", padding: "2px 8px", borderRadius: "var(--radius-sharp)" }}>{q.pos}</span>}
       </div>
 
       {/* Options */}
@@ -130,7 +130,7 @@ export default function SpeedRound({ dialect, dialectId }) {
             }
             setQuestionIdx(i => i + 1);
           }}
-            style={{ padding: "14px 16px", background: "white", border: `2px solid #E3D7C3`, borderRadius: 12, fontSize: "0.875rem", cursor: "pointer", color: "#1B1511", fontFamily: "inherit", textAlign: "left", transition: "all 0.2s" }}>
+            style={{ padding: "14px 16px", background: "var(--folio)", border: `2px solid #E3D7C3`, borderRadius: "var(--radius-sharp)", fontSize: "0.875rem", cursor: "pointer", color: "#1B1511", fontFamily: "inherit", textAlign: "left", transition: "all 0.2s" }}>
             <div className="romanized" style={{ fontWeight: 700 }}>{opt}</div>
           </button>
         ))}

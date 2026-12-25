@@ -54,7 +54,7 @@ export default function NeedsAFixPage() {
         Custodians&apos; answers sort first.
       </p>
       <button type="button" onClick={downloadCsv}
-        style={{ minHeight: 44, padding: "0 18px", borderRadius: 10, background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", marginBottom: 16 }}>
+        style={{ minHeight: 44, padding: "0 18px", borderRadius: "var(--radius-sharp)", background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", marginBottom: 16 }}>
         Download CSV for the CLO
       </button>
 
@@ -64,7 +64,7 @@ export default function NeedsAFixPage() {
         <div className="card" style={{ padding: 24, textAlign: "center", color: "#5E4F3E" }}>Nothing flagged yet.</div>
       ) : (
         <div style={{ overflowX: "auto" }}>
-          <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 640, background: "white" }}>
+          <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 640, background: "var(--folio)" }}>
             <thead>
               <tr>
                 {["Word", "Dialect", "Not quite", "By custodians", "Wrong word", "Said differently", "Wrong meaning", "Also said", "Recordings"].map(h => (

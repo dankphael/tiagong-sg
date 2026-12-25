@@ -56,10 +56,10 @@ export default async function WordPage({ params }) {
 
       <article className="card" style={{ padding: "clamp(20px, 5vw, 32px)", borderTop: `6px solid ${w.dialectColor}` }}>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 14 }}>
-          <span style={{ background: `${w.dialectColor}16`, border: `1.5px solid ${w.dialectColor}50`, borderRadius: 20, padding: "3px 12px", fontSize: "0.875rem", color: w.dialectColor, fontWeight: 700 }}>
+          <span style={{ background: `${w.dialectColor}16`, border: `1.5px solid ${w.dialectColor}50`, borderRadius: "var(--radius-sharp)", padding: "3px 12px", fontSize: "0.875rem", color: w.dialectColor, fontWeight: 700 }}>
             {w.dialectName}
           </span>
-          {w.partOfSpeech && <span style={{ background: "#EFE6D6", borderRadius: 20, padding: "3px 12px", fontSize: "0.875rem", color: "#6E5B46" }}>{w.partOfSpeech}</span>}
+          {w.partOfSpeech && <span style={{ background: "#EFE6D6", borderRadius: "var(--radius-sharp)", padding: "3px 12px", fontSize: "0.875rem", color: "#6E5B46" }}>{w.partOfSpeech}</span>}
           {w.isDraft && <span className="draft-badge">AI draft</span>}
         </div>
 
@@ -72,7 +72,7 @@ export default async function WordPage({ params }) {
         {w.mandarin && <p lang="zh" style={{ fontSize: "1rem", color: "#5E4F3E", margin: 0 }}>Mandarin: {w.mandarin}</p>}
 
         {w.isDraft && (
-          <p style={{ fontSize: "0.875rem", color: "#5E4F3E", background: "#F4EDE1", borderRadius: 10, padding: "10px 12px", marginTop: 16, lineHeight: 1.5 }}>
+          <p style={{ fontSize: "0.875rem", color: "#5E4F3E", background: "#F4EDE1", borderRadius: "var(--radius-sharp)", padding: "10px 12px", marginTop: 16, lineHeight: 1.5 }}>
             Drafted with AI and not yet checked by a native speaker, so the meaning, spelling or tones may be off. Know it? Open it in the dictionary to suggest a fix.
           </p>
         )}
@@ -101,7 +101,7 @@ export default async function WordPage({ params }) {
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 24 }}>
           <SendToFamily path={`/word/${w.id}`} text={wordShareText(w)} style={{ flex: "1 1 180px" }} />
           <Link href={`/dictionary?word=${encodeURIComponent(w.id)}`}
-            style={{ flex: "1 1 180px", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 48, borderRadius: 12, border: "1.5px solid #E3D7C3", background: "white", color: "#1B1511", fontWeight: 700, fontSize: "0.9375rem", textDecoration: "none" }}>
+            style={{ flex: "1 1 180px", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 48, borderRadius: "var(--radius-sharp)", border: "1.5px solid #E3D7C3", background: "var(--folio)", color: "#1B1511", fontWeight: 700, fontSize: "0.9375rem", textDecoration: "none" }}>
             Hear it, add yours
           </Link>
         </div>

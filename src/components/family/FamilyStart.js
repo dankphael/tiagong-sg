@@ -71,7 +71,7 @@ export default function FamilyStart({ dialect: asked, words, wordsFailed, togeth
       </div>
       <h1><Zh>和家人一起录音</Zh>Record with your family</h1>
 
-      {!ready ? <div className="shimmer" style={{ height: 160, borderRadius: 16, background: "#EBE1CF" }} /> : !currentUser ? (
+      {!ready ? <div className="shimmer" style={{ height: 160, borderRadius: "var(--radius-sharp)", background: "#EBE1CF" }} /> : !currentUser ? (
         <>
           <p>
             <Zh>他们按一下链接就可以录音，屏幕上一次只有一个词，字很大。他们不用登入。</Zh>

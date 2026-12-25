@@ -22,7 +22,7 @@ HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3000-\u303f\uff01-\
 
 
 # Lines that put Chinese in a brush-font heading, seal or the logo.
-DISPLAY = re.compile(r'signboard-cn|home-hero-cn|home-h2-cn|nav-brand-cn|standing-cn|PageBanner|cn=|chinese="|font-chinese-display')
+DISPLAY = re.compile(r'masthead-cn|home-hero-cn|home-h2-cn|lockup-cn|standing-cn|PageBanner|cn=|chinese="|font-chinese-display')
 
 
 def display_chars():

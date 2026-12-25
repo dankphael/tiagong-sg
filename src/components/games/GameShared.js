@@ -53,7 +53,7 @@ export function ResultsScreen({ title, subtitle, score, total, extraLine, dialec
       <div style={{ marginBottom: 16, display: "flex", justifyContent: "center" }}><Trophy size={56} /></div>
       <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(1.625rem, 7vw, 2.25rem)", color: "#1B1511", marginBottom: 8 }}>{title}</h2>
       {subtitle && <p style={{ color: "#5E4F3E", fontSize: "0.9375rem", marginBottom: 32 }}>{subtitle}</p>}
-      <div style={{ background: grade.bg, border: `2px solid ${grade.color}40`, borderRadius: 20, padding: "32px 24px", marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
+      <div style={{ background: grade.bg, border: `2px solid ${grade.color}40`, borderRadius: "var(--radius-sharp)", padding: "32px 24px", marginBottom: 32, maxWidth: 400, margin: "0 auto 32px" }}>
         <div style={{ fontSize: "3.5rem", fontWeight: 800, color: grade.color, fontFamily: "var(--font-serif)" }}>{score}<span style={{ fontSize: "1.75rem" }}>/{total}</span></div>
         <div style={{ fontSize: "1.25rem", color: grade.color, fontWeight: 700, marginTop: 4 }}>{grade.label}</div>
         <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginTop: 8 }}>{pct}% correct</div>

@@ -113,7 +113,7 @@ export default function AboutPage() {
             body: "We're not trying to replace your grandparents — we're trying to give you a reason to call them. tiagongSG is a starting point: a phrase, a tone, a conversation opener. The real learning happens at the dinner table. Use the platform to begin; let your family teach you the rest."
           }
         ].map((s) => (
-          <div key={s.title} style={{ background: "white", borderRadius: 16, padding: "28px 30px", marginBottom: 18, boxShadow: "0 2px 12px rgba(0,0,0,0.04)", border: "1px solid #EBE1CF" }}>
+          <div key={s.title} style={{ background: "var(--folio)", borderRadius: "var(--radius-sharp)", padding: "28px 30px", marginBottom: 18, border: "1px solid #EBE1CF" }}>
             <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", fontWeight: 700, color: "#1B1511", margin: "0 0 12px" }}>{s.title}</h3>
             <p style={{ color: "#5E4F3E", lineHeight: 1.75, fontSize: "1rem", maxWidth: "62ch" }}>{s.body}</p>
             {s.quote && (
@@ -124,7 +124,7 @@ export default function AboutPage() {
           </div>
         ))}
       {/* Founder note: part of the story */}
-      <div style={{ background: "linear-gradient(135deg, #FDF6EE, #EFE6D6)", borderRadius: 16, padding: "32px 36px", marginBottom: 0, border: "1px solid #EDE0CC" }}>
+      <div style={{ background: "linear-gradient(135deg, #FDF6EE, #EFE6D6)", borderRadius: "var(--radius-sharp)", padding: "32px 36px", marginBottom: 0, border: "1px solid #EDE0CC" }}>
         <h3 className="about-h3">Founder Note</h3>
         <p style={{ color: "#3D2A18", fontSize: "1rem", lineHeight: 1.8, fontStyle: "italic", margin: 0, maxWidth: "62ch" }}>
           Built by <strong style={{ fontStyle: "normal", color: "#1B1511" }}>Raphael</strong>, a Singaporean who spent much of his childhood in his grandparents&apos; Teochew-speaking household. Nostalgic for those days, he is building a platform where the social significance of culture and heritage can still shine in an increasingly monolingual Singapore.
@@ -154,7 +154,7 @@ export default function AboutPage() {
       </div>
 
       {/* 6. BECOME A DIALECT CURATOR */}
-      <div style={{ background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 50%, #3D1F10 100%)", borderRadius: 20, padding: "40px 36px", marginBottom: 64, border: "1px solid #3D2A18" }}>
+      <div style={{ background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 50%, #3D1F10 100%)", borderRadius: "var(--radius-sharp)", padding: "40px 36px", marginBottom: 64, border: "1px solid #3D2A18" }}>
         <div className="about-join">
           <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-gold-light)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 14 }}>Join the Team</div>
           <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "2.125rem", fontWeight: 700, color: "#F4EDE1", lineHeight: 1.2, marginBottom: 14 }}>
@@ -201,7 +201,7 @@ export default function AboutPage() {
         ].map((item, i) => {
           const open = aboutFaqOpen === i;
           return (
-            <div key={i} id={item.id} className="about-faq-item" style={{ scrollMarginTop: 90, background: "white", borderRadius: 12, marginBottom: 10, border: "1px solid #EBE1CF", overflow: "hidden" }}>
+            <div key={i} id={item.id} className="about-faq-item" style={{ scrollMarginTop: 90, background: "var(--folio)", borderRadius: "var(--radius-sharp)", marginBottom: 10, border: "1px solid #EBE1CF", overflow: "hidden" }}>
               <button
                 onClick={() => setAboutFaqOpen(open ? null : i)}
                 style={{ width: "100%", textAlign: "left", padding: "18px 22px", background: "transparent", border: "none", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: "inherit", fontSize: "1rem", fontWeight: 600, color: "#1B1511", minHeight: 48 }}
@@ -223,7 +223,7 @@ export default function AboutPage() {
       {/* 8. ROADMAP */}
       <div style={{ marginBottom: 64 }}>
         <h2 className="about-h2">What&apos;s Next</h2>
-        <div style={{ background: "white", borderRadius: 16, padding: "28px 32px", border: "1px solid #EBE1CF", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}>
+        <div style={{ background: "var(--folio)", borderRadius: "var(--radius-sharp)", padding: "28px 32px", border: "1px solid #EBE1CF" }}>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
             {[
               ["Custodian-validated dictionary", "Replace AI drafts with fluent-speaker-verified entries across all five dialects."],
@@ -246,7 +246,7 @@ export default function AboutPage() {
       {/* 9. GET IN TOUCH */}
       <div id="contact" style={{ marginBottom: 64, scrollMarginTop: 90 }}>
         <h2 className="about-h2">Get In Touch</h2>
-        <div style={{ background: "white", borderRadius: 16, padding: "28px 32px", border: "1px solid #EBE1CF", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}>
+        <div style={{ background: "var(--folio)", borderRadius: "var(--radius-sharp)", padding: "28px 32px", border: "1px solid #EBE1CF" }}>
           <p style={{ color: "#5E4F3E", fontSize: "1rem", lineHeight: 1.7, marginBottom: 16, maxWidth: "65ch" }}>
             Spotted a translation error? Flag it directly on the entry in the <Link href="/dictionary" style={{ color: "#A3271F", fontWeight: 700 }}>Dictionary</Link> — no email needed.
             For everything else, email us directly at{" "}
@@ -314,7 +314,7 @@ Best regards,
               const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject.replace(/^Subject: /, ""))}&body=${encodeURIComponent(rest.join("\n").trim())}`;
               return (
                 <a key={label} href={href}
-                  style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 48, padding: "0 18px", borderRadius: "var(--radius-btn)", background: "#FDF6EE", border: "1px solid #CDB894", color: "#1B1511", fontSize: "1rem", fontWeight: 600, textDecoration: "none" }}>
+                  style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 48, padding: "0 18px", borderRadius: "var(--radius-sharp)", background: "#FDF6EE", border: "1px solid #CDB894", color: "#1B1511", fontSize: "1rem", fontWeight: 600, textDecoration: "none" }}>
                   <Mail size={18} color="#A3271F" aria-hidden="true" /> {label}
                 </a>
               );
@@ -327,7 +327,7 @@ Best regards,
       </div>
 
       {/* 10. MULTI-CTA FOOTER BANNER */}
-      <div style={{ background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 50%, #3D1F10 100%)", borderRadius: 20, padding: "40px 32px", textAlign: "center", border: "1px solid #3D2A18" }}>
+      <div style={{ background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 50%, #3D1F10 100%)", borderRadius: "var(--radius-sharp)", padding: "40px 32px", textAlign: "center", border: "1px solid #3D2A18" }}>
         <h2 style={{ fontFamily: "var(--font-serif)", fontSize: "1.875rem", fontWeight: 700, color: "#F4EDE1", marginBottom: 10 }}>
           Ready to <em style={{ color: "var(--color-gold-light)" }}>tiagong</em>?
         </h2>

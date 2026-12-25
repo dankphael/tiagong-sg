@@ -63,7 +63,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
         <div style={{ fontSize: "0.875rem", color: "#5E4F3E" }}>
           <span style={{ fontWeight: 700, color: "#1B1511" }}>Question {sentenceIndex + 1}</span> of {exercises.length}
         </div>
-        <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: 20, padding: "4px 14px", fontSize: "0.875rem", fontWeight: 700, color: dialect.color }}>
+        <div style={{ background: `${dialect.color}18`, border: `1.5px solid ${dialect.color}40`, borderRadius: "var(--radius-sharp)", padding: "4px 14px", fontSize: "0.875rem", fontWeight: 700, color: dialect.color }}>
           {score} / {exercises.length} ✓
         </div>
       </div>
@@ -74,7 +74,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
       </div>
 
       {/* Sentence card */}
-      <div style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, borderRadius: 20, padding: "30px 28px", textAlign: "center", marginBottom: 24, position: "relative" }}>
+      <div style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, borderRadius: "var(--radius-sharp)", padding: "30px 28px", textAlign: "center", marginBottom: 24, position: "relative" }}>
         <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
           <ReportButton dialectId={dialectId} card={{ phrase: exercise.sentence, meaning: exercise.meaning, staticSource: exercise.staticSource, wordId: exercise.wordId }} gameMode="fill-in-blank" style={{ color: "white" }} />
         </div>
@@ -90,7 +90,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
                     ? (selectedAnswer === exercise.correctIndex ? "rgba(39,174,96,0.6)" : "rgba(231,76,60,0.6)")
                     : (selectedWord ? "rgba(255,255,255,0.45)" : "rgba(255,255,255,0.2)"),
                   border: "2px dashed rgba(255,255,255,0.6)",
-                  borderRadius: 8, textAlign: "center",
+                  borderRadius: "var(--radius-sharp)", textAlign: "center",
                   color: "white", transition: "all 0.2s"
                 }}>
                   {selectedWord || "?"}
@@ -115,7 +115,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
         <div style={{
           background: selectedAnswer === exercise.correctIndex ? "#EAFAF1" : "#FDEDEC",
           border: `2px solid ${selectedAnswer === exercise.correctIndex ? "#27AE60" : "#E74C3C"}`,
-          borderRadius: 12, padding: "12px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 10
+          borderRadius: "var(--radius-sharp)", padding: "12px 16px", marginBottom: 16, display: "flex", alignItems: "center", gap: 10
         }}>
           <span style={{ fontSize: "1.375rem" }}>{selectedAnswer === exercise.correctIndex ? "✅" : "❌"}</span>
           <div>
@@ -144,7 +144,7 @@ export default function FillInBlank({ dialect, dialectId, onSwitchMode }) {
           }
           return (
             <button key={idx} className="btn-hover" onClick={() => !showResult && setSelectedAnswer(idx)}
-              style={{ padding: "15px", background: bg, border: `2px solid ${border}`, borderRadius: 12, fontSize: "1rem", fontWeight: 700, cursor: showResult ? "default" : "pointer", color, fontFamily: "inherit", transition: "all 0.2s", boxShadow: shadow, position: "relative" }}>
+              style={{ padding: "15px", background: bg, border: `2px solid ${border}`, borderRadius: "var(--radius-sharp)", fontSize: "1rem", fontWeight: 700, cursor: showResult ? "default" : "pointer", color, fontFamily: "inherit", transition: "all 0.2s", boxShadow: shadow, position: "relative" }}>
               {opt}
               {showResult && isCorrect && <span style={{ position: "absolute", top: 6, right: 8, fontSize: "0.875rem" }}>✓</span>}
               {showResult && isSelected && !isCorrect && <span style={{ position: "absolute", top: 6, right: 8, fontSize: "0.875rem" }}>✗</span>}

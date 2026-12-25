@@ -15,7 +15,7 @@ export function ProgressBar({ recorded, waiting, total, label }) {
         <span><strong>{recorded}</strong> of {total} recorded{waiting ? ` · ${waiting} waiting for a check` : ""}</span>
       </div>
       <div role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={recorded} aria-label={`${label}: ${recorded} of ${total} recorded`}
-        style={{ height: 14, borderRadius: 999, background: "#EBE1CF", overflow: "hidden", display: "flex" }}>
+        style={{ height: 14, borderRadius: "var(--radius-sharp)", background: "#EBE1CF", overflow: "hidden", display: "flex" }}>
         <div style={{ width: pct(recorded), background: "#2F6B5A" }} />
         <div style={{ width: pct(waiting), background: "#D4A84B" }} />
       </div>

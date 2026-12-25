@@ -14,7 +14,7 @@ const TABS = [
 export default function CommunityTabs() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Community sections" className="pill-toggle community-tabs">
+    <nav aria-label="Community sections" className="tabs community-tabs">
       {TABS.map(([href, label]) => {
         const active = pathname === href;
         return (

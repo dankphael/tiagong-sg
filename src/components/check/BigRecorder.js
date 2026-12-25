@@ -29,7 +29,7 @@ function pickMimeType() {
 }
 
 export const bigButton = {
-  width: "100%", minHeight: 72, borderRadius: 16, border: "none", fontFamily: "inherit",
+  width: "100%", minHeight: 72, borderRadius: "var(--radius-sharp)", border: "none", fontFamily: "inherit",
   fontSize: "1.375rem", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center",
   gap: 12, cursor: "pointer", lineHeight: 1.25, padding: "10px 16px", textAlign: "center",
 };
@@ -203,7 +203,7 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
             </button>
           )}
           <button type="button" onClick={again} disabled={sending}
-            style={{ ...bigButton, background: "white", color: "#1B1511", border: "2px solid #CDBFA8" }}>
+            style={{ ...bigButton, background: "var(--folio)", color: "#1B1511", border: "2px solid #CDBFA8" }}>
             <RotateCcw size={24} aria-hidden="true" /> {local ? "再试一次 Try again" : "再录 Again"}
           </button>
           {local && heard && afterTest}

@@ -82,7 +82,7 @@ export default function PrivacyPage() {
 
       <h2 style={h2}>What we keep when you make an account</h2>
       <div style={{ overflowX: "auto" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", background: "white", borderRadius: 12 }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", background: "var(--folio)", borderRadius: "var(--radius-sharp)" }}>
           <thead>
             <tr>
               <th style={{ ...td, borderTop: "none" }}>What</th>

@@ -23,10 +23,10 @@ export function SealChip({ dialect, size = "md", active = true, label, style }) 
     <span lang="zh" {...a11y}
       style={{
         display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
-        width: dims, height: dims, borderRadius: Math.max(4, Math.round(dims * 0.18)),
+        width: dims, height: dims, borderRadius: "var(--radius-sharp)",
         background: d.color, color: "#FFF8EC",
         fontFamily: "var(--font-chinese-display)", fontWeight: 700, fontSize: Math.round(dims * 0.54), lineHeight: 1,
-        boxShadow: `inset 0 0 0 ${ring}px #FFF8EC, inset 0 0 0 ${ring + 1.5}px ${d.color}`,
+        outline: `${ring}px solid #FFF8EC`, outlineOffset: -(ring + Math.max(1, Math.round(dims * 0.05))),
         verticalAlign: "middle",
         filter: active ? undefined : "grayscale(0.5)",
         opacity: active ? 1 : 0.45,

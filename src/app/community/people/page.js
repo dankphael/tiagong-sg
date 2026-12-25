@@ -269,7 +269,7 @@ export default function PeoplePage({ searchParams }) {
               placeholder={isSinSeh(requestTo) ? "A little about you, and what you'd like to learn" : "Why you'd like to connect"}
               className="input" style={{ width: "100%", resize: "vertical", marginBottom: 16 }} />
             {conn.error && (
-              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: 8, padding: "10px 14px", fontSize: "0.875rem", marginBottom: 16 }}>{conn.error}</div>
+              <div role="alert" style={{ background: "#FDEDEC", color: "#A3271F", borderRadius: "var(--radius-sharp)", padding: "10px 14px", fontSize: "0.875rem", marginBottom: 16 }}>{conn.error}</div>
             )}
             <p style={{ fontSize: "0.875rem", color: "var(--color-text-faint)", margin: "0 0 16px" }}>
               Once they accept, a private chat opens in your Messages.

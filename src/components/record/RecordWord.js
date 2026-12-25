@@ -31,7 +31,7 @@ import { countRecording } from "@/lib/referralClient";
 const CREAM = "#FFF8EE";
 const INK = "#1B1511";
 const zh = { fontFamily: "var(--font-chinese)" };
-const outline = { ...bigButton, background: "white", color: INK, border: "2px solid #CDBFA8" };
+const outline = { ...bigButton, background: "var(--folio)", color: INK, border: "2px solid #CDBFA8" };
 
 export default function RecordWord({ word, dialect }) {
   const { currentUser, ready, refreshOverlay } = useApp();
@@ -208,7 +208,7 @@ export default function RecordWord({ word, dialect }) {
     body = (
       <>
         <h1 style={{ ...t20, fontSize: 28 * scale, fontWeight: 700 }}><span lang="zh-Hans" style={{ ...zh, display: "block" }}>登入后，就可以录这个词</span>Sign in to record this word</h1>
-        <div style={{ textAlign: "center", background: "white", border: "2px solid #EBE1CF", borderRadius: 16, padding: "12px 14px", marginBottom: 14 }}>
+        <div style={{ textAlign: "center", background: "var(--folio)", border: "2px solid #EBE1CF", borderRadius: "var(--radius-sharp)", padding: "12px 14px", marginBottom: 14 }}>
           <div lang="zh-Hant" style={{ ...zh, fontSize: 48 * scale, fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{word.characters}</div>
           <MeaningZh word={word} scale={scale} />
           <div style={{ fontSize: 20 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 4 }}>{word.english}</div>
@@ -241,7 +241,7 @@ export default function RecordWord({ word, dialect }) {
     body = (
       <>
         <h1 style={{ ...t20, fontSize: 28 * scale, fontWeight: 700 }}><span style={zh}>请您说一遍</span> Say this word for us</h1>
-        <div style={{ textAlign: "center", background: "white", border: "2px solid #EBE1CF", borderRadius: 16, padding: "12px 14px", marginBottom: 14 }}>
+        <div style={{ textAlign: "center", background: "var(--folio)", border: "2px solid #EBE1CF", borderRadius: "var(--radius-sharp)", padding: "12px 14px", marginBottom: 14 }}>
           <div lang="zh-Hant" style={{ ...zh, fontSize: 48 * scale, fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{word.characters}</div>
           <MeaningZh word={word} scale={scale} />
           <div style={{ fontSize: 20 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 4 }}>{word.english}</div>
@@ -365,7 +365,7 @@ export default function RecordWord({ word, dialect }) {
                   <span style={{ ...zh, display: "block" }}>您录了 {sentCount} 个词。别人听到之前，检查的人会先听。</span>
                   You&apos;ve recorded {sentCount} {sentCount === 1 ? "word" : "words"} this visit. A checker listens before anyone else hears {sentCount === 1 ? "it" : "them"}.
                 </p>
-                <div style={{ background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: 12, padding: 14, marginBottom: 14 }}>
+                <div style={{ background: "#FEF9E7", border: "1px solid #D4860B30", borderRadius: "var(--radius-sharp)", padding: 14, marginBottom: 14 }}>
                   <p style={{ ...t20, margin: "0 0 6px" }}><span style={zh}>您的删除码：</span> Your delete code:</p>
                   <p style={{ fontSize: "1.25rem", fontWeight: 700, fontFamily: "monospace", wordBreak: "break-all", margin: "0 0 8px", color: INK }}>{saved.code}</p>
                   <button type="button" onClick={copyCode} style={{ ...outline, minHeight: 56, fontSize: "1.25rem", marginBottom: 10 }}>

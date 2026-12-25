@@ -2,11 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, Flame, ChevronDown, User, Inbox } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { useInboxCount } from "@/lib/useConnections";
+import Lockup from "@/components/Lockup";
 import TextSizeControl from "@/components/TextSizeControl";
 
 // Four primary destinations. Singlish, Associations and About live in the
@@ -84,14 +84,8 @@ export function Nav() {
   );
 
   return (
-    <nav aria-label="Main" className="site-nav" style={{ background: "var(--color-dark)", padding: "0 clamp(16px, 3vw, 32px)", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, position: "sticky", top: 0, zIndex: 100, borderBottom: "3px solid var(--color-primary)" }}>
-      <Link href="/" style={{ minHeight: 44, display: "flex", alignItems: "center", gap: 10, textDecoration: "none", flexShrink: 0 }}>
-        <Image src="/icons/brand-seal.svg" alt="" width={38} height={38} preload style={{ width: 38, height: 38 }} />
-        <div style={{ lineHeight: 1.1 }}>
-          <div style={{ fontFamily: "var(--font-serif)", fontSize: "min(1.25rem, 22px)", fontWeight: 600, color: "var(--color-cream)" }}>tiagongSG</div>
-          <div className="nav-brand-cn" lang="zh">听讲方言</div>
-        </div>
-      </Link>
+    <nav aria-label="Main" className="site-nav">
+      <Lockup size={38} preload />
 
       {open && <button type="button" className="nav-scrim" tabIndex={-1} aria-label="Close menu" onClick={() => setOpen(false)} />}
       <div id="nav-links" className={`nav-links${open ? " open" : ""}`}>
@@ -158,7 +152,7 @@ export function Nav() {
           // In the server's HTML too, and in a fixed-width slot, so nothing
           // jumps when a signed-in member's name takes its place.
           <span className="nav-cta-slot">
-            <Link href={`/signin?next=${encodeURIComponent(pathname)}`} className="btn-primary nav-cta">Sign in</Link>
+            <Link href={`/signin?next=${encodeURIComponent(pathname)}`} className="btn btn-ink nav-cta">Sign in</Link>
           </span>
         )}
         <button className="nav-hamburger" onClick={() => setOpen(o => !o)} aria-label={open ? "Close menu" : "Open menu"}

@@ -106,7 +106,7 @@ function SignInContent() {
             </div>
           </AgeGatedSignIn>
         ) : (
-          <div style={{ padding: 12, background: "#F5F0EA", borderRadius: 10, color: "#5E4F3E", fontSize: "0.875rem" }}>
+          <div style={{ padding: 12, background: "#F5F0EA", borderRadius: "var(--radius-sharp)", color: "#5E4F3E", fontSize: "0.875rem" }}>
             Sign-in is temporarily unavailable — please check back soon.
           </div>
         )}
