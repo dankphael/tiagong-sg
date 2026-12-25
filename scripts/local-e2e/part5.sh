@@ -9,8 +9,9 @@
 set -e
 cd "$(dirname "$0")"
 # Start from an empty environment: no live setting can reach the site.
-[ -n "$PART5_CLEAN" ] || exec env -i PART5_CLEAN=1 SECTION7_PROOF="$SECTION7_PROOF" SUITE="${SUITE:-part5}" PART5_KEEP="$PART5_KEEP" PART5_WORKERS="${PART5_WORKERS:-5}" HOME="$HOME" PATH="$PATH" TMPDIR="${TMPDIR:-/tmp}" LANG=en_US.UTF-8 /bin/sh "$PWD/$(basename "$0")" "$@"
-export E2E_DB_PORT=54792 E2E_PORT=3792
+[ -n "$PART5_CLEAN" ] || exec env -i PART5_CLEAN=1 SECTION7_PROOF="$SECTION7_PROOF" SUITE="${SUITE:-part5}" PART5_KEEP="$PART5_KEEP" PART5_DB_PORT="$PART5_DB_PORT" PART5_PORT="$PART5_PORT" PART5_WORKERS="${PART5_WORKERS:-5}" HOME="$HOME" PATH="$PATH" TMPDIR="${TMPDIR:-/tmp}" LANG=en_US.UTF-8 /bin/sh "$PWD/$(basename "$0")" "$@"
+# Another copy of the repo may be running this too: set both to other free ports.
+export E2E_DB_PORT=${PART5_DB_PORT:-54792} E2E_PORT=${PART5_PORT:-3792}
 . ./env.sh
 export JWT_SECRET="$(openssl rand -hex 32)" GUEST_RECORDING=off NEXT_PUBLIC_GOOGLE_CLIENT_ID=local-test-only
 root=../..
