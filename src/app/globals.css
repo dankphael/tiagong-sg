@@ -1179,6 +1179,29 @@ h1, h2, h3 { font-variation-settings: "SOFT" 50, "opsz" 72; }
 .builders-strip--ghost li:nth-child(3) .builders-ghost-bar { max-width: 100px; }
 .builders-empty-text { font-size: 15px; line-height: 1.5; color: var(--color-text-secondary); margin: 16px 0 14px; }
 .builders-empty-cta { display: flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; text-decoration: none; font-size: 15px; }
+/* Founding Contributors (community, leaderboard): 10 places, as circles
+   that fill with the chosen name. Large type for older readers. */
+.founders-card { padding: 24px; }
+.founders-title { font-family: var(--font-serif); font-size: 24px; font-weight: 700; color: var(--color-text); margin: 0; }
+.founders-open { font-size: 20px; font-weight: 700; color: var(--color-primary); margin: 6px 0 0; }
+.founders-lede { font-size: 16px; line-height: 1.55; color: var(--color-text-secondary); margin: 8px 0 16px; }
+.founders-places { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.founders-place { display: inline-flex; align-items: center; gap: 8px; }
+.founders-dot { width: 32px; height: 32px; border-radius: 50%; border: 2px dashed var(--color-border-medium, #C9B99F); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex: none; }
+.founders-place.is-taken { background: var(--color-surface-warm); border-radius: 999px; padding: 3px 14px 3px 3px; font-size: 15px; font-weight: 600; }
+.founders-place.is-taken .founders-dot { border: none; background: var(--color-primary); color: #fff; }
+.founders-place.is-taken a { color: var(--color-text); text-decoration: none; }
+.founders-cta { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; width: 100%; text-decoration: none; font-size: 16px; }
+.founders-small { font-size: 14px; line-height: 1.5; color: var(--color-text-muted); margin: 12px 0 0; }
+/* Profile: name shown on recordings. */
+.credit-name { border: 1px solid var(--color-border); border-radius: 14px; padding: 18px 20px; margin: 0 0 20px; }
+.credit-name-title { font-weight: 700; font-size: 17px; color: var(--color-text); padding: 0 6px; }
+.credit-name-help { font-size: 15px; line-height: 1.5; color: var(--color-text-secondary); margin: 4px 0 12px; }
+.credit-name-option { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 16px; color: var(--color-text); cursor: pointer; }
+.credit-name-option input { width: 20px; height: 20px; flex: none; }
+.credit-name-alias { margin: 4px 0 8px; font-size: 16px; min-height: 48px; }
+.credit-name-error { color: var(--color-primary); font-size: 15px; margin: 8px 0 0; }
+.credit-name-save { min-height: 48px; margin-top: 12px; font-size: 16px; }
 .builders-board-link {
   display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin-top: 8px;
   font-size: 15px; font-weight: 600; color: var(--color-primary); text-decoration: none;

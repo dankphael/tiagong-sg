@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Mars, Venus } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { getAvatar } from "@/lib/avatar";
+import PublicCreditName from "@/components/PublicCreditName";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import ContributorCard from "@/components/contribute/ContributorCard";
 import { dialects } from "@/data/staticData";
@@ -195,6 +196,7 @@ export default function ProfilePage() {
                           </div>
                         </div>
                       </div>
+                      <PublicCreditName />
                       <div style={{ display: "flex", gap: 8 }}>
                         <button className="btn-secondary" onClick={() => {
                           setProfileForm({

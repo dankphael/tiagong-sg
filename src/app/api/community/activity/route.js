@@ -1,4 +1,5 @@
 import { query } from '@/lib/db';
+import { creditColumns, publicName, linksToProfile } from '@/lib/publicName';
 
 const KIND_LABELS = {
   new_word: 'added a word',
@@ -20,14 +21,16 @@ export async function GET() {
   try {
     const [variants, members] = await Promise.all([
       query(
-        `SELECT wv.word_id, wv.dialect, wv.variant_type, wv.contributor_name, wv.created_at, c.user_id
+        `SELECT wv.word_id, wv.dialect, wv.variant_type, wv.contributor_name, wv.created_at, c.user_id,
+                u.id AS member_id, u.first_name, u.last_name, ${creditColumns('u')}
          FROM word_variants wv
          JOIN contributions c ON c.id = wv.contribution_id
+         LEFT JOIN users u ON u.id = c.user_id
          ORDER BY wv.created_at DESC LIMIT 20`
       ),
       query(
-        `SELECT id, first_name, dialect_group, created_at FROM users
-         WHERE NOT COALESCE(deactivated, false)
+        `SELECT u.id, u.first_name, u.dialect_group, u.created_at, ${creditColumns('u')} FROM users u
+         WHERE NOT COALESCE(u.deactivated, false)
          ORDER BY created_at DESC LIMIT 10`
       ),
     ]);
@@ -36,8 +39,10 @@ export async function GET() {
       ...variants.rows.map(r => ({
         kind: r.variant_type === 'pronunciation' ? 'pronunciation' : 'contribution',
         label: KIND_LABELS[r.variant_type] || 'contributed',
-        userId: r.user_id,
-        name: r.contributor_name || 'A community member',
+        // The member's current public-credit name (first name, full, nickname or none),
+        // not the name saved when they contributed.
+        userId: r.member_id && linksToProfile(r) ? r.user_id : null,
+        name: r.member_id ? publicName(r) : (r.contributor_name || 'A community member'),
         dialect: r.dialect,
         wordId: r.word_id,
         at: r.created_at,
@@ -45,8 +50,9 @@ export async function GET() {
       ...members.rows.map(r => ({
         kind: 'new_member',
         label: 'joined tiagongSG',
-        userId: r.id,
-        name: r.first_name || 'A new member',
+        userId: linksToProfile(r) ? r.id : null,
+        // First name only for "joined", as before, unless they chose otherwise.
+        name: publicName({ ...r, last_name: null }, 'A new member'),
         dialect: r.dialect_group || null,
         wordId: null,
         at: r.created_at,
