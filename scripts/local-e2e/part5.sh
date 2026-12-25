@@ -33,4 +33,7 @@ export PART5_URL="http://127.0.0.1:$E2E_PORT" PART5_OUT="$out"
 until curl -s -o /dev/null "$PART5_URL"; do kill -0 $site || exit 1; sleep 0.3; done
 PART5_TOKENS="$(node -e "const j=require('jsonwebtoken');const t=(userId,email)=>j.sign({userId,email},process.env.JWT_SECRET,{expiresIn:'2h'});console.log(JSON.stringify({member:t(2,'member@local.test'),custodian:t(3,'custodian@local.test')}))")"
 export PART5_TOKENS
+# A member page's public address is made from this run's key.
+PART5_MEMBER="$(node --no-warnings --input-type=module -e "import { memberCode } from '$PWD/$root/src/lib/memberCode.js'; console.log(memberCode(2))")"
+export PART5_MEMBER
 npx playwright test -c "$SUITE/playwright.config.mjs" "$@"
