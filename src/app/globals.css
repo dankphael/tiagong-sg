@@ -616,7 +616,7 @@ textarea, select { font-size: 1rem !important; }
 @media (max-width: 720px) {
   .about-stats-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
   .about-steps-grid { grid-template-columns: 1fr; }
-  .about-curator-grid { grid-template-columns: 1fr 1fr; }
+  .about-curator-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
   .about-curator-card:last-child { grid-column: 1 / -1; }
   .about-join { text-align: left; }
 }
