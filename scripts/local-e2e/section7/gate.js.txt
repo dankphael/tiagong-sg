@@ -1,0 +1,43 @@
+() => {
+  const vw = window.innerWidth;
+  const nestedInteractive = document.querySelectorAll('button button, [role="button"] button, a button, button a').length;
+  const pureWhiteBoxes = [...document.querySelectorAll('section, article, div, aside')].filter(el => {
+    const s = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    return s.backgroundColor === 'rgb(255, 255, 255)' && r.width > 140 && r.height > 80 && r.bottom > 0;
+  }).length;
+  const bloatedRadiusCards = [...document.querySelectorAll('section, article, div, aside')].filter(el => {
+    const s = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    const rad = parseFloat(s.borderTopLeftRadius);
+    return rad >= 14 && r.width > 180 && r.height > 100 && !el.closest('[role="dialog"]');
+  }).length;
+  const pillCTAs = [...document.querySelectorAll('a.btn, button.btn, .btn-on-dark, .btn-primary')].filter(el =>
+    parseFloat(getComputedStyle(el).borderTopLeftRadius) >= 20
+  ).length;
+  const ghostSections = [...document.querySelectorAll('main section, main article, header, h1')].filter(el =>
+    parseFloat(getComputedStyle(el).opacity) < 0.99
+  ).length;
+  const woodSignboards = location.pathname === '/' ? 0 : document.querySelectorAll('.signboard--wood').length;
+  const mainCount = document.querySelectorAll('main').length;
+  const h1 = document.querySelector('h1');
+  const h1Text = h1?.innerText.trim() ?? '';
+  const bodyText = document.body.innerText;
+  const badCopy = ['Custodiansfocus', 'Raphael ,', 'tiagong ?', 'HokkienCustodian', 'very_common', 'phrase s']
+    .filter(token => bodyText.includes(token));
+  const telLinks = document.querySelectorAll('a[href^="tel:"]').length;
+  const waLinks = document.querySelectorAll('a[href^="https://wa.me/"]').length;
+
+  return {
+    path: location.pathname, vw,
+    PASS_nested: nestedInteractive === 0, nestedInteractive,
+    PASS_noPureWhiteCards: pureWhiteBoxes === 0, pureWhiteBoxes,
+    PASS_noBloatedRadius: bloatedRadiusCards === 0, bloatedRadiusCards,
+    PASS_noPillCTAs: pillCTAs === 0, pillCTAs,
+    PASS_noGhostOpacity: ghostSections === 0, ghostSections,
+    PASS_noRecycledSignboard: woodSignboards === 0, woodSignboards,
+    PASS_landmarks: mainCount === 1 && h1Text.length > 0, mainCount, h1Text,
+    PASS_copy: badCopy.length === 0, badCopy,
+    assocContacts: location.pathname === '/associations' ? { telLinks, waLinks } : null
+  };
+}

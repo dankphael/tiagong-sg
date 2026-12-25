@@ -9,7 +9,7 @@
 set -e
 cd "$(dirname "$0")"
 # Start from an empty environment: no live setting can reach the site.
-[ -n "$PART5_CLEAN" ] || exec env -i PART5_CLEAN=1 PART5_KEEP="$PART5_KEEP" PART5_WORKERS="${PART5_WORKERS:-5}" HOME="$HOME" PATH="$PATH" TMPDIR="${TMPDIR:-/tmp}" LANG=en_US.UTF-8 /bin/sh "$PWD/$(basename "$0")" "$@"
+[ -n "$PART5_CLEAN" ] || exec env -i PART5_CLEAN=1 SECTION7_PROOF="$SECTION7_PROOF" SUITE="${SUITE:-part5}" PART5_KEEP="$PART5_KEEP" PART5_WORKERS="${PART5_WORKERS:-5}" HOME="$HOME" PATH="$PATH" TMPDIR="${TMPDIR:-/tmp}" LANG=en_US.UTF-8 /bin/sh "$PWD/$(basename "$0")" "$@"
 export E2E_DB_PORT=54792 E2E_PORT=3792
 . ./env.sh
 export JWT_SECRET="$(openssl rand -hex 32)" GUEST_RECORDING=off NEXT_PUBLIC_GOOGLE_CLIENT_ID=local-test-only
@@ -18,7 +18,7 @@ if ls $root/.env* >/dev/null 2>&1; then echo "Refusing: this checkout has a .env
 for port in $E2E_DB_PORT $E2E_PORT; do
   if nc -z 127.0.0.1 $port 2>/dev/null; then echo "Port $port is in use."; exit 1; fi
 done
-out="$PWD/.data/part5"; mkdir -p "$out"
+out="$PWD/.data/$SUITE"; mkdir -p "$out"
 data="$(mktemp -d .data/part5-db-XXXXXX)"
 db=; site=
 clean() { trap - EXIT INT TERM; [ -z "$site" ] || kill $site 2>/dev/null || true; [ -z "$db" ] || kill $db 2>/dev/null || true; rm -rf "$data"; }
@@ -33,4 +33,7 @@ export PART5_URL="http://127.0.0.1:$E2E_PORT" PART5_OUT="$out"
 until curl -s -o /dev/null "$PART5_URL"; do kill -0 $site || exit 1; sleep 0.3; done
 PART5_TOKENS="$(node -e "const j=require('jsonwebtoken');const t=(userId,email)=>j.sign({userId,email},process.env.JWT_SECRET,{expiresIn:'2h'});console.log(JSON.stringify({member:t(2,'member@local.test'),custodian:t(3,'custodian@local.test')}))")"
 export PART5_TOKENS
-npx playwright test -c part5/playwright.config.mjs "$@"
+# A member page's public address is made from this run's key.
+PART5_MEMBER="$(node --no-warnings --input-type=module -e "import { memberCode } from '$PWD/$root/src/lib/memberCode.js'; console.log(memberCode(2))")"
+export PART5_MEMBER
+npx playwright test -c "$SUITE/playwright.config.mjs" "$@"
