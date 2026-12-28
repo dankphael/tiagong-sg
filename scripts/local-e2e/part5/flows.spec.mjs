@@ -128,3 +128,23 @@ one('Contribute: a tile puts its word in the panel, ready to record', async page
   if (phone) { await page.getByRole('button', { name: 'Show all 100 words' }).click(); if (await tiles.count() !== 100) out.push('"Show all" does not show 100'); }
   fail(out);
 });
+
+one('Profile: changes are kept until saved, and leaving asks first', async page => {
+  await open(page, '/profile', { as: 'member' });
+  const field = page.locator('#profile-occupation'), ask = page.locator('.edit-ask');
+  await page.locator('#open-edit').click();
+  await field.fill('Hawker');
+  const out = [];
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  if (!await ask.isVisible()) out.push('Cancel does not ask');
+  await page.getByRole('button', { name: 'Keep editing' }).click();
+  await page.goBack();
+  await ask.waitFor({ timeout: 5000 }).catch(() => out.push('Back does not ask'));
+  await page.getByRole('button', { name: 'Keep editing' }).click();
+  if (await field.inputValue() !== 'Hawker') out.push('the change was lost');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await page.locator('.me').waitFor({ timeout: 10000 }).catch(() => out.push('Save does not go back to the profile'));
+  await page.reload();
+  await page.locator('.me', { hasText: 'Hawker' }).waitFor({ timeout: 10000 }).catch(() => out.push('the change was not saved'));
+  fail(out);
+});

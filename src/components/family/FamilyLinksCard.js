@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Play, Copy, Send, X, UserPlus } from "lucide-react";
-import { FamilyLinkIcon } from "@/components/icons";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import { withVia } from "@/lib/referralClient";
@@ -19,7 +18,7 @@ const STATUS = {
   published: "Public",
   review_only: "Not public, for checking only",
 };
-const btn = { minHeight: 44, padding: "0 14px", borderRadius: "var(--radius-sharp)", fontSize: "0.9375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "center" };
+const btn = { minHeight: 44, padding: "0 14px", borderRadius: "var(--radius-word-inner)", fontSize: "1rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "center" };
 const dark = { ...btn, background: "var(--vermilion)", color: "var(--folio)", border: "none" };
 const light = { ...btn, background: "var(--folio)", color: "#1B1511", border: "1px solid var(--rule-strong)" };
 
@@ -142,17 +141,19 @@ export default function FamilyLinksCard() {
   const tokens = typeof window !== "undefined" ? readTokens() : {};
 
   return (
-    <section id="family-link" className="card" style={{ padding: "20px 0", marginTop: 16, scrollMarginTop: 80 }} aria-labelledby="family-links-title">
-      <h2 id="family-links-title" style={{ fontSize: "1.25rem", color: "#1B1511", margin: "0 0 6px", display: "flex", alignItems: "center", gap: 8 }}>
-        <FamilyLinkIcon size={24} color="#A3271F" /><span style={{ fontFamily: "var(--font-chinese)", whiteSpace: "nowrap" }}>录音</span> Record with your family
-      </h2>
-      <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", margin: "0 0 14px", lineHeight: 1.55 }}>
-        Help an older family member record words in their dialect. Make a link and send it to them on WhatsApp.
-      </p>
+    <section id="family-link" className="set-card family-card" aria-labelledby="family-links-title">
+      <div className="family-banner">
+        <span className="family-cn" lang="zh-Hans" aria-hidden>家</span>
+        <div>
+          <h3 id="family-links-title"><span lang="zh-Hans" className="me-cn">录音</span> Record with your family</h3>
+          <p>Help an older family member record words in their dialect. Make a link and send it to them on WhatsApp.</p>
+          {!making && <button type="button" className="btn" onClick={() => { setMaking(true); setReady(null); }}>Make a family link</button>}
+        </div>
+      </div>
 
       {quest && (
         <div style={{ borderBlock: "1px solid var(--rule)", padding: "12px 0", marginBottom: 14 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, fontSize: "0.9375rem", color: "#1B1511" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, fontSize: "1rem", color: "#1B1511" }}>
             <strong>Quest: 3 family voices</strong>
             <span>{quest.done ? `Done · +${quest.xp} points` : `${Math.min(quest.voices, quest.goal)} of ${quest.goal} · +${quest.xp} points`}</span>
           </div>
@@ -160,7 +161,7 @@ export default function FamilyLinksCard() {
             style={{ height: 4, background: "#EBE1CF", overflow: "hidden", margin: "8px 0 6px" }}>
             <div style={{ width: `${(Math.min(quest.voices, quest.goal) / quest.goal) * 100}%`, height: "100%", background: quest.done ? "#2F6B5A" : "#B7791F" }} />
           </div>
-          <div style={{ fontSize: "0.875rem", color: "#5E4F3E", lineHeight: 1.5 }}>
+          <div style={{ fontSize: "1rem", color: "#5E4F3E", lineHeight: 1.5 }}>
             {quest.done
               ? "Thank you for bringing your family's voices to tiagongSG."
               : "A voice counts once another member upvotes one of their public recordings. Make a separate link for each person."}
@@ -171,7 +172,7 @@ export default function FamilyLinksCard() {
       {ready && (
         <div ref={readyRef} tabIndex={-1} style={{ scrollMarginTop: 80, borderBlock: "1px solid #2F6B5A", padding: "14px 0", marginBottom: 14 }}>
           <div style={{ fontWeight: 700, fontSize: "1rem", color: "#1B1511", marginBottom: 6 }}>{ready.next ? "The next person's link is ready" : "Your link is ready"}</div>
-          <div style={{ fontSize: "0.875rem", wordBreak: "break-all", color: "#1B1511", marginBottom: 10 }}>{ready.url}</div>
+          <div style={{ fontSize: "1rem", wordBreak: "break-all", color: "#1B1511", marginBottom: 10 }}>{ready.url}</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             <a href={whatsappHref(ready.url, ready.dialectName)} target="_blank" rel="noopener noreferrer" style={{ ...dark, textDecoration: "none" }}>
               <Send size={16} aria-hidden="true" /> Send on WhatsApp
@@ -179,16 +180,14 @@ export default function FamilyLinksCard() {
             <button type="button" onClick={() => copy(ready.url)} style={light}><Copy size={16} aria-hidden="true" /> Copy link</button>
             <a href={ready.url} rel="noreferrer" style={{ ...light, textDecoration: "none" }}>Open on this phone</a>
           </div>
-          <p style={{ fontSize: "0.875rem", color: "#5E4F3E", margin: "10px 0 0", lineHeight: 1.5 }}>
+          <p style={{ fontSize: "1rem", color: "#5E4F3E", margin: "10px 0 0", lineHeight: 1.5 }}>
             It works for 14 days or {ready.max} recordings. If the speaker says yes, their recordings are public as soon as they send them. If they say no, only you and our checkers can hear them.
             The credit will say &quot;{ready.credit}&quot;. The speaker can add their own nickname.
           </p>
         </div>
       )}
 
-      {!making ? (
-        <button type="button" onClick={() => { setMaking(true); setReady(null); }} style={dark}>Make a family link</button>
-      ) : (
+      {making && (
         <div style={{ borderBlock: "1px solid var(--rule)", padding: "14px 0" }}>
           <div style={{ fontWeight: 700, fontSize: "1rem", marginBottom: 8 }}>Which dialect?</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
@@ -199,26 +198,26 @@ export default function FamilyLinksCard() {
               </button>
             ))}
           </div>
-          <label style={{ display: "block", fontSize: "0.9375rem", fontWeight: 600, marginBottom: 6 }} htmlFor="family-label">
+          <label style={{ display: "block", fontSize: "1rem", fontWeight: 600, marginBottom: 6 }} htmlFor="family-label">
             Who is it for? <span style={{ fontWeight: 400, color: "#5E4F3E" }}>(only you see this)</span>
           </label>
           <input id="family-label" aria-label="Who is it for? Only you see this. For example, Ah Ma" value={label} onChange={e => setLabel(e.target.value)} maxLength={40} placeholder="e.g. Ah Ma"
-            style={{ width: "100%", minHeight: 44, fontSize: "1rem", padding: "8px 12px", borderRadius: "var(--radius-sharp)", border: "1px solid var(--rule-strong)", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box" }} />
+            style={{ width: "100%", minHeight: 44, fontSize: "1rem", padding: "8px 12px", borderRadius: "var(--radius-word-inner)", border: "1px solid var(--rule-strong)", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box" }} />
           <fieldset style={{ border: "none", padding: 0, margin: "0 0 14px" }}>
-            <legend style={{ fontSize: "0.9375rem", fontWeight: 600, marginBottom: 6 }}>Credit on the recordings</legend>
+            <legend style={{ fontSize: "1rem", fontWeight: 600, marginBottom: 6 }}>Credit on the recordings</legend>
             {[
               ["family", `"${NEUTRAL}"`],
               ["name", `Your public name, e.g. "${currentUser.firstName || "Your name"}'s family" (18 and over)`],
               ["place", `"Recorded at …" a centre or event (18 and over)`],
             ].map(([v, text]) => (
-              <label key={v} style={{ display: "flex", gap: 10, alignItems: "center", fontSize: "0.9375rem", lineHeight: 1.45, minHeight: 44, cursor: "pointer" }}>
+              <label key={v} style={{ display: "flex", gap: 10, alignItems: "center", fontSize: "1rem", lineHeight: 1.45, minHeight: 44, cursor: "pointer" }}>
                 <input type="radio" name="family-credit" value={v} checked={credit === v} onChange={() => setCredit(v)} style={{ width: 22, height: 22, flexShrink: 0 }} />
                 <span>{text}</span>
               </label>
             ))}
             {credit === "place" && (
               <input aria-label="Place name" value={place} onChange={e => setPlace(e.target.value)} maxLength={60} placeholder="e.g. Bedok Active Ageing Centre"
-                style={{ width: "100%", minHeight: 44, fontSize: "1rem", padding: "8px 12px", borderRadius: "var(--radius-sharp)", border: "1px solid var(--rule-strong)", marginTop: 6, fontFamily: "inherit", boxSizing: "border-box" }} />
+                style={{ width: "100%", minHeight: 44, fontSize: "1rem", padding: "8px 12px", borderRadius: "var(--radius-word-inner)", border: "1px solid var(--rule-strong)", marginTop: 6, fontFamily: "inherit", boxSizing: "border-box" }} />
             )}
           </fieldset>
           <div style={{ display: "flex", gap: 8 }}>
@@ -237,7 +236,7 @@ export default function FamilyLinksCard() {
             return (
               <div key={l.id} style={{ borderTop: "1px solid #EBE1CF", paddingTop: 12 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                  <div style={{ fontSize: "0.9375rem", color: "#1B1511" }}>
+                  <div style={{ fontSize: "1rem", color: "#1B1511" }}>
                     <strong>{l.label || "Family link"}</strong> · {dName(l.dialect)} · {l.recorded} of {l.max_clips} recorded · {l.open ? `ends ${ends}` : "closed"}
                   </div>
                   {!l.closed_at && (
@@ -257,11 +256,11 @@ export default function FamilyLinksCard() {
                     <p style={{ fontSize: "1rem", color: "#1B1511", margin: "0 0 10px", lineHeight: 1.5 }}>
                       This closes the link above and makes a new one in {dName(l.dialect)}{l.credit_place ? ` at ${l.credit_place}` : ""}. The recordings stay.
                     </p>
-                    <label htmlFor="next-label" style={{ display: "block", fontSize: "0.9375rem", fontWeight: 600, marginBottom: 6 }}>
+                    <label htmlFor="next-label" style={{ display: "block", fontSize: "1rem", fontWeight: 600, marginBottom: 6 }}>
                       Who&apos;s next? <span style={{ fontWeight: 400, color: "#5E4F3E" }}>(optional, only you see this)</span>
                     </label>
                     <input id="next-label" autoComplete="off" value={next.label} onChange={e => setNext(n => ({ ...n, label: e.target.value }))} maxLength={40} placeholder="e.g. Ah Kong"
-                      style={{ width: "100%", minHeight: 44, fontSize: "1rem", padding: "8px 12px", borderRadius: "var(--radius-sharp)", border: "1px solid var(--rule-strong)", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box" }} />
+                      style={{ width: "100%", minHeight: 44, fontSize: "1rem", padding: "8px 12px", borderRadius: "var(--radius-word-inner)", border: "1px solid var(--rule-strong)", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box" }} />
                     {next.error && <p role="alert" style={{ fontSize: "1rem", color: "#A3271F", margin: "0 0 12px", lineHeight: 1.5 }}>{next.error}</p>}
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                       <button type="button" onClick={nextPerson} disabled={busy} style={{ ...dark, opacity: busy ? 0.5 : 1 }}>Close it and make a new link</button>
@@ -272,10 +271,10 @@ export default function FamilyLinksCard() {
                 {l.clips.length > 0 && (
                   <ul style={{ listStyle: "none", padding: 0, margin: "8px 0 0", display: "flex", flexDirection: "column", gap: 6 }}>
                     {l.clips.map(c => (
-                      <li key={c.id} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", fontSize: "0.9375rem" }}>
+                      <li key={c.id} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", fontSize: "1rem" }}>
                         <span style={{ fontFamily: "var(--font-chinese)", fontWeight: 700 }}>{c.characters}</span>
                         <span style={{ color: "#5E4F3E", flex: 1, minWidth: 80 }}>{c.english}</span>
-                        <span style={{ fontSize: "0.875rem", color: "#7A5718" }}>{STATUS[c.status] || c.status}</span>
+                        <span style={{ fontSize: "1rem", color: "#7A5718" }}>{STATUS[c.status] || c.status}</span>
                         {c.clipId && <button type="button" onClick={() => play(c.clipId)} style={light} aria-label={`Play ${c.english}`}><Play size={15} aria-hidden="true" /> Play</button>}
                         {confirmDelete === c.id ? (
                           <>

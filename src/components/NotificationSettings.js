@@ -1,22 +1,20 @@
 'use client';
 
 import { useEffect, useState } from "react";
-import { Bell, BellOff } from "lucide-react";
+import { Bell, BellOff, Flame, MessageSquare } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { pushSupported, isIOS, isStandalone, enablePush, disablePush, deviceSubscribed } from "@/lib/pushClient";
 
-function Switch({ id, label, hint, checked, onFlip }) {
+function Switch({ id, icon: Icon, label, hint, note, checked, onFlip }) {
   return (
-    <div className="switch-row">
-      <div>
-        <div id={`${id}-label`} className="switch-label">{label}</div>
-        <div className="switch-hint">{hint}</div>
-      </div>
-      <button type="button" role="switch" aria-checked={checked} aria-labelledby={`${id}-label`}
-        className="switch" onClick={onFlip}>
-        <span className="switch-knob" aria-hidden />
-      </button>
-    </div>
+    <button type="button" role="switch" aria-checked={checked} aria-labelledby={`${id}-label`} aria-describedby={`${id}-hint`} className="set-row" onClick={onFlip}>
+      <span className="set-icon" aria-hidden><Icon size={24} /></span>
+      <span className="set-text">
+        <strong id={`${id}-label`}>{label}</strong>
+        <span id={`${id}-hint`}>{hint}{note && <em>{note}</em>}</span>
+      </span>
+      <span className="set-switch" aria-hidden>{checked ? "On" : "Off"}<i /></span>
+    </button>
   );
 }
 
@@ -78,38 +76,42 @@ export default function NotificationSettings() {
     }
   }
 
+  // The two switches are for every device. Say so when this one gets nothing.
+  const note = key => device !== "on" && device !== "checking" && prefs[key]
+    && (prefs.devices > 0 ? "Comes to your other devices, not this one. Notifications are off here." : "Nothing will come yet: notifications are off on this phone.");
+
   return (
-    <section className="card" style={{ padding: "24px 0", marginBottom: 20 }} aria-labelledby="notif-title">
-      <h2 id="notif-title" style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", fontWeight: 600, color: "var(--ink)", margin: "0 0 14px" }}>
-        Notifications
-      </h2>
-
-      <div className="notif-device">
-        {device === "on" && (
-          <>
-            <p><Bell size={18} aria-hidden /> On for this phone.</p>
-            <button type="button" className="btn-secondary" onClick={turnOff} disabled={busy}>Turn off on this phone</button>
-          </>
-        )}
-        {device === "off" && (
-          <>
-            <p><BellOff size={18} aria-hidden /> Off for this phone.</p>
-            <button type="button" className="btn-primary" onClick={turnOn} disabled={busy}>{busy ? "Turning on…" : "Turn on for this phone"}</button>
-          </>
-        )}
-        {device === "blocked" && (
-          <p>Notifications are blocked for tiagongSG on this phone. To allow them, open your browser or phone
-            settings, find tiagongSG under Notifications, and switch it on. Then come back to this page.</p>
-        )}
-        {device === "ios-install" && (
-          <p>On iPhone, add tiagongSG to your home screen first: tap <strong>Share</strong>, then{" "}
-            <strong>Add to Home Screen</strong>. Open it from there and turn notifications on here.</p>
-        )}
-        {device === "unsupported" && <p>This browser can&apos;t show notifications. Try Chrome or Safari on your phone.</p>}
+    <div className="set-card set-rows" role="group" aria-labelledby="notif-title">
+      <div className="set-block">
+        <span className="set-icon" aria-hidden>{device === "on" ? <Bell size={24} /> : <BellOff size={24} />}</span>
+        <div className="set-device">
+          <h3 id="notif-title">Notifications</h3>
+          {device === "checking" && <p>Checking this phone…</p>}
+          {device === "on" && (
+            <>
+              <p>On for this phone.</p>
+              <button type="button" className="btn btn-rule" onClick={turnOff} disabled={busy}>Turn off on this phone</button>
+            </>
+          )}
+          {device === "off" && (
+            <>
+              <p>Off for this phone.</p>
+              <button type="button" className="btn btn-ink" onClick={turnOn} disabled={busy}>{busy ? "Turning on…" : "Turn on for this phone"}</button>
+            </>
+          )}
+          {device === "blocked" && (
+            <p>Notifications are blocked for tiagongSG on this phone. To allow them, open your browser or phone
+              settings, find tiagongSG under Notifications, and switch it on. Then come back to this page.</p>
+          )}
+          {device === "ios-install" && (
+            <p>On iPhone, add tiagongSG to your home screen first: tap <strong>Share</strong>, then{" "}
+              <strong>Add to Home Screen</strong>. Open it from there and turn notifications on here.</p>
+          )}
+          {device === "unsupported" && <p>This browser can&apos;t show notifications. Try Chrome or Safari on your phone.</p>}
+        </div>
       </div>
-
-      <Switch id="streak" checked={!!prefs.streak} onFlip={() => flip("streak")} label="Streak reminders" hint="One in the evening, only if you haven't kept your streak that day." />
-      <Switch id="messages" checked={!!prefs.messages} onFlip={() => flip("messages")} label="Message alerts" hint="When someone messages you or suggests meeting up." />
-    </section>
+      <Switch id="streak" icon={Flame} checked={!!prefs.streak} onFlip={() => flip("streak")} note={note("streak")} label="Streak reminders" hint="One in the evening, only if you haven't kept your streak that day." />
+      <Switch id="messages" icon={MessageSquare} checked={!!prefs.messages} onFlip={() => flip("messages")} note={note("messages")} label="Message alerts" hint="When someone messages you or suggests meeting up." />
+    </div>
   );
 }

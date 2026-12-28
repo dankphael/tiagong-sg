@@ -339,7 +339,7 @@ export function AppProvider({ children }) {
         if (!ok) { setAuthError(data.error || "Failed to save profile"); return false; }
         setCurrentUser(prev => ({
           ...prev, username, firstName, lastName, occupation,
-          languageInterest, role, gender, dialectsKnown,
+          languageInterest, dialectPicked: !!languageInterest, role, gender, dialectsKnown,
           intent, offerings, availability, formats, region, interests, proficiency, bio, huayKuan,
           heritageStory, leaderboardOptOut,
           avatar: getAvatar(gender, role),

@@ -6,13 +6,12 @@ import { interestTags, huayKuan } from "@/data/staticData";
 
 function PillGroup({ options, selected, onToggle, multi, labelKey = "label", emojiKey }) {
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+    <div className="pill-row">
       {options.map(opt => {
         const checked = multi ? (selected || []).includes(opt.id) : selected === opt.id;
         return (
-          <button key={opt.id} type="button" onClick={() => onToggle(opt.id, checked)}
-            style={{ padding: "8px 16px", borderRadius: "var(--radius-sharp)", border: "1px solid " + (checked ? "#A3271F" : "var(--rule-strong)"), background: checked ? "var(--folio)" : "transparent", color: checked ? "#A3271F" : "#5E4F3E", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
-            {emojiKey && opt[emojiKey] ? opt[emojiKey] + " " : (checked ? "✓ " : "")}{opt[labelKey]}
+          <button key={opt.id} type="button" className="pill" aria-pressed={checked} onClick={() => onToggle(opt.id, checked)}>
+            {checked && "✓ "}{emojiKey && opt[emojiKey] && `${opt[emojiKey]} `}{opt[labelKey]}
           </button>
         );
       })}
@@ -55,7 +54,7 @@ function SearchableSelect({ value, onChange, options, placeholder = "— Not spe
     <div ref={wrapRef} style={{ position: "relative" }}>
       <input
         className="input"
-        style={{ height: 44 }}
+        aria-label="My region in Singapore, type to search"
         value={open ? query : (selected?.label || "")}
         placeholder={selected ? selected.label : placeholder}
         onFocus={() => { setOpen(true); setQuery(""); }}
@@ -68,15 +67,15 @@ function SearchableSelect({ value, onChange, options, placeholder = "— Not spe
       {open && (
         <div style={{ position: "absolute", top: "calc(100% + 4px)", left: 0, right: 0, zIndex: 20, maxHeight: 220, overflowY: "auto", background: "var(--color-surface)", border: "1.5px solid var(--color-border)", borderRadius: "var(--radius-sharp)" }}>
           <button type="button" onClick={() => pick(null)}
-            style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 14px", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "0.875rem", color: "var(--color-text-muted)" }}>
+            style={{ display: "block", width: "100%", textAlign: "left", minHeight: 44, padding: "9px 14px", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "1rem", color: "var(--color-text-muted)" }}>
             {placeholder}
           </button>
           {filtered.length === 0 && (
-            <div style={{ padding: "9px 14px", fontSize: "0.875rem", color: "var(--color-text-muted)" }}>No matches</div>
+            <div style={{ minHeight: 44, padding: "9px 14px", fontSize: "1rem", color: "var(--color-text-muted)" }}>No matches</div>
           )}
           {filtered.map(opt => (
             <button key={opt.id} type="button" onClick={() => pick(opt)}
-              style={{ display: "block", width: "100%", textAlign: "left", padding: "9px 14px", background: opt.id === value ? "#F8E9E4" : "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "0.875rem", color: opt.id === value ? "#A3271F" : "#1B1511", fontWeight: opt.id === value ? 600 : 400 }}>
+              style={{ display: "block", width: "100%", textAlign: "left", minHeight: 44, padding: "9px 14px", background: opt.id === value ? "#F8E9E4" : "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: "1rem", color: opt.id === value ? "#A3271F" : "#1B1511", fontWeight: opt.id === value ? 600 : 400 }}>
               {opt.label}
             </button>
           ))}
@@ -94,7 +93,7 @@ function Field({ label, children }) {
   const labelId = `field-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   return (
     <div style={{ marginBottom: 20 }}>
-      <div id={labelId} style={{ fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>{label}</div>
+      <div id={labelId} style={{ fontSize: "1.0625rem", color: "var(--ink)", fontWeight: 600, marginBottom: 10 }}>{label}</div>
       <div role="group" aria-labelledby={labelId}>{children}</div>
     </div>
   );
@@ -128,7 +127,7 @@ export default function MatchPreferencesFields({ form, setForm }) {
       )}
 
       <Field label="My proficiency level">
-        <select value={form.proficiency || ""} onChange={e => setForm(f => ({ ...f, proficiency: e.target.value }))} className="input" style={{ height: 44 }}>
+        <select aria-label="My proficiency level" value={form.proficiency || ""} onChange={e => setForm(f => ({ ...f, proficiency: e.target.value }))} className="input" style={{ height: 44 }}>
           <option value="">— Not specified</option>
           {PROFICIENCY_LEVELS.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
         </select>
@@ -152,7 +151,7 @@ export default function MatchPreferencesFields({ form, setForm }) {
 
       {isMentorish && (
         <Field label="My huay kuan (clan association)">
-          <select value={form.huayKuan || ""} onChange={e => setForm(f => ({ ...f, huayKuan: e.target.value }))} className="input" style={{ height: 44 }}>
+          <select aria-label="My huay kuan (clan association)" value={form.huayKuan || ""} onChange={e => setForm(f => ({ ...f, huayKuan: e.target.value }))} className="input" style={{ height: 44 }}>
             <option value="">— Not affiliated</option>
             {huayKuan.map(h => <option key={h.id} value={h.id}>{h.name}</option>)}
           </select>
@@ -160,10 +159,10 @@ export default function MatchPreferencesFields({ form, setForm }) {
       )}
 
       <Field label="About Me">
-        <textarea value={form.bio || ""} onChange={e => setForm(f => ({ ...f, bio: e.target.value.slice(0, 500) }))} className="input"
+        <textarea aria-label="About Me" value={form.bio || ""} onChange={e => setForm(f => ({ ...f, bio: e.target.value.slice(0, 500) }))} className="input"
           placeholder="Share a bit about your dialect journey or what you're hoping to find here..."
           style={{ minHeight: 90, resize: "vertical", fontFamily: "inherit", padding: 12 }} />
-        <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginTop: 4, textAlign: "right" }}>{(form.bio || "").length}/500</div>
+        <div style={{ fontSize: "1rem", color: "var(--color-text-muted)", marginTop: 4, textAlign: "right" }}>{(form.bio || "").length}/500</div>
       </Field>
     </div>
   );

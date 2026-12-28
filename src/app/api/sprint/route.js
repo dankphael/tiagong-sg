@@ -1,8 +1,7 @@
 import { query } from '@/lib/db';
 import { sprintData, sprintDialects, sprintCards } from '@/lib/sprint';
 import { listWordIds } from '@/lib/sprintVoices';
-import { wordPicture } from '@/lib/wordPictures.mjs';
-import map from '@/data/sprintDictionary.json';
+import { sprintPicture } from '@/lib/sprintPicture';
 
 // GET — public: progress of the 100-word sprint (elder-first plan item 4).
 // ?dialect=teochew → that dialect's words with each one's state;
@@ -31,7 +30,7 @@ export async function GET(req) {
     const has = new Set(rows.map(r => `${r.state}|${r.dialect}|${r.word_id}`));
     const stateOf = (d, c) => ['recorded', 'waiting'].find(s => listWordIds(d, c.id).some(id => has.has(`${s}|${d}|${id}`))) || 'needed';
     const progress = d => {
-      const words = sprintCards(d).map(c => ({ ...c, state: stateOf(d, c), picture: photo(d, c) }));
+      const words = sprintCards(d).map(c => ({ ...c, state: stateOf(d, c), picture: sprintPicture(d, c) }));
       return {
         dialect: d, total: words.length,
         recorded: words.filter(w => w.state === 'recorded').length,
@@ -52,15 +51,4 @@ export async function GET(req) {
     console.error('Error reading sprint progress:', err);
     return Response.json({ error: 'Failed' }, { status: 500 });
   }
-}
-
-// The photo the same word has in the dictionary, or one for this exact meaning.
-function photo(dialect, card) {
-  const { same, leftOut } = map; // left out for its reading, not its meaning
-  const entries = [...Object.entries(same[dialect]?.[card.conceptId] || {}), ...Object.entries(leftOut[dialect]?.[card.conceptId] || {}).map(([id, e]) => [id, e.meaning])];
-  for (const [id, meaning] of [...entries, [null, card.english]]) {
-    const p = wordPicture(id, meaning);
-    if (p) return p.src;
-  }
-  return null;
 }
