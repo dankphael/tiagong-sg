@@ -581,13 +581,7 @@ export default function DictionaryPage() {
                       .card-open::after, so a tap anywhere still opens it; the
                       other controls sit above that layer (.card-layer). */}
                   <article className="entry">
-                    <div className="entry-top">
-                      <button type="button" className="entry-save card-layer" onClick={() => toggleBookmark(p.wordId, p.dialect)}
-                        aria-label={`Save this entry: ${p.phrase}`} aria-pressed={!!bookmarks[p.wordId]}>
-                        <Bookmark size={20} fill={bookmarks[p.wordId] ? "currentColor" : "none"} aria-hidden /> <span aria-hidden>{bookmarks[p.wordId] ? "Saved" : "Save"}</span>
-                      </button>
-                      <EntryTags word={p} checkStatus={checks[p.wordId]} />
-                    </div>
+                    <EntryTags word={p} checkStatus={checks[p.wordId]} />
                     <div className="entry-main">
                       <div className="entry-text">
                         <h3 className="entry-title">
@@ -620,6 +614,10 @@ export default function DictionaryPage() {
                       <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear it" hideDisclaimer hideName className="entry-tool" />
                       <button type="button" className="entry-tool entry-tool--record" onClick={() => openContribution(p, "pronunciation_audio")}>
                         <RecordMicIcon size={18} /> Record it
+                      </button>
+                      <button type="button" className="entry-tool entry-save" onClick={() => toggleBookmark(p.wordId, p.dialect)}
+                        aria-label={`Save this entry: ${p.phrase}`} aria-pressed={!!bookmarks[p.wordId]}>
+                        <Bookmark size={18} fill={bookmarks[p.wordId] ? "currentColor" : "none"} aria-hidden /> <span aria-hidden>{bookmarks[p.wordId] ? "Saved" : "Save"}</span>
                       </button>
                       <CardMoreMenu onPick={type => openContribution(p, type)} onComments={() => openWordModal(p)} commentCount={commentCounts[p.wordId] || 0} />
                     </div>

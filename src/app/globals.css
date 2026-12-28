@@ -682,7 +682,7 @@ h1, h2 { text-wrap: balance; }
 .nav-mobile-only { display: none; }
 
 /* ── Dictionary card ── */
-.card-more { position: relative; }
+.card-more { position: relative; display: flex; }
 .card-more-menu {
   position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 20; min-width: 200px;
   background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sharp); padding: 6px; display: flex; flex-direction: column;
@@ -1030,18 +1030,13 @@ h1, h2 { text-wrap: balance; }
 .entry:has(.card-more-btn[aria-expanded="true"]) { z-index: 5; }
 .entry:hover { border-color: var(--rule); }
 .entry:hover .entry-hanzi { color: var(--vermilion); }
-/* Save floats, so tags that wrap can use the full width under it. */
-.entry-top { display: flow-root; margin-bottom: 8px; }
-.entry-tags { list-style: none; margin: 0; padding: 8px 0 0; line-height: 0; }
+.entry-tags { list-style: none; margin: 0 0 8px; padding: 4px 0 0; line-height: 0; }
 .entry-tag { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; margin: 0 6px 6px 0; padding: 2px 8px; vertical-align: top; border: 1px solid transparent; background: var(--paper-warm); border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; color: var(--ink-2); }
 .entry-tag--dialect { color: var(--tag-color); }
 .entry-tag--jade { color: var(--jade); }
 .entry-tag--dialect, .entry-tag--jade { background: color-mix(in srgb, currentColor 9%, var(--folio)); border-color: color-mix(in srgb, currentColor 32%, transparent); }
 .entry-tag--draft { background: #fdf3d9; border-color: #e5cf9f; color: #7a5718; }
 .entry-tag svg { flex: none; }
-.entry-save { float: right; display: inline-flex; align-items: center; gap: 5px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
-.entry-save:hover { color: var(--vermilion); }
-.entry-save[aria-pressed="true"] { color: var(--jade); }
 .entry-title { margin: 0; font-weight: inherit; }
 .entry-title .card-open { width: 100%; }
 .entry-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
@@ -1067,8 +1062,18 @@ h1, h2 { text-wrap: balance; }
 .entry-tool svg, .btn-text-rule svg { flex: none; }
 .entry-tool:hover { border-color: var(--ink); }
 .entry-tool--record { border-color: var(--vermilion); color: var(--vermilion); }
-/* A small phone at the largest text: the words matter more than the icons. */
-@container (max-width: 15rem) { .entry-tools > .hear-it svg, .entry-tool--record svg { display: none; } }
+.entry-save[aria-pressed="true"] { border-color: var(--jade); color: var(--jade); }
+/* On a phone the icons sit above their labels, so all four fit on one line. */
+@container (max-width: 22.5rem) {
+  .entry-tools { gap: 6px; }
+  .entry-tool { flex-direction: column; gap: 2px; padding: 7px 6px 5px; line-height: 1.3; }
+}
+/* A small phone at the largest text: two lines of two. The words matter more
+   than the icons; Save keeps its own beside the word. */
+@container (max-width: 15rem) {
+  .entry-tool { flex-direction: row; gap: 8px; padding: 6px 10px; }
+  .entry-tools > .hear-it svg, .entry-tool--record svg { display: none; }
+}
 .entries-more { display: flex; width: 100%; margin-top: 24px; }
 .entries-pages { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 28px; font-variant-numeric: tabular-nums; }
 .dictionary-empty { min-height: 60vh; padding: 32px 0; border-top: 1px solid var(--rule); text-align: center; color: var(--ink-2); }
