@@ -57,7 +57,7 @@ export default function HappeningPage() {
     // The totals match /about and /dictionary (lib/wordCount), the recordings
     // match the home page (lib/recordedCount).
     const words = apiWords.filter(w => w.dialect === d.id);
-    return { ...d, total: words.length, withAudio: overlay?.recorded?.[d.id] || 0 };
+    return { ...d, total: words.length, withAudio: overlay?.recorded ? overlay.recorded[d.id] || 0 : null };
   }), [apiWords, overlay]);
 
   // The first 50 greetings: how many have a recording.
@@ -81,7 +81,7 @@ export default function HappeningPage() {
             <li key={d.id}>
               <span className="coverage-seal" lang="zh" aria-hidden style={{ color: d.color }}>{d.seal || [...d.chinese][0]}</span>
               <span className="coverage-name">{d.name}</span>
-              <span className="coverage-count">{d.total ? `${formatCount(d.withAudio)}/${formatCount(d.total)}` : "\u00a0"}</span>
+              <span className="coverage-count">{d.total && d.withAudio !== null ? `${formatCount(d.withAudio)}/${formatCount(d.total)}` : "\u00a0"}</span>
               <Line n={d.withAudio} total={d.total} label={`${d.name} words with a recording`} color={d.color} />
             </li>
           ))}

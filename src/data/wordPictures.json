@@ -1,0 +1,1684 @@
+[
+ {
+  "meaning": "milk tea",
+  "file": "tea.webp",
+  "alt": "A glass mug of frothy milk tea",
+  "title": "File:Tea Tarik Kinabalu Park.jpg",
+  "by": "Rruunnaa",
+  "licence": "CC0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Tea_Tarik_Kinabalu_Park.jpg"
+ },
+ {
+  "meaning": "coffee",
+  "file": "coffee.webp",
+  "alt": "A glass mug of black coffee",
+  "title": "File:Nice coffee.jpg",
+  "by": "ProjectManhattan",
+  "licence": "CC0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Nice_coffee.jpg"
+ },
+ {
+  "meaning": "rice",
+  "file": "rice.webp",
+  "alt": "A bowl of white rice",
+  "title": "Free steamed rice bowl, sesame",
+  "by": null,
+  "licence": "cc0",
+  "source": "rawpixel",
+  "page": "https://www.rawpixel.com/image/5904594/photo-image-public-domain-sunlight-summer"
+ },
+ {
+  "meaning": "noodles",
+  "file": "noodles.webp",
+  "alt": "A plate of fried noodles",
+  "title": "Stir-fried noodles with vegetables on a blue-patterned plate, held outdoors.",
+  "by": "Syed Barekul Islam",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7526a8031c/"
+ },
+ {
+  "meaning": "fish",
+  "file": "fish.webp",
+  "alt": "A steamed fish with spring onion",
+  "title": "File:HK SSP 深水埗 Sham Shui Po 元州街 247 Un Chau Street 潤發大廈 Yun Fat Building 棠棠居海鮮菜館 Tong Tong House Kui Seafood Restaurant food steamed fish September 2026 N13P 04.jpg",
+  "by": "Tcheiwu Sxiao KAM Hausmenz",
+  "licence": "CC0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_SSP_%E6%B7%B1%E6%B0%B4%E5%9F%97_Sham_Shui_Po_%E5%85%83%E5%B7%9E%E8%A1%97_247_Un_Chau_Street_%E6%BD%A4%E7%99%BC%E5%A4%A7%E5%BB%88_Yun_Fat_Building_%E6%A3%A0%E6%A3%A0%E5%B1%85%E6%B5%B7%E9%AE%AE%E8%8F%9C%E9%A4%A8_Tong_Tong_House_Kui_Seafood_Restaurant_food_steamed_fish_September_2026_N13P_04.jpg"
+ },
+ {
+  "meaning": "vegetables",
+  "file": "vegetables.webp",
+  "alt": "Bok choy on a board",
+  "title": "Shanghai Bok Choy",
+  "by": "Dennis S. Hurd",
+  "licence": "cc0",
+  "source": "flickr",
+  "page": "https://www.flickr.com/photos/43296902@N00/47967431232"
+ },
+ {
+  "meaning": "egg",
+  "file": "egg.webp",
+  "alt": "White eggs in a tray",
+  "title": "056 The 70+ Gram Dinosaur Egg Versus A 60+ Gram Extra Large Chicken Egg",
+  "by": "The Fun Chronicles",
+  "licence": "cc0",
+  "source": "flickr",
+  "page": "https://www.flickr.com/photos/196406308@N04/52324000150"
+ },
+ {
+  "meaning": "bicycle",
+  "file": "bicycle.webp",
+  "alt": "A blue bicycle parked on a path",
+  "by": "Juan Ramón Morales Núñez",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6466ad4ade/"
+ },
+ {
+  "meaning": "bird",
+  "file": "bird.webp",
+  "alt": "A myna standing in grass",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/9496aca8fc/"
+ },
+ {
+  "meaning": "cat",
+  "file": "cat.webp",
+  "alt": "An orange and white cat on a pavement",
+  "by": "Yam B Chhetri",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/756abf4d8c/"
+ },
+ {
+  "meaning": "chicken",
+  "file": "chicken-animal.webp",
+  "alt": "A speckled hen standing outdoors",
+  "by": "Faisal Ahammad",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/31769dd021/",
+  "word_ids": [
+   "232fdba0-a7d2-4b70-a65c-49a2e814aaf0",
+   "9566504e-82b5-4109-8124-016cc308e2e1"
+  ]
+ },
+ {
+  "meaning": "juice",
+  "file": "juice.webp",
+  "alt": "A glass of orange juice",
+  "by": "Raju Alam",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/60679c9348/"
+ },
+ {
+  "meaning": "beer",
+  "file": "beer.webp",
+  "alt": "A glass of beer with foam on top",
+  "by": "Yam B Chhetri",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7169387d14/"
+ },
+ {
+  "meaning": "wine",
+  "file": "wine.webp",
+  "alt": "A glass of red wine held up at dusk",
+  "by": "spinkay17",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/8616b11103/",
+  "word_ids": [
+   "632fd57c-8f87-4068-a351-9b002b679925",
+   "7229fe74-3710-4a93-958b-efea4f36dc62",
+   "1cab061a-c32e-419d-b8ac-a11bade33338",
+   "ec0a448a-6ad1-40bb-8def-9364f71a429a",
+   "405dd4f3-d6f3-4cdc-b60b-ec606809f98d",
+   "177a0c42-53e8-418f-b248-3157458a9328",
+   "f2d6af0e-8b00-4be9-aec1-c8e661303ec5"
+  ]
+ },
+ {
+  "meaning": "hand",
+  "file": "hand.webp",
+  "alt": "An open hand, palm up",
+  "by": "rubyojha",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/43069730b5/",
+  "word_ids": [
+   "684f3f90-69bc-471d-b4d5-b0f39ddf301d",
+   "a215d1e3-28d4-4df7-bb72-e1199182db66",
+   "0e744da8-b6b7-4db6-9a3a-022693ad25ec",
+   "0d748ce0-f7ff-4bd4-b266-5673d02cd6c9",
+   "a96ad986-cbd1-4b99-960f-70dd28b070b8",
+   "8802a07b-e424-47a9-b461-1a7bd9372091",
+   "174db6f4-646d-4707-bbbd-ee4ceee02d12",
+   "e353cc78-9f00-46cd-a941-fac7fe452346"
+  ]
+ },
+ {
+  "meaning": "cow",
+  "file": "cow.webp",
+  "alt": "A grey cow standing in a field",
+  "by": "sorozco2006",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5536b0b528/"
+ },
+ {
+  "meaning": "crab",
+  "file": "crab.webp",
+  "alt": "A brown crab on a rock",
+  "by": "Sakshyam Sapkota",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/3706ae05d9/"
+ },
+ {
+  "meaning": "shrimp",
+  "file": "shrimp.webp",
+  "alt": "Fresh prawns on a banana leaf",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/8469734b91/"
+ },
+ {
+  "meaning": "dog",
+  "file": "dog.webp",
+  "alt": "A brown and black dog sitting down",
+  "by": "kennethsalazar1",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/1016af6824/"
+ },
+ {
+  "meaning": "spicy",
+  "file": "spicy.webp",
+  "alt": "A pile of small green chillies",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5546ab6ad9/"
+ },
+ {
+  "meaning": "tofu",
+  "file": "tofu.webp",
+  "alt": "Cubes of tofu on a plate",
+  "by": "Faisal Ahammad",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6926adf081/"
+ },
+ {
+  "meaning": "bread",
+  "file": "bread.webp",
+  "alt": "Slices of white bread on a plate",
+  "by": "Vishnu Chandra",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7936a2a4f9/"
+ },
+ {
+  "meaning": "beach",
+  "file": "beach.webp",
+  "alt": "A beach on Sentosa",
+  "by": "Akramul Hasan",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/66565be8de/"
+ },
+ {
+  "meaning": "bridge",
+  "file": "bridge.webp",
+  "alt": "A lit bridge at Marina Bay at night",
+  "by": "Akramul Hasan",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7365be94a9/"
+ },
+ {
+  "meaning": "park",
+  "file": "park.webp",
+  "alt": "A neighbourhood park in Singapore",
+  "by": "KafleG",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6655839884/"
+ },
+ {
+  "meaning": "garlic",
+  "file": "garlic.webp",
+  "alt": "A heap of garlic cloves",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/446690ecf5/"
+ },
+ {
+  "meaning": "horse",
+  "file": "horse.webp",
+  "alt": "A brown horse in a field",
+  "by": "kemblystefy",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5656b1f5c7/"
+ },
+ {
+  "meaning": "flower",
+  "file": "flower.webp",
+  "alt": "A white frangipani flower",
+  "by": "Mohammed Kateregga",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7576ad49fc/"
+ },
+ {
+  "meaning": "stairs",
+  "file": "stairs.webp",
+  "alt": "Wooden stairs with handrails",
+  "by": "CHiSA",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/3226b239bc/",
+  "word_ids": [
+   "4d66e2a9-8523-4926-ab56-572529300cce"
+  ]
+ },
+ {
+  "meaning": "train",
+  "file": "train.webp",
+  "alt": "A red train at a platform",
+  "by": "Victor K. Nip",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4767b6a5d9/",
+  "crop": "Right side, on the engine",
+  "word_ids": [
+   "a9c7da33-8648-47bc-99ad-4f8ac898f588",
+   "b04e3f49-f6ac-4818-aeea-a73f2e2db193",
+   "9ca6e475-336c-4ff8-bcbb-331c6111272b",
+   "61c72a5a-b78d-40f7-a395-2410853cfdc0",
+   "2438340d-42a8-4d36-8080-002d7fa5a202",
+   "b6aa57e3-9639-4156-9535-f2f0773810fd",
+   "509496a0-b80b-42ae-beaa-064b934bc6b1"
+  ]
+ },
+ {
+  "meaning": "bowl",
+  "file": "bowl.webp",
+  "alt": "A round wooden bowl",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/2896b002b9/",
+  "crop": "Centre",
+  "word_ids": [
+   "2cb4717c-4805-4e43-9dbd-a737001330fc",
+   "f5ecbc28-a217-4a33-b3e8-42a116e3f32a",
+   "ed7d2e33-896c-4fa0-8051-004b1bf141a7",
+   "964f0e28-3739-4b75-ac1a-cd832cf0ddd0",
+   "89ff4e83-54f3-41e5-8a4a-1b592f3c86a8"
+  ]
+ },
+ {
+  "meaning": "chopsticks",
+  "file": "chopsticks.webp",
+  "alt": "Chopsticks resting on a bowl of noodles",
+  "by": "Anis",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/91165c4f75/",
+  "crop": "Keep the full length of the chopsticks",
+  "word_ids": [
+   "556d72a0-a177-4490-a76c-b498b0975f27",
+   "0bbe00d9-53db-4ec9-b3ba-1ddc7018b74d"
+  ]
+ },
+ {
+  "meaning": "pork",
+  "file": "pork.webp",
+  "alt": "Slices of raw pork belly on a plate",
+  "by": "Yam B Chhetri",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5306a119c9/",
+  "crop": "Centre",
+  "word_ids": [
+   "689cbf13-0069-4e92-b83b-2b404bca104f",
+   "710cfe49-1676-4c62-bd4e-0eebbb446557",
+   "657ae89b-953e-48af-9c19-e36ad9aa99f4",
+   "7878329f-09c5-46a0-91f8-d3297821178a"
+  ]
+ },
+ {
+  "meaning": "beef",
+  "file": "beef.webp",
+  "alt": "Pieces of raw beef",
+  "by": "Vishnu Chandra",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/9496a09869/",
+  "crop": "Centre",
+  "word_ids": [
+   "06a1364a-f854-4f23-b0d9-572f0a2240c9",
+   "020f681d-c6d2-4506-a232-a8f71a160c68",
+   "5a8380bb-7f68-4e77-8b01-1ed395da804a",
+   "f5869499-7c1a-4305-93fd-31d151856d9e"
+  ]
+ },
+ {
+  "meaning": "meat",
+  "file": "meat.webp",
+  "alt": "Raw meat in a pan",
+  "by": "Yam B Chhetri",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/3076a11a25/",
+  "crop": "Centre",
+  "word_ids": [
+   "b7c3f044-532e-4fe4-97ef-7273963a95e0",
+   "33cd9abf-a8b0-4c5e-b91b-27185574bc94",
+   "5ac4369a-e968-4ee8-b669-881ef58c5543",
+   "30a3b5dc-1b4c-46a9-a31d-fd9bdb2f3744",
+   "45171efe-a0b3-4180-acec-3648b7e530b3"
+  ]
+ },
+ {
+  "meaning": "bitter",
+  "file": "bitter.webp",
+  "alt": "Rows of bitter gourds",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/89469257a0/",
+  "crop": "Centre",
+  "word_ids": [
+   "26ee11c6-a998-4875-b25b-6c172c7cf1d3",
+   "56a1c8c7-2744-4d89-97df-d88022e62f84",
+   "6e465f7f-4b26-45d7-91f8-2175a3cb1d89",
+   "2ecdb0b5-4e19-4224-8647-c78867f128f9",
+   "56ffdef5-540b-4329-8152-f7b570c80c63",
+   "c5965547-76a9-4713-bacc-d057b05ab71e"
+  ]
+ },
+ {
+  "meaning": "sour",
+  "file": "sour.webp",
+  "alt": "A pile of green and yellow limes",
+  "by": "appealdahal",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/2456a201ce/",
+  "crop": "Tight, so each lime is larger",
+  "word_ids": [
+   "0c9234c6-4772-4e07-81cc-fc8c16d6e0e3",
+   "ecbdb2aa-9003-41a7-9b64-be5ddf0e64e5",
+   "d34fe5dc-7d0b-4a33-9ac2-467e81aa70f9",
+   "ec2a77e7-b68c-4454-9b20-ecaabf1fbde0",
+   "46d27131-62ee-4f5b-ae0a-6a5d87f7a7b3",
+   "a741edad-72bd-448f-822e-07ab76383fe0"
+  ]
+ },
+ {
+  "meaning": "car",
+  "file": "car.webp",
+  "alt": "A silver car parked by the road",
+  "by": "kevchin17",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7846b051cb/",
+  "crop": "Whole car",
+  "word_ids": [
+   "5631ddcc-b990-4a40-9f74-a94ad3760746",
+   "6ae35e91-6d06-4ad2-9842-dcfd6520428f",
+   "c0c46330-818f-43b1-9b56-0b861046e6d7",
+   "cc8e39e2-1f12-4f06-bc10-211945023ede",
+   "39326b77-2f3b-4cea-8bcd-7c3cb55bb9f5",
+   "2f774224-e862-43e5-be19-00c8569e8436",
+   "d7f0e73e-61f1-4851-94c9-432731b39be5"
+  ]
+ },
+ {
+  "meaning": "money",
+  "file": "money.webp",
+  "alt": "A pile of coins",
+  "by": "Manjil Aryal",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/1566a167a6/",
+  "crop": "Middle, avoiding the banknote at the bottom",
+  "word_ids": [
+   "d2fc03f8-1807-4623-86cc-3a456b3b7f86"
+  ]
+ },
+ {
+  "meaning": "mountain",
+  "file": "mountain.webp",
+  "alt": "A snowy mountain under a blue sky",
+  "by": "Devendra Pali",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/3346b223a4/",
+  "crop": "On the peak",
+  "word_ids": [
+   "3f547d6c-7c1a-464c-8f05-91e6dbf1469c",
+   "11f6beda-b857-49f1-81bc-8de62ca72ed4"
+  ]
+ },
+ {
+  "meaning": "river",
+  "file": "river.webp",
+  "alt": "A river running between green trees",
+  "by": "Josué Mora Salas",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7146b182e9/",
+  "crop": "Centre",
+  "word_ids": [
+   "7ebd53ea-f9be-465e-ab29-3660ccac6c76",
+   "8afa6b00-86de-4cf5-b2cf-53425da01406",
+   "ba47db4b-006b-438e-8826-ae241fd74dce"
+  ]
+ },
+ {
+  "meaning": "lake",
+  "file": "lake.webp",
+  "alt": "A calm lake with hills behind it",
+  "by": "Clickflame Rank Any Site",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5846af0fb9/",
+  "crop": "Upper middle",
+  "word_ids": [
+   "57de415c-e0d4-4486-b613-a86656ea0e07",
+   "83fff1d0-c799-4d81-92f6-5c20daca487e",
+   "4f3e00bc-da35-480c-910c-ca73c76fceb3"
+  ]
+ },
+ {
+  "meaning": "sheep",
+  "file": "sheep.webp",
+  "alt": "A white sheep looking up",
+  "by": "spinkay17",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/9946b0f992/",
+  "crop": "Centre",
+  "word_ids": [
+   "6d8d0429-359e-48af-9e42-812274b349e8",
+   "57129401-69ee-4939-bc61-8f95c39971e8"
+  ]
+ },
+ {
+  "meaning": "library",
+  "file": "library.webp",
+  "alt": "Bookshelves in a library",
+  "by": "Sumi Subedi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7956b25083/",
+  "crop": "Tight on the shelves of books",
+  "word_ids": [
+   "1d5ceb01-1f76-477d-8f78-b6a0aa0848af",
+   "51ff4b96-a3ad-4bde-8000-7f1aed7ff7d5",
+   "343ae1e3-de47-429b-bb90-25c0701c979d"
+  ]
+ },
+ {
+  "meaning": "curry",
+  "file": "curry.webp",
+  "alt": "A plate of chicken curry",
+  "by": "Mehedi Hasan",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5176a4616c/",
+  "crop": "Centre",
+  "word_ids": [
+   "85aa258c-9df4-4c03-8cd2-e6069c2f05ea",
+   "af61ac3f-1e78-4560-bc5c-df748d78324a"
+  ]
+ },
+ {
+  "meaning": "cold-drink",
+  "file": "cold-drink.webp",
+  "alt": "A red drink with ice and a straw",
+  "by": "Mohammed Kateregga",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/9306a26a06/",
+  "crop": "Tight on the glass",
+  "word_ids": [
+   "db6a785d-eaf0-45d1-ad32-d837726321f6",
+   "4bf12607-d5c7-4f44-8a9f-fb2d6d8a7ad0"
+  ]
+ },
+ {
+  "meaning": "wok",
+  "file": "wok.webp",
+  "alt": "Food frying in a black wok",
+  "by": "Bijay Kumal",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/184696a6bc/",
+  "crop": "Centre",
+  "word_ids": [
+   "ed77ed35-42db-4162-beba-e56d16cdf802",
+   "b7bbeaf6-6c54-4a67-bd1f-65836e251ab7"
+  ]
+ },
+ {
+  "meaning": "pot",
+  "file": "pot.webp",
+  "alt": "A cooking pot on a stove",
+  "by": "Carlos Moreno",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/1106adfe7f/",
+  "crop": "Tight on the pot",
+  "word_ids": [
+   "0f67d2c4-cc7d-4616-b43d-4794bb4c922f"
+  ]
+ },
+ {
+  "meaning": "bed",
+  "file": "bed.webp",
+  "alt": "A neatly made bed",
+  "by": "Pritam Sonone",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/1276a00258/",
+  "crop": "Tight on the bed",
+  "word_ids": [
+   "4169de38-ae30-48b0-a989-6f2933f59eb5"
+  ]
+ },
+ {
+  "meaning": "chair",
+  "file": "chair.webp",
+  "alt": "An old wooden chair",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5626b28b5a/",
+  "crop": "Tight on the chair",
+  "word_ids": [
+   "e119e28f-a90f-4154-8bb6-60ee2e0afc9f"
+  ]
+ },
+ {
+  "meaning": "electric-fan",
+  "file": "electric-fan.webp",
+  "alt": "A ceiling fan",
+  "by": "Anup Neupane",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7006a1b9e6/",
+  "crop": "Centre",
+  "word_ids": [
+   "94e40116-9d56-42b1-8d34-f27bbb5a0e50"
+  ]
+ },
+ {
+  "meaning": "clock",
+  "file": "clock.webp",
+  "alt": "A round wall clock",
+  "by": "Francisco Mora Hernández",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7226af3b6d/",
+  "crop": "Centre",
+  "word_ids": [
+   "7071cd01-e9ae-4153-abb9-6a04fc5f9138"
+  ]
+ },
+ {
+  "meaning": "telephone",
+  "file": "telephone.webp",
+  "alt": "A black push-button telephone",
+  "by": "Sharankrishna VP",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/377654db7a/",
+  "crop": "Whole telephone",
+  "word_ids": [
+   "fb521e4e-61e3-45db-953b-55a395e55938"
+  ]
+ },
+ {
+  "meaning": "oil",
+  "file": "oil.webp",
+  "alt": "Bottles of cooking oil",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4116b26f89/",
+  "crop": "Three or four bottles",
+  "word_ids": [
+   "80407934-f5cc-45c7-8599-95051c2cf59a"
+  ]
+ },
+ {
+  "meaning": "soup",
+  "file": "soup.webp",
+  "alt": "A bowl of hot soup with a spoon",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4026aed4b2/",
+  "crop": "Centre",
+  "word_ids": [
+   "f3ba991f-26df-47c1-adde-c58c794b3964"
+  ]
+ },
+ {
+  "meaning": "cup",
+  "file": "cup.webp",
+  "alt": "White cups stacked on a shelf",
+  "by": "Carlos Moreno",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/76adfe4e12/",
+  "crop": "Tight on the cups",
+  "word_ids": [
+   "6125d8af-c0c5-42a7-b2d3-67759e780870"
+  ]
+ },
+ {
+  "meaning": "walk",
+  "file": "walk.webp",
+  "alt": "A man walking along a path, seen from behind.",
+  "by": "Yam B Chhetri",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/9166ae8095/",
+  "word_ids": [
+   "14f19ec2-7f10-4c5c-a7b0-53c1e5d07c4e",
+   "c8edfb23-02a9-4d05-a8b9-78a8b0333a8e",
+   "eae0fb47-6911-4a17-b581-152dcc69cafd",
+   "919fa503-d5f7-4743-b5c0-12242d1286c9"
+  ]
+ },
+ {
+  "meaning": "sleep",
+  "file": "sleep.webp",
+  "alt": "A cat curled up asleep.",
+  "by": "Brandon Zhang",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/796b02df05/",
+  "word_ids": [
+   "3ccb32f1-3054-4bed-90ee-95324ba7a226",
+   "917fa8bb-8251-4803-809a-52ae4710c812",
+   "d013f006-baec-45b1-8249-d2ee6da315b3",
+   "fa3c7000-ce58-4aa1-b3fc-55c0617ab35b",
+   "cc9b1684-9b10-4add-ad0f-3a3c7fc74dbf"
+  ]
+ },
+ {
+  "meaning": "write",
+  "file": "write.webp",
+  "alt": "A hand writing with a pen.",
+  "by": "soycelycruz",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4756694517/",
+  "word_ids": [
+   "ea62588e-8464-4d81-a215-ae14f7c675ff",
+   "9c2a1506-692a-46a6-85f2-f4f9b70f3b8b"
+  ]
+ },
+ {
+  "meaning": "work",
+  "file": "work.webp",
+  "alt": "A worker in a mask welding.",
+  "by": "Nilo Velez",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/81366759a5/",
+  "word_ids": [
+   "3458d3cb-508a-482a-9878-607ae877be85",
+   "e681e78e-6d86-45bd-8e28-a951a123d84e"
+  ]
+ },
+ {
+  "meaning": "ginger",
+  "file": "ginger.webp",
+  "alt": "A pile of fresh ginger roots.",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/760692582a/",
+  "word_ids": [
+   "9c02f36e-6fd7-4a40-80db-00b660769746"
+  ]
+ },
+ {
+  "meaning": "turn on light",
+  "file": "turn-on-light.webp",
+  "alt": "A wall light switch.",
+  "by": "Manjil Aryal",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/476995af03/",
+  "word_ids": [
+   "9a41c476-131e-43ba-b913-e4c5c6ea1b62"
+  ]
+ },
+ {
+  "meaning": "purple",
+  "file": "purple.webp",
+  "alt": "Purple crocheted fabric.",
+  "by": "shirishpoudel07",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/67668cec7e/",
+  "word_ids": [
+   "a3da95d8-455b-4afe-ae82-08101777ee02",
+   "bfa3b592-b502-4695-aba3-e97bd840616e",
+   "c02d3781-1aed-42cd-bf70-df7b37921e29",
+   "b6bd876e-44c5-4e20-b26b-040e23f963fe",
+   "6dd4eec0-0584-4b73-ae8b-77ee8cdb3d3f"
+  ]
+ },
+ {
+  "meaning": "blue",
+  "file": "blue.webp",
+  "alt": "A blue painted wall.",
+  "by": "Indira Rodríguez Guzmán",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4756af3c4e/",
+  "word_ids": [
+   "c40a54fc-7c59-4844-a815-460bdbfb57a4",
+   "9ae62935-5d2a-4b18-8aa8-59048471afd4",
+   "f19f394a-7b10-4d16-a2fe-49c73a8d539f",
+   "f93ee988-0146-4e09-b435-31dd784c92a0",
+   "9b1a70da-9aa5-4195-9e6d-741397e12121"
+  ]
+ },
+ {
+  "meaning": "autumn",
+  "file": "autumn.webp",
+  "alt": "Red autumn leaves on a tree.",
+  "by": "sysbird",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5006b06ccf/",
+  "word_ids": [
+   "c7985521-0e9f-47ac-8365-2e7c988c6f2a"
+  ]
+ },
+ {
+  "meaning": "to eat congee",
+  "file": "to-eat-congee.webp",
+  "alt": "A pot of plain rice porridge.",
+  "by": "dhanniya V",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7276a1eafd/",
+  "word_ids": [
+   "06ccbafe-d78f-4676-9a4d-45e9672e809e"
+  ]
+ },
+ {
+  "meaning": "dusk",
+  "file": "dusk.webp",
+  "alt": "The sky just after sunset behind a bare tree.",
+  "by": "Joel Peralta",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4216a6ea8b/",
+  "word_ids": [
+   "a3e02068-40b0-4877-8b0a-4ba5a75d15f5"
+  ]
+ },
+ {
+  "meaning": "night",
+  "file": "night.webp",
+  "alt": "A full moon in the dark night sky.",
+  "by": "zemyna",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/81865e93ac/",
+  "word_ids": [
+   "a7827472-3948-463a-95db-4657fea33126",
+   "996903dc-a950-4176-a4ae-a01b6d824574",
+   "34ace198-85b1-4ec2-bdc5-966be9b0238f"
+  ]
+ },
+ {
+  "meaning": "evening",
+  "file": "evening.webp",
+  "alt": "An evening sky with sunset clouds.",
+  "by": "Antonio López Chacón",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6656b0db54/",
+  "word_ids": [
+   "f4302d72-d8b5-4eeb-af28-05437792b9e0",
+   "4c21816c-26b7-4708-9191-05f831e2c55e",
+   "c4ddf721-9bbe-4a57-91f9-cab32cef74ae"
+  ]
+ },
+ {
+  "meaning": "have tea",
+  "file": "have-tea.webp",
+  "alt": "A glass cup of tea.",
+  "by": "Saifullah Nakih",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4226a36cdb/",
+  "word_ids": [
+   "31cb9bc7-5ba3-4ade-854c-789b93d359a4"
+  ]
+ },
+ {
+  "meaning": "bottle",
+  "file": "bottle.webp",
+  "alt": "A water bottle on a table.",
+  "by": "Rashed Hossain",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/9276a1d3e0/",
+  "word_ids": [
+   "f425165f-ed73-4529-b62c-eb7c961cd3f1"
+  ]
+ },
+ {
+  "meaning": "pig",
+  "file": "pig.webp",
+  "alt": "A black piglet standing.",
+  "by": "nicolaskankrini",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4356a73c9e/",
+  "word_ids": [
+   "73fd2714-b306-456b-9676-5904055f40d7",
+   "00d89917-53d3-48f7-97b5-2349a22c5ca0",
+   "fdd3930e-e64b-4a07-94a1-c01a16fbfbd4"
+  ]
+ },
+ {
+  "meaning": "market",
+  "file": "market.webp",
+  "alt": "A market stall piled with vegetables.",
+  "by": "jacquelinezingerle",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5156803894/",
+  "word_ids": [
+   "0d9d44a0-5840-40a2-9aa6-05004f105bd5",
+   "97eec595-b6ab-4797-a792-a91d195eb833",
+   "a86166da-e8bb-4c4b-a54e-d31134ffc28a",
+   "8b07d3e5-74f9-4fcb-850f-b745ef524263",
+   "1864ea8a-61c5-414e-a654-42d956d876cc"
+  ]
+ },
+ {
+  "meaning": "cow/beef",
+  "file": "cow-beef.webp",
+  "alt": "The head of a black and white cow.",
+  "by": "lolodango",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4026b03db9/",
+  "word_ids": [
+   "8cddfecc-4e80-4a42-b783-80772573729e"
+  ]
+ },
+ {
+  "meaning": "key",
+  "file": "key.webp",
+  "alt": "A bunch of keys on a key ring.",
+  "by": "diaz827",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6036a9f0aa/",
+  "word_ids": [
+   "ad6636c9-8f2c-49b3-8cbd-6abd15317df9"
+  ]
+ },
+ {
+  "meaning": "supermarket",
+  "file": "supermarket.webp",
+  "alt": "Supermarket shelves full of goods.",
+  "by": "Nilo Velez",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/259678bae9/",
+  "word_ids": [
+   "17e6ff2e-52d9-4d7a-8123-e332e6725509"
+  ]
+ },
+ {
+  "meaning": "building",
+  "file": "building.webp",
+  "alt": "A block of flats against a blue sky.",
+  "by": "Michael Burridge",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/11761f2947/",
+  "word_ids": [
+   "dbf54a59-3685-4cd7-8be4-8040459004a2",
+   "42347955-2647-4701-b07a-da3a0881f761",
+   "8c8e19f5-b5cb-4fc7-a9dd-42ab8b6b5793"
+  ]
+ },
+ {
+  "meaning": "winter",
+  "file": "winter.webp",
+  "alt": "A snow-covered hillside.",
+  "by": "Md Khorshed Alam",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7946b2652d/",
+  "word_ids": [
+   "4ff4a63b-cb77-4a2e-b3ca-7385d90f934c"
+  ]
+ },
+ {
+  "meaning": "spring",
+  "file": "spring.webp",
+  "alt": "Pink blossom on a branch.",
+  "by": "Naoko Takano",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/56565bde0f/",
+  "word_ids": [
+   "3e9311a9-b4bb-40c6-bd0d-a7f8774113f5"
+  ]
+ },
+ {
+  "meaning": "tree",
+  "file": "tree.webp",
+  "alt": "A tree.",
+  "by": "SACHINRAJ CP",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/1536b30a08/",
+  "word_ids": [
+   "e021ef52-ca40-4f49-9ec6-288d63af825f"
+  ]
+ },
+ {
+  "meaning": "airport",
+  "file": "airport.webp",
+  "alt": "An airport terminal with boarding bridges.",
+  "by": "Adam Silver",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/77565f18ec/",
+  "word_ids": [
+   "0bff436c-dbef-41a3-ac2e-6bf0c3b3c76e",
+   "d615e14f-f90d-45e9-bd10-be54411b0e84"
+  ]
+ },
+ {
+  "meaning": "water",
+  "file": "water.webp",
+  "alt": "A glass of plain water.",
+  "by": "Abishkaar Chettri",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/48668dc844/",
+  "word_ids": [
+   "a7c7f583-9221-4254-bc60-6687e12ae8c5",
+   "ce34d0fc-3185-4535-a836-777541e64383",
+   "266f363a-8ced-400d-a430-108eeca0b5af",
+   "d9caa13f-aa4b-4bb2-8ffd-017265dacc80",
+   "cec8d614-e23e-40b9-baab-96272f19d734",
+   "a6dc2bc7-f0ac-4bc7-8e68-700228aa3b96",
+   "ba190271-5758-4c7c-9268-ff9488f3176f"
+  ]
+ },
+ {
+  "meaning": "chicken-food",
+  "file": "chicken-food.webp",
+  "alt": "A cooked chicken leg on a plate.",
+  "by": "Manjil Aryal",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/82168c2984/",
+  "word_ids": [
+   "d3792310-4a26-462f-89d8-09edcbbb710b",
+   "f295d127-0336-4113-87ee-98b5ba9e7d1a",
+   "6d16eab1-9b92-48ee-ae41-d53cb1e1a180",
+   "fa0d509b-e544-48ee-9e2a-a29477b57bb9",
+   "0b8c56ef-da34-4d4e-ad67-e2099a4172ed"
+  ]
+ },
+ {
+  "meaning": "window",
+  "file": "window.webp",
+  "alt": "A window with white shutters.",
+  "by": "Nilo Velez",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/2996710fea/",
+  "word_ids": [
+   "399716f7-7695-4c60-b784-d445d7c9de17"
+  ]
+ },
+ {
+  "meaning": "pillow",
+  "file": "pillow.webp",
+  "alt": "White pillows on a bed.",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5568af8767/",
+  "word_ids": [
+   "d0f4a661-8cae-4cab-b96b-14e37490fc6e"
+  ]
+ },
+ {
+  "meaning": "bucket",
+  "file": "bucket.webp",
+  "alt": "A blue bucket.",
+  "by": "Iyundhu Kennedy",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/82769e7978/",
+  "word_ids": [
+   "9a899187-bd2d-4a6a-ad6f-f6dd6897572c"
+  ]
+ },
+ {
+  "meaning": "knife",
+  "file": "knife.webp",
+  "alt": "A kitchen knife on a cutting board.",
+  "by": "Roberto Vázquez",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/42267aba73/",
+  "word_ids": [
+   "62fa99a0-2b7d-41a5-b3e4-c7f082db2d97",
+   "44e0545d-4646-4756-a711-983c66b83079"
+  ]
+ },
+ {
+  "meaning": "to stir-fry",
+  "file": "to-stir-fry.webp",
+  "alt": "Prawns being cooked in a wok.",
+  "by": "meowbuild",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/100693d17a/",
+  "word_ids": [
+   "eb0470d6-951a-499b-8f4e-e96110f293d3"
+  ]
+ },
+ {
+  "meaning": "sugar",
+  "file": "sugar.webp",
+  "alt": "A stack of white sugar cubes.",
+  "by": "Przemek Bąchorek",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/53461ee65f/",
+  "word_ids": [
+   "3668c94a-02f3-449e-8107-2a4fe076f68e"
+  ]
+ },
+ {
+  "meaning": "soy sauce",
+  "file": "soy-sauce.webp",
+  "alt": "A bottle of soy sauce.",
+  "by": "mdburnette",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4416206c9b/",
+  "word_ids": [
+   "f5f79f7f-4991-403e-9d4c-aef902826167"
+  ]
+ },
+ {
+  "meaning": "ice",
+  "file": "ice.webp",
+  "alt": "A pile of ice cubes.",
+  "by": "Topher",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/498692849b/",
+  "word_ids": [
+   "3ed58b08-e863-4c3c-8095-4871fa7431a5"
+  ]
+ },
+ {
+  "meaning": "traffic light",
+  "file": "traffic-light.webp",
+  "alt": "A traffic light showing red.",
+  "by": "Nilo Velez",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/125666046d/",
+  "word_ids": [
+   "e87804cc-f30c-4cf6-9f0a-bf942fd4f8bb"
+  ]
+ },
+ {
+  "meaning": "foot/leg",
+  "file": "foot-leg.webp",
+  "alt": "A pair of bare legs and feet by the water.",
+  "by": "appealdahal",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4426a29107/",
+  "word_ids": [
+   "05364f1c-dcb5-452a-ae02-ecc4b88f16fb"
+  ]
+ },
+ {
+  "meaning": "hair",
+  "file": "hair.webp",
+  "alt": "Long black hair seen from behind.",
+  "by": "Alina Kakshapati",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4686a312c7/",
+  "word_ids": [
+   "bf97f5f4-2ccd-49a2-8dde-6336f15525a8",
+   "8e1c01b0-2017-4dbb-836f-638cc4e8f87b"
+  ]
+ },
+ {
+  "meaning": "seat",
+  "file": "seat.webp",
+  "alt": "Rows of seats in a bus.",
+  "by": "Tilak Bahadur Karki",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7746a0dd40/",
+  "word_ids": [
+   "4b267344-605f-421c-b1f6-c851964c0691",
+   "58d0c815-391c-4168-bbd8-3ee92057e87d"
+  ]
+ },
+ {
+  "meaning": "to eat vegetables",
+  "file": "to-eat-vegetables.webp",
+  "alt": "A plate of green leafy vegetables.",
+  "by": "Heru Irawan",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/93165ac8d1/",
+  "word_ids": [
+   "dff40628-c99d-431b-a748-b2ab433783c9"
+  ]
+ },
+ {
+  "meaning": "plate",
+  "file": "plate.webp",
+  "alt": "A stack of plates with a small bowl on top.",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6316b18466/",
+  "word_ids": [
+   "1093907a-ed1e-477e-8777-f6733f6f2e0a",
+   "cc78d685-22b2-4e39-8169-88eadf6b8837",
+   "996f8b43-a728-4b37-8692-af7cc91909d6"
+  ]
+ },
+ {
+  "meaning": "fragrant",
+  "file": "fragrant.webp",
+  "alt": "White jasmine flowers.",
+  "by": "Faisal Ahammad",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7236af2461/",
+  "word_ids": [
+   "898e9d1a-ef24-4b0d-ac31-1991114ef67c",
+   "77ea5c85-a321-4c87-a69c-41669aad1a3e",
+   "92ffbb0b-b863-4ad9-9ac6-c4a750d4409f",
+   "192b9c56-b063-4c6e-a39b-499c16ce43ac",
+   "52eaa08a-f9f4-4637-8547-fa3286c853b5"
+  ]
+ },
+ {
+  "meaning": "glass",
+  "file": "glass.webp",
+  "alt": "Empty drinking glasses on a table.",
+  "by": "Topher",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/22568b5b48/",
+  "word_ids": [
+   "3ce010e0-49ef-4a73-b7f2-bfdc32414784",
+   "d6cf8d4b-fc15-4b58-894e-56fd03a287d5",
+   "70c5f133-e1cf-4e8d-b33b-80158791f7c4",
+   "aa994550-3194-4a6e-b33e-e75ee0a02dc7",
+   "47a445c5-4f61-469b-b142-37197bceccb8"
+  ]
+ },
+ {
+  "meaning": "clear soup",
+  "file": "clear-soup.webp",
+  "alt": "A bowl of clear soup with chopped spring onion.",
+  "by": "Alina Kakshapati",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/80568af026/",
+  "word_ids": [
+   "fcd0a9ea-eaeb-44db-bc0d-7ecf56c106f6",
+   "bc27ccc5-abf5-4511-9815-820db1fd62e0"
+  ]
+ },
+ {
+  "meaning": "to eat soup",
+  "file": "to-eat-soup.webp",
+  "alt": "A bowl of soup with a spoon.",
+  "by": "Dilip Modhavadiya",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/1276ac0b66/",
+  "word_ids": [
+   "d1457ec6-1bab-4a7b-be86-ade973cfc2c8"
+  ]
+ },
+ {
+  "meaning": "red",
+  "file": "red.webp",
+  "alt": "Red woven fabric.",
+  "by": "bluedigitalist",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/30165d04e2/",
+  "word_ids": [
+   "d379e085-7422-4300-a649-2ac474e5c6bb",
+   "8fbe1cf1-a87b-4a2e-b3c2-1cc44a7a708a",
+   "83d04484-8d49-4cb0-990f-3d47f61620ba",
+   "1f8933cd-529c-4c17-8e7d-ba50c6cec6db",
+   "34d074e3-eccc-4128-a7ed-b456f31ce85c"
+  ]
+ },
+ {
+  "meaning": "green",
+  "file": "green.webp",
+  "alt": "Green velvet fabric.",
+  "by": "Midhun P",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/25266d8a37/",
+  "word_ids": [
+   "52761e55-3c37-4001-a3e6-285c616a264c",
+   "c32c826d-f71e-4a62-85cf-f749b7c03c5b",
+   "caf1f9c5-6b6d-462d-9608-ff9fbc63abf9"
+  ]
+ },
+ {
+  "meaning": "chili sauce",
+  "file": "chili-sauce.webp",
+  "alt": "A small bowl of chilli sambal.",
+  "by": "WPKitchen",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6246a575f3/",
+  "word_ids": [
+   "5f062742-d584-42d5-a08c-1d24318c8e9e",
+   "2e873004-deb3-4cd0-a128-218879bac8b7"
+  ]
+ },
+ {
+  "meaning": "train station",
+  "file": "train-station.webp",
+  "alt": "A railway station with platforms and tracks.",
+  "by": "Faisal Ahammad",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/185684275c/",
+  "word_ids": [
+   "b1977b41-5c75-4003-a34c-693765af1d66",
+   "38ec5054-0dbb-46b6-9a87-13c9ea41c1b4"
+  ]
+ },
+ {
+  "meaning": "no traffic",
+  "file": "no-traffic.webp",
+  "alt": "An empty road with no cars.",
+  "by": "Fabian Vargas",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4716affab8/",
+  "word_ids": [
+   "990857bf-385d-4323-8eb1-3af5f8f469fc",
+   "1f9fb1bd-0217-4923-b3c7-97c20a667172"
+  ]
+ },
+ {
+  "meaning": "parking lot",
+  "file": "parking-lot.webp",
+  "alt": "Many cars parked in a large car park.",
+  "by": "Jiwoon Kim",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/39368b47aa/",
+  "word_ids": [
+   "836a7a01-ae16-495c-ba59-7954e4d439fb",
+   "d5005d58-34a7-4c01-94fc-9849cb91152f"
+  ]
+ },
+ {
+  "meaning": "tomato sauce",
+  "file": "tomato-sauce.webp",
+  "alt": "A small dish of tomato ketchup.",
+  "by": "Mohammed Kateregga",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7236ad2260/",
+  "word_ids": [
+   "ee506405-3236-48b4-97a9-c25f15b82c3e",
+   "9afc2b35-c8bb-4c12-8f0e-863d8d8fe5c9"
+  ]
+ },
+ {
+  "meaning": "breakfast",
+  "file": "breakfast.webp",
+  "alt": "Soft-boiled eggs in a bowl.",
+  "by": "Marina Koleva",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/15651d36a3/",
+  "word_ids": [
+   "59738297-cb5b-4422-a76a-892dd9334329",
+   "c95d0272-98eb-4900-9b75-8c199c9fb260"
+  ]
+ },
+ {
+  "meaning": "hot drink",
+  "file": "hot-drink.webp",
+  "alt": "A hot drink in a mug.",
+  "by": "developerjustin",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/45465916ef/",
+  "word_ids": [
+   "c0a92256-7b2b-4622-a5ba-ead003095594",
+   "bd7c3f56-150a-4638-b1df-ee30dc03d4cc"
+  ]
+ },
+ {
+  "meaning": "read",
+  "file": "read.webp",
+  "alt": "The pages of an open book.",
+  "by": "Piyush Tekwani",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/843646b4ac/",
+  "word_ids": [
+   "5e6327c3-f2f1-4815-beda-66bdbef557c5",
+   "1eebf1a4-f866-4b00-8311-1a8beb92eb9b"
+  ]
+ },
+ {
+  "meaning": "door",
+  "file": "door.webp",
+  "alt": "A closed wooden door.",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/868e6ab757/",
+  "word_ids": [
+   "ce798b64-f676-4ddb-87ad-5475c13a4e55"
+  ]
+ },
+ {
+  "meaning": "restaurant",
+  "file": "restaurant.webp",
+  "alt": "A restaurant dining room with tables and chairs.",
+  "by": "Bheru Lal Gameti",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6196608208/",
+  "word_ids": [
+   "824a7571-ea7f-4e49-b41c-b71eb9fdef59"
+  ]
+ },
+ {
+  "meaning": "cafeteria",
+  "file": "cafeteria.webp",
+  "alt": "A canteen with tables and chairs.",
+  "by": "Nazmul Hosen",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/3246a2304b/",
+  "word_ids": [
+   "9fe43207-0db6-40c3-8880-14a84d1f29e3"
+  ]
+ },
+ {
+  "meaning": "near sea",
+  "file": "near-sea.webp",
+  "alt": "A house right beside the sea.",
+  "by": "Fabricio",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6436a6e0f0/",
+  "word_ids": [
+   "50e422ca-7d0a-4d5a-9b20-c13bc23f7266"
+  ]
+ },
+ {
+  "meaning": "morning",
+  "file": "morning.webp",
+  "alt": "The sun rising over fields.",
+  "by": "Pablo Jimenez",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/716a259879/",
+  "word_ids": [
+   "413157fc-b3b6-444d-9e92-8b59828430d4",
+   "0895f37b-2d9b-4d5b-99d1-07d4880e7fca",
+   "9344dc57-04fd-475f-a781-3754bf8e5772",
+   "0794214f-0fa8-4ca8-91eb-b92bfe00fc1c",
+   "b83819d9-43c1-4daa-8a10-a49ce9cc0101"
+  ]
+ },
+ {
+  "meaning": "daybreak",
+  "file": "daybreak.webp",
+  "alt": "A hazy sunrise at daybreak.",
+  "by": "Abu Hurarrah",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6976a61298/",
+  "word_ids": [
+   "5af10b62-b9bd-40c8-a749-2cdf022b72a2",
+   "1d9e6f06-3e5f-4858-bce3-614b9a62668c"
+  ]
+ },
+ {
+  "meaning": "iced tea",
+  "file": "iced-tea.webp",
+  "alt": "A glass of iced tea.",
+  "by": "Alina Kakshapati",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/10368db8b7/",
+  "word_ids": [
+   "1b32df5d-8e4c-4012-b656-27a1d0b69309"
+  ]
+ },
+ {
+  "meaning": "strong tea (kopitiam order)",
+  "file": "strong-tea-kopitiam-order.webp",
+  "alt": "A glass of very dark tea.",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/1076afe8a3/",
+  "word_ids": [
+   "a3b033c0-2761-44b1-97c4-3ee33337d796"
+  ]
+ },
+ {
+  "meaning": "airplane",
+  "file": "airplane.webp",
+  "alt": "A passenger aeroplane seen from the front on a runway.",
+  "by": "Nilo Velez",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/19769ada5a/",
+  "word_ids": [
+   "671d9093-a628-4f75-b2aa-b8ad57180623",
+   "7430b749-1194-406f-b625-db6bda030aa5",
+   "fb3e3afc-66e1-42d8-b71b-efc1dc81c9d1",
+   "14d112af-ad75-42ae-a586-a7b83c15de18"
+  ]
+ },
+ {
+  "meaning": "tea",
+  "file": "tea-plain.webp",
+  "alt": "A cup of plain tea seen from above.",
+  "by": "Ahmad Syarifuddin Latif",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7516535e5d/",
+  "word_ids": [
+   "d0b37eb8-b296-439e-b982-b71d77f19515",
+   "e1dd77c7-a054-4164-a60b-d95e6270e24c",
+   "f36a95c1-004c-40d1-8c18-0e686df5b104",
+   "715fe386-d1ef-4ca8-8aa0-95bc59670a24",
+   "7acfc8cd-6d5b-4709-87ce-05bc7c2f2a9b",
+   "f1871077-46f2-4f18-b2b7-f0a8ec611d1e",
+   "37eb602d-1e45-4eb8-9e23-f32a0750cf59",
+   "99ae1f02-7115-40f2-a947-2475e8ee3260",
+   "dbdc64f9-76e3-43a0-aaa5-5d803a9d38bf"
+  ]
+ },
+ {
+  "meaning": "heart",
+  "file": "heart.webp",
+  "alt": "A heart shape carved from wood.",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/9426aaa2b9/",
+  "word_ids": [
+   "8c3d7b9e-2efa-4307-875a-d375a809ab5a",
+   "dd55b126-7230-44c1-aefe-be4d142e2fba",
+   "3feb3f83-25a6-46a2-9cd7-af0ab944c06d"
+  ]
+ },
+ {
+  "meaning": "fried rice",
+  "file": "fried-rice.webp",
+  "alt": "A plate of fried rice.",
+  "by": "Faisal Ahammad",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/61568afc66/",
+  "word_ids": [
+   "0272b62e-4b23-4a46-b877-772c93201749",
+   "7769b2ed-9d61-43c2-ba0b-9abf690ffa73"
+  ]
+ },
+ {
+  "meaning": "wash dishes",
+  "file": "wash-dishes.webp",
+  "alt": "Water running into a bowl in a kitchen sink.",
+  "by": "Roman Khadka",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/97069d0987/",
+  "word_ids": [
+   "0d043777-5b81-453b-8846-e08638902443"
+  ]
+ },
+ {
+  "meaning": "kitchen",
+  "file": "kitchen.webp",
+  "alt": "A kitchen counter with cupboards.",
+  "by": "Makarand Mane",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/8806a22d53/",
+  "word_ids": [
+   "fe63a5af-001c-44c4-88ad-3633d1506867",
+   "e3d9989a-335f-4829-95d5-cc03fd55ff86",
+   "e11ce78d-c715-4f9e-8fc4-d4f5b685dec0"
+  ]
+ },
+ {
+  "meaning": "time",
+  "file": "time.webp",
+  "alt": "A round wall clock.",
+  "by": "davlopez",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5476a83db2/",
+  "word_ids": [
+   "485472c2-b34c-41b2-a5e9-53bf7ff9e644",
+   "8490491f-56f1-49b3-a59c-f05b284f7a36"
+  ]
+ },
+ {
+  "meaning": "drive",
+  "file": "drive.webp",
+  "alt": "The steering wheel of a car.",
+  "by": "Topher",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/490681e737/",
+  "word_ids": [
+   "e7546b1e-b18a-4b98-b935-ed4dd9ba8108",
+   "10a0a6a6-4887-4aeb-9dbf-33b04cdb381b"
+  ]
+ },
+ {
+  "meaning": "office",
+  "file": "office.webp",
+  "alt": "An office with desks, chairs and computer screens.",
+  "by": "Rashed Hossain",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/2226a1fcdb/",
+  "word_ids": [
+   "b56aa45f-fcf1-480f-8454-25dd00ce4e0b",
+   "ddf27ffe-e47c-4d28-b212-c26621305523",
+   "2d8359e3-c051-49ab-a28c-afc225147e0f"
+  ]
+ },
+ {
+  "meaning": "to eat noodles",
+  "file": "to-eat-noodles.webp",
+  "alt": "A bowl of noodle soup with chopsticks.",
+  "by": "Bijay Yadav",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/69764de3c6/",
+  "word_ids": [
+   "ce0d09d1-afe9-446f-91b2-6b04e9165fa6"
+  ]
+ },
+ {
+  "meaning": "bus",
+  "file": "bus.webp",
+  "alt": "A Singapore double-decker bus with HDB flats behind it",
+  "by": "Allkayloh",
+  "licence": "public domain",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:243bus.jpg",
+  "word_ids": [
+   "f7c65151-d199-4d73-9af8-c1e23077115c",
+   "5e31ea92-bcc1-4b32-ac39-34a2d7d11d8b",
+   "8ada72b9-df59-4f86-b6ca-773d3934b04f",
+   "9e914990-e427-487f-86c7-96be2fbf8e26",
+   "3ecfbb2a-62c4-46c7-97b3-1f97c4ddeea3",
+   "c13245f7-6027-4f83-a171-ab4415343cbf",
+   "06caa4bc-f2c2-4eae-aa47-893500996fa5",
+   "c17a32a1-0c8c-447c-aa41-bff11768b732",
+   "52f55b5a-9a2e-41d9-ba9f-374cee92f03d"
+  ]
+ }
+]
