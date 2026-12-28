@@ -1,0 +1,4 @@
+# Outside review (2026-12-21): wrong readings it named that were still in the dictionary
+7fd64ae5-d71a-4aea-a017-d761bfe3cf1b	Hainanese 你好 ni2 hau2 is Mandarin pinyin, not Hainanese; no Hainanese source yet, record from a speaker
+266a26a1-801d-4ba0-af6d-badda0d43266	Hakka 我唔識 nga2 m2 sik5: 識 is sed5 in Meixian (Wiktionary) and nga2 is not 我; redraft from a speaker
+65958a7f-c3ba-4036-b112-9eec19140cad	Hakka 你唔識 ngi2 m2 sik5: 識 is sed5 in Meixian (Wiktionary); redraft from a speaker

@@ -1,0 +1,559 @@
+dialect,category,phrase,action,field,old,new,reason
+hokkien,greetings,tsia̍h-pa̍-buē?,set,chinese,吃饱未？,食饱未？,Hokkien writes 食 not Mandarin 吃 (as #39)
+hokkien,greetings,tsia̍h-pa̍-buē?,set,phrase,tsia̍h-pa̍-buē?,tsia̍h-pá-buē?,Tâi-lô tone on 飽 is pá (as #39)
+hokkien,greetings,kiong-hoo,set,phrase,kiong-hoo,kiong-hí,恭喜 is kiong-hí in Tâi-lô
+hokkien,greetings,sio2 sim1,set,phrase,sio2 sim1,sió-sim,"Tâi-lô with tone marks, not digits"
+hokkien,greetings,pai2 she6,set,phrase,pai2 she6,pháinn-sè,歹勢 is pháinn-sè in Tâi-lô
+hokkien,greetings,hia1 di3,set,phrase,hia1 di3,hiann-tī,兄弟 is hiann-tī in Tâi-lô
+hokkien,greetings,ho3 un2,set,phrase,ho3 un2,hó-ūn,好運 is hó-ūn in Tâi-lô
+hokkien,greetings,chut8 khi3,set,phrase,chut8 khi3,tshut-khì,出去 is tshut-khì in Tâi-lô
+hokkien,greetings,pinn-uann,set,phrase,pinn-uann,pîng-an,平安 is pîng-an in Tâi-lô
+hokkien,greetings,ló-kong,set,phrase,ló-kong,lāu-kong,老公 is lāu-kong in Tâi-lô
+hokkien,numbers,jī,set,chinese,二,兩,"""Two"" when counting is 兩 nn̄g"
+hokkien,numbers,jī,set,phrase,jī,nn̄g,"""Two"" when counting is 兩 nn̄g; the card already gives nng"
+hokkien,numbers,si,set,phrase,si,sì,四 is sì (tone 3)
+hokkien,numbers,gó͘,set,phrase,gó͘,gōo,五 is gōo in Tâi-lô (tone 7; o͘ is the church spelling)
+hokkien,numbers,kau,set,phrase,kau,káu,九 is káu (tone 2)
+cantonese,greetings,nei5 hou3,set,phrase,nei5 hou3,nei5 hou2,"好 ""good"" is hou2 (hou3 means ""to like"")"
+cantonese,greetings,gung1 hei3,set,phrase,gung1 hei3,gung1 hei2,喜 is hei2 (as #39)
+teochew,greetings,ziah8 ba2 boi6?,set,phrase,ziah8 ba2 boi6?,ziah8 ba2 bhuê7?,Wiktionary and mogher.com: ziah8 ba2 bhuê7 (as #52)
+hakka,greetings,ya3 fan2 liaw5 maa,set,chinese,食饭了吗？,食饱吂？,Hakka says 食飽吂 (Taiwan MOE Hakka dictionary; as #52)
+hakka,greetings,ya3 fan2 liaw5 maa,set,phrase,ya3 fan2 liaw5 maa,sed6 bau3 mang2?,Meixian sed6 bau3 mang2 (as #52)
+hokkien,numbers,tshap-tsi̍t,set,phrase,tshap-tsi̍t,tsa̍p-it,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,tshap-jī,set,phrase,tshap-jī,tsa̍p-jī,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,tshap-sann,set,phrase,tshap-sann,tsa̍p-sann,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,jī-tshap,set,phrase,jī-tshap,jī-tsa̍p,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,sann-tshap,set,phrase,sann-tshap,sann-tsa̍p,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,si-tshap,set,phrase,si-tshap,sì-tsa̍p,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,la̍k-tshap,set,phrase,la̍k-tshap,la̍k-tsa̍p,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,tshhi̍t-tshap,set,phrase,tshhi̍t-tshap,tshit-tsa̍p,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,peh-tshap,set,phrase,peh-tshap,peh-tsa̍p,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,It pah,set,phrase,It pah,tsi̍t-pah,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Jī pah,set,phrase,Jī pah,nn̄g-pah,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,It bān,set,phrase,It bān,tsi̍t-bān,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Chit pái,set,phrase,Chit pái,tsi̍t-pái,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Nn̄g pái,set,phrase,Nn̄g pái,nn̄g-pái,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Chit tiám,set,phrase,Chit tiám,tsi̍t-tiám,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Jī tiám,set,phrase,Jī tiám,nn̄g-tiám,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Sann tiám,set,phrase,Sann tiám,sann-tiám,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Chit lé pài,set,phrase,Chit lé pài,tsi̍t-lé-pài,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Jī lé pài,set,phrase,Jī lé pài,nn̄g-lé-pài,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Sann goe̍h,set,phrase,Sann goe̍h,sann-gue̍h,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Sì goe̍h,set,phrase,Sì goe̍h,sì-gue̍h,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Gō͘ goe̍h,set,phrase,Gō͘ goe̍h,gōo-gue̍h,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Lak goe̍h,set,phrase,Lak goe̍h,la̍k-gue̍h,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Chhit goe̍h,set,phrase,Chhit goe̍h,tshit-gue̍h,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Peh goe̍h,set,phrase,Peh goe̍h,peh-gue̍h,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Káu goe̍h,set,phrase,Káu goe̍h,káu-gue̍h,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Chap goe̍h,set,phrase,Chap goe̍h,tsa̍p-gue̍h,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Chap it goe̍h,set,phrase,Chap it goe̍h,tsa̍p-it-gue̍h,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Chap jī goe̍h,set,phrase,Chap jī goe̍h,tsa̍p-jī-gue̍h,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,numbers,Chit ni̍,set,phrase,Chit ni̍,tsi̍t-nî,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,food,bi̍,set,phrase,bi̍,mī,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,food,ba̍h-kut-te̍,set,phrase,ba̍h-kut-te̍,bah-kut-tê,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,food,tshia-bi̍-hun,set,phrase,tshia-bi̍-hun,tshá-bí-hún,"Tâi-lô spelling (church spelling, capitals or wrong tones before)"
+hokkien,greetings,tin-hóo,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,bue̍h-tsuē,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,guán aiuē,withdraw,,,,"audit: guán is ""we"", not ""I""; Mandarin word, not dialect"
+hokkien,greetings,tsiong-hóo,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,loo-li̍t,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,bue̍h-puinn,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,kin-la̍i,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,guán m tsia̍t,withdraw,,,,"audit: guán is ""we"", not ""I"""
+hokkien,greetings,lí khuì hoo?,withdraw,,,,"audit: Mandarin word, not dialect"
+hokkien,greetings,guán loo--e,withdraw,,,,"audit: guán is ""we"", not ""I""; Mandarin word, not dialect"
+hokkien,greetings,tsi-hoo?,withdraw,,,,"audit: Mandarin word, not dialect"
+hokkien,greetings,tuaa-jin,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,kua̍h-li̍t,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,hó-tsiok,withdraw,,,,"audit: Mandarin word, not dialect"
+hokkien,greetings,wa2 siong3,withdraw,,,,"audit: format.hokkien_tone_digits; hok_digits; Mandarin word, not dialect"
+hokkien,greetings,tsia̍h-lioo,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,buē tsuinn,withdraw,,,,"audit: Mandarin word, not dialect"
+hokkien,greetings,hue̍h-tshue,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,tin-huan,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,tuaa-tsia̍t,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,tshio-tsia̍t,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,hóo-ke,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,tin-tsuí,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,bue̍h-tann,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,tsia̍h-guán-bue̍h,withdraw,,,,"audit: Mandarin word, not dialect"
+hokkien,greetings,buē khong,withdraw,,,,"audit: Mandarin word, not dialect"
+hokkien,greetings,hui-tshia,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,tsi̍t-tsuē,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,tin-kuann,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,tio5 lio1,withdraw,,,,audit: format.hokkien_tone_digits; hok_digits
+hokkien,greetings,ho2 boo?,withdraw,,,,audit: format.hokkien_tone_digits; hok_digits
+hokkien,greetings,guán e tio,withdraw,,,,"audit: guán is ""we"", not ""I"""
+hokkien,greetings,tsiong buan,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,ka lí kong,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,wa2 ai3 khi3,withdraw,,,,audit: format.hokkien_tone_digits; hok_digits
+hokkien,greetings,tsi̍p la̍i,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,buē tsu,withdraw,,,,"audit: Mandarin word, not dialect"
+hokkien,greetings,loo-bóo,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,kim tsuē,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,greetings,tshia--ah,withdraw,,,,CLO check: garbled Hokkien (wrong syllables or tones for the characters)
+hokkien,numbers,Gō͘ chap,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,numbers,Káu chap,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,numbers,It chheng,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,numbers,Siu̍t,withdraw,,,,"CLO check: garbled (數 ""count"" is siàu)"
+hokkien,numbers,Tōa siu̍t,withdraw,,,,CLO check: garbled
+hokkien,numbers,Sió siu̍t,withdraw,,,,CLO check: garbled
+hokkien,numbers,Pe̍ng hun,withdraw,,,,CLO check: garbled (平分 is pênn-pun)
+hokkien,numbers,Pàng àm,withdraw,,,,"CLO check: garbled (""midnight"" is 半暝 puànn-mî)"
+hokkien,numbers,jat1 jyut6,withdraw,,,,audit: format.hokkien_tone_digits; hok_digits
+hokkien,numbers,ji6 jyut6,withdraw,,,,audit: format.hokkien_tone_digits; hok_digits
+hokkien,food,kue2,withdraw,,,,audit: format.hokkien_tone_digits; hok_digits
+hokkien,verbs,thiaⁿ,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,family,a-hiaⁿ,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,family,hiaⁿ-tī,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,family,cha-bó͘-kiánn,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,family,tông-phōaⁿ,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,emotions,kiaⁿ,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,emotions,tsiâⁿ-si̍t,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,hawker,mī-sòaⁿ,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,travel,kiāⁿ,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,body,ba̍k-chiu,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,body,hīⁿ,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,body,phīⁿ,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,body,chiú,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,body,chiú-kńg,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,body,chiú-pôaⁿ,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,body,kha-pôaⁿ,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,time,ē-po͘,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,time,ōaⁿ,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,daily_life,kiāⁿ-tshui,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,daily_life,pēⁿ,withdraw,,,,audit: format.hokkien_poj_spelling
+hokkien,daily_life,hó-pēⁿ,withdraw,,,,audit: format.hokkien_poj_spelling
+cantonese,greetings,gei2 do1 chin2?,withdraw,,,,audit: tone.cantonese.initial not in Jyutping
+cantonese,greetings,Héi san la,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,greetings,Faan uk kéi,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,greetings,Síu sàm,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,greetings,Jóu táu,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,greetings,Kàhm yaht,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,greetings,hou2 choi2,withdraw,,,,audit: tone.cantonese.initial not in Jyutping
+cantonese,greetings,Góng máh?,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Sahp yāt,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Sahp sāam,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Sāam sahp,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Chāt sahp,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Gáu sahp,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt baak,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt chīn,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt maanh,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Deih yāt,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Deih sāam,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Gēi dō?,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt go,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Léuhng go,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Sāam go,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt jek,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt tìuh,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt wun,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Léuhng wun,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt bui,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Léuhng bui,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt jek,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt go jūng tàuh,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Léuhng go jūng tàuh,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt go yuht,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt nihn,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt go láih baai,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,numbers,Yāt go jūng,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Chāsīu,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Tōng,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Báau,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Haahm séui gaau,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Haa gáau,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Wun tān,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Jūk,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Gāi jūk,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Yu jūk,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Wun tān míhn,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Ngàuh láam míhn,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Gāi faahn,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Yuhk yuán tōng,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Gāi tōng,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Dáan tāat,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Lōu baahk gou,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Hā,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,cing1 choi3,withdraw,,,,audit: tone.cantonese.initial not in Jyutping
+cantonese,food,Jīng dáan,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Hóhng sīu ngàap,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Bēi jāu,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Gāfē,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Náaih chàh,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Pou léi chàh,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Gwó jāp,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Jéung,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Syū jái,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Fāan keh,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Jūk sēung,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Bōk choi,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,food,Gāi lāan,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,hawker,chaan1 teng1,withdraw,,,,audit: tone.cantonese.initial not in Jyutping
+cantonese,hawker,sik6 choi3,withdraw,,,,audit: tone.cantonese.initial not in Jyutping
+cantonese,time,kàhm yaht,withdraw,,,,audit: foreign.tone_marks_not_numbers.cantonese; format.syllable_without_tone.cantonese; no tone numbers
+cantonese,time,gam1 go3 yuht,withdraw,,,,audit: format.syllable_without_tone.cantonese
+cantonese,time,se3 go3 yuht,withdraw,,,,audit: format.syllable_without_tone.cantonese
+cantonese,time,lai4 go3 yuht,withdraw,,,,audit: format.syllable_without_tone.cantonese
+teochew,greetings,guán m tsia̍t,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,lu2 khi3 toh?,withdraw,,,,"audit: format.syllable_without_tone.teochew; Mandarin word, not dialect"
+teochew,greetings,kin-la̍i,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,pinn-uann,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,buē khong,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,tsi-hoo?,withdraw,,,,"audit: foreign.copied_from_hokkien.teochew; Mandarin word, not dialect; no tone numbers"
+teochew,greetings,ho2 jia2,withdraw,,,,"audit: Mandarin word, not dialect"
+teochew,greetings,tuaa-jin,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,ka lí kong,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,kim tsuē,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,zia3 ah,withdraw,,,,audit: format.syllable_without_tone.teochew
+teochew,greetings,kua̍h-li̍t,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,tin-tsuí,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,hue̍h-tshue,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,bue̍h-tsuē,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,buē tsuinn,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,tin-huan,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,loo-bóo,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,wa2 siong3,withdraw,,,,"audit: Mandarin word, not dialect"
+teochew,greetings,tsi̍p la̍i,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,chut8 khi3,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,greetings,buē tsu,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,bue̍h-tann,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,greetings,zui2 bo?,withdraw,,,,audit: format.syllable_without_tone.teochew
+teochew,greetings,tioh5 lio1,withdraw,,,,audit: tone.teochew.stop ending
+teochew,greetings,ti2 bo?,withdraw,,,,audit: format.syllable_without_tone.teochew
+teochew,greetings,hiam2 bo?,withdraw,,,,audit: format.syllable_without_tone.teochew
+teochew,greetings,lim-tsuí,withdraw,,,,audit: foreign.church_style_initials.teochew; foreign.tone_marks_not_numbers.teochew; format.syllable_without_tone.teochew; no tone numbers
+teochew,greetings,ziah8 mi?,withdraw,,,,"audit: format.syllable_without_tone.teochew; Mandarin word, not dialect"
+teochew,greetings,wa2 ai3 lim2,withdraw,,,,"audit: Mandarin word, not dialect"
+teochew,numbers,zit8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,tshit8,withdraw,,,,audit: foreign.church_style_initials.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,tshap8,withdraw,,,,audit: foreign.church_style_initials.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,zap8 ik8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,zap8 nang2,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,zap8 suan1,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,nang2 zap8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,suan1 zap8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,si3 zap8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,ngou6 zap8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,lak8 zap8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,chik8 zap8,withdraw,,,,audit: foreign.church_style_initials.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,peh8 tshap8,withdraw,,,,audit: foreign.church_style_initials.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,kau2 zap8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,ik8 bah,withdraw,,,,audit: format.syllable_without_tone.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,nang2 bah,withdraw,,,,audit: format.syllable_without_tone.teochew
+teochew,numbers,ik8 tsheng1,withdraw,,,,audit: foreign.church_style_initials.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,ik8 buan2,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,di6 ik8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,gei2 ze?,withdraw,,,,audit: format.syllable_without_tone.teochew
+teochew,numbers,ik8 pai3,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,ik8 diam2,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,ik8 le2 pai3,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,jat1 jyut6,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,ji6 jyut6,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,suan1 geh,withdraw,,,,audit: format.syllable_without_tone.teochew
+teochew,numbers,si3 geh,withdraw,,,,audit: format.syllable_without_tone.teochew
+teochew,numbers,ngou6 geh,withdraw,,,,audit: format.syllable_without_tone.teochew
+teochew,numbers,lak8 geh,withdraw,,,,audit: format.syllable_without_tone.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,tshit8 geh,withdraw,,,,audit: foreign.church_style_initials.teochew; format.syllable_without_tone.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,peh8 geh,withdraw,,,,audit: format.syllable_without_tone.teochew
+teochew,numbers,kau2 geh,withdraw,,,,audit: format.syllable_without_tone.teochew
+teochew,numbers,zap8 geh,withdraw,,,,audit: format.syllable_without_tone.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,tshap8 zit8 geh,withdraw,,,,audit: foreign.church_style_initials.teochew; format.syllable_without_tone.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,tshap8 zi7 geh,withdraw,,,,audit: foreign.church_style_initials.teochew; format.syllable_without_tone.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,numbers,zit8 ni5,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,food,pn̄g,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,food,ba̍h-tsiann,withdraw,,,,audit: foreign.church_style_initials.teochew; foreign.tone_marks_not_numbers.teochew; format.syllable_without_tone.teochew; no tone numbers
+teochew,food,tshai2 to5 kuai2,withdraw,,,,audit: foreign.church_style_initials.teochew
+teochew,food,tio-tsioo-bue,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,food,oo-ni,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,food,kuai2 tshap8,withdraw,,,,audit: foreign.church_style_initials.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,food,sun-kue,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,food,png-kue,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,food,tua-suan,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,food,oo-luak,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,food,ba8 tshoo2 bi5,withdraw,,,,audit: foreign.church_style_initials.teochew; tone.teochew.open syllable
+teochew,food,tshia2 kuai2 tio1,withdraw,,,,audit: foreign.church_style_initials.teochew
+teochew,food,pho-pia,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,food,ang-koo-kue,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,food,chai3,withdraw,,,,audit: foreign.church_style_initials.teochew
+teochew,food,khiam-tshue,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,food,ko-pi,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,food,lo2 bak,withdraw,,,,audit: format.syllable_without_tone.teochew
+teochew,food,te-kah,withdraw,,,,audit: foreign.copied_from_hokkien.teochew; no tone numbers
+teochew,food,tshai3 buan2,withdraw,,,,audit: foreign.church_style_initials.teochew
+teochew,food,tshai3 tho6,withdraw,,,,audit: foreign.church_style_initials.teochew
+teochew,food,ko1 ba8,withdraw,,,,audit: tone.teochew.open syllable
+teochew,food,lim2 tsuí1,withdraw,,,,audit: foreign.church_style_initials.teochew; foreign.tone_marks_not_numbers.teochew
+teochew,food,tsiong2 thinn1,withdraw,,,,audit: foreign.church_style_initials.teochew
+teochew,food,ba8 kua1,withdraw,,,,audit: tone.teochew.open syllable
+teochew,food,tsiah8 pn̄g1,withdraw,,,,audit: foreign.church_style_initials.teochew; foreign.tone_marks_not_numbers.teochew; tone.teochew.stop ending
+teochew,food,sio2 tsiann2,withdraw,,,,audit: foreign.church_style_initials.teochew
+teochew,verbs,thak8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,verbs,chio3,withdraw,,,,audit: foreign.church_style_initials.teochew
+teochew,verbs,gih2,withdraw,,,,audit: tone.teochew.stop ending
+teochew,emotions,hi2 hok8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,emotions,khiap4 si3,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,emotions,chiok4 hi2,withdraw,,,,audit: foreign.church_style_initials.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,emotions,chiok4 siu3,withdraw,,,,audit: foreign.church_style_initials.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,emotions,chian3 sit8,withdraw,,,,audit: foreign.church_style_initials.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,emotions,chiok4 khi3,withdraw,,,,audit: foreign.church_style_initials.teochew; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,hawker,kiam3 chai3,withdraw,,,,audit: foreign.church_style_initials.teochew
+teochew,hawker,chai3,withdraw,,,,audit: foreign.church_style_initials.teochew
+teochew,body,bak8 ziu1,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,body,pak4,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,body,thau5 khak4,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,time,zit8 ma2,withdraw,,,,"audit: Mandarin word, not dialect; tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)"
+teochew,time,zit8 gang1,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,time,zit8 le2 pai3,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,time,zit8 ni5,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,time,zit8 si5,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,time,zit8 zun5,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,time,zit8 pai3,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,time,zit8 khun3,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,time,gui2 jit8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,time,zit8 gueh8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,daily_life,tshiah4 khi2,withdraw,,,,audit: foreign.church_style_initials.teochew
+teochew,daily_life,ziah8 tit8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+teochew,daily_life,hoan3 lok8,withdraw,,,,audit: tone.teochew.ending -p/-t/-k (Peng'im writes -b/-g/-h)
+hakka,greetings,chang1 ho3,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,greetings,mo5 het8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,greetings,nga2 m2 sik5,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,greetings,ngi2 hi3 pa?,withdraw,,,,"audit: format.syllable_without_tone.hakka; Mandarin word, not dialect"
+hakka,greetings,si3 mo?,withdraw,,,,audit: format.syllable_without_tone.hakka
+hakka,greetings,hou2 sik6,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,greetings,tit8 liao2,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,greetings,hor3 mo?,withdraw,,,,audit: format.syllable_without_tone.hakka
+hakka,greetings,chang1 sian5,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,greetings,hip8 liaw2,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,greetings,chut8 hi3,withdraw,,,,audit: foreign.church_style_initials.hakka; tone.hakka.tone outside 1-6
+hakka,greetings,nga2 siong3,withdraw,,,,"audit: Mandarin word, not dialect"
+hakka,greetings,chang1 sui2,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,greetings,gau3 lat3,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,greetings,jia2 mi?,withdraw,,,,"audit: format.syllable_without_tone.hakka; Mandarin word, not dialect"
+hakka,numbers,it4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,lag8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,numbers,tshit8,withdraw,,,,audit: foreign.church_style_initials.hakka; tone.hakka.tone outside 1-6
+hakka,numbers,peh8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,numbers,tshap8,withdraw,,,,audit: foreign.church_style_initials.hakka; tone.hakka.tone outside 1-6
+hakka,numbers,siip4 yit4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,siip4 ngi3,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,siip4 sam1,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,ngi3 siip4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,sam1 siip4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,si3 siip4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,ng3 siip4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,liuk8 siip4,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,numbers,chit8 siip4,withdraw,,,,audit: foreign.church_style_initials.hakka; tone.hakka.tone outside 1-6
+hakka,numbers,pat8 siip4,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,numbers,giu2 siip4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,yit4 pak3,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,ngi3 pak3,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,yit4 chien1,withdraw,,,,audit: foreign.church_style_initials.hakka; tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,yit4 van3,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,di3 yit4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,gi2 do?,withdraw,,,,audit: format.syllable_without_tone.hakka
+hakka,numbers,yit4 phai3,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,yit4 diam2,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,yit4 li2 phai3,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,jat1 jyut6,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,ji6 jyut6,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,sam1 giet8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,numbers,si3 giet8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,numbers,ng3 giet8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,numbers,liuk8 giet8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,numbers,chit8 giet8,withdraw,,,,audit: foreign.church_style_initials.hakka; tone.hakka.tone outside 1-6
+hakka,numbers,pat8 giet8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,numbers,giu2 giet8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,numbers,siip4 giet8,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,siip4 yit4 giet8,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,siip4 ngi3 giet8,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,numbers,yit4 ngien2,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,food,kiu1 nyuk6,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,food,lei2 cha2,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,food,puann-bi,withdraw,,,,audit: foreign.copied_from_hokkien.hakka; no tone numbers
+hakka,food,cha2 sieu3,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,food,bah8 kut8 te5,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,food,chai3 bo2,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,food,tau-kua,withdraw,,,,audit: foreign.copied_from_hokkien.hakka; no tone numbers
+hakka,food,ngiok4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,food,tshoi3,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,food,lot4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,food,ka1 feh5,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,food,giu2 nyuk6 tong1,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,food,char3 me5,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,food,char3 fun3,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,food,bah8 kua1,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,food,chuk8 juk8,withdraw,,,,audit: foreign.church_style_initials.hakka; tone.hakka.tone outside 1-6
+hakka,food,tung1 chai3,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,food,guk3,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,food,mui2 chai3,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,food,lui2 cha2 fun3,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,verbs,sit8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,verbs,zoh3,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,verbs,thak8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,verbs,zoh3 kang1,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,verbs,huk4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,verbs,sik5,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,verbs,m2 sik5,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,family,tung4 hok4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,emotions,ho2 hi2 fuk4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,emotions,m4 hi2 fuk4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,emotions,su2 hak4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,emotions,gam2 gok2,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,emotions,sim1 tshiang4,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,emotions,tai3 gat4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,hawker,kiu1 nyuk8 tong1,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,hawker,cha2 sieu3,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,hawker,bah8 kut8 te5,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,hawker,chai3 bo2,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,hawker,ngiok8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,hawker,tshoi3,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,hawker,lot4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,travel,sit8 hoe3,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 si4,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 zai3,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 hi3,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 loi4,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 zong2,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 go3,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 gau3,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 mo2,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 tioh4,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 m3,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 kang1,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 fu3,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 fung1,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 thau2,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 moi2,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 sun2,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 lau2,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,travel,sit8 se3,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,body,mak8 ziu1,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,body,tshi2,withdraw,,,,audit: foreign.church_style_initials.hakka
+hakka,body,giok4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,body,giok4 thau2,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,body,giok4 kin1,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,body,thau2 hak4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,body,giok4 pan2,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,time,yit4 kang1,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,time,yit4 li2 pai3,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,time,yit4 ngien2,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,time,yit4 si4,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,time,yit4 zun3,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,time,yit4 phai3,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,time,yit4 khun3,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,time,gi2 jit8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,time,yit4 giet8,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,daily_life,sit8 fan3,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,daily_life,tshat4 tshi2,withdraw,,,,audit: foreign.church_style_initials.hakka; tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hakka,daily_life,sit8 yok8,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,daily_life,sit8 kang1,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,daily_life,sit8 lau2,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,daily_life,sit8 tit4,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,daily_life,sit8 m3,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,daily_life,sit8 gau3,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,daily_life,sit8 ngin2,withdraw,,,,audit: tone.hakka.tone outside 1-6
+hakka,daily_life,tit4 liau2,withdraw,,,,audit: tone.hakka.ending -p/-t/-k/-h (Meixian writes -b/-d/-g)
+hainanese,greetings,tsiok7 boh?,withdraw,,,,"audit: foreign.church_style_initials.hainanese; format.syllable_without_tone.hainanese; Mandarin word, not dialect"
+hainanese,greetings,guan2 m2 tsiat8,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,greetings,ni2 hi3 na2 li2?,withdraw,,,,"audit: Mandarin word, not dialect"
+hainanese,greetings,si1 moh?,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,greetings,ho2 jia2,withdraw,,,,"audit: Mandarin word, not dialect"
+hainanese,greetings,den3 ah,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,greetings,hueh8 tshue1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,greetings,bue1 tsuin1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,greetings,tship8 lai1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,greetings,chut8 hi3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,greetings,bue1 tsu1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,greetings,wa2 siong3,withdraw,,,,"audit: Mandarin word, not dialect"
+hainanese,greetings,boh2 man5 tai5,withdraw,,,,"audit: Mandarin word, not dialect"
+hainanese,numbers,tsi8,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,numbers,tshit8,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,numbers,tshap8,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,numbers,chit8 zap8,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,numbers,yat8 bah,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,numbers,yi7 bah,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,numbers,gi2 ze?,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,numbers,lam1 geh,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,numbers,si3 geh,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,numbers,ngau6 geh,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,numbers,lak8 geh,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,numbers,chit8 geh,withdraw,,,,audit: foreign.church_style_initials.hainanese; format.syllable_without_tone.hainanese
+hainanese,numbers,puak8 geh,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,numbers,kau2 geh,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,numbers,zap8 geh,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,numbers,zap8 yat8 geh,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,numbers,zap8 yi7 geh,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,food,ko-pi,withdraw,,,,audit: foreign.copied_from_hokkien.hainanese; no tone numbers
+hainanese,food,tsi1 tsiong2 fun3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,food,bak8 tshop8 faan2,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,food,tshoi3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,food,te-tarik,withdraw,,,,audit: foreign.copied_from_hokkien.hainanese; no tone numbers
+hainanese,food,ko1 pi1 tshoi1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,food,loo-bi,withdraw,,,,audit: foreign.copied_from_hokkien.hainanese; no tone numbers
+hainanese,food,bi2 re1 bus,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,food,tshia2 kuai2 tio1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,food,pho-pia,withdraw,,,,audit: foreign.copied_from_hokkien.hainanese; no tone numbers
+hainanese,food,ou5 ah,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,food,sun-kue,withdraw,,,,audit: foreign.copied_from_hokkien.hainanese; no tone numbers
+hainanese,food,kue2 la1 pis,withdraw,,,,audit: format.syllable_without_tone.hainanese
+hainanese,food,tsan1 do1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,food,ais8 ka1 tshang1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,food,tshan1 dol8,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,verbs,tsiak8,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,verbs,tsiau3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,verbs,tsai1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,verbs,m2 tsai1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,family,tsi2 mui2,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,family,tsa2 bo2 kian2,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,emotions,tsiok4 hi2,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,emotions,tsiok4 siu3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,emotions,tsian3 sit8,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,emotions,tsiok4 khi3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,hawker,tio3 tsioh8 bue3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,hawker,bah8 tsian1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,hawker,kiam3 tshai3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,hawker,tshai3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 hoe7,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 si5,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 zai6,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 hi3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 lai2,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 tng2,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 goe7,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 gau3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 bo5,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 tioh8,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 bue7,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 kang1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 hou7,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 hong1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 thau5,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 bue2,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 tsun5,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 lau5,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,travel,tsiak8 se3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,body,tsiu2,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,body,tsiu2 king1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,body,tsiu2 puann5,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,time,tsit8 ma2,withdraw,,,,"audit: foreign.church_style_initials.hainanese; Mandarin word, not dialect"
+hainanese,time,tsit8 gang1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,time,tsit8 le2 pai3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,time,tsit8 ni5,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,time,tsa2 khi3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,time,tsai3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,time,tsit8 si5,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,time,tsit8 tsun5,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,time,tsit8 pai3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,time,tsit8 khun3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,time,tsit8 gueh8,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,daily_life,tsiak8 pnng7,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,daily_life,tshiah4 khi2,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,daily_life,tsiak8 ioh8,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,daily_life,tsiak8 kang1,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,daily_life,tsiak8 lau5,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,daily_life,tsiak8 tit8,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,daily_life,tsiak8 bue7,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,daily_life,tsiak8 gau3,withdraw,,,,audit: foreign.church_style_initials.hainanese
+hainanese,daily_life,tsiak8 nang5,withdraw,,,,audit: foreign.church_style_initials.hainanese

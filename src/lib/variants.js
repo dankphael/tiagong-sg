@@ -1,3 +1,4 @@
+import { creditColumns, publicName } from '@/lib/publicName';
 import { query } from '@/lib/db';
 
 // Maps a contribution's `type` to the `word_variants.variant_type` it
@@ -21,12 +22,13 @@ export function variantTypeFor(type, payload) {
 // Looks up a user's display name the same way everywhere a contribution
 // gets attributed, falling back to an anonymous label. Pass a transaction
 // client when called from inside withTransaction (src/lib/db.js) so the
-// lookup runs on the same connection as the rest of the write.
+// lookup runs on the same connection as the rest of the write. This is the
+// public name (see lib/publicName.js), so a full name is only ever saved
+// with a contribution when the member chose to show it.
 export async function resolveContributorName(userId, client) {
   const run = client ? client.query.bind(client) : query;
-  const result = await run(`SELECT first_name, last_name FROM users WHERE id = $1`, [userId]);
-  const user = result.rows[0];
-  return user ? `${user.first_name || ''} ${user.last_name || ''}`.trim() || 'A community member' : 'A community member';
+  const result = await run(`SELECT u.first_name, u.last_name, ${creditColumns('u')} FROM users u WHERE u.id = $1`, [userId]);
+  return publicName(result.rows[0]);
 }
 
 // Inserts the word_variants row for an accepted/published contribution.

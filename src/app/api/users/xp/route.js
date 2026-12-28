@@ -34,7 +34,7 @@ export async function POST(req) {
       [decoded.userId]
     );
     if (Number(recent.rows[0].total) + amount > MAX_XP_PER_24H) {
-      return Response.json({ error: 'Daily XP limit reached' }, { status: 429 });
+      return Response.json({ error: 'Daily points limit reached' }, { status: 429 });
     }
 
     await query(`UPDATE users SET xp = xp + $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2`, [amount, decoded.userId]);

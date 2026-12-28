@@ -17,8 +17,10 @@ export const hakkaFlashcards = {
     { phrase: "zoh3 kang1", chinese: "做工", meaning: "To work", romanisation: "zoh kang" },
     { phrase: "siau3", chinese: "笑", meaning: "To laugh / smile", romanisation: "siau" },
     { phrase: "huk4", chinese: "哭", meaning: "To cry", romanisation: "huk" },
-    { phrase: "sik5", chinese: "识", meaning: "To know", romanisation: "sik" },
-    { phrase: "m2 sik5", chinese: "唔识", meaning: "Do not know", romanisation: "m sik" },
+    // 识 "to know" and 唔识 "do not know" withdrawn 2026-12-21: written sik5, but
+    // in Meixian Hakka 识 is sed5 (Wiktionary). The CLO withdrew the matching
+    // dictionary entries in #102 and the lesson cards in #84; they come back
+    // when a speaker redrafts them.
     { phrase: "oi3", chinese: "爱", meaning: "To want / need / love", romanisation: "oi" },
     { phrase: "ho2 hi3", chinese: "可以去", meaning: "Can / may", romanisation: "ho hi" },
     { phrase: "m2 ho2 hi3", chinese: "唔可以去", meaning: "Cannot / not allowed", romanisation: "m ho hi" },

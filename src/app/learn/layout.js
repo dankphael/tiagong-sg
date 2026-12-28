@@ -1,8 +1,8 @@
 import { buildMetadata } from "@/lib/pageMetadata";
 
 export const metadata = buildMetadata({
-  title: "Start Learning",
-  description: "Pick a dialect to begin flashcards, story quizzes, and fill-in-the-blank exercises.",
+  title: "Learn a Dialect: Games and Flashcards",
+  description: "Daily 10-question challenges, flashcards and fill-in-the-blank in Hokkien, Teochew, Cantonese, Hakka and Hainanese. Free, no ads, made in Singapore.",
   path: "/learn",
 });
 
