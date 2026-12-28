@@ -5,12 +5,15 @@ import { wordPicture, normaliseMeaning } from "./wordPictures.mjs";
 // Here half the cards on the first page have a photo: one in every row of
 // two, changing sides, so the photos don't pile up in one column. The five
 // dialects take turns, everyday things come first, and no meaning or photo
-// comes twice. Numbers are kept apart. The rest follows in the usual order. It depends only on the
-// dictionary and the photos, so it's the same between visits and pages.
+// comes twice. Numbers are kept apart. The rest follows in the usual order.
+// It depends only on the dictionary and the photos, so it's the same between
+// visits and pages.
 const DIALECTS = ["hokkien", "cantonese", "teochew", "hakka", "hainanese"];
 const FIRST = 60;
-const EVERYDAY = ["rice", "laksa", "hainanese chicken rice", "bak kut teh", "char kway teow", "tea", "fish", "bus", "coffee", "noodles", "egg", "chicken", "vegetables", "water", "cat", "hand", "market", "train", "bread", "tofu", "dog", "money", "flower", "car", "shrimp", "soup", "bowl", "bicycle", "park", "bird", "door", "crab", "beach", "tree"];
+const EVERYDAY = ["rice", "have you eaten", "laksa", "hainanese chicken rice", "bak kut teh", "char kway teow", "thank you", "tea", "fish", "bus", "good morning", "coffee", "noodles", "egg", "chicken", "vegetables", "water", "cat", "hand", "market", "train", "bread", "tofu", "dog", "money", "flower", "car", "shrimp", "soup", "bowl", "bicycle", "park", "bird", "door", "crab", "beach", "tree"];
 const BETWEEN_NUMBERS = 10; // at least this many cards from one number to the next
+// "Stomach" and "Stomach/Belly" count as one meaning here.
+const gist = p => normaliseMeaning(p.meaning).split(/[/;(]/)[0].trim();
 const photoOf = p => wordPicture(p.wordId, p.meaning)?.src;
 
 export function mixFirstPage(phrases) {
@@ -28,9 +31,9 @@ export function mixFirstPage(phrases) {
   const take = (queues, dialect) => {
     const numberNear = first.slice(-BETWEEN_NUMBERS).some(p => p.category === "numbers");
     for (const d of [dialect, ...DIALECTS]) {
-      const p = queues[d].find(x => !said.has(normaliseMeaning(x.meaning)) && !said.has(photoOf(x)) && !(numberNear && x.category === "numbers"));
+      const p = queues[d].find(x => !said.has(gist(x)) && !said.has(photoOf(x)) && !(numberNear && x.category === "numbers"));
       if (p) {
-        said.add(normaliseMeaning(p.meaning));
+        said.add(gist(p));
         if (queues === photo) said.add(photoOf(p));
         return p;
       }

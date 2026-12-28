@@ -19,6 +19,6 @@ assert.equal(new Set(page.slice(0, 15).filter(hasPhoto).map(p => p.dialect)).siz
 assert.equal(new Set(photos.map(p => wordPicture(p.wordId, p.meaning).src)).size, photos.length, "no photo twice");
 const numbers = page.flatMap((p, i) => (p.category === "numbers" ? [i] : []));
 assert.ok(numbers.every((n, i) => !i || n - numbers[i - 1] > 10), "numbers are well apart");
-for (const dish of ["Laksa", "Hainanese chicken rice", "Bak kut teh", "Char kway teow"]) assert.ok(page.slice(0, 20).some(p => p.meaning === dish), `${dish} is among the first 20`);
+for (const dish of ["Have you eaten?", "Laksa", "Hainanese chicken rice", "Bak kut teh", "Char kway teow"]) assert.ok(page.slice(0, 20).some(p => p.meaning === dish), `${dish} is among the first 20`);
 if (process.argv.includes("--list")) page.forEach((p, i) => console.log(i + 1, hasPhoto(p) ? "PHOTO" : "     ", p.dialect.padEnd(10), p.chinese, p.meaning));
 console.log(`first page: ${photos.length} photos on 60 cards`);
