@@ -650,7 +650,8 @@
   "page": "https://wordpress.org/photos/photo/377654db7a/",
   "crop": "Whole telephone",
   "word_ids": [
-   "fb521e4e-61e3-45db-953b-55a395e55938"
+   "fb521e4e-61e3-45db-953b-55a395e55938",
+   "995ae904-4d24-4149-b6c3-b8e2e02b5db8"
   ]
  },
  {
@@ -704,7 +705,9 @@
    "14f19ec2-7f10-4c5c-a7b0-53c1e5d07c4e",
    "c8edfb23-02a9-4d05-a8b9-78a8b0333a8e",
    "eae0fb47-6911-4a17-b581-152dcc69cafd",
-   "919fa503-d5f7-4743-b5c0-12242d1286c9"
+   "919fa503-d5f7-4743-b5c0-12242d1286c9",
+   "12a575af-0ec1-418e-b39c-463d21909a91",
+   "eee8d6bb-f065-40a7-960c-d8757230fc01"
   ]
  },
  {
@@ -920,7 +923,8 @@
    "97eec595-b6ab-4797-a792-a91d195eb833",
    "a86166da-e8bb-4c4b-a54e-d31134ffc28a",
    "8b07d3e5-74f9-4fcb-850f-b745ef524263",
-   "1864ea8a-61c5-414e-a654-42d956d876cc"
+   "1864ea8a-61c5-414e-a654-42d956d876cc",
+   "2f1f2a13-f699-4b98-8833-a13bc2a32fbc"
   ]
  },
  {
@@ -956,7 +960,9 @@
   "source": "wordpress",
   "page": "https://wordpress.org/photos/photo/259678bae9/",
   "word_ids": [
-   "17e6ff2e-52d9-4d7a-8123-e332e6725509"
+   "17e6ff2e-52d9-4d7a-8123-e332e6725509",
+   "d46be147-156f-4c4b-9cf4-99aad2b668fb",
+   "e5890f5b-ddb0-4618-9c98-66f6be80ed72"
   ]
  },
  {
@@ -1420,7 +1426,9 @@
   "page": "https://wordpress.org/photos/photo/843646b4ac/",
   "word_ids": [
    "5e6327c3-f2f1-4815-beda-66bdbef557c5",
-   "1eebf1a4-f866-4b00-8311-1a8beb92eb9b"
+   "1eebf1a4-f866-4b00-8311-1a8beb92eb9b",
+   "ea328f6b-518b-429d-8549-a8b11bfc9933",
+   "9e59b265-d7b8-488e-a727-79b3e71a5bfd"
   ]
  },
  {
@@ -1432,7 +1440,9 @@
   "source": "wordpress",
   "page": "https://wordpress.org/photos/photo/868e6ab757/",
   "word_ids": [
-   "ce798b64-f676-4ddb-87ad-5475c13a4e55"
+   "ce798b64-f676-4ddb-87ad-5475c13a4e55",
+   "8759f789-8fa0-4183-bf90-3600623e65ce",
+   "c472a40d-1266-468a-8df9-72d682fd4bf0"
   ]
  },
  {
@@ -1556,7 +1566,8 @@
    "f1871077-46f2-4f18-b2b7-f0a8ec611d1e",
    "37eb602d-1e45-4eb8-9e23-f32a0750cf59",
    "99ae1f02-7115-40f2-a947-2475e8ee3260",
-   "dbdc64f9-76e3-43a0-aaa5-5d803a9d38bf"
+   "dbdc64f9-76e3-43a0-aaa5-5d803a9d38bf",
+   "ceae29f7-5074-48ff-b098-b451cb1a7307"
   ]
  },
  {
@@ -1595,7 +1606,8 @@
   "source": "wordpress",
   "page": "https://wordpress.org/photos/photo/97069d0987/",
   "word_ids": [
-   "0d043777-5b81-453b-8846-e08638902443"
+   "0d043777-5b81-453b-8846-e08638902443",
+   "0405f0f1-fd7f-47a8-a278-4943b6d156ea"
   ]
  },
  {
@@ -1635,7 +1647,8 @@
   "page": "https://wordpress.org/photos/photo/490681e737/",
   "word_ids": [
    "e7546b1e-b18a-4b98-b935-ed4dd9ba8108",
-   "10a0a6a6-4887-4aeb-9dbf-33b04cdb381b"
+   "10a0a6a6-4887-4aeb-9dbf-33b04cdb381b",
+   "142a1d5f-5c26-4c7d-9873-d28c7a3c9beb"
   ]
  },
  {
@@ -1987,7 +2000,8 @@
   "word_ids": [
    "df354dd2-1753-497c-9a19-635336785361",
    "e9fb0a93-cdcf-4f91-afbd-b3ebf3443e56",
-   "38edea5e-0849-4b20-a7a1-02d26005d064"
+   "38edea5e-0849-4b20-a7a1-02d26005d064",
+   "fc3441ea-ed99-4532-b71d-32a06f391623"
   ]
  },
  {
@@ -2360,6 +2374,815 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bedroom_with_mosquito_netting,_San_Francisco_Plantation_House,_Louisiana,_2021.jpg",
   "word_ids": [
    "18a532a0-a6f9-4c2d-ab79-68f62b78f792"
+  ]
+ },
+ {
+  "meaning": "good morning",
+  "file": "sunrise.webp",
+  "alt": "The sun rising over green rice fields.",
+  "by": "MD. Masjidul Islam",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7576aee0e2/",
+  "word_ids": [
+   "7fe7ceeb-df8e-41bb-8e82-f6b1fbfe181d",
+   "1de0af24-7096-4951-9f2b-7735e8aa3c18",
+   "f1c3a0e5-f9d3-4a7c-8114-b2d9e4261a7a",
+   "e040064d-d0f9-4b08-b0de-0d7e9fdd97a8",
+   "8149eb94-3e89-4798-9000-4ca3cd7bfb40",
+   "b9b624fb-5228-461c-a14e-946607a0ddfd",
+   "f7e8db93-0f5c-4471-98af-70019dcaa7fc",
+   "8284e70f-d31f-4075-a77a-239edf9a43d6",
+   "3e4895f2-f0fa-4ff4-9728-10382b0dcdcc",
+   "6623fe4b-f2fc-4eed-b413-54e8fe71eea1",
+   "650c2430-e03d-4881-89f3-1013ac0a1e08",
+   "06991ec3-0f02-40cd-aa1a-f2ec826a980f"
+  ]
+ },
+ {
+  "meaning": "good night; goodbye; good night",
+  "file": "bedside-lamp.webp",
+  "alt": "A lamp switched on beside a bed.",
+  "by": "Yam B Chhetri",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/58669c5643/",
+  "word_ids": [
+   "d665a460-f2df-4a7e-abd0-6e269b9932cb",
+   "67ac4be1-bfe6-4ecd-aea9-8eee4de49542",
+   "7b0d9f3d-84ce-4fd0-bbb0-9a4eb14de3e3",
+   "73c0cf30-071a-4e9d-a8f2-957d194df7ca",
+   "3b96489b-eee3-4cdd-85f6-4765bc849c94",
+   "fd3f925b-eb98-433a-8a0b-9b76fe0d244a",
+   "24672da4-f36c-4203-8828-e177269dbc88"
+  ]
+ },
+ {
+  "meaning": "laugh; to laugh; to smile",
+  "file": "laughing-dog.webp",
+  "alt": "A fluffy dog looking up with a laughing face.",
+  "by": "Justin Alvarado",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/8866ae956c/",
+  "word_ids": [
+   "a50aa7da-8eec-464b-80cd-821495e9306f",
+   "ba98b8d0-422a-451f-aad4-3864551c70e3",
+   "c61b94d8-63ce-49b5-9ae9-ddd61527502b",
+   "40e4566f-19a2-4aa8-952f-e4cc502e4b96",
+   "3af74ed3-16b3-461d-b193-4e760b67091f",
+   "c5301dd6-abfd-4d4f-a3a3-70505ceebcbf",
+   "d2fb9665-0059-40cb-a0af-24e65f050443",
+   "35f62980-8a45-438f-9a0a-84e0ac999d76",
+   "9b8d22f2-66ef-48c4-81b5-a6e066bf53c3",
+   "7edad374-a23d-4434-8b82-e0d2eed7e437",
+   "2f8448b8-58c7-43c0-b85e-b4cf9980cdb5",
+   "3f43cf5c-f5b4-461e-9c0e-44a8a0b7f9a8",
+   "370c9ae8-d316-4524-ab7f-b6003c8470ee",
+   "1e41f647-89c7-4314-beff-ee38bbd80072",
+   "e7a65ac2-ec1c-49b3-a6af-3ff66137d8f3",
+   "da09b2a4-f426-4dee-a883-41eec832ec27"
+  ]
+ },
+ {
+  "meaning": "surprise",
+  "file": "gift-boxes.webp",
+  "alt": "Wrapped presents tied with ribbons.",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/120694383a/",
+  "word_ids": [
+   "ed56a07c-2f30-4a3e-8c32-938084365d0a",
+   "94b33548-82aa-4de0-a12f-2e353b451652"
+  ]
+ },
+ {
+  "meaning": "give",
+  "file": "gift-in-hand.webp",
+  "alt": "A hand holding out a small wrapped gift.",
+  "by": "appealdahal",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/50699d0e38/",
+  "word_ids": [
+   "5f68d12a-b4d6-412c-973c-33f2e8b62198",
+   "ac115aa8-b571-4547-9563-d9e9a7aa90b9"
+  ]
+ },
+ {
+  "meaning": "tired",
+  "file": "tired-dog.webp",
+  "alt": "A dog lying flat, worn out, in the sun.",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/48667b6314/",
+  "word_ids": [
+   "5f774aec-7d55-4efb-80cf-e08bcc02d353",
+   "f79e590f-81c4-425c-b5f9-98f2e9508b6e",
+   "6bfd2883-bcd1-46ed-a0e8-be5393eb5537",
+   "89ddadc3-a473-42c2-be11-ac462ee1ac77",
+   "69261353-f60f-424f-8e18-0787b1014a58"
+  ]
+ },
+ {
+  "meaning": "lonely",
+  "file": "lonely-bench.webp",
+  "alt": "One person sitting alone on a bench on a hill.",
+  "by": "annezazu",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/843675e11c/",
+  "word_ids": [
+   "f9d7e283-e167-445b-8c5f-ba73c19b83ff",
+   "4ae07852-97a9-4a68-a0be-34aad8a2b000",
+   "bb86656d-b767-4cd1-b61b-c4582fd722bb",
+   "33d275ba-195a-42c8-9748-8d4d3c3bb777",
+   "5132614e-989f-4fc4-a1cc-5639ce19d226"
+  ]
+ },
+ {
+  "meaning": "old person",
+  "file": "old-man.webp",
+  "alt": "An old man seen from behind, hands clasped behind his back.",
+  "by": "elronnaranja",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/551672f11c/",
+  "word_ids": [
+   "f37b637a-f457-4392-9be2-e59302bcf0ba",
+   "a588835c-4732-4edb-86bd-6a02317dd1b2",
+   "2c2ab26a-a094-40f9-baa9-5a5e6c5cbbc8",
+   "cfead8e9-9313-4b09-9323-16433a24766c",
+   "eb19c4ec-3767-4029-a2ee-d1789f1ec451"
+  ]
+ },
+ {
+  "meaning": "man; male",
+  "file": "man-from-behind.webp",
+  "alt": "A man seen from behind, walking on a beach.",
+  "by": "annezazu",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/64690545a6/",
+  "word_ids": [
+   "cec1faed-3200-4956-9c36-b393a5d13db9",
+   "2634da08-579d-4757-8c56-515f6e743332",
+   "3f407836-1d1b-416d-9233-b6f26cb0167a",
+   "c9949421-af08-4b4d-9343-ecb8b2c8a6fb",
+   "60e2f731-ab06-4841-a7ae-bd3e08e9806e",
+   "6ac25650-fd98-429a-8c61-c9c03dba46f2",
+   "8ba72fbd-8606-46aa-bc75-aa4b73a21862",
+   "ee2de291-5214-41f3-bb09-5facbe8e8e97"
+  ]
+ },
+ {
+  "meaning": "woman; female",
+  "file": "woman-from-behind.webp",
+  "alt": "A woman with long hair seen from behind, sitting by a lake.",
+  "by": "Utsav Singh Rathour",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/1676a21225/",
+  "word_ids": [
+   "05ba2c89-8dd7-42ec-8785-ebef7eaf1d65",
+   "b1a397a6-f730-4b3e-955d-83e2877e37e4",
+   "70cfddb6-ea80-449f-a4a1-20c2ea550623",
+   "f09c2f95-f49f-427a-9e4a-6065a8fec366",
+   "3e0979e7-fe70-4559-917a-09a81d064f22",
+   "8dbf4495-a22c-42fc-a8b8-8494161ad97b",
+   "8d4ad3b8-3282-42a9-b3a6-f46619bf14f9",
+   "46990b49-19c0-4247-a1cc-b47850ea394c"
+  ]
+ },
+ {
+  "meaning": "child; child; young person; kid",
+  "file": "two-children.webp",
+  "alt": "Two children seen from behind, looking at the sea.",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/56a2063102/",
+  "word_ids": [
+   "46cb573e-9102-4edc-bf2a-c5401087b3e3",
+   "52381f6e-d2a6-482c-9fa7-507111569b59",
+   "c7bc631a-8765-46fb-a963-4fb3864de25a",
+   "33b7f89f-4d07-4cf6-b64a-8dd1315acc82",
+   "44f1b8f1-8f36-4133-95b5-063957a15917"
+  ]
+ },
+ {
+  "meaning": "sisters; siblings",
+  "file": "three-girls.webp",
+  "alt": "Three girls standing close together in a field, seen from behind.",
+  "by": "Yam B Chhetri",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/16ae809b2a/",
+  "word_ids": [
+   "6a421a9f-91b9-47ae-8325-20e0e026313d"
+  ]
+ },
+ {
+  "meaning": "friend",
+  "file": "two-friends.webp",
+  "alt": "Two friends sitting together watching the sunset.",
+  "by": "Vishnu Chandra",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/56669d7f7a/",
+  "word_ids": [
+   "1f2e3e20-37ac-4d82-88d9-6ed02391675f",
+   "bc1769cb-413b-4a4e-8ddb-9e4f8ebaf4aa",
+   "2ac37a6f-42aa-48f5-a7c9-338935f912f1",
+   "dd7df157-cfbc-45f4-9a81-e067c25a6dd3",
+   "7f5321a3-9408-49a6-86c5-2ec718065a77",
+   "46014c4a-413d-44de-88eb-0bee6651ea55",
+   "08e74fc0-4289-4080-b788-8e1d1b2e634e",
+   "9279fb54-7045-4040-93ba-0a5d56395615"
+  ]
+ },
+ {
+  "meaning": "school",
+  "file": "classroom.webp",
+  "alt": "A classroom with wooden desks.",
+  "by": "gabrielloayza",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/8676a6e6e5/",
+  "word_ids": [
+   "2a1d99d5-6f10-45ec-907b-3824e6b1359c",
+   "f7467dd3-6996-4b4c-a576-13c578998695",
+   "a61a5f0c-4295-4868-a712-b0519330ebbd"
+  ]
+ },
+ {
+  "meaning": "traffic jam",
+  "file": "traffic-jam.webp",
+  "alt": "A road packed with cars.",
+  "by": "Topher",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/58768ef752/",
+  "word_ids": [
+   "a3bc989c-ed1c-42bd-8be3-4edc6bf64722",
+   "3b59310b-306d-4a68-b0ea-aa19bb863dbf"
+  ]
+ },
+ {
+  "meaning": "to play (children)",
+  "file": "children-building-bricks.webp",
+  "alt": "Children playing with building bricks.",
+  "by": "Manuel Stone ☢",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/537658768f/",
+  "word_ids": [
+   "06aa6021-fdd1-4ad2-83c6-6d12bbdfb3b9"
+  ]
+ },
+ {
+  "meaning": "artist",
+  "file": "paintings-and-easels.webp",
+  "alt": "Small paintings and easels on a paint-splashed table.",
+  "by": "Alina Kakshapati",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/1256a1b213/",
+  "word_ids": [
+   "959a3752-a06d-45a5-a239-6ca839779c53"
+  ]
+ },
+ {
+  "meaning": "farmer",
+  "file": "planting-rice.webp",
+  "alt": "Farmers planting rice in a flooded field.",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/882647a3d1/",
+  "word_ids": [
+   "ed7511e1-f403-4eb3-a8a5-fd9aee0e33b7"
+  ]
+ },
+ {
+  "meaning": "to eat wind; to travel for leisure",
+  "file": "suitcase.webp",
+  "alt": "A traveller pulling a wheeled suitcase.",
+  "by": "Nilo Velez",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/91267d7109/",
+  "word_ids": [
+   "7a6ce697-7ce7-4e12-9a5c-4d082c3d9a45"
+  ]
+ },
+ {
+  "meaning": "where are you going?",
+  "file": "trail-signpost.webp",
+  "alt": "A signpost with arrows pointing different ways.",
+  "by": "stephaniefallasm",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/4016a6bceb/",
+  "word_ids": [
+   "c8680aec-3a2a-477c-8240-8479ceb1b704",
+   "8c621eff-6f0a-4115-8602-1fe6adf97fc4"
+  ]
+ },
+ {
+  "meaning": "bag; sack",
+  "file": "straw-bag.webp",
+  "alt": "A woven straw bag with handles.",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/8856b0d7b2/",
+  "word_ids": [
+   "d78a0ce0-6c49-46f6-974b-83427fceac40"
+  ]
+ },
+ {
+  "meaning": "sweet",
+  "file": "honey-candy.webp",
+  "alt": "Jars of orange honey candy.",
+  "by": "Vishnu Chandra",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/74869f42ff/",
+  "word_ids": [
+   "83bc0826-907a-439e-a2d3-24ede0436875",
+   "f297dbf1-01ba-45a8-a8b6-9b453a890d50",
+   "6e7ed230-4720-42e8-8546-cbf368b17735",
+   "b8830037-37b0-4e74-a2f7-d6fcbc5c34af"
+  ]
+ },
+ {
+  "meaning": "on sale; marked down; discount",
+  "file": "discount-tag.webp",
+  "alt": "A watch with a red 50% off tag.",
+  "by": "Makarand Mane",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/706655fbb2/",
+  "word_ids": [
+   "f1f544f4-d43a-4c20-aed1-45cfc991cea8",
+   "6f724242-1212-4818-a58d-13d8a3961c65"
+  ]
+ },
+ {
+  "meaning": "good luck",
+  "file": "lucky-bamboo.webp",
+  "alt": "A pot of lucky bamboo.",
+  "by": "ANOGH",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/339663c6dd/",
+  "word_ids": [
+   "f9ac831e-9104-491a-9672-65fb7664ac8b",
+   "c2cc8d46-c162-4ab6-bd74-d4d76860c625"
+  ]
+ },
+ {
+  "meaning": "congratulations",
+  "file": "red-lanterns.webp",
+  "alt": "Red Chinese New Year lanterns.",
+  "by": "Kimberley",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/2196620ef5/",
+  "word_ids": [
+   "2f0332fd-d1d1-4515-b49d-6e4001fd2cfd"
+  ]
+ },
+ {
+  "meaning": "love",
+  "file": "heart-hands.webp",
+  "alt": "Two hands making a heart shape around the setting sun.",
+  "by": "Makarand Mane",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/949662bfbd/",
+  "word_ids": [
+   "2b100336-8b79-41a5-b2ae-7749676d6b0b",
+   "c85d08ae-a72c-4715-b347-3c63581140e7"
+  ]
+ },
+ {
+  "meaning": "thank you; express thanks",
+  "file": "bouquet.webp",
+  "alt": "A bouquet of roses wrapped in paper.",
+  "by": "Julian Andres Alvarado Alfaro",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/1546b178ce/",
+  "word_ids": [
+   "b5e9a7bc-07e2-4298-97b7-375a68984e54",
+   "da33c4ff-4a57-4ff2-907d-01ad6fd1a72b",
+   "845d0e03-cfc4-42f4-8270-d21c0877a8b1",
+   "536f5cc3-3e08-4393-802f-471eaa752d6b",
+   "3f520bd5-de3d-4628-a1c2-3e1b21e23000",
+   "19bb5334-5863-46c2-9dec-73af86df4db2"
+  ]
+ },
+ {
+  "meaning": "afternoon; good afternoon",
+  "file": "afternoon-sky.webp",
+  "alt": "A tree casting a long shadow under a bright blue sky.",
+  "by": "Raúl Castro Acuña",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5556b16405/",
+  "word_ids": [
+   "4442695b-bf27-4ad5-b6e1-a231ec106796",
+   "20626520-3bda-4386-aaa7-76e58b16a76a",
+   "3b07376a-9411-4dee-931d-a8c63d4369b7",
+   "a3b90dfe-7898-40ae-a243-01c2036fe073",
+   "588e01d8-72d2-4679-a1d9-70f3343b3dd2"
+  ]
+ },
+ {
+  "meaning": "right",
+  "file": "right-turn-sign.webp",
+  "alt": "A road sign with an arrow turning right.",
+  "by": "Bijay Kumal",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/31697183cf/",
+  "word_ids": [
+   "3f46dd98-7206-4b94-aedb-449e1ddd6737"
+  ]
+ },
+ {
+  "meaning": "messy; chaotic; disorganized",
+  "file": "tangled-cables.webp",
+  "alt": "A messy tangle of cables.",
+  "by": "Moses Cursor Ssebunya",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/64767dd6fa/",
+  "word_ids": [
+   "ebb88988-3ac9-478b-8f43-f2e83a784d1f"
+  ]
+ },
+ {
+  "meaning": "writer",
+  "file": "typewriter.webp",
+  "alt": "An old typewriter.",
+  "by": "Ivan Tsoma",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/526651a304/",
+  "word_ids": [
+   "273f7c4b-ad3f-4978-8801-ab9df86b880b"
+  ]
+ },
+ {
+  "meaning": "to listen; to hear",
+  "file": "headphones-in-hand.webp",
+  "alt": "A hand holding up a pair of headphones.",
+  "by": "Iyundhu Kennedy",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5286a7320c/",
+  "word_ids": [
+   "3fe4891d-7d52-486d-8619-c42ad2c5cbd4"
+  ]
+ },
+ {
+  "meaning": "welcome",
+  "file": "welcome-sign.webp",
+  "alt": "A wooden garden gate with the word Welcome.",
+  "by": "Moses Cursor Ssebunya",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/927688df7e/",
+  "word_ids": [
+   "0242d9d7-02b1-4c08-a1d6-25d81265a4fc",
+   "de5d0ad1-cf23-4bf8-8d07-b1dead605c52",
+   "4230e3eb-b794-4ff6-a6e7-63cf07b71209",
+   "0fe95cf7-93e8-4808-a6a9-7752b887ac01",
+   "c669e77f-0966-462a-81ad-66e5a6d2ada1"
+  ]
+ },
+ {
+  "meaning": "steamed pork dumpling (dim sum)",
+  "file": "siu-mai.webp",
+  "alt": "Siu mai dumplings in bamboo steamers.",
+  "by": "Luksongm MWLLOPPEE",
+  "licence": "cc0",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%98%9F%E6%9C%88%E6%A8%93_Sky_Cuisine_Restaurant_Friday_morning_%E6%97%A9%E9%A4%90_breakfast_steamed_%E7%87%92%E8%B3%A3_siu_mai_%E9%BB%9E%E5%BF%83_dim_sum_March_2026_N13P_01.jpg",
+  "word_ids": [
+   "14a5b7ab-b079-4a12-8f24-654994c79d49"
+  ]
+ },
+ {
+  "meaning": "doctor",
+  "file": "stethoscope.webp",
+  "alt": "A doctor's stethoscope on a desk.",
+  "by": "rawpixel",
+  "licence": "cc0",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Computer-3343887_1280.jpg",
+  "word_ids": [
+   "7ce7c858-26a8-4dd7-9d21-b0e738565f13",
+   "cfd1635f-69d8-4b3c-a4d0-da7b60459315",
+   "58a25b0b-a207-4469-91de-7a58cc86a71e"
+  ]
+ },
+ {
+  "meaning": "salty",
+  "file": "salted-fish.webp",
+  "alt": "Pieces of dried salted fish.",
+  "by": "Fumikas Sagisavas",
+  "licence": "cc0",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Dried_herring_chunks.jpg",
+  "word_ids": [
+   "425e9354-e529-491a-ae53-80584270ae2b",
+   "c0a25752-03ae-4f87-b11a-6e016b8caa1a",
+   "b625d999-f782-4ad8-9b5c-324756d9aa02",
+   "832b56d1-204b-4b5c-bc06-e607b0869555",
+   "f468eddc-c836-481c-861e-03244320fb6a",
+   "65b43d7c-a123-4c36-8f14-07f1f840eba0",
+   "22d169a9-57cc-406d-811d-91fff2ffedd4",
+   "515452cc-e003-47fe-bf64-cb71cd56ebf5"
+  ]
+ },
+ {
+  "meaning": "firefighter",
+  "file": "fire-engine.webp",
+  "alt": "A red Singapore fire engine.",
+  "by": "Mass Communication Specialist First Class Brandon Parker",
+  "licence": "public domain",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Singapore_Civil_Defence_Force_participating_in_joint_exercise_in_Sembawang_Wharves.jpg",
+  "word_ids": [
+   "1157a51c-7ec4-401a-9a46-5ceb45e7fe5c",
+   "9fc3ec05-4a6f-4db1-937f-49be8655e43d",
+   "ae833114-cef9-4a23-9edb-335e74617436"
+  ]
+ },
+ {
+  "meaning": "cake; to eat cake/pastry",
+  "file": "kueh-tako.webp",
+  "alt": "Small white Malay kueh in leaf cups.",
+  "by": "Wiki Farazi",
+  "licence": "cc0",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuih_tako_20240228_142234.jpg",
+  "word_ids": [
+   "dad967f4-1b81-4c2c-8983-67798a445054",
+   "db1495fa-5a86-4da2-b13a-9217c9b51bda"
+  ]
+ },
+ {
+  "meaning": "accountant",
+  "file": "abacus.webp",
+  "alt": "A Chinese-style abacus for doing accounts.",
+  "by": "Jccsvq",
+  "licence": "cc0",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:%22Swiss_Army_Knife%22_Abacus.jpg",
+  "word_ids": [
+   "d7e9bc3d-41e1-4edc-b7a7-6c493d1269f1"
+  ]
+ },
+ {
+  "meaning": "to queue; to line up",
+  "file": "queue-at-airport.webp",
+  "alt": "People lining up at Changi Airport.",
+  "by": "Alvinz",
+  "licence": "cc0",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Changi_Airport_Terminal_3_in_January_2022.jpg",
+  "word_ids": [
+   "7e2caf59-3e77-4a7b-8351-4a13ffec2a0f"
+  ]
+ },
+ {
+  "meaning": "relax",
+  "file": "hammock-in-garden.webp",
+  "alt": "A hammock in a shady garden.",
+  "by": "Aina Kuleviciute",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/78769d78cb/",
+  "word_ids": [
+   "8a3e818c-fdbe-4468-bf02-6b0fdb9f082c"
+  ]
+ },
+ {
+  "meaning": "mirror",
+  "file": "round-mirror.webp",
+  "alt": "A round mirror on a wall.",
+  "by": "Carlos Moreno",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6266adfe86/",
+  "word_ids": [
+   "fce64e3e-6948-419b-814f-2bf05bf6a9c7"
+  ]
+ },
+ {
+  "meaning": "mixed vegetables; dish eaten with rice; groceries",
+  "file": "rice-with-dishes.webp",
+  "alt": "A plate of rice with several vegetable and meat dishes.",
+  "by": "Mehraz Morshed",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/2656a28c37/",
+  "word_ids": [
+   "578a9fb3-2a4f-4bd1-a6e2-89e782371f42",
+   "a4886eb5-24a4-4639-b9c0-7c136882aa85",
+   "ff5bfdae-9aa1-4f6a-a21a-bed3f52a29cf",
+   "08836b1d-f67a-4604-bd21-8609a7534394",
+   "264754e0-03b2-4591-b155-6f20bd488a99",
+   "37e73600-3566-40ab-ac53-d9eac5fe8a3e",
+   "10f7c27c-3ef9-411e-91d1-1c2d5db8f898",
+   "db9733bf-e384-408a-81d8-54309459d662",
+   "1c127b03-21a5-472c-ae9c-0f48ee5a99ca",
+   "7f4e0a23-ec9d-4679-a7ae-3043f2d1efb8",
+   "6c4a5ba5-ec43-41d5-a3fc-9225947ab01a"
+  ]
+ },
+ {
+  "meaning": "to drink water",
+  "file": "glass-of-water-in-hand.webp",
+  "alt": "A hand holding a glass of water.",
+  "by": "shirishpoudel07",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/27968c4335/",
+  "word_ids": [
+   "9513fc30-721d-45be-beab-a272b71f9d6c",
+   "c1f8d3dc-cc83-4d86-a1cc-f558bc3e6a77"
+  ]
+ },
+ {
+  "meaning": "wake up",
+  "file": "alarm-clock.webp",
+  "alt": "An alarm clock on a wooden chair.",
+  "by": "Szűcs László szucslaszlo",
+  "licence": "cc0",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Alarm_clock_on_a_chair_(Unsplash).jpg",
+  "word_ids": [
+   "e5589d54-6958-41a9-a15b-ef333b29906d",
+   "a33ad3bb-1e30-4f98-b5e7-971b705807b9"
+  ]
+ },
+ {
+  "meaning": "ear",
+  "file": "ear.webp",
+  "alt": "A close view of an ear.",
+  "by": "Anemone123",
+  "licence": "cc0",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Lharina%E8%80%B3%E6%9C%B5.jpg",
+  "word_ids": [
+   "122bf792-9646-41da-8b46-63c992ed5bd6",
+   "fec99543-b1d9-4a65-8803-535540dfc233",
+   "7868e012-ea3e-4e54-bce2-7a87c4c226ba"
+  ]
+ },
+ {
+  "meaning": "fan (hand fan)",
+  "file": "hand-fan.webp",
+  "alt": "An open green folding fan.",
+  "by": "Kbemcap",
+  "licence": "cc0",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Abanico.png",
+  "word_ids": [
+   "2288e63e-22c4-4b8e-96e8-5aeb95d1da0e"
+  ]
+ },
+ {
+  "meaning": "blanket; quilt",
+  "file": "folded-blanket.webp",
+  "alt": "A folded crocheted blanket.",
+  "by": "999real",
+  "licence": "cc0",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Blue_white_pink_purple_crochet_blanket.jpg",
+  "word_ids": [
+   "b6e4a29b-a295-4788-9d0c-ee535a6ca05e"
+  ]
+ },
+ {
+  "meaning": "pork blood cake",
+  "file": "pig-blood-cake.webp",
+  "alt": "Slices of pig's blood cake.",
+  "by": "Mx. Granger",
+  "licence": "cc0",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%AF%A7%E5%A4%8F%E5%A4%9C%E5%B8%82%E8%B1%AC%E8%A1%80%E7%B3%95_20191226.jpg",
+  "word_ids": [
+   "a0724b48-9619-43ed-9b0a-fa1cb92a3d93"
+  ]
+ },
+ {
+  "meaning": "shower; bathe",
+  "file": "shower.webp",
+  "alt": "Water spraying from a shower head.",
+  "by": "The27thmaine",
+  "licence": "public domain",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Homeshower.JPG",
+  "word_ids": [
+   "fe4abd34-6267-42b9-8e4c-bd7075015e27",
+   "75a0b6e5-fb08-4ab7-971b-2998a82ebde9",
+   "78d82222-44cd-4a0a-9bc7-6e7bcca0e1ec"
+  ]
+ },
+ {
+  "meaning": "credit card",
+  "file": "card-payment.webp",
+  "alt": "A bank card being used in a card payment machine.",
+  "by": "Mañico",
+  "licence": "cc0",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Card_Payment_(176811287).jpeg",
+  "word_ids": [
+   "51249037-d712-4b87-8ffa-db19d62a5c4a"
+  ]
+ },
+ {
+  "meaning": "change; small notes and coins",
+  "file": "old-coin.webp",
+  "alt": "An old Malaya 20 cents coin.",
+  "by": "5snake5",
+  "licence": "cc0",
+  "source": "wikimedia commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Malaya_And_British_Borneo,_20_Cent,_1961_-_reverse.jpg",
+  "word_ids": [
+   "46e89c8b-2bc1-48ec-85be-2015f14ac6a2"
+  ]
+ },
+ {
+  "meaning": "angry",
+  "file": "angry-plush.webp",
+  "alt": "A soft toy with an angry face.",
+  "by": "nelehirsch",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/15062586e5/",
+  "word_ids": [
+   "9b8f9b14-e2b1-40b9-b857-ed1d3544fb3c",
+   "46f3aff1-a2ef-4a1a-980d-3603d3879ede",
+   "6a43933f-8186-482d-b230-24e007f19f0b",
+   "3f07cdff-887a-4b93-b9ac-1a4a50491a15",
+   "51611acc-ef89-428e-bc5b-33517fb2004a",
+   "124daf43-c1b2-41ea-9c71-951f38c99162",
+   "58a33dc8-4cea-456c-94a8-19b783b805ba",
+   "18958678-699e-4dc6-a56d-038a5a5f64a6"
+  ]
+ },
+ {
+  "meaning": "afraid; scared; frightened",
+  "file": "cat-hiding.webp",
+  "alt": "A cat peeping out warily from under a blanket.",
+  "by": "gvillalobos13",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/216afd4815/",
+  "word_ids": [
+   "44068b1e-9fae-4769-9847-ae7c149cb47a",
+   "4f36cd53-ae56-4701-940e-09b83af58092",
+   "ca362c18-c194-4a52-8c1f-48329a851ca0",
+   "0a74f5df-a06e-481b-b63c-f1ce10043ea5",
+   "dce33eef-dfb1-4441-9c24-6bf9e001b5e6",
+   "231f91d7-660a-4e56-9984-93a65fc22499",
+   "4aaa48fb-4dc2-43b4-abb6-daf3f4a0474c",
+   "b4afc9f2-c310-408a-9023-d5494a076054"
+  ]
+ },
+ {
+  "meaning": "floor; ground",
+  "file": "tiled-floor.webp",
+  "alt": "A patterned tiled floor.",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/17368e7838/",
+  "word_ids": [
+   "bb88cc93-bd20-4359-8096-5f2f441b8dd4"
+  ]
+ },
+ {
+  "meaning": "thick soup",
+  "file": "thick-soup.webp",
+  "alt": "A bowl of thick, creamy soup.",
+  "by": "Bigul Malayi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/538680fd6a/",
+  "word_ids": [
+   "90caa376-b636-485a-b909-38adc877d81c",
+   "76f1c249-b4ad-4f2a-874f-0014182d1e9f"
   ]
  }
 ]
