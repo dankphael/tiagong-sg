@@ -1,0 +1,72 @@
+[
+ {
+  "meaning": "tea",
+  "file": "tea.webp",
+  "alt": "A glass mug of frothy milk tea",
+  "title": "File:Tea Tarik Kinabalu Park.jpg",
+  "by": "Rruunnaa",
+  "licence": "CC0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Tea_Tarik_Kinabalu_Park.jpg"
+ },
+ {
+  "meaning": "coffee",
+  "file": "coffee.webp",
+  "alt": "A glass mug of black coffee",
+  "title": "File:Nice coffee.jpg",
+  "by": "ProjectManhattan",
+  "licence": "CC0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Nice_coffee.jpg"
+ },
+ {
+  "meaning": "rice",
+  "file": "rice.webp",
+  "alt": "A bowl of white rice",
+  "title": "Free steamed rice bowl, sesame",
+  "by": null,
+  "licence": "cc0",
+  "source": "rawpixel",
+  "page": "https://www.rawpixel.com/image/5904594/photo-image-public-domain-sunlight-summer"
+ },
+ {
+  "meaning": "noodles",
+  "file": "noodles.webp",
+  "alt": "A plate of fried noodles",
+  "title": "Stir-fried noodles with vegetables on a blue-patterned plate, held outdoors.",
+  "by": "Syed Barekul Islam",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7526a8031c/"
+ },
+ {
+  "meaning": "fish",
+  "file": "fish.webp",
+  "alt": "A steamed fish with spring onion",
+  "title": "File:HK SSP 深水埗 Sham Shui Po 元州街 247 Un Chau Street 潤發大廈 Yun Fat Building 棠棠居海鮮菜館 Tong Tong House Kui Seafood Restaurant food steamed fish September 2026 N13P 04.jpg",
+  "by": "Tcheiwu Sxiao KAM Hausmenz",
+  "licence": "CC0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_SSP_%E6%B7%B1%E6%B0%B4%E5%9F%97_Sham_Shui_Po_%E5%85%83%E5%B7%9E%E8%A1%97_247_Un_Chau_Street_%E6%BD%A4%E7%99%BC%E5%A4%A7%E5%BB%88_Yun_Fat_Building_%E6%A3%A0%E6%A3%A0%E5%B1%85%E6%B5%B7%E9%AE%AE%E8%8F%9C%E9%A4%A8_Tong_Tong_House_Kui_Seafood_Restaurant_food_steamed_fish_September_2026_N13P_04.jpg"
+ },
+ {
+  "meaning": "vegetables",
+  "file": "vegetables.webp",
+  "alt": "Bok choy on a board",
+  "title": "Shanghai Bok Choy",
+  "by": "Dennis S. Hurd",
+  "licence": "cc0",
+  "source": "flickr",
+  "page": "https://www.flickr.com/photos/43296902@N00/47967431232"
+ },
+ {
+  "meaning": "egg",
+  "file": "egg.webp",
+  "alt": "White eggs in a tray",
+  "title": "056 The 70+ Gram Dinosaur Egg Versus A 60+ Gram Extra Large Chicken Egg",
+  "by": "The Fun Chronicles",
+  "licence": "cc0",
+  "source": "flickr",
+  "page": "https://www.flickr.com/photos/196406308@N04/52324000150"
+ }
+]

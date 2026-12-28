@@ -1,5 +1,6 @@
 'use client';
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { Bookmark, Share2 } from "lucide-react";
@@ -13,6 +14,8 @@ import HearItButton from "@/components/HearItButton";
 import { DraftNote, isDraftEntry } from "@/components/ui";
 import { RecordMicIcon } from "@/components/icons";
 import { romanisationSystemName } from "@/lib/romanisation";
+import { wordPicture } from "@/lib/wordPictures";
+import { CARD_FINISH } from "@/lib/cardFinish";
 import { useCheckStatus } from "@/lib/useCheckStatus";
 
 const REPORT_STATUS_COLORS = { pending: "#7A5718", accepted: "#2F6B5A", rejected: "#A3271F" };
@@ -56,6 +59,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
 
   if (!word || !mounted) return null;
 
+  const picture = wordPicture(word.wordId, word.meaning);
   const definitions = fullWord?.definitions?.length > 0 ? fullWord.definitions : null;
   const pronunciations = fullWord?.pronunciations || [];
   const synonyms = fullWord?.synonyms || [];
@@ -67,7 +71,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
   const grammar = [fullWord?.part_of_speech, fullWord?.frequency, fullWord?.register].filter(Boolean).map(x => x.replace(/_/g, " "));
 
   return (
-    <Drawer onClose={onClose} className="folio" labelledBy={word.chinese ? `${titleId} ${titleId}-say` : titleId}
+    <Drawer centre onClose={onClose} className={`folio ${CARD_FINISH}`} labelledBy={word.chinese ? `${titleId} ${titleId}-say` : titleId}
       head={<EntryStamp word={word} checkStatus={checkStatus} />}
       tools={<>
         <button type="button" className="icon-btn" onClick={onToggleSave} aria-label={isSaved ? "Remove from saved" : "Save this entry"} aria-pressed={!!isSaved}
@@ -83,15 +87,20 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
       </>}>
       {/* Characters first, then the romanisation. An entry with no characters
           has its romanisation as the title. */}
-      {word.chinese
-        ? <h2 id={titleId} lang="zh-Hant" className="folio-word">{word.chinese}</h2>
-        : <h2 id={titleId} className="romanized folio-say">{word.phrase}</h2>}
-      {word.chinese && <p id={`${titleId}-say`} className="romanized folio-say">{word.phrase}</p>}
-      <p className="folio-quiet">
-        {word.phonetic && word.phonetic !== word.phrase && <span className="romanized"><em>/{word.phonetic}/</em></span>}
-        <Link href="/how-we-write">{system ? `${romanisationSystemName(system)}: how we spell it` : "How we spell it"}</Link>
-      </p>
-      {grammar.length > 0 && <p className="folio-grammar">{grammar.join(" · ")}</p>}
+      <div className="folio-top">
+        <div>
+          {word.chinese
+            ? <h2 id={titleId} lang="zh-Hant" className="folio-word">{word.chinese}</h2>
+            : <h2 id={titleId} className="romanized folio-say">{word.phrase}</h2>}
+          {word.chinese && <p id={`${titleId}-say`} className="romanized folio-say">{word.phrase}</p>}
+          <p className="folio-quiet">
+            {word.phonetic && word.phonetic !== word.phrase && <span className="romanized"><em>/{word.phonetic}/</em></span>}
+            <Link href="/how-we-write">{system ? `${romanisationSystemName(system)}: how we spell it` : "How we spell it"}</Link>
+          </p>
+          {grammar.length > 0 && <p className="folio-grammar">{grammar.join(" · ")}</p>}
+        </div>
+        {picture && <span className="word-picture"><Image src={picture.src} alt={picture.alt} fill sizes="168px" /></span>}
+      </div>
 
       {definitions ? (
         <ol className={`folio-defs${definitions.length === 1 ? " folio-defs--one" : ""}`}>
@@ -161,6 +170,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
           <WordComments wordId={word.wordId} dialect={word.dialect} count={commentCount || 0} />
         </div>
       </section>
+      {picture?.by && <p className="folio-photo">Photo: {picture.by}</p>}
     </Drawer>
   );
 }

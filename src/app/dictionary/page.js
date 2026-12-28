@@ -11,6 +11,9 @@ import { communityWordId } from "@/lib/wordId";
 import ContributionModal from "@/components/ContributionModal";
 import WordDetailModal from "@/components/WordDetailModal";
 import { EntryTags } from "@/components/EntryStamp";
+import WordPicture from "@/components/WordPicture";
+import { wordPicture } from "@/lib/wordPictures";
+import { CARD_FINISH } from "@/lib/cardFinish";
 import { ALL_DIALECTS, SORTS, categoryName, FilterFields, FilterSheet } from "@/components/DictionaryFilters";
 import { RecordMicIcon } from "@/components/icons";
 import { guestRecordingOn } from "@/lib/guestRecording";
@@ -59,12 +62,13 @@ function readAddress() {
   };
 }
 // Changes only the named parts; ?word= and the rest stay as they are.
-function writeAddress(changes) {
+// `push` adds a step to the history, so Back undoes the change.
+function writeAddress(changes, push = false) {
   const params = new URLSearchParams(window.location.search);
   for (const [k, v] of Object.entries(changes)) if (v) params.set(k, v); else params.delete(k);
   const search = params.toString().replace(/%2C/g, ",");
   const next = window.location.pathname + (search ? `?${search}` : "");
-  if (next !== window.location.pathname + window.location.search) window.history.replaceState(null, "", next);
+  if (next !== window.location.pathname + window.location.search) window.history[push ? "pushState" : "replaceState"](null, "", next);
 }
 
 // True while the screen matches. Starts false so the server render and the
@@ -416,16 +420,38 @@ export default function DictionaryPage() {
     [wordModal, allPhrases]
   );
 
+  // Opening a word adds a step to the history, so the phone's Back button
+  // closes it again instead of leaving the dictionary.
+  const openedHere = useRef(false);
   function openWordModal(word) {
     setWordModal(word);
-    if (word.wordId) writeAddress({ word: word.wordId });
+    if (!word.wordId) return;
+    writeAddress({ word: word.wordId }, true);
+    openedHere.current = true;
   }
+  const phrasesRef = useRef(allPhrases);
+  useEffect(() => { phrasesRef.current = allPhrases; }, [allPhrases]);
+  useEffect(() => {
+    const onPop = () => {
+      const id = new URLSearchParams(window.location.search).get("word");
+      openedHere.current = !!id;
+      setWordModal(id ? phrasesRef.current.find(p => p.wordId === id) || null : null);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   // Stable, so the modal doesn't reset its focus each time this page renders.
   const closeWordModal = useCallback(() => {
     setWordModal(null);
-    writeAddress({ word: '' }); // the search and filters stay
+    // The search and filters stay either way.
+    if (openedHere.current) { openedHere.current = false; window.history.back(); }
+    else writeAddress({ word: '' });
   }, []);
+
+  // The page as built, before the address is read, is still opening too: it must
+  // not say "Not in the dictionary yet".
+  const opening = wordsLoading || !addressRead;
 
   return (
     <div className="dictionary-page">
@@ -502,7 +528,7 @@ export default function DictionaryPage() {
           <div className="results-count" role="status">
             <span>
               {filteredPhrases.length === 0
-                ? (wordsLoading ? "Opening the dictionary…" : "Not in the dictionary yet")
+                ? (opening ? "Opening the dictionary…" : "Not in the dictionary yet")
                 : <><strong>{start + 1}–{end}</strong> of <strong>{formatCount(filteredPhrases.length)}</strong>{filteredPhrases.length === 1 ? " phrase" : " phrases"}</>
               }
               {q && <> for &quot;<em>{q}</em>&quot;</>}
@@ -520,7 +546,7 @@ export default function DictionaryPage() {
               <p>Something went wrong fetching entries. It isn&apos;t about your search.</p>
               <button type="button" className="btn btn-ink" onClick={loadDictionary}>Try again</button>
             </div>
-          ) : wordsLoading && filteredPhrases.length === 0 ? (
+          ) : opening && filteredPhrases.length === 0 ? (
             <div className="entries" aria-hidden />
           ) : filteredPhrases.length === 0 ? (
             <div className="dictionary-empty">
@@ -541,7 +567,7 @@ export default function DictionaryPage() {
             </div>
           ) : (
             <>
-              <div className="entries">
+              <div className={`entries ${CARD_FINISH}`}>
                 {pageResults.map((p, i) => (
                   <Fragment key={p.wordId}>
                   {closeIds.has(p.wordId) && (i === 0 || !closeIds.has(pageResults[i - 1].wordId)) && (
@@ -560,28 +586,33 @@ export default function DictionaryPage() {
                       </button>
                       <EntryTags word={p} checkStatus={checks[p.wordId]} />
                     </div>
-                    <h3 className="entry-title">
-                      <button type="button" className="card-open" onClick={() => openWordModal(p)}>
-                        {/* Characters first. With none, the romanisation is the title. */}
-                        <span className="entry-word">
-                          {p.chinese && <span lang="zh-Hant" className="entry-hanzi">{p.chinese}</span>}
-                          <span className="romanized entry-roman">{p.phrase}</span>
-                        </span>
-                        <span className="entry-meaning">{p.meaning}</span>
-                        {p.phonetic && p.phonetic !== p.phrase && <span className="romanized entry-phonetic">/{p.phonetic}/</span>}
-                        <span className="sr-only">{p.dialectName}: view details</span>
-                      </button>
-                    </h3>
-                    {p.sgSpelling?.length > 0 && <p className="entry-extra">Often written: {p.sgSpelling.join(", ")}</p>}
-                    {(p.isCommunity && p.contributorName || myReports[p.wordId] || memberNotes(p) > 0) && (
-                      <p className="entry-extra">
-                        {[
-                          p.isCommunity && p.contributorName && `Added by ${p.contributorName}`,
-                          memberNotes(p) > 0 && `${memberNotes(p)} ${memberNotes(p) === 1 ? "note" : "notes"} from members`,
-                          myReports[p.wordId] && `You reported this: ${myReports[p.wordId].status}`,
-                        ].filter(Boolean).join(" · ")}
-                      </p>
-                    )}
+                    <div className="entry-main">
+                      <div className="entry-text">
+                        <h3 className="entry-title">
+                          <button type="button" className="card-open" onClick={() => openWordModal(p)}>
+                            {/* Characters first. With none, the romanisation is the title. */}
+                            <span className="entry-word">
+                              {p.chinese && <span lang="zh-Hant" className="entry-hanzi">{p.chinese}</span>}
+                              <span className="romanized entry-roman">{p.phrase}</span>
+                            </span>
+                            <span className="entry-meaning">{p.meaning}</span>
+                            {p.phonetic && p.phonetic !== p.phrase && <span className="romanized entry-phonetic">/{p.phonetic}/</span>}
+                            <span className="sr-only">{p.dialectName}: view details</span>
+                          </button>
+                        </h3>
+                        {p.sgSpelling?.length > 0 && <p className="entry-extra">Often written: {p.sgSpelling.join(", ")}</p>}
+                        {(p.isCommunity && p.contributorName || myReports[p.wordId] || memberNotes(p) > 0) && (
+                          <p className="entry-extra">
+                            {[
+                              p.isCommunity && p.contributorName && `Added by ${p.contributorName}`,
+                              memberNotes(p) > 0 && `${memberNotes(p)} ${memberNotes(p) === 1 ? "note" : "notes"} from members`,
+                              myReports[p.wordId] && `You reported this: ${myReports[p.wordId].status}`,
+                            ].filter(Boolean).join(" · ")}
+                          </p>
+                        )}
+                      </div>
+                      <WordPicture picture={wordPicture(p.wordId, p.meaning)} dialect={p.dialect} eager={i < 4} />
+                    </div>
                     {/* Everything else is in the ••• menu, so the buttons stay on one line. */}
                     <div className="entry-tools card-layer">
                       <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear it" hideDisclaimer hideName className="entry-tool" />
