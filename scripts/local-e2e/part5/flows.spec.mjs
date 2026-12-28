@@ -68,7 +68,8 @@ one('5.7 Speed Round: the question gives no sounds or romanisation', async page 
     asked++;
     const spoiler = q.text.match(/\[[^\]]+\]|[˥˦˧˨˩ɔəŋʰɕʔ]+/)?.[0];
     if (spoiler) out.add(`shows ${spoiler}`);
-    const leak = q.options.find(o => o.length > 2 && q.text.includes(o)); if (leak) out.add(`shows "${leak}"`);
+    // Whole words only: "hun" isn't in "hundred".
+    const leak = q.options.find(o => o.length > 2 && new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${o.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{M}\\p{N}])`, 'u').test(q.text)); if (leak) out.add(`shows "${leak}"`);
     await page.locator('main .answer-grid button').first().click(); await page.waitForTimeout(60);
   }
   fail([!asked && 'no question appeared', ...out]);

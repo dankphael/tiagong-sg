@@ -1174,7 +1174,10 @@
   "source": "wordpress",
   "page": "https://wordpress.org/photos/photo/4426a29107/",
   "word_ids": [
-   "05364f1c-dcb5-452a-ae02-ecc4b88f16fb"
+   "05364f1c-dcb5-452a-ae02-ecc4b88f16fb",
+   "c3832bf2-a35b-493c-a1d0-bfcd30796f17",
+   "7067a341-9da3-424c-8786-a0b0d7b17f8f",
+   "5a6d97a7-54a1-4dfe-aedf-c649f36708df"
   ]
  },
  {
@@ -1679,6 +1682,684 @@
    "06caa4bc-f2c2-4eae-aa47-893500996fa5",
    "c17a32a1-0c8c-447c-aa41-bff11768b732",
    "52f55b5a-9a2e-41d9-ba9f-374cee92f03d"
+  ]
+ },
+ {
+  "meaning": "one",
+  "file": "one.webp",
+  "alt": "The number 1 painted on a coloured square on the ground.",
+  "by": "Pablo Moratinos",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/767621e1bf/",
+  "word_ids": [
+   "bb9e63c3-092d-47f8-ae0b-e79304b32453",
+   "0e5b6d35-351a-4b1e-9c0d-8ec9b105f80f",
+   "e4066e08-e381-4e47-b347-ba3a96e4e6f7",
+   "ba797a9c-1d53-4c69-9f8f-a45e26663e9f",
+   "8db479a3-653a-431e-9500-544b018dd424"
+  ]
+ },
+ {
+  "meaning": "two",
+  "file": "two.webp",
+  "alt": "The number 2 painted on a coloured square on the ground.",
+  "by": "Pablo Moratinos",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/767621e1bf/",
+  "word_ids": [
+   "fb40e21a-f708-4382-ab8c-3d0e626b8ece",
+   "932da684-db68-413e-800b-f5960a57f20e",
+   "2af8ef4e-e53b-470c-8ab3-7af5ae8ac15c",
+   "8767713f-905c-488c-8a7c-32e827d137c3",
+   "1a19d2ff-26e1-4f05-aaf6-11b5e6f1d1dc"
+  ]
+ },
+ {
+  "meaning": "three",
+  "file": "three.webp",
+  "alt": "The number 3 painted on a coloured square on the ground.",
+  "by": "Pablo Moratinos",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/767621e1bf/",
+  "word_ids": [
+   "51c878a2-ed56-4c8c-84ca-f1873fbe93a7",
+   "1addb318-f7bf-4572-884b-c850353661d7",
+   "75bcb117-35f6-47b6-8df7-cb6e68d6cdcd",
+   "176929cb-f95d-4cc0-9d6c-04a007f7c0bd",
+   "75a06813-39cf-4add-a390-da86cab5d56e"
+  ]
+ },
+ {
+  "meaning": "four",
+  "file": "four.webp",
+  "alt": "The number 4 painted on a coloured square on the ground.",
+  "by": "Pablo Moratinos",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/767621e1bf/",
+  "word_ids": [
+   "62b5ebf0-f494-458d-a52e-b09bea4cff13",
+   "b6088755-0690-4e1a-92c7-0a165fa47b48",
+   "7883eee9-2f85-468e-8d21-a354d433811d",
+   "b2e6c523-e33e-48b7-95ff-74e8438ef637",
+   "334e6540-ff7c-4f82-9b38-b8a528bad248"
+  ]
+ },
+ {
+  "meaning": "five",
+  "file": "five.webp",
+  "alt": "The number 5 painted on a coloured square on the ground.",
+  "by": "Pablo Moratinos",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/767621e1bf/",
+  "word_ids": [
+   "18a4ca23-1b6a-4c73-83aa-e380604dd1e6",
+   "15f01455-e233-46dd-a9b8-d845d4f4ef76",
+   "b9e0de45-6772-4539-ae8f-16d92d073704",
+   "ce195a6a-e6ee-4553-88cc-20d26aa7495f",
+   "31d87648-8642-4dc7-a3c0-2a2b12bce535"
+  ]
+ },
+ {
+  "meaning": "six",
+  "file": "six.webp",
+  "alt": "The number 6 painted on a coloured square on the ground.",
+  "by": "Pablo Moratinos",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/767621e1bf/",
+  "word_ids": [
+   "6ef7b3ea-aa7d-4b0f-8110-4e40ae975b44",
+   "475542f8-63f6-401a-a6e4-610f8f302ff1",
+   "458df225-c99c-4c30-8801-0b4eba57a5d3"
+  ]
+ },
+ {
+  "meaning": "seven",
+  "file": "seven.webp",
+  "alt": "The number 7 painted on a coloured square on the ground.",
+  "by": "Pablo Moratinos",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/767621e1bf/",
+  "word_ids": [
+   "844b2b58-5b76-49fd-b6f5-31b390174af1",
+   "135d2b35-0922-445e-af3c-1134f2e9f92e",
+   "8783aba5-c443-485c-ac54-c670095af505",
+   "0bed0206-9b3e-4d8f-a4b9-0d8cd0841829",
+   "70d1261d-0e8a-4244-89aa-631a127ca364",
+   "6220a824-e7c7-4ffb-96d6-dfbc92ef60e9"
+  ]
+ },
+ {
+  "meaning": "eight",
+  "file": "eight.webp",
+  "alt": "The number 8 painted on a coloured square on the ground.",
+  "by": "Pablo Moratinos",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/767621e1bf/",
+  "word_ids": [
+   "7363c67c-0232-4f22-8fd1-0ab84e8dcc87",
+   "ce434425-d238-42e3-98b7-e1ac39493dfd",
+   "139059ca-4bb1-4ab6-8851-acf03c3611bb",
+   "076a274e-3912-4290-aa8e-c0dd7308ccbe",
+   "7b6e39ce-7f8c-4885-8f57-644101681802",
+   "cb2aed9a-3f7a-4721-8d83-9cc6590daab1"
+  ]
+ },
+ {
+  "meaning": "nine",
+  "file": "nine.webp",
+  "alt": "The number 9 painted on a coloured square on the ground.",
+  "by": "Pablo Moratinos",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/767621e1bf/",
+  "word_ids": [
+   "0d20c6be-8680-462e-9236-f04f07314f29",
+   "75e9a762-695d-4a94-9af7-6e886c143215",
+   "5bec9b96-eb50-4a41-90da-0866f8bcd0a4",
+   "f96b5b79-cda8-47a2-9557-101326f6f0bc",
+   "fffe5561-408c-46fc-aaee-188690c30607",
+   "7e94ad7c-cd4e-43a2-8438-69a2368e1a16",
+   "d717d48e-c708-4be1-bbdc-0eeab2e87653"
+  ]
+ },
+ {
+  "meaning": "ten",
+  "file": "ten.webp",
+  "alt": "A sign showing the number 10.",
+  "by": "pbonahora",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/402674330d/",
+  "word_ids": [
+   "e3cc3666-a032-40d4-a610-1eca320abc9a",
+   "54d05203-0eac-4f79-b287-3eaf0b7c813e",
+   "d9988fb5-a760-4436-bcca-73256105ce22",
+   "05d3534f-d87d-4647-904a-0b7de3d980b7",
+   "16eaa7e8-cbdd-44a7-b2e2-9f93fdd7fcae",
+   "8152ff6d-52f3-4f32-832a-566e5ab8c6fd"
+  ]
+ },
+ {
+  "meaning": "laksa",
+  "file": "laksa.webp",
+  "alt": "A bowl of laksa noodles in red coconut soup.",
+  "by": "Kcdtsg",
+  "licence": "public domain",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Laksa.JPG",
+  "word_ids": [
+   "8787d8d6-b7a2-4601-9674-8de7c9efc288",
+   "440165a8-ce8b-4fce-8ede-c92bea4c7ac8",
+   "fbbdf239-bb44-4ad9-9ebc-a41459cc4f84"
+  ]
+ },
+ {
+  "meaning": "char kway teow",
+  "file": "char-kway-teow.webp",
+  "alt": "A plate of char kway teow, fried flat rice noodles.",
+  "by": "Elizetang",
+  "licence": "public domain",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Char_kway_teow.jpg",
+  "word_ids": [
+   "f601a240-e225-42cf-a230-d20ee2971c78",
+   "789a4faf-a715-4541-8944-ced350bd7625"
+  ]
+ },
+ {
+  "meaning": "hainanese chicken rice",
+  "file": "hainanese-chicken-rice.webp",
+  "alt": "A plate of chicken rice with sliced chicken and sauces.",
+  "by": "Syced",
+  "licence": "cc0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Singpore_style_chicken,_at_restaurant_in_Roppongi.jpg",
+  "word_ids": [
+   "8ce98b76-c617-4a68-b32a-5f8e400aaa31",
+   "2654a247-97a0-48d8-b412-6c7b40ae4c06"
+  ]
+ },
+ {
+  "meaning": "bak kut teh",
+  "file": "bak-kut-teh.webp",
+  "alt": "Claypots of bak kut teh with fried dough sticks.",
+  "by": "Jason Chuah",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/69564fa92f/",
+  "word_ids": [
+   "a1f8c5ca-d1cc-45b8-9e03-1cfbf7c4d149",
+   "8f03a149-ac33-4a65-bb2e-9310a70ec6e5",
+   "bcbf6f19-6441-44ee-ac63-a2eb08635b57"
+  ]
+ },
+ {
+  "meaning": "oyster omelette",
+  "file": "oyster-omelette.webp",
+  "alt": "An oyster omelette on a white plate.",
+  "by": "Raysonho @ Open Grid Scheduler / Grid Engine",
+  "licence": "cc0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:OysterOmeletteChiuChowBoy.JPG",
+  "word_ids": [
+   "f20a0a93-6203-4e3d-baec-6880d2be2441",
+   "dd42d5b4-061d-4519-ae75-577c5650bfde"
+  ]
+ },
+ {
+  "meaning": "steamed shrimp dumpling (dim sum)",
+  "file": "har-gow.webp",
+  "alt": "Steamed shrimp dumplings (har gow) in a bamboo basket.",
+  "by": "LAUSP Leuwm GFEZA",
+  "licence": "cc0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%AF%B6%E7%90%B3_Po_Lam_MCP_%E6%96%B0%E9%83%BD%E5%9F%8E%E4%B8%AD%E5%BF%83_Metro_City_Plaza_mall_One_shop_%E6%B5%B7%E6%B8%AF%E9%85%92%E5%AE%B6_Victoria_Harbour_Seafood_Restaurant_%E9%BB%9E%E5%BF%83_dim_sum_white_Shrimp_dumpling_%E8%9D%A6%E9%A4%83_Har_gow_January_2024_R12S_01.jpg",
+  "word_ids": [
+   "1b59e028-910a-47af-82dd-f6f72f5b1bba"
+  ]
+ },
+ {
+  "meaning": "rice noodle roll (dim sum)",
+  "file": "cheong-fun.webp",
+  "alt": "Steamed rice noodle rolls with sauce on a plate.",
+  "by": "Tomwsulcer",
+  "licence": "cc0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Dim_sum_dish_served_in_New_Jersey_restaurant_2.JPG",
+  "word_ids": [
+   "6b0afa51-58c2-48ca-ba22-6d58a332cb0c"
+  ]
+ },
+ {
+  "meaning": "fish ball",
+  "file": "fish-ball.webp",
+  "alt": "A pile of white fish balls.",
+  "by": "Fumikas Sagisavas",
+  "licence": "cc0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Fat_choy_fish_balls.jpg",
+  "word_ids": [
+   "4b9e54a6-c905-4ade-b2ad-02f5b4fad22b"
+  ]
+ },
+ {
+  "meaning": "marinated egg",
+  "file": "marinated-egg.webp",
+  "alt": "A brown braised egg on a plate of food.",
+  "by": "沈澄心",
+  "licence": "cc0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:%E7%A9%BA%E6%98%8E%E8%A5%BF%E8%B7%AF%E6%A1%82%E7%B2%89%E5%8F%8B%E8%AE%B0_%E5%8D%A4%E8%8F%9C%E7%B2%89.jpg",
+  "word_ids": [
+   "d529208d-a7cc-4fad-911d-61fa9501c1bc",
+   "64dbfb52-d65a-4518-80ce-81358d1b8b94"
+  ]
+ },
+ {
+  "meaning": "rice vermicelli",
+  "file": "rice-vermicelli.webp",
+  "alt": "A bundle of dry white rice vermicelli.",
+  "by": "Mathias Braux",
+  "licence": "public domain",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Picture_286_w.jpg",
+  "word_ids": [
+   "ae014e7f-16b4-47fa-b05c-ec3c7de17fe8",
+   "77904f8a-6995-41b1-afd6-d25085fdc212"
+  ]
+ },
+ {
+  "meaning": "home",
+  "file": "home.webp",
+  "alt": "Tall HDB flats in Singapore.",
+  "by": "Bernard Spragg. NZ from Christchurch, New Zealand",
+  "licence": "cc0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Apartment_living_Singapore._(17141963879).jpg",
+  "word_ids": [
+   "df354dd2-1753-497c-9a19-635336785361",
+   "e9fb0a93-cdcf-4f91-afbd-b3ebf3443e56",
+   "38edea5e-0849-4b20-a7a1-02d26005d064"
+  ]
+ },
+ {
+  "meaning": "street",
+  "file": "street.webp",
+  "alt": "A street in Singapore with flats at the end.",
+  "by": "KafleG",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5867cac92f/",
+  "word_ids": [
+   "c470d897-563c-45d7-9e0b-1842e981e8e4",
+   "aab959a8-9df2-4f5a-8799-049d756531bb"
+  ]
+ },
+ {
+  "meaning": "taxi",
+  "file": "taxi.webp",
+  "alt": "A lit taxi sign on the roof of a car.",
+  "by": "Peter Heeling",
+  "licence": "cc0",
+  "source": "skitterphoto",
+  "page": "https://skitterphoto.com/photos/4453/taxi-at-night",
+  "word_ids": [
+   "143af515-4a33-4966-9984-68deb4b6378a",
+   "97d93fee-44b0-40cd-91e8-d94661f2a8ae",
+   "d8b5013c-9bd8-40b3-9c84-6824a5352a5d",
+   "eaaac04a-0275-4dd5-8911-425fb64f6739",
+   "338e7d9e-887b-4f96-ab89-f2ea9ccf0ddd",
+   "2b4e252d-9841-4f28-b1d7-80523f0b0b5f"
+  ]
+ },
+ {
+  "meaning": "car; vehicle (childish/cute term)",
+  "file": "toy-car.webp",
+  "alt": "A red toy car.",
+  "by": "kevchin17",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5206b03b13/",
+  "word_ids": [
+   "75235faa-9c26-4dbe-865b-93d97c8dc638"
+  ]
+ },
+ {
+  "meaning": "ship",
+  "file": "ship.webp",
+  "alt": "A large passenger ship at a pier.",
+  "by": "Hannah Kao",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/865d24ca08/",
+  "word_ids": [
+   "816bc501-1f88-440e-bd76-34ce200ab711",
+   "17112321-c739-4ca3-af31-3e8246cbabd9"
+  ]
+ },
+ {
+  "meaning": "white",
+  "file": "white.webp",
+  "alt": "A plain white painted wall.",
+  "by": "Nahuai Badiola",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/416a2a75da/",
+  "word_ids": [
+   "c2960ebf-ce75-47da-81cf-75233804327e",
+   "71839017-9d20-4caa-ba0f-a295eebd8e68",
+   "41054e8e-df4e-42c1-8b06-09a9848f658d",
+   "eac1a608-6b17-4a02-8abd-df1710a9d19a",
+   "66408d0e-47a9-4135-a3d0-85da17b8b854"
+  ]
+ },
+ {
+  "meaning": "orange",
+  "file": "orange.webp",
+  "alt": "A plain orange painted wall.",
+  "by": "Maarten van den Heuvel mvdheuvel",
+  "licence": "cc0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Claustro_De_Santo_Domingo,_Cartagena,_Colombia_(Unsplash).jpg",
+  "word_ids": [
+   "a8d7824c-a295-41be-949a-cb40722fae93",
+   "8e30c562-4016-40ba-a07c-5e688ee2367a",
+   "45bf7ffd-3357-49e9-9f8d-ff716908b643",
+   "6adce4ba-1f06-4e65-9db3-a83274a40e96",
+   "c543aa0d-47d8-44db-be9b-b7eaa5fbdc10"
+  ]
+ },
+ {
+  "meaning": "yellow",
+  "file": "yellow.webp",
+  "alt": "A surface painted plain yellow.",
+  "by": "Pablo Moratinos",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/767621e1bf/",
+  "word_ids": [
+   "3ce3bc02-377b-4b61-b978-aa5bd0b7e3d7",
+   "f951467d-7c06-4505-a5d9-41bc7c50777c",
+   "76b6458f-7111-4d7e-9379-35ab4bfc4d65",
+   "e55260ed-6581-4629-9796-f99da839cd25",
+   "0f922f44-6a26-47fe-8e7d-661d16406581"
+  ]
+ },
+ {
+  "meaning": "pink",
+  "file": "pink.webp",
+  "alt": "A surface painted plain pink.",
+  "by": "Pablo Moratinos",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/767621e1bf/",
+  "word_ids": [
+   "b9bddb99-cc14-4ee4-95d5-6f6d6afc09e6",
+   "9787fe3d-eabb-48ef-a3ce-a7b27f01b9bd",
+   "c2d582cc-84dd-458b-8f75-d4bea2c30b26",
+   "a088cfef-a01b-499d-a0a4-4a8031eee582",
+   "37a90b7f-626a-4a30-9f74-42ea16791edb"
+  ]
+ },
+ {
+  "meaning": "what time",
+  "file": "what-time.webp",
+  "alt": "A round wall clock.",
+  "by": "Rutvik Bhambhi",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/2467dc2406/",
+  "word_ids": [
+   "cdf0e3c0-a062-412a-9e72-01d87be7fdea"
+  ]
+ },
+ {
+  "meaning": "lamp; light",
+  "file": "lamp.webp",
+  "alt": "A lit ceiling lamp.",
+  "by": "Mohammed Kateregga",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6796ad226c/",
+  "word_ids": [
+   "c765a00b-d126-4c3b-b489-05cf71cf329c"
+  ]
+ },
+ {
+  "meaning": "sleep in bed",
+  "file": "sleep-in-bed.webp",
+  "alt": "A bed with a white quilt.",
+  "by": "Carlos Moreno",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/226ae161ca/",
+  "word_ids": [
+   "dc01a122-171e-4005-ae6f-00d30ba9fba0"
+  ]
+ },
+ {
+  "meaning": "cook",
+  "file": "cook.webp",
+  "alt": "Food cooking in a frying pan with a wooden spatula.",
+  "by": "Yam B Chhetri",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/747665d89d/",
+  "word_ids": [
+   "e8be360e-c5f4-4fd1-879c-0c83f6360fc5"
+  ]
+ },
+ {
+  "meaning": "to wrap up; to take away (food)",
+  "file": "takeaway.webp",
+  "alt": "Food packed in a takeaway box.",
+  "by": "Andy González Jiménez",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/10006b224e/",
+  "word_ids": [
+   "ba4c3be9-2b16-4743-b759-35b6125d2f6d",
+   "bfa06deb-0d59-445e-a660-b75d5c67e90b"
+  ]
+ },
+ {
+  "meaning": "wallet; purse",
+  "file": "wallet.webp",
+  "alt": "A brown leather wallet with some coins.",
+  "by": "Peter Heeling",
+  "licence": "cc0",
+  "source": "skitterphoto",
+  "page": "https://skitterphoto.com/photos/4567/wallet-with-coins",
+  "word_ids": [
+   "bb63bd96-0e9d-4283-93d5-776c0b465dc8"
+  ]
+ },
+ {
+  "meaning": "two people; a couple",
+  "file": "two-people.webp",
+  "alt": "Two people walking on a beach, seen from behind.",
+  "by": "Nilo Velez",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/995678e0b4/",
+  "word_ids": [
+   "18c18feb-b4d5-4607-84f3-4a6272242995",
+   "9c9a7b54-d2b7-4059-8c2f-1253bf3b998e"
+  ]
+ },
+ {
+  "meaning": "to walk",
+  "file": "to-walk.webp",
+  "alt": "A man walking along a path, seen from behind.",
+  "by": "Yam B Chhetri",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/656b2279d6/",
+  "word_ids": [
+   "e5e4d34e-bfcc-48e6-9778-e20bf939f149"
+  ]
+ },
+ {
+  "meaning": "worker; laborer; construction worker",
+  "file": "construction-worker.webp",
+  "alt": "Two workers in hard hats, seen from behind.",
+  "by": "vatoyiit",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/12664ef761/",
+  "word_ids": [
+   "53f6eb3a-3539-44c7-8d45-5fde40dcefd0"
+  ]
+ },
+ {
+  "meaning": "mountain; hill (used in place names)",
+  "file": "mountain-2.webp",
+  "alt": "Tall mountains under a blue sky.",
+  "by": "sarthakdhonchak",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/8466b1ce02/",
+  "word_ids": [
+   "4b58455b-4999-4a43-be28-2a8e66807780"
+  ]
+ },
+ {
+  "meaning": "eye",
+  "file": "eye.webp",
+  "alt": "A close-up of a human eye.",
+  "by": "Brazilianboy94",
+  "licence": "cc0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Ambereye2.jpg",
+  "word_ids": [
+   "1183ebb1-f40b-412e-a3f7-b2ea070ac31f",
+   "2ee96f21-8054-4c77-b7f2-182fac5c7918",
+   "db6a4078-ff05-4cbb-bf6f-fc2fab531ccc",
+   "356879a2-a4d8-4044-a3d8-bee6837e6ff7",
+   "3b510a75-0d57-409b-8c19-5fb3e0eaa334"
+  ]
+ },
+ {
+  "meaning": "milk",
+  "file": "milk.webp",
+  "alt": "A glass of milk.",
+  "by": "Jgaste16",
+  "licence": "cc0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Animal_Based.jpg",
+  "word_ids": [
+   "b270e159-b62a-4283-9ce0-9a9bc50bdc26",
+   "5b2f2419-f300-4b14-b3d7-08c17ff6e1b7",
+   "29ccfa29-9dda-4b54-8539-1955070257fd",
+   "673a83c5-d846-4eb5-97f3-73337ab1f3ff",
+   "b5a5ab86-d159-4c36-9bf0-cad7606ac0ec"
+  ]
+ },
+ {
+  "meaning": "sweep",
+  "file": "sweep.webp",
+  "alt": "A broom for sweeping.",
+  "by": "Yoshibay",
+  "licence": "public domain",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:20140418_broom.jpg",
+  "word_ids": [
+   "d7dd3107-2475-43dd-b0ba-0bf89207227f"
+  ]
+ },
+ {
+  "meaning": "to run",
+  "file": "to-run.webp",
+  "alt": "A man jogging, seen from behind.",
+  "by": "Nilo Velez",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/507678c24f/",
+  "word_ids": [
+   "4b64b724-a252-4b3e-8321-699cbe76e8e7"
+  ]
+ },
+ {
+  "meaning": "to save money",
+  "file": "piggy-bank.webp",
+  "alt": "A red piggy bank.",
+  "by": "appealdahal",
+  "licence": "cc0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/612692cdc3/",
+  "word_ids": [
+   "72305d01-8977-4da4-b35e-f488b66fc761"
+  ]
+ },
+ {
+  "meaning": "spoon",
+  "file": "spoon.webp",
+  "alt": "Two Chinese soup spoons.",
+  "by": "",
+  "licence": "public domain",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Chinese_spoons.jpg",
+  "word_ids": [
+   "ad9d3899-c58b-4418-b638-09654450964a",
+   "7a8c96fe-e7bd-4078-bf62-31dd147a671f"
+  ]
+ },
+ {
+  "meaning": "hawker centre",
+  "file": "hawker-centre.webp",
+  "alt": "A busy hawker centre in Singapore with food stalls.",
+  "by": "Ypsilon from Finland",
+  "licence": "cc0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Lunch_time_at_Maxwell_Food_Centre.JPG",
+  "word_ids": [
+   "b637b12d-3921-4308-93bc-1e06a0796e31",
+   "3a4bfbbe-8cf6-4519-a0bc-b4bbd6c97b35"
+  ]
+ },
+ {
+  "meaning": "wonton; dumpling in soup",
+  "file": "wonton.webp",
+  "alt": "A bowl of soup with wontons.",
+  "by": "妖精書士",
+  "licence": "cc0",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Sanma-wonton-men_by_Gyokusentei.jpg",
+  "word_ids": [
+   "ba208141-ab51-430c-bee9-46800d96f3ec"
+  ]
+ },
+ {
+  "meaning": "red braised pork",
+  "file": "braised-pork.webp",
+  "alt": "A piece of braised pork belly in a bowl.",
+  "by": "Archon6812",
+  "licence": "public domain",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:BCfood12.JPG",
+  "word_ids": [
+   "95a7c13c-5a01-4491-a048-8ee14518d8fe",
+   "a134046c-3ec7-46ce-80c5-ce1318f3d9c2"
+  ]
+ },
+ {
+  "meaning": "mosquito net",
+  "file": "mosquito-net.webp",
+  "alt": "A bed covered by a white mosquito net.",
+  "by": "Carol M. Highsmith",
+  "licence": "public domain",
+  "source": "wikimedia",
+  "page": "https://commons.wikimedia.org/wiki/File:Bedroom_with_mosquito_netting,_San_Francisco_Plantation_House,_Louisiana,_2021.jpg",
+  "word_ids": [
+   "18a532a0-a6f9-4c2d-ab79-68f62b78f792"
   ]
  }
 ]
