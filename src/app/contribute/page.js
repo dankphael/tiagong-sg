@@ -313,7 +313,7 @@ export default function ContributePage({ searchParams }) {
                   })}
                 </ul>
                 {submissions.length > 8 && !showAll && (
-                  <button type="button" className="btn-secondary" style={{ marginTop: 12 }} onClick={() => setShowAll(true)}>Show all {submissions.length}</button>
+                  <button type="button" className="btn-secondary" style={{ marginTop: 12, fontSize: "1rem" }} onClick={() => setShowAll(true)}>Show all {submissions.length}</button>
                 )}
               </>
             )}
@@ -367,7 +367,7 @@ export default function ContributePage({ searchParams }) {
                   <label htmlFor="ca-huay-kuan" style={{ display: "block", fontSize: "1rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Huay kuan affiliation (optional)</label>
                   <input id="ca-huay-kuan" type="text" value={applicationForm.huayKuan} onChange={e => setApplicationForm(f => ({ ...f, huayKuan: e.target.value }))} className="input" />
                 </div>
-                <button className="btn-primary" onClick={submitApplication} disabled={submittingApplication} style={{ width: "100%" }}>
+                <button className="btn-primary" onClick={submitApplication} disabled={submittingApplication} style={{ width: "100%", fontSize: "1rem" }}>
                   {submittingApplication ? "Submitting..." : "Apply to Become a Custodian"}
                 </button>
               </>

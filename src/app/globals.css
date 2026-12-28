@@ -1391,6 +1391,7 @@ body:has([aria-modal="true"]) .name-card { display: none; }
 .edit-label span { font-weight: 400; color: var(--ink-2); }
 .edit-help { margin-top: 4px; font-size: 1rem; color: var(--ink-2); }
 .edit-form .input { border-radius: var(--radius-word-inner); }
+.edit-form select.input { appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%231B1511' stroke-width='2'%3E%3Cpath d='m2 2 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
 .edit-form .name-preview p { font-size: 1rem; }
 .edit-form textarea { resize: vertical; }
 .edit-at { position: relative; }
