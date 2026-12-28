@@ -25,7 +25,7 @@
   "alt": "A bowl of white rice",
   "title": "Free steamed rice bowl, sesame",
   "by": null,
-  "licence": "cc0",
+  "licence": "CC0",
   "source": "rawpixel",
   "page": "https://www.rawpixel.com/image/5904594/photo-image-public-domain-sunlight-summer"
  },
@@ -35,7 +35,7 @@
   "alt": "A plate of fried noodles",
   "title": "Stir-fried noodles with vegetables on a blue-patterned plate, held outdoors.",
   "by": "Syed Barekul Islam",
-  "licence": "cc0",
+  "licence": "CC0",
   "source": "wordpress",
   "page": "https://wordpress.org/photos/photo/7526a8031c/"
  },
@@ -55,7 +55,7 @@
   "alt": "Bok choy on a board",
   "title": "Shanghai Bok Choy",
   "by": "Dennis S. Hurd",
-  "licence": "cc0",
+  "licence": "CC0",
   "source": "flickr",
   "page": "https://www.flickr.com/photos/43296902@N00/47967431232"
  },
@@ -65,8 +65,213 @@
   "alt": "White eggs in a tray",
   "title": "056 The 70+ Gram Dinosaur Egg Versus A 60+ Gram Extra Large Chicken Egg",
   "by": "The Fun Chronicles",
-  "licence": "cc0",
+  "licence": "CC0",
   "source": "flickr",
   "page": "https://www.flickr.com/photos/196406308@N04/52324000150"
+ },
+ {
+  "meaning": "bicycle",
+  "file": "bicycle.webp",
+  "alt": "A blue bicycle parked on a path",
+  "by": "Juan Ramón Morales Núñez",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6466ad4ade/"
+ },
+ {
+  "meaning": "bird",
+  "file": "bird.webp",
+  "alt": "A myna standing in grass",
+  "by": "Bigul Malayi",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/9496aca8fc/"
+ },
+ {
+  "meaning": "cat",
+  "file": "cat.webp",
+  "alt": "An orange and white cat on a pavement",
+  "by": "Yam B Chhetri",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/756abf4d8c/"
+ },
+ {
+  "meaning": "chicken",
+  "file": "chicken-animal.webp",
+  "alt": "A speckled hen standing outdoors",
+  "by": "Faisal Ahammad",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/31769dd021/",
+  "word_ids": [
+   "232fdba0-a7d2-4b70-a65c-49a2e814aaf0",
+   "9566504e-82b5-4109-8124-016cc308e2e1"
+  ]
+ },
+ {
+  "meaning": "juice",
+  "file": "juice.webp",
+  "alt": "A glass of orange juice",
+  "by": "Raju Alam",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/60679c9348/"
+ },
+ {
+  "meaning": "beer",
+  "file": "beer.webp",
+  "alt": "A glass of beer with foam on top",
+  "by": "Yam B Chhetri",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7169387d14/"
+ },
+ {
+  "meaning": "wine",
+  "file": "wine.webp",
+  "alt": "A glass of red wine held up at dusk",
+  "by": "spinkay17",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/8616b11103/"
+ },
+ {
+  "meaning": "hand",
+  "file": "hand.webp",
+  "alt": "An open hand, palm up",
+  "by": "rubyojha",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/43069730b5/"
+ },
+ {
+  "meaning": "cow",
+  "file": "cow.webp",
+  "alt": "A grey cow standing in a field",
+  "by": "sorozco2006",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5536b0b528/"
+ },
+ {
+  "meaning": "crab",
+  "file": "crab.webp",
+  "alt": "A brown crab on a rock",
+  "by": "Sakshyam Sapkota",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/3706ae05d9/"
+ },
+ {
+  "meaning": "shrimp",
+  "file": "shrimp.webp",
+  "alt": "Fresh prawns on a banana leaf",
+  "by": "Bigul Malayi",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/8469734b91/"
+ },
+ {
+  "meaning": "dog",
+  "file": "dog.webp",
+  "alt": "A brown and black dog sitting down",
+  "by": "kennethsalazar1",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/1016af6824/"
+ },
+ {
+  "meaning": "spicy",
+  "file": "spicy.webp",
+  "alt": "A pile of small green chillies",
+  "by": "Bigul Malayi",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5546ab6ad9/"
+ },
+ {
+  "meaning": "tofu",
+  "file": "tofu.webp",
+  "alt": "Cubes of tofu on a plate",
+  "by": "Faisal Ahammad",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6926adf081/"
+ },
+ {
+  "meaning": "bread",
+  "file": "bread.webp",
+  "alt": "Slices of white bread on a plate",
+  "by": "Vishnu Chandra",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7936a2a4f9/"
+ },
+ {
+  "meaning": "beach",
+  "file": "beach.webp",
+  "alt": "A beach on Sentosa",
+  "by": "Akramul Hasan",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/66565be8de/"
+ },
+ {
+  "meaning": "bridge",
+  "file": "bridge.webp",
+  "alt": "A lit bridge at Marina Bay at night",
+  "by": "Akramul Hasan",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7365be94a9/"
+ },
+ {
+  "meaning": "park",
+  "file": "park.webp",
+  "alt": "A neighbourhood park in Singapore",
+  "by": "KafleG",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/6655839884/"
+ },
+ {
+  "meaning": "garlic",
+  "file": "garlic.webp",
+  "alt": "A heap of garlic cloves",
+  "by": "Bigul Malayi",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/446690ecf5/"
+ },
+ {
+  "meaning": "horse",
+  "file": "horse.webp",
+  "alt": "A brown horse in a field",
+  "by": "kemblystefy",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/5656b1f5c7/"
+ },
+ {
+  "meaning": "flower",
+  "file": "flower.webp",
+  "alt": "A white frangipani flower",
+  "by": "Mohammed Kateregga",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/7576ad49fc/"
+ },
+ {
+  "meaning": "stairs",
+  "file": "stairs.webp",
+  "alt": "Wooden stairs with handrails",
+  "by": "CHiSA",
+  "licence": "CC0",
+  "source": "wordpress",
+  "page": "https://wordpress.org/photos/photo/3226b239bc/",
+  "word_ids": [
+   "4d66e2a9-8523-4926-ab56-572529300cce"
+  ]
  }
 ]
