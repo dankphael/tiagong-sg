@@ -491,6 +491,8 @@ main:has(> .flush-footer:last-child, > :last-child > .flush-footer:last-child) +
 .lockup-name { display: block; font-family: var(--font-serif); font-size: min(1.25rem, 22px); font-weight: 600; color: var(--on-dark); }
 .lockup-cn { display: block; font-family: var(--font-chinese-display); font-size: min(0.8125rem, 16px); letter-spacing: 0.3em; color: var(--gold-light); } /* small ok */
 
+/* The smallest phones: the menu button stays on the screen. */
+@media (max-width: 359px) { .site-nav.site-nav { gap: 8px; padding: 0 10px; } .nav-cta-slot { min-width: 80px; } .nav-cta { padding: 0 10px; } }
 @media (max-width: 767px) {
   /* Nav */
   .site-nav { height: 56px; padding: 0 16px; }
