@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import SubmissionReviewCard from "@/components/SubmissionReviewCard";
-import Signboard from "@/components/Signboard";
+import Masthead from "@/components/Masthead";
 import CheckWordsCard from "@/components/check/CheckWordsCard";
 import Image from "next/image";
 
@@ -71,10 +71,10 @@ export default function CustodianPage() {
 
   if (!isCustodian) {
     return (
-      <div style={{ maxWidth: 900, margin: "0 auto", padding: "48px 20px 0" }} className="fade-up">
+      <div style={{ maxWidth: 900, margin: "0 auto", padding: "48px 20px 0" }}>
         <div className="art-panel">
           <div className="art-panel-img">
-            <Image src="/images/page-custodian.webp" alt="" fill sizes="(max-width: 640px) 100vw, 450px" />
+            <Image src="/images/page-custodian.webp" alt="" fill sizes="(max-width: 640px) 100vw, 450px" preload />
           </div>
           <div className="art-panel-body">
             <div className="eyebrow">Language Custodians</div>
@@ -90,18 +90,18 @@ export default function CustodianPage() {
   }
 
   return (
-    <div style={{ maxWidth: 780, margin: "0 auto", padding: "48px 24px" }} className="fade-up">
+    <div style={{ maxWidth: 780, margin: "0 auto", padding: "48px 24px" }}>
       <CheckWordsCard style={{ marginTop: 0 }} />
       <Link href="/custodian/listen" className="card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 56, padding: "14px 18px", margin: "0 0 20px", textDecoration: "none", color: "var(--color-ink, #1B1511)", fontSize: "1.0625rem", fontWeight: 600 }}>
         <span>Listen to new recordings: {guestRecordingOn() ? "family links and guests" : "family links"}, one at a time</span><span aria-hidden="true">→</span>
       </Link>
 
-      <Signboard className="page-signboard" chinese="审核" eyebrow="Custodian console" title="Review queue" align="left">
+      <Masthead title="Review queue" chinese="审核">
         Reviewing {currentUser.custodianDialects?.length > 0 ? currentUser.custodianDialects.join(", ") : "all dialects (admin)"} · <strong>{queue.length} pending</strong>
-        <div style={{ fontSize: "0.875rem", marginTop: 6, color: "var(--color-on-dark-muted)" }}>
+        <div style={{ fontSize: "0.875rem", marginTop: 6, color: "var(--ink-3)" }}>
           Pronunciations, meanings, examples and corrections publish instantly and are settled by community votes. This queue is just new-word submissions (which create a new dictionary card) and flagged problems. You can also remove any published contribution from its entry in the Dictionary.
         </div>
-      </Signboard>
+      </Masthead>
 
       {queue.length === 0 ? (
         <div style={{ textAlign: "center", padding: "60px 24px", color: "var(--color-text-muted)" }}>

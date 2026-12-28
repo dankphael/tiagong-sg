@@ -2,15 +2,17 @@ import { query, withTransaction } from '@/lib/db';
 import { requireActiveAuth } from '@/lib/auth';
 import { ageSql, ADULT_AGE } from '@/lib/age';
 import {
-  newToken, hashToken, pickWords, wordCard, PLACE_MAX, creditFor, LINK_DAYS, MAX_CLIPS, OPEN_LINKS_PER_MAKER, LINKS_PER_DAY,
+  newToken, hashToken, pickWords, chosenWords, wordCard, PLACE_MAX, creditFor, LINK_DAYS, MAX_CLIPS, OPEN_LINKS_PER_MAKER, LINKS_PER_DAY,
 } from '@/lib/familyLink';
 
 // Family Recording Links (ops/tech/family-link.md).
-// POST {dialect, label?, creditMaker?} → makes a link; the token is returned
-//   once and only its hash is stored.
+// POST {dialect, label?, creditMaker?, wordIds? | wordCount?} → makes a link;
+//   the token is returned once and only its hash is stored. wordIds are the
+//   words to ask for; without them we pick wordCount words (default 40).
 // POST {replaces: <link id>, label?} → "Next person": closes that link and
 //   opens a new one with the same dialect and credit choice. The label,
 //   nickname and answers belong to the last speaker, so none carry over.
+//   A short link keeps its words; a full one gets a fresh pick.
 //   If a new link can't be made, the old one stays open.
 // GET → the member's links and every clip recorded through them.
 
@@ -24,7 +26,7 @@ export async function POST(req) {
     let old = null;
     if (body.replaces != null) {
       old = Number.isInteger(body.replaces) ? (await query(
-        `SELECT id, dialect, credit_maker, credit_place FROM family_links
+        `SELECT id, dialect, credit_maker, credit_place, word_ids FROM family_links
           WHERE id = $1 AND maker_id = $2 AND closed_at IS NULL`,
         [body.replaces, decoded.userId]
       )).rows[0] : null;
@@ -69,7 +71,10 @@ export async function POST(req) {
       }, { status: 429 });
     }
 
-    const words = await pickWords(dialect);
+    const count = Number.isInteger(body.wordCount) ? Math.min(MAX_CLIPS, Math.max(1, body.wordCount)) : MAX_CLIPS;
+    const chosen = old ? (old.word_ids.length < MAX_CLIPS ? old.word_ids : null) : body.wordIds;
+    const words = chosen != null ? chosenWords(chosen, dialect) : await pickWords(dialect, count);
+    if (!words) return Response.json({ error: 'One of those words isn\'t in the dictionary for this dialect. Choose the words again.' }, { status: 400 });
     if (words.length === 0) {
       return Response.json({ error: 'Every word in this dialect already has a recording. Thank you!' }, { status: 409 });
     }

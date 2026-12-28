@@ -3,6 +3,9 @@
 // name. Used everywhere a member's name is shown publicly
 // (activity feed, leaderboards, Founding Contributors, recording and
 // comment credits, member page). See the 20261221 migration.
+// The family name is only ever for signed-in members, even in a full name
+// (owner's rule, 2026-12-23): pass { signedIn: true } to get it. Everyone
+// else, and anything saved or cached for everyone, gets the first name.
 
 export const CREDIT_MODES = ["first", "full", "alias", "none"];
 export const ALIAS_MAX = 40;
@@ -24,12 +27,12 @@ export function creditMode(row) {
   return m === "full" ? "full" : "first";
 }
 
-export function publicName(row, fallback = "A community member") {
+export function publicName(row, fallback = "A community member", { signedIn = false } = {}) {
   if (!row) return fallback;
   const mode = creditMode(row);
   if (mode === "none") return fallback;
   if (mode === "alias") return row.credit_alias.trim();
-  const last = mode === "full" ? row.last_name || "" : "";
+  const last = mode === "full" && signedIn ? row.last_name || "" : "";
   return `${row.first_name || ""} ${last}`.trim() || fallback;
 }
 

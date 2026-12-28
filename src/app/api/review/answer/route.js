@@ -5,7 +5,7 @@ import { assertUnderLimit } from '@/lib/rateLimit';
 import { safely } from '@/lib/savepoint';
 import { keepStreak } from '@/lib/streak';
 import { insertVariant, resolveContributorName } from '@/lib/variants';
-import { awardSubmitXp } from '@/lib/contribXp';
+import { awardSubmitXp, awardCheckXp } from '@/lib/contribXp';
 import { normalizeAudioMimeType, validateAudioFields } from '@/lib/audioUpload';
 import { ANSWERS, PROBLEMS, REVIEW_XP, REVIEWS_PER_DAY, getEntry, entryHash } from '@/lib/review';
 
@@ -21,7 +21,7 @@ import { ANSWERS, PROBLEMS, REVIEW_XP, REVIEWS_PER_DAY, getEntry, entryHash } fr
 //   checker said learners may hear their voice AND is known to be 18+.
 //   Otherwise it's saved 'review_only': custodians of that dialect can hear
 //   it, the public never can.
-// - 5 XP per check, and the day counts for the streak.
+// - REVIEW_XP per check, as Builder points, up to DAILY_CHECK_XP_CAP a day, and the day counts for the streak.
 export async function POST(req) {
   const { error, status, decoded } = await requireActiveAuth(req);
   if (error) return Response.json({ error }, { status });
@@ -103,11 +103,10 @@ export async function POST(req) {
       );
       const reviewId = r.rows[0].id;
 
-      await client.query(`UPDATE users SET xp = xp + $1 WHERE id = $2`, [REVIEW_XP, userId]);
-      await client.query(`INSERT INTO xp_events (user_id, amount, source) VALUES ($1, $2, $3)`, [userId, REVIEW_XP, `review:${reviewId}`]);
+      const xpAwarded = await awardCheckXp(client, userId, reviewId, REVIEW_XP);
       await safely(client, 'streak', () => keepStreak((t, p) => client.query(t, p), userId), null);
 
-      return { id: reviewId, counted, recordingId, recordingPublic, xpAwarded: REVIEW_XP };
+      return { id: reviewId, counted, recordingId, recordingPublic, xpAwarded };
     });
 
     return Response.json(saved, { status: 201 });

@@ -11,6 +11,7 @@
 import { createRequire } from 'node:module';
 const jwt = createRequire(import.meta.url)('jsonwebtoken');
 const { default: pg } = await import('pg');
+const { memberIdFromCode } = await import('../src/lib/memberCode.js');
 const { sprintRecordings } = await import('../src/lib/sprintRecordings.js');
 
 const SITE = process.env.SITE || 'http://localhost:3124';
@@ -87,7 +88,7 @@ async function expectPrivate(what, c) {
     ok(!shown && [401, 403].includes(await audioStatus(c)), `${what}, ${when}: not in any feed, audio refused`);
   }
 }
-const isFounder = f => f.some(x => x.userId === maker.id || x.name === fullName);
+const isFounder = f => f.some(x => memberIdFromCode(x.userId) === maker.id || x.name === fullName);
 
 try {
   await mode('full');
@@ -99,7 +100,7 @@ try {
   await expectCredit('place credit', await clip({ place: 'Bedok AAC' }), 'Recorded at Bedok AAC');
   await expectCredit('nickname', await clip({}, 'Ah Huat'), 'Ah Huat (A tiagongSG family)');
   const named = await clip({ creditMaker: true });
-  await expectCredit("maker's family credit", named, `${fullName}'s family`);
+  await expectCredit("maker's family credit", named, `${maker.first_name}'s family`); // never the family name
   ok(isFounder((await seen(named)).founders), "maker's family credit: counts for Founding Contributors");
   await mode('alias');
   await expectCredit('maker uses a nickname', await clip({ creditMaker: true }), "Kopi Kaki's family");

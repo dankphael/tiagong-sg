@@ -7,7 +7,7 @@ export const metadata = { title: "You're offline — tiagongSG", robots: { index
 export default function OfflinePage() {
   return (
     <div style={{ maxWidth: 520, margin: "0 auto", padding: "64px 24px", textAlign: "center" }}>
-      <Image src="/icons/icon-192.png" alt="" width={88} height={88} style={{ borderRadius: 20, marginBottom: 20 }} />
+      <Image src="/icons/icon-192.png" alt="" width={88} height={88} style={{ borderRadius: "var(--radius-sharp)", marginBottom: 20 }} />
       <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.875rem", margin: "0 0 12px" }}>No internet connection</h1>
       <p style={{ fontSize: "1.0625rem", lineHeight: 1.6, color: "var(--color-text-secondary)", margin: "0 0 24px" }}>
         This page hasn&apos;t been saved on your phone yet. Pages you&apos;ve opened before still work,

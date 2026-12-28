@@ -61,7 +61,7 @@ export default function VoiceSetting() {
             </button>
           )}
           {hasPublic && asking && (
-            <div role="alertdialog" aria-labelledby="hide-old" aria-describedby="hide-old-what" style={{ padding: 14, borderRadius: 12, background: "#FDF1EF", border: "2px solid #A3271F", marginTop: 12 }}>
+            <div role="alertdialog" aria-labelledby="hide-old" aria-describedby="hide-old-what" style={{ padding: "14px 0", borderBlock: "1px solid #A3271F", marginTop: 12 }}>
               <p id="hide-old" style={{ margin: "0 0 8px", fontSize: "1.125rem", fontWeight: 700, lineHeight: 1.45 }}><span lang="zh-Hans" style={zh}>要让您以前的录音不再公开吗？</span>Make your old recordings private?</p>
               <p id="hide-old-what" style={{ margin: "0 0 12px", fontSize: "1.0625rem", lineHeight: 1.5 }}>
                 <span lang="zh-Hans" style={zh}>以后只有您自己和检查的人能听到。这些录音不能再改回公开。别人用您的链接录的音不受影响。</span>
@@ -88,7 +88,7 @@ export default function VoiceSetting() {
             <p className="credit-name-help"><span lang="zh-Hans" style={zh}>如果改成“可以”，只有新的录音会公开。以前的录音还是不公开。</span>If you change to Yes, only new recordings are public. Earlier ones stay private.</p>
           )}
           {asking && (
-            <div role="alertdialog" aria-labelledby="voice-no" style={{ padding: 14, borderRadius: 12, background: "#FDF1EF", border: "2px solid #A3271F", marginTop: 8 }}>
+            <div role="alertdialog" aria-labelledby="voice-no" style={{ padding: "14px 0", borderBlock: "1px solid #A3271F", marginTop: 8 }}>
               <p id="voice-no" style={{ margin: "0 0 12px", fontSize: "1.0625rem", lineHeight: 1.5 }}>
                 <strong lang="zh-Hans" style={zh}>您以前的录音也不会再公开。以后就算改回“可以”，这些录音也不会再公开。别人用您的链接录的音不受影响。</strong>
                 The recordings you&apos;ve already made stop being public too. If you change back to Yes later, they stay private. Recordings other people made through your links don&apos;t change.

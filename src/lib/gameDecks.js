@@ -18,55 +18,57 @@ const EXTRA_CARDS_MAP = {
 
 const SPEED_CATS = ["greetings", "numbers", "food", "verbs", "family", "emotions", "hawker", "travel", "body", "time", "daily_life"];
 
-// Flashcard deck: hardcoded lessons + dictionary words with full rich data.
-// Dictionary-only topics with fewer cards than this (some have one word:
-// Questions, Comparison, Singapore, Appearance) are shown as one "More words"
-// deck instead of a row of one-card topics. Lesson topics are never merged.
-export const MIXED_TOPIC = "more_words";
-export const SMALL_TOPIC_MIN = 6;
+// Topics too small to be a deck join a bigger one (the CLO's list, Dec 2026).
+// The first group always joins; the second only in a dialect where the topic
+// has fewer than MIN_TOPIC cards.
+const TOPIC_PARENTS = {
+  introduction: "greetings",
+  interrogative: "daily_life", price: "daily_life", comparison: "daily_life", age: "daily_life", size: "daily_life",
+  appearance: "person", gender: "person", relationship: "person", profession: "person", personality: "person", culture: "person",
+  exclamation: "emotions", singapore: "food", transport: "travel",
+};
+const SMALL_TOPIC_PARENTS = { animal: "daily_life", place: "travel", taste: "food", hawker: "food", verbs: "daily_life" };
+export const MIN_TOPIC = 8;
 
-export function smallTopicIds(apiWords, dialectId) {
-  if (!dialectId) return new Set();
-  const lessonTopics = new Set(categories.map(c => c.id));
-  const counts = {};
-  for (const w of apiWords) {
-    if (w.dialect !== dialectId) continue;
-    for (const t of w.tags || []) if (!lessonTopics.has(t)) counts[t] = (counts[t] || 0) + 1;
+// Lesson phrases first, each with what the dictionary knows about it, then the
+// dictionary's other words. A word in two joined topics is one card.
+function deckFor(dictWords, dialectId, catIds) {
+  const cards = [], used = new Set();
+  const dict = dictWords.filter(w => (w.tags || []).some(t => catIds.includes(t)));
+  for (const cat of catIds) {
+    for (const sc of lessons[dialectId]?.[cat] || []) {
+      if (used.has(sc.phrase)) continue;
+      used.add(sc.phrase);
+      const match = dict.find(d => d.headword?.romanized === sc.phrase);
+      cards.push(match
+        ? { ...dictionaryCard(match), phrase: sc.phrase, chinese: sc.chinese, meaning: sc.meaning, romanisation: sc.romanisation, checked: sc.checked, lessonTopic: cat }
+        : { ...sc, ipa: '', pos: '', examples: [], frequency: 'common', register: 'informal', fromDictionary: false, staticSource: 'lessons', lessonTopic: cat });
+    }
   }
-  return new Set(Object.keys(counts).filter(t => counts[t] < SMALL_TOPIC_MIN));
+  return [...cards, ...dict.filter(d => !used.has(d.headword?.romanized)).map(dictionaryCard)];
+}
+
+// Every topic of a dialect and its cards: Map(topic id → cards). The topic row
+// and the games all read this, so a count can't differ from its deck.
+const topicCache = new WeakMap();
+export function topicDecks(apiWords, dialectId) {
+  if (!topicCache.has(apiWords)) topicCache.set(apiWords, {});
+  const cached = topicCache.get(apiWords);
+  if (cached[dialectId]) return cached[dialectId];
+  const words = apiWords.filter(w => w.dialect === dialectId);
+  const groups = new Map();
+  const join = (into, ids) => groups.set(into, [...new Set([...(groups.get(into) || [into]), ...ids])]);
+  for (const id of [...Object.keys(lessons[dialectId] || {}), ...words.flatMap(w => w.tags || [])]) join(TOPIC_PARENTS[id] || id, [id]);
+  for (const [id, parent] of Object.entries(SMALL_TOPIC_PARENTS)) {
+    if (!groups.has(id) || deckFor(words, dialectId, groups.get(id)).length >= MIN_TOPIC) continue;
+    join(parent, groups.get(id));
+    groups.delete(id);
+  }
+  return (cached[dialectId] = new Map([...groups].map(([id, ids]) => [id, deckFor(words, dialectId, ids)])));
 }
 
 export function buildCardsForCategory(apiWords, dialectId, catId) {
-  if (catId === MIXED_TOPIC) {
-    const small = smallTopicIds(apiWords, dialectId);
-    return apiWords
-      .filter(w => w.dialect === dialectId && (w.tags || []).some(t => small.has(t)))
-      .map(dictionaryCard);
-  }
-  const dictForCat = dialectId ? apiWords.filter(w => w.dialect === dialectId && (w.tags || []).includes(catId)) : [];
-  const staticCards = (dialectId && lessons[dialectId]?.[catId]) || [];
-  const richStatic = staticCards.map(sc => {
-    const dictMatch = dictForCat.find(d => d.headword?.romanized === sc.phrase);
-    if (dictMatch) {
-      return {
-        phrase: sc.phrase,
-        chinese: sc.chinese,
-        meaning: sc.meaning,
-        romanisation: sc.romanisation,
-        ipa: dictMatch.pronunciations?.[0]?.ipa || '',
-        pos: dictMatch.part_of_speech || '',
-        examples: dictMatch.definitions?.[0]?.examples || [],
-        frequency: dictMatch.frequency || 'common',
-        register: dictMatch.register || 'informal',
-        fromDictionary: true,
-        wordId: dictMatch.id,
-        checked: sc.checked,
-      };
-    }
-    return { ...sc, ipa: '', pos: '', examples: [], frequency: 'common', register: 'informal', fromDictionary: false, staticSource: 'lessons' };
-  });
-  const dictCards = dictForCat.filter(d => !staticCards.find(s => s.phrase === d.headword?.romanized)).map(dictionaryCard);
-  return [...richStatic, ...dictCards];
+  return topicDecks(apiWords, dialectId).get(catId) || [];
 }
 
 function dictionaryCard(d) {
@@ -189,32 +191,12 @@ export function buildDailyQuestions(apiWords, dialectId) {
   });
 }
 
-// Reverse Flashcards (English → dialect): dictionary + hardcoded cards for the
-// given dialect + category. catId is an explicit argument so callers can pass
-// the category being switched TO, avoiding stale-closure deck rebuilds.
+// Reverse Cards (English → dialect): the same deck as Flashcards, shuffled.
 export function buildReverseCards(apiWords, dialectId, catId) {
-  const cards = [];
-  const dictMatches = apiWords.filter(w => w.dialect === dialectId && (w.tags || []).includes(catId));
-  for (const w of dictMatches) {
-    cards.push({
-      phrase: w.headword?.romanized || '',
-      chinese: w.headword?.traditional || '',
-      meaning: w.definitions?.[0]?.english || '',
-      romanisation: w.headword?.romanized || '',
-      ipa: w.pronunciations?.[0]?.ipa || '',
-      pos: w.part_of_speech || '',
-      examples: w.definitions?.[0]?.examples || [],
-      cardIndex: cards.length,
-      wordId: w.id,
-    });
-  }
-  const staticCards = lessons[dialectId]?.[catId] || [];
-  for (const sc of staticCards) {
-    if (!cards.find(c => c.phrase === sc.phrase)) {
-      cards.push({ ...sc, ipa: '', pos: '', examples: [], cardIndex: cards.length, staticSource: 'lessons' });
-    }
-  }
-  return cards.sort(() => Math.random() - 0.5);
+  return buildCardsForCategory(apiWords, dialectId, catId)
+    .filter(c => c.meaning)
+    .map((c, cardIndex) => ({ ...c, cardIndex }))
+    .sort(() => Math.random() - 0.5);
 }
 
 // Fill-in-the-blank exercises: static seed set + exercises generated live from
@@ -248,7 +230,11 @@ export function buildSentenceExercises(apiWords, dialectId) {
     });
   }
   const seed = (sentenceCompletion[dialectId] || []).map(s => ({ ...s, staticSource: 'sentenceCompletion' }));
-  return [...seed, ...dynamic.sort(() => Math.random() - 0.5)].slice(0, 15);
+  // Half and half: the written ones used to come first and fill all 15 places,
+  // so the ones made from dictionary examples never came up.
+  const mix = list => [...list].sort(() => Math.random() - 0.5);
+  const made = mix(dynamic).slice(0, Math.max(7, 15 - seed.length));
+  return mix([...mix(seed).slice(0, 15 - made.length), ...made]);
 }
 
 // Review queue: cards across every category not yet marked "known". Keyed by

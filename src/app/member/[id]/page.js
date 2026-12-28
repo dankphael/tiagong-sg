@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
-import { getAvatar } from "@/lib/avatar";
 import { getLevel } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
 import DialectSeal from "@/components/DialectSeal";
@@ -12,7 +11,6 @@ import { computeBadges } from "@/lib/badges";
 import ContribRank from "@/components/ContribRank";
 import Badge from "@/components/Badge";
 import { ReportButton, BlockButton } from "@/components/SafetyActions";
-import { Flame, PenLine, Calendar } from "lucide-react";
 
 const CONTRIB_LABELS = {
   new_word: 'words added',
@@ -37,32 +35,50 @@ export default function MemberPage() {
     let cancelled = false;
     const token = localStorage.getItem('auth_token');
     fetch(`/api/users/${params.id}/public`, token ? { headers: { Authorization: `Bearer ${token}` } } : undefined)
-      .then(r => r.ok ? r.json() : null)
+      .then(r => (r.ok || r.status === 401 ? r.json() : null))
       .catch(() => null)
-      .then(data => { if (!cancelled) setResult({ key, profile: data }); });
+      .then(data => {
+        if (cancelled) return;
+        // An old link with a number in it: show the private address instead.
+        if (data?.code && data.code !== params.id) window.history.replaceState(null, '', `/member/${data.code}`);
+        setResult({ key, profile: data });
+      });
     return () => { cancelled = true; };
   }, [params.id, key, ready]);
 
+  const name = profile ? [profile.firstName, profile.lastName].filter(Boolean).join(" ") : "";
+  useEffect(() => { if (name) document.title = `${name} — tiagongSG`; }, [name]);
+
   if (loading) {
     return (
-      <div style={{ maxWidth: 640, margin: '0 auto', padding: '48px 24px' }}>
-        <div className="shimmer" style={{ height: 160, borderRadius: 20, background: '#EBE1CF', marginBottom: 20 }} />
-        <div className="shimmer" style={{ height: 80, borderRadius: 14, background: '#EBE1CF' }} />
+      <div className="dossier">
+        <h1 className="sr-only">Member</h1>
+        <div className="shimmer" style={{ height: 160, borderRadius: "var(--radius-sharp)", background: '#EBE1CF', marginBottom: 20 }} />
+        <div className="shimmer" style={{ height: 80, borderRadius: "var(--radius-sharp)", background: '#EBE1CF' }} />
+      </div>
+    );
+  }
+
+  if (profile?.signInToSee) {
+    return (
+      <div className="dossier">
+        <h1>Sign in to see this member</h1>
+        {/* The header has the Sign in button, and it comes back here after. */}
+        <p>Member pages at this kind of address are for signed-in members. Use the button at the top of the page, and you&apos;ll come straight back here.</p>
       </div>
     );
   }
 
   if (!profile) {
     return (
-      <div style={{ maxWidth: 640, margin: '0 auto', padding: '64px 24px', textAlign: 'center' }}>
-        <div style={{ fontSize: "2.5rem", marginBottom: 12 }}>🫥</div>
-        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: "1.5rem", color: 'var(--color-text)', marginBottom: 8 }}>Member not found</h1>
-        <p style={{ color: 'var(--color-text-muted)', fontSize: "0.875rem" }}>This profile doesn&apos;t exist or is no longer available.</p>
+      <div className="dossier">
+        <h1>Member not found</h1>
+        <p>This profile doesn&apos;t exist or is no longer available.</p>
       </div>
     );
   }
 
-  const isOwn = currentUser?.id === profile.id;
+  const isOwn = !!currentUser && currentUser.id === profile.id;
   const level = getLevel(profile.xp);
   const badges = computeBadges(profile.contributions, { xp: profile.xp, streak: profile.streak, isCustodian: (profile.custodianDialects || []).length > 0, role: profile.role });
   const memberDialects = (profile.custodianDialects || []).map(id => dialects.find(d => d.id === id)).filter(Boolean);
@@ -70,108 +86,62 @@ export default function MemberPage() {
   const totalContributions = contribEntries.reduce((sum, [, n]) => sum + n, 0);
   const memberSince = profile.memberSince ? new Date(profile.memberSince).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : null;
 
-  return (
-    <div style={{ maxWidth: 640, margin: '0 auto', padding: '32px 20px' }} className="fade-up">
-      <div className="card" style={{ padding: 32, marginBottom: 20, textAlign: 'center' }}>
-        <div style={{ fontSize: "3.5rem", marginBottom: 10 }}>{getAvatar(profile.gender, profile.role)}</div>
-        <div style={{ fontFamily: 'var(--font-serif)', fontSize: "1.625rem", color: 'var(--color-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, flexWrap: 'wrap' }}>
-          {profile.firstName} {profile.lastName}
-          {profile.verified && <span style={{ color: '#7A5718', fontSize: "1.125rem" }} title="Verified">✓</span>}
-        </div>
-        {profile.languageInterest && (
-          <div style={{ fontSize: "0.875rem", color: 'var(--color-text-muted)', marginTop: 4 }}>Learning {profile.languageInterest}</div>
-        )}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', marginTop: 12 }}>
-          <ContribRank xp={profile.contribXp} />
-          {memberDialects.map(d => (
-            <span key={d.id} className="chip" style={{ background: `${d.color}15`, color: d.color, border: `1px solid ${d.color}40` }}>
-              <DialectSeal dialect={d} size={20} /> {d.name} custodian
-            </span>
-          ))}
-        </div>
-        {memberSince && (
-          <div style={{ fontSize: "0.875rem", color: 'var(--color-text-faint)', marginTop: 14, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-            <Calendar size={12} /> Member since {memberSince}
-          </div>
-        )}
-        {!isOwn && (
-          <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', marginTop: 8 }}>
-            <ReportButton targetType="user" targetId={profile.id} what={profile.firstName || 'this member'} />
-            <BlockButton userId={profile.id} name={profile.firstName} />
-          </div>
-        )}
-        {isOwn && (
-          <div style={{ marginTop: 12 }}>
-            <Link href="/profile" style={{ fontSize: "0.875rem", color: 'var(--color-primary)', fontWeight: 600, textDecoration: 'none' }}>Edit your story →</Link>
-          </div>
-        )}
-      </div>
+  const seal = memberDialects[0] || dialects.find(d => d.name === profile.languageInterest);
 
-      {profile.signInForMore && (
-        <div className="card" style={{ padding: 24, marginBottom: 20, textAlign: 'center' }}>
-          <p style={{ fontSize: "0.9375rem", color: 'var(--color-text)', margin: '0 0 14px' }}>Members can read more about each other here.</p>
-          <Link href={`/signin?next=${encodeURIComponent(`/member/${profile.id}`)}`} className="btn-primary" style={{ textDecoration: 'none' }}>Sign in to see more</Link>
+  return (
+    <div className="dossier">
+      <nav aria-label="Breadcrumb" className="dossier-crumbs">
+        <Link href="/community">Community</Link> <span aria-hidden="true">›</span> <Link href="/community/people">People</Link>
+      </nav>
+      <header className="dossier-head">
+        {seal
+          ? <DialectSeal dialect={seal} size={64} />
+          : <span className="dossier-initial" aria-hidden="true">{(profile.firstName || "?")[0]}</span>}
+        <div>
+          <h1>{name}{profile.verified && <span className="stamp stamp--jade"> Verified</span>}</h1>
+          <p>
+            {[
+              profile.languageInterest && `Learning ${profile.languageInterest}`,
+              ...memberDialects.map(d => `${d.name} custodian`),
+              memberSince && `Member since ${memberSince}`,
+            ].filter(Boolean).join(" · ")}
+          </p>
+          <ContribRank xp={profile.contribXp} />
         </div>
-      )}
+      </header>
 
       {profile.heritageStory && (
-        <div className="card" style={{ padding: 24, marginBottom: 20 }}>
-          <div style={{ fontSize: "0.875rem", fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 10 }}>My Dialect Journey</div>
-          <p style={{ fontSize: "0.9375rem", color: 'var(--color-text)', lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{profile.heritageStory}</p>
-        </div>
+        <section><h2>My dialect journey</h2><p className="dossier-story">{profile.heritageStory}</p></section>
       )}
+      {profile.bio && <section><h2>About</h2><p>{profile.bio}</p></section>}
 
-      {profile.bio && (
-        <div className="card" style={{ padding: 24, marginBottom: 20 }}>
-          <p style={{ fontSize: "0.875rem", color: 'var(--color-text-muted)', lineHeight: 1.6 }}>{profile.bio}</p>
-        </div>
+      <section>
+        <h2>Learning</h2>
+        <p><strong>{level.name}</strong>{" "}· <span className="ledger-num">{profile.xp}</span> points{profile.streak > 0 && ` · ${profile.streak} day streak`}</p>
+      </section>
+
+      {totalContributions > 0 && (
+        <section>
+          <h2>Contributing</h2>
+          <dl className="dossier-counts">
+            {contribEntries.map(([type, n]) => <div key={type}><dd>{n}</dd><dt>{CONTRIB_LABELS[type] || type}</dt></div>)}
+          </dl>
+        </section>
       )}
 
       {badges.length > 0 && (
-        <div className="card" style={{ padding: 24, marginBottom: 20 }}>
-          <div style={{ fontSize: "0.875rem", fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Badges</div>
-          <div className="badge-row">
-            {badges.map(b => <Badge key={b.id} badge={b} />)}
-          </div>
-        </div>
+        <section><h2>Badges</h2><div className="badge-row">{badges.map(b => <Badge key={b.id} badge={b} />)}</div></section>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
-        <div className="card" style={{ padding: 20 }}>
-          <div style={{ fontSize: "0.875rem", fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Learning</div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-            <span style={{ fontSize: "1.25rem" }}>{level.icon}</span>
-            <div>
-              <div style={{ fontWeight: 700, fontSize: "0.875rem", color: 'var(--color-text)' }}>{level.name}</div>
-              <div style={{ fontSize: "0.875rem", color: 'var(--color-text-muted)' }}>{profile.xp} points</div>
-            </div>
-          </div>
-          {profile.streak > 0 && (
-            <div style={{ fontSize: "0.875rem", color: '#7A5718', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
-              <Flame size={14} /> {profile.streak} day streak
-            </div>
-          )}
-        </div>
+      {/* The header has the Sign in button, so no second one here. */}
+      {profile.signInForMore && <p className="dossier-note">Signed-in members can read more about each other here.</p>}
 
-        <div className="card" style={{ padding: 20 }}>
-          <div style={{ fontSize: "0.875rem", fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>Contributing</div>
-          {totalContributions === 0 ? (
-            <div style={{ fontSize: "0.875rem", color: 'var(--color-text-faint)' }}>No contributions yet.</div>
-          ) : (
-            <>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                <PenLine size={16} color="#A3271F" />
-                <div style={{ fontWeight: 700, fontSize: "0.875rem", color: 'var(--color-text)' }}>{totalContributions} published</div>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                {contribEntries.map(([type, n]) => (
-                  <div key={type} style={{ fontSize: "0.875rem", color: 'var(--color-text-muted)' }}>{n} {CONTRIB_LABELS[type] || type}</div>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-      </div>
+      <footer className="dossier-foot">
+        {isOwn ? <Link href="/profile" className="btn-text-rule">Edit your story →</Link> : <>
+          <ReportButton targetType="user" targetId={profile.id} what={profile.firstName || 'this member'} />
+          <BlockButton userId={profile.id} name={profile.firstName} />
+        </>}
+      </footer>
     </div>
   );
 }

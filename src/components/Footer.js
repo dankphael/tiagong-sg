@@ -1,9 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
+import Lockup from "@/components/Lockup";
 import { dialects } from "@/data/staticData";
 import DialectSeal from "@/components/DialectSeal";
 
 const EXPLORE = [
+  ["/welcome", "2-minute intro"],
   ["/learn", "Learn a dialect"],
   ["/dictionary", "Dictionary"],
   ["/contribute", "Contribute"],
@@ -13,20 +14,21 @@ const EXPLORE = [
 const MORE = [
   ["/singlish", "Dialects in Singlish"],
   ["/associations", "Clan associations"],
-  ["/welcome", "2-minute intro"],
   ["/about", "About tiagongSG"],
   ["/how-we-write", "How we write dialects"],
-  ["/privacy", "Privacy"],
-  ["/terms", "Terms of use"],
+  ["/privacy", "Privacy Policy"],
+  ["/terms", "Terms of Use"],
 ];
 
-function Column({ title, links }) {
+function Column({ title, links, className }) {
   return (
-    <nav aria-label={title}>
+    <nav aria-label={title} className={className}>
       <div className="footer-heading">{title}</div>
-      {links.map(([href, label]) => (
-        <Link key={href} href={href} prefetch={false} className="footer-link">{label}</Link>
-      ))}
+      <div className={className && `${className}-links`}>
+        {links.map(([href, label]) => (
+          <Link key={href} href={href} prefetch={false} className="footer-link">{label}</Link>
+        ))}
+      </div>
     </nav>
   );
 }
@@ -34,23 +36,20 @@ function Column({ title, links }) {
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="footer-grid" style={{ maxWidth: 1120, margin: "0 auto" }}>
+      <div className="footer-grid">
         <div>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
-            <Image src="/icons/ui/brand-seal.svg" alt="" width={34} height={34} style={{ width: 34, height: 34 }} />
-            <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", fontWeight: 600, color: "var(--color-cream)" }}>tiagongSG</div>
-          </div>
+          <Lockup size={34} />
           <p className="footer-blurb">
             Singapore&apos;s Chinese dialects, kept alive by the people who still speak them. Learn a word, help check it, record your own.
           </p>
         </div>
         <Column title="Explore" links={EXPLORE} />
-        <Column title="More" links={MORE} />
+        <Column title="More" links={MORE} className="footer-more" />
         <nav aria-label="Dialects">
           <div className="footer-heading">Dialects</div>
           {dialects.map(d => (
-            <Link key={d.id} href={`/learn/${d.id}`} prefetch={false} className="footer-link" style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <DialectSeal dialect={d} size={20} /> {d.name} <span lang="zh" style={{ fontFamily: "var(--font-chinese)", opacity: 0.75 }}>{d.chinese}</span>
+            <Link key={d.id} href={`/learn/${d.id}`} prefetch={false} className="footer-link footer-dialect">
+              <DialectSeal dialect={d} size={20} /> {d.name} <span lang="zh">{d.chinese}</span>
             </Link>
           ))}
         </nav>

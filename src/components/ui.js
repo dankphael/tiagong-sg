@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { PenLine, Volume2 } from "lucide-react";
+import { AiDraftIcon, HearAudioIcon } from "@/components/icons";
 
 // SealChip lives in DialectSeal.js (hook-free, so server components can use it too).
 export { SealChip } from "./DialectSeal";
@@ -77,9 +77,8 @@ export function DialectTooltip({ phrase, meaning, romanization, color = "#A3271F
           left: tooltipPos.left,
           zIndex: 1000,
           background: "var(--color-surface)",
-          borderRadius: "var(--radius-md)",
+          borderRadius: "var(--radius-sharp)",
           padding: "14px 16px",
-          boxShadow: "var(--shadow-md)",
           border: `1.5px solid ${color}40`,
           minWidth: 200,
           fontSize: "0.875rem",
@@ -137,38 +136,24 @@ export function DraftBadge() {
   // The explainer is also in the text (screen-reader only), not just the
   // title tooltip, which phones and most screen readers never show. Sighted
   // phone users get the full note when they open the word (DraftNote).
-  return <span className="draft-badge" title={DRAFT_EXPLAINER}><PenLine size={14} aria-hidden /> AI draft<span className="sr-only">: {DRAFT_EXPLAINER}</span></span>;
+  return <span className="draft-badge" title={DRAFT_EXPLAINER}><AiDraftIcon size={16} /> AI draft<span className="sr-only">: {DRAFT_EXPLAINER}</span></span>;
 }
 
 // The word has a real recording. It doesn't mean anyone checked the entry,
 // so it has a sound icon: the tick belongs to "Checked".
 export function RealVoiceBadge() {
-  return <span className="voice-badge"><Volume2 size={14} aria-hidden /> Real voice</span>;
+  return <span className="voice-badge"><HearAudioIcon size={16} /> Real voice</span>;
 }
 
 // The longer version, for an entry's detail view.
 export function DraftNote({ onFix }) {
   return (
     <div className="draft-note">
-      <strong>AI draft.</strong> {DRAFT_EXPLAINER}{" "}
-      {onFix && <button type="button" onClick={onFix}>Suggest a correction</button>}
-      {onFix && " · "}
-      <Link href="/about#sourcing">How the dictionary is made</Link>
-    </div>
-  );
-}
-
-export function ContributeCallout({ title, body, href = "/contribute", cta = "Contribute →", compact = false, style }) {
-  return (
-    <div className="card" style={{ padding: compact ? "14px 18px" : "16px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", background: "#FEF9E7", border: "1px solid #D4860B30", ...style }}>
-      <div style={{ fontSize: "0.875rem", color: "#5E4F3E" }}>
-        {title && <strong style={{ color: "#1B1511" }}>{title}</strong>}
-        {title && body && " — "}
-        {body}
+      <strong>AI draft.</strong> {DRAFT_EXPLAINER}
+      <div className="draft-note-links">
+        {onFix && <button type="button" onClick={onFix}>Suggest a correction</button>}
+        <Link href="/about#sourcing">How it&apos;s made</Link>
       </div>
-      <Link href={href} style={{ fontSize: "0.9375rem", fontWeight: 600, color: "#7A5718", textDecoration: "none", whiteSpace: "nowrap", minHeight: 44, display: "inline-flex", alignItems: "center" }}>
-        {cta}
-      </Link>
     </div>
   );
 }

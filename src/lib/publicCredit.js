@@ -10,11 +10,11 @@ import { publicName, linksToProfile } from "@/lib/publicName";
 // Needs from the query: family_link_id, clip_source (payload->>'source' of
 // the contribution), member_id, contributor_name, and the member's name and
 // creditColumns().
-export function publicCredit(row, fallback = "A community member") {
+export function publicCredit(row, fallback = "A community member", { signedIn = false } = {}) {
   if (row.family_link_id || row.clip_source === "family_link" || row.clip_source === "guest") {
     return { name: row.contributor_name || "A tiagongSG family", userId: null };
   }
   // The member's account is gone: don't show the name saved back then.
   if (!row.member_id) return { name: fallback, userId: null };
-  return { name: publicName(row, fallback), userId: linksToProfile(row) ? row.member_id : null };
+  return { name: publicName(row, fallback, { signedIn }), userId: linksToProfile(row) ? row.member_id : null };
 }

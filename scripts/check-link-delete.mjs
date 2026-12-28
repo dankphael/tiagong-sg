@@ -8,6 +8,7 @@
 import { db, ok, req, P, sound, finish } from './lib/in-memory.mjs';
 
 const y = new Date().getFullYear();
+const { CONTRIB_XP } = await import('../src/data/contribRules.js');
 await db.query(`INSERT INTO users (id,email,password_hash,first_name,birth_year,birth_month) VALUES (1,'maker@x','g','Mei',$1,6),(2,'other@x','g','Oth',$1,6)`, [y - 40]);
 const L = await import('../src/app/api/family-links/route.js');
 const G = await import('../src/app/api/r/[token]/route.js');
@@ -45,7 +46,7 @@ for (const yes of [true, false]) {
   if (yes) {
     const vid = (await db.query('SELECT id FROM word_variants WHERE contribution_id=$1', [a.id])).rows[0].id;
     const v = await V.POST(req('POST', { variantId: vid, value: 1 }, 2));
-    ok(v.status < 300 && await xp() === 30, `${say}: an upvote pays the maker ${await xp()}`);
+    ok(v.status < 300 && await xp() === CONTRIB_XP.pronunciation_audio.confirmed, `${say}: an upvote pays the maker ${await xp()}`);
   }
   await db.query('UPDATE family_links SET closed_at = now() WHERE token_hash = (SELECT token_hash FROM family_links WHERE id = (SELECT family_link_id FROM contributions WHERE id=$1))', [a.id]);
   const done = await del(token, a.id, a.deleteToken);

@@ -69,11 +69,11 @@ function RemoveConfirm({ v, wordLabel, onKeep, onRemove }) {
   useEffect(() => { keepRef.current?.focus(); }, []);
   const what = v.variant_type === "pronunciation" ? "recording" : "contribution";
   const who = v.contributor_name || "a guest";
-  const big = { flex: "1 1 140px", minHeight: 52, borderRadius: 10, fontSize: "1.0625rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" };
+  const big = { flex: "1 1 140px", minHeight: 52, borderRadius: "var(--radius-sharp)", fontSize: "1.0625rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" };
   return (
     <div role="alertdialog" aria-labelledby={`rm-${v.id}`} aria-describedby={`rm-${v.id}-d`}
       onKeyDown={e => { if (e.key === "Escape") { e.stopPropagation(); onKeep(); } }}
-      style={{ flexBasis: "100%", marginTop: 8, padding: 14, borderRadius: 12, background: "#FDF1EF", border: "2px solid #A3271F" }}>
+      style={{ flexBasis: "100%", marginTop: 8, padding: 14, borderRadius: "var(--radius-sharp)", background: "#FDF1EF", border: "2px solid #A3271F" }}>
       <p id={`rm-${v.id}`} style={{ margin: "0 0 4px", fontSize: "1.0625rem", fontWeight: 700, color: "#1B1511" }}>
         <span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)", marginRight: 6 }}>{v.variant_type === "pronunciation" ? "确定要撤下这个录音吗？" : "确定要撤下吗？"}</span>Take down this {what}?
       </p>
@@ -82,9 +82,9 @@ function RemoveConfirm({ v, wordLabel, onKeep, onRemove }) {
       </p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
         <button ref={keepRef} type="button" onClick={onKeep}
-          style={{ ...big, background: "#2F6B5A", color: "white", border: "none" }}>Keep it</button>
+          style={{ ...big, background: "var(--folio)", color: "#1B1511", border: "1px solid var(--ink)" }}>Keep it</button>
         <button type="button" onClick={onRemove}
-          style={{ ...big, background: "white", color: "#A3271F", border: "2px solid #A3271F" }}>Take it down</button>
+          style={{ ...big, background: "var(--folio)", color: "#A3271F", border: "2px solid #A3271F" }}>Take it down</button>
       </div>
     </div>
   );
@@ -205,14 +205,14 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
     const votes = (
       <div className="vc-votes" style={{ display: "inline-flex", alignItems: "center", gap: 0, flexShrink: 0, paddingTop: isPronunciation ? 0 : 1 }}>
         <button onClick={() => castVote(v.id, 1)} aria-label="Upvote this contribution"
-          style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 36, minHeight: 44, justifyContent: "center", color: vs.myVote === 1 ? "#2F6B5A" : "var(--color-text-muted)" }}>
+          style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 44, minHeight: 44, justifyContent: "center", color: vs.myVote === 1 ? "#2F6B5A" : "var(--color-text-muted)" }}>
           <ChevronUp size={16} />
         </button>
         <span style={{ fontSize: "0.875rem", fontWeight: 700, color: vs.score > 0 ? "#2F6B5A" : vs.score < 0 ? "#A3271F" : "var(--color-text-muted)", minWidth: 14, textAlign: "center" }}>
           {vs.score}
         </span>
         <button onClick={() => castVote(v.id, -1)} aria-label="Downvote this contribution"
-          style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 36, minHeight: 44, justifyContent: "center", color: vs.myVote === -1 ? "#A3271F" : "var(--color-text-muted)" }}>
+          style={{ display: "inline-flex", alignItems: "center", background: "none", border: "none", cursor: "pointer", padding: 0, minWidth: 44, minHeight: 44, justifyContent: "center", color: vs.myVote === -1 ? "#A3271F" : "var(--color-text-muted)" }}>
           <ChevronDown size={16} />
         </button>
       </div>
@@ -222,7 +222,7 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
         {isPronunciation ? (
           <>
             <button onClick={() => playClip(v.payload?.audioClipId)}
-              style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "#EAFAF1", border: "1px solid #2F6B5A40", borderRadius: 22, minHeight: 44, padding: "4px 14px", fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+              style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "none", border: "1px solid var(--jade)", borderRadius: "var(--radius-sharp)", minHeight: 44, padding: "4px 14px", fontSize: "0.875rem", color: "#2F6B5A", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
               <Play size={14} fill="currentColor" /> {v.contributor_name ? "Play" : "Recording"}
             </button>
             {v.contributor_name && (
@@ -254,7 +254,7 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
           confirmDelete === v.id ? (
             <span style={{ display: "inline-flex", alignItems: "center", gap: 2, flexShrink: 0 }}>
               <button onClick={() => deleteOwn(v)} disabled={deletingId === v.id}
-                style={{ background: "#A3271F", color: "white", border: "none", borderRadius: 8, cursor: "pointer", fontSize: "0.875rem", fontWeight: 700, padding: "0 10px", minHeight: 44, fontFamily: "inherit" }}>
+                style={{ background: "#A3271F", color: "white", border: "none", borderRadius: "var(--radius-sharp)", cursor: "pointer", fontSize: "0.875rem", fontWeight: 700, padding: "0 10px", minHeight: 44, fontFamily: "inherit" }}>
                 Delete it
               </button>
               <button onClick={() => setConfirmDelete(null)}
@@ -284,10 +284,8 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
   }
 
   return (
-    <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid #EBE1CF" }}>
-      <div style={{ fontSize: "0.875rem", fontWeight: 700, color: "#6E5B46", textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 6 }}>
-        {heading || <>Community Contributions ({list.length})</>}
-      </div>
+    <div>
+      <h3 className="folio-label">{heading || <>From members ({list.length})</>}</h3>
 
       <div style={{ display: "flex", flexDirection: "column" }}>
         {visible.map(renderVariant)}

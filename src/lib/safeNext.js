@@ -10,6 +10,8 @@ export function safeNext(raw) {
     if (url.origin !== HERE) return null;
     // Tidying "/.//x" or "/a/..//x" leaves "//x", so check the result too.
     const path = url.pathname + url.search + url.hash;
+    // Next's own name for the 404 page: never somewhere to land.
+    if (url.pathname.startsWith("/_not-found")) return null;
     return path.startsWith("//") ? null : path;
   } catch {
     return null;

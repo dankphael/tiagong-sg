@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <div className="not-found">
       <div className="not-found-img">
-        <Image src="/images/404-empty-lane.webp" alt="A quiet, empty Singapore shophouse walkway in afternoon sunlight, with red paper lanterns" fill sizes="(max-width: 768px) 100vw, 480px" preload />
+        <Image src="/images/404-empty-lane.webp" alt="A quiet empty Singapore shophouse corridor lit by afternoon sunlight and red paper lanterns" fill sizes="(max-width: 768px) 92vw, 480px" preload />
       </div>
       <div>
         <div className="eyebrow" style={{ marginBottom: 8 }}>404 · 找不到</div>
@@ -16,8 +16,8 @@ export default function NotFound() {
           The page you were looking for has moved or never existed. The words are still here, though.
         </p>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-          <Link href="/" className="btn-primary" style={{ textDecoration: "none" }}>Back to home</Link>
-          <Link href="/dictionary" className="btn-secondary" style={{ textDecoration: "none" }}>Search the dictionary</Link>
+          <Link href="/" className="btn btn-ink">Back to home</Link>
+          <Link href="/dictionary" className="btn btn-rule">Search the dictionary</Link>
         </div>
       </div>
     </div>

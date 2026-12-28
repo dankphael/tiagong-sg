@@ -53,3 +53,7 @@ navigator.mediaDevices.getUserMedia = async () => {
   start only shows then. That is how #130's bug was found.
 - To test several unmerged PRs together, merge them into a local branch first.
 - Vercel, the CDN cache and real phone microphones are not covered.
+
+## Design prescription, Part 5
+
+`./part5.sh` builds this checkout, serves it on this computer with its own empty database, and checks every Part 5 assertion at 1280x800, 1440x900 and 390x844. It takes about 90 seconds plus the build, uses the Chrome already installed, and drops every request to any other address. Results go to `.data/part5/results.md`, screenshots of failures to `.data/part5/shots/`. `./part5.sh -g "5.7"` runs only matching tests; `PART5_KEEP=1` reuses the last build.

@@ -51,7 +51,7 @@ export function AgeQuestion({ onAnswer, title = "Before you sign in", titleZh = 
   const years = Array.from({ length: 111 }, (_, i) => thisYear - i);
   const ok = validBirth(Number(year), Number(month));
 
-  const selectStyle = { width: "100%", minHeight: 56, fontSize: "1.125rem", padding: "0 10px", borderRadius: 10, border: "2px solid #E3D7C3", background: "white", fontFamily: "inherit" };
+  const selectStyle = { width: "100%", minHeight: 56, fontSize: "1.125rem", padding: "0 10px", borderRadius: "var(--radius-sharp)", border: "2px solid #E3D7C3", background: "var(--folio)", fontFamily: "inherit" };
   return (
     <form
       onSubmit={e => { e.preventDefault(); if (ok) onAnswer({ birthYear: Number(year), birthMonth: Number(month) }); }}

@@ -1,0 +1,274 @@
+{
+ "about": "Story Quiz feedback, shown only after answering: characters, word-by-word meaning, and a note where there is one. Keyed by the exact phrase in storyQuizzesChecked.js. AI draft, not checked by a speaker: keep the AI draft badge.",
+ "hokkien": {
+  "A-má, lí hó!": {
+   "chinese": "阿嬤，你好！",
+   "literal": "grandma · you good"
+  },
+  "Siunn kuì--ah!": {
+   "chinese": "傷貴矣！",
+   "literal": "too · expensive · now"
+  },
+  "Guá beh khùn--ah.": {
+   "chinese": "我欲睏矣。",
+   "literal": "I · want to · sleep · now"
+  },
+  "Guá tsia̍h-pá--ah.": {
+   "chinese": "我食飽矣。",
+   "literal": "I · eat-full · already"
+  },
+  "Tsit-ê guā-tsē tsînn?": {
+   "chinese": "這个偌濟錢？",
+   "literal": "this one · how much · money"
+  },
+  "Kín--leh!": {
+   "chinese": "緊咧！",
+   "literal": "quick · (urging)"
+  },
+  "To-siā!": {
+   "chinese": "多謝！",
+   "literal": "many · thanks"
+  },
+  "Guá m̄ tsai-iánn.": {
+   "chinese": "我毋知影。",
+   "literal": "I · not · know"
+  },
+  "Mài hiam.": {
+   "chinese": "莫薟。",
+   "literal": "don't want · spicy"
+  },
+  "Tsài-kiàn!": {
+   "chinese": "再見！",
+   "literal": "again · see"
+  },
+  "Lí tsia̍h-pá--buē?": {
+   "chinese": "你食飽未？",
+   "literal": "you · eat-full · not yet?",
+   "note": "A greeting as much as a question, like \"How are you?\""
+  },
+  "Koh tsi̍t-uánn.": {
+   "chinese": "閣一碗。",
+   "literal": "another · one bowl"
+  },
+  "Guá beh tsi̍t-pue ko-pi.": {
+   "chinese": "我欲一杯 kopi。",
+   "literal": "I · want · one cup · coffee"
+  },
+  "A-kong, lí hó!": {
+   "chinese": "阿公，你好！",
+   "literal": "grandpa · you good"
+  },
+  "Lí beh khì tó-uī?": {
+   "chinese": "你欲去佗位？",
+   "literal": "you · want to · go · which place"
+  },
+  "Guá tsiok thiám.": {
+   "chinese": "我足忝。",
+   "literal": "I · very · tired"
+  },
+  "Lí hó!": {
+   "chinese": "你好！",
+   "literal": "you · good"
+  },
+  "Sió-sim!": {
+   "chinese": "小心！",
+   "literal": "small · heart"
+  },
+  "Kiong-hí huat-tsâi!": {
+   "chinese": "恭喜發財！",
+   "literal": "congratulations · get rich"
+  },
+  "Guá beh tńg-khì tshù.": {
+   "chinese": "我欲轉去厝。",
+   "literal": "I · want to · go back · house"
+  },
+  "Lí kiò siánn-mih miâ?": {
+   "chinese": "你叫啥物名？",
+   "literal": "you · called · what · name"
+  },
+  "Tsiok hó-tsia̍h!": {
+   "chinese": "足好食！",
+   "literal": "very · good to eat"
+  },
+  "Tán--tsi̍t-ē.": {
+   "chinese": "等一下。",
+   "literal": "wait · one moment"
+  },
+  "Guá beh lim tê.": {
+   "chinese": "我欲啉茶。",
+   "literal": "I · want to · drink · tea"
+  },
+  "Pháinn-sè.": {
+   "chinese": "歹勢。",
+   "literal": "bad · situation",
+   "note": "Many people type it \"paiseh\". It also means embarrassed or shy."
+  },
+  "Sin-nî khuài-lo̍k!": {
+   "chinese": "新年快樂！",
+   "literal": "new year · happy"
+  },
+  "Guá kiò A-bîng.": {
+   "chinese": "我叫阿明。",
+   "literal": "I · called · Ah Ming"
+  },
+  "Lâi tsia̍h-pn̄g!": {
+   "chinese": "來食飯！",
+   "literal": "come · eat · rice",
+   "note": "\"Eat rice\" means having a meal, whatever is served."
+  },
+  "Guá beh lim tsuí.": {
+   "chinese": "我欲啉水。",
+   "literal": "I · want to · drink · water"
+  },
+  "Bô-iàu-kín.": {
+   "chinese": "無要緊。",
+   "literal": "not · important"
+  },
+  "Hó!": {
+   "chinese": "好！",
+   "literal": "good"
+  },
+  "Tsia̍h-pá-liáu, kám-siā!": {
+   "chinese": "食飽了，感謝！",
+   "literal": "eat-full · already · thanks",
+   "note": "Many people type it \"chiah pa liao, kamsia\"."
+  },
+  "Buē, ài tsia̍h!": {
+   "chinese": "未，愛食！",
+   "literal": "not yet · want to · eat",
+   "note": "Many people type it \"buay, ai chiah\"."
+  }
+ },
+ "cantonese": {
+  "Maa4 maa4, zou2 san4!": {
+   "chinese": "嫲嫲，早晨！",
+   "literal": "grandma (father's mother) · good morning",
+   "note": "嫲嫲 is your father's mother. Your mother's mother is 婆婆 po4 po2."
+  },
+  "Taai3 gwai3 laa3!": {
+   "chinese": "太貴喇！",
+   "literal": "too · expensive · now"
+  },
+  "Ling1 zau2.": {
+   "chinese": "拎走。",
+   "literal": "carry · away"
+  },
+  "Sik6 zo2 laa3.": {
+   "chinese": "食咗喇。",
+   "literal": "eat · done · already"
+  },
+  "Gei2 do1 cin2 aa3?": {
+   "chinese": "幾多錢呀？",
+   "literal": "how much · money · (question)"
+  },
+  "Faai3 di1 laa1!": {
+   "chinese": "快啲啦！",
+   "literal": "fast · a bit · (urging)"
+  },
+  "Jam2 caa4 laa1.": {
+   "chinese": "飲茶啦。",
+   "literal": "drink · tea · (suggesting)"
+  },
+  "Ngo5 m4 zi1.": {
+   "chinese": "我唔知。",
+   "literal": "I · not · know"
+  },
+  "Ngo5 heoi3 fan3 gaau3 laa3.": {
+   "chinese": "我去瞓覺喇。",
+   "literal": "I · go · sleep · now"
+  },
+  "Hou2 hou2 sik6!": {
+   "chinese": "好好食！",
+   "literal": "very · good · to eat"
+  },
+  "Deoi3 m4 zyu6.": {
+   "chinese": "對唔住。",
+   "literal": "unable to face (you)"
+  },
+  "Nei5 giu3 me1 meng2 aa3?": {
+   "chinese": "你叫咩名呀？",
+   "literal": "you · called · what · name · (question)"
+  },
+  "Ngo5 jiu3 jat1 bui1 gaa3 fe1.": {
+   "chinese": "我要一杯咖啡。",
+   "literal": "I · want · one cup · coffee"
+  },
+  "Je4 je2, zou2 san4!": {
+   "chinese": "爺爺，早晨！",
+   "literal": "grandpa (father's father) · good morning",
+   "note": "爺爺 is your father's father. Your mother's father is 公公 gung4 gung1."
+  },
+  "San1 nin4 faai3 lok6!": {
+   "chinese": "新年快樂！",
+   "literal": "new year · happy"
+  },
+  "M4 goi1!": {
+   "chinese": "唔該！",
+   "literal": "not · ought to (you shouldn't have)",
+   "note": "For a favour or a service. For a gift, say 多謝 do1 ze6."
+  },
+  "Nei5 heoi3 bin1 dou6 aa3?": {
+   "chinese": "你去邊度呀？",
+   "literal": "you · go · where · (question)"
+  },
+  "Nei5 hou2!": {
+   "chinese": "你好！",
+   "literal": "you · good"
+  },
+  "Ngo5 hou2 gui6.": {
+   "chinese": "我好攰。",
+   "literal": "I · very · tired"
+  },
+  "Ngo5 faan1 uk1 kei2.": {
+   "chinese": "我返屋企。",
+   "literal": "I · return · home"
+  },
+  "Hai2 dou6 sik6.": {
+   "chinese": "喺度食。",
+   "literal": "at · here · eat"
+  },
+  "Gung1 hei2 faat3 coi4!": {
+   "chinese": "恭喜發財！",
+   "literal": "congratulations · get rich"
+  },
+  "Dang2 jat1 zan6.": {
+   "chinese": "等一陣。",
+   "literal": "wait · a while"
+  },
+  "Zou2 san4!": {
+   "chinese": "早晨！",
+   "literal": "early · morning"
+  },
+  "Do1 ze6!": {
+   "chinese": "多謝！",
+   "literal": "many · thanks",
+   "note": "For a gift. For a favour or a service, say 唔該 m4 goi1."
+  },
+  "Siu2 sam1 aa3!": {
+   "chinese": "小心呀！",
+   "literal": "small · heart · (softener)"
+  },
+  "Ngo5 giu3 Aa3 Ming4.": {
+   "chinese": "我叫阿明。",
+   "literal": "I · called · Ah Ming"
+  },
+  "Sik6 faan6 laa1!": {
+   "chinese": "食飯啦！",
+   "literal": "eat · rice · (inviting)",
+   "note": "\"Eat rice\" means having a meal, whatever is served."
+  },
+  "Sik6 zo2 faan6 mei6 aa3?": {
+   "chinese": "食咗飯未呀？",
+   "literal": "eat · done · rice · not yet · (question)",
+   "note": "A greeting as much as a question, like \"How are you?\""
+  },
+  "Mou5 man6 tai4.": {
+   "chinese": "冇問題。",
+   "literal": "no · problem"
+  },
+  "Baai1 baai3!": {
+   "chinese": "拜拜！",
+   "literal": "bye-bye"
+  }
+ }
+}

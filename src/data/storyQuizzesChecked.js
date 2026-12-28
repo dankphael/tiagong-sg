@@ -36,13 +36,13 @@ export const checkedStoryQuizzes = {
           "context": "She asks you [[Lí tsia̍h-pá--buē?|Have you eaten?|li jiak pa buay]]. You had lunch already.",
           "dialogues": [
             {
-              "phrase": "Guá tsia̍h-pá--ah.",
-              "meaning": "I have eaten.",
+              "phrase": "Tsia̍h-pá-liáu, kám-siā!",
+              "meaning": "I've eaten already, thanks!",
               "correct": true
             },
             {
-              "phrase": "Tsit-ê guā-tsē tsînn?",
-              "meaning": "How much is this?",
+              "phrase": "Buē, ài tsia̍h!",
+              "meaning": "Not yet, I want to eat!",
               "correct": false
             },
             {
@@ -87,7 +87,7 @@ export const checkedStoryQuizzes = {
             },
             {
               "phrase": "Koh tsi̍t-uánn.",
-              "meaning": "One more plate.",
+              "meaning": "One more bowl.",
               "correct": false
             }
           ]
@@ -288,7 +288,7 @@ export const checkedStoryQuizzes = {
             },
             {
               "phrase": "Koh tsi̍t-uánn.",
-              "meaning": "One more plate.",
+              "meaning": "One more bowl.",
               "correct": false
             }
           ]
@@ -482,7 +482,7 @@ export const checkedStoryQuizzes = {
             },
             {
               "phrase": "Koh tsi̍t-uánn.",
-              "meaning": "One more plate.",
+              "meaning": "One more bowl.",
               "correct": false
             }
           ]
@@ -696,7 +696,7 @@ export const checkedStoryQuizzes = {
             },
             {
               "phrase": "Koh tsi̍t-uánn.",
-              "meaning": "One more plate.",
+              "meaning": "One more bowl.",
               "correct": false
             }
           ]
@@ -729,11 +729,11 @@ export const checkedStoryQuizzes = {
           ]
         },
         {
-          "context": "You want another plate of noodles.",
+          "context": "You want another bowl of noodles.",
           "dialogues": [
             {
               "phrase": "Koh tsi̍t-uánn.",
-              "meaning": "One more plate.",
+              "meaning": "One more bowl.",
               "correct": true
             },
             {
@@ -870,7 +870,7 @@ export const checkedStoryQuizzes = {
             },
             {
               "phrase": "Koh tsi̍t-uánn.",
-              "meaning": "One more plate.",
+              "meaning": "One more bowl.",
               "correct": false
             }
           ]
