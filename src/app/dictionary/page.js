@@ -10,7 +10,7 @@ import { dialects } from "@/data/staticData";
 import { communityWordId } from "@/lib/wordId";
 import ContributionModal from "@/components/ContributionModal";
 import WordDetailModal from "@/components/WordDetailModal";
-import EntryStamp from "@/components/EntryStamp";
+import { EntryTags } from "@/components/EntryStamp";
 import { ALL_DIALECTS, SORTS, categoryName, FilterFields, FilterSheet } from "@/components/DictionaryFilters";
 import { RecordMicIcon } from "@/components/icons";
 import { guestRecordingOn } from "@/lib/guestRecording";
@@ -547,44 +547,46 @@ export default function DictionaryPage() {
                   {closeIds.has(p.wordId) && (i === 0 || !closeIds.has(pageResults[i - 1].wordId)) && (
                     <h3 className="close-matches-heading">Close matches</h3>
                   )}
-                  {/* The row isn't a button itself (it holds other buttons, which
+                  {/* The card isn't a button itself (it holds other buttons, which
                       screen readers and keyboards couldn't use). The word is the
-                      "open details" button, stretched over the row by
+                      "open details" button, stretched over the card by
                       .card-open::after, so a tap anywhere still opens it; the
                       other controls sit above that layer (.card-layer). */}
                   <article className="entry">
+                    <div className="entry-top">
+                      <button type="button" className="entry-save card-layer" onClick={() => toggleBookmark(p.wordId, p.dialect)}
+                        aria-label={`Save this entry: ${p.phrase}`} aria-pressed={!!bookmarks[p.wordId]}>
+                        <Bookmark size={20} fill={bookmarks[p.wordId] ? "currentColor" : "none"} aria-hidden /> <span aria-hidden>{bookmarks[p.wordId] ? "Saved" : "Save"}</span>
+                      </button>
+                      <EntryTags word={p} checkStatus={checks[p.wordId]} />
+                    </div>
                     <h3 className="entry-title">
                       <button type="button" className="card-open" onClick={() => openWordModal(p)}>
                         {/* Characters first. With none, the romanisation is the title. */}
                         <span className="entry-word">
                           {p.chinese && <span lang="zh-Hant" className="entry-hanzi">{p.chinese}</span>}
                           <span className="romanized entry-roman">{p.phrase}</span>
-                          {p.phonetic && p.phonetic !== p.phrase && <span className="romanized entry-phonetic">/{p.phonetic}/</span>}
                         </span>
                         <span className="entry-meaning">{p.meaning}</span>
+                        {p.phonetic && p.phonetic !== p.phrase && <span className="romanized entry-phonetic">/{p.phonetic}/</span>}
                         <span className="sr-only">{p.dialectName}: view details</span>
                       </button>
                     </h3>
-                    <EntryStamp word={p} checkStatus={checks[p.wordId]} short />
-                    {(p.sgSpelling?.length > 0 || p.contributorName || myReports[p.wordId] || memberNotes(p) > 0) && (
+                    {p.sgSpelling?.length > 0 && <p className="entry-extra">Often written: {p.sgSpelling.join(", ")}</p>}
+                    {(p.isCommunity && p.contributorName || myReports[p.wordId] || memberNotes(p) > 0) && (
                       <p className="entry-extra">
                         {[
-                          p.sgSpelling?.length > 0 && `Often written: ${p.sgSpelling.join(", ")}`,
                           p.isCommunity && p.contributorName && `Added by ${p.contributorName}`,
                           memberNotes(p) > 0 && `${memberNotes(p)} ${memberNotes(p) === 1 ? "note" : "notes"} from members`,
                           myReports[p.wordId] && `You reported this: ${myReports[p.wordId].status}`,
                         ].filter(Boolean).join(" · ")}
                       </p>
                     )}
-                    {/* Everything else is in the ••• menu, so the row never wraps. */}
+                    {/* Everything else is in the ••• menu, so the buttons stay on one line. */}
                     <div className="entry-tools card-layer">
-                      <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear" hideDisclaimer hideName className="entry-tool" />
+                      <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear it" hideDisclaimer hideName className="entry-tool" />
                       <button type="button" className="entry-tool entry-tool--record" onClick={() => openContribution(p, "pronunciation_audio")}>
-                        <RecordMicIcon size={18} /> Record
-                      </button>
-                      <button type="button" className="entry-tool" onClick={() => toggleBookmark(p.wordId, p.dialect)}
-                        aria-label={`Save this entry: ${p.phrase}`} aria-pressed={!!bookmarks[p.wordId]}>
-                        <Bookmark size={18} fill={bookmarks[p.wordId] ? "currentColor" : "none"} aria-hidden /> <span aria-hidden>{bookmarks[p.wordId] ? "Saved" : "Save"}</span>
+                        <RecordMicIcon size={18} /> Record it
                       </button>
                       <CardMoreMenu onPick={type => openContribution(p, type)} onComments={() => openWordModal(p)} commentCount={commentCounts[p.wordId] || 0} />
                     </div>
