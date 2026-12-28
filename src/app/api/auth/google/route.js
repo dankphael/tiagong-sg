@@ -1,6 +1,8 @@
 import { query } from '@/lib/db';
 import jwt from 'jsonwebtoken';
 import { getAvatar } from '@/lib/avatar';
+import { voicePrivateBecause } from '@/lib/voice';
+import { countReferral } from '@/lib/referral';
 import { ageFromBirth, validBirth, MIN_ACCOUNT_AGE } from '@/lib/age';
 
 // Verify the Google ID token against Google's tokeninfo endpoint rather than
@@ -18,11 +20,13 @@ async function verifyGoogleCredential(credential) {
   const expectedAud = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
   if (!expectedAud || payload.aud !== expectedAud) return null;
   if (!payload.email || payload.email_verified !== 'true') return null;
-  const [firstName, ...rest] = (payload.name || '').split(' ');
+  // Never split the full name: in "Tan Ah Hock" the first word is the family
+  // name, which would then show in public next to recordings. No given name
+  // from Google means the person types it themself.
   return {
     email: payload.email,
-    firstName: firstName || '',
-    lastName: rest.join(' ') || '',
+    firstName: payload.given_name || '',
+    lastName: payload.family_name || '',
     picture: payload.picture || null,
   };
 }
@@ -47,8 +51,8 @@ function userResponse(row, picture) {
     username: row.username,
     firstName: row.first_name,
     lastName: row.last_name,
-    age: row.age,
     birthYear: row.birth_year,
+    voicePrivate: voicePrivateBecause(row),
     occupation: row.occupation,
     role: row.role || 'mentee',
     gender: row.gender,
@@ -77,7 +81,7 @@ function userResponse(row, picture) {
 export async function POST(req) {
   try {
     const body = await req.json();
-    const { credential, profileData } = body;
+    const { credential, profileData, from } = body;
     // The neutral age screen's answer (month + year). The sign-in button is
     // only shown after a 13+ answer; the server checks again.
     const birth = validBirth(body.birth?.birthYear, body.birth?.birthMonth)
@@ -102,7 +106,7 @@ export async function POST(req) {
     }
 
     const existing = await query(
-      `SELECT id, email, username, first_name, last_name, age, birth_year, occupation, dialect_group, role, gender, dialects_known,
+      `SELECT id, email, username, first_name, last_name, birth_year, birth_month, voice_public, occupation, dialect_group, role, gender, dialects_known,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified,
        custodian_dialects, account_type, deactivated, progress, heritage_story, leaderboard_opt_out
        FROM users WHERE email = $1`,
@@ -118,6 +122,7 @@ export async function POST(req) {
       if (row.birth_year == null && birth) {
         await query('UPDATE users SET birth_year = $1, birth_month = $2 WHERE id = $3', [birth.year, birth.month, row.id]);
         row.birth_year = birth.year;
+        row.birth_month = birth.month;
       }
       const token = signToken(row.id, row.email);
       return Response.json({ token, user: userResponse(row, googleData.picture) }, { status: 200 });
@@ -133,22 +138,22 @@ export async function POST(req) {
     }
 
     const {
-      username, age, occupation, languageInterest, role, gender, firstName, lastName, dialectsKnown,
+      username, occupation, languageInterest, role, gender, firstName, lastName, dialectsKnown,
       intent, offerings, availability, formats, region, interests, proficiency, bio, huayKuan,
     } = profileData;
     const result = await query(
-      `INSERT INTO users (email, username, first_name, last_name, age, occupation, dialect_group, role, gender, dialects_known, password_hash,
+      `INSERT INTO users (email, username, first_name, last_name, occupation, dialect_group, role, gender, dialects_known, password_hash,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified, birth_year, birth_month)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)
-       RETURNING id, email, username, first_name, last_name, age, birth_year, occupation, dialect_group, role, gender, dialects_known,
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
+       RETURNING id, email, username, first_name, last_name, birth_year, birth_month, voice_public, occupation, dialect_group, role, gender, dialects_known,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified,
        custodian_dialects, account_type, progress, heritage_story, leaderboard_opt_out`,
       [
         googleData.email,
         username || null,
         firstName || googleData.firstName,
-        lastName || googleData.lastName,
-        age || null,
+        // Blank means they left it out; don't fill it in from Google.
+        lastName ?? googleData.lastName,
         occupation || null,
         languageInterest || 'Hokkien',
         role || 'mentee',
@@ -171,6 +176,9 @@ export async function POST(req) {
     );
 
     const row = result.rows[0];
+    // A new account from one of our own links: add one to that link's
+    // sign-up total for today. The label is not stored with the account.
+    await countReferral(from, 'signup');
     const token = signToken(row.id, row.email);
     return Response.json({ token, user: userResponse(row, googleData.picture) }, { status: 201 });
   } catch (error) {

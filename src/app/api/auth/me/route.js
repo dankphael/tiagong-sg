@@ -2,6 +2,7 @@ import { query } from '@/lib/db';
 import { CHALLENGE_DONE_TODAY_SQL } from '@/lib/streak';
 import { requireAuth } from '@/lib/auth';
 import { getAvatar } from '@/lib/avatar';
+import { voicePrivateBecause } from '@/lib/voice';
 
 export async function GET(req) {
   const { error, status, decoded } = requireAuth(req);
@@ -9,7 +10,7 @@ export async function GET(req) {
 
   try {
     const result = await query(
-      `SELECT id, email, username, first_name, last_name, age, birth_year, occupation, dialect_group, role, gender, progress, dialects_known, xp, streak, to_char(last_daily_date, 'YYYY-MM-DD') AS last_daily_date,
+      `SELECT id, email, username, first_name, last_name, birth_year, birth_month, voice_public, occupation, dialect_group, role, gender, progress, dialects_known, xp, streak, to_char(last_daily_date, 'YYYY-MM-DD') AS last_daily_date,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified, custodian_dialects, account_type, deactivated,
        heritage_story, leaderboard_opt_out, ${CHALLENGE_DONE_TODAY_SQL} AS challenge_done
        FROM users WHERE id = $1`,
@@ -31,8 +32,8 @@ export async function GET(req) {
         username: u.username,
         firstName: u.first_name,
         lastName: u.last_name,
-        age: u.age,
         birthYear: u.birth_year,
+        voicePrivate: voicePrivateBecause(u), // null | 'age' | 'said_no'
         occupation: u.occupation,
         role: u.role || 'mentee',
         gender: u.gender,

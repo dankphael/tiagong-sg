@@ -23,9 +23,15 @@ check without a custodian.
 | Wk 3 video, example | `san1 nin4 sau1 dou2 hou2 do1 hung4 baau1` | **Approved.** The entry does store characters. | 新年收到好多紅包。 |
 | Wk 3 Sat, Chinese line | 一字一音：录下阿嬤/阿公的声音。 | **Small fix:** use simplified throughout. | 一字一音：录下阿嬷、阿公的声音。 |
 | Wk 4, Cantonese 恭喜 (`2f0332fd`) | `gung1 hei3` | **Correct it.** 喜 is tone 2. | **`gung1 hei2`**, everywhere in week 4 (the card, the caption and the cheat sheet). The full greeting, if wanted: 恭喜發財 `gung1 hei2 faat3 coi4`. The dictionary entry will be fixed to match. |
+| Sat 6 Feb card and caption, Mandarin | 新年快乐 | **Approved.** It is correct Mandarin, in simplified characters like the other Mandarin lines. | n/a |
+| Sat 6 Feb, dialect greeting beside it (added 2026-12-20) | (none) | **Yes, add one or two.** It's a dialect site, and the day matters most to the families we want to reach. Keep them short. | "新年快乐！ Cantonese 恭喜發財 `gung1 hei2 faat3 coi4` · Hokkien 新年快樂 `sin-nî khuài-lo̍k`. How does your family say it?" The Cantonese greeting ties back to the week-4 恭喜 card. Both greetings are supplied by the CLO, not yet in the dictionary, and not yet checked by a speaker (same status as week 4's 恭喜發財). Teochew, Hakka and Hainanese are left as the question, which invites answers. |
 
-**The dictionary fixes** for 食飽未 (Hokkien), 阿公 (Teochew) and 恭喜 are in
-the audit's fix table (§8a). They need the owner's go-ahead on the audit, and
-should land before the posts go out. If they can't land in time, the posts
-should still use the corrected spellings. A post and the site disagreeing is
-better than posting an error.
+**The dictionary fixes** for 食飽未 (Hokkien), 阿公 (Teochew), 恭喜 (Cantonese)
+and Hokkien 快樂 (stored as the garbled `khuai-gio̍ok`, now `khuài-lo̍k`) are in
+`data-intake/fixes/2026-12-cmo-words.csv`, applied with
+`scripts/apply_fixes.py`. They need to be merged before the posts go out. If
+they can't land in time, the posts should still use the corrected spellings. A
+post and the site disagreeing is better than posting an error.
+
+The New Year greetings themselves (恭喜發財, 新年快樂 in each dialect) come in
+through week 6 of the batch plan (25–31 Jan), before 6 Feb.

@@ -1,4 +1,4 @@
-import { CONTRIB_XP, DAILY_SUBMIT_XP_CAP } from '@/data/contribRules';
+import { CONTRIB_XP, DAILY_SUBMIT_XP_CAP, DAILY_CHECK_XP_CAP } from '@/data/contribRules';
 import { safely } from '@/lib/savepoint';
 
 // Server-side XP for contributions. Every award is an xp_events row whose
@@ -73,6 +73,27 @@ async function takeBack(client, contributionId) {
     if (row.total > 0) taken += -(await pay(client, row.user_id, -row.total, clawbackSource(contributionId)));
   }
   return taken;
+}
+
+// A word check on /check, paid straight away, up to the day's limit. The
+// source holds the review's id, not a contribution's. Returns what was paid.
+const checkSource = id => `contrib_check:${id}`;
+export async function awardCheckXp(client, userId, reviewId, amount) {
+  await client.query(`SELECT id FROM users WHERE id = $1 FOR UPDATE`, [userId]);
+  const { rows } = await client.query(
+    `SELECT COALESCE(SUM(amount), 0)::int AS used FROM xp_events
+      WHERE user_id = $1 AND source LIKE 'contrib_check%' AND created_at > now() - interval '24 hours'`,
+    [userId]
+  );
+  return pay(client, userId, Math.max(0, Math.min(amount, DAILY_CHECK_XP_CAP - rows[0].used)), checkSource(reviewId));
+}
+// Undoing a check takes back what it paid, which may be nothing.
+export async function undoCheckXp(client, userId, reviewId) {
+  const { rows } = await client.query(
+    `SELECT COALESCE(SUM(amount), 0)::int AS paid FROM xp_events WHERE user_id = $1 AND source = $2`,
+    [userId, checkSource(reviewId)]
+  );
+  return pay(client, userId, -rows[0].paid, `contrib_check_undo:${reviewId}`);
 }
 
 // Net XP each of these contributions has earned so far (after clawbacks),

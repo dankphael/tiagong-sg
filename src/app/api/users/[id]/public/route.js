@@ -1,4 +1,6 @@
 import { query } from '@/lib/db';
+import { memberCode, memberIdFromCode } from '@/lib/memberCode';
+import { creditColumns, creditMode, publicName } from '@/lib/publicName';
 import { hasActiveSession, sessionCacheHeaders } from '@/lib/auth';
 
 // GET — public member profile. Deliberately excludes contact/private fields
@@ -6,19 +8,23 @@ import { hasActiveSession, sessionCacheHeaders } from '@/lib/auth';
 // private-ish but a dedicated public URL shouldn't leak at all.
 // Gender, bio and family story go to signed-in members only: visitors get
 // `signInForMore` instead, whether or not the member filled them in.
+// [id] is the member's code. A plain number works for signed-in members only:
+// for visitors every number gets the same answer, member or not.
 export async function GET(req, { params }) {
   try {
     const { id } = await params;
-    const userId = Number(id);
-    if (!Number.isInteger(userId)) {
-      return Response.json({ error: 'Invalid user id' }, { status: 400 });
-    }
-
     const signedIn = await hasActiveSession(req);
+    const isNumber = /^\d{1,9}$/.test(id);
+    if (isNumber && !signedIn) {
+      return Response.json({ signInToSee: true }, { status: 401, headers: sessionCacheHeaders(true) });
+    }
+    const userId = isNumber ? Number(id) : memberIdFromCode(id);
+    if (!userId) return Response.json({ error: 'Member not found' }, { status: 404 });
     const result = await query(
-      `SELECT id, first_name, last_name, gender, role, dialect_group, verified,
-              custodian_dialects, heritage_story, bio, xp, streak, created_at, deactivated
-       FROM users WHERE id = $1`,
+      `SELECT u.id, u.first_name, u.last_name, u.gender, u.role, u.dialect_group, u.verified,
+              u.custodian_dialects, u.heritage_story, u.bio, u.xp, u.streak, u.created_at, u.deactivated,
+              ${creditColumns('u')}
+       FROM users u WHERE u.id = $1`,
       [userId]
     );
     if (result.rows.length === 0 || result.rows[0].deactivated) {
@@ -43,9 +49,12 @@ export async function GET(req, { params }) {
     );
 
     return Response.json({
-      id: u.id,
-      firstName: u.first_name,
-      lastName: u.last_name,
+      ...(signedIn ? { id: u.id } : {}),
+      code: memberCode(u.id),
+      // The public page follows the member's credit-name choice: first
+      // name, a nickname or no name; a full name for signed-in members only.
+      firstName: creditMode(u) === 'full' ? u.first_name : publicName(u),
+      lastName: signedIn && creditMode(u) === 'full' ? u.last_name : '',
       role: u.role || 'mentee',
       languageInterest: u.dialect_group,
       verified: !!u.verified,

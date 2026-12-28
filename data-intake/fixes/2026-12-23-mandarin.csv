@@ -1,0 +1,31 @@
+id,field,old,new,reason
+05a0c41a-0c75-4eb9-9d83-499b8dd71865,definitions.0.mandarin,失礼,不好意思；失礼,Mandarin meaning did not match the word or its English
+7f4daa56-532c-4539-8afe-459e31c2a4da,definitions.0.mandarin,儿子,儿子；孩子,English says Son/Child
+a5b4b017-5473-4157-b0f8-1e00c86221c0,definitions.0.mandarin,孙,孙子；孙女,孙 alone is unclear
+aefacca4-75f1-49dd-8c06-c067644d1ebb,definitions.0.mandarin,吃饭,吃东西,Mandarin meaning did not match the word or its English
+3809bd79-913c-4373-ac73-504b3f43165d,definitions.0.mandarin,说话,聊天,Mandarin meaning did not match the word or its English
+f7c65151-d199-4d73-9af8-c1e23077115c,definitions.0.mandarin,公交车,巴士,Everyday Singapore word
+5e31ea92-bcc1-4b32-ac39-34a2d7d11d8b,definitions.0.mandarin,公交车,巴士,Everyday Singapore word
+8ada72b9-df59-4f86-b6ca-773d3934b04f,definitions.0.mandarin,公交车,巴士,Everyday Singapore word
+9e914990-e427-487f-86c7-96be2fbf8e26,definitions.0.mandarin,公交车,巴士,Everyday Singapore word
+143af515-4a33-4966-9984-68deb4b6378a,definitions.0.mandarin,出租车,德士,Everyday Singapore word
+97d93fee-44b0-40cd-91e8-d94661f2a8ae,definitions.0.mandarin,出租车,德士,Everyday Singapore word
+b637b12d-3921-4308-93bc-1e06a0796e31,definitions.0.mandarin,小吃中心,小贩中心,Everyday Singapore word
+3a4bfbbe-8cf6-4519-a0bc-b4bbd6c97b35,definitions.0.mandarin,小吃中心,小贩中心,Everyday Singapore word
+ad7407e6-a3ae-4301-a064-634f6e639eef,definitions.0.mandarin,看电视,看戏,Mandarin meaning did not match the word or its English
+5f68d12a-b4d6-412c-973c-33f2e8b62198,definitions.0.mandarin,送,送；给,English says Give
+ac723fde-d5e5-4360-8ce4-2e84b71175b0,definitions.0.mandarin,比较,更；比较,Mandarin meaning did not match the word or its English
+6341b2bb-0103-4d3c-b249-0daa16db623b,definitions.0.mandarin,有点害怕,紧张；有点怕,English says Nervous
+161d6eec-465f-47a5-8e15-cc716fad2b28,definitions.0.mandarin,走走,走吧,Mandarin meaning did not match the word or its English
+3f01ec5c-cd6b-4ecd-b79c-735f4f5bbc04,definitions.0.mandarin,走走,走吧,Mandarin meaning did not match the word or its English
+a3bc989c-ed1c-42bd-8be3-4edc6bf64722,definitions.0.mandarin,堵车,塞车,Everyday Singapore word
+3b59310b-306d-4a68-b0ea-aa19bb863dbf,definitions.0.mandarin,堵车,塞车,Everyday Singapore word
+990857bf-385d-4323-8eb1-3af5f8f469fc,definitions.0.mandarin,没有堵车,不塞车,Everyday Singapore word
+1f9fb1bd-0217-4923-b3c7-97c20a667172,definitions.0.mandarin,没有堵车,不塞车,Everyday Singapore word
+ab189ad9-b270-43b6-abdf-426336c366d1,definitions.0.mandarin,害怕,惊吓；吓到,Mandarin meaning did not match the word or its English
+ed77ed35-42db-4162-beba-e56d16cdf802,definitions.0.mandarin,镬,炒菜锅,镬 is not used in Mandarin
+996903dc-a950-4176-a4ae-a01b6d824574,definitions.0.mandarin,黑夜,晚上；夜里,Everyday Singapore word
+34ace198-85b1-4ec2-bdc5-966be9b0238f,definitions.0.mandarin,黑夜,晚上；夜里,Everyday Singapore word
+7a6ce697-7ce7-4e12-9a5c-4d082c3d9a45,definitions.0.mandarin,兜风,去旅行；兜风,食风 means to travel for leisure
+ad7407e6-a3ae-4301-a064-634f6e639eef,definitions.0.english,Watch,To watch a show,"看戲 is to watch a show, opera or film, not Watch in general"
+6ae43fa5-9a2d-47f0-be77-077b068c30b1,definitions.0.english,Hour,Moment; point in time,"時刻 is a moment, not an hour"

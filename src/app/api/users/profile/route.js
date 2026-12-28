@@ -14,7 +14,7 @@ export async function PATCH(req) {
 
   try {
     const {
-      username, firstName, lastName, age, occupation, languageInterest, role, gender, dialectsKnown,
+      username, firstName, lastName, occupation, languageInterest, role, gender, dialectsKnown,
       intent, offerings, availability, formats, region, interests, proficiency, bio, huayKuan,
       heritageStory, leaderboardOptOut,
     } = await req.json();
@@ -54,18 +54,19 @@ export async function PATCH(req) {
       if (!VALID_FORMATS.includes(f)) return Response.json({ error: 'Invalid format' }, { status: 400 });
     }
 
+    // `age` is never saved: only the age screen's birth month and year count,
+    // so nobody can type themselves into being an adult (lib/age.js).
     await query(
-      `UPDATE users SET username=$1, first_name=$2, last_name=$3, age=$4, occupation=$5,
-       dialect_group=$6, role=$7, gender=$8, dialects_known=$9,
-       intent=$10, offerings=$11, availability=$12, formats=$13, region=$14,
-       interests=$15, proficiency=$16, bio=$17, huay_kuan=$18,
-       heritage_story=$19, leaderboard_opt_out=$20,
-       updated_at=CURRENT_TIMESTAMP WHERE id=$21`,
+      `UPDATE users SET username=$1, first_name=$2, last_name=$3, occupation=$4,
+       dialect_group=$5, role=$6, gender=$7, dialects_known=$8,
+       intent=$9, offerings=$10, availability=$11, formats=$12, region=$13,
+       interests=$14, proficiency=$15, bio=$16, huay_kuan=$17,
+       heritage_story=$18, leaderboard_opt_out=$19,
+       updated_at=CURRENT_TIMESTAMP WHERE id=$20`,
       [
         username || null,
         firstName || null,
         lastName || null,
-        age || null,
         occupation || null,
         languageInterest || null,
         role || 'mentee',
