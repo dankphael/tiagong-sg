@@ -2,20 +2,19 @@
 
 import { use, useState, useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
-import CheckWordsCard from "@/components/check/CheckWordsCard";
-import SprintProgress from "@/components/sprint/SprintProgress";
+import Image from "next/image";
 import Link from "next/link";
-import { Mic, PenLine, Quote, Wrench, ChevronRight } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import {
-  CONTRIB_XP, DAILY_SUBMIT_XP_CAP, WEEKLY_RECORDING_GOAL, CONTRIB_RANKS,
-  getContribRank, getNextContribRank,
+  CONTRIB_XP, DAILY_SUBMIT_XP_CAP, CONTRIB_RANKS,
 } from "@/data/contribRules";
 import Masthead from "@/components/Masthead";
 import ContributionModal from "@/components/ContributionModal";
 import AddWordFlow from "@/components/contribute/AddWordFlow";
-import SignedOutStudio, { MicTestCard } from "@/components/contribute/SignedOutStudio";
+import SignedOutStudio from "@/components/contribute/SignedOutStudio";
+import WordBoard, { MemberStudio } from "@/components/contribute/WordBoard";
+import Standing from "@/components/contribute/Standing";
 import PointsTable from "@/components/contribute/PointsTable";
 import RecordMode from "@/components/contribute/RecordMode";
 import DeleteMine from "@/components/contribute/DeleteMine";
@@ -84,17 +83,21 @@ export default function ContributePage({ searchParams }) {
   // Signed out that's the studio's "Pick a word"; signed in, record mode.
   // Once only, so going back to the menu later doesn't jump.
   const scrolledToRecord = useRef(false);
-  // "Record words" and the mic test's "Record a word" swap the menu for the
-  // record task: jump to it, or it opens below the fold on a phone.
-  const [openedRecord, setOpenedRecord] = useState(0);
-  const openRecord = () => { setView("record"); setOpenedRecord(n => n + 1); };
+  // A task replaces the whole page: go to its title, or on a phone it opens
+  // screens away from the button that was pressed.
+  const [opened, setOpened] = useState(0);
+  const openTask = task => { setView(task); setOpened(n => n + 1); };
+  const openRecord = () => openTask("record");
+  const backToMenu = () => { setView("menu"); window.scrollTo({ top: 0, behavior: "instant" }); };
   useEffect(() => {
-    if (!openedRecord) return;
-    const title = document.getElementById("record-title");
-    title?.scrollIntoView({ block: "start", behavior: "instant" });
+    if (!opened) return;
+    const title = document.getElementById("record-title") || document.getElementById("add-word-title");
+    if (!title) return;
+    title.scrollIntoView({ block: "start", behavior: "instant" });
     // The button that was pressed is gone, so focus would fall back to the page.
-    title?.focus({ preventScroll: true });
-  }, [openedRecord]);
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+  }, [opened]);
   useEffect(() => {
     if (!ready || params?.mode !== "record" || scrolledToRecord.current) return;
     const target = document.getElementById(currentUser ? "record-title" : "pick-title");
@@ -192,100 +195,58 @@ export default function ContributePage({ searchParams }) {
   const kept = new URLSearchParams(["type", "q", "mode"].filter(k => typeof params?.[k] === "string").map(k => [k, params[k]])).toString();
   const here = kept ? `/contribute?${kept}` : "/contribute";
   const isCustodian = currentUser?.custodianDialects?.length > 0;
-  const stats = mine.stats;
-  const rank = stats ? getContribRank(stats.lifetimeXp) : null;
-  const next = stats ? getNextContribRank(stats.lifetimeXp) : null;
-  const rankFloor = rank?.minXp || 0;
-  const rankPct = next ? Math.min(100, Math.round(((stats?.lifetimeXp || 0) - rankFloor) / (next.minXp - rankFloor) * 100)) : 100;
-  const goal = Math.min(stats?.weekRecordings || 0, WEEKLY_RECORDING_GOAL);
-  const atCap = (stats?.todaySubmitXp || 0) >= DAILY_SUBMIT_XP_CAP;
   const submissions = mine.submissions || [];
 
   const tasks = [
-    { id: "record", icon: Mic, title: "Record words", blurb: "Say a word that has no recording yet. About 30 seconds each.", xp: CONTRIB_XP.pronunciation_audio, when: "upvoted", onClick: openRecord },
-    { id: "add", icon: PenLine, title: "Add a missing word", blurb: "A word your family uses that isn't in the dictionary.", xp: CONTRIB_XP.new_word, when: "approved", onClick: () => setView("add") },
-    { id: "example", icon: Quote, title: "Add an example sentence", blurb: "Show how a word is really used. We'll pick a word for you.", xp: CONTRIB_XP.usage_example, when: "upvoted", onClick: suggestExampleWord },
-    { id: "fix", icon: Wrench, title: "Fix or explain a word", blurb: "Spotted a mistake? Open any word and tap More.", xp: CONTRIB_XP.correction, when: "upvoted", href: "/dictionary" },
+    { id: "add", photo: "to-eat-congee", title: "Add a missing word", blurb: "A word your family uses that isn't here yet", xp: CONTRIB_XP.new_word, when: "approved", onClick: () => openTask("add") },
+    { id: "example", photo: "read", title: "Add an example sentence", blurb: "Show how a word is really used. We'll pick a word for you", xp: CONTRIB_XP.usage_example, when: "upvoted", onClick: suggestExampleWord },
+    { id: "fix", photo: "write", title: "Fix or explain a word", blurb: "Spotted a mistake? Open any word and tap More", xp: CONTRIB_XP.correction, when: "upvoted", href: "/dictionary" },
   ];
 
   return (
     <div className={`contribute-page${currentUser ? "" : " contribute-page--guest"}`}>
-      {currentUser && <Masthead title="Contribute" chinese="一字一音">
-        This dictionary is written by everyone who speaks it. Every word, recording and example you add is credited to you and earns Builder points.
-      </Masthead>}
-
-      {/* Signed out, how to record comes first; these follow it. */}
-      {currentUser && <CheckWordsCard />}
-      {currentUser && <SprintProgress />}
+      {currentUser && <Masthead title="Contribute" chinese="一字一音" className="contribute-title" />}
 
       {!currentUser ? (
         <>
           <SignedOutStudio next={here} />
-          <SprintProgress />
+          <WordBoard />
         </>
       ) : view === "add" ? (
-        <AddWordFlow initialQuery={params?.q || ""} onCancel={() => setView("menu")} onDone={refresh} onRecordMode={openRecord} />
+        <AddWordFlow initialQuery={params?.q || ""} onCancel={backToMenu} onDone={refresh} onRecordMode={openRecord} />
       ) : view === "record" ? (
-        <RecordMode onExit={() => { setView("menu"); refresh(); }} />
+        <RecordMode onExit={() => { backToMenu(); refresh(); }} />
       ) : (
         <>
-          <section className="card standing-card" aria-label="Your contributor standing">
-            <div className="standing-rank">
-              {rank ? (
-                <>
-                  <span className="standing-cn" lang="zh">{rank.chinese}</span>
-                  <span><span className="standing-eyebrow">Your rank</span><strong>{rank.name}</strong></span>
-                </>
-              ) : (
-                <span><span className="standing-eyebrow">Your rank</span><strong>Not ranked yet</strong></span>
-              )}
-            </div>
-            {stats && (
-              <div className="standing-progress">
-                {next ? (
+          <MemberStudio onOtherWords={openRecord}>
+            <Standing stats={mine.stats} />
+          </MemberStudio>
+
+          <section className="home-block" aria-labelledby="ways-title">
+            <h2 id="ways-title">More ways to help</h2>
+            <div className="home-grid ways-grid">
+              {tasks.map(t => {
+                const inner = (
                   <>
-                    <div className="standing-bar" role="progressbar" aria-label={`Progress to ${next.name}`} aria-valuenow={rankPct} aria-valuemin={0} aria-valuemax={100}>
-                      <span style={{ width: `${rankPct}%` }} />
-                    </div>
-                    <div className="standing-note">{next.minXp - stats.lifetimeXp} points to <strong>{next.name}</strong> <span lang="zh">{next.chinese}</span></div>
+                    <span className="ways-photo"><Image src={`/images/words/${t.photo}.webp`} alt="" fill sizes="(max-width: 767px) 112px, 360px" /></span>
+                    <span className="ways-text">
+                      <strong>{t.title}</strong>
+                      <span>{t.blurb}</span>
+                      <span className="ways-points">+{t.xp.now} now, +{t.xp.confirmed} when {t.when}</span>
+                    </span>
                   </>
-                ) : <div className="standing-note">The highest rank. Thank you for all you&apos;ve given.</div>}
-              </div>
-            )}
-            <div className="standing-stats">
-              <div><strong>{stats?.weekXp ?? "–"}</strong><span>Builder points this week</span></div>
-              <div className="standing-goal" aria-label={`${goal} of ${WEEKLY_RECORDING_GOAL} recordings this week`}>
-                <span className="goal-dots" aria-hidden>
-                  {Array.from({ length: WEEKLY_RECORDING_GOAL }, (_, i) => <span key={i} className={i < goal ? "on" : ""} />)}
-                </span>
-                <span>{goal >= WEEKLY_RECORDING_GOAL ? "Weekly goal done!" : `Record ${WEEKLY_RECORDING_GOAL} this week`}</span>
-              </div>
+                );
+                return t.href
+                  ? <Link key={t.id} href={t.href} className="home-card ways-card">{inner}</Link>
+                  : <button key={t.id} type="button" className="home-card ways-card" onClick={t.onClick}>{inner}</button>;
+              })}
             </div>
-            {atCap && <p className="standing-cap">You&apos;ve earned today&apos;s {DAILY_SUBMIT_XP_CAP} right-away points. Keep going: the rest still pays when your work is confirmed.</p>}
+            <Link href="/check" className="check-banner">
+              <span className="check-banner-cn" lang="zh-Hans" aria-hidden>看字</span>
+              <span className="check-banner-text"><strong><span lang="zh-Hans">帮忙看字</span> Check words</strong>Speak a dialect? Tell us if a word is right, ten at a time.</span>
+              <span className="check-banner-go">Start checking →</span>
+            </Link>
           </section>
-
-          <h2 className="contribute-heading">Pick a task</h2>
-          <div className="task-grid">
-            {tasks.map(t => {
-              const Icon = t.icon;
-              const inner = (
-                <>
-                  <span className="task-icon" aria-hidden><Icon size={22} /></span>
-                  <span className="task-text">
-                    <strong>{t.title}</strong>
-                    <span>{t.blurb}</span>
-                    <span className="task-xp">+{t.xp.now} points now · +{t.xp.confirmed} when {t.when}</span>
-                  </span>
-                  <ChevronRight size={18} aria-hidden className="task-arrow" />
-                </>
-              );
-              return t.href
-                ? <Link key={t.id} href={t.href} className="card task-card">{inner}</Link>
-                : <button key={t.id} type="button" className="card task-card" onClick={t.onClick}>{inner}</button>;
-            })}
-          </div>
-
-          <MicTestCard after={<button type="button" className="btn-primary" onClick={openRecord}><span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)" }}>录一个词</span> <span style={{ whiteSpace: "nowrap" }}>Record a word</span></button>} />
 
           <PointsTable />
 

@@ -10,11 +10,13 @@ import LastWeek, { MemberName } from "@/components/community/LastWeek";
 import { relativeTime } from "@/lib/time";
 import { formatCount } from "@/lib/wordCount";
 import sprint from "@/data/starterSprint.json";
+import { entryIds, hasPublicVoice } from "@/lib/sprintVoices";
 
-const SPRINT_IDS = Object.values(sprint.words).flat().map(w => w.id);
+const SPRINT_WORDS = Object.entries(sprint.words).flatMap(([dialect, words]) => words.map(w => ({ dialect, id: w.id })));
 const MONTH_MS = 30 * 24 * 3600 * 1000;
 
-const hasRecording = (overlay, wordId) => (overlay?.variants?.[wordId] || []).some(v => v.variant_type === 'pronunciation');
+// Made from the dictionary, or from the same word on the 100-word list.
+const hasRecording = (overlay, w) => hasPublicVoice(overlay, w.dialect, entryIds(w.dialect, w.id));
 
 // A thin ink line under a count.
 function Line({ n, total, label, color }) {
@@ -61,14 +63,14 @@ export default function HappeningPage() {
   }), [apiWords, overlay]);
 
   // The first 50 greetings: how many have a recording.
-  const sprintDone = SPRINT_IDS.filter(id => hasRecording(overlay, id)).length;
+  const sprintDone = SPRINT_WORDS.filter(w => hasRecording(overlay, w)).length;
 
   // Words without a recording: one from each dialect, or five from one. The
   // CLO's first choices, then the rest of the sprint list, then any word.
   const needsVoice = useMemo(() => {
     const byId = new Map(apiWords.map(w => [w.id, w]));
     const pick = (d, n) => [...new Set([...sprint.showFirst[d], ...sprint.words[d].map(w => w.id), ...apiWords.filter(w => w.dialect === d).map(w => w.id)])]
-      .filter(id => byId.get(id)?.headword?.romanized && !hasRecording(overlay, id)).slice(0, n).map(id => byId.get(id));
+      .filter(id => byId.get(id)?.headword?.romanized && !hasRecording(overlay, byId.get(id))).slice(0, n).map(id => byId.get(id));
     return voiceDialect ? pick(voiceDialect, 5) : dialects.flatMap(d => pick(d.id, 1));
   }, [apiWords, overlay, voiceDialect]);
 
@@ -88,8 +90,8 @@ export default function HappeningPage() {
         </ul>
         <div className="sprint-line">
           <div>
-            <strong>Starter Sprint: First 50 Everyday Greetings</strong> <span>{sprintDone}/{SPRINT_IDS.length} recorded</span>
-            <Line n={sprintDone} total={SPRINT_IDS.length} label="Starter Sprint greetings with a recording" />
+            <strong>Starter Sprint: First 50 Everyday Greetings</strong> <span>{sprintDone}/{SPRINT_WORDS.length} recorded</span>
+            <Line n={sprintDone} total={SPRINT_WORDS.length} label="Starter Sprint greetings with a recording" />
           </div>
           <Link href="/contribute?mode=record" className="btn btn-ink">Record a word →</Link>
         </div>

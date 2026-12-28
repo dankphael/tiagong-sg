@@ -110,3 +110,20 @@ one('5.7 /singlish: a search does not quietly filter the flashcards', async page
   const now = await total(), told = await page.locator('main').getByText(/filtered by|bored.*clear/i).first().isVisible().catch(() => false);
   fail(now !== all && !told && `the deck went from ${all} cards to ${now} with no filter shown`);
 });
+
+one('Contribute: a tile puts its word in the panel, ready to record', async page => {
+  await open(page, '/contribute', { as: 'member' });
+  const tile = page.locator('.word-tile[aria-label^="阿公,"]');
+  await tile.waitFor();
+  await tile.click();
+  const out = [];
+  if (!/阿公/.test(await page.locator('#say-panel-title').innerText())) out.push('the panel shows another word');
+  if (await page.evaluate(() => document.activeElement?.id) !== 'say-panel-title') out.push('focus did not move to the panel');
+  if (await tile.getAttribute('aria-pressed') !== 'true') out.push('the tile is not marked as chosen');
+  const href = await page.locator('.say-panel-mic').getAttribute('href');
+  if (!/^\/record\/[a-z]+\/grandfather-paternal$/.test(href || '')) out.push(`the button goes to ${href}`);
+  const phone = page.viewportSize().width < 768, tiles = page.locator('.word-board > *:visible');
+  if (await tiles.count() !== (phone ? 30 : 100)) out.push(`${await tiles.count()} tiles show`);
+  if (phone) { await page.getByRole('button', { name: 'Show all 100 words' }).click(); if (await tiles.count() !== 100) out.push('"Show all" does not show 100'); }
+  fail(out);
+});

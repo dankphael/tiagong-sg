@@ -6,6 +6,7 @@ import { query } from '@/lib/db';
 import { getEntry, entryCard, priorityList, GROUP_TAGS } from '@/lib/review';
 import { recordableEntry } from '@/lib/recordable';
 import { isSprintId, sprintCard, sprintCards, SPRINT_PREFIX } from '@/lib/sprint';
+import { withSameWords } from '@/lib/sprintVoices';
 
 // Family Recording Link: server helpers. Design: ops/tech/family-link.md.
 
@@ -110,7 +111,7 @@ export async function pickWords(dialect, max = MAX_CLIPS) {
     `SELECT DISTINCT word_id FROM word_variants WHERE dialect = $1 AND variant_type = 'pronunciation'`,
     [dialect]
   );
-  const skip = new Set(recorded.rows.map(r => r.word_id));
+  const skip = withSameWords(dialect, recorded.rows.map(r => r.word_id));
   const ok = w => w && w.dialect === dialect && (w.headword?.traditional || w.headword?.simplified) && !skip.has(w.id);
 
   const out = [];

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import { guestRecordingOn } from "@/lib/guestRecording";
 import { ProgressBar } from "@/components/sprint/SprintProgress";
+import { liveState } from "@/lib/sprintVoices";
 
 // The sprint word list for one dialect: progress bar, then the words by
 // category. Each word opens /record/<dialect>/<id>. "Not sure yet" marks
@@ -18,7 +19,7 @@ const STATE = {
 export default function SprintList({ dialect, title, categories }) {
   const [data, setData] = useState(null);
   const [failed, setFailed] = useState(false);
-  const { currentUser, ready } = useApp();
+  const { currentUser, ready, overlay } = useApp();
 
   useEffect(() => {
     let live = true;
@@ -28,6 +29,9 @@ export default function SprintList({ dialect, title, categories }) {
       .catch(() => { if (live) setFailed(true); });
     return () => { live = false; };
   }, [dialect.id]);
+
+  const all = data?.words.map(w => ({ ...w, state: liveState(overlay, dialect.id, w) }));
+  const count = state => all.filter(w => w.state === state).length;
 
   return (
     <div style={{ maxWidth: 720, margin: "0 auto", padding: "32px 20px 56px" }}>
@@ -43,10 +47,10 @@ export default function SprintList({ dialect, title, categories }) {
       {data && (
         <>
           <div className="card" style={{ marginBottom: 20 }}>
-            <ProgressBar label={`${dialect.chinese} ${dialect.name}`} recorded={data.recorded} waiting={data.waiting} total={data.total} />
+            <ProgressBar label={`${dialect.chinese} ${dialect.name}`} recorded={count("recorded")} waiting={count("waiting")} total={data.total} />
           </div>
           {Object.entries(categories).map(([key, label]) => {
-            const words = data.words.filter(w => w.category === key);
+            const words = all.filter(w => w.category === key);
             if (!words.length) return null;
             return (
               <section key={key} style={{ marginBottom: 22 }}>

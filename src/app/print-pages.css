@@ -199,15 +199,6 @@
 }
 
 /* Contribute, signed in: tasks and history as ruled lists. */
-.standing-card { padding: 20px 0; }
-.standing-bar > span { background: var(--ink); }
-.standing-bar { height: 2px; background: var(--rule); }
-.standing-cap { padding: 0; background: none; font-size: 1rem; }
-.goal-dots > span { width: 10px; height: 10px; border-radius: 0; border-width: 1px; border-color: var(--ink-3); }
-.task-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 0 48px; border-top: 1px solid var(--rule); }
-.card.task-card { border: 0; border-bottom: 1px solid var(--rule-subtle); padding: 16px 0; }
-.task-card:hover strong { color: var(--vermilion); }
-.task-icon { width: 28px; height: auto; background: none; }
 .mine-list { gap: 0; }
 .mine-list li { padding: 14px 0; border-bottom: 1px solid var(--rule-subtle); background: none; }
 .mine-status { padding: 0; }
@@ -218,7 +209,7 @@
 .flow-matches { padding: 12px 0; border-width: 1px 0; background: none; }
 .flow-error { padding: 0; background: none; font-size: 1rem; }
 .rewards-details { padding: 12px 0; }
-:is(.rewards-details, .rewards-details table, .rewards-details ul, .task-text, .standing-note, .mine-text, .flow-hint, .flow-xp) { font-size: 1rem; }
+:is(.rewards-details, .rewards-details table, .rewards-details ul, .mine-text, .flow-hint, .flow-xp) { font-size: 1rem; }
 
 /* ── Family links ── */
 .family-page { padding-inline: 20px; }

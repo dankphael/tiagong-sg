@@ -1,15 +1,17 @@
 import dictionary from '../../public/dictionary.json';
 import { query } from '@/lib/db';
 import { sprintCards } from '@/lib/sprint';
+import { withSameWords } from '@/lib/sprintVoices';
 
-// Word ids in this dialect that have a recording, or one waiting for a check.
+// Word ids in this dialect that have a recording, or one waiting for a check,
+// with the other ids of the same words.
 export async function recordedIds(dialect) {
   const { rows } = await query(
     `SELECT DISTINCT word_id FROM contributions
       WHERE type = 'pronunciation_audio' AND dialect = $1 AND status IN ('published', 'accepted', 'review_only', 'pending')`,
     [dialect]
   );
-  return new Set(rows.map(r => r.word_id));
+  return withSameWords(dialect, rows.map(r => r.word_id));
 }
 
 // This dialect's dictionary words, everyday ones first as their own list.
