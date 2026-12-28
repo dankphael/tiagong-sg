@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/check-contact.mjs && node scripts/check-word-pictures.mjs && node scripts/test-word-of-day.mjs",
+    "prebuild": "node scripts/check-contact.mjs && node scripts/check-word-pictures.mjs && node scripts/check-sprint-map.mjs && node scripts/test-word-of-day.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint ."
