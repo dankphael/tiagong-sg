@@ -13,7 +13,7 @@ import WordDetailModal from "@/components/WordDetailModal";
 import { EntryTags } from "@/components/EntryStamp";
 import WordPicture from "@/components/WordPicture";
 import { wordPicture } from "@/lib/wordPictures";
-import { CARD_FINISH } from "@/lib/cardFinish";
+import { mixFirstPage } from "@/lib/firstPage";
 import { ALL_DIALECTS, SORTS, categoryName, FilterFields, FilterSheet } from "@/components/DictionaryFilters";
 import { RecordMicIcon } from "@/components/icons";
 import { guestRecordingOn } from "@/lib/guestRecording";
@@ -347,6 +347,8 @@ export default function DictionaryPage() {
       for (const h of hits) if (h.close) close.add(h.entry.wordId);
     } else {
       result = inFilters.map(({ entry }) => entry);
+      const untouched = searchDialects.length === ALL_DIALECTS.length && searchCategory === "all" && !savedOnly && show === "all" && searchSort === "relevance";
+      if (untouched) result = mixFirstPage(result);
     }
 
     if (searchSort === "a-z") result.sort((a, b) => a.phrase.localeCompare(b.phrase));
@@ -567,7 +569,7 @@ export default function DictionaryPage() {
             </div>
           ) : (
             <>
-              <div className={`entries ${CARD_FINISH}`}>
+              <div className="entries">
                 {pageResults.map((p, i) => (
                   <Fragment key={p.wordId}>
                   {closeIds.has(p.wordId) && (i === 0 || !closeIds.has(pageResults[i - 1].wordId)) && (

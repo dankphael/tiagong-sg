@@ -97,7 +97,38 @@ const drawer = async (page, d) => {
   const boxes = await boxesIn(d);
   fail([boxes.length && `${boxes.length} boxes inside: ${boxes.slice(0, 5).join(', ')}`, ...await hiddenControls(page, d)]);
 };
-one('by hand: the word drawer has no boxes inside and every control shows', async page => { await open(page, `/dictionary?word=${WORD}`); await drawer(page, page.getByRole('dialog').first()); });
+one('by hand: the open word has no boxes inside and every control shows', async page => { await open(page, `/dictionary?word=${WORD}`); await drawer(page, page.getByRole('dialog').first()); });
+// The owner's choice, 28 December 2026: a word opens in the middle of the page, not in a side drawer.
+const wordWindow = async (page, how) => {
+  const d = page.getByRole('dialog').first();
+  await d.waitFor({ timeout: 8000 }).catch(() => fail(`${how}: it did not open`)); await page.waitForTimeout(400);
+  const bad = [], b = await d.boundingBox(), { width: W, height: H } = page.viewportSize();
+  if (Math.abs(b.x + b.width / 2 - W / 2) > 1 || Math.abs(b.y + b.height / 2 - H / 2) > 1) bad.push(`${how}: not in the middle`);
+  if (b.width > 641 || b.x < 8 || b.y < 8 || (W >= 768 && b.height > H * 0.88 + 1)) bad.push(`${how}: ${Math.round(b.width)}x${Math.round(b.height)} is too large`);
+  for (const end of [false, true]) {
+    await d.locator('.drawer-body').evaluate((e, end) => { e.scrollTop = end ? e.scrollHeight : 0; }, end);
+    for (const name of [/^close$/i, /^hear it/i, /^record it$/i]) {
+      const r = await d.getByRole('button', { name }).last().evaluate(e => { const r = e.getBoundingClientRect(), at = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return { in: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && e.contains(at), cut: e.scrollWidth > e.clientWidth + 1 }; });
+      if (!r.in || r.cut) bad.push(`${how}: ${name} is ${r.cut ? 'cut off' : 'not in view'}${end ? ' after scrolling' : ''}`);
+    }
+  }
+  return bad;
+};
+one('by hand: a word opens in the middle by tap, keyboard and link, and closes every way', async page => {
+  const bad = [], d = page.getByRole('dialog'), gone = async how => { await page.waitForTimeout(400); if (await d.count() || /word=/.test(page.url())) bad.push(`${how} did not close it`); if (!/\/dictionary/.test(page.url())) bad.push(`${how} left the dictionary`); };
+  await open(page, '/dictionary'); const word = page.locator('.entry .card-open').nth(1); await word.waitFor();
+  const back = async how => { if (!await word.evaluate(e => e === document.activeElement)) bad.push(`${how}: focus did not go back to the card`); };
+  await word.click(); bad.push(...await wordWindow(page, 'tap'));
+  if (!/word=/.test(page.url())) bad.push('the address has no ?word=');
+  await page.keyboard.press('Escape'); await gone('Escape'); await back('Escape');
+  await word.focus(); await page.keyboard.press('Enter'); bad.push(...await wordWindow(page, 'keyboard'));
+  await d.getByRole('button', { name: 'Close' }).click(); await gone('the x'); await back('the x');
+  await word.click(); await d.waitFor(); await page.goBack(); await gone('Back');
+  await word.click(); await d.waitFor(); await page.mouse.click(4, 4); await gone('a tap outside');
+  await open(page, `/dictionary?word=${WORD}`); bad.push(...await wordWindow(page, 'link'));
+  await d.getByRole('button', { name: 'Close' }).click(); await gone('the x, after a link');
+  fail(bad);
+});
 one('by hand: the filter sheet has no boxes inside and every control shows', async (page, info) => {
   only(info, 'phones only: wider screens have the filters beside the list', '390x844', '360-largest');
   await open(page, '/dictionary'); await page.locator('main').getByRole('button', { name: /^filters/i }).first().click();

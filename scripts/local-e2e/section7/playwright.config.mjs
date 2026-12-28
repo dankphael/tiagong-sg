@@ -6,5 +6,5 @@ export const SIZES = [['1280x800', 1280, 800], ['1440x900', 1440, 900], ['390x84
 export default {
   ...base,
   reporter: [['../part5/reporter.mjs', { sizes: SIZES.map(s => s[0]) }]],
-  projects: SIZES.map(([name, width, height, more]) => ({ name, ...(name === '820-largest' && { testMatch: 'pages.spec.mjs' }), use: { viewport: { width, height }, deviceScaleFactor: 1, ...more } })),
+  projects: SIZES.map(([name, width, height, more]) => ({ name, ...(name === '820-largest' && { grep: /pages\.spec|opens in the middle/ }), use: { viewport: { width, height }, deviceScaleFactor: 1, ...more } })),
 };

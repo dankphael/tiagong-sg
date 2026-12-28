@@ -45,7 +45,9 @@
   /* Corners. There are only three. */
   --radius-none: 0px;           /* lists, bands, the desktop drawer */
   --radius-sharp: 2px;          /* buttons, inputs, pictures, stamps */
-  --radius-card: 4px;           /* the study card and phone sheets, nothing else */
+  --radius-card: 4px;           /* the study card and phone sheets */
+  --radius-word: 14px;          /* dictionary word cards and the open word: the owner's choice */
+  --radius-word-inner: 10px;    /* the buttons and photo inside them */
 
   /* Shadows: the study card, and things that float over the page */
   --shadow-card: 0 10px 28px rgba(27, 21, 17, 0.08);
@@ -310,7 +312,7 @@ html {
 }
 /* In the middle of the page, as tall as its text needs. The word opens so. */
 .drawer-scrim:has(> .drawer--centre) { align-items: center; justify-content: center; padding: 16px; }
-.drawer--centre { width: min(640px, 100%); height: auto; max-height: 88dvh; border: 1px solid var(--rule); border-radius: var(--card-radius); }
+.drawer--centre { width: min(640px, 100%); height: auto; max-height: 88dvh; border: 1px solid var(--rule); border-radius: var(--radius-word); }
 .drawer--centre > .drawer-body { flex: 0 1 auto; }
 @media (max-width: 767px) { .drawer--centre { max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); } .drawer--centre > .drawer-foot { padding-bottom: 12px; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -915,7 +917,7 @@ h1, h2 { text-wrap: balance; }
 .folio .ledger { margin-top: 10px; }
 .folio .ledger-row { min-height: 48px; font-size: 1.0625rem; }
 .folio .drawer-foot > .hear-it > .btn { width: 100%; height: 100%; }
-.folio .drawer-foot .btn { padding: 6px 12px; }
+.folio .drawer-foot .btn { padding: 6px 12px; border-radius: var(--radius-word-inner); }
 .folio .drawer-foot { container-type: inline-size; }
 @container (max-width: 15rem) { .folio .drawer-foot svg { display: none; } }
 .hear-tagged { display: flex; flex-direction: column; text-align: left; }
@@ -928,13 +930,12 @@ h1, h2 { text-wrap: balance; }
 .entry-dialect > b { margin-right: 5px; font-family: var(--font-chinese-display); font-size: 1.125rem; line-height: 1; }
 .drawer-head > .entry-stamp { margin-right: auto; min-width: 0; }
 /* One card per word, two across where two fit at the reader's text size. */
-.entries, .drawer--centre { --card-radius: var(--radius-card); --tool-radius: var(--radius-sharp); --tag-radius: var(--radius-sharp); --picture-radius: var(--radius-card); }
 .entries {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 16px; margin-top: 4px; min-height: 60vh; align-content: start;
 }
 /* While the words load: keeps the footer off screen, so it never jumps. */
 .entries:empty { min-height: 100vh; }
-.entry { container-type: inline-size; position: relative; display: flex; flex-direction: column; min-width: 0; padding: 14px 20px 20px; border: 1px solid var(--rule-subtle); border-radius: var(--card-radius); background: var(--folio); }
+.entry { container-type: inline-size; position: relative; display: flex; flex-direction: column; min-width: 0; padding: 14px 20px 20px; border: 1px solid var(--rule-subtle); border-radius: var(--radius-word); background: var(--folio); }
 .entry:has(.card-open:focus-visible) { outline: 2.5px solid var(--vermilion); outline-offset: 2px; }
 .entry:has(.card-more-btn[aria-expanded="true"]) { z-index: 5; }
 .entry:hover { border-color: var(--rule); }
@@ -942,9 +943,11 @@ h1, h2 { text-wrap: balance; }
 /* Save floats, so tags that wrap can use the full width under it. */
 .entry-top { display: flow-root; margin-bottom: 8px; }
 .entry-tags { list-style: none; margin: 0; padding: 8px 0 0; line-height: 0; }
-.entry-tag { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; margin: 0 6px 6px 0; padding: 2px 8px; vertical-align: top; border: 1px solid var(--rule); border-radius: var(--tag-radius); font-size: 0.875rem; font-weight: 600; line-height: 1.5; color: var(--ink-2); }
-.entry-tag--dialect { color: var(--tag-color); border-color: currentColor; }
-.entry-tag--jade { color: var(--jade); border-color: currentColor; }
+.entry-tag { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; margin: 0 6px 6px 0; padding: 2px 8px; vertical-align: top; border: 1px solid transparent; background: var(--paper-warm); border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; color: var(--ink-2); }
+.entry-tag--dialect { color: var(--tag-color); }
+.entry-tag--jade { color: var(--jade); }
+.entry-tag--dialect, .entry-tag--jade { background: color-mix(in srgb, currentColor 9%, var(--folio)); border-color: color-mix(in srgb, currentColor 32%, transparent); }
+.entry-tag--draft { background: #fdf3d9; border-color: #e5cf9f; color: #7a5718; }
 .entry-tag svg { flex: none; }
 .entry-save { float: right; display: inline-flex; align-items: center; gap: 5px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
 .entry-save:hover { color: var(--vermilion); }
@@ -961,7 +964,7 @@ h1, h2 { text-wrap: balance; }
 /* margin-top: auto lines the buttons up across a row of cards. */
 .entry-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; margin-bottom: 16px; }
 /* The word's photo, or its dialect's character where there is none. */
-.word-picture { position: relative; display: block; width: 112px; aspect-ratio: 1; overflow: hidden; border-radius: var(--picture-radius); background: var(--paper-warm); }
+.word-picture { position: relative; display: block; width: 112px; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-word-inner); background: var(--paper-warm); }
 .word-picture img { object-fit: cover; }
 .word-picture::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(27, 21, 17, 0.14); border-radius: inherit; }
 .word-picture--none { display: grid; place-items: center; background: color-mix(in srgb, var(--tag-color) 5%, var(--folio)); color: color-mix(in srgb, var(--tag-color) 34%, var(--folio)); font-family: var(--font-chinese-display); font-size: 3rem; line-height: 1; }
@@ -970,18 +973,12 @@ h1, h2 { text-wrap: balance; }
 .entry-tools { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule-subtle); }
 .entry-tools > .hear-it, .entry-tools > .entry-tool { flex: 1 1 auto; }
 .entry-tools > .hear-it > .entry-tool { width: 100%; }
-.entry-tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: var(--tool-radius); background: none; color: var(--ink); font: inherit; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.entry-tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: var(--radius-word-inner); background: none; color: var(--ink); font: inherit; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .entry-tool svg, .btn-text-rule svg { flex: none; }
 .entry-tool:hover { border-color: var(--ink); }
 .entry-tool--record { border-color: var(--vermilion); color: var(--vermilion); }
 /* A small phone at the largest text: the words matter more than the icons. */
 @container (max-width: 15rem) { .entry-tools > .hear-it svg, .entry-tool--record svg { display: none; } }
-/* The original finish: round corners and filled, pill-shaped tags. */
-.cards-round { --card-radius: 14px; --tool-radius: 10px; --tag-radius: 999px; --picture-radius: 10px; }
-.drawer--centre.cards-round .btn { border-radius: var(--tool-radius); }
-.cards-round .entry-tag { border-color: transparent; background: var(--paper-warm); }
-.cards-round .entry-tag--dialect, .cards-round .entry-tag--jade { background: color-mix(in srgb, currentColor 9%, var(--folio)); border-color: color-mix(in srgb, currentColor 32%, transparent); }
-.cards-round .entry-tag--draft { background: #fdf3d9; border-color: #e5cf9f; color: #7a5718; }
 .entries-more { display: flex; width: 100%; margin-top: 24px; }
 .entries-pages { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 28px; font-variant-numeric: tabular-nums; }
 .dictionary-empty { min-height: 60vh; padding: 32px 0; border-top: 1px solid var(--rule); text-align: center; color: var(--ink-2); }

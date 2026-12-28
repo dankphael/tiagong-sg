@@ -34,7 +34,7 @@ if (process.env.SECTION7_PROOF) {
     await page.addInitScript(() => addEventListener('load', () => setTimeout(() => document.querySelector('main').insertAdjacentHTML('afterbegin', '<div style="height:400px">late</div>'), 1500)));
     if ((await movement(page, '/privacy')).sum < 0.05) fail('not noticed');
   });
-  one('proof: a box and a hidden control in a drawer are noticed', async page => {
+  one('proof: a box and a hidden control in the open word are noticed', async page => {
     await open(page, `/dictionary?word=${WORD}`); const d = page.getByRole('dialog').first(); await d.waitFor(); await page.waitForTimeout(400);
     const [a, b] = [(await boxesIn(d)).length, (await hiddenControls(page, d)).length];
     await d.evaluate(e => e.insertAdjacentHTML('beforeend', '<div style="background:#ffeecc;width:200px;min-width:200px;height:80px;flex:none">box</div><button style="position:fixed;left:-60px;top:10px;width:90px;height:44px">gone</button>'));

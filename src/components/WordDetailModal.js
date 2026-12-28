@@ -15,7 +15,6 @@ import { DraftNote, isDraftEntry } from "@/components/ui";
 import { RecordMicIcon } from "@/components/icons";
 import { romanisationSystemName } from "@/lib/romanisation";
 import { wordPicture } from "@/lib/wordPictures";
-import { CARD_FINISH } from "@/lib/cardFinish";
 import { useCheckStatus } from "@/lib/useCheckStatus";
 
 const REPORT_STATUS_COLORS = { pending: "#7A5718", accepted: "#2F6B5A", rejected: "#A3271F" };
@@ -71,7 +70,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
   const grammar = [fullWord?.part_of_speech, fullWord?.frequency, fullWord?.register].filter(Boolean).map(x => x.replace(/_/g, " "));
 
   return (
-    <Drawer centre onClose={onClose} className={`folio ${CARD_FINISH}`} labelledBy={word.chinese ? `${titleId} ${titleId}-say` : titleId}
+    <Drawer centre onClose={onClose} className="folio" labelledBy={word.chinese ? `${titleId} ${titleId}-say` : titleId}
       head={<EntryStamp word={word} checkStatus={checkStatus} />}
       tools={<>
         <button type="button" className="icon-btn" onClick={onToggleSave} aria-label={isSaved ? "Remove from saved" : "Save this entry"} aria-pressed={!!isSaved}
