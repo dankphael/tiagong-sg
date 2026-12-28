@@ -8,4 +8,4 @@
 6. **CTO:** the fix for lost learning progress is live. The latest check on `main` failed while loading fonts; the site deployed fine. 110 PRs open, 97 already in the release.
 7. **CLO:** nothing new since Friday. One Chinese button text still to confirm for the release. 0 of 1,377 words verified.
 8. **CMO:** nothing new since Friday. 3 posts ready and 6 more drafted, all on hold.
-9. **Community:** no activity this week. Next: a process for the support inbox. 9 messages drafted, on hold.
+9. **Community:** nothing new since Friday. Next: a process for the support inbox. 9 messages drafted, on hold.

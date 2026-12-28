@@ -2,7 +2,8 @@
 (Last week's note was written on Fri 25 Dec.)
 
 **Done:**
-- No activity on GitHub in the past 7 days.
+- No new work on GitHub since last week's note.
+- Earlier in the 7 days (22 Dec): updates to the elder-first outreach scripts ([#103](https://github.com/dankphael/tiagong-sg/pull/103)).
 
 **This week:**
 - Suggested next task: finish the support inbox process. The contact address is now public on the About page, so messages can start arriving.
