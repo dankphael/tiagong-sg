@@ -1,0 +1,28 @@
+id,field,old,new,reason
+f7467dd3-6996-4b4c-a576-13c578998695,headword.romanized,o̍k4 hau5,hog6 gau3,學校 is hog6 gau3 in Meixian Hakka (Wiktionary)
+f7467dd3-6996-4b4c-a576-13c578998695,pronunciations.0.romanization,o̍k4 hau5,hog6 gau3,學校 is hog6 gau3 in Meixian Hakka (Wiktionary)
+f7467dd3-6996-4b4c-a576-13c578998695,pronunciations.0.ipa,[o̍k4 hau5],,IPA was built on the wrong spelling; left empty until checked
+f7467dd3-6996-4b4c-a576-13c578998695,definitions.0.examples.0.text_source_lang,O̍k4 hau5.,Hog6 gau3.,學校 is hog6 gau3 in Meixian Hakka (Wiktionary)
+e004e99d-be8a-4758-9d97-f49de6a7aa33,headword.romanized,tiung5 o̍k4,tung2 hog6,同學 is tung2 hog6 in Meixian Hakka (Wiktionary)
+e004e99d-be8a-4758-9d97-f49de6a7aa33,pronunciations.0.romanization,tiung5 o̍k4,tung2 hog6,同學 is tung2 hog6 in Meixian Hakka (Wiktionary)
+e004e99d-be8a-4758-9d97-f49de6a7aa33,pronunciations.0.ipa,[tiung5 o̍k4],,IPA was built on the wrong spelling; left empty until checked
+e004e99d-be8a-4758-9d97-f49de6a7aa33,definitions.0.examples.0.text_source_lang,Tiung5 o̍k4.,Tung2 hog6.,同學 is tung2 hog6 in Meixian Hakka (Wiktionary)
+6edbe046-9893-4677-be26-8ee0f26080fe,headword.romanized,o̍k4 sang1,hog6 sên1,學生 is hog6 sên1 in Meixian Hakka (Wiktionary)
+6edbe046-9893-4677-be26-8ee0f26080fe,pronunciations.0.romanization,o̍k4 sang1,hog6 sên1,學生 is hog6 sên1 in Meixian Hakka (Wiktionary)
+6edbe046-9893-4677-be26-8ee0f26080fe,pronunciations.0.ipa,[o̍k4 sang1],,IPA was built on the wrong spelling; left empty until checked
+6edbe046-9893-4677-be26-8ee0f26080fe,definitions.0.examples.0.text_source_lang,O̍k4 sang1.,Hog6 sên1.,學生 is hog6 sên1 in Meixian Hakka (Wiktionary)
+d7178129-5046-457e-9a04-e9a44274a23a,headword.simplified,冇錢,冇钱,"built from 冇 mo2 + 錢 qiên2 (Wiktionary, Meixian); lui2 is another word for money, 鐳. Needs a speaker"
+d7178129-5046-457e-9a04-e9a44274a23a,headword.romanized,mo5 lui2,mo2 qiên2,"built from 冇 mo2 + 錢 qiên2 (Wiktionary, Meixian); lui2 is another word for money, 鐳. Needs a speaker"
+d7178129-5046-457e-9a04-e9a44274a23a,pronunciations.0.romanization,mo5 lui2,mo2 qiên2,"built from 冇 mo2 + 錢 qiên2 (Wiktionary, Meixian); lui2 is another word for money, 鐳. Needs a speaker"
+d7178129-5046-457e-9a04-e9a44274a23a,pronunciations.0.ipa,[mo˧˥ lui˧˥],,IPA was built on the wrong spelling; left empty until checked
+d7178129-5046-457e-9a04-e9a44274a23a,definitions.0.examples.0.text_source_lang,mo5 lui2!,mo2 qiên2!,"built from 冇 mo2 + 錢 qiên2 (Wiktionary, Meixian); lui2 is another word for money, 鐳. Needs a speaker"
+6723f7f4-956c-4b2b-8de3-1d9db17614df,headword.romanized,wa2 m2 zai1,ua2 m6 zai1,"built from 我 ua2 + 唔 m6 + 知 zai1 (Wiktionary, Peng'im). Needs a speaker"
+6723f7f4-956c-4b2b-8de3-1d9db17614df,pronunciations.0.romanization,wa2 m2 zai1,ua2 m6 zai1,"built from 我 ua2 + 唔 m6 + 知 zai1 (Wiktionary, Peng'im). Needs a speaker"
+6723f7f4-956c-4b2b-8de3-1d9db17614df,pronunciations.0.ipa,[wa˧˥ m˧˥ zai˥˧],,IPA was built on the wrong spelling; left empty until checked
+6723f7f4-956c-4b2b-8de3-1d9db17614df,definitions.0.examples.0.text_source_lang,wa2 m2 zai1!,ua2 m6 zai1!,"built from 我 ua2 + 唔 m6 + 知 zai1 (Wiktionary, Peng'im). Needs a speaker"
+acf1c837-f538-4bba-a0d7-337188113d96,headword.traditional,食乜,食乜個,Teochew uses 乜個 mih4 gai5 for 'what' unless a noun follows (Wiktionary 乜); built from 食 ziah8 + 乜個. Needs a speaker
+acf1c837-f538-4bba-a0d7-337188113d96,headword.simplified,食乜,食乜个,Teochew uses 乜個 mih4 gai5 for 'what' unless a noun follows (Wiktionary 乜); built from 食 ziah8 + 乜個. Needs a speaker
+acf1c837-f538-4bba-a0d7-337188113d96,headword.romanized,ziah8 mi2,ziah8 mih4 gai5,Teochew uses 乜個 mih4 gai5 for 'what' unless a noun follows (Wiktionary 乜); built from 食 ziah8 + 乜個. Needs a speaker
+acf1c837-f538-4bba-a0d7-337188113d96,pronunciations.0.romanization,ziah8 mi2,ziah8 mih4 gai5,Teochew uses 乜個 mih4 gai5 for 'what' unless a noun follows (Wiktionary 乜); built from 食 ziah8 + 乜個. Needs a speaker
+acf1c837-f538-4bba-a0d7-337188113d96,pronunciations.0.ipa,[ziah˥ mi˧˥],,IPA was built on the wrong spelling; left empty until checked
+acf1c837-f538-4bba-a0d7-337188113d96,definitions.0.examples.0.text_source_lang,ziah8 mi2!,ziah8 mih4 gai5?,Teochew uses 乜個 mih4 gai5 for 'what' unless a noun follows (Wiktionary 乜); built from 食 ziah8 + 乜個. Needs a speaker

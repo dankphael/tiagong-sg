@@ -1,4 +1,5 @@
 import { query } from '@/lib/db';
+import { dropOldGuestKeys } from '@/lib/familyLink';
 import { SG_TODAY } from '@/lib/streak';
 import { pushConfigured, sendToUser } from '@/lib/push';
 
@@ -17,7 +18,12 @@ export async function GET(req) {
   if (!secret || req.headers.get('authorization') !== `Bearer ${secret}`) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (!pushConfigured()) return Response.json({ skipped: 'push not configured' });
+  // The day's one scheduled job also removes guests' coded addresses
+  // (/privacy: "within two days"). First, as reminders may be switched off.
+  let guestCodes = null; // null: it failed, see the log
+  try { guestCodes = await dropOldGuestKeys(); } catch (err) { console.error('Removing guest codes failed:', err); }
+
+  if (!pushConfigured()) return Response.json({ skipped: 'push not configured', guestCodes });
 
   const { rows } = await query(
     `SELECT u.id, u.first_name, u.streak, (${SG_TODAY} - u.last_daily_date) AS days_since
@@ -43,5 +49,5 @@ export async function GET(req) {
         };
     sent += await sendToUser(u.id, 'streak', payload, { ttl: 60 * 60 * 4 });
   }
-  return Response.json({ members: rows.length, devices: sent });
+  return Response.json({ members: rows.length, devices: sent, guestCodes });
 }

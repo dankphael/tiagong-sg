@@ -1,0 +1,42 @@
+{
+  "note": "Singlish page check, CLO, Dec 2026. Sources: English Wiktionary etymologies (pages named per row) and Hokkien Tâi-lô / Wiktionary readings. 'withdraw' rows go to data-intake/withdrawn/singlish-2026-12.jsonl.",
+  "withdraw": {
+    "14": "Shiok is from Malay syok (Wiktionary), not dialect",
+    "17": "Vulgar expletive; the site has under-13 users",
+    "19": "Sabo is from English 'sabotage', not dialect",
+    "20": "Tok Kong: characters and origin unsourced",
+    "22": "Orbi Quek: characters and origin unsourced",
+    "28": "Lepak is Malay, not dialect",
+    "29": "Tekan is Malay, not dialect",
+    "32": "Sotong is Malay, not dialect",
+    "34": "Gahmen is English 'government' (Wiktionary), not dialect",
+    "36": "Makan is Malay, not dialect",
+    "37": "Lobang is Malay, not dialect",
+    "38": "Kena is Malay, not dialect",
+    "40": "Ownself Check Ownself is English, not dialect",
+    "41": "Wayang is Malay, not dialect",
+    "42": "Chope is from Malay chup (Wiktionary), not Hokkien",
+    "43": "Hao Lian: characters and origin unsourced",
+    "44": "Suka Suka is Malay, not dialect",
+    "45": "Anyhow is English, not dialect",
+    "46": "Mati is Malay, not dialect",
+    "47": "Blur Like Sotong is English and Malay, not dialect"
+  },
+  "set": {
+    "2":  {"fullExplanation": "'Jiak' is Hokkien tsia̍h (食), to eat, and 'zua' is tsuâ (蛇), snake. 'Eating snake' means slacking off when no one is watching. Very common in NS and at work."},
+    "5":  {"chinese": "家婆", "fullExplanation": "From Hokkien ke-pô (家婆), a woman who meddles in other people's business (Wiktionary). Not 'chicken woman'. Now used for anyone, man or woman, who is nosy."},
+    "7":  {"chinese": "𤺪", "fullExplanation": "From Hokkien siān (𤺪), tired of something or worn out (Wiktionary). It is a different word from 仙 (immortal), which only sounds similar."},
+    "8":  {"chinese": "袂 + tahan"},
+    "12": {"chinese": "落氣", "meaning": "Embarrassing; to lose face", "fullExplanation": "From Hokkien làu-khùi (落氣), to lose face (Wiktionary). Said when someone embarrasses themselves, or you, in front of others.", "examples": ["Fell down in front of the whole class, so lao kui.", "Don't wear that to the wedding, later lao kui.", "He sang off-key at karaoke and lao kui until cannot."], "category": "Feelings & Attitudes"},
+    "13": {"chinese": "歕觱觱", "fullExplanation": "'Steady' is English for cool-headed and reliable. 'Pom pi pi' is from Hokkien pûn pi-pi (歕觱觱), to blow a whistle (Wiktionary). Together it's high praise for someone who handled things well."},
+    "15": {"chinese": "我老爸", "fullExplanation": "From Hokkien: 'wa' is guá (我), my, and 'lao' is probably lāu-pē (老爸), father, so roughly 'my father!' (Wiktionary; the origin is not certain). 'Eh' adds emphasis. Used everywhere in Singapore for shock or exasperation."},
+    "16": {"chinese": "𪁎母", "fullExplanation": "From Hokkien chhio-bú (𪁎母) (Wiktionary). It does not mean 'smiling woman': chhio first meant 'in heat', so it began as a crude word. Today it just means a pretty girl, but it is still casual slang."},
+    "18": {"chinese": "臭經", "dialect": "teochew", "dialectColor": "#2F6B5A", "fullExplanation": "From Teochew (Wiktionary): 'chao' (臭) means dirty or ill-reputed, and 'keng' (經) means to dodge or pass the buck. Started in NS for soldiers faking illness to avoid duties. Now used for anyone pretending to be unable."},
+    "23": {"chinese": "迫促", "fullExplanation": "From Hokkien pek-chhek (迫促), feeling pressed and rushed (Wiktionary). Now used for feeling frustrated or annoyed by a situation or a person."},
+    "24": {"chinese": "", "fullExplanation": "A Hokkien-flavoured exclamation of strong feeling: surprise, disbelief or exasperation. It has no fixed characters. A softer alternative to 'walao eh', common among older Singaporeans."},
+    "31": {"fullExplanation": "From Hokkien tsio (招), to invite or beckon. The positive side of 'bojio'. Used casually for inviting or asking someone along."},
+    "35": {"chinese": "我老爸", "fullExplanation": "Short for 'walao eh'. 'Wa' is guá (我), my, and 'lau' is probably lāu-pē (老爸), father (the origin is not certain). Used freely for shock, disbelief or mild irritation."},
+    "39": {"fullExplanation": "From Hokkien sue (衰), unlucky. A core word in Singapore, used whenever something goes wrong or someone has a run of bad luck."},
+    "49": {"dialect": "hokkien", "dialectColor": "#A3271F", "fullExplanation": "From Hokkien kám-siā (感謝), heartfelt thanks. It is not Cantonese: Cantonese says gam2 ze6. In Hokkien the everyday 'thank you' is to-siā (多謝); kám-siā is warmer and a little more formal."}
+  }
+}

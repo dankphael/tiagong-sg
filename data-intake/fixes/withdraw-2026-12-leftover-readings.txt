@@ -1,0 +1,7 @@
+# Left over from the UX spec checks (4.2) on integration/next.
+4570bc38-8cb4-45b8-89a9-df3d91434d6c	Hainanese 你好嗎 ni2 hau3 ma1 is Mandarin, not Hainanese
+2ae7b534-ee6a-4909-870c-fb845e494543	唔使客氣 is a Cantonese and Hakka phrase; no Hainanese source for it
+7a895084-2a89-4159-afe2-2bf597c200d4	Hainanese 我唔知 matches the Teochew entry; no Hainanese source for it
+9e25e3ef-fa26-4337-aaca-3043e665f003	Hainanese 食乜 matches the Teochew entry; no Hainanese source for it
+cd186a43-2949-491d-958e-444a33ce3d93	唔使 is a Cantonese and Hakka word; no Teochew source for it
+0ac7e438-3397-4c0b-97f5-2f3756597fea	no Hakka source for 冇空; Hakka says 有閒 for having time

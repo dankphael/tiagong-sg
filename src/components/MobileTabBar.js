@@ -7,12 +7,12 @@ import { BookOpen, Search, Mic, Users, UserRound } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { useInboxCount } from "@/lib/useConnections";
 
-// Phones only (hidden above 768px, see .tabbar in globals.css): the five
-// places people go most, always one tap away at the bottom of the screen,
-// each with an icon AND a word. The ☰ menu keeps the rest.
+// Phones only (hidden from 768px up, see .tabbar in globals.css): the four
+// or five places people go most, always one tap away at the bottom of the screen,
+// each with an icon AND a word, in English and Chinese. The ☰ menu keeps the rest.
 export default function MobileTabBar() {
   const pathname = usePathname();
-  const { currentUser, selectedDialect } = useApp();
+  const { currentUser } = useApp();
   const inboxCount = useInboxCount(currentUser?.id, pathname);
   const screen = pathname === "/" ? "home" : pathname.split("/")[1];
 
@@ -29,19 +29,19 @@ export default function MobileTabBar() {
     return () => { document.removeEventListener("focusin", onIn); document.removeEventListener("focusout", onOut); };
   }, []);
 
-  const meHref = currentUser ? "/profile" : `/signin?next=${encodeURIComponent(pathname)}`;
   const tabs = [
-    { href: selectedDialect ? `/learn/${selectedDialect}` : "/learn", label: "Learn", Icon: BookOpen, active: screen === "learn" },
-    { href: "/dictionary", label: "Dictionary", Icon: Search, active: screen === "dictionary" },
-    { href: "/contribute", label: "Contribute", Icon: Mic, active: screen === "contribute" },
-    { href: "/community", label: "Community", Icon: Users, active: screen === "community" || screen === "messages" || screen === "member",
+    { href: "/learn", label: "Learn", zh: "学习", Icon: BookOpen, active: screen === "learn" },
+    { href: "/dictionary", label: "Dictionary", zh: "词典", Icon: Search, active: screen === "dictionary" },
+    { href: "/contribute", label: "Contribute", zh: "录音", Icon: Mic, active: screen === "contribute" },
+    { href: "/community", label: "Community", zh: "社群", Icon: Users, active: screen === "community" || screen === "messages" || screen === "member",
       badge: inboxCount },
-    { href: meHref, label: currentUser ? "Me" : "Sign in", Icon: UserRound, active: screen === "profile" || screen === "signin" },
+    // Signed out there are four: "Sign in" is already in the top bar.
+    ...(currentUser ? [{ href: "/profile", label: "Profile", zh: "我", Icon: UserRound, active: screen === "profile" }] : []),
   ];
 
   return (
     <nav className={`tabbar${typing ? " tabbar--hidden" : ""}`} aria-label="Main sections">
-      {tabs.map(({ href, label, Icon, active, badge }) => (
+      {tabs.map(({ href, label, zh, Icon, active, badge }) => (
         <Link key={label} href={href} className={`tabbar-item${active ? " active" : ""}`}
           aria-current={active ? "page" : undefined}
           aria-label={badge ? `${label}, ${badge} new messages` : undefined}>
@@ -50,6 +50,7 @@ export default function MobileTabBar() {
             {badge > 0 && <span className="tabbar-badge" aria-hidden>{badge > 99 ? "99+" : badge}</span>}
           </span>
           <span className="tabbar-label">{label}</span>
+          <span className="tabbar-zh" lang="zh-Hans">{zh}</span>
         </Link>
       ))}
     </nav>

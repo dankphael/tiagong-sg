@@ -1,46 +1,94 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from "react";
+import { Fragment, useState, useEffect, useMemo, useRef, useId, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Search, X, ChevronUp, ChevronDown, Filter, ArrowLeft, ArrowRight,
-  Users, Heart, Home, Smile, Plane, Clock, Utensils, Briefcase, MapPin,
-  PawPrint, Coffee, Languages, BookOpen, User, CupSoda, Handshake, Hash,
-  Waves, Car, Palette, Ruler, Flag, PersonStanding, Package, Sparkles,
-  Repeat, MessageCircle, ScrollText, Mic, Bookmark, MoreHorizontal, PenLine, Quote, AlertTriangle,
+  Search, X, Filter, ArrowLeft, ArrowRight, Repeat, MessageCircle, Bookmark, MoreHorizontal, PenLine, Quote, AlertTriangle,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
-import { SealChip, ContributeCallout, DraftBadge, isDraftEntry } from "@/components/ui";
-import { dialects, lessons } from "@/data/staticData";
-import { staticPhraseId, communityWordId } from "@/lib/wordId";
+import { dialects } from "@/data/staticData";
+import { communityWordId } from "@/lib/wordId";
 import ContributionModal from "@/components/ContributionModal";
 import WordDetailModal from "@/components/WordDetailModal";
-import VariantChips from "@/components/VariantChips";
-import WordComments from "@/components/WordComments";
-import HearItButton from "@/components/HearItButton";
+import EntryStamp from "@/components/EntryStamp";
+import { ALL_DIALECTS, SORTS, categoryName, FilterFields, FilterSheet } from "@/components/DictionaryFilters";
+import { RecordMicIcon } from "@/components/icons";
+import { guestRecordingOn } from "@/lib/guestRecording";
+import HearItButton, { topPronunciation } from "@/components/HearItButton";
+import { useCheckMap, isChecked } from "@/lib/useCheckStatus";
+import { canonicalWordId } from "@/lib/mergedWords";
+import { entryForLessonId } from "@/lib/lessonLinks";
 import Link from "next/link";
 import { formatCount } from "@/lib/wordCount";
-import Signboard from "@/components/Signboard";
+import Masthead from "@/components/Masthead";
 import EmptyState from "@/components/EmptyState";
-
-const CATEGORY_ICONS = {
-  family: Users, body: Heart, daily_life: Home, emotions: Smile, travel: Plane,
-  time: Clock, hawker: Utensils, hawker_culture: Utensils, profession: Briefcase,
-  place: MapPin, animal: PawPrint, beverage: Coffee, language: Languages,
-  other: BookOpen, person: User, drink: CupSoda, politeness: Handshake,
-  food: Utensils, numbers: Hash, greetings: Waves, transport: Car, color: Palette,
-  size: Ruler, singapore: Flag, verb: PersonStanding, noun: Package,
-  adjective: Sparkles, adverb: Repeat, interjection: MessageCircle,
-  by_pos: ScrollText,
-};
+import { buildKeys, spellingSearch } from "@/lib/spellingSearch";
 
 const PAGE_SIZE = 60;
+// Phones get a shorter list that grows with "Show more" instead of
+// 60-card pages: each card is tall on a narrow screen, and Previous/Next
+// at the bottom of a very long page is easy to miss.
+const PHONE_BATCH = 15;
+const PHONE_QUERY = "(max-width: 767px)";
+
+// The tabs beside the search box. The word after ?audio= is kept in the
+// address, so a filtered list can be shared.
+const SHOW = [
+  ["all", "All"],
+  ["needs-voice", "Needs a voice"],
+  ["real-voice", "Real voices"],
+  ["checked", "Checked"],
+];
+const NO_FILTERS = { dialects: ALL_DIALECTS, category: "all", sort: "relevance", saved: false };
+
+// The list's settings, to and from the address.
+function readAddress() {
+  const params = new URLSearchParams(window.location.search);
+  const dialect = params.get("dialect");
+  const audio = params.get("audio") || (params.get("show") === "needs-voice" ? "needs-voice" : "all");
+  return {
+    q: params.get("q") || "",
+    show: SHOW.some(([id]) => id === audio) ? audio : "all",
+    page: Math.max(1, parseInt(params.get("page"), 10) || 1),
+    filters: {
+      dialects: dialect ? ALL_DIALECTS.filter(id => dialect.split(",").includes(id)) : ALL_DIALECTS,
+      category: params.get("cat") || "all",
+      sort: SORTS.some(([id]) => id === params.get("sort")) ? params.get("sort") : "relevance",
+      saved: false,
+    },
+  };
+}
+// Changes only the named parts; ?word= and the rest stay as they are.
+function writeAddress(changes) {
+  const params = new URLSearchParams(window.location.search);
+  for (const [k, v] of Object.entries(changes)) if (v) params.set(k, v); else params.delete(k);
+  const search = params.toString().replace(/%2C/g, ",");
+  const next = window.location.pathname + (search ? `?${search}` : "");
+  if (next !== window.location.pathname + window.location.search) window.history.replaceState(null, "", next);
+}
+
+// True while the screen matches. Starts false so the server render and the
+// first client render agree, then follows the media query.
+function useMedia(query) {
+  const [matches, setMatches] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const update = () => setMatches(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, [query]);
+  return matches;
+}
 
 // Secondary contribution actions for a dictionary card, folded into one
 // menu so "Hear it" and "Record it" are the obvious next steps. Closes on
 // outside click, Escape, or after choosing an item.
-function CardMoreMenu({ onPick }) {
+// A plain show/hide list of buttons (not role="menu", which promises
+// arrow-key navigation that this doesn't have).
+function CardMoreMenu({ onPick, onComments, commentCount = 0 }) {
   const [open, setOpen] = useState(false);
+  const listId = useId();
   const ref = useRef(null);
   useEffect(() => {
     if (!open) return;
@@ -51,19 +99,22 @@ function CardMoreMenu({ onPick }) {
     return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
   }, [open]);
   const item = (type, Icon, label, cls) => (
-    <button type="button" role="menuitem" className={cls} onClick={() => { setOpen(false); onPick(type); }}>
+    <button type="button" className={cls} onClick={() => { setOpen(false); onPick(type); }}>
       <Icon size={15} aria-hidden /> {label}
     </button>
   );
   return (
     <div className="card-more" ref={ref}>
-      <button type="button" className="card-more-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>
-        <MoreHorizontal size={16} aria-hidden /> More
+      <button type="button" className="entry-tool card-more-btn" aria-label="More actions" aria-expanded={open} aria-controls={listId} onClick={() => setOpen(o => !o)}>
+        <MoreHorizontal size={20} aria-hidden />
       </button>
       {open && (
-        <div className="card-more-menu" role="menu">
-          {item("interpretation", PenLine, "Add your meaning")}
-          {item("usage_example", Quote, "Add an example")}
+        <div className="card-more-menu" id={listId}>
+          <button type="button" onClick={() => { setOpen(false); onComments(); }}>
+            <MessageCircle size={15} aria-hidden /> {commentCount > 0 ? `Comments (${commentCount})` : "Comment"}
+          </button>
+          {item("interpretation", PenLine, "Add a meaning or note")}
+          {item("usage_example", Quote, "Add an example sentence")}
           {item("correction", Repeat, "Suggest an edit")}
           {item("error_flag", AlertTriangle, "Flag a problem", "danger")}
         </div>
@@ -72,30 +123,77 @@ function CardMoreMenu({ onPick }) {
   );
 }
 
+// Meanings, examples and notes members added; recordings are in the stamp.
+const memberNotes = p => (p.variants || []).filter(v => v.variant_type !== "pronunciation").length;
+
+function ActiveChip({ label, color = "var(--color-text-secondary)", onRemove }) {
+  return (
+    <button type="button" className="active-chip" style={{ color }} onClick={onRemove} aria-label={`Remove filter: ${label}`}>
+      {label} <X size={16} aria-hidden />
+    </button>
+  );
+}
+
+const RETURN_FORMS = ["correction", "usage_example", "interpretation", "error_flag", "pronunciation_audio"];
+
 export default function DictionaryPage() {
   const router = useRouter();
-  const { apiWords, wordsLoading, wordsError, loadDictionary, overlay, currentUser, showToast, bookmarks, toggleBookmark, refreshOverlay } = useApp();
+  const { apiWords, wordsLoading, wordsError, loadDictionary, overlay, currentUser, showToast, bookmarks, toggleBookmark, refreshOverlay, selectedDialect } = useApp();
   useEffect(() => { loadDictionary(); }, [loadDictionary]);
   const [contributionModal, setContributionModal] = useState(null); // { word, type } when composing
   const [wordModal, setWordModal] = useState(null); // flattened phrase object when viewing an entry
   const [commentCounts, setCommentCounts] = useState({});
-  const [voteMap, setVoteMap] = useState({}); // { [variantId]: myVote } — bulk-fetched once per page instead of per card
   const [myReports, setMyReports] = useState({}); // { [wordId]: { status, reviewNote } } — latest error_flag per word
   const [searchQuery, setSearchQuery] = useState("");
   const [searchDebouncedQuery, setSearchDebouncedQuery] = useState("");
-  const [searchDialects, setSearchDialects] = useState(["hokkien", "cantonese", "teochew", "hakka", "hainanese"]);
-  const [searchCategory, setSearchCategory] = useState("all");
-  const [savedOnly, setSavedOnly] = useState(false);
+  const [filters, setFilters] = useState(NO_FILTERS);
+  const { dialects: searchDialects, category: searchCategory, sort: searchSort, saved: savedOnly } = filters;
+  const [show, setShow] = useState("all"); // one of SHOW
+  const checks = useCheckMap();
   const [searchFilterOpen, setSearchFilterOpen] = useState(false);
   const [searchPage, setSearchPage] = useState(1);
-  const [searchSort, setSearchSort] = useState("relevance");
+  const isPhone = useMedia(PHONE_QUERY);
+  const [phoneVisible, setPhoneVisible] = useState(PHONE_BATCH);
+
+  // Opens the way the address says: ?q=, dialect=, cat=, audio=, sort=, page=
+  // (?show=needs-voice, in older links, is audio=needs-voice). Read after
+  // mount, so the page itself stays static.
+  const [addressRead, setAddressRead] = useState(false);
+  const firstPage = useRef(1);
+  useEffect(() => {
+    const a = readAddress();
+    setSearchQuery(a.q); setSearchDebouncedQuery(a.q);
+    setFilters(a.filters); setShow(a.show);
+    firstPage.current = a.page;
+    setAddressRead(true);
+  }, []);
 
   useEffect(() => {
     const t = setTimeout(() => setSearchDebouncedQuery(searchQuery), 250);
     return () => clearTimeout(t);
   }, [searchQuery]);
 
-  useEffect(() => { setSearchPage(1); }, [searchDebouncedQuery, searchDialects, searchCategory, searchSort, savedOnly]);
+  // A changed list starts from its first page (the first one, from ?page=).
+  useEffect(() => {
+    if (!addressRead) return;
+    setSearchPage(firstPage.current); setPhoneVisible(PHONE_BATCH);
+    firstPage.current = 1;
+  }, [addressRead, searchDebouncedQuery, filters, show]);
+
+  // ...and the address follows, so a reload or a shared link shows the same
+  // list. Not "saved", which is personal, or the page on phones, which have none.
+  useEffect(() => {
+    if (!addressRead) return;
+    writeAddress({
+      q: searchDebouncedQuery.trim(),
+      dialect: searchDialects.length === ALL_DIALECTS.length ? "" : searchDialects.join(",") || "none",
+      cat: searchCategory === "all" ? "" : searchCategory,
+      audio: show === "all" ? "" : show,
+      show: "",
+      sort: searchSort === "relevance" ? "" : searchSort,
+      page: isPhone || searchPage === 1 ? "" : String(searchPage),
+    });
+  }, [addressRead, searchDebouncedQuery, searchDialects, searchCategory, searchSort, show, searchPage, isPhone]);
 
   // The signed-in caller's own error-flag reports, so a card can show
   // "You reported this — pending/accepted/rejected" rather than the reporter
@@ -110,9 +208,10 @@ export default function DictionaryPage() {
         const map = {};
         for (const row of Array.isArray(rows) ? rows : []) {
           if (row.type !== "error_flag" || !row.word_id) continue;
-          const existing = map[row.word_id];
+          const id = canonicalWordId(row.word_id);
+          const existing = map[id];
           if (!existing || new Date(row.created_at) > new Date(existing.createdAt)) {
-            map[row.word_id] = { status: row.status, reviewNote: row.review_note, createdAt: row.created_at };
+            map[id] = { status: row.status, reviewNote: row.review_note, createdAt: row.created_at };
           }
         }
         setMyReports(map);
@@ -120,32 +219,15 @@ export default function DictionaryPage() {
       .catch(() => {});
   }, [currentUser?.id]);
 
-  // Build flat, searchable phrase database across all dialects. Every card
-  // gets a stable wordId — dictionary entries use their DB uuid, static
-  // lesson phrases and accepted community new-words get a deterministic
-  // synthetic id (src/lib/wordId.js) — so comments, error reports, suggested
-  // edits, and recordings can anchor to any card, not just DB-backed ones.
+  // Build a flat, searchable list across all dialects. The dictionary
+  // (public/dictionary.json) is the single source here: the static lesson
+  // phrases in src/data/staticData.js stay in lessons, flashcards and games
+  // but are no longer mixed into the dictionary. Accepted community
+  // new-words are added on top. Every card has a stable wordId (DB uuid, or
+  // a synthetic id from src/lib/wordId.js for community words) so comments,
+  // reports, edits and recordings can anchor to it.
   const allPhrases = useMemo(() => {
     const result = [];
-    for (const [dialectId, dialectData] of Object.entries(lessons)) {
-      const dialectInfo = dialects.find(d => d.id === dialectId);
-      for (const [category, phrases] of Object.entries(dialectData)) {
-        for (const p of phrases) {
-          const wordId = staticPhraseId(dialectId, category, p.phrase);
-          result.push({
-            ...p,
-            wordId,
-            dialect: dialectId,
-            dialectName: dialectInfo?.name || dialectId,
-            dialectColor: dialectInfo?.color || "#666",
-            dialectIcon: dialectInfo?.icon || "",
-            category,
-            variants: overlay.variants[wordId] || [],
-            verifiedBy: p.verifiedBy || null,
-          });
-        }
-      }
-    }
     for (const word of apiWords) {
       const dialectInfo = dialects.find(d => d.id === word.dialect);
       const cat = word.tags?.[0] || "other";
@@ -162,6 +244,18 @@ export default function DictionaryPage() {
         category: cat,
         variants: overlay.variants[word.id] || [],
         verifiedBy: word.verified_by || null,
+        frequency: word.frequency || null,
+        phonetic: (word.pronunciations?.[0]?.ipa || "").replace(/^[[/]|[\]/]$/g, ""),
+        sgSpelling: Array.isArray(word.headword?.sg_spelling) ? word.headword.sg_spelling.filter(Boolean) : [],
+        search: {
+          romanisations: [
+            word.headword?.romanized,
+            ...(word.pronunciations || []).map(pr => pr.romanization || pr.romanized),
+            ...(Array.isArray(word.headword?.sg_spelling) ? word.headword.sg_spelling : []),
+          ],
+          chinese: [word.headword?.traditional, word.headword?.simplified],
+          meanings: (word.definitions || []).flatMap(d => [d.english, d.mandarin]),
+        },
       });
     }
     for (const nw of overlay.newWords || []) {
@@ -181,48 +275,97 @@ export default function DictionaryPage() {
         variants: overlay.variants[wordId] || [],
         isCommunity: true,
         contributorName: nw.contributor_name,
+        search: {
+          romanisations: [nw.payload?.romanized],
+          chinese: [nw.payload?.traditional, nw.payload?.simplified],
+          meanings: [nw.payload?.english],
+        },
       });
     }
     return result;
   }, [apiWords, overlay]);
 
   // Deep-link support: /dictionary?word=<id> opens that entry's detail modal
-  // once the dictionary has loaded — resolves against all three card
-  // namespaces (DB entries, static phrases, community new-words), so Share
-  // links work regardless of which kind of card was shared.
+  // once the dictionary has loaded — resolves against dictionary entries and
+  // community new-words. An old link to a lesson phrase opens its dictionary
+  // entry if the two were merged; otherwise it just opens the dictionary.
   useEffect(() => {
     if (allPhrases.length === 0) return;
     const id = new URLSearchParams(window.location.search).get('word');
     if (!id) return;
-    const match = allPhrases.find(p => p.wordId === id);
+    const match = allPhrases.find(p => p.wordId === canonicalWordId(id)) || entryForLessonId(id, allPhrases);
     if (!match) return;
     setWordModal(match);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allPhrases.length]);
 
+  // Back from sign-in with ?word=<id>&add=<type> (or &action=record): open
+  // that form, once.
+  useEffect(() => {
+    if (!currentUser || allPhrases.length === 0) return;
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('action') === 'record' ? 'pronunciation_audio' : params.get('add');
+    if (!RETURN_FORMS.includes(type)) return;
+    const word = allPhrases.find(p => p.wordId === params.get('word'));
+    if (!word) return; // community words arrive a little later
+    writeAddress({ add: '', action: '' });
+    setContributionModal({ word, type });
+  }, [currentUser, allPhrases]);
+
   const q = searchDebouncedQuery.toLowerCase().trim();
-  const filteredPhrases = useMemo(() => {
-    const result = allPhrases.filter(p => {
+
+  // Search keys for every card, built once per dictionary load (see
+  // src/lib/spellingSearch.js): any romanisation, Singapore spelling or
+  // tone-free typing finds the word.
+  const searchIndex = useMemo(
+    () => allPhrases.map(entry => ({ entry, keys: buildKeys({ dialect: entry.dialect, ...entry.search }) })),
+    [allPhrases],
+  );
+
+  const { filteredPhrases, closeIds } = useMemo(() => {
+    const inFilters = searchIndex.filter(({ entry: p }) => {
       if (!searchDialects.includes(p.dialect)) return false;
       if (searchCategory !== "all" && p.category !== searchCategory) return false;
       if (savedOnly && !bookmarks[p.wordId]) return false;
-      if (!q) return true;
-      return (
-        p.meaning.toLowerCase().includes(q) ||
-        p.romanisation.toLowerCase().includes(q) ||
-        p.chinese.includes(q) ||
-        p.phrase.toLowerCase().includes(q)
-      );
+      if (show === "needs-voice" && topPronunciation(p.variants)) return false;
+      if (show === "real-voice" && !topPronunciation(p.variants)) return false;
+      if (show === "checked" && !isChecked(checks[p.wordId])) return false;
+      return true;
     });
+
+    let result;
+    const close = new Set();
+    if (q) {
+      // Ranked: exact, starts with, contains, same sounds, then "Close
+      // matches" (only when the first levels find fewer than 5).
+      const hits = spellingSearch(inFilters, searchDebouncedQuery, { preferredDialect: selectedDialect });
+      result = hits.map(h => h.entry);
+      for (const h of hits) if (h.close) close.add(h.entry.wordId);
+    } else {
+      result = inFilters.map(({ entry }) => entry);
+    }
 
     if (searchSort === "a-z") result.sort((a, b) => a.phrase.localeCompare(b.phrase));
     else if (searchSort === "z-a") result.sort((a, b) => b.phrase.localeCompare(a.phrase));
-    return result;
-  }, [allPhrases, searchDialects, searchCategory, savedOnly, bookmarks, q, searchSort]);
+    return { filteredPhrases: result, closeIds: close };
+  }, [searchIndex, searchDialects, searchCategory, savedOnly, bookmarks, show, checks, q, searchDebouncedQuery, searchSort, selectedDialect]);
 
-  const totalPages = Math.ceil(filteredPhrases.length / PAGE_SIZE);
-  const start = (searchPage - 1) * PAGE_SIZE;
-  const end = Math.min(start + PAGE_SIZE, filteredPhrases.length);
+  // The categories the dictionary really has, most familiar first.
+  const categories = useMemo(() => {
+    const found = [...new Set(allPhrases.map(p => p.category))];
+    const first = ["greetings", "food", "numbers"].filter(c => found.includes(c));
+    return [...first, ...found.filter(c => !first.includes(c))];
+  }, [allPhrases]);
+  const filterCount = (searchDialects.length < ALL_DIALECTS.length) + (searchCategory !== "all") + (searchSort !== "relevance") + savedOnly;
+  const resetFilters = () => setFilters(NO_FILTERS);
+  const closeFilters = useCallback(() => setSearchFilterOpen(false), []);
+  const filterFields = <FilterFields filters={filters} setFilters={setFilters} categories={categories} signedIn={!!currentUser} />;
+
+  const totalPages = isPhone ? 1 : Math.ceil(filteredPhrases.length / PAGE_SIZE);
+  const start = isPhone ? 0 : (searchPage - 1) * PAGE_SIZE;
+  const end = isPhone
+    ? Math.min(phoneVisible, filteredPhrases.length)
+    : Math.min(start + PAGE_SIZE, filteredPhrases.length);
   const pageResults = filteredPhrases.slice(start, end);
   const pageWordIds = pageResults.map(p => p.wordId).filter(Boolean).join(',');
 
@@ -234,31 +377,20 @@ export default function DictionaryPage() {
       .catch(() => {});
   }, [pageWordIds]);
 
-  // Bulk-fetch the caller's own votes for every variant on this page in one
-  // request — VariantChips would otherwise fire its own request per card
-  // (up to PAGE_SIZE requests just to load one page of results).
-  const pageVariantIds = pageResults.flatMap(p => (p.variants || []).map(v => v.id)).join(',');
-  useEffect(() => {
-    if (!pageVariantIds || !currentUser) { setVoteMap({}); return; }
-    const token = localStorage.getItem("auth_token");
-    if (!token) { setVoteMap({}); return; }
-    fetch(`/api/recordings/vote?variantIds=${pageVariantIds}`, { headers: { Authorization: `Bearer ${token}` } })
-      .then(r => r.ok ? r.json() : {})
-      .then(setVoteMap)
-      .catch(() => {});
-  }, [pageVariantIds, currentUser]);
-
   function openContribution(word, type) {
     if (!currentUser) {
-      showToast("Sign in to contribute", "error");
-      router.push("/signin?next=" + encodeURIComponent("/dictionary"));
+      // Keep the word: after signing in they come back to it with the same
+      // form open. If recording without an account is switched on, "Record
+      // it" goes to the word's own recorder instead.
+      const recording = type === "pronunciation_audio";
+      if (recording && guestRecordingOn() && !word.wordId.startsWith("n_")) {
+        router.push(`/record/${encodeURIComponent(word.wordId)}`);
+        return;
+      }
+      router.push("/signin?next=" + encodeURIComponent(`/dictionary?word=${encodeURIComponent(word.wordId)}&${recording ? "action=record" : `add=${type}`}`));
       return;
     }
     setContributionModal({ word, type });
-  }
-
-  function canModerateDialect(dialect) {
-    return !!currentUser && (currentUser.accountType === 'admin' || (currentUser.custodianDialects || []).includes(dialect));
   }
 
   // Custodian/admin takedown of a published community contribution —
@@ -276,40 +408,44 @@ export default function DictionaryPage() {
     }
   }
 
+  // The pop-up shows the current copy of its word. A shared link opens it
+  // before the community recordings have loaded; a copy kept from then had
+  // no vote or Remove controls, and didn't change after a removal.
+  const openWord = useMemo(
+    () => wordModal && (allPhrases.find(p => p.wordId === wordModal.wordId) || wordModal),
+    [wordModal, allPhrases]
+  );
+
   function openWordModal(word) {
     setWordModal(word);
-    if (word.wordId) {
-      window.history.replaceState(null, '', `?word=${word.wordId}`);
-    }
+    if (word.wordId) writeAddress({ word: word.wordId });
   }
 
-  function closeWordModal() {
+  // Stable, so the modal doesn't reset its focus each time this page renders.
+  const closeWordModal = useCallback(() => {
     setWordModal(null);
-    window.history.replaceState(null, '', window.location.pathname);
-  }
+    writeAddress({ word: '' }); // the search and filters stay
+  }, []);
 
   return (
-    <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 20px" }} className="fade-up">
+    <div className="dictionary-page">
 
-      {/* Page header */}
-      <Signboard className="page-signboard" chinese="词典" eyebrow="Dictionary" title="Search all five dialects">
-        Hokkien, Cantonese, Teochew, Hakka and Hainanese at once, by English meaning, romanisation or Chinese characters.
-        <div className="signboard-actions">
-          <Link href="/contribute?type=new_word" className="btn-on-dark">+ Add a new word</Link>
-        </div>
-      </Signboard>
+      <Masthead className="masthead--tight" title="Dictionary" chinese="词典"
+        action={<Link href="/contribute?type=new_word" className="btn-text-rule">+ Submit a word →</Link>}>
+        Hokkien, Cantonese, Teochew, Hakka and Hainanese, side by side.
+      </Masthead>
 
-      {wordModal && (
+      {openWord && (
         <WordDetailModal
-          word={wordModal}
-          fullWord={apiWords.find(w => w.id === wordModal.wordId) || null}
+          word={openWord}
+          fullWord={apiWords.find(w => w.id === openWord.wordId) || null}
           onClose={closeWordModal}
           onContribute={openContribution}
           onRemoveVariant={handleRemoveVariant}
-          commentCount={commentCounts[wordModal.wordId] || 0}
-          isSaved={!!bookmarks[wordModal.wordId]}
-          onToggleSave={() => toggleBookmark(wordModal.wordId, wordModal.dialect)}
-          reportStatus={myReports[wordModal.wordId] || null}
+          commentCount={commentCounts[openWord.wordId] || 0}
+          isSaved={!!bookmarks[openWord.wordId]}
+          onToggleSave={() => toggleBookmark(openWord.wordId, openWord.dialect)}
+          reportStatus={myReports[openWord.wordId] || null}
         />
       )}
 
@@ -317,289 +453,160 @@ export default function DictionaryPage() {
         <ContributionModal word={contributionModal.word} type={contributionModal.type} onClose={() => setContributionModal(null)} />
       )}
 
-      {/* Search bar */}
-      <div style={{ position: "relative", marginBottom: 16 }}>
-        <Search size={18} style={{ position: "absolute", left: 16, top: "50%", transform: "translateY(-50%)", color: "var(--color-text-faint)", pointerEvents: "none" }} />
-        <input
-          className="search-input"
-          type="text"
-          value={searchQuery}
-          onChange={e => setSearchQuery(e.target.value)}
-          placeholder="Search meanings, romanisation, or Chinese characters in any dialect…"
-          aria-label="Search all dialects"
-          style={{ width: "100%", padding: "15px 48px", borderRadius: "var(--radius-md)", border: "2px solid var(--color-border)", fontSize: 15, fontFamily: "inherit", background: "var(--color-surface)", outline: "none", transition: "border-color 0.2s, box-shadow 0.2s" }}
-        />
-        {searchQuery && (
-          <button onClick={() => { setSearchQuery(""); setSearchDebouncedQuery(""); }}
-            aria-label="Clear search"
-            style={{ position: "absolute", right: 14, top: "50%", transform: "translateY(-50%)", background: "var(--color-border)", border: "none", borderRadius: "50%", width: 28, height: 28, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--color-text-secondary)" }}>
-            <X size={14} />
-          </button>
-        )}
+      <div className="dictionary-find">
+        <div className="search-line">
+          <Search size={20} aria-hidden />
+          <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
+            placeholder="Search meaning, romanisation, or 汉字…" aria-label="Search all dialects" />
+          {searchQuery && (
+            <button type="button" className="icon-btn" aria-label="Clear search" onClick={() => { setSearchQuery(""); setSearchDebouncedQuery(""); }}>
+              <X size={22} aria-hidden />
+            </button>
+          )}
+        </div>
+        {/* What the list needs most, and what's most trusted */}
+        <div className="tabs" role="group" aria-label="Show">
+          {SHOW.map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={show === id} onClick={() => setShow(id)}>{label}</button>
+          ))}
+        </div>
       </div>
 
-      {/* Active filter chips */}
-      {(searchDialects.length < 5 || searchCategory !== "all" || searchSort !== "relevance") && (
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 16 }}>
-          <span style={{ fontSize: 13, color: "#6E5B46", fontWeight: 600 }}>Active:</span>
-          {searchDialects.length < 5 && searchDialects.map(id => {
-            const info = dialects.find(d => d.id === id);
-            return (
-              <span key={id} style={{ background: `${info.color}18`, border: `1.5px solid ${info.color}55`, borderRadius: 20, padding: "3px 10px 3px 8px", fontSize: 13, color: info.color, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6 }}>
-                <SealChip dialect={info} size="sm" /> {info.name}
-                <button onClick={() => setSearchDialects(prev => prev.filter(x => x !== id))}
-                  aria-label={`Remove ${info.name} filter`}
-                  style={{ background: "none", border: "none", cursor: "pointer", color: info.color, fontSize: 14, padding: "0 0 0 2px", lineHeight: 1 }}>×</button>
-              </span>
-            );
-          })}
-          {searchCategory !== "all" && (
-            <span style={{ background: "#EFE6D6", border: "1.5px solid #CDB894", borderRadius: 20, padding: "3px 10px 3px 10px", fontSize: 13, color: "#5E4F3E", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
-              {searchCategory.split(/[_\s]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(" ")}
-              <button onClick={() => setSearchCategory("all")} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 14, padding: 0 }}>×</button>
-            </span>
-          )}
-          {searchSort !== "relevance" && (
-            <span style={{ background: "#EFE6D6", border: "1.5px solid #CDB894", borderRadius: 20, padding: "3px 10px 3px 10px", fontSize: 13, color: "#5E4F3E", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4 }}>
-              Sort: {searchSort === "a-z" ? "A – Z" : "Z – A"}
-              <button onClick={() => setSearchSort("relevance")} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 14, padding: 0 }}>×</button>
-            </span>
-          )}
-          <button onClick={() => { setSearchDialects(["hokkien", "cantonese", "teochew", "hakka", "hainanese"]); setSearchCategory("all"); setSearchSort("relevance"); }}
-            style={{ background: "none", border: "1.5px solid #E3D7C3", borderRadius: 20, padding: "3px 12px", fontSize: 13, color: "#6E5B46", cursor: "pointer", fontFamily: "inherit" }}>
-            Clear all
-          </button>
-        </div>
+      {searchFilterOpen && (
+        <FilterSheet onClose={closeFilters} onReset={resetFilters} count={formatCount(filteredPhrases.length)}>{filterFields}</FilterSheet>
       )}
 
-      {/* Mobile filter toggle */}
-      <button onClick={() => setSearchFilterOpen(o => !o)}
-        style={{ display: "none", width: "100%", padding: "12px", background: "white", border: "1.5px solid #E3D7C3", borderRadius: 10, marginBottom: 16, fontSize: 14, fontWeight: 600, color: "#1B1511", cursor: "pointer", fontFamily: "inherit", textAlign: "left" }}
-        className="search-mobile-toggle">
-        <><Filter size={16} /> Filters {searchFilterOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}</>
-      </button>
+      {/* What's switched on, each with its own × */}
+      {filterCount > 0 && (
+        <div className="active-filters">
+          {searchDialects.length < ALL_DIALECTS.length && searchDialects.map(id => {
+            const info = dialects.find(d => d.id === id);
+            return <ActiveChip key={id} label={info.name} color={info.color} onRemove={() => setFilters(f => ({ ...f, dialects: f.dialects.filter(x => x !== id) }))} />;
+          })}
+          {searchDialects.length === 0 && <ActiveChip label="No dialects" onRemove={() => setFilters(f => ({ ...f, dialects: ALL_DIALECTS }))} />}
+          {searchCategory !== "all" && <ActiveChip label={categoryName(searchCategory)} onRemove={() => setFilters(f => ({ ...f, category: "all" }))} />}
+          {searchSort !== "relevance" && <ActiveChip label={`Sort: ${SORTS.find(([id]) => id === searchSort)[1]}`} onRemove={() => setFilters(f => ({ ...f, sort: "relevance" }))} />}
+          {savedOnly && <ActiveChip label="Saved" onRemove={() => setFilters(f => ({ ...f, saved: false }))} />}
+          <button type="button" className="filter-text-btn" onClick={resetFilters}>Clear all</button>
+        </div>
+      )}
 
       {/* Main layout: sidebar + results */}
       <div className="search-layout">
 
-        {/* ── Filter sidebar ── */}
-        <div className={`search-filter-panel${searchFilterOpen ? " open" : " search-filter-hidden"}`}
-          style={{ background: "white", borderRadius: 16, padding: "20px", border: "1.5px solid #E3D7C3" }}>
-          <div style={{ fontWeight: 700, fontSize: 13, color: "#1B1511", marginBottom: 18, letterSpacing: 1, textTransform: "uppercase" }}>Filters</div>
-
-          {/* Dialect checkboxes */}
-          <div style={{ marginBottom: 22 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Dialect</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
-                <button onClick={() => setSearchDialects(["hokkien", "cantonese", "teochew", "hakka", "hainanese"])}
-                  style={{ fontSize: 13, color: "#A3271F", background: "none", border: "none", cursor: "pointer", padding: 0, fontFamily: "inherit" }}>All</button>
-                <span style={{ color: "#E3D7C3" }}>|</span>
-                <button onClick={() => setSearchDialects([])}
-                  style={{ fontSize: 13, color: "#6E5B46", background: "none", border: "none", cursor: "pointer", padding: 0, fontFamily: "inherit" }}>None</button>
-              </div>
-              {dialects.map(d => (
-                <label key={d.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", borderRadius: 8, cursor: "pointer", background: searchDialects.includes(d.id) ? `${d.color}0d` : "transparent", transition: "background 0.15s" }}>
-                  <input
-                    type="checkbox"
-                    checked={searchDialects.includes(d.id)}
-                    onChange={() => setSearchDialects(prev => prev.includes(d.id) ? prev.filter(x => x !== d.id) : [...prev, d.id])}
-                    aria-label={`Filter by ${d.name}`}
-                    style={{ accentColor: d.color, width: 15, height: 15, cursor: "pointer" }}
-                  />
-                  <SealChip dialect={d} size="sm" active={searchDialects.includes(d.id)} />
-                  <span style={{ fontSize: 14, color: "var(--color-text)", fontWeight: searchDialects.includes(d.id) ? 600 : 400 }}>{d.name}</span>
-                  {!searchDialects.includes(d.id) && <span style={{ fontSize: 13, color: "#8A7866", marginLeft: "auto" }}>off</span>}
-                </label>
-              ))}
-            </div>
-          </div>
-
-          {/* Category filter */}
-          <div style={{ marginBottom: 22 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Category</div>
-            {(() => {
-              const capitalize = s => s.split(/[_\s]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(" ");
-              const apiCats = [...new Set(apiWords.map(w => w.tags?.[0] || "other"))].filter(c => !["greetings", "food", "numbers"].includes(c));
-              const allSearchCats = [["all", "All categories"], ["greetings", "Greetings"], ["food", "Food & Drink"], ["numbers", "Numbers"], ...apiCats.map(c => [c, capitalize(c)])];
-              return allSearchCats.map(([v, label]) => {
-                const CatIcon = CATEGORY_ICONS[v] || Languages;
-                return (
-                  <button key={v} onClick={() => setSearchCategory(v)}
-                    role="radio" aria-checked={searchCategory === v}
-                    style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "8px 10px", marginBottom: 4, borderRadius: 8, background: searchCategory === v ? "var(--color-dark)" : "transparent", color: searchCategory === v ? "var(--color-cream)" : "var(--color-text-secondary)", border: searchCategory === v ? "none" : "1.5px solid transparent", fontSize: 14, fontWeight: searchCategory === v ? 700 : 400, cursor: "pointer", textAlign: "left", fontFamily: "inherit", transition: "all 0.15s" }}>
-                    {v !== "all" && <CatIcon size={15} />}
-                    {label}
-                  </button>
-                );
-              });
-            })()}
-          </div>
-
-          {/* Sort */}
-          <div style={{ marginBottom: 22 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Sort By</div>
-            {[["relevance", "Relevance"], ["a-z", "A – Z"], ["z-a", "Z – A"]].map(([v, label]) => (
-              <button key={v} onClick={() => setSearchSort(v)}
-                role="radio" aria-checked={searchSort === v}
-                style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "8px 10px", marginBottom: 4, borderRadius: 8, background: searchSort === v ? "#1B1511" : "transparent", color: searchSort === v ? "#F4EDE1" : "#5E4F3E", border: searchSort === v ? "none" : "1.5px solid transparent", fontSize: 14, fontWeight: searchSort === v ? 700 : 400, cursor: "pointer", textAlign: "left", fontFamily: "inherit", transition: "all 0.15s" }}>
-                {label}
-              </button>
-            ))}
-          </div>
-
-          {/* Saved */}
-          {currentUser && (
-            <div>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "#6E5B46", marginBottom: 10, textTransform: "uppercase", letterSpacing: 0.8 }}>Saved</div>
-              <label style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 10px", borderRadius: 8, cursor: "pointer", background: savedOnly ? "#2F6B5A0d" : "transparent" }}>
-                <input type="checkbox" checked={savedOnly} onChange={() => setSavedOnly(v => !v)}
-                  aria-label="Show only saved entries"
-                  style={{ accentColor: "#2F6B5A", width: 15, height: 15, cursor: "pointer" }} />
-                <Bookmark size={15} color="#2F6B5A" fill={savedOnly ? "#2F6B5A" : "none"} />
-                <span style={{ fontSize: 14, color: "var(--color-text)", fontWeight: savedOnly ? 600 : 400 }}>Show saved only</span>
-              </label>
-            </div>
-          )}
-        </div>
+        {/* ── Filter sidebar (computers) ── */}
+        <div className="search-filter-panel" role="region" aria-label="Filters">{isPhone ? null : filterFields}</div>
 
         {/* ── Results ── */}
         <div>
-          <div style={{ marginBottom: 14, fontSize: 14, color: "#6E5B46", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div className="results-count" role="status">
             <span>
               {filteredPhrases.length === 0
-                ? "Not in the dictionary yet"
-                : <><strong style={{ color: "#1B1511" }}>{start + 1}–{end}</strong> of <strong style={{ color: "#1B1511" }}>{formatCount(filteredPhrases.length)}</strong>{filteredPhrases.length === 1 ? " phrase" : " phrases"}</>
+                ? (wordsLoading ? "Opening the dictionary…" : "Not in the dictionary yet")
+                : <><strong>{start + 1}–{end}</strong> of <strong>{formatCount(filteredPhrases.length)}</strong>{filteredPhrases.length === 1 ? " phrase" : " phrases"}</>
               }
               {q && <> for &quot;<em>{q}</em>&quot;</>}
             </span>
-            {filteredPhrases.length > 0 && !q && searchCategory === "all" && searchDialects.length === 5 && (
-              <span style={{ fontSize: 13, color: "#8A7866" }}>Showing all · use search or filters to narrow</span>
-            )}
+            {/* Phones: the filters open in a sheet */}
+            <button type="button" className="btn-text-rule search-mobile-toggle" aria-haspopup="dialog" aria-expanded={searchFilterOpen} aria-controls="dictionary-filters"
+              onClick={() => setSearchFilterOpen(true)}>
+              <Filter size={18} aria-hidden /> Filters{filterCount > 0 && ` (${filterCount})`}
+            </button>
           </div>
 
           {wordsError ? (
-            <div style={{ textAlign: "center", padding: "60px 24px", background: "var(--color-surface)", borderRadius: "var(--radius-lg)", border: "1.5px solid var(--color-border)" }}>
-              <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "#A3271F" }}><Search size={48} /></div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 26, color: "#1B1511", marginBottom: 8 }}>Couldn&apos;t load the dictionary</div>
-              <p style={{ color: "#5E4F3E", fontSize: 14, marginBottom: 20 }}>
-                Something went wrong fetching entries — this isn&apos;t about your search, try again.
-              </p>
-              <button className="btn-hover" onClick={loadDictionary}
-                style={{ padding: "10px 24px", background: "#1B1511", color: "#F4EDE1", border: "none", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-                Retry
-              </button>
+            <div className="dictionary-empty">
+              <h2>Couldn&apos;t load the dictionary</h2>
+              <p>Something went wrong fetching entries. It isn&apos;t about your search.</p>
+              <button type="button" className="btn btn-ink" onClick={loadDictionary}>Try again</button>
             </div>
           ) : wordsLoading && filteredPhrases.length === 0 ? (
-            <div className="search-results-grid">
-              {[0, 1, 2, 3, 4, 5].map(i => (
-                <div key={i} className="shimmer" style={{ height: 180, borderRadius: 14, background: "#EBE1CF" }} />
-              ))}
-            </div>
+            <div className="entries" aria-hidden />
           ) : filteredPhrases.length === 0 ? (
-            <div style={{ background: "var(--color-surface)", borderRadius: "var(--radius-lg)", border: "1.5px solid var(--color-border)", paddingBottom: 32 }}>
-              <EmptyState image="birdcage" title="No matches found">
-                Try a different word or broaden your dialect and category filters.
-              </EmptyState>
-              <div style={{ fontSize: 14, color: "#6E5B46" }}>
-                Try: <em>&quot;rice&quot;</em>, <em>&quot;hello&quot;</em>, <em>&quot;thank you&quot;</em>, <em>&quot;morning&quot;</em>, <em>&quot;eat&quot;</em>
-              </div>
-              {searchDialects.length === 0 && (
-                <div style={{ marginTop: 16, fontSize: 14, color: "#A3271F", fontWeight: 600 }}>
-                   No dialects selected — check at least one dialect in the filter panel.
-                </div>
+            <div className="dictionary-empty">
+              {show === "checked" ? (
+                <EmptyState image="birdcage" title="Nothing checked here yet">
+                  A word counts as checked once two dialect speakers agree on it. Choose &quot;All&quot; to see the rest.
+                </EmptyState>
+              ) : (
+                <EmptyState image="birdcage" title="No matches found">
+                  Try a different word or broaden your dialect and category filters.
+                </EmptyState>
               )}
+              <p>Try: <em>rice</em>, <em>hello</em>, <em>thank you</em>, <em>morning</em>, <em>eat</em></p>
+              {searchDialects.length === 0 && <p><strong>No dialects are chosen. Choose at least one in the filters.</strong></p>}
               {q && (
-                <div style={{ marginTop: 24, maxWidth: 460, marginLeft: "auto", marginRight: "auto", textAlign: "left" }}>
-                  <ContributeCallout
-                    title="Know this word?"
-                    body="It's not in the dictionary yet — add it and it'll be here for the next person."
-                    href={`/contribute?type=new_word&q=${encodeURIComponent(q)}`}
-                    cta="Add a new word →"
-                  />
-                </div>
+                <p>Know this word? <Link href={`/contribute?type=new_word&q=${encodeURIComponent(q)}`} className="btn-text-rule">Add it for the next person →</Link></p>
               )}
             </div>
           ) : (
             <>
-              <div className="search-results-grid">
-                {pageResults.map((p) => (
-                  <div key={p.wordId} className="result-card btn-hover" onClick={() => openWordModal(p)}
-                    role="button" tabIndex={0} aria-label={`View details for ${p.phrase}`}
-                    onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openWordModal(p); } }}
-                    style={{ background: "white", borderRadius: 14, padding: "16px", border: "1.5px solid #E3D7C3", cursor: "pointer", transition: "all 0.2s", position: "relative" }}>
-                    <button onClick={e => { e.stopPropagation(); toggleBookmark(p.wordId, p.dialect); }}
-                      aria-label={bookmarks[p.wordId] ? "Remove from saved" : "Save this entry"}
-                      style={{ position: "absolute", top: 2, right: 2, width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", cursor: "pointer", color: bookmarks[p.wordId] ? "#2F6B5A" : "#8A7866", padding: 0 }}>
-                      <Bookmark size={16} fill={bookmarks[p.wordId] ? "#2F6B5A" : "none"} />
-                    </button>
-                    <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap", paddingRight: 26 }}>
-                      <span style={{ background: `${p.dialectColor}16`, border: `1.5px solid ${p.dialectColor}50`, borderRadius: 20, padding: "3px 10px", fontSize: 13, color: p.dialectColor, fontWeight: 700, letterSpacing: 0.3 }}>
-                        {p.dialectName}
-                      </span>
-                      <span style={{ background: "#EFE6D6", borderRadius: 20, padding: "3px 10px", fontSize: 13, color: "#6E5B46" }}>
-                        {p.category}
-                      </span>
-                      {p.isCommunity && (
-                        <span style={{ background: "#EAFAF1", border: "1.5px solid #2F6B5A50", borderRadius: 20, padding: "3px 10px", fontSize: 13, color: "#2F6B5A", fontWeight: 700 }}>
-                          Community
+              <div className="entries">
+                {pageResults.map((p, i) => (
+                  <Fragment key={p.wordId}>
+                  {closeIds.has(p.wordId) && (i === 0 || !closeIds.has(pageResults[i - 1].wordId)) && (
+                    <h3 className="close-matches-heading">Close matches</h3>
+                  )}
+                  {/* The row isn't a button itself (it holds other buttons, which
+                      screen readers and keyboards couldn't use). The word is the
+                      "open details" button, stretched over the row by
+                      .card-open::after, so a tap anywhere still opens it; the
+                      other controls sit above that layer (.card-layer). */}
+                  <article className="entry">
+                    <h3 className="entry-title">
+                      <button type="button" className="card-open" onClick={() => openWordModal(p)}>
+                        {/* Characters first. With none, the romanisation is the title. */}
+                        <span className="entry-word">
+                          {p.chinese && <span lang="zh-Hant" className="entry-hanzi">{p.chinese}</span>}
+                          <span className="romanized entry-roman">{p.phrase}</span>
+                          {p.phonetic && p.phonetic !== p.phrase && <span className="romanized entry-phonetic">/{p.phonetic}/</span>}
                         </span>
-                      )}
-                      {isDraftEntry(p) && <DraftBadge />}
-                    </div>
-                    <div className="romanized" style={{ fontSize: 22, fontWeight: 700, color: "#1B1511", marginBottom: 2 }}>
-                      {p.phrase}
-                    </div>
-                    <div lang="zh" style={{ fontFamily: "var(--font-chinese)", fontSize: 17, color: "#5E4F3E", marginBottom: 6 }}>
-                      {p.chinese}
-                    </div>
-                    <div style={{ fontSize: 14, color: "#2F6B5A", fontWeight: 600, marginBottom: 3 }}>
-                      {p.meaning}
-                    </div>
-                    <div className="result-romanized" style={{ marginBottom: 10 }}>
-                      /{p.romanisation}/
-                    </div>
-                    {p.isCommunity && p.contributorName && (
-                      <div style={{ fontSize: 13, color: "var(--color-text-muted)", marginBottom: 10 }}>Contributed by {p.contributorName}</div>
-                    )}
-                    {myReports[p.wordId] && (
-                      <div style={{ fontSize: 13, color: myReports[p.wordId].status === "rejected" ? "#A3271F" : myReports[p.wordId].status === "accepted" ? "#2F6B5A" : "#7A5718", marginBottom: 10, fontWeight: 600 }}>
-                        You reported this — {myReports[p.wordId].status}
-                      </div>
-                    )}
-                    <div onClick={e => e.stopPropagation()}>
-                      <VariantChips variants={p.variants} canModerate={canModerateDialect(p.dialect)} onRemove={handleRemoveVariant} voteMap={voteMap} />
-                    </div>
-                    <div onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()} className="card-actions">
-                      <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear it" hideDisclaimer
-                        style={{ fontSize: 15, padding: "0 6px", minHeight: 44 }} />
-                      <button type="button" className="card-action-primary" onClick={() => openContribution(p, "pronunciation_audio")}>
-                        <Mic size={14} aria-hidden /> Record it
+                        <span className="entry-meaning">{p.meaning}</span>
+                        <span className="sr-only">{p.dialectName}: view details</span>
                       </button>
-                      <CardMoreMenu onPick={type => openContribution(p, type)} />
+                    </h3>
+                    <EntryStamp word={p} checkStatus={checks[p.wordId]} short />
+                    {(p.sgSpelling?.length > 0 || p.contributorName || myReports[p.wordId] || memberNotes(p) > 0) && (
+                      <p className="entry-extra">
+                        {[
+                          p.sgSpelling?.length > 0 && `Often written: ${p.sgSpelling.join(", ")}`,
+                          p.isCommunity && p.contributorName && `Added by ${p.contributorName}`,
+                          memberNotes(p) > 0 && `${memberNotes(p)} ${memberNotes(p) === 1 ? "note" : "notes"} from members`,
+                          myReports[p.wordId] && `You reported this: ${myReports[p.wordId].status}`,
+                        ].filter(Boolean).join(" · ")}
+                      </p>
+                    )}
+                    {/* Everything else is in the ••• menu, so the row never wraps. */}
+                    <div className="entry-tools card-layer">
+                      <HearItButton wordId={p.wordId} dialect={p.dialect} phrase={p.phrase} label="Hear" hideDisclaimer hideName className="entry-tool" />
+                      <button type="button" className="entry-tool entry-tool--record" onClick={() => openContribution(p, "pronunciation_audio")}>
+                        <RecordMicIcon size={18} /> Record
+                      </button>
+                      <button type="button" className="entry-tool" onClick={() => toggleBookmark(p.wordId, p.dialect)}
+                        aria-label={`Save this entry: ${p.phrase}`} aria-pressed={!!bookmarks[p.wordId]}>
+                        <Bookmark size={18} fill={bookmarks[p.wordId] ? "currentColor" : "none"} aria-hidden /> <span aria-hidden>{bookmarks[p.wordId] ? "Saved" : "Save"}</span>
+                      </button>
+                      <CardMoreMenu onPick={type => openContribution(p, type)} onComments={() => openWordModal(p)} commentCount={commentCounts[p.wordId] || 0} />
                     </div>
-                    <div onClick={e => e.stopPropagation()} style={{ marginTop: 4 }}>
-                      <WordComments wordId={p.wordId} dialect={p.dialect} count={commentCounts[p.wordId] || 0} />
-                    </div>
-                  </div>
+                  </article>
+                  </Fragment>
                 ))}
               </div>
+              {isPhone && end < filteredPhrases.length && (
+                <button type="button" className="btn btn-rule btn-lg entries-more" onClick={() => setPhoneVisible(n => n + PHONE_BATCH)}>
+                  Show more ({filteredPhrases.length - end} left)
+                </button>
+              )}
               {totalPages > 1 && (
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, marginTop: 24 }}>
-                  <button onClick={() => { setSearchPage(p => p - 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-                    disabled={searchPage === 1}
-                    style={{ padding: "9px 20px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, borderRadius: 10, border: "1.5px solid #E3D7C3", background: searchPage === 1 ? "#EFE6D6" : "white", color: searchPage === 1 ? "#8A7866" : "#1B1511", fontWeight: 600, fontSize: 14, cursor: searchPage === 1 ? "default" : "pointer", fontFamily: "inherit" }}>
-                    <ArrowLeft size={15} /> Previous
+                <nav className="entries-pages" aria-label="Pages">
+                  <button type="button" className="btn btn-rule" disabled={searchPage === 1} onClick={() => { setSearchPage(p => p - 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                    <ArrowLeft size={16} aria-hidden /> Previous
                   </button>
-                  <span style={{ fontSize: 14, color: "#5E4F3E" }}>
-                    Page <strong>{searchPage}</strong> of <strong>{totalPages}</strong>
-                  </span>
-                  <button onClick={() => { setSearchPage(p => p + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-                    disabled={searchPage === totalPages}
-                    style={{ padding: "9px 20px", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, borderRadius: 10, border: "1.5px solid #E3D7C3", background: searchPage === totalPages ? "#EFE6D6" : "white", color: searchPage === totalPages ? "#8A7866" : "#1B1511", fontWeight: 600, fontSize: 14, cursor: searchPage === totalPages ? "default" : "pointer", fontFamily: "inherit" }}>
-                    Next <ArrowRight size={15} />
+                  <span>Page <strong>{searchPage}</strong> of <strong>{totalPages}</strong></span>
+                  <button type="button" className="btn btn-rule" disabled={searchPage === totalPages} onClick={() => { setSearchPage(p => p + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                    Next <ArrowRight size={16} aria-hidden />
                   </button>
-                </div>
+                </nav>
               )}
             </>
           )}

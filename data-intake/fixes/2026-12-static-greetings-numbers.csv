@@ -1,0 +1,106 @@
+dialect,category,phrase,action,field,old,new,reason
+hokkien,numbers,peh,set,phrase,peh,pueh,Wiktionary 八: poeh is the Singapore form (Tâi-lô pueh)
+hokkien,numbers,peh-tsa̍p,set,phrase,peh-tsa̍p,pueh-tsa̍p,"八 pueh, as above"
+hokkien,numbers,peh-gue̍h,set,phrase,peh-gue̍h,pueh-gue̍h,"八 pueh, as above"
+cantonese,greetings,sik6 zo2 faan6 mei6 aa1?,set,phrase,sik6 zo2 faan6 mei6 aa1?,sik6 zo2 faan6 mei6 aa3?,Wiktionary 食咗飯未呀: aa3
+cantonese,greetings,nei5 hou2 maa1?,set,phrase,nei5 hou2 maa1?,nei5 hou2 maa3?,Wiktionary 你好嗎: maa3
+cantonese,greetings,deui3 mm4 zyu6,set,phrase,deui3 mm4 zyu6,deoi3 m4 zyu6,"Wiktionary 對唔住 (deui is Yale, not Jyutping)"
+cantonese,greetings,lei5 gwai3 sing1?,set,phrase,lei5 gwai3 sing1?,nei5 gwai3 sing3?,姓 is sing3; 你 nei5 (as 你好)
+cantonese,greetings,hou2 waan4,set,phrase,hou2 waan4,hou2 waan2,Wiktionary 好玩: waan4 changes to waan2 in speech
+cantonese,greetings,mm4 hai6,set,phrase,mm4 hai6,m4 hai6,"唔 is m4 in Jyutping (as 唔該, Wiktionary)"
+cantonese,greetings,sai2 man2,set,phrase,sai2 man2,sai3 man1,Wiktionary 細蚊
+cantonese,greetings,lai2 lai2,withdraw,,,,CLO check: garbled
+cantonese,greetings,zou2 san1,set,phrase,zou2 san1,zou2 san4,Wiktionary 早晨
+cantonese,greetings,ngo5 mm4 ji1,set,phrase,ngo5 mm4 ji1,ngo5 m4 zi1,知 is zi1 in Jyutping; 唔 m4
+cantonese,greetings,zing3 hai6,withdraw,,,,"CLO check: meaning wrong (正係 means ""only"")"
+cantonese,greetings,wai2?,set,phrase,wai2?,wai3?,Wiktionary 喂
+cantonese,greetings,giu3 zo2,withdraw,,,,CLO check: garbled (should be 叫咗)
+cantonese,greetings,mou5 man4 tai4,set,phrase,mou5 man4 tai4,mou5 man6 tai4,Wiktionary 冇問題
+cantonese,greetings,gam3 gwong3,withdraw,,,,CLO check: garbled
+cantonese,greetings,geng1 geng1,withdraw,,,,CLO check: garbled (叻 is lek1)
+cantonese,greetings,ho2 leng3 zai1,set,phrase,ho2 leng3 zai1,hou2 leng3 zai2,"好 hou2, 仔 zai2 (as 靚仔, Wiktionary)"
+cantonese,greetings,ho2 leng3 lui2,set,phrase,ho2 leng3 lui2,hou2 leng3 neoi2,好 hou2; 女 neoi5 changes to neoi2 (lui is not Jyutping)
+cantonese,greetings,faan2 gaau3 laa1,withdraw,,,,CLO check: garbled
+cantonese,greetings,sik6 jeuk6,set,phrase,sik6 jeuk6,sik6 joek6,Wiktionary 食藥 (jeuk is not Jyutping)
+cantonese,greetings,leng3 zai1,set,phrase,leng3 zai1,leng3 zai2,Wiktionary 靚仔
+cantonese,numbers,sap6 yi6,set,phrase,sap6 yi6,sap6 ji6,Wiktionary 十二 (y is not Jyutping)
+cantonese,numbers,yi6 sap6,set,phrase,yi6 sap6,ji6 sap6,Wiktionary 二十 (y is not Jyutping)
+cantonese,numbers,ji6 baak3,set,chinese,两百,兩百,"Counting ""two hundred"" uses 兩 loeng5"
+cantonese,numbers,ji6 baak3,set,phrase,ji6 baak3,loeng5 baak3,"Counting ""two hundred"" uses 兩 loeng5"
+cantonese,numbers,deih6 ji6,set,phrase,deih6 ji6,dai6 ji6,Wiktionary 第二
+cantonese,numbers,gau3 di1,withdraw,,,,CLO check: garbled
+cantonese,numbers,mm4 gau3,set,phrase,mm4 gau3,m4 gau3,"唔 is m4 in Jyutping (as 唔該, Wiktionary)"
+teochew,greetings,gong1 hi2,set,phrase,gong1 hi2,giong1 hi2,Wiktionary 恭喜
+teochew,greetings,zing1 ho2,withdraw,,,,no published source for this form (many are Hokkien spellings)
+teochew,greetings,m2 sai2,withdraw,,,,no published source for this form (many are Hokkien spellings)
+teochew,greetings,do1 sia6,set,phrase,do1 sia6,zoi7 sia7,Wiktionary 多謝
+teochew,greetings,m2 sai2 ke1 ki2,withdraw,,,,no published source for this form (many are Hokkien spellings)
+teochew,greetings,pai2 she6,set,phrase,pai2 she6,pain2 sê3,Wiktionary 歹勢
+teochew,greetings,wa2 ai3 khi3,withdraw,,,,no published source for this form (many are Hokkien spellings)
+teochew,greetings,ho3 un2,withdraw,,,,no published source for this form (many are Hokkien spellings)
+teochew,greetings,sio2 nang5,withdraw,,,,no published source for this form (many are Hokkien spellings)
+teochew,greetings,hia1 di3,set,phrase,hia1 di3,hian1 di6,Wiktionary 兄弟
+teochew,greetings,tio5 lio1,withdraw,,,,no published source for this form (many are Hokkien spellings)
+teochew,greetings,lo5 kong1,withdraw,,,,no published source for this form (many are Hokkien spellings)
+teochew,greetings,ho2 boo?,withdraw,,,,no published source for this form (many are Hokkien spellings)
+teochew,greetings,zao2 khi3,withdraw,,,,no published source for this form (many are Hokkien spellings)
+teochew,greetings,lua2 nang5,withdraw,,,,no published source for this form (many are Hokkien spellings)
+teochew,greetings,tng2 khi3,set,phrase,tng2 khi3,deng2 ke3,Wiktionary 轉去
+teochew,greetings,zua2 ho2,withdraw,,,,no published source for this form (many are Hokkien spellings)
+teochew,numbers,zi7,set,chinese,二,两,"Counting ""two"" is 兩 no6 (Wiktionary 兩); the card already gave ""nang""-type romanisation"
+teochew,numbers,zi7,set,phrase,zi7,no6,"Counting ""two"" is 兩 no6 (Wiktionary 兩); the card already gave ""nang""-type romanisation"
+teochew,numbers,go6,set,phrase,go6,ngou6,Wiktionary 五
+teochew,numbers,peh8,set,phrase,peh8,boih4,Wiktionary 八
+teochew,numbers,kau2,set,phrase,kau2,gao2,Wiktionary 九
+teochew,numbers,bun3,set,phrase,bun3,buan3,Wiktionary 半
+teochew,numbers,di6 nang2,set,phrase,di6 nang2,doin6 ri6,Wiktionary 第二
+teochew,numbers,di6 suan1,set,phrase,di6 suan1,doin6 san1,Wiktionary 第三
+teochew,numbers,nang2 pai3,withdraw,,,,no published source for this form (many are Hokkien spellings)
+teochew,numbers,nang2 diam2,set,phrase,nang2 diam2,no6 diam2,Wiktionary 兩點
+teochew,numbers,suan1 diam2,set,phrase,suan1 diam2,san1 diam2,Wiktionary 三點
+teochew,numbers,nang2 le2 pai3,withdraw,,,,no published source for this form (many are Hokkien spellings)
+hakka,greetings,ni5 ho3,set,phrase,ni5 ho3,ngi2 hau3,Wiktionary 你好 (Meixian)
+hakka,greetings,kung1 hi2,set,phrase,kung1 hi2,giung1 hi3,Wiktionary 恭喜 (Meixian)
+hakka,greetings,do1 jia6,set,phrase,do1 jia6,do1 qia4,Wiktionary 多謝 (Meixian)
+hakka,greetings,m2 sai2 ke1 ki2,set,phrase,m2 sai2 ke1 ki2,m2 si3 hag5 hi4,Wiktionary 唔使客氣 (Meixian)
+hakka,greetings,pai2 she6,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,nga2 ai3 hi3,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,fong1 sim1,set,phrase,fong1 sim1,fong4 xim1,Wiktionary 放心 (Meixian)
+hakka,greetings,sio2 sim1,set,phrase,sio2 sim1,xiau3 xim1,Wiktionary 小心 (Meixian)
+hakka,greetings,ho3 un2,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,piang1 an1,set,phrase,piang1 an1,pin2 on1,Wiktionary 平安 (Meixian)
+hakka,greetings,mo5 kung1,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,tai3 ngin5,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,sai2 ngin5,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,hiung1 ti3,set,phrase,hiung1 ti3,hiung1 ti4,Wiktionary 兄弟 (Meixian)
+hakka,greetings,ka1 ngi2 gong3,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,gim1 si5,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,den3 ha3,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,ho3 leng3,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,mo5 lui2,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,mo5 shi5,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,lo5 kong1,set,phrase,lo5 kong1,lau3 gung1,Wiktionary 老公 (Meixian)
+hakka,greetings,lo5 bho5,set,phrase,lo5 bho5,lau3 po2,Wiktionary 老婆 (Meixian)
+hakka,greetings,ya1 tiau3,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,pa1 pa1,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,a1 ma5,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,a1 kong1,set,phrase,a1 kong1,a1 gung1,Wiktionary 阿公 (Meixian)
+hakka,greetings,aa3 po3,set,phrase,aa3 po3,a1 po2,Wiktionary 阿婆 (Meixian)
+hakka,greetings,hiung1 di3,withdraw,,,,duplicate of 兄弟 hiung1 ti4
+hakka,greetings,ji2 mui3,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,lai2 lai2,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,zou2 san1,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,am1 on1,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,wa2 ai3 lim2,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,greetings,jua2 ho3,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,numbers,ngi3,set,phrase,ngi3,ngi4,Wiktionary 二 (Meixian)
+hakka,numbers,si3,set,phrase,si3,xi4,Wiktionary 四 (Meixian)
+hakka,numbers,ngo3,set,phrase,ngo3,n3,Wiktionary 五 (Meixian)
+hakka,numbers,kau2,set,phrase,kau2,giu3,Wiktionary 九 (Meixian)
+hakka,numbers,bun3,set,phrase,bun3,ban4,Wiktionary 半 (Meixian)
+hakka,numbers,di3 ngi3,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,numbers,di3 sam1,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,numbers,ngi3 phai3,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,numbers,ngi3 diam2,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"
+hakka,numbers,sam1 diam2,set,phrase,sam1 diam2,sam1 diam3,Wiktionary 三點 (Meixian)
+hakka,numbers,ngi3 li2 phai3,withdraw,,,,"no published source for this form (many are Hokkien spellings, e.g. wa ""I"")"

@@ -1,0 +1,5 @@
+dialect,category,phrase,action,field,old,new,reason
+hainanese,greetings,ni2 hau2,withdraw,,,,"Mandarin 你好, not Hainanese; the dictionary entry was withdrawn in #102"
+hokkien,verbs,bue-tsai,set,chinese,唔知,毋知,"毋知 m̄-tsai, built from 毋 m̄ + 知 tsai (Wiktionary); same form as the First 100"
+hokkien,verbs,bue-tsai,set,romanisation,m bat,m zai,"毋知 m̄-tsai, built from 毋 m̄ + 知 tsai (Wiktionary); same form as the First 100"
+hokkien,verbs,bue-tsai,set,phrase,bue-tsai,m̄-tsai,"毋知 m̄-tsai, built from 毋 m̄ + 知 tsai (Wiktionary); same form as the First 100"

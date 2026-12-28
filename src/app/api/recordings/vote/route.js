@@ -2,6 +2,8 @@ import { query, withTransaction } from '@/lib/db';
 import { requireAuth, requireActiveAuth } from '@/lib/auth';
 import { assertUnderLimit } from '@/lib/rateLimit';
 import { awardConfirmXp } from '@/lib/contribXp';
+import { awardFamilyQuest } from '@/lib/familyLink';
+import { safely } from '@/lib/savepoint';
 
 // Net score at which a variant's submitter earns XP for it — the community
 // upvoting something to a net positive is what "acceptance" means now for
@@ -122,7 +124,7 @@ export async function POST(req) {
           [id]
         );
         if (claim.rows.length > 0 && claim.rows[0].contribution_id != null) {
-          const contributionResult = await client.query(`SELECT id, user_id, type FROM contributions WHERE id = $1`, [claim.rows[0].contribution_id]);
+          const contributionResult = await client.query(`SELECT id, user_id, type, payload FROM contributions WHERE id = $1`, [claim.rows[0].contribution_id]);
           const contribution = contributionResult.rows[0];
           const submitterId = contribution?.user_id;
           // The flag is claimed above regardless — only the award itself is
@@ -131,6 +133,11 @@ export async function POST(req) {
           // re-trigger it (xp_awarded is already true).
           if (submitterId != null && submitterId !== decoded.userId) {
             await awardConfirmXp(client, submitterId, contribution);
+            // A family-link recording's first upvote can complete the
+            // maker's "3 family voices" quest.
+            if (contribution.payload?.source === 'family_link') {
+              await safely(client, 'family quest', () => awardFamilyQuest(client, submitterId));
+            }
           }
         }
       }
