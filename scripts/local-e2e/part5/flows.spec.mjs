@@ -128,3 +128,25 @@ one('Contribute: a tile puts its word in the panel, ready to record', async page
   if (phone) { await page.getByRole('button', { name: 'Show all 100 words' }).click(); if (await tiles.count() !== 100) out.push('"Show all" does not show 100'); }
   fail(out);
 });
+
+one('Profile: changes are kept until saved, and leaving asks first', async (page, info) => {
+  // The sizes run at once, so each has its own member: one's save would leave another nothing to change.
+  const as = { '1280x800': 'member', '1440x900': 'learner', '390x844': 'custodian' }[info.project.name], job = `Hawker ${Date.now()}`;
+  await open(page, '/profile', { as });
+  const field = page.locator('#profile-occupation'), ask = page.locator('.edit-ask');
+  await page.locator('#open-edit').click();
+  await field.fill(job);
+  const out = [];
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  if (!await ask.isVisible()) out.push('Cancel does not ask');
+  await page.getByRole('button', { name: 'Keep editing' }).click();
+  await page.goBack();
+  await ask.waitFor({ timeout: 5000 }).catch(() => out.push('Back does not ask'));
+  await page.getByRole('button', { name: 'Keep editing' }).click();
+  if (await field.inputValue() !== job) out.push('the change was lost');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await page.locator('.me').waitFor({ timeout: 10000 }).catch(() => out.push('Save does not go back to the profile'));
+  await page.reload();
+  await page.locator('.me', { hasText: job }).waitFor({ timeout: 10000 }).catch(() => out.push('the change was not saved'));
+  fail(out);
+});

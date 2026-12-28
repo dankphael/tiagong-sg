@@ -16,13 +16,17 @@ function stopCurrentClip() {
 
 // Play a community-recorded clip by URL (e.g. `/api/audio/{id}`). Returns
 // the play() promise so callers can .catch it to surface a toast on failure.
-export function playClip(url) {
+// `onStop` is called once when it ends or anything else stops it.
+export function playClip(url, { onStop } = {}) {
   stopCurrentClip();
   stopSpeaking();
   const audio = new Audio(url);
   currentClip = audio;
+  if (onStop) for (const e of ["pause", "ended", "error"]) audio.addEventListener(e, onStop, { once: true });
   return audio.play();
 }
+
+export { stopCurrentClip as stopClip };
 
 // Play synthesised speech via the shared TTS utility, stopping any clip first.
 export function playSynthetic(text, dialect, options) {

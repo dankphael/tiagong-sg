@@ -37,13 +37,11 @@ export default function DeleteAccount() {
   }
 
   return (
-    <div className="card" style={{ padding: "24px 0" }}>
-      <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", fontWeight: 600, color: "var(--ink)", marginBottom: 12 }}>
-        Delete my account
-      </div>
+    <div className="set-card set-delete">
+      <h3>Delete my account</h3>
       {!open ? (
         <>
-          <p style={{ fontSize: "0.9375rem", lineHeight: 1.6, margin: "0 0 14px" }}>
+          <p style={{ fontSize: "1rem", lineHeight: 1.6, margin: "0 0 14px" }}>
             Remove your account and everything in it from tiagongSG.
           </p>
           <button type="button" className="btn-secondary" onClick={() => setOpen(true)}
@@ -53,20 +51,20 @@ export default function DeleteAccount() {
         </>
       ) : (
         <>
-          <p style={{ fontSize: "0.9375rem", lineHeight: 1.6, margin: "0 0 10px" }}><strong>This can&apos;t be undone.</strong> We will delete:</p>
-          <ul style={{ fontSize: "0.9375rem", lineHeight: 1.6, margin: "0 0 14px", paddingLeft: 20 }}>
+          <p style={{ fontSize: "1rem", lineHeight: 1.6, margin: "0 0 10px" }}><strong>This can&apos;t be undone.</strong> We will delete:</p>
+          <ul style={{ fontSize: "1rem", lineHeight: 1.6, margin: "0 0 14px", paddingLeft: 20 }}>
             <li>your profile, points, streak and saved words;</li>
             <li>the words, corrections, examples and recordings you added;</li>
             <li>recordings your family or others made through your links;</li>
             <li>your comments and votes;</li>
             <li>your chats, for you and the people you talked to.</li>
           </ul>
-          <p style={{ fontSize: "0.875rem", lineHeight: 1.6, margin: "0 0 14px", color: "var(--color-text-muted)" }}>
+          <p style={{ fontSize: "1rem", lineHeight: 1.6, margin: "0 0 14px", color: "var(--color-text-muted)" }}>
             Copies in our encrypted backups disappear within 30 days.
           </p>
-          {error && <p role="alert" style={{ fontSize: "0.9375rem", color: "#A3271F", margin: "0 0 12px" }}>{error}</p>}
+          {error && <p role="alert" style={{ fontSize: "1rem", color: "#A3271F", margin: "0 0 12px" }}>{error}</p>}
           <button type="button" onClick={confirmDelete} disabled={busy}
-            style={{ width: "100%", minHeight: 48, fontSize: "1rem", fontWeight: 700, color: "white", background: "#A3271F", border: "none", borderRadius: "var(--radius-sharp)", cursor: "pointer", marginBottom: 10 }}>
+            style={{ width: "100%", minHeight: 48, fontSize: "1rem", fontWeight: 700, color: "white", background: "#A3271F", border: "none", borderRadius: "var(--radius-word-inner)", cursor: "pointer", marginBottom: 10 }}>
             {busy ? "Deleting…" : "Yes, delete everything"}
           </button>
           <button type="button" className="btn-secondary" onClick={() => setOpen(false)} disabled={busy}

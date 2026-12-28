@@ -10,6 +10,7 @@ import { keepStreak } from '@/lib/streak';
 import { requireGuidelines, guidelinesResponse } from '@/lib/safety';
 import { recordableEntry } from '@/lib/recordable';
 import { sprintCard, isSprintId, SPRINT_PREFIX } from '@/lib/sprint';
+import { ownVoice } from '@/lib/ownVoice';
 import { VOICE_COLUMNS, voicePrivateBecause } from '@/lib/voice';
 import { normalizeAudioMimeType, validateAudioFields } from '@/lib/audioUpload';
 
@@ -224,7 +225,7 @@ export async function GET(req) {
     // the caller's own submissions list needs this to show real status
     // rather than assuming "published" means "paid out".
     const result = await query(
-      `SELECT c.id, c.type, c.word_id, c.dialect, c.payload, c.reason, c.status, c.review_note, c.reviewed_at, c.created_at, ac.duration_ms,
+      `SELECT c.id, c.type, c.word_id, c.dialect, c.payload, c.reason, c.status, c.review_note, c.reviewed_at, c.created_at, ac.duration_ms, ac.id AS clip_id, c.family_link_id IS NOT NULL AS family,
               wv.xp_awarded, COALESCE(rv.up, 0) - COALESCE(rv.down, 0) AS score
        FROM contributions c
        LEFT JOIN audio_clips ac ON ac.contribution_id = c.id
@@ -253,7 +254,8 @@ export async function GET(req) {
       const w = recordableEntry(r.word_id);
       return w ? [w.headword?.traditional, w.headword?.romanized].filter(Boolean).join(' ') : null;
     };
-    const rows = result.rows.map(r => ({ ...r, xp_earned: earned[r.id] || 0, word_label: wordLabel(r) }));
+    const voice = await ownVoice(query, result.rows);
+    const rows = result.rows.map(({ clip_id, ...r }) => ({ ...r, xp_earned: earned[r.id] || 0, word_label: wordLabel(r), voice: voice.get(r.id) || null }));
     return Response.json(rows, { status: 200 });
   } catch (err) {
     console.error('Error fetching contributions:', err);

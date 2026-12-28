@@ -59,7 +59,8 @@ for (const p of PAGES) {
         });
       }
       const dir = `${process.env.PART5_OUT}/pages/${size}`; mkdirSync(dir, { recursive: true });
-      await page.screenshot({ path: `${dir}/${name.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home'}.png`, fullPage: true, scale: 'css', animations: 'disabled' });
+      // Only a picture for people to look at: five long pages drawn at once can take over 8 seconds.
+      await page.screenshot({ timeout: 30_000, path: `${dir}/${name.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home'}.png`, fullPage: true, scale: 'css', animations: 'disabled' });
     }
     if (!large) await check(page, info, `network: ${name}: nothing it asks for is missing`, () => fail([...missing].map(m => `${m} answered 404`)));
     if (dropped.length) info.annotations.push({ type: 'row', description: JSON.stringify({ title: `network: ${name}: page previews dropped`, status: 'n/a', why: `${dropped.length} dropped; the spec gives no limit` }) });
