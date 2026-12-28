@@ -2,16 +2,20 @@
 // phrases are the same word as each word on the 100-word list
 // (src/data/sprintDictionary.json). A recording of either counts for the list.
 // Runs before every build. It fails if an entry on the map has gone, or no
-// longer has the same dialect, characters and meaning. An entry with the same
-// characters that nobody has judged yet only prints a line: add it to "same",
-// or to "different" if the meaning isn't the same.
+// longer has the same dialect, characters and meaning, or if one that is left
+// out gets back in as another id of a merged word. An entry with the same
+// characters that nobody has judged yet only prints a line: ask the CLO, then
+// add it to "same" or "leftOut".
 import fs from "node:fs";
 import { lessons } from "../src/data/staticData.js";
 import { staticPhraseId } from "../src/lib/wordId.js";
 
+const merged = JSON.parse(fs.readFileSync(new URL("../src/data/mergedWords.json", import.meta.url))).merged;
+const wordOf = id => merged[id]?.into || id;
+
 const read = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url)));
 const { concepts } = read("src/data/sprint/first-100.json");
-const { same, different } = read("src/data/sprintDictionary.json");
+const { same, spelled, leftOut } = read("src/data/sprintDictionary.json");
 
 const entries = new Map();
 for (const w of read("public/dictionary.json").words)
@@ -21,6 +25,9 @@ for (const [dialect, categories] of Object.entries(lessons)) for (const [categor
 
 const wrong = [], unjudged = [];
 const seen = new Map();
+const out = new Set(Object.values(leftOut).flatMap(words => Object.values(words)).flatMap(Object.keys));
+for (const id of out) if (!entries.has(id)) wrong.push(`left out ${id}: no such entry`);
+const outWords = new Set([...out].map(wordOf));
 let count = 0;
 for (const [dialect, words] of Object.entries(same)) for (const [concept, ids] of Object.entries(words)) {
   const c = concepts.find(x => x.id === concept);
@@ -31,15 +38,16 @@ for (const [dialect, words] of Object.entries(same)) for (const [concept, ids] o
     count++;
     if (!e) say("no such entry");
     else if (e.dialect !== dialect) say(`is ${e.dialect}`);
-    else if (e.characters !== characters) say(`is written ${e.characters}`);
+    else if (e.characters !== (spelled[id] || characters)) say(`is written ${e.characters}`);
     else if (e.meaning !== meaning) say(`now means "${e.meaning}", was "${meaning}". Still the same word?`);
+    if (outWords.has(wordOf(id))) say("is the same merged word as one that is left out");
     if (seen.has(id)) say(`also on ${seen.get(id)}`);
     seen.set(id, concept);
   }
 }
 for (const c of concepts) for (const dialect of Object.keys(same)) {
   const characters = c[dialect]?.characters || c.characters;
-  for (const [id, e] of entries) if (c[dialect] && e.dialect === dialect && e.characters === characters && !seen.has(id) && !different[id])
+  for (const [id, e] of entries) if (c[dialect] && e.dialect === dialect && e.characters === characters && !seen.has(id) && !out.has(id))
     unjudged.push({ dialect, concept: c.id, id, ...e, list: c.english, listSay: c[dialect].romanisation });
 }
 if (process.argv.includes("--json")) { console.log(JSON.stringify(unjudged)); process.exit(); }

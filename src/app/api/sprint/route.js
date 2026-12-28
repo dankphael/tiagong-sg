@@ -56,8 +56,9 @@ export async function GET(req) {
 
 // The photo the same word has in the dictionary, or one for this exact meaning.
 function photo(dialect, card) {
-  const same = Object.entries(map.same[dialect]?.[card.conceptId] || {});
-  for (const [id, meaning] of [...same, [null, card.english]]) {
+  const { same, leftOut } = map; // left out for its reading, not its meaning
+  const entries = [...Object.entries(same[dialect]?.[card.conceptId] || {}), ...Object.entries(leftOut[dialect]?.[card.conceptId] || {}).map(([id, e]) => [id, e.meaning])];
+  for (const [id, meaning] of [...entries, [null, card.english]]) {
     const p = wordPicture(id, meaning);
     if (p) return p.src;
   }

@@ -1,8 +1,9 @@
 {
- "about": "Words on the 100-word list (src/data/sprint/first-100.json) and the dictionary entries and lesson phrases that are the same word: same dialect, same characters AND same meaning. A recording of any of them counts for the list. Each id has its meaning beside it as it was when judged. same = counts; different = same characters, another meaning, never counts (id: why). scripts/check-sprint-map.mjs checks it before every build.",
+ "about": "Words on the 100-word list (src/data/sprint/first-100.json) and the dictionary entries and lesson phrases that are the same word: same dialect, same word AND same meaning. A recording of any of them counts for the list. Checked by the CLO on 2026-12-28 (a reading, not a native speaker's check). same = counts: each id with its meaning as it was when judged. spelled = ids in same that write the word with other characters. leftOut = the same meaning, but the entry's reading looks wrong, so a recording of it may be the wrong sound: never counts until a speaker has settled it. scripts/check-sprint-map.mjs checks this file before every build.",
  "same": {
   "teochew": {
    "grandfather-paternal": {"b9ca9d52-611b-4a19-8c92-937eafc7e20b": "Grandfather (paternal)", "s_1hczjp8": "Grandfather (paternal)"},
+   "grandmother-paternal": {"de7945f4-7f51-4c80-8c0b-9e53557485e8": "Grandmother (paternal)"},
    "older-brother": {"6770db09-e604-4d5f-9ac3-095da751c875": "Older brother", "s_1hdk1n5": "Older brother"},
    "younger-sister": {"s_18o40oz": "Younger sister"},
    "son": {"8d49ab48-618d-40a2-9c63-6f8dbfde26f1": "Son", "s_4mmji7": "Son / child"},
@@ -10,30 +11,28 @@
    "friend": {"1f2e3e20-37ac-4d82-88d9-6ed02391675f": "Friend", "46014c4a-413d-44de-88eb-0bee6651ea55": "Friend", "s_1jubk82": "Friend"},
    "have-you-eaten": {"264754e0-03b2-4591-b155-6f20bd488a99": "Have you eaten?"},
    "thank-you": {"845d0e03-cfc4-42f4-8270-d21c0877a8b1": "Thank you"},
+   "hello": {"b19c32aa-84ab-4cb1-b498-5a99cd010b52": "Hello"},
    "sorry": {"c15eb14f-4d4a-422f-9a14-763c22d96711": "Sorry; embarrassed"},
    "come": {"99d107b8-0b2c-4c65-8acc-547c24e9550d": "Come"},
    "go": {"49d6507b-5bb2-4269-a19d-a7b5b2fa6151": "Go"},
    "eat": {"a63baedd-9f27-4674-9481-ba444f50988e": "Eat", "s_7f2mia": "To eat"},
-   "tea": {"f36a95c1-004c-40d1-8c18-0e686df5b104": "Tea", "37eb602d-1e45-4eb8-9e23-f32a0750cf59": "Tea", "s_ulmfhz": "Tea", "s_6ip3ld": "Tea"},
-   "coffee": {"c1de036d-75b9-4722-8788-ef5afd02e979": "Coffee"},
+   "tea": {"f36a95c1-004c-40d1-8c18-0e686df5b104": "Tea", "s_ulmfhz": "Tea", "s_6ip3ld": "Tea"},
    "water": {"266f363a-8ced-400d-a430-108eeca0b5af": "Water", "s_fedowu": "Water"},
    "rice-cooked": {"6dce875c-949e-46c4-8d94-f4383b80f3e6": "Rice"},
    "noodles": {"070eed7b-e78f-4367-ace3-33c0995186b4": "Noodles"},
    "fish": {"4314d352-09c3-4cda-8818-fe52a2678503": "Fish"},
-   "chicken": {"6d16eab1-9b92-48ee-ae41-d53cb1e1a180": "Chicken", "232fdba0-a7d2-4b70-a65c-49a2e814aaf0": "Chicken"},
+   "chicken": {"6d16eab1-9b92-48ee-ae41-d53cb1e1a180": "Chicken"},
    "vegetables": {"e15a4202-8f62-4628-8d70-1c09260559bd": "Vegetables"},
    "sweet": {"6e7ed230-4720-42e8-8546-cbf368b17735": "Sweet", "s_aiyuys": "Sweet", "s_1vge0ce": "Sweet"},
-   "salty": {"b625d999-f782-4ad8-9b5c-324756d9aa02": "Salty", "65b43d7c-a123-4c36-8f14-07f1f840eba0": "Salty"},
+   "salty": {"b625d999-f782-4ad8-9b5c-324756d9aa02": "Salty"},
    "chopsticks": {"0bbe00d9-53db-4ec9-b3ba-1ddc7018b74d": "chopsticks"},
-   "bowl": {"ed7d2e33-896c-4fa0-8051-004b1bf141a7": "Bowl"},
    "spoon": {"7a8c96fe-e7bd-4078-bf62-31dd147a671f": "spoon"},
    "door": {"ce798b64-f676-4ddb-87ad-5475c13a4e55": "door"},
    "bed": {"4169de38-ae30-48b0-a989-6f2933f59eb5": "bed"},
    "sleep": {"917fa8bb-8251-4803-809a-52ae4710c812": "Sleep"},
    "chair": {"e119e28f-a90f-4154-8bb6-60ee2e0afc9f": "chair"},
    "table": {"06037bca-ca09-432d-945a-a3897e84723a": "table; desk"},
-   "yesterday": {"45e7b18d-30a2-4ee9-a77b-28d41864973e": "Yesterday"},
-   "morning": {"0895f37b-2d9b-4d5b-99d1-07d4880e7fca": "Morning", "9344dc57-04fd-475f-a781-3754bf8e5772": "Morning"},
+   "morning": {"0895f37b-2d9b-4d5b-99d1-07d4880e7fca": "Morning"},
    "walk": {"c8edfb23-02a9-4d05-a8b9-78a8b0333a8e": "Walk"}
   },
   "hokkien": {
@@ -62,14 +61,13 @@
    "sit": {"cbcee14b-afb2-40c7-910e-85713b2a65d1": "to sit"},
    "eat": {"25d455c1-b75a-4368-9acc-cb92699464f7": "to eat", "s_14a31la": "To eat"},
    "tea": {"d0b37eb8-b296-439e-b982-b71d77f19515": "Tea", "s_1hgu3v0": "Tea"},
-   "coffee": {"c9b412da-7ec0-4c35-b534-7300056889c9": "Coffee", "s_ajpp66": "Coffee"},
+   "coffee": {"s_ajpp66": "Coffee"},
    "water": {"a7c7f583-9221-4254-bc60-6687e12ae8c5": "Water"},
    "rice-cooked": {"fd6f754e-c1fd-473e-823f-5eeb3a084f28": "Rice"},
-   "noodles": {"36ec6577-97d3-43a6-8edb-d021f080916f": "Noodles"},
-   "fish": {"4a22cb5f-c5cb-4967-a2cc-9a9c377fcd80": "Fish", "18d301d7-f2a0-465f-807b-e1601bec52d3": "Fish"},
+   "fish": {"4a22cb5f-c5cb-4967-a2cc-9a9c377fcd80": "Fish"},
    "fish-ball": {"4b9e54a6-c905-4ade-b2ad-02f5b4fad22b": "Fish ball"},
    "chicken": {"d3792310-4a26-462f-89d8-09edcbbb710b": "Chicken"},
-   "egg": {"s_1fzpvjp": "Egg"},
+   "egg": {"s_1fzpvjp": "Egg", "d3c6715e-c61d-4c8a-9f48-310448fddbb2": "Egg"},
    "vegetables": {"41b121fb-1f32-4c74-8108-c9c780430948": "Vegetables", "s_aq702u": "Vegetables"},
    "preserved-radish": {"s_umu95r": "Preserved radish"},
    "salt": {"9759faa9-cffe-4fba-8ee5-734e6959be99": "Salt"},
@@ -86,5 +84,21 @@
    "walk": {"e5e4d34e-bfcc-48e6-9778-e20bf939f149": "to walk"}
   }
  },
- "different": {}
+ "spelled": {"de7945f4-7f51-4c80-8c0b-9e53557485e8": "阿嬤", "b19c32aa-84ab-4cb1-b498-5a99cd010b52": "你好", "d3c6715e-c61d-4c8a-9f48-310448fddbb2": "蛋"},
+ "leftOut": {
+  "teochew": {
+   "tea": {"37eb602d-1e45-4eb8-9e23-f32a0750cf59": {"meaning": "Tea", "why": "the entry reads tsua5"}},
+   "coffee": {"c1de036d-75b9-4722-8788-ef5afd02e979": {"meaning": "Coffee", "why": "the entry reads ka1 hui1, not kopi"}},
+   "chicken": {"232fdba0-a7d2-4b70-a65c-49a2e814aaf0": {"meaning": "Chicken", "why": "the entry reads gai1, which looks Cantonese"}},
+   "salty": {"65b43d7c-a123-4c36-8f14-07f1f840eba0": {"meaning": "Salty", "why": "the entry reads hiam5"}},
+   "bowl": {"ed7d2e33-896c-4fa0-8051-004b1bf141a7": {"meaning": "Bowl", "why": "the entry reads buan2, too close to 盤 (plate), buan5"}},
+   "yesterday": {"45e7b18d-30a2-4ee9-a77b-28d41864973e": {"meaning": "Yesterday", "why": "the entry reads tshok8 zit8, the characters read out, not the everyday word"}},
+   "morning": {"9344dc57-04fd-475f-a781-3754bf8e5772": {"meaning": "Morning", "why": "the entry reads zo2 ki2"}}
+  },
+  "hokkien": {
+   "coffee": {"c9b412da-7ec0-4c35-b534-7300056889c9": {"meaning": "Coffee", "why": "the entry reads kua-hui, not kopi"}},
+   "noodles": {"36ec6577-97d3-43a6-8edb-d021f080916f": {"meaning": "Noodles", "why": "the entry reads bê; its own example says mī"}},
+   "fish": {"18d301d7-f2a0-465f-807b-e1601bec52d3": {"meaning": "Fish", "why": "the entry reads hue"}}
+  }
+ }
 }

@@ -5,8 +5,9 @@ import { sameWordIds } from "@/lib/mergedWords";
 // every dialect), but the same word is often in the dictionary or a lesson
 // too, and people record it there. This says which ids are one word, so a
 // recording of any of them counts for the list.
-// The map is src/data/sprintDictionary.json: same dialect, same characters AND
-// same meaning, checked before every build by scripts/check-sprint-map.mjs.
+// The map is src/data/sprintDictionary.json: same dialect, same word AND same
+// meaning, checked by the CLO, and before every build by
+// scripts/check-sprint-map.mjs.
 // Used by the API and the browser.
 const PREFIX = "sprint:";
 
