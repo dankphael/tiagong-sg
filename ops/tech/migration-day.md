@@ -21,6 +21,45 @@ Group 1 comes first because the elder-first PRs merge first. The other groups fo
 
 **How to apply a group:** Supabase → **SQL Editor** → New query → paste the whole file → **Run**. Every statement is safe to run twice, so if one stops halfway, fix the cause and run the whole file again.
 
+## Launch order: does each group need to go first? (23 Dec 2026)
+
+**Apply all six groups before the new code reaches `main`. That is safe for today's live site, and the new code doesn't work without them.** `integration/next` has exactly these 12 migrations; the group files hold them unchanged.
+
+| Group | Does today's live site keep working after it? | Does the new code break without it? |
+|---|---|---|
+| 1 elder-first | **Yes** | **Yes, badly.** Recording, comments, connecting, messages, the people list, reports and blocks all fail. |
+| 2 account and safety | **Yes** | **Yes, worst of all.** Nobody can sign in or sign up. Recording, word checks and family links fail too. |
+| 3 word-check screen | **Yes** | **Yes, badly.** Nobody can sign in or sign up. Recording and word checks fail. |
+| 4 credit name | **Yes** | **Only a little.** Saving a public name in Profile fails with a message. Everything else tried works. |
+| 5 family | **Yes** | **Yes.** Public recordings don't load anywhere, and Activity, family links and taking a recording down fail. Needed **even with guest recording off**. |
+| 6 recordings per link label | **Yes** | **No.** Only the count of recordings per link label is lost. Needs group 2 first. |
+
+So:
+
+1. Take a backup (`ops/tech/backups.md`).
+2. Apply groups 1 to 6, running each group's check. The live site stays up on the old code, and there's no hurry between steps.
+3. Open the live site: sign in, open Profile, play a recording.
+4. Only then merge to `main`.
+
+If the new code has to be rolled back, put the old code back and **leave the migrations in place**: the old code works with them.
+
+**How this was tested:** the real server code of `main` (8a613ec, 43 actions: sign in, sign up, record, comment, vote, connect, message, admin and more) and of `integration/next` (3dadaac plus the guest switch, 75 actions) ran against a copy of the live structure.
+
+- `main` gave **the same answer to all 43 actions** after each of groups 1 to 5 alone, and after every step of the full order.
+- The new code did all 75 with every group applied (guest recording is refused, as intended), then ran again with one group missing at a time. With no groups at all, 44 of the 75 fail.
+
+**Not covered:** screens in a browser, real data volumes, and rolling back after members have used the new features. The copy's lists of allowed values for `users.role` and `connections.status` are filled in from what `main`'s code writes, because the live lists weren't read. No migration touches them.
+
+### Count again on launch day
+
+On 22 December the live `word_variants` table had 0 rows, so no under-18 had a public recording. Run this read-only count again on launch day and tell the GM the result:
+
+```sql
+SELECT COUNT(*) FROM word_variants;
+```
+
+The ages members typed before stay stored and unused. Nothing here deletes them.
+
 ## The check after each group
 
 `ops/tech/migration-day/checks.sql` has one read-only query per group. Run that group's line after applying it: it must return **`ok = true`**. (Before the group it returns false.) If it returns false, stop and send the CTO the output; don't merge that group's PRs.
@@ -63,6 +102,8 @@ For each copy, in the merge-plan order and in date order:
 - all six groups apply again after the undo.
 
 **Rehearsed again on 22 Dec 2026** after #117 changed group 4 (first name is now the default public name, and `first` is an allowed value): all three copies passed again. Check 4 now also confirms the new default, so the old version of the file fails it.
+
+**Rehearsed again on 23 Dec 2026** against the 12 migrations in `integration/next`: all three copies passed again, including the undo files.
 
 **Found and fixed while rehearsing:** the undo for group 5 failed on a second run (`ALTER TABLE` on a table it had just dropped). All undo files now use `ALTER TABLE IF EXISTS`.
 
