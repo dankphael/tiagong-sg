@@ -11,7 +11,7 @@ import { buildMetadata } from "@/lib/pageMetadata";
 // section adapted from ops/community/privacy-children.md to the approved
 // "under 13: no account" design.
 
-const LAST_UPDATED = "22 December 2026";
+const LAST_UPDATED = "28 December 2026";
 
 export const metadata = buildMetadata({
   title: "Privacy",
