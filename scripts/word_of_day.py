@@ -47,6 +47,11 @@ DIALECTS = ("hokkien", "cantonese", "teochew", "hakka", "hainanese")
 GAP = 20  # days before the same photo may come back
 # Days that should show a particular word (CNY 2027 = 6 Feb). Ids must pass the rules.
 DATED = {
+    # Shown while the list was made longer on 28 December 2026: these stay.
+    "2026-12-28": "18720ed8-db24-4fa7-8952-90d6bc27c6e4",  # 蝦
+    "2026-12-29": "d61c6e3b-a929-40b8-99e0-057cfb1e0107",  # 貓
+    "2026-12-30": "1f8933cd-529c-4c17-8e7d-ba50c6cec6db",  # 紅
+    "2026-12-31": "4f3e00bc-da35-480c-910c-ca73c76fceb3",  # 湖
     "2027-02-06": "2f0332fd-d1d1-4515-b49d-6e4001fd2cfd",  # 恭喜
 }
 

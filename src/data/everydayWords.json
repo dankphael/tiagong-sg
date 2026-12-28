@@ -1,8 +1,8 @@
 {
-  "food": ["rice", "noodles", "fish", "chicken", "crab", "shrimp", "vegetables", "fried rice", "tofu", "egg", "bread", "breakfast", "curry", "to eat noodles", "to eat soup", "to eat vegetables", "soup; broth (general term)"],
-  "drink": ["coffee", "tea", "milk tea", "iced tea", "have tea", "juice", "water", "cold drink", "hot drink"],
+  "food": ["rice", "noodles", "fish", "chicken", "crab", "shrimp", "vegetables", "fried rice", "tofu", "egg", "bread", "breakfast", "curry", "to eat noodles", "to eat soup", "to eat vegetables", "soup; broth (general term)", "laksa", "char kway teow", "hainanese chicken rice", "bak kut teh", "oyster omelette", "steamed shrimp dumpling (dim sum)", "rice noodle roll (dim sum)", "wonton; dumpling in soup", "red braised pork", "marinated egg"],
+  "drink": ["coffee", "tea", "milk tea", "iced tea", "have tea", "juice", "water", "cold drink", "hot drink", "milk"],
   "animals": ["cat", "dog", "bird", "horse", "sheep"],
-  "transport": ["bus", "train", "car", "airplane", "bicycle"],
-  "other": ["market", "wet market", "market (malay loan)", "supermarket", "restaurant", "cafeteria", "library", "park", "bridge", "river", "lake", "mountain", "flower", "tree", "spring", "autumn", "morning", "evening", "daybreak", "airport", "train station", "write", "read", "walk", "to stir-fry", "chopsticks"],
+  "transport": ["bus", "train", "car", "airplane", "bicycle", "taxi", "ship"],
+  "other": ["market", "wet market", "market (malay loan)", "supermarket", "restaurant", "cafeteria", "library", "park", "bridge", "river", "lake", "mountain", "flower", "tree", "spring", "autumn", "morning", "evening", "daybreak", "airport", "train station", "write", "read", "walk", "to stir-fry", "chopsticks", "hawker centre", "home"],
   "plain": ["ginger", "clear soup", "to eat congee", "fragrant", "red", "blue", "purple", "green", "beach", "bowl", "wooden bowl", "plate", "cup", "glass", "glass/cup", "pot", "wok", "bottle", "chair", "door", "window", "bed", "pillow", "key", "telephone", "kitchen"]
 }
