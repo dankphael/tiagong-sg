@@ -913,16 +913,16 @@ h1, h2 { text-wrap: balance; }
 .mine-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .mine-list li { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-radius: var(--radius-sharp); background: var(--color-surface-warm); }
 .mine-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 260px; }
-.mine-type { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--color-text-muted); }
-.mine-text { font-size: 0.875rem; color: var(--color-text); overflow-wrap: anywhere; }
-.mine-note { font-size: 0.875rem; color: #A3271F; font-style: italic; }
+.mine-type { font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--color-text-muted); }
+.mine-text { font-size: 1rem; color: var(--color-text); overflow-wrap: anywhere; }
+.mine-note { font-size: 1rem; color: #A3271F; font-style: italic; }
 .mine-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
-.mine-status { font-size: 0.875rem; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-sharp); }
+.mine-status { font-size: 1rem; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-sharp); }
 .mine-status--ok { background: #E4F0EA; color: #2F6B5A; }
 .mine-status--live { background: #E4F0EA; color: #2F6B5A; }
 .mine-status--wait { background: #F6E9CF; color: #7A5718; }
 .mine-status--no { background: #FDEDEC; color: #A3271F; }
-.mine-xp { font-size: 0.875rem; font-weight: 700; color: #2F6B5A; }
+.mine-xp { font-size: 1rem; font-weight: 700; color: #2F6B5A; }
 .mine-xp > span { font-weight: 500; color: var(--color-text-muted); }
 
 /* Step-by-step flows (add a word, record mode) */
@@ -1578,7 +1578,7 @@ html[data-member] .home-guest::before { content: "Loading your page…"; positio
 /* ── Contribute (signed out), family links, sign-in notice: prescription 3.2 ── */
 .points-table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
 .points-table :is(th, td) { text-align: left; vertical-align: top; padding: 12px 10px 12px 0; border-top: 1px solid var(--color-border); font-weight: 400; color: var(--color-text); }
-.points-table thead th { border-top: none; padding-top: 0; font-size: 0.875rem; font-weight: 600; color: #5E4F3E; }
+.points-table thead th { border-top: none; padding-top: 0; font-size: 1rem; font-weight: 600; color: #5E4F3E; }
 .points-table tbody th { font-weight: 600; }
 .points-table td strong { color: #2F6B5A; font-size: 1.125rem; }
 .family-page { max-width: 560px; margin: 0 auto; padding: 24px 16px 48px; }

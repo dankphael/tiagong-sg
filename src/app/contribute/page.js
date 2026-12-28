@@ -280,7 +280,7 @@ export default function ContributePage({ searchParams }) {
                 {[0, 1].map(i => <div key={i} className="shimmer" style={{ background: "#EBE1CF", borderRadius: "var(--radius-sharp)", height: 56 }} />)}
               </div>
             ) : submissions.length === 0 ? (
-              <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", margin: 0 }}>Nothing yet. Pick a task above: recording a word takes about 30 seconds.</p>
+              <p style={{ fontSize: "1rem", color: "var(--color-text-muted)", margin: 0 }}>Nothing yet. Pick a task above: recording a word takes about 30 seconds.</p>
             ) : (
               <>
                 <ul className="mine-list">
@@ -322,7 +322,7 @@ export default function ContributePage({ searchParams }) {
           {/* Become a custodian */}
           <div className="card">
             <h2 className="contribute-heading" style={{ margin: "0 0 8px" }}>Become a Language Custodian</h2>
-            <p style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 20 }}>
+            <p style={{ fontSize: "1rem", color: "#6E5B46", marginBottom: 20 }}>
               Custodians are trusted dialect experts who approve new-word submissions for their dialect(s), handle flagged issues, and can remove any published contribution that shouldn&apos;t be up.
             </p>
 
@@ -339,7 +339,7 @@ export default function ContributePage({ searchParams }) {
             ) : (
               <>
                 <div style={{ marginBottom: 16 }}>
-                  <div id="ca-dialects-label" style={{ fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>Dialects you&apos;re an expert in</div>
+                  <div id="ca-dialects-label" style={{ fontSize: "1rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 10 }}>Dialects you&apos;re an expert in</div>
                   <div role="group" aria-labelledby="ca-dialects-label" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                     {dialects.map(d => {
                       const checked = applicationForm.dialects.includes(d.id);
@@ -354,17 +354,17 @@ export default function ContributePage({ searchParams }) {
                   </div>
                 </div>
                 <div style={{ marginBottom: 16 }}>
-                  <label htmlFor="ca-background" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Your dialect background</label>
+                  <label htmlFor="ca-background" style={{ display: "block", fontSize: "1rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Your dialect background</label>
                   <textarea id="ca-background" value={applicationForm.background} onChange={e => setApplicationForm(f => ({ ...f, background: e.target.value }))} rows={3}
                     placeholder="e.g. native speaker, grew up speaking this at home, studied linguistics..."
                     className="input" style={{ resize: "vertical", padding: 12 }} />
                 </div>
                 <div style={{ marginBottom: 16 }}>
-                  <label htmlFor="ca-credentials" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Credentials (optional)</label>
+                  <label htmlFor="ca-credentials" style={{ display: "block", fontSize: "1rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Credentials (optional)</label>
                   <input id="ca-credentials" type="text" value={applicationForm.credentials} onChange={e => setApplicationForm(f => ({ ...f, credentials: e.target.value }))} className="input" />
                 </div>
                 <div style={{ marginBottom: 20 }}>
-                  <label htmlFor="ca-huay-kuan" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Huay kuan affiliation (optional)</label>
+                  <label htmlFor="ca-huay-kuan" style={{ display: "block", fontSize: "1rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 6 }}>Huay kuan affiliation (optional)</label>
                   <input id="ca-huay-kuan" type="text" value={applicationForm.huayKuan} onChange={e => setApplicationForm(f => ({ ...f, huayKuan: e.target.value }))} className="input" />
                 </div>
                 <button className="btn-primary" onClick={submitApplication} disabled={submittingApplication} style={{ width: "100%" }}>
