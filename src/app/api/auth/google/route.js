@@ -57,6 +57,7 @@ function userResponse(row, picture) {
     role: row.role || 'mentee',
     gender: row.gender,
     languageInterest: row.dialect_group || 'Hokkien',
+    dialectPicked: !!row.dialect_group,
     avatar: getAvatar(row.gender, row.role || 'mentee'),
     dialectsKnown: row.dialects_known || [],
     intent: row.intent,

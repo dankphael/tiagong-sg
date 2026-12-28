@@ -38,6 +38,7 @@ export async function GET(req) {
         role: u.role || 'mentee',
         gender: u.gender,
         languageInterest: u.dialect_group || 'Hokkien',
+        dialectPicked: !!u.dialect_group,
         avatar: getAvatar(u.gender, u.role || 'mentee'),
         progress: u.progress || {},
         dialectsKnown: u.dialects_known || [],

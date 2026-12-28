@@ -32,7 +32,7 @@ node setup.mjs >"$out/setup.log" || { cat "$out/setup.log"; exit 1; }
 ( cd $root && exec node node_modules/next/dist/bin/next start -H 127.0.0.1 -p $E2E_PORT ) >"$out/site.log" 2>&1 & site=$!
 export PART5_URL="http://127.0.0.1:$E2E_PORT" PART5_OUT="$out"
 until curl -s -o /dev/null "$PART5_URL"; do kill -0 $site || exit 1; sleep 0.3; done
-PART5_TOKENS="$(node -e "const j=require('jsonwebtoken');const t=(userId,email)=>j.sign({userId,email},process.env.JWT_SECRET,{expiresIn:'2h'});console.log(JSON.stringify({member:t(2,'member@local.test'),custodian:t(3,'custodian@local.test')}))")"
+PART5_TOKENS="$(node -e "const j=require('jsonwebtoken');const t=(userId,email)=>j.sign({userId,email},process.env.JWT_SECRET,{expiresIn:'2h'});console.log(JSON.stringify({member:t(2,'member@local.test'),custodian:t(3,'custodian@local.test'),learner:t(4,'learner@local.test')}))")"
 export PART5_TOKENS
 # A member page's public address is made from this run's key.
 PART5_MEMBER="$(node --no-warnings --input-type=module -e "import { memberCode } from '$PWD/$root/src/lib/memberCode.js'; console.log(memberCode(2))")"

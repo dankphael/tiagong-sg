@@ -36,6 +36,11 @@ export function subscribeTextScale(cb) {
   return () => { window.removeEventListener(EVENT, cb); window.removeEventListener("storage", onStorage); };
 }
 
-// Runs in <head> before the page paints (root layout), so a saved size
+// Runs before the page paints (root layout), so a saved size
 // doesn't flash from small to big. Kept tiny and dependency-free.
 export const TEXT_SCALE_BOOT = `try{var v=Number(localStorage.getItem(${JSON.stringify(TEXT_SCALE_KEY)}));if(${JSON.stringify(TEXT_SCALES)}.indexOf(v)>0)document.documentElement.style.fontSize=(v*100)+"%"}catch(e){}`;
+
+// The home page arrives as the signed-out one. On a signed-in device it stays
+// hidden (globals.css, .home-guest) until we know which one to show, so members
+// don't see the other page first. src/app/page.js takes the mark off again.
+export const MEMBER_BOOT = `try{if(localStorage.getItem("auth_token"))document.documentElement.dataset.member=""}catch(e){}`;

@@ -19,32 +19,33 @@ the content and the rules; they build them.
 
 ## 1. Word of the day
 
-**How it teaches:** one word a day, the same for everyone in that dialect,
-with one sentence you could really use. Short daily exposure that's easy to
-share ("Ah Ma, how do you say this?"). Every day it also asks speakers to record
-the word.
+**How it teaches:** one word a day, the same for everyone, with the five
+dialects taking turns. Short daily exposure that's easy to share ("Ah Ma, how do
+you say this?"). Every day it also asks speakers to record the word.
 
 **Selection rules** (the CLO applies them through `scripts/word_of_day.py`, which
 writes `public/word-of-the-day.json`):
+- **Only pleasant, everyday words with a photo** (owner, 28 Dec 2026). Never a
+  negative or sensitive one (hate, angry, afraid, alcohol, knives and so on).
+  The allowed meanings are in `src/data/everydayWords.json`; the photos are in
+  `src/data/wordPictures.json`. The site checks this again when it shows the
+  word, and `scripts/test-word-of-day.mjs` checks it before every build.
 - **An entry qualifies only if all of these hold:**
   - the audit (`scripts/audit_dictionary.py`) finds no content problem with it;
   - it has characters, a romanisation, an English meaning and at least one
     example;
   - it isn't vulgar;
   - its frequency is `very_common` or `common`.
-- **Order:**
-  - Family, food, greetings, politeness and drink words come first.
-  - Very common words come before common ones.
-  - Then a fixed pseudo-random order, so the topic changes from day to day and
-    the order doesn't shift when new words are added at the end.
+- **Order:** the dialects take turns, in a fixed pseudo-random order, with no
+  photo twice within 20 days.
 - **Today's word,** using the date in Singapore time:
-  - If `dated[today][dialect]` exists, show that word. This is for festivals:
-    the CLO adds dates in line with the CMO calendar.
-  - Otherwise show `dialects[d][days since start % length]`.
-  - If that id is missing, take the next one.
-- **Counts now:** Hokkien 265, Cantonese 289, Teochew 160, Hakka 99,
-  Hainanese 122. That is 3–9 months per dialect before any word repeats.
-- **The CLO re-runs the script** after every import, fix and withdrawal.
+  - If `dated[today]` exists, show that word. This is for festivals: the CLO
+    adds dates in line with the CMO calendar. It must keep the photo rule too.
+  - Otherwise show `order[days since start % length]`.
+  - If that word may no longer be shown, take one from half the list away.
+- **Counts now:** 120 days before a word repeats.
+- **The CLO re-runs the script** after every import, fix, withdrawal or new
+  photo.
 
 **What it shows:**
 - the characters, large;
@@ -61,8 +62,7 @@ audit.
 Nothing new in the database.
 
 **Smallest first version:**
-- A card on the home screen for the member's chosen dialect, with a dialect
-  switcher.
+- A card on the home screen with the day's word.
 - No push notification yet. The evening streak reminder can mention it later.
 
 **Next versions:**

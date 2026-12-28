@@ -491,8 +491,8 @@ export function AppProvider({ children }) {
             if (data.user.streak != null) setStreak(data.user.streak);
             if (data.user.lastDailyDate) {
               setLastDailyDate(data.user.lastDailyDate);
-              const today = sgToday();
-              setDailyCompleted(data.user.lastDailyDate === today);
+              // As in handleGoogleSuccess: a streak day isn't always a challenge.
+              setDailyCompleted(data.user.challengeDoneToday ?? data.user.lastDailyDate === sgToday());
             }
             loadBookmarks(token);
             renewSessionDaily(token);

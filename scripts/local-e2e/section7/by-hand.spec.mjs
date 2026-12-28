@@ -135,8 +135,8 @@ one('by hand: the filter sheet has no boxes inside and every control shows', asy
   await drawer(page, page.locator('[role="dialog"]:visible, #dictionary-filters:visible').first());
 });
 
-for (const path of ['/', '/dictionary']) one(`network: ${path}: the layout moves less than 0.05`, async (page, info) => {
+for (const [path, as] of [['/'], ['/', 'member'], ['/', 'learner'], ['/dictionary']]) one(`network: ${path}${as ? ` (signed in, ${as})` : ''}: the layout moves less than 0.05`, async (page, info) => {
   only(info, 'asked at the three main sizes', ...THREE);
-  const { sum, m } = await movement(page, path);
+  const { sum, m } = await movement(page, path, as);
   fail(sum >= 0.05 && `${sum.toFixed(3)}, mostly ${String(m.sort((a, b) => b[0] - a[0])[0][1]).slice(0, 120)}`);
 });

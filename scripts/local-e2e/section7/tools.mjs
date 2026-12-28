@@ -94,12 +94,12 @@ export async function hiddenControls(page, dialog) {
 }
 
 // How far the page jumps about while it loads.
-export async function movement(page, path) {
+export async function movement(page, path, as) {
   // At the speed of an ordinary phone connection, so late parts arrive late.
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 100, downloadThroughput: 1.1e6, uploadThroughput: 5e5 });
   await page.addInitScript(() => { window.moved = []; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.moved.push([e.value, e.sources?.map(s => s.node?.className || s.node?.nodeName).join(' + ')]); }).observe({ type: 'layout-shift', buffered: true }); });
-  await open(page, path); await settle(page); await page.waitForTimeout(800);
+  await open(page, path, { as }); await settle(page); await page.waitForTimeout(800);
   const m = await page.evaluate(() => window.moved), sum = m.reduce((a, [v]) => a + v, 0);
   return { sum, m };
 }

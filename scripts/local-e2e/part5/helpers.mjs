@@ -23,6 +23,7 @@ export const ROUTES = [
   [{ path: '/no-such-page', status: 404 }],
   ['/contribute', '/profile', '/messages', '/community/people', '/member/3'].map(path => ({ path, as: 'member' })),
   [{ path: '/custodian', as: 'custodian' }],
+  ['member', 'learner'].map(as => ({ path: '/', as })),
 );
 
 // Nothing leaves this computer: any request to another address is dropped.

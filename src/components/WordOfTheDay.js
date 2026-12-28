@@ -5,38 +5,19 @@ import Link from "next/link";
 import { Play } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { DraftBadge, isDraftEntry } from "@/components/ui";
-import { HIDDEN_SCORE_THRESHOLD } from "@/components/VariantChips";
+import { topPronunciation } from "@/components/HearItButton";
 import { dialects } from "@/data/staticData";
 import { playClip } from "@/lib/audioPlayback";
-import { daysBetween, wrapIndex } from "@/lib/wordOfDay";
-
-// Best member recording for a word, using the same rules as HearItButton.
-// No computer voice here: browsers read Hokkien, Teochew, Hakka and
-// Hainanese with a Mandarin voice, which teaches the wrong sound.
-function memberRecording(variants) {
-  const clips = (variants || []).filter(v => v.variant_type === "pronunciation" && v.payload?.audioClipId && (v.score || 0) > HIDDEN_SCORE_THRESHOLD);
-  if (clips.length === 0) return null;
-  return clips.reduce((best, v) => ((v.score || 0) > (best.score || 0) ? v : best), clips[0]);
-}
 
 // "Nan5." is only the word again, so it isn't an example of its use.
 const letters = t => (t || "").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
 const sameWords = (a, b) => letters(a) === letters(b);
 
-// Signed-in learners see their own dialect. Everyone else gets a different
-// dialect each day, the same for every visitor.
-function dialectFor(words, date, selectedDialect) {
-  if (selectedDialect && words[selectedDialect]) return selectedDialect;
-  const available = dialects.map(d => d.id).filter(id => words[id]);
-  if (available.length === 0) return null;
-  return available[wrapIndex(daysBetween("2026-01-01", date), available.length)];
-}
-
 // Home page card: one dictionary word a day, the same for everyone in
 // Singapore that day. Keeps its place while loading, so the page below doesn't
 // jump; shows nothing if the list can't be read or isn't deployed yet.
 export default function WordOfTheDay() {
-  const { selectedDialect, overlay, showToast } = useApp();
+  const { overlay, showToast } = useApp();
   const [data, setData] = useState(null);
 
   useEffect(() => {
@@ -59,13 +40,13 @@ export default function WordOfTheDay() {
     );
   }
 
-  const words = data.words || {};
-  const dialectId = dialectFor(words, data.date, selectedDialect);
-  if (!dialectId) return null;
+  const word = data.word;
+  if (!word) return null;
 
-  const word = words[dialectId];
-  const dialect = dialects.find(d => d.id === dialectId);
-  const clip = memberRecording(overlay.variants[word.id]);
+  const dialect = dialects.find(d => d.id === word.dialect);
+  // No computer voice here: browsers read Hokkien, Teochew, Hakka and
+  // Hainanese with a Mandarin voice, which teaches the wrong sound.
+  const clip = topPronunciation(overlay.variants[word.id]);
 
   function listen() {
     playClip(`/api/audio/${clip.payload.audioClipId}`).catch(() => showToast("Couldn't play this recording", "error"));
