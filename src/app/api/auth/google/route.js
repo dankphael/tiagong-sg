@@ -1,4 +1,5 @@
 import { query } from '@/lib/db';
+import { JUST_JOINED_SQL } from '@/lib/auth';
 import jwt from 'jsonwebtoken';
 import { getAvatar } from '@/lib/avatar';
 import { voicePrivateBecause } from '@/lib/voice';
@@ -57,6 +58,8 @@ function userResponse(row, picture) {
     role: row.role || 'mentee',
     gender: row.gender,
     languageInterest: row.dialect_group || 'Hokkien',
+    dialectPicked: !!row.dialect_group,
+    justJoined: !!row.just_joined,
     avatar: getAvatar(row.gender, row.role || 'mentee'),
     dialectsKnown: row.dialects_known || [],
     intent: row.intent,
@@ -108,7 +111,7 @@ export async function POST(req) {
     const existing = await query(
       `SELECT id, email, username, first_name, last_name, birth_year, birth_month, voice_public, occupation, dialect_group, role, gender, dialects_known,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified,
-       custodian_dialects, account_type, deactivated, progress, heritage_story, leaderboard_opt_out
+       custodian_dialects, account_type, deactivated, progress, heritage_story, leaderboard_opt_out, ${JUST_JOINED_SQL} AS just_joined
        FROM users WHERE email = $1`,
       [googleData.email]
     );
@@ -147,7 +150,7 @@ export async function POST(req) {
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
        RETURNING id, email, username, first_name, last_name, birth_year, birth_month, voice_public, occupation, dialect_group, role, gender, dialects_known,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified,
-       custodian_dialects, account_type, progress, heritage_story, leaderboard_opt_out`,
+       custodian_dialects, account_type, progress, heritage_story, leaderboard_opt_out, true AS just_joined`,
       [
         googleData.email,
         username || null,

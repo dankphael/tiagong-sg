@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Build public/word-of-the-day.json: the words each dialect may show as
-"Word of the day", in the order they're shown. Rules: ops/linguistics/games.md.
+Build public/word-of-the-day.json: the words that may be "Word of the day", in
+the order they're shown. Rules: ops/linguistics/games.md. Only pleasant,
+everyday words with a photo: the meanings in src/data/everydayWords.json.
 
     python3 scripts/word_of_day.py           # dry run: counts per dialect
     python3 scripts/word_of_day.py --write   # save
@@ -9,14 +10,15 @@ Build public/word-of-the-day.json: the words each dialect may show as
 Re-run after every import, fix or withdrawal (ids that leave the dictionary
 or fail the audit drop out; the order of the rest stays stable).
 
-How the site picks today's word (Singapore time):
-  1. If "dated" has today's date and the dialect, show that id.
+How the site picks today's word (Singapore time), the same for everyone:
+  1. If "dated" has today's date, show that id.
   2. Otherwise days = whole days since "start" (YYYY-MM-DD, SGT);
-     show dialects[d][days % len(dialects[d])].
+     show order[days % len(order)]. The five dialects take turns.
 """
 import argparse
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -41,17 +43,37 @@ def simplified_ok(w):
         return True
     return len(s) == len(t) and all(a == b or a == T2S(b) or T2S(a) == T2S(b) for a, b in zip(s, t))
 START = "2027-01-01"
-FIRST_TAGS = {"family", "food", "greetings", "politeness", "drink"}
+DIALECTS = ("hokkien", "cantonese", "teochew", "hakka", "hainanese")
+GAP = 20  # days before the same photo may come back
 # Days that should show a particular word (CNY 2027 = 6 Feb). Ids must pass the rules.
 DATED = {
-    "2027-02-06": {"cantonese": "2f0332fd-d1d1-4515-b49d-6e4001fd2cfd"},  # 恭喜
+    "2027-02-06": "2f0332fd-d1d1-4515-b49d-6e4001fd2cfd",  # 恭喜
 }
+
+
+def normalise(text):
+    """The same as normaliseMeaning in src/lib/wordPictures.mjs."""
+    t = re.sub(r"[.!?]+$", "", (text or "").lower())
+    return re.sub(r"^(a|an|the) ", "", re.sub(r"\s+", " ", t).strip())
+
+
+EVERYDAY = {m for group in json.loads((ROOT / "src/data/everydayWords.json").read_text(encoding="utf-8")).values() for m in group}
+PICTURES = json.loads((ROOT / "src/data/wordPictures.json").read_text(encoding="utf-8"))
+BY_ID = {i: p["file"] for p in PICTURES for i in p.get("word_ids") or []}
+BY_MEANING = {normalise(p["meaning"]): p["file"] for p in PICTURES if "word_ids" not in p}
+
+
+def photo(w):
+    d = (w.get("definitions") or [{}])[0]
+    return BY_ID.get(w["id"]) or BY_MEANING.get(normalise(d.get("english")))
 
 
 def eligible(w, flagged):
     d = (w.get("definitions") or [{}])[0]
     return (
         w["id"] not in flagged
+        and normalise(d.get("english")) in EVERYDAY
+        and photo(w)
         and simplified_ok(w)
         and w["headword"].get("traditional")
         and w["headword"].get("romanized")
@@ -62,12 +84,19 @@ def eligible(w, flagged):
     )
 
 
-def order_key(w):
-    # Everyday family/food/greeting words first, very common before common,
-    # then a fixed pseudo-random order so neighbouring days differ in topic.
-    tier = 0 if FIRST_TAGS & set(w.get("tags") or []) else 1
-    freq = 0 if w.get("frequency") == "very_common" else 1
-    return (tier, freq, hashlib.sha1(w["id"].encode()).hexdigest())
+def in_turn(pools):
+    """The dialects take turns until the shortest list runs out, in a fixed
+    pseudo-random order, with no photo twice within GAP days."""
+    order = []
+    pools = {d: sorted(ws, key=lambda w: hashlib.sha1(w["id"].encode()).hexdigest()) for d, ws in pools.items()}
+    while True:
+        recent = {photo(w) for w in order[-GAP:]}
+        pool = pools[DIALECTS[len(order) % len(DIALECTS)]]
+        w = next((w for w in pool if photo(w) not in recent), None)
+        if not w:
+            return order[:len(order) - len(order) % len(DIALECTS)]
+        pool.remove(w)
+        order.append(w)
 
 
 def main():
@@ -79,21 +108,21 @@ def main():
     flagged = {f["id"] for k, v in problems.items() if not k.startswith(("label.", "structure."))
                for f in v}
     out = {"start": START, "generated_at": datetime.now().isoformat(timespec="seconds"),
-           "dialects": {}, "dated": {}}
-    for dialect in ("hokkien", "cantonese", "teochew", "hakka", "hainanese"):
-        pool = sorted((w for w in words if w["dialect"] == dialect and eligible(w, flagged)), key=order_key)
-        out["dialects"][dialect] = [w["id"] for w in pool]
+           "order": [], "dated": {}}
+    pools = {}
+    for dialect in DIALECTS:
+        pools[dialect] = [w for w in words if w["dialect"] == dialect and eligible(w, flagged)]
         total = sum(1 for w in words if w["dialect"] == dialect)
-        print(f"{dialect:10s} {len(pool):4d} of {total:4d} eligible; first: "
-              + ", ".join(w["headword"]["traditional"] for w in pool[:6]))
-    ok = {i for ids in out["dialects"].values() for i in ids}
-    for day, picks in DATED.items():
-        good = {d: i for d, i in picks.items() if i in ok}
-        if good:
-            out["dated"][day] = good
-        for d, i in picks.items():
-            if i not in ok:
-                print(f"dated {day} {d}: {i} fails the rules (fix the entry first); skipped")
+        print(f"{dialect:10s} {len(pools[dialect]):4d} of {total:4d} eligible")
+    ok = {w["id"] for ws in pools.values() for w in ws}
+    order = in_turn(pools)
+    out["order"] = [w["id"] for w in order]
+    print(f"{len(order)} days: " + ", ".join(w["definitions"][0]["english"] for w in order))
+    for day, i in DATED.items():
+        if i in ok:
+            out["dated"][day] = i
+        else:
+            print(f"dated {day}: {i} fails the rules (it needs a photo and a line in everydayWords.json); skipped")
     if args.write:
         OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"wrote {OUT.relative_to(ROOT)}")

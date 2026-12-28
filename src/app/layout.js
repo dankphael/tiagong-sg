@@ -1,5 +1,4 @@
-import Script from "next/script";
-import { TEXT_SCALE_BOOT } from "@/lib/textSize";
+import { TEXT_SCALE_BOOT, MEMBER_BOOT } from "@/lib/textSize";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./print-pages.css";
@@ -110,7 +109,9 @@ export default function RootLayout({ children }) {
     >
       <body className="app-shell">
         <a href="#main-content" className="skip-link">Skip to main content</a>
-        <Script id="text-size" strategy="beforeInteractive">{TEXT_SCALE_BOOT}</Script>
+        {/* A plain script, so it runs before anything below it is drawn. next/script
+            only queues it until React loads, and the page visibly jumped in size. */}
+        <script id="boot" dangerouslySetInnerHTML={{ __html: TEXT_SCALE_BOOT + MEMBER_BOOT }} />
         <AppProvider>
           <Nav />
           {/* The only <main> on the site: pages use a plain wrapper. */}

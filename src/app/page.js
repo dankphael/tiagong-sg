@@ -26,35 +26,13 @@ const DIALECT_PICTURES = {
 };
 import { Search } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
-import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
 import { shortDate } from "@/lib/time";
-import Masthead from "@/components/Masthead";
+import MemberHome from "@/components/home/MemberHome";
 import { RecordMicIcon } from "@/components/icons";
 import WordOfTheDay from "@/components/WordOfTheDay";
 import { recordedDictionaryWordCount, DICTIONARY_WORD_COUNT } from "@/lib/recordedCount";
 import { formatCount } from "@/lib/wordCount";
-
-const NUDGE_DISMISSED_KEY = 'tiagong_profile_nudge_dismissed';
-
-// Sign-up is now minimal (name/dialect/gender only) — this nudges signed-in
-// users who never filled in matchmaking preferences (no `intent` set) to
-// finish their profile, without forcing it during sign-up itself.
-function ProfileNudge() {
-  const [dismissed, setDismissed] = useState(true);
-  useEffect(() => {
-    setDismissed(localStorage.getItem(NUDGE_DISMISSED_KEY) === '1');
-  }, []);
-  if (dismissed) return null;
-  return (
-    <div className="ledger-row" style={{ flexWrap: "wrap", borderTop: "1px solid var(--rule)" }}>
-      <p className="ledger-main" style={{ flexBasis: 280 }}><strong>Finish setting up your profile</strong>: add your availability and interests so Sin Sehs can find you.</p>
-      <Link href="/profile" className="btn-text-rule">Complete profile →</Link>
-      <button type="button" className="btn-text-rule" style={{ color: "var(--ink-3)" }}
-        onClick={() => { localStorage.setItem(NUDGE_DISMISSED_KEY, '1'); setDismissed(true); }}>Dismiss</button>
-    </div>
-  );
-}
 
 // One ruled line of news: the latest 3 things that happened. Renders nothing
 // if the fetch fails or there's nothing yet, so it never looks broken.
@@ -119,53 +97,10 @@ function LegacyRedirect() {
 }
 
 function DialectPlatformContent() {
-  const { currentUser, xp, streak, dailyCompleted, progress, selectedDialect } = useApp();
-
-  if (currentUser) {
-    const level = getLevel(xp);
-    const nextLevel = getNextLevel(xp);
-    const levelProgress = getLevelProgress(xp);
-    const dialect = dialects.find(d => d.id === selectedDialect) || dialects[0];
-    const reviewDue = Object.keys(progress).length;
-
-    return (
-      <div className="home-member">
-        <Masthead title={currentUser.firstName}>Welcome back.</Masthead>
-
-        <div className="home-standing">
-          <div className="home-streak"><strong>{streak}</strong> day streak</div>
-          <div>
-            <div className="home-level">
-              <span>{level?.name}</span>
-              <span>{xp} points{nextLevel && ` · ${nextLevel.minXP - xp} to ${nextLevel.name}`}</span>
-            </div>
-            <div className="progress"><div className="progress-fill" style={{ width: levelProgress + "%", background: "var(--ink)" }} /></div>
-          </div>
-        </div>
-
-        <div className="wotd-inline"><WordOfTheDay /></div>
-
-        <nav aria-label="What next" className="ledger" style={{ borderTop: 0, marginBottom: 40 }}>
-          {[
-            [`/learn/${dialect.id}?mode=daily-challenge`, dailyCompleted ? "Today's challenge is done" : `Today's challenge: 10 questions in ${dialect.name}`, dailyCompleted ? "See you tomorrow, or go over it again." : "One a day keeps your streak.", dailyCompleted ? "Review" : "Start"],
-            [`/learn/${dialect.id}`, `Continue ${dialect.name}`, "Pick up your flashcards and games where you left off.", "Open"],
-            [`/learn/${dialect.id}?mode=review`, "Review weak cards", `Go through the ${dialect.name} cards you haven't marked as known yet.`, "Review"],
-            ["/contribute", "Add what you know", "Record a word, or add a missing one, a meaning or a correction.", "Contribute"],
-            ["/learn", "All five dialects", `${reviewDue} ${reviewDue === 1 ? "category" : "categories"} in progress.`, "Browse"],
-          ].map(([href, title, note, go]) => (
-            <Link key={href} href={href} className="ledger-row">
-              <span className="ledger-main"><span className="ledger-title">{title}</span><span className="ledger-note">{note}</span></span>
-              <span className="ledger-go">{go} →</span>
-            </Link>
-          ))}
-        </nav>
-
-        {!currentUser.intent && <ProfileNudge />}
-        <CommunityStrip />
-      </div>
-    );
-  }
-
+  const { currentUser, ready } = useApp();
+  // Takes off MEMBER_BOOT's mark (lib/textSize.js) once we know who this is.
+  useEffect(() => { if (ready) delete document.documentElement.dataset.member; }, [ready]);
+  if (currentUser) return <MemberHome />;
   return <GuestHome />;
 }
 
@@ -190,7 +125,7 @@ function GuestHome() {
   const { overlay } = useApp();
   const recorded = recordedDictionaryWordCount(overlay);
   return (
-    <div>
+    <div className="home-guest">
       <section className="home-hero" aria-labelledby="home-title">
         <HeroImage />
         <div className="home-hero-inner">

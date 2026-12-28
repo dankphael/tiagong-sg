@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { sgToday } from '@/lib/time';
-import { wordsOfTheDay } from '@/lib/wordOfDay';
+import { photoWords, wordOfTheDay } from '@/lib/wordOfDay.mjs';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,21 +24,23 @@ function secondsToSgMidnight(now = Date.now()) {
   return Math.max(60, Math.ceil((86_400_000 - (sgMs % 86_400_000)) / 1000));
 }
 
-// GET — today's word for each dialect, so the home page doesn't have to
-// download the whole 1.7 MB dictionary to show one word. Answers
-// { date, words: {} } when the curated list isn't deployed yet: the home
-// page then shows no card.
-export async function GET() {
+// GET — today's word, so the home page doesn't have to download the whole
+// 1.7 MB dictionary to show one word: { date, word }. `word` is null when the
+// list can't be read, and the page then shows no card. ?photos=1 adds
+// `photoWords`, for the signed-in page's "Can you say these?" cards.
+export async function GET(request) {
+  const withPhotos = new URL(request.url).searchParams.get('photos') === '1';
   const date = sgToday();
-  let words = {};
+  let answer = { word: null };
   try {
     const [list, dictionary] = await loadFiles();
-    words = wordsOfTheDay(list, dictionary.words || [], date);
-  } catch {
-    words = {};
+    const words = dictionary.words || [];
+    answer = { word: wordOfTheDay(list, words, date), ...(withPhotos && { photoWords: photoWords(words) }) };
+  } catch (err) {
+    console.error('Word of the day could not be read:', err);
   }
   const maxAge = Math.min(3600, secondsToSgMidnight());
-  return Response.json({ date, words }, {
+  return Response.json({ date, ...answer }, {
     headers: { 'Cache-Control': `public, max-age=0, s-maxage=${maxAge}` },
   });
 }

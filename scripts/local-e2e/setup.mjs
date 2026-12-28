@@ -52,6 +52,8 @@ const people = [
   { email: 'admin@local.test', first: 'Local', last: 'Admin', account_type: 'admin', custodian: [] },
   { email: 'member@local.test', first: 'Mei', last: 'Tan', account_type: 'user', custodian: [] },
   { email: 'custodian@local.test', first: 'Ah', last: 'Hock', account_type: 'user', custodian: ['hokkien'] },
+  // Mei has just joined, with no dialect and no points; Siew Eng is a regular.
+  { email: 'learner@local.test', first: 'Siew Eng', last: 'Lim', account_type: 'user', custodian: [], more: { dialect_group: 'Teochew', xp: 125, streak: 1, created_at: '2026-01-05' } },
 ];
 // Only the columns this checkout's schema has: some (birth_year, ...) come
 // from migrations that may not be on the branch being tested.
@@ -63,7 +65,7 @@ for (const p of people) {
     email: p.email, password_hash: 'local-e2e-no-password', username: p.email.split('@')[0],
     first_name: p.first, last_name: p.last, age: 35, birth_year: 1990, birth_month: 6,
     account_type: p.account_type, custodian_dialects: JSON.stringify(p.custodian),
-    dialects_known: '["hokkien"]', role: 'learner',
+    dialects_known: '["hokkien"]', role: 'learner', ...p.more,
   };
   const cols = Object.keys(row).filter(c => have.has(c));
   await run(`seed ${p.email} (${p.account_type}${p.custodian.length ? ', custodian ' + p.custodian : ''})`,
