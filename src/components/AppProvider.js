@@ -416,7 +416,7 @@ export function AppProvider({ children }) {
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data && data.variants) {
-          setOverlay({ variants: shareMergedVariants(data.variants || {}), newWords: Array.isArray(data.newWords) ? data.newWords : [], recorded: data.recorded || {} });
+          setOverlay({ variants: shareMergedVariants(data.variants || {}), newWords: Array.isArray(data.newWords) ? data.newWords : [], recorded: data.recorded || null });
         }
       })
       .catch(() => {});
@@ -456,6 +456,20 @@ export function AppProvider({ children }) {
       .catch(err => { console.error("Failed to load profiles:", err); profilesRequestedRef.current = false; setProfilesError(true); })
       .finally(() => setProfilesLoading(false));
   }, []);
+
+  // A tab left open keeps its old recordings and counts. Coming back to it
+  // after 5 minutes fetches them again, so two pages can't disagree for long.
+  const overlayAtRef = useRef(0);
+  useEffect(() => {
+    overlayAtRef.current = Date.now();
+    const onReturn = () => {
+      if (document.hidden || Date.now() - overlayAtRef.current < 5 * 60 * 1000) return;
+      overlayAtRef.current = Date.now();
+      refreshOverlay({ cached: true });
+    };
+    document.addEventListener("visibilitychange", onReturn);
+    return () => document.removeEventListener("visibilitychange", onReturn);
+  }, [refreshOverlay]);
 
   // Bootstrap: session restore only — dictionary and community profiles are
   // lazy-loaded by the pages that need them (see loadDictionary/loadProfiles
