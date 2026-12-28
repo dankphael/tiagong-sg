@@ -197,7 +197,10 @@ function GuestHome() {
           <div className="home-hero-cn" lang="zh">乡音无改 · 方言长存</div>
           <h1 id="home-title" className="home-hero-title">Our dialects, in real Singaporean voices</h1>
           <p className="home-hero-lede">
-            Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese — and help replace computer voices with real Singaporean ones (<strong>{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)}</strong> recorded so far).
+            Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese — and help replace computer voices with real Singaporean ones{" "}
+            {/* The page is built before the count is known, so the number waits
+                for it, in its own space: nothing jumps when it arrives. */}
+            <span style={recorded === null ? { visibility: "hidden" } : undefined}>(<strong>{recorded === null ? "…" : formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)}</strong> recorded so far)</span>.
           </p>
           <div className="home-hero-ctas">
             <Link href="/learn" className="btn btn-ink btn-lg">Start learning →</Link>

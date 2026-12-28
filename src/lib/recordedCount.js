@@ -9,8 +9,10 @@ export function countRecorded(words, variants) {
   }
   return n;
 }
+// null until the count has loaded: "not known yet" must never read as "0".
 export function recordedDictionaryWordCount(overlay) {
-  return Object.values(overlay?.recorded || {}).reduce((a, b) => a + b, 0);
+  if (!overlay?.recorded) return null;
+  return Object.values(overlay.recorded).reduce((a, b) => a + b, 0);
 }
 
 // Entries in public/dictionary.json, counted at build time in next.config
