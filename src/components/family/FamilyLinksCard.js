@@ -181,7 +181,7 @@ export default function FamilyLinksCard() {
             <a href={ready.url} rel="noreferrer" style={{ ...light, textDecoration: "none" }}>Open on this phone</a>
           </div>
           <p style={{ fontSize: "1rem", color: "#5E4F3E", margin: "10px 0 0", lineHeight: 1.5 }}>
-            It works for 14 days or {ready.max} recordings. If the speaker says yes, their recordings are public as soon as they send them. If they say no, only you and our checkers can hear them.
+            It works for 14 days or {ready.max}{" "}recordings. If the speaker says yes, their recordings are public as soon as they send them. If they say no, only you and our checkers can hear them.
             The credit will say &quot;{ready.credit}&quot;. The speaker can add their own nickname.
           </p>
         </div>

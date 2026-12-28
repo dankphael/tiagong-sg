@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { dialects } from "@/data/staticData";
 import { CONTRIB_RANKS, getContribRank, getNextContribRank } from "@/data/contribRules";
 
 // The top of the member's own profile: who they are, in their dialect's
@@ -7,7 +8,7 @@ import { CONTRIB_RANKS, getContribRank, getNextContribRank } from "@/data/contri
 export function ProfileHeader({ user, dialect, stats, onEdit }) {
   const rank = stats && getContribRank(stats.lifetimeXp); // the line waits, so nothing moves
   const name = [user.firstName, user.lastName].filter(Boolean).join(" ") || "Your profile";
-  const known = (user.dialectsKnown || []).join(", ");
+  const known = dialects.filter(d => (user.dialectsKnown || []).some(k => k === d.name || k === d.id)).map(d => d.name).join(", ");
   const speaks = dialect ? `Learning ${dialect.name}` : known && `Knows ${known}`;
   return (
     <section className="me" style={dialect && { "--tile": dialect.color }} aria-label="About you">

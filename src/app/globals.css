@@ -1299,6 +1299,7 @@ body:has([aria-modal="true"]) .name-card { display: none; }
 .voice-card--on .voice-play { background: var(--ink); }
 .voice-text { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px 16px; font-size: 1.0625rem; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
 .voice-text b { padding-right: 52px; font-family: var(--font-chinese); font-size: 1.625rem; line-height: 1.3; color: var(--ink); }
+.voice-text .voice-plain { font-family: inherit; font-size: 1.0625rem; line-height: 1.35; }
 .voice-text .romanized { font-weight: 600; color: var(--ink); }
 .voice-note { margin-top: 4px; font-size: 1rem; }
 .voice-heard svg { display: inline; vertical-align: -3px; }
@@ -1417,6 +1418,7 @@ html:has(.edit-form) { scroll-padding-bottom: 7rem; }
   .me-text { gap: 22px; padding: 26px; }
   .me-seal { width: 104px; height: 104px; font-size: 56px; }
   .me { grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); }
+  .me-numbers .you-box { flex-direction: column; gap: 6px; text-align: center; }
   .voice-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
   .me-two { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1430,7 +1432,7 @@ html:has(.edit-form) { scroll-padding-bottom: 7rem; }
   .me h1 { font-size: min(2rem, 8.4vw); }
   .me-numbers .you-box:first-child { grid-column: auto; }
   .me-numbers { gap: 8px; margin-top: 10px; }
-  .me-numbers .you-box { flex-direction: column; gap: 6px; padding: 12px 6px; text-align: center; }
+  .me-numbers .you-box { padding: 12px 6px; }
   .me-numbers dd { font-size: 2.125rem; }
   .me-numbers dt { font-size: 1rem; }
   .voice-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.8rem), 1fr)); gap: 12px; }

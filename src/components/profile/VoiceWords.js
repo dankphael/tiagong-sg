@@ -123,7 +123,7 @@ export default function VoiceWords({ words, retry }) {
                   </span>
                   <span className="voice-play">{on ? <Square size={18} fill="currentColor" /> : <Play size={22} fill="currentColor" />}</span>
                   <span className="voice-text">
-                    <b lang="zh-Hant">{text}</b>
+                    <b lang={w.characters ? "zh-Hant" : undefined} className={w.characters ? undefined : "voice-plain"}>{text}</b>
                     {w.characters && w.romanisation && <span className="romanized">{w.romanisation}</span>}
                     {w.english && w.english !== text && <span>{w.english}</span>}
                     {spoken.length > 1 && <span className="voice-note">{nameOf(w.dialect)}</span>}
