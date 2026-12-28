@@ -1,6 +1,6 @@
 import { query } from '@/lib/db';
 import { CHALLENGE_DONE_TODAY_SQL } from '@/lib/streak';
-import { requireAuth } from '@/lib/auth';
+import { JUST_JOINED_SQL, requireAuth } from '@/lib/auth';
 import { getAvatar } from '@/lib/avatar';
 import { voicePrivateBecause } from '@/lib/voice';
 
@@ -12,7 +12,7 @@ export async function GET(req) {
     const result = await query(
       `SELECT id, email, username, first_name, last_name, birth_year, birth_month, voice_public, occupation, dialect_group, role, gender, progress, dialects_known, xp, streak, to_char(last_daily_date, 'YYYY-MM-DD') AS last_daily_date,
        intent, offerings, availability, formats, region, interests, proficiency, bio, huay_kuan, verified, custodian_dialects, account_type, deactivated,
-       heritage_story, leaderboard_opt_out, ${CHALLENGE_DONE_TODAY_SQL} AS challenge_done
+       heritage_story, leaderboard_opt_out, ${CHALLENGE_DONE_TODAY_SQL} AS challenge_done, ${JUST_JOINED_SQL} AS just_joined
        FROM users WHERE id = $1`,
       [decoded.userId]
     );
@@ -39,6 +39,7 @@ export async function GET(req) {
         gender: u.gender,
         languageInterest: u.dialect_group || 'Hokkien',
         dialectPicked: !!u.dialect_group,
+        justJoined: !!u.just_joined,
         avatar: getAvatar(u.gender, u.role || 'mentee'),
         progress: u.progress || {},
         dialectsKnown: u.dialects_known || [],

@@ -57,7 +57,7 @@ def normalise(text):
     return re.sub(r"^(a|an|the) ", "", re.sub(r"\s+", " ", t).strip())
 
 
-EVERYDAY = set(json.loads((ROOT / "src/data/everydayWords.json").read_text(encoding="utf-8")))
+EVERYDAY = {m for group in json.loads((ROOT / "src/data/everydayWords.json").read_text(encoding="utf-8")).values() for m in group}
 PICTURES = json.loads((ROOT / "src/data/wordPictures.json").read_text(encoding="utf-8"))
 BY_ID = {i: p["file"] for p in PICTURES for i in p.get("word_ids") or []}
 BY_MEANING = {normalise(p["meaning"]): p["file"] for p in PICTURES if "word_ids" not in p}

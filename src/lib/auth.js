@@ -76,3 +76,7 @@ export function sessionCacheHeaders(signedIn) {
     Vary: 'Authorization',
   };
 }
+
+// A new member's first visit: the account was made in the last 12 hours. The
+// home page says "Welcome" then, and "Welcome back" from the next day.
+export const JUST_JOINED_SQL = `(created_at > now() - interval '12 hours')`;

@@ -58,16 +58,30 @@ for (let i = 0; i < 730; i++) {
 assert.ok(real.order.every(id => canFeature(words.find(w => w.id === id))), "every listed word keeps the rule");
 
 // "Can you say these?"
-const say = photoWords(words);
+const say = photoWords(words), none = () => 0, subjects = four => four.map(w => w.subject);
 for (const [d, l] of Object.entries(say)) {
-  const id = l[0].id, only = new Set(l.slice(0, 2).map(w => w.id));
-  const four = wordsToSay([l], () => 0, "2026-12-28", null);
-  assert.equal(four.length, 4, d);
-  assert.equal(new Set(four.map(w => w.picture)).size, 4, `${d}: no photo twice`);
-  assert.notDeepEqual(wordsToSay([l], () => 0, "2026-12-29", null), four, `${d}: new words tomorrow`);
-  assert.ok(wordsToSay([l], x => (only.has(x) ? 0 : 1), "2026-12-28", null).slice(0, 2).every(w => only.has(w.id)), `${d}: unrecorded words first, then filled up to four`);
-  assert.ok(!wordsToSay([l], x => (x === id ? 0 : 5), "2026-12-28", { picture: { src: l[0].picture } }).some(w => w.picture === l[0].picture), `${d}: not today's word`);
+  for (let i = 0; i < 60; i++) {
+    const day = new Date(Date.parse("2026-12-28") + i * 86_400_000).toISOString().slice(0, 10), four = wordsToSay([l], none, day, null);
+    assert.deepEqual(subjects(four), ["food", "animals", "drink", "transport"], `${d} ${day}: a mix of the favourites`);
+    assert.equal(new Set(four.map(w => w.picture)).size, 4, `${d}: no photo twice`);
+  }
+  assert.notDeepEqual(wordsToSay([l], none, "2026-12-29", null), wordsToSay([l], none, "2026-12-28", null), `${d}: new words tomorrow`);
+  // Colours and bare objects wait until everything better is recorded.
+  const plain = l.filter(w => w.subject === "plain").map(w => w.id), better = new Set(l.filter(w => w.subject !== "plain").map(w => w.picture)).size;
+  const done = new Set();
+  for (let left = better; left >= 4; left -= 4) {
+    const four = wordsToSay([l], x => (done.has(x) ? 1 : 0), "2026-12-28", null);
+    assert.ok(!four.some(w => plain.includes(w.id)), `${d}: ${four.map(w => w.english)} with ${left} better ones left`);
+    for (const w of l) if (four.some(f => f.picture === w.picture)) done.add(w.id);
+  }
+  const two = new Set(plain.slice(0, 2));
+  assert.ok(wordsToSay([l], x => (two.has(x) ? 0 : 1), "2026-12-28", null).slice(0, 2).every(w => two.has(w.id)), `${d}: unrecorded words first, then filled up to four`);
+  assert.ok(!wordsToSay([l], none, "2026-12-28", { picture: { src: wordsToSay([l], none, "2026-12-28", null)[0].picture } }).some(w => w.picture === wordsToSay([l], none, "2026-12-28", null)[0].picture), `${d}: not today's word`);
+  if (process.argv.includes("--list")) for (const day of ["2026-12-28", "2026-12-29", "2026-12-30"]) console.log(day, d, wordsToSay([l], none, day, null).map(w => w.english).join(", "));
 }
-assert.equal(new Set(wordsToSay(Object.values(say), () => 0, "2026-12-28", null).map(w => w.dialect)).size, 4, "no dialect picked: four different ones");
+const mixed = wordsToSay(Object.values(say), none, "2026-12-28", null);
+assert.equal(new Set(mixed.map(w => w.dialect)).size, 4, "no dialect picked: four different ones");
+assert.deepEqual(subjects(mixed), ["food", "animals", "drink", "transport"]);
+if (process.argv.includes("--list")) console.log("no dialect:", mixed.map(w => `${w.english} (${w.dialect})`).join(", "));
 
 console.log(`word of the day: ${real.order.length} words, all checks passed`);

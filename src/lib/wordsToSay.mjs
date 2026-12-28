@@ -15,21 +15,33 @@ export function wrapIndex(n, len) {
   return ((n % len) + len) % len;
 }
 
-// "Can you say these?": `count` words, those with the fewest public recordings
-// first. Equals change places daily. No photo twice, and not today's word.
-// With several lists (nobody has picked a dialect), one word from each in turn.
-export function wordsToSay(lists, recordings, today, wotd, count = 4) {
+// "Can you say these?": four words, a mix of what people love to say: food, an
+// animal, a drink, something that moves. The groups are in
+// src/data/everydayWords.json; "plain" (colours, bare objects, and photos that
+// don't read at a glance) comes last.
+//
+// Words with the fewest public recordings always come first, so a slot whose
+// subject is all recorded goes to another subject before it repeats one. The
+// words change daily. No photo twice, and not today's word. With several lists
+// (nobody has picked a dialect), each word is from a different one.
+const SLOTS = ["food", "animals", "drink", "transport"];
+const SUBJECTS = ["food", "drink", "animals", "transport", "other", "plain"];
+export function wordsToSay(lists, recordings, today, wotd) {
   const days = daysBetween("2027-01-01", today);
-  const queues = lists.map(list => list
-    .map((w, i) => ({ w, n: recordings(w.id), at: wrapIndex(i * 7 - days * count, list.length) }))
-    .sort((a, b) => a.n - b.n || a.at - b.at).map(x => x.w));
-  const seen = new Set(wotd?.picture ? [wotd.picture.src] : []), out = [];
-  for (let turn = 0; out.length < count && queues.some(q => q.length); turn++) {
-    const queue = queues[wrapIndex(turn + (queues.length > 1 ? days : 0), queues.length)];
-    const i = queue.findIndex(w => !seen.has(w.picture));
-    if (i < 0) { queue.length = 0; continue; }
-    const [w] = queue.splice(i, 1);
-    seen.add(w.picture); out.push(w);
+  const seen = new Set(wotd?.picture ? [wotd.picture.src] : []), used = new Set(), out = [];
+  const place = {};
+  const all = lists.map(list => list.map(w => {
+    const key = `${w.dialect} ${w.subject}`, at = place[key] = (place[key] ?? -1) + 1;
+    return { w, n: recordings(w.id), at, key };
+  }));
+  for (const [i, slot] of SLOTS.entries()) {
+    // Own subject first, then one not in the four yet, then the usual order.
+    const rank = ({ w }) => (w.subject === slot ? 0 : w.subject === "plain" ? 99 : SUBJECTS.indexOf(w.subject) + (used.has(w.subject) || SLOTS.indexOf(w.subject) > i ? 20 : 1));
+    const turn = ({ at, key }) => wrapIndex(at - days, place[key] + 1);
+    const order = all.length > 1 ? all.map((_, k) => all[wrapIndex(i + days + k, all.length)]) : all;
+    const best = order.map(list => list.filter(x => !seen.has(x.w.picture)).sort((a, b) => a.n - b.n || rank(a) - rank(b) || turn(a) - turn(b))[0]).find(Boolean);
+    if (!best) break;
+    seen.add(best.w.picture); used.add(best.w.subject); out.push(best.w);
   }
   return out;
 }

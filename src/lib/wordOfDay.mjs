@@ -15,7 +15,8 @@ import everyday from "../data/everydayWords.json" with { type: "json" };
 //
 // Pure functions only, so scripts/test-word-of-day.mjs can run them in Node.
 
-const EVERYDAY = new Set(everyday);
+// meaning → its subject: food, drink, animals, transport, other or plain.
+const EVERYDAY = new Map(Object.entries(everyday).flatMap(([subject, meanings]) => meanings.map(m => [m, subject])));
 const meaningOf = word => word?.definitions?.[0]?.english || "";
 export const canFeature = word => !!word?.headword?.traditional && EVERYDAY.has(normaliseMeaning(meaningOf(word))) && !!wordPicture(word.id, meaningOf(word));
 
@@ -84,13 +85,13 @@ export function wordOfTheDay(list, words, today) {
 }
 
 // Every featured word, small enough to send to the home page:
-// { hokkien: [{ id, traditional, romanization, english, picture }], ... }
+// { hokkien: [{ id, traditional, romanization, english, picture, subject }], ... }
 export function photoWords(words) {
   const out = {};
   for (const w of words) {
     if (!canFeature(w)) continue;
     const { id, dialect, traditional, romanization, english, picture } = toCard(w);
-    (out[dialect] ||= []).push({ id, dialect, traditional, romanization, english, picture: picture.src });
+    (out[dialect] ||= []).push({ id, dialect, traditional, romanization, english, picture: picture.src, subject: EVERYDAY.get(normaliseMeaning(meaningOf(w))) });
   }
   return out;
 }

@@ -154,7 +154,7 @@ export default function MemberHome() {
   return (
     <div className="home-member">
       <div className="home-top">
-        <h1>Welcome back, {currentUser.firstName}</h1>
+        <h1>{currentUser.justJoined ? "Welcome" : "Welcome back"}, {currentUser.firstName}</h1>
         <Standing />
       </div>
 

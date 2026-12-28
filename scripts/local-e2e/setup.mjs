@@ -52,8 +52,8 @@ const people = [
   { email: 'admin@local.test', first: 'Local', last: 'Admin', account_type: 'admin', custodian: [] },
   { email: 'member@local.test', first: 'Mei', last: 'Tan', account_type: 'user', custodian: [] },
   { email: 'custodian@local.test', first: 'Ah', last: 'Hock', account_type: 'user', custodian: ['hokkien'] },
-  // Mei has picked no dialect and has no points; Siew Eng has both.
-  { email: 'learner@local.test', first: 'Siew Eng', last: 'Lim', account_type: 'user', custodian: [], more: { dialect_group: 'Teochew', xp: 125, streak: 1 } },
+  // Mei has just joined, with no dialect and no points; Siew Eng is a regular.
+  { email: 'learner@local.test', first: 'Siew Eng', last: 'Lim', account_type: 'user', custodian: [], more: { dialect_group: 'Teochew', xp: 125, streak: 1, created_at: '2026-01-05' } },
 ];
 // Only the columns this checkout's schema has: some (birth_year, ...) come
 // from migrations that may not be on the branch being tested.
