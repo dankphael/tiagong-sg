@@ -5,13 +5,15 @@ import { requireAuth } from '@/lib/auth';
 // custodian approved the contribution ('accepted') or it went live
 // instantly and the community is voting on it ('published'), see
 // api/contributions/route.js. Pending/rejected/removed clips are only
-// visible to the submitter, a custodian of that dialect, or an admin.
+// visible to the submitter, as is the private recording of an approved new
+// word (payload.audioPrivate, lib/voice.js), and a custodian of that dialect, or an admin.
 export async function GET(req, { params }) {
   try {
     const { id } = await params;
 
     const result = await query(
-      `SELECT ac.mime_type, ac.data, c.status, c.dialect, c.user_id
+      `SELECT ac.mime_type, ac.data, c.status, c.dialect, c.user_id,
+              COALESCE(c.payload->>'audioPrivate' = 'true', false) AS audio_private
        FROM audio_clips ac
        JOIN contributions c ON ac.contribution_id = c.id
        WHERE ac.id = $1`,
@@ -23,7 +25,7 @@ export async function GET(req, { params }) {
     }
     const clip = result.rows[0];
 
-    if (clip.status === 'accepted' || clip.status === 'published') {
+    if (!clip.audio_private && (clip.status === 'accepted' || clip.status === 'published')) {
       return new Response(Buffer.from(clip.data, 'base64'), {
         status: 200,
         headers: {

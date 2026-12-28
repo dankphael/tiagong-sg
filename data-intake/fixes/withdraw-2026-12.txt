@@ -1,0 +1,157 @@
+# Entries to withdraw, 2026-12 (ops/linguistics/audit-2026-12.md §4, §6, §8).
+# Format: id<TAB>reason. Owner approved the withdrawal on 2026-12-19.
+4b9e54a6-c905-4ade-b2ad-02f5b4fad22b-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+4b9e54a6-c905-4ade-b2ad-02f5b4fad22b-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+4b9e54a6-c905-4ade-b2ad-02f5b4fad22b-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+4b9e54a6-c905-4ade-b2ad-02f5b4fad22b-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+9c02f36e-6fd7-4a40-80db-00b660769746-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+9c02f36e-6fd7-4a40-80db-00b660769746-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+9c02f36e-6fd7-4a40-80db-00b660769746-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+9c02f36e-6fd7-4a40-80db-00b660769746-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+362a41ae-c64e-4e0c-a82e-257382caf620-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+362a41ae-c64e-4e0c-a82e-257382caf620-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+362a41ae-c64e-4e0c-a82e-257382caf620-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+362a41ae-c64e-4e0c-a82e-257382caf620-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+f5f79f7f-4991-403e-9d4c-aef902826167-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+f5f79f7f-4991-403e-9d4c-aef902826167-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+f5f79f7f-4991-403e-9d4c-aef902826167-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+f5f79f7f-4991-403e-9d4c-aef902826167-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+9759faa9-cffe-4fba-8ee5-734e6959be99-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+9759faa9-cffe-4fba-8ee5-734e6959be99-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+9759faa9-cffe-4fba-8ee5-734e6959be99-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+9759faa9-cffe-4fba-8ee5-734e6959be99-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+3668c94a-02f3-449e-8107-2a4fe076f68e-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+3668c94a-02f3-449e-8107-2a4fe076f68e-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+3668c94a-02f3-449e-8107-2a4fe076f68e-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+3668c94a-02f3-449e-8107-2a4fe076f68e-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+80407934-f5cc-45c7-8599-95051c2cf59a-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+80407934-f5cc-45c7-8599-95051c2cf59a-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+80407934-f5cc-45c7-8599-95051c2cf59a-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+80407934-f5cc-45c7-8599-95051c2cf59a-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+789a4faf-a715-4541-8944-ced350bd7625-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+789a4faf-a715-4541-8944-ced350bd7625-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+789a4faf-a715-4541-8944-ced350bd7625-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+789a4faf-a715-4541-8944-ced350bd7625-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+d529208d-a7cc-4fad-911d-61fa9501c1bc-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+d529208d-a7cc-4fad-911d-61fa9501c1bc-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+d529208d-a7cc-4fad-911d-61fa9501c1bc-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+d529208d-a7cc-4fad-911d-61fa9501c1bc-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+a0724b48-9619-43ed-9b0a-fa1cb92a3d93-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+a0724b48-9619-43ed-9b0a-fa1cb92a3d93-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+a0724b48-9619-43ed-9b0a-fa1cb92a3d93-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+a0724b48-9619-43ed-9b0a-fa1cb92a3d93-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+85aa258c-9df4-4c03-8cd2-e6069c2f05ea-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+85aa258c-9df4-4c03-8cd2-e6069c2f05ea-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+85aa258c-9df4-4c03-8cd2-e6069c2f05ea-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+85aa258c-9df4-4c03-8cd2-e6069c2f05ea-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+db6a785d-eaf0-45d1-ad32-d837726321f6-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+db6a785d-eaf0-45d1-ad32-d837726321f6-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+db6a785d-eaf0-45d1-ad32-d837726321f6-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+db6a785d-eaf0-45d1-ad32-d837726321f6-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+59738297-cb5b-4422-a76a-892dd9334329-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+59738297-cb5b-4422-a76a-892dd9334329-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+59738297-cb5b-4422-a76a-892dd9334329-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+59738297-cb5b-4422-a76a-892dd9334329-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+aa6d9b7d-fc81-4bef-a091-97cef98f7f22-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+aa6d9b7d-fc81-4bef-a091-97cef98f7f22-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+aa6d9b7d-fc81-4bef-a091-97cef98f7f22-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+aa6d9b7d-fc81-4bef-a091-97cef98f7f22-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+2e0b64fe-cca8-4958-af15-ebd991381874-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+2e0b64fe-cca8-4958-af15-ebd991381874-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+2e0b64fe-cca8-4958-af15-ebd991381874-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+2e0b64fe-cca8-4958-af15-ebd991381874-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+bf97f5f4-2ccd-49a2-8dde-6336f15525a8-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+bf97f5f4-2ccd-49a2-8dde-6336f15525a8-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+bf97f5f4-2ccd-49a2-8dde-6336f15525a8-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+bf97f5f4-2ccd-49a2-8dde-6336f15525a8-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+1646baf6-4fee-4588-bffb-ede8b752cc31-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+1646baf6-4fee-4588-bffb-ede8b752cc31-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+1646baf6-4fee-4588-bffb-ede8b752cc31-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+1646baf6-4fee-4588-bffb-ede8b752cc31-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+201b834a-293b-440d-ae6f-8c43df52b32f-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+201b834a-293b-440d-ae6f-8c43df52b32f-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+201b834a-293b-440d-ae6f-8c43df52b32f-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+201b834a-293b-440d-ae6f-8c43df52b32f-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+cc0d97b9-485a-4181-9efd-8b71471b64e4-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+cc0d97b9-485a-4181-9efd-8b71471b64e4-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+cc0d97b9-485a-4181-9efd-8b71471b64e4-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+cc0d97b9-485a-4181-9efd-8b71471b64e4-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+36d88ea6-69e3-4b9d-8be4-9b1e7e057493-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+36d88ea6-69e3-4b9d-8be4-9b1e7e057493-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+36d88ea6-69e3-4b9d-8be4-9b1e7e057493-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+36d88ea6-69e3-4b9d-8be4-9b1e7e057493-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+c6b4471c-cc4a-4fd6-9ee8-a735ef05c6ca-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+c6b4471c-cc4a-4fd6-9ee8-a735ef05c6ca-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+c6b4471c-cc4a-4fd6-9ee8-a735ef05c6ca-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+c6b4471c-cc4a-4fd6-9ee8-a735ef05c6ca-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+892ca95a-c6d5-4456-873f-8d2e252e33d9-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+892ca95a-c6d5-4456-873f-8d2e252e33d9-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+892ca95a-c6d5-4456-873f-8d2e252e33d9-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+892ca95a-c6d5-4456-873f-8d2e252e33d9-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+418a0072-d871-43a9-bf32-74e7b726f6c4-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+418a0072-d871-43a9-bf32-74e7b726f6c4-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+418a0072-d871-43a9-bf32-74e7b726f6c4-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+418a0072-d871-43a9-bf32-74e7b726f6c4-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+53806306-65a6-4665-b1ff-e12a6ecb0c02-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+53806306-65a6-4665-b1ff-e12a6ecb0c02-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+53806306-65a6-4665-b1ff-e12a6ecb0c02-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+53806306-65a6-4665-b1ff-e12a6ecb0c02-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+300d8cde-d733-4d45-bffd-5d77e326c028-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+300d8cde-d733-4d45-bffd-5d77e326c028-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+300d8cde-d733-4d45-bffd-5d77e326c028-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+300d8cde-d733-4d45-bffd-5d77e326c028-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+a5b4b017-5473-4157-b0f8-1e00c86221c0-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+a5b4b017-5473-4157-b0f8-1e00c86221c0-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+a5b4b017-5473-4157-b0f8-1e00c86221c0-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+a5b4b017-5473-4157-b0f8-1e00c86221c0-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+d379e085-7422-4300-a649-2ac474e5c6bb-cantonese	copied from Hokkien (audit §4): Hokkien spelling under cantonese
+d379e085-7422-4300-a649-2ac474e5c6bb-teochew	copied from Hokkien (audit §4): Hokkien spelling under teochew
+d379e085-7422-4300-a649-2ac474e5c6bb-hakka	copied from Hokkien (audit §4): Hokkien spelling under hakka
+d379e085-7422-4300-a649-2ac474e5c6bb-hainanese	copied from Hokkien (audit §4): Hokkien spelling under hainanese
+e7917954-c492-4542-9a90-7aa54d13ffa4	garbled Hokkien (audit §6): 'kha tshio' = Skill; craftsmanship; ability
+b1b0fc2c-8a70-410f-8d93-1580f294e156	garbled Hokkien (audit §6): 'kang tshio' = Work; task; assignment
+aace821b-cee8-4fa6-9264-7dd28b000adc	duplicate of 車車 'tshia tshia' (audit §6)
+dfafb71d-0010-4f26-9fad-bfa52597376e	garbled Hokkien (audit §6): 'kha tshio' = Skilled; dexterous; handy
+deea4f14-c3b2-4a2f-9604-25aae4c56e8c	garbled Hokkien (audit §6): 'tshui tshio' = Fashionable; trendy; stylish
+bdcebf6f-18b4-4254-8c00-3cb3b3aefbd3	garbled Hokkien (audit §6): 'kang tshio' = Labor strike; workers protest
+a2d74330-f09a-437e-af15-acefde54bd2b	garbled Hokkien (audit §6): 'tshia tshio' = Traffic jam; heavy traffic
+388ff9fa-6791-4807-b973-d5311e69a383	garbled Hokkien (audit §6): 'kha tshio' = Footwear; shoes (general term)
+a54f4979-c57c-44a0-a29c-458e246c68aa	garbled Hokkien (audit §6): 'tshui tshio' = Water tide; flood; inundation
+cc33da14-d6f9-4606-a661-2b3ded283b49	garbled Hokkien (audit §6): 'kang tshio' = Hardworking; industrious
+0287e7d9-741b-41a6-969c-47a0b2dd9e48	garbled Hokkien (audit §6): 'tshia tshio' = Traffic-heavy; congested
+a39c9fa4-9427-46b7-93ab-e21f072a333d	garbled Hokkien (audit §6): 'kha tshio' = Foot-sore; tired from walking
+8b4aa74c-5203-43aa-8a26-985b558c5143	garbled Hokkien (audit §6): 'tshui tshio' = Watery; diluted; weak (of drinks)
+2b85bf04-bc85-42c9-a11a-c962fe11aa1e	month written as a digit (audit §8): 'gue̍h3'
+95c2ad4b-6d5a-4878-8e5d-636567d2a453	month written as a digit (audit §8): 'gue̍h4'
+45dc03f1-fe86-4b8c-847d-0c0f6abb48b7	month written as a digit (audit §8): 'gue̍h5'
+b2580cb8-975f-4efa-a8fd-6ee29287e87e	month written as a digit (audit §8): 'gue̍h6'
+1b0b0667-8698-46a3-a0c3-87ab7f302a7c	month written as a digit (audit §8): 'gue̍h7'
+116216e1-47fb-45ce-be3c-075f2fcffa83	month written as a digit (audit §8): 'gue̍h8'
+095e2a20-f5f1-47cc-9cb9-4348c3e58360	month written as a digit (audit §8): 'gue̍h9'
+4cfaa99b-045f-482f-9bab-b0423491c478	month written as a digit (audit §8): 'gue̍h10'
+655eea19-df11-4ea5-b01c-5133cd5d1aa7	month written as a digit (audit §8): 'gue̍h11'
+4e7e1897-f549-431c-8e53-4a6f4f22e58c	month written as a digit (audit §8): 'gue̍h12'
+fe843695-ee78-4442-a8b5-153ef9d062f0	month written as a digit (audit §8): 'gue̍h 1'
+b09b3f5a-25b0-4252-8417-5829dc05ace6	month written as a digit (audit §8): 'gue̍h 2'
+cfafe326-6576-4ab9-b4ce-4ca48052fe5f	month written as a digit (audit §8): 'gue̍h 3'
+79615a2f-f56b-4d54-88b5-1905d392b66c	month written as a digit (audit §8): 'gue̍h 4'
+9cca78bb-5d41-43a3-9df6-d4024e707041	month written as a digit (audit §8): 'gue̍h 5'
+1b5b975c-70f4-4571-8b05-fa54ec3e05cf	month written as a digit (audit §8): 'gue̍h 6'
+500aeae1-04a6-42fe-b622-df2f70c4a1e1	month written as a digit (audit §8): 'gue̍h 7'
+3bd659d1-9ae8-4047-893b-e8676f138be1	month written as a digit (audit §8): 'gue̍h 8'
+977783ab-f789-4ab2-b663-f204364cd38a	month written as a digit (audit §8): 'gue̍h 9'
+58bcdef0-55d1-4d00-8b9d-0d28bd0291bb	month written as a digit (audit §8): 'gue̍h 10'
+bac08495-f1ff-4a9c-baac-2ac2f117e5cd	month written as a digit (audit §8): 'gue̍h 11'
+6f5a8122-5d29-47f8-8003-50d28c3b7f1f	month written as a digit (audit §8): 'gue̍h 12'
+e90f8be8-2e02-49db-862a-ac845a3bb74f	month written as a digit (audit §8): 'gue 1'
+68e403b8-e60c-4584-9ca2-b2827bd35b51	month written as a digit (audit §8): 'gue 2'
+3a7206fc-0971-434a-a95d-ff3e90373a37	month written as a digit (audit §8): 'gue 3'
+e9fb355c-43cb-4914-8854-5409b0213d89	month written as a digit (audit §8): 'gue 4'
+c0f368f2-f037-4305-a040-842b3dd37565	month written as a digit (audit §8): 'gue 5'
+f08e62bc-4ef3-4c54-88a4-9b4fae993283	month written as a digit (audit §8): 'gue 6'
+087763a8-d4a3-4d16-b74d-0597f4e0a121	month written as a digit (audit §8): 'gue 7'
+6d0b1658-1113-495b-af59-8b79611878d5	month written as a digit (audit §8): 'gue 8'
+cee35e10-d939-486a-8ef4-0b8da93d72d5	month written as a digit (audit §8): 'gue 9'
+9b8504a0-a2c0-4e7b-b14b-43590828e769	month written as a digit (audit §8): 'gue 10'
+46130fc2-7afb-4337-91cd-33565191df1c	month written as a digit (audit §8): 'gue 11'
+2a6e0262-4881-4d04-bed3-209c9855fd1b	month written as a digit (audit §8): 'gue 12'

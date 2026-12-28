@@ -1,8 +1,8 @@
 import { buildMetadata } from "@/lib/pageMetadata";
 
 export const metadata = buildMetadata({
-  title: "About",
-  description: "Why we're building tiagongSG — a community-sourced home for Singapore's Chinese dialect heritage.",
+  title: "About: Why We Built tiagongSG",
+  description: "A free, non-commercial project to keep Singapore's Chinese dialects spoken. How words are drafted, checked by speakers and recorded.",
   path: "/about",
 });
 

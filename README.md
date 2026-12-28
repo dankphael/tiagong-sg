@@ -29,7 +29,7 @@ Next.js 16 (App Router), React 18, Postgres via `pg` (no ORM). See `AGENTS.md` b
 
 3. Create the database schema. Either:
    - Run `db/schema.sql` directly against a fresh database, **or**
-   - Start the app and call `GET /api/init-db` with `Authorization: Bearer $INIT_SECRET` — this creates tables and runs any pending migrations idempotently (`CREATE TABLE IF NOT EXISTS`, etc.), and is also re-run automatically on every server start via `src/instrumentation.js`.
+   - Start the app and call `GET /api/init-db` with `Authorization: Bearer $INIT_SECRET` — this creates tables and runs any pending migrations idempotently (`CREATE TABLE IF NOT EXISTS`, etc.). Nothing runs by itself when the server starts.
 
 4. Run the dev server:
    ```bash

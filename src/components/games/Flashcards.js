@@ -2,13 +2,18 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { useApp } from "@/components/AppProvider";
-import { ArrowLeft, ArrowRight, Repeat, Languages } from "lucide-react";
-import { lessons, categories } from "@/data/staticData";
+import { hasLearnMode } from "@/lib/learnModes";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { buildCardsForCategory } from "@/lib/gameDecks";
 import { staticPhraseId } from "@/lib/wordId";
-import { CATEGORY_ICONS } from "@/components/games/GameShared";
-import ReportButton from "@/components/games/ReportButton";
+import FlipCard from "@/components/games/FlipCard";
+import TopicIndex from "@/components/games/TopicIndex";
+import { MasteryPair, Meter } from "@/components/games/GameShared";
+import { UncheckedBadge, isUncheckedCard } from "@/components/ui";
 import HearItButton from "@/components/HearItButton";
+
+// Plain words for the dictionary's frequency field (it stores "very_common").
+const FREQUENCY_LABELS = { very_common: "Very common", common: "Common", uncommon: "Less common", rare: "Rare" };
 
 export default function Flashcards({ dialect, dialectId, selectedCategory, onSelectCategory, onSwitchMode }) {
   const { apiWords, knownCards, setKnownCards, progress, setProgress } = useApp();
@@ -30,7 +35,13 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
 
   const safeCardIndex = cards.length > 0 ? Math.min(cardIndex, cards.length - 1) : 0;
   const currentCard = cards[safeCardIndex];
-  const currentWordId = currentCard && (currentCard.wordId || staticPhraseId(dialectId, selectedCategory, currentCard.phrase));
+  const currentWordId = currentCard && (currentCard.wordId || staticPhraseId(dialectId, currentCard.lessonTopic || selectedCategory, currentCard.phrase));
+
+  // Every card has a recording page (lesson phrases too, since #151).
+  const recordHref = currentWordId ? `/record/${encodeURIComponent(currentWordId)}` : null;
+  const hasStories = hasLearnMode("situational-quiz", dialectId);
+
+  const cardKey = `${dialectId}-${selectedCategory}-${currentCard?.phrase}`;
 
   function nextCard() {
     setFlipped(false);
@@ -49,177 +60,82 @@ export default function Flashcards({ dialect, dialectId, selectedCategory, onSel
     setTimeout(() => setCardIndex(Math.max(0, cardIndex - 1)), 150);
   }
 
+  // Both answers move on to the next card.
+  function stillLearning() {
+    setKnownCards(prev => { const n = { ...prev }; delete n[cardKey]; return n; });
+    nextCard();
+  }
+  function gotIt() {
+    setKnownCards(prev => ({ ...prev, [cardKey]: true }));
+    nextCard();
+  }
+
   return (
     <div>
-      {/* Category tabs — includes dictionary tags + part_of_speech */}
-      {(() => {
-        const capitalize = s => s.split(/[_\s]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(" ");
-        const dictTags = dialectId ? [...new Set(apiWords.filter(w => w.dialect === dialectId).flatMap(w => w.tags || []))] : [];
-        const staticCats = categories.map(c => c.id);
-        const dictOnlyTags = dictTags.filter(t => !staticCats.includes(t)).map(t => ({ id: t, label: capitalize(t) }));
-        const allCats = [...categories, ...dictOnlyTags];
-
-        const getCardCount = (catId) => {
-          const staticCount = lessons[dialectId]?.[catId]?.length || 0;
-          const dictCount = apiWords.filter(w => w.dialect === dialectId && (w.tags || []).includes(catId)).length;
-          return staticCount + dictCount;
-        };
-
-        return (
-          <div style={{ display: "flex", gap: 8, marginBottom: 20, overflowX: "auto", paddingBottom: 4, width: "100%", minWidth: 0 }}>
-            {allCats.map(cat => {
-              const key = `${dialectId}-${cat.id}`;
-              const done = progress[key];
-              const knownCount = Object.keys(knownCards).filter(k => k.startsWith(`${dialectId}-${cat.id}-`)).length;
-              const total = getCardCount(cat.id);
-              const CatIcon = CATEGORY_ICONS[cat.id] || Languages;
-              return (
-                <button key={cat.id} className="tab-btn" onClick={() => { onSelectCategory(cat.id); setCardIndex(0); setFlipped(false); }}
-                  style={{ flex: "0 0 auto", padding: "10px 12px", borderRadius: "var(--radius-md)", background: selectedCategory === cat.id ? dialect.color : "var(--color-surface)", color: selectedCategory === cat.id ? "white" : "var(--color-text)", fontSize: 13, fontWeight: 600, border: `2px solid ${selectedCategory === cat.id ? dialect.color : "var(--color-border)"}`, whiteSpace: "nowrap", display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}><CatIcon size={14} /> {cat.label}</div>
-                  <div style={{ fontSize: 13, opacity: 0.7, marginTop: 2 }}>{knownCount}/{total} known {done ? "✓" : ""}</div>
-                </button>
-              );
-            })}
-          </div>
-        );
-      })()}
+      <div className="study-bar">
+        <TopicIndex apiWords={apiWords} dialect={dialect} selected={selectedCategory} knownCards={knownCards} progress={progress}
+          onSelect={id => { onSelectCategory(id); setCardIndex(0); setFlipped(false); }} />
+        {cards.length > 0 && <span>{cards.filter(c => knownCards[`${dialectId}-${selectedCategory}-${c.phrase}`]).length} known</span>}
+      </div>
 
       {cards.length === 0 ? (
-        <div style={{ textAlign: "center", padding: "48px 24px", color: "#6E5B46", background: "var(--color-surface)", border: "1px solid var(--color-border)", borderRadius: "var(--radius-lg)" }}>
-          No cards in this category yet. Pick another category above, or contribute words to help grow it.
-        </div>
+        <p className="game-empty">No cards in this topic yet. Pick another topic above, or contribute words to help grow it.</p>
       ) : (
         <>
-          {/* Progress bar */}
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#6E5B46" }}>
-            <span>Card {safeCardIndex + 1} / {cards.length}</span>
-            <span style={{ color: dialect.color, fontWeight: 600 }}>
-              {Object.keys(knownCards).filter(k => k.startsWith(`${dialectId}-${selectedCategory}-`)).length} known
-            </span>
-          </div>
-          <div className="progress" style={{ marginBottom: 24 }}>
-            <div className="progress-fill" style={{ width: `${((safeCardIndex + 1) / cards.length) * 100}%`, background: dialect.color }} />
-          </div>
+          <Meter value={safeCardIndex + 1} total={cards.length} />
 
-          {/* Flashcard */}
-          <div className="card-3d flashcard" style={{ marginBottom: 20, position: "relative" }} onClick={() => setFlipped(!flipped)}
-            role="button" tabIndex={0} aria-label="Flip card"
-            onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFlipped(!flipped); } }}>
-            <div style={{ position: "absolute", top: 12, right: 12, zIndex: 2 }}>
-              <ReportButton dialectId={dialectId} card={currentCard} gameMode="flashcards" category={selectedCategory} />
-            </div>
-            <div className={`card-inner ${flipped ? "flipped" : ""}`} style={{ height: "100%", width: "100%" }}>
-              <div className="card-face" style={{ background: `linear-gradient(135deg, ${dialect.color}, ${dialect.accent})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", borderRadius: 20 }}>
-                <div style={{ fontSize: 13, letterSpacing: 3, color: "rgba(255,255,255,0.55)", textTransform: "uppercase", marginBottom: 14 }}>Tap to reveal meaning</div>
-                <div className="romanized" style={{ fontSize: "clamp(28px, 9vw, 44px)", fontWeight: 700, color: "white", textAlign: "center", padding: "0 24px" }}>
-                  {currentCard?.phrase}
+          <FlipCard flipped={flipped} onFlip={() => setFlipped(!flipped)}
+            chop={{ name: dialect.chinese, n: safeCardIndex + 1, total: cards.length }}
+            keys={flipped ? { 1: stillLearning, 2: gotIt } : undefined}
+            badge={isUncheckedCard(currentCard) && <UncheckedBadge />}
+            report={{ dialectId, card: currentCard, gameMode: "flashcards", category: selectedCategory }}
+            front={<>
+              <div className="flashcard-word romanized">{currentCard?.phrase}</div>
+              <div className="flashcard-hanzi">{currentCard?.chinese}</div>
+              <div className="flashcard-roman">/{currentCard?.romanisation}/</div>
+            </>}
+            back={<>
+              <div className="flashcard-meaning">{currentCard?.meaning}</div>
+              <div className="flashcard-roman">{currentCard?.romanisation}</div>
+              <div className="flashcard-hanzi flashcard-hanzi--small">{currentCard?.chinese}</div>
+              {FREQUENCY_LABELS[currentCard?.frequency] && <span className="fact">{FREQUENCY_LABELS[currentCard.frequency]}</span>}
+              {/* Grammar term and IPA are for the curious: kept one tap away
+                  so a first-time learner sees the word, not the jargon. */}
+              {(currentCard?.pos || currentCard?.ipa) && (
+                <details key={currentCard.phrase} className="card-more-details" onClick={e => e.stopPropagation()}>
+                  <summary>More details</summary>
+                  {currentCard?.pos && <div>Word type: {currentCard.pos}</div>}
+                  {currentCard?.ipa && <div className="flashcard-roman">Sounds (IPA): {currentCard.ipa}</div>}
+                </details>
+              )}
+              {currentCard?.examples?.length > 0 && (
+                <div className="flashcard-examples">
+                  <div className="stamp">Example</div>
+                  {currentCard.examples.slice(0, 2).map((ex, i) => (
+                    <div key={i}><em>&quot;{ex.text_source_lang}&quot;</em> {ex.text_target_lang}</div>
+                  ))}
                 </div>
-                <div style={{ fontFamily: "var(--font-chinese)", fontSize: 26, color: "rgba(255,255,255,0.75)", marginTop: 8 }}>
-                  {currentCard?.chinese}
-                </div>
-                <div style={{ fontSize: 13, color: "rgba(255,255,255,0.45)", marginTop: 8, fontStyle: "italic" }}>
-                  /{currentCard?.romanisation}/
-                </div>
-                <span onClick={(e) => e.stopPropagation()} style={{ marginTop: 16 }}>
-                  <HearItButton wordId={currentWordId} dialect={dialectId} phrase={currentCard?.phrase}
-                    className="btn-tts" mutedColor="rgba(255,255,255,0.6)"
-                    style={{ padding: "8px 20px", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: "var(--radius-pill)", color: "white" }} />
-                </span>
-              </div>
-              <div className="card-face card-back" style={{ background: "white", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", cursor: "pointer", border: `3px solid ${dialect.color}`, borderRadius: 20, padding: "24px 20px", overflowY: "auto" }}>
-                <div style={{ fontSize: 13, letterSpacing: 3, color: "var(--color-text-muted)", textTransform: "uppercase", marginBottom: 10 }}>Meaning</div>
-                <div style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 700, color: "#1B1511", textAlign: "center", padding: "0 12px" }}>
-                  {currentCard?.meaning}
-                </div>
-                <div style={{ fontSize: 14, color: dialect.color, marginTop: 8, fontWeight: 600 }}>
-                  {currentCard?.romanisation}
-                </div>
-                <div style={{ fontFamily: "var(--font-chinese)", fontSize: 18, color: "#6E5B46", marginTop: 4 }}>
-                  {currentCard?.chinese}
-                </div>
-                {currentCard?.ipa && (
-                  <div style={{ fontSize: 14, color: "var(--color-text-muted)", marginTop: 8, fontStyle: "italic" }}>
-                    {currentCard?.ipa}
-                  </div>
-                )}
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center", marginTop: 8 }}>
-                  {currentCard?.pos && (
-                    <span style={{ fontSize: 13, background: "#EBE1CF", color: "#6E5B46", padding: "2px 8px", borderRadius: 8, fontWeight: 600 }}>{currentCard?.pos}</span>
-                  )}
-                  {currentCard?.frequency && (
-                    <span style={{ fontSize: 13, background: currentCard?.frequency === 'very_common' ? "#EAFAF1" : "#FEF9E7", color: currentCard?.frequency === 'very_common' ? "#2F6B5A" : "#7A5718", padding: "2px 8px", borderRadius: 8, fontWeight: 600 }}>{currentCard?.frequency}</span>
-                  )}
-                </div>
-                {currentCard?.examples && currentCard?.examples.length > 0 && (
-                  <div style={{ marginTop: 10, width: "100%" }}>
-                    <div style={{ fontSize: 13, color: "var(--color-text-muted)", fontWeight: 700, marginBottom: 4, textTransform: "uppercase", letterSpacing: 1 }}>Example</div>
-                    {currentCard.examples.slice(0, 2).map((ex, i) => (
-                      <div key={i} style={{ background: "#F4EDE1", borderRadius: 8, padding: "8px 12px", marginBottom: 4, fontSize: 13, color: "#1B1511", borderLeft: `3px solid ${dialect.color}` }}>
-                        <div style={{ fontStyle: "italic" }}>&quot;{ex.text_source_lang}&quot;</div>
-                        <div style={{ color: "#6E5B46", marginTop: 2 }}>{ex.text_target_lang}</div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                <span onClick={(e) => e.stopPropagation()} style={{ marginTop: 12 }}>
-                  <HearItButton wordId={currentWordId} dialect={dialectId} phrase={currentCard?.phrase} label="Hear pronunciation"
-                    className="btn-tts"
-                    style={{ padding: "8px 20px", background: `${dialect.color}15`, border: `1px solid ${dialect.color}40`, borderRadius: "var(--radius-pill)", color: dialect.color }} />
-                </span>
-              </div>
-            </div>
-          </div>
+              )}
+            </>}
+            audio={<HearItButton wordId={currentWordId} recordHref={recordHref} dialect={dialectId} phrase={currentCard?.phrase}
+              label={flipped ? "Hear pronunciation" : "Hear it"} align="center" className="btn btn-rule" />} />
 
-          {/* Know it / Still learning + nav */}
-          {flipped ? (
-            <div style={{ display: "flex", gap: 10, marginBottom: 24 }}>
-              <button className="btn-hover" onClick={() => {
-                const key = `${dialectId}-${selectedCategory}-${currentCard?.phrase}`;
-                setKnownCards(prev => { const n = { ...prev }; delete n[key]; return n; });
-                setFlipped(false);
-                setTimeout(() => setCardIndex(c => Math.max(0, c - 1)), 150);
-              }} style={{ flex: 1, padding: "13px", background: "#FDEDEC", border: "2px solid #E74C3C", borderRadius: 12, fontSize: 14, fontWeight: 600, color: "#A3271F", cursor: "pointer", fontFamily: "inherit" }}>
-                <Repeat size={15} /> Review Again
-              </button>
-              <button className="btn-hover" onClick={() => {
-                const key = `${dialectId}-${selectedCategory}-${currentCard?.phrase}`;
-                setKnownCards(prev => ({ ...prev, [key]: true }));
-                setFlipped(false);
-                setTimeout(() => {
-                  if (cardIndex < cards.length - 1) {
-                    setCardIndex(c => c + 1);
-                  } else {
-                    setProgress(p => ({ ...p, [`${dialectId}-${selectedCategory}`]: true }));
-                    setCardIndex(0);
-                  }
-                }, 150);
-              }} style={{ flex: 2, padding: "13px", background: "#EAFAF1", border: "2px solid #27AE60", borderRadius: 12, fontSize: 14, fontWeight: 700, color: "#2F6B5A", cursor: "pointer", fontFamily: "inherit" }}>
-                ✓ Know it!
-              </button>
-            </div>
-          ) : (
-            <div style={{ display: "flex", gap: 10, marginBottom: 24 }}>
-              <button className="btn-hover" onClick={prevCard} disabled={cardIndex === 0}
-                style={{ flex: 1, padding: "13px", background: cardIndex === 0 ? "#F0EBE3" : "white", border: "2px solid #E3D7C3", borderRadius: 12, fontSize: 14, cursor: cardIndex === 0 ? "default" : "pointer", color: cardIndex === 0 ? "#8A7866" : "#1B1511", fontFamily: "inherit" }}>
-                <ArrowLeft size={15} /> Prev
-              </button>
-              <button className="btn-hover" onClick={nextCard}
-                style={{ flex: 2, padding: "13px", background: dialect.color, color: "white", border: "none", borderRadius: 12, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-                {cardIndex < cards.length - 1 ? <>Next <ArrowRight size={15} /></> : <><Repeat size={15} /> Restart</>}
+          {flipped ? <MasteryPair onLearning={stillLearning} onKnown={gotIt} /> : (
+            <div className="game-pair">
+              <button type="button" className="btn btn-rule" onClick={prevCard} disabled={cardIndex === 0}><ArrowLeft size={16} aria-hidden /> Prev</button>
+              <button type="button" className="btn btn-ink" onClick={nextCard}>
+                {cardIndex < cards.length - 1 ? <>Next <ArrowRight size={16} aria-hidden /></> : "Start again"}
               </button>
             </div>
           )}
 
-          {/* Bottom CTA */}
-          <div style={{ background: "#1B1511", borderRadius: 14, padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+          <div className="study-next">
             <div>
-              <div style={{ color: "#F4EDE1", fontSize: 15, fontFamily: "var(--font-serif)" }}>Ready for a challenge?</div>
-              <div style={{ color: "#5E4F3E", fontSize: 13, marginTop: 2 }}>Test yourself with story scenarios</div>
+              <strong>Ready for a challenge?</strong>
+              <span>{hasStories ? "Pick the right thing to say in a short story" : "Fill in the missing word in real sentences"}</span>
             </div>
-            <button className="btn-hover" onClick={() => onSwitchMode("situational-quiz")}
-              style={{ background: dialect.color, color: "white", border: "none", padding: "10px 22px", borderRadius: 8, fontSize: 14, cursor: "pointer", fontFamily: "inherit", fontWeight: 600, whiteSpace: "nowrap" }}>
-              Try Story Quiz <ArrowRight size={15} />
+            <button type="button" className="btn btn-on-dark" onClick={() => onSwitchMode(hasStories ? "situational-quiz" : "completing-sentence")}>
+              {hasStories ? "Try Story Quiz" : "Try Fill in Blank"} <ArrowRight size={16} aria-hidden />
             </button>
           </div>
         </>

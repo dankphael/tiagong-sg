@@ -4,14 +4,36 @@ import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image, { getImageProps } from "next/image";
-import { Flame, ArrowRight, BookOpen, X, Sparkles, Mic, UserPlus, PenLine } from "lucide-react";
+// Static imports give each picture a tiny blurred preview (placeholder="blur"),
+// so phones show the picture's colours at once instead of a blank box.
+import heroDesktopImg from "../../public/images/hero-street-desktop.webp";
+import heroTabletImg from "../../public/images/hero-street.webp";
+import heroMobileImg from "../../public/images/hero-street-mobile.webp";
+import hokkienImg from "../../public/images/dialect-hokkien.webp";
+import cantoneseImg from "../../public/images/dialect-cantonese.webp";
+import teochewImg from "../../public/images/dialect-teochew.webp";
+import hakkaImg from "../../public/images/dialect-hakka.webp";
+import hainaneseImg from "../../public/images/dialect-hainanese.webp";
+
+const HERO_ALT = "Watercolor illustration of a sunlit Singapore heritage shophouse five-foot way and kopitiam tables";
+
+const DIALECT_PICTURES = {
+  hokkien: { src: hokkienImg, alt: "Illustration: a plate of Hokkien prawn noodles on a marble kopitiam table, in front of a temple roof with dragons." },
+  cantonese: { src: cantoneseImg, alt: "Illustration: dim sum in a bamboo steamer beside a Cantonese opera headdress and an old radio." },
+  teochew: { src: teochewImg, alt: "Illustration: Teochew porridge with salted egg and small side dishes, and a tea set, before a carved gold screen." },
+  hakka: { src: hakkaImg, alt: "Illustration: Hakka thunder tea rice with a mortar and pestle, in front of a round earthen house." },
+  hainanese: { src: hainaneseImg, alt: "Illustration: Hainanese chicken rice with chilli and dark soy sauce, and a cup of kopi from a coffee pot." },
+};
+import { Search } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { getLevel, getNextLevel, getLevelProgress } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
-import { relativeTime } from "@/lib/time";
-import DialectSeal from "@/components/DialectSeal";
-
-const ACTIVITY_ICONS = { contribution: PenLine, pronunciation: Mic, new_member: UserPlus };
+import { shortDate } from "@/lib/time";
+import Masthead from "@/components/Masthead";
+import { RecordMicIcon } from "@/components/icons";
+import WordOfTheDay from "@/components/WordOfTheDay";
+import { recordedDictionaryWordCount, DICTIONARY_WORD_COUNT } from "@/lib/recordedCount";
+import { formatCount } from "@/lib/wordCount";
 
 const NUDGE_DISMISSED_KEY = 'tiagong_profile_nudge_dismissed';
 
@@ -25,48 +47,17 @@ function ProfileNudge() {
   }, []);
   if (dismissed) return null;
   return (
-    <div className="card" style={{ padding: "16px 20px", marginBottom: 24, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", background: "#FEF9E7", border: "1px solid #D4860B30" }}>
-      <div style={{ fontSize: 14, color: "#5E4F3E" }}>
-        <strong style={{ color: "#1B1511" }}>Finish setting up your profile</strong> — add your availability and interests so Sin Sehs can find you.
-      </div>
-      <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-        <Link href="/profile" style={{ fontSize: 14, fontWeight: 600, color: "#7A5718", textDecoration: "none" }}>Complete profile →</Link>
-        <button onClick={() => { localStorage.setItem(NUDGE_DISMISSED_KEY, '1'); setDismissed(true); }}
-          style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-text-muted)", fontSize: 14, fontFamily: "inherit" }}>
-          Dismiss
-        </button>
-      </div>
+    <div className="ledger-row" style={{ flexWrap: "wrap", borderTop: "1px solid var(--rule)" }}>
+      <p className="ledger-main" style={{ flexBasis: 280 }}><strong>Finish setting up your profile</strong>: add your availability and interests so Sin Sehs can find you.</p>
+      <Link href="/profile" className="btn-text-rule">Complete profile →</Link>
+      <button type="button" className="btn-text-rule" style={{ color: "var(--ink-3)" }}
+        onClick={() => { localStorage.setItem(NUDGE_DISMISSED_KEY, '1'); setDismissed(true); }}>Dismiss</button>
     </div>
   );
 }
 
-// First-time-visitor invite into the /welcome intro. Prominent + dismissible
-// until seen/skipped/completed (tracked via AppProvider's introDismissed,
-// backed by the tiagong_onboarded flag); after that it steps back into a
-// low-key permanent link so a redo is still reachable.
-function IntroPrompt() {
-  const { introDismissed, markIntroSeen } = useApp();
-  if (introDismissed) {
-    return (
-      <Link href="/welcome" style={{ color: "var(--color-on-dark)", fontSize: 15, textDecoration: "underline", textUnderlineOffset: 3 }}>
-        Take the 2-minute intro
-      </Link>
-    );
-  }
-  return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-      <Link href="/welcome" className="btn-on-dark">New here? 2-minute intro</Link>
-      <button onClick={markIntroSeen} aria-label="Dismiss intro prompt" title="Dismiss"
-        style={{ background: "transparent", border: "none", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "var(--color-on-dark-muted)", borderRadius: "50%" }}>
-        <X size={16} />
-      </button>
-    </span>
-  );
-}
-
-// Light "the community is alive" signal on home — latest 3 activity items
-// with a link through to the full /community page. Renders nothing at all
-// if the fetch fails or there's no activity yet, so it never looks broken.
+// One ruled line of news: the latest 3 things that happened. Renders nothing
+// if the fetch fails or there's nothing yet, so it never looks broken.
 function CommunityStrip() {
   const [activity, setActivity] = useState(null); // null = loading, [] = empty
 
@@ -80,29 +71,23 @@ function CommunityStrip() {
   if (!activity || activity.length === 0) return null;
 
   return (
-    <div className="card" style={{ padding: 20, marginBottom: 24 }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-        <div style={{ fontSize: 14, fontWeight: 700, color: "var(--color-text)", display: "flex", alignItems: "center", gap: 6 }}>
-          <Sparkles size={15} color="#A3271F" /> Just happened
-        </div>
-        <Link href="/community" style={{ fontSize: 13, fontWeight: 600, color: "#7A5718", textDecoration: "none" }}>See all →</Link>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+    <section className="colophon" aria-labelledby="news-title">
+      <h2 id="news-title" className="colophon-label">Just happened</h2>
+      <ul className="colophon-list">
         {activity.map((item, i) => {
-          const Icon = ACTIVITY_ICONS[item.kind] || Sparkles;
+          const Row = item.userId ? Link : "span";
           return (
-            <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 14 }}>
-              <Icon size={14} style={{ marginTop: 2, flexShrink: 0, color: "#6E5B46" }} />
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <Link href={`/member/${item.userId}`} style={{ fontWeight: 600, color: "var(--color-text)", textDecoration: "none" }}>{item.name}</Link>
-                <span style={{ color: "var(--color-text-muted)" }}> {item.label}</span>
-                <span style={{ fontSize: 13, color: "var(--color-text-faint)" }}> · {relativeTime(item.at)}</span>
-              </div>
-            </div>
+            <li key={i}>
+              <Row {...(item.userId ? { href: `/member/${item.userId}`, prefetch: false } : {})}>
+                {/* The name the member chose to show: first name unless they changed it. */}
+                <span><strong>{item.name}</strong> {item.label.replace(" tiagongSG", "")} {shortDate(item.at)}</span>
+              </Row>
+            </li>
           );
         })}
-      </div>
-    </div>
+      </ul>
+      <Link href="/community" className="btn-text-rule">Community ledger →</Link>
+    </section>
   );
 }
 
@@ -144,177 +129,134 @@ function DialectPlatformContent() {
     const reviewDue = Object.keys(progress).length;
 
     return (
-      <div style={{ maxWidth: 900, margin: "0 auto", padding: "40px 24px" }} className="fade-up">
-        <div style={{ marginBottom: 32 }}>
-          <div className="eyebrow" style={{ marginBottom: 6 }}>Welcome back</div>
-          <h1 className="heading" style={{ fontSize: 32 }}>{currentUser.firstName}</h1>
+      <div className="home-member">
+        <Masthead title={currentUser.firstName}>Welcome back.</Masthead>
+
+        <div className="home-standing">
+          <div className="home-streak"><strong>{streak}</strong> day streak</div>
+          <div>
+            <div className="home-level">
+              <span>{level?.name}</span>
+              <span>{xp} points{nextLevel && ` · ${nextLevel.minXP - xp} to ${nextLevel.name}`}</span>
+            </div>
+            <div className="progress"><div className="progress-fill" style={{ width: levelProgress + "%", background: "var(--ink)" }} /></div>
+          </div>
         </div>
+
+        <div className="wotd-inline"><WordOfTheDay /></div>
+
+        <nav aria-label="What next" className="ledger" style={{ borderTop: 0, marginBottom: 40 }}>
+          {[
+            [`/learn/${dialect.id}?mode=daily-challenge`, dailyCompleted ? "Today's challenge is done" : `Today's challenge: 10 questions in ${dialect.name}`, dailyCompleted ? "See you tomorrow, or go over it again." : "One a day keeps your streak.", dailyCompleted ? "Review" : "Start"],
+            [`/learn/${dialect.id}`, `Continue ${dialect.name}`, "Pick up your flashcards and games where you left off.", "Open"],
+            [`/learn/${dialect.id}?mode=review`, "Review weak cards", `Go through the ${dialect.name} cards you haven't marked as known yet.`, "Review"],
+            ["/contribute", "Add what you know", "Record a word, or add a missing one, a meaning or a correction.", "Contribute"],
+            ["/learn", "All five dialects", `${reviewDue} ${reviewDue === 1 ? "category" : "categories"} in progress.`, "Browse"],
+          ].map(([href, title, note, go]) => (
+            <Link key={href} href={href} className="ledger-row">
+              <span className="ledger-main"><span className="ledger-title">{title}</span><span className="ledger-note">{note}</span></span>
+              <span className="ledger-go">{go} →</span>
+            </Link>
+          ))}
+        </nav>
 
         {!currentUser.intent && <ProfileNudge />}
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginBottom: 24 }}>
-          <div className="card" style={{ padding: 20, display: "flex", alignItems: "center", gap: 14 }}>
-            <Flame size={28} color={dailyCompleted ? "#D9B46A" : "var(--color-text-faint)"} fill={dailyCompleted ? "#D9B46A" : "none"} />
-            <div>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "var(--color-text)" }}>{streak}</div>
-              <div style={{ fontSize: 13, color: "var(--color-text-muted)" }}>day streak</div>
-            </div>
-          </div>
-          <div className="card" style={{ padding: 20 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "var(--color-text-muted)", marginBottom: 6 }}>
-              <span>{level?.icon} {level?.name}</span>
-              <span>{xp} XP</span>
-            </div>
-            <div className="progress" style={{ height: 6 }}>
-              <div className="progress-fill" style={{ width: levelProgress + "%", background: level?.color || "var(--color-primary)" }} />
-            </div>
-            {nextLevel && (
-              <div style={{ fontSize: 13, color: "var(--color-text-faint)", marginTop: 6 }}>{nextLevel.minXP - xp} XP to {nextLevel.name}</div>
-            )}
-          </div>
-        </div>
-
-        <Link href={`/learn/${dialect.id}?mode=daily-challenge`} style={{ textDecoration: "none" }}>
-          <div className="card card-hover" style={{ padding: 28, marginBottom: 20, background: "linear-gradient(135deg, #1B1511 0%, #2A1F18 100%)", border: "1px solid #3D2A18", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
-            <div>
-              <div style={{ fontSize: 13, letterSpacing: 2, color: "#A3271F", textTransform: "uppercase", fontWeight: 700, marginBottom: 6 }}>
-                {dailyCompleted ? "Done for today" : "Today's Challenge"}
-              </div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 24, color: "#F4EDE1" }}>
-                {dailyCompleted ? "See you tomorrow" : `10 questions in ${dialect.name}`}
-              </div>
-            </div>
-            <div style={{ color: "#F4EDE1", display: "flex", alignItems: "center", gap: 6, fontWeight: 600 }}>
-              {dailyCompleted ? "Review anyway" : "Start"} <ArrowRight size={16} />
-            </div>
-          </div>
-        </Link>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
-          <Link href={`/learn/${dialect.id}`} style={{ textDecoration: "none" }}>
-            <div className="card card-hover" style={{ padding: 24 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-                <DialectSeal dialect={dialect} size={24} />
-                <div style={{ fontWeight: 700, color: "var(--color-text)" }}>Continue {dialect.name}</div>
-              </div>
-              <p style={{ fontSize: 14, color: "var(--color-text-muted)" }}>Pick up your flashcards and lesson modes where you left off.</p>
-            </div>
-          </Link>
-          <Link href={`/learn/${dialect.id}?mode=review`} style={{ textDecoration: "none" }}>
-            <div className="card card-hover" style={{ padding: 24 }}>
-              <div style={{ fontWeight: 700, color: "var(--color-text)", marginBottom: 8 }}>Review weak cards</div>
-              <p style={{ fontSize: 14, color: "var(--color-text-muted)" }}>Cycle through cards you haven&apos;t marked &quot;known&quot; yet in {dialect.name}.</p>
-            </div>
-          </Link>
-          <Link href="/learn" style={{ textDecoration: "none" }}>
-            <div className="card card-hover" style={{ padding: 24 }}>
-              <div style={{ fontWeight: 700, color: "var(--color-text)", marginBottom: 8 }}>Browse all dialects</div>
-              <p style={{ fontSize: 14, color: "var(--color-text-muted)" }}>{reviewDue} categories in progress · explore Cantonese, Teochew, Hakka and Hainanese too.</p>
-            </div>
-          </Link>
-          <Link href="/contribute" style={{ textDecoration: "none" }}>
-            <div className="card card-hover" style={{ padding: 24 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-                <PenLine size={20} color="#A3271F" />
-                <div style={{ fontWeight: 700, color: "var(--color-text)" }}>Add what you know</div>
-              </div>
-              <p style={{ fontSize: 14, color: "var(--color-text-muted)" }}>Add a missing word, or a meaning, pronunciation or correction from your own dialect.</p>
-            </div>
-          </Link>
-        </div>
-
-        <div style={{ marginTop: 24 }}>
-          <CommunityStrip />
-        </div>
+        <CommunityStrip />
       </div>
     );
   }
 
-  return <GuestHome progress={progress} />;
+  return <GuestHome />;
 }
 
 function HeroImage() {
-  const common = { alt: "", sizes: "100vw" };
-  const { props: { srcSet: desktop } } = getImageProps({ ...common, width: 2400, height: 938, src: "/images/hero-street.webp" });
-  const { props: { srcSet: mobile, ...rest } } = getImageProps({ ...common, width: 1080, height: 894, src: "/images/hero-street-mobile.webp", fetchPriority: "high" });
+  const common = { alt: HERO_ALT, sizes: "100vw", placeholder: "blur" };
+  const { props: { srcSet: desktop } } = getImageProps({ ...common, src: heroDesktopImg });
+  const { props: { srcSet: tablet } } = getImageProps({ ...common, src: heroTabletImg });
+  // The hero is the first thing on screen: load it eagerly, not lazily.
+  const { props: { srcSet: mobile, ...rest } } = getImageProps({ ...common, src: heroMobileImg, fetchPriority: "high", loading: "eager" });
   return (
     <picture className="home-hero-img">
-      <source media="(min-width: 769px)" srcSet={desktop} />
-      <img {...rest} alt="" />
+      <source media="(min-width: 1024px)" srcSet={desktop} sizes="(min-width: 1351px) 1351px, 100vw" />
+      <source media="(min-width: 768px)" srcSet={tablet} sizes="100vw" />
+      {/* srcSet goes back on <img>: without it phones only had `src`, the
+          largest width (w=3840 on the live site). */}
+      <img {...rest} srcSet={mobile} alt={HERO_ALT} />
     </picture>
   );
 }
 
-function GuestHome({ progress }) {
+function GuestHome() {
+  const { overlay } = useApp();
+  const recorded = recordedDictionaryWordCount(overlay);
   return (
-    <main>
+    <div>
       <section className="home-hero" aria-labelledby="home-title">
         <HeroImage />
-        <div className="home-hero-inner fade-up">
+        <div className="home-hero-inner">
           <div className="home-hero-cn" lang="zh">乡音无改 · 方言长存</div>
-          <h1 id="home-title" className="home-hero-title">Hear the dialects your grandparents spoke.</h1>
+          <h1 id="home-title" className="home-hero-title">Our dialects, in real Singaporean voices</h1>
           <p className="home-hero-lede">
-            Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese with words recorded by native speakers across Singapore, then add your own voice.
+            Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese — and help replace computer voices with real Singaporean ones (<strong>{formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)}</strong> recorded so far).
           </p>
           <div className="home-hero-ctas">
-            <Link href="/learn" className="btn-primary" style={{ textDecoration: "none", padding: "12px 24px", fontSize: 15 }}>
-              Start learning <ArrowRight size={16} aria-hidden />
-            </Link>
-            <Link href="/dictionary" className="btn-on-dark"><BookOpen size={16} aria-hidden /> Search the dictionary</Link>
-            <IntroPrompt />
+            <Link href="/learn" className="btn btn-ink btn-lg">Start learning →</Link>
+            <Link href="/contribute" className="btn btn-rule btn-lg"><RecordMicIcon /> <span className="home-hero-record-words"><span lang="zh-Hans" className="home-hero-record-zh">录一个词</span> <span>Record a word</span></span></Link>
+          </div>
+          <div className="home-hero-links">
+            {/* Phones have Dictionary in the bottom bar. */}
+            <Link href="/dictionary" className="btn-text-rule home-hero-search"><Search size={18} aria-hidden /> Search dictionary</Link>
+            <Link href="/welcome" className="btn-text-rule">New here? 2-minute intro →</Link>
           </div>
         </div>
       </section>
+
+      <WordOfTheDay />
 
       <section className="home-section" aria-labelledby="dialects-title">
         <div className="home-section-head">
           <h2 id="dialects-title" className="home-h2">Pick a dialect<span className="home-h2-cn" lang="zh">五种方言</span></h2>
           <p className="home-section-lede">Each one came with a different wave of migrants and still lives in Singapore&apos;s kitchens, markets and temples.</p>
         </div>
-        <div className="dialect-cards">
-          {dialects.map((d, i) => {
-            const done = Object.keys(progress).filter(k => k.startsWith(d.id)).length;
-            return (
-              <Link key={d.id} href={`/learn/${d.id}`} className="dialect-photo-card fade-up"
-                style={{ "--seal-color": d.color, animationDelay: `${0.05 * i}s` }}>
-                <div className="dialect-photo-img">
-                  <Image src={`/images/dialect-${d.id}.webp`} alt="" fill sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 220px" />
-                </div>
-                <div className="dialect-photo-body">
-                  <div className="dialect-photo-name"><DialectSeal dialect={d} size={24} /> {d.name}</div>
-                  <div className="dialect-photo-cn" lang="zh">{d.chinese}</div>
-                  <div className="dialect-photo-meta">{d.origin} · {d.speakers.replace("~", "about ").replace(" of Chinese Singaporeans", "")}</div>
-                  {done > 0 && (
-                    <div className="dialect-photo-progress" aria-label={`${done} categories started`}>
-                      <span style={{ width: `${Math.min(100, (done / 3) * 100)}%` }} />
-                    </div>
-                  )}
-                </div>
-              </Link>
-            );
-          })}
+        <div className="plates">
+          {dialects.map(d => (
+            <Link key={d.id} href={`/learn/${d.id}`} className="plate" style={{ "--seal-color": d.color }}>
+              <span className="plate-img">
+                <Image src={DIALECT_PICTURES[d.id].src} alt={DIALECT_PICTURES[d.id].alt} placeholder="blur" loading="eager" fill sizes="(max-width: 767px) 160px, 220px" />
+              </span>
+              <span className="plate-caption">
+                <span className="plate-stamp" lang="zh" aria-hidden>{d.seal || [...d.chinese][0]}</span>
+                <span className="plate-name">{d.name}</span>
+                <span className="plate-cn" lang="zh-Hans">{d.chinese}</span>
+                <span className="plate-meta">{d.homeland} ·{"\u00a0"}{d.share}</span>
+              </span>
+            </Link>
+          ))}
         </div>
+        <p className="source-note">Share of Singapore&apos;s Chinese residents by dialect group, Census 2020.</p>
       </section>
 
-      <div className="divider-clouds" role="presentation" style={{ marginTop: 56, marginBottom: 0 }} />
-
-      <section className="home-section" aria-labelledby="record-title" style={{ paddingTop: 40 }}>
-        <div className="record-band">
-          <div className="record-band-img">
+      <section className="lacquer-band on-lacquer" aria-labelledby="record-title" style={{ marginTop: 56 }}>
+        <div className="lacquer-band-inner">
+          <div className="lacquer-band-img">
             <Image src="/images/record-elder.webp" alt="Illustration: a grandmother talks while a young man records her on his phone over kaya toast and coffee in a kopitiam"
-              fill sizes="(max-width: 768px) 100vw, 560px" />
+              fill sizes="(max-width: 767px) 100vw, 560px" />
           </div>
-          <div className="record-band-body">
-            <div className="home-hero-cn" lang="zh" style={{ marginBottom: 0 }}>一字一音</div>
+          <div>
+            <div className="home-hero-cn" lang="zh">一字一音</div>
             <h2 id="record-title">Words start as drafts. Speakers make them real.</h2>
-            <ol className="how-steps">
-              <li><span><strong>A word goes up.</strong> Speakers add the words they know are missing. The starting set began as AI drafts, each labelled until a speaker checks it.</span></li>
-              <li><span><strong>Speakers fix and record it.</strong> Anyone who grew up with the dialect can correct it and add their pronunciation.</span></li>
-              <li><span><strong>The community votes.</strong> The best recording rises to the top and is what learners hear.</span></li>
+            <ol className="lacquer-steps">
+              {[
+                ["一", "A word goes up.", "Speakers add the words they know are missing. The starting set began as AI drafts, each labelled until a speaker checks it."],
+                ["二", "Speakers fix and record it.", "Anyone who grew up with the dialect can correct it and add their pronunciation."],
+                ["三", "The community votes.", "The best recording rises to the top and is what learners hear."],
+              ].map(([n, title, text]) => (
+                <li key={n}><span className="numeral" lang="zh-Hans" aria-hidden>{n}</span><span><strong>{title}</strong> {text}</span></li>
+              ))}
             </ol>
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6 }}>
-              <Link href="/contribute" className="btn-primary" style={{ textDecoration: "none" }}><Mic size={16} aria-hidden /> Record a word</Link>
-              <Link href="/community" className="btn-on-dark">See who&apos;s contributing</Link>
+            <div className="lacquer-actions">
+              <Link href="/contribute" className="btn btn-ink">Record a word</Link>
+              <Link href="/community" className="btn btn-on-dark">See who&apos;s contributing</Link>
             </div>
           </div>
         </div>
@@ -323,7 +265,7 @@ function GuestHome({ progress }) {
       <section className="home-section">
         <CommunityStrip />
       </section>
-    </main>
+    </div>
   );
 }
 

@@ -27,7 +27,7 @@ The name: *tiagong* is Hokkien for "hear (people) say" (聽講) `[CLO check]`. W
 - **Honest about what we are.** The starting dictionary is AI-drafted and labelled "AI draft"; speakers fix it. We say so proudly: *"Words start as drafts. Speakers make them real."*
 - **Plain words.** Short sentences. No app jargon ("onboarding", "gamified", "UGC", "leverage"). Say what a feature does.
 - **Bilingual where it helps.** English first, Chinese characters beside the dialect word. Simplified Chinese in body text (as on the site); the dictionary's headwords are shown in both.
-- **Singapore, not Taiwan or Hong Kong.** Kopitiam, wet market, HDB void deck, reunion dinner at home. Singlish only where it's genuinely shared across ages (*makan, shiok, kaypoh*), never as a punchline aimed at one generation.
+- **Singapore, not Taiwan or Hong Kong.** Kopitiam, wet market, HDB void deck, reunion dinner at home. Singlish only where it's genuinely shared across ages (*kiasu, kaypoh*; ours, from Hokkien, so the CLO can check them; Malay-origin words like *makan* aren't on our Singlish page), never as a punchline aimed at one generation.
 
 ## Words to use / words to avoid
 

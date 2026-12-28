@@ -1,5 +1,8 @@
 'use client';
 
+import { canonicalWordId, shareMergedVariants } from "@/lib/mergedWords";
+import { markNameNoteSeen } from "@/lib/nameNote";
+import { usePathname } from "next/navigation";
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { getAvatar } from "@/lib/avatar";
@@ -7,6 +10,10 @@ import { sgToday, sgYesterday } from "@/lib/time";
 import { XP_REWARDS } from "@/data/xpSystem";
 import { dialects } from "@/data/staticData";
 import { forgetDevice } from "@/lib/pushClient";
+import { REFERRAL_SESSION_KEY } from "@/lib/referralLabels";
+import { readAgeAnswer } from "@/lib/age";
+import { DICTIONARY_URL } from "@/lib/dictionaryUrl";
+import { createProgressSync } from "@/lib/progressSync";
 
 // Fired when today's streak is kept for the first time (contribution or
 // daily challenge). AppInstall listens for it to offer reminders.
@@ -18,6 +25,33 @@ function announceStreakKept(streak) {
 const AppContext = createContext(null);
 
 const GUEST_KEY = "tiagong_guest_progress";
+
+function readReferralLabel() {
+  try { return sessionStorage.getItem(REFERRAL_SESSION_KEY); } catch { return null; }
+}
+
+// Stay signed in while active: once a day, ask the server to swap a session
+// older than a week for a fresh one (see /api/auth/refresh).
+const SESSION_CHECKED_KEY = "tg_session_checked";
+function renewSessionDaily(token) {
+  const today = new Date().toISOString().slice(0, 10);
+  try {
+    if (localStorage.getItem(SESSION_CHECKED_KEY) === today) return;
+    localStorage.setItem(SESSION_CHECKED_KEY, today);
+  } catch {
+    return;
+  }
+  fetch("/api/auth/refresh", { method: "POST", headers: { Authorization: `Bearer ${token}` } })
+    .then(r => (r.ok ? r.json() : null))
+    .then(data => {
+      // Only replace the token this tab started with (not one from a
+      // sign-out or another sign-in that happened meanwhile).
+      if (data?.token && localStorage.getItem("auth_token") === token) {
+        localStorage.setItem("auth_token", data.token);
+      }
+    })
+    .catch(() => {});
+}
 
 function readGuestProgress() {
   try {
@@ -65,11 +99,30 @@ export function AppProvider({ children }) {
   const [successMessage, setSuccessMessage] = useState(null);
   const [pendingGoogle, setPendingGoogle] = useState(null);
   const [ready, setReady] = useState(false);
-  const [toasts, setToasts] = useState([]);
+  const [toast, setToast] = useState(null);
+  const toastTimer = useRef(null);
+  // A message belongs to the page it was shown on: moving on clears it.
+  const pathname = usePathname();
+  const [toastPath, setToastPath] = useState(pathname);
+  if (pathname !== toastPath) {
+    setToastPath(pathname);
+    setToast(t => (t?.keep ? { ...t, keep: false } : null));
+  }
   const [profilesLoading, setProfilesLoading] = useState(false);
   const [overlay, setOverlay] = useState({ variants: {}, newWords: [] });
   const [introDismissed, setIntroDismissed] = useState(false);
   const [bookmarks, setBookmarks] = useState({}); // { [wordId]: true }
+
+  // Saves progress only once the server's copy has loaded for this member.
+  const [progressSync] = useState(() => createProgressSync({
+    getToken: () => localStorage.getItem("auth_token"),
+    send: (token, changes) => fetch("/api/users/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ changes }),
+    }),
+    restore: restoreProgress,
+  }));
 
   const dialect = dialects.find(d => d.id === selectedDialect) || null;
 
@@ -100,13 +153,13 @@ export function AppProvider({ children }) {
   // there) — the amount is looked up locally for the optimistic update and
   // toast, but the server independently looks it up again from `source`
   // and is what actually persists; the client never sends a raw number.
-  const awardXp = useCallback((source, label) => {
+  // { toast: false } skips the "+N" toast, for screens that show their own
+  // running total (/welcome), where three toasts in a row covered the page.
+  const awardXp = useCallback((source, label, { toast: showIt = true } = {}) => {
     const amount = XP_REWARDS[source];
     if (!amount) return;
     setXp(x => x + amount);
-    const id = ++toastId;
-    setToasts(t => [...t, { id, text: `+${amount} XP${label ? ` — ${label}` : ""}`, type: "xp" }]);
-    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 1800);
+    if (showIt) showToast(`+${amount} points${label ? ` — ${label}` : ""}`, "xp");
 
     // No-op for guests (no token yet) — their XP stays purely local until
     // they sign in, at which point it is NOT merged in (see
@@ -119,29 +172,28 @@ export function AppProvider({ children }) {
         body: JSON.stringify({ source }),
       }).then(res => {
         if (res.status === 401) { handleSessionExpired(); return; }
-        if (!res.ok) showToast("XP earned locally but couldn't be saved to your account", "error");
-      }).catch(() => showToast("XP earned locally but couldn't be saved to your account", "error"));
+        if (!res.ok) showToast("Points earned locally but couldn't be saved to your account", "error");
+      }).catch(() => showToast("Points earned locally but couldn't be saved to your account", "error"));
     }
   }, []);
 
   // Generic feedback toast — 'success' | 'error' | 'xp'. Reuses the same
   // toast host as awardXp so there's one visual system for transient feedback.
-  const showToast = useCallback((text, type = "success") => {
+  // A new one replaces the last. { keep: true } lets it survive one change of
+  // page, for something the next page can't show by itself.
+  const showToast = useCallback((text, type = "success", { keep = false } = {}) => {
     const id = ++toastId;
-    setToasts(t => [...t, { id, text, type }]);
-    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 3500);
+    setToast({ id, text, type, keep });
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(t => (t?.id === id ? null : t)), 2600);
   }, []);
-
-  function dismissToast(id) {
-    setToasts(t => t.filter(x => x.id !== id));
-  }
 
   function loadBookmarks(token) {
     fetch("/api/bookmarks", { headers: { Authorization: `Bearer ${token}` } })
       .then(r => r.ok ? r.json() : [])
       .then(rows => {
         const map = {};
-        for (const row of rows) map[row.word_id] = true;
+        for (const row of rows) map[canonicalWordId(row.word_id)] = true;
         setBookmarks(map);
       })
       .catch(() => {});
@@ -185,12 +237,13 @@ export function AppProvider({ children }) {
     return fetch("/api/auth/google", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ credential }),
+      // The age-screen answer from this tab (see components/AgeGate.js).
+      body: JSON.stringify({ credential, birth: readAgeAnswer() }),
     })
       .then(res => res.json().then(data => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
         if (!ok) {
-          setAuthError(data.detail || data.error || "Google sign-in failed");
+          setAuthError(data.error || "Google sign-in failed");
           return { needsProfile: false, signedIn: false };
         }
         if (data.needsProfile) {
@@ -199,8 +252,10 @@ export function AppProvider({ children }) {
         }
         if (data.user) {
           localStorage.setItem("auth_token", data.token);
+          sessionExpiredRef.current = false;
           setCurrentUser(data.user);
-          restoreProgress(data.user.progress);
+          const loaded = progressSync.loaded(data.user.id, data.user.progress);
+          refreshOverlay();
           if (data.user.xp != null) setXp(data.user.xp);
           if (data.user.streak != null) setStreak(data.user.streak);
           if (data.user.lastDailyDate) {
@@ -209,7 +264,7 @@ export function AppProvider({ children }) {
             // challenge itself is done comes from the server when it says.
             setDailyCompleted(data.user.challengeDoneToday ?? data.user.lastDailyDate === sgToday());
           }
-          mergeGuestProgress();
+          if (loaded) mergeGuestProgress();
           loadBookmarks(data.token);
           setRegisteredUsers(prev => prev.some(u => u.id === data.user.id) ? prev : [...prev, data.user]);
           setSuccessMessage(`Successfully signed in. Welcome, ${data.user.firstName}!`);
@@ -230,17 +285,24 @@ export function AppProvider({ children }) {
     return fetch("/api/auth/google", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ credential: pendingGoogle.credential, profileData }),
+      // The ?from= label this tab arrived with (if any), so the new
+      // account counts toward that link's daily sign-up total. It is not
+      // saved with the account.
+      body: JSON.stringify({ credential: pendingGoogle.credential, profileData, from: readReferralLabel(), birth: readAgeAnswer() }),
     })
       .then(res => res.json().then(data => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
         if (!ok || !data.user) {
-          setAuthError(data.detail || data.error || "Failed to complete profile");
+          setAuthError(data.error || "Failed to complete profile");
           return false;
         }
         localStorage.setItem("auth_token", data.token);
+        try { sessionStorage.removeItem(REFERRAL_SESSION_KEY); } catch { /* private mode */ }
+        markNameNoteSeen(data.user.id); // they have just chosen their name
+        sessionExpiredRef.current = false;
         setCurrentUser(data.user);
-        mergeGuestProgress();
+        if (progressSync.loaded(data.user.id, data.user.progress)) mergeGuestProgress();
+        refreshOverlay();
         loadBookmarks(data.token);
         setRegisteredUsers(prev => prev.some(u => u.id === data.user.id) ? prev : [...prev, data.user]);
         setPendingGoogle(null);
@@ -257,20 +319,16 @@ export function AppProvider({ children }) {
     const token = localStorage.getItem("auth_token");
     if (!token) return Promise.resolve(false);
     const {
-      username, firstName, lastName, age, occupation, languageInterest, role, gender, dialectsKnown,
+      username, firstName, lastName, occupation, languageInterest, role, gender, dialectsKnown,
       intent, offerings, availability, formats, region, interests, proficiency, bio, huayKuan,
       heritageStory, leaderboardOptOut,
     } = profileForm;
-    if (!gender) {
-      setAuthError("Please select your gender");
-      return Promise.resolve(false);
-    }
     setAuthError(null);
     return fetch("/api/users/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify({
-        username, firstName, lastName, age, occupation, languageInterest, role, gender, dialectsKnown,
+        username, firstName, lastName, occupation, languageInterest, role, gender, dialectsKnown,
         intent, offerings, availability, formats, region, interests, proficiency, bio, huayKuan,
         heritageStory, leaderboardOptOut,
       }),
@@ -280,7 +338,7 @@ export function AppProvider({ children }) {
         if (status === 401) { handleSessionExpired(); return false; }
         if (!ok) { setAuthError(data.error || "Failed to save profile"); return false; }
         setCurrentUser(prev => ({
-          ...prev, username, firstName, lastName, age, occupation,
+          ...prev, username, firstName, lastName, occupation,
           languageInterest, role, gender, dialectsKnown,
           intent, offerings, availability, formats, region, interests, proficiency, bio, huayKuan,
           heritageStory, leaderboardOptOut,
@@ -301,6 +359,7 @@ export function AppProvider({ children }) {
     forgetDevice(localStorage.getItem("auth_token"));
     localStorage.removeItem("auth_token");
     localStorage.removeItem(GUEST_KEY);
+    progressSync.clear();
     setCurrentUser(null);
     setPendingGoogle(null);
     setAuthError(null);
@@ -314,6 +373,11 @@ export function AppProvider({ children }) {
     setProgress({});
     setSelectedDialect(null);
     setBookmarks({});
+    // The member directory is for signed-in members only.
+    setRegisteredUsers([]);
+    profilesRequestedRef.current = false;
+    // So are family names: reload the credits as a visitor sees them.
+    refreshOverlay();
   }
 
   // The JWT is valid for 30 days with no refresh; nothing else in the app
@@ -343,12 +407,16 @@ export function AppProvider({ children }) {
   // as refreshOverlay so a component can pull a just-submitted contribution
   // in immediately, rather than waiting out the cache TTL — most
   // contribution types now publish instantly (see api/contributions/route.js).
-  const refreshOverlay = useCallback(() => {
-    return fetch("/api/contributions/overlay")
+  // The response is cached for 30 seconds, so a refresh has to skip the
+  // browser's copy; only the first load may use it.
+  const refreshOverlay = useCallback(({ cached = false } = {}) => {
+    // Signed-in members get full names where people chose to show them.
+    const token = localStorage.getItem("auth_token");
+    return fetch("/api/contributions/overlay", { cache: cached ? "default" : "reload", ...(token ? { headers: { Authorization: `Bearer ${token}` } } : {}) })
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data && data.variants) {
-          setOverlay({ variants: data.variants || {}, newWords: Array.isArray(data.newWords) ? data.newWords : [] });
+          setOverlay({ variants: shareMergedVariants(data.variants || {}), newWords: Array.isArray(data.newWords) ? data.newWords : [], recorded: data.recorded || {} });
         }
       })
       .catch(() => {});
@@ -365,7 +433,7 @@ export function AppProvider({ children }) {
     wordsRequestedRef.current = true;
     setWordsLoading(true);
     setWordsError(false);
-    fetch(`/dictionary.json?v=${process.env.DICTIONARY_VERSION}`)
+    fetch(DICTIONARY_URL)
       .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(data => setApiWords(data.words || []))
       .catch(() => { wordsRequestedRef.current = false; setWordsError(true); })
@@ -395,7 +463,7 @@ export function AppProvider({ children }) {
   useEffect(() => {
     setIntroDismissed(localStorage.getItem("tiagong_onboarded") === "1");
 
-    refreshOverlay();
+    refreshOverlay({ cached: true });
 
     const token = localStorage.getItem("auth_token");
     if (token) {
@@ -404,7 +472,7 @@ export function AppProvider({ children }) {
         .then(data => {
           if (data?.user) {
             setCurrentUser(data.user);
-            restoreProgress(data.user.progress);
+            progressSync.loaded(data.user.id, data.user.progress);
             if (data.user.xp != null) setXp(data.user.xp);
             if (data.user.streak != null) setStreak(data.user.streak);
             if (data.user.lastDailyDate) {
@@ -413,6 +481,7 @@ export function AppProvider({ children }) {
               setDailyCompleted(data.user.lastDailyDate === today);
             }
             loadBookmarks(token);
+            renewSessionDaily(token);
           } else {
             localStorage.removeItem("auth_token");
             restoreProgress(readGuestProgress());
@@ -439,21 +508,11 @@ export function AppProvider({ children }) {
   // Debounced progress persistence
   useEffect(() => {
     if (!currentUser) return;
-    const token = localStorage.getItem("auth_token");
-    if (!token) return;
     const tid = setTimeout(() => {
-      fetch("/api/users/progress", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({
-          lastDialect: selectedDialect,
-          knownCards,
-          completedCategories: progress,
-        }),
-      }).then(res => {
-        if (res.status === 401) { handleSessionExpired(); return; }
-        if (!res.ok) showToast("Couldn't save your progress — check your connection", "error");
-      }).catch(() => showToast("Couldn't save your progress — check your connection", "error"));
+      progressSync.save({ lastDialect: selectedDialect, knownCards, completedCategories: progress }).then(result => {
+        if (result === "expired") handleSessionExpired();
+        else if (result === "failed") showToast("Couldn't save your progress — check your connection", "error");
+      });
     }, 1500);
     return () => clearTimeout(tid);
   }, [knownCards, progress, selectedDialect, currentUser]);
@@ -536,7 +595,7 @@ export function AppProvider({ children }) {
     successMessage, setSuccessMessage,
     pendingGoogle, setPendingGoogle,
     ready,
-    awardXp, toasts, dismissToast, showToast,
+    awardXp, toast, showToast,
     handleGoogleSuccess, completeProfile, saveProfile, handleLogout, restoreProgress,
     XP_REWARDS,
   };

@@ -1,0 +1,20 @@
+id,field,old,new,reason
+7f4e0a23-ec9d-4679-a7ae-3043f2d1efb8,headword.romanized,chiah-pá-buē,tsia̍h-pá-buē,Tâi-lô spelling (owner decision 2026-12-19); stored form mixed POJ ch with Tâi-lô and lost the tone-8 mark on 食
+7f4e0a23-ec9d-4679-a7ae-3043f2d1efb8,pronunciations.0.romanization,chiah-pá-buē,tsia̍h-pá-buē,Tâi-lô spelling (owner decision 2026-12-19); stored form mixed POJ ch with Tâi-lô and lost the tone-8 mark on 食
+7f4e0a23-ec9d-4679-a7ae-3043f2d1efb8,definitions.0.examples.0.text_source_lang,Lí chiah-pá-buē?,Lí tsia̍h-pá-buē?,Tâi-lô spelling (owner decision 2026-12-19); stored form mixed POJ ch with Tâi-lô and lost the tone-8 mark on 食
+7f4e0a23-ec9d-4679-a7ae-3043f2d1efb8,headword.simplified,吃饱了吗,食饱未,"simplified field held the Mandarin phrase 吃饱了吗, not the simplified characters"
+7f4e0a23-ec9d-4679-a7ae-3043f2d1efb8,headword.sg_spelling,,"[""jiak pa buay""]",Singapore spelling per spelling-search.md
+7f4e0a23-ec9d-4679-a7ae-3043f2d1efb8,pronunciations.0.ipa,[tɕia˥˧ pa˧˥ bue˩˧],[tsiaʔ˥ pa˥˧ bue˧],"IPA redone for citation tones (食 tone 8, 飽 tone 2, 未 tone 7); check against a recording"
+b9ca9d52-611b-4a19-8c92-937eafc7e20b,headword.romanized,a1 kong1,a1 gong1,Peng'im writes the plain k sound of 公 as g; k is the breathy sound
+b9ca9d52-611b-4a19-8c92-937eafc7e20b,pronunciations.0.romanization,a1 kong1,a1 gong1,Peng'im writes the plain k sound of 公 as g; k is the breathy sound
+b9ca9d52-611b-4a19-8c92-937eafc7e20b,definitions.0.examples.0.text_source_lang,A1 kong1.,A1 gong1.,Peng'im writes the plain k sound of 公 as g; k is the breathy sound
+b9ca9d52-611b-4a19-8c92-937eafc7e20b,headword.simplified,爷爷,阿公,"simplified field held the Mandarin word 爷爷, not the simplified characters"
+b9ca9d52-611b-4a19-8c92-937eafc7e20b,pronunciations.0.ipa,[a˥˧ koŋ˥˧],[a˧ koŋ˧],IPA redone: Teochew tone 1 is mid level (33); check against a recording
+2f0332fd-d1d1-4515-b49d-6e4001fd2cfd,headword.romanized,gung1 hei3,gung1 hei2,"喜 is tone 2 in Jyutping (hei2), not tone 3"
+2f0332fd-d1d1-4515-b49d-6e4001fd2cfd,pronunciations.0.romanization,gung1 hei3,gung1 hei2,"喜 is tone 2 in Jyutping (hei2), not tone 3"
+2f0332fd-d1d1-4515-b49d-6e4001fd2cfd,definitions.0.examples.0.text_source_lang,gung1 hei3!,gung1 hei2!,"喜 is tone 2 in Jyutping (hei2), not tone 3"
+2f0332fd-d1d1-4515-b49d-6e4001fd2cfd,pronunciations.0.ipa,[guŋ˥ hɛi˧],[kʊŋ˥ hei˧˥],"喜 is tone 2 in Jyutping (hei2), not tone 3"
+9b8d22f2-66ef-48c4-81b5-a6e066bf53c3,headword.romanized,khuai-gio̍ok,khuài-lo̍k,"stored spelling khuai-gio̍ok is garbled; Tâi-lô khuài-lo̍k (快 tone 3, 樂 tone 8)"
+9b8d22f2-66ef-48c4-81b5-a6e066bf53c3,pronunciations.0.romanization,khuai-gio̍ok,khuài-lo̍k,"stored spelling khuai-gio̍ok is garbled; Tâi-lô khuài-lo̍k (快 tone 3, 樂 tone 8)"
+9b8d22f2-66ef-48c4-81b5-a6e066bf53c3,definitions.0.examples.0.text_source_lang,Khuai-gio̍ok!,Khuài-lo̍k!,"stored spelling khuai-gio̍ok is garbled; Tâi-lô khuài-lo̍k (快 tone 3, 樂 tone 8)"
+9b8d22f2-66ef-48c4-81b5-a6e066bf53c3,pronunciations.0.ipa,[kʰuai gio̍ok],[kʰuai˨˩ lɔk˥],"stored spelling khuai-gio̍ok is garbled; Tâi-lô khuài-lo̍k (快 tone 3, 樂 tone 8)"

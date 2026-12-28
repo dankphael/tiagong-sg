@@ -59,3 +59,20 @@ export async function requireActiveAuth(req) {
 
   return auth;
 }
+
+// For public routes that show members more than visitors: true only for a
+// valid token on an account that still exists and isn't deactivated.
+// Anything else (no token, expired, forged, closed account) is a visitor.
+export async function hasActiveSession(req) {
+  return !(await requireActiveAuth(req)).error;
+}
+
+// Cache headers for those routes. The same URL has two answers, so a
+// member's copy is never stored, and a visitor's copy is only reused for
+// requests with the same Authorization header (that is, none).
+export function sessionCacheHeaders(signedIn) {
+  return {
+    'Cache-Control': signedIn ? 'private, no-store' : 'public, max-age=60',
+    Vary: 'Authorization',
+  };
+}
