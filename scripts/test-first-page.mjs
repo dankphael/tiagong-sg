@@ -1,8 +1,8 @@
 // node scripts/test-first-page.mjs: the dictionary's order before any search.
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { mixFirstPage } from "../src/lib/firstPage.js";
-import { wordPicture } from "../src/lib/wordPictures.js";
+import { mixFirstPage } from "../src/lib/firstPage.mjs";
+import { wordPicture } from "../src/lib/wordPictures.mjs";
 
 const { words } = JSON.parse(fs.readFileSync(new URL("../public/dictionary.json", import.meta.url)));
 const phrases = words.map(w => ({ wordId: w.id, dialect: w.dialect, chinese: w.headword?.traditional, meaning: w.definitions?.[0]?.english || "", frequency: w.frequency }));

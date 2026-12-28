@@ -14,7 +14,7 @@ import HearItButton from "@/components/HearItButton";
 import { DraftNote, isDraftEntry } from "@/components/ui";
 import { RecordMicIcon } from "@/components/icons";
 import { romanisationSystemName } from "@/lib/romanisation";
-import { wordPicture } from "@/lib/wordPictures";
+import { wordPicture } from "@/lib/wordPictures.mjs";
 import { useCheckStatus } from "@/lib/useCheckStatus";
 
 const REPORT_STATUS_COLORS = { pending: "#7A5718", accepted: "#2F6B5A", rejected: "#A3271F" };
