@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { query } from "@/lib/db";
+import { heardIds } from "@/lib/sprintVoices";
 import { getWord, wordTitle, wordDescription, wordShareText } from "@/lib/wordEntry";
 import SendToFamily from "@/components/SendToFamily";
 
@@ -15,11 +16,11 @@ export async function generateStaticParams() {
   return [];
 }
 
-async function hasRecording(wordId) {
+async function hasRecording(w) {
   try {
     const { rows } = await query(
-      `SELECT 1 FROM word_variants WHERE word_id = $1 AND variant_type = 'pronunciation' LIMIT 1`,
-      [wordId]
+      `SELECT 1 FROM word_variants WHERE word_id = ANY($1::text[]) AND (dialect = $2 OR word_id NOT LIKE 'sprint:%') AND variant_type = 'pronunciation' LIMIT 1`,
+      [heardIds(w.dialectId, w.id), w.dialectId]
     );
     return rows.length > 0;
   } catch {
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }) {
   const w = getWord(id);
   if (!w) return { title: "Word not found — tiagongSG", robots: { index: false } };
   const title = wordTitle(w);
-  const description = wordDescription(w, { hasRecording: await hasRecording(w.id) });
+  const description = wordDescription(w, { hasRecording: await hasRecording(w) });
   return {
     title: { absolute: title },
     description,

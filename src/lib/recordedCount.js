@@ -2,10 +2,19 @@
 // /community. The overlay API counts them once per dialect ({ hokkien: 2, … },
 // see countRecorded), only words that are in the dictionary now, so the two
 // pages can't disagree. Never hard-code this number.
+// A recording from the 100-word list can be heard on two entries that are the
+// same word (withListVoices in lib/sprintVoices.js); it still counts once.
 export function countRecorded(words, variants) {
-  const n = {};
+  const n = {}, listed = new Set();
   for (const w of words) {
-    if ((variants[w.id] || []).some(v => v.variant_type === "pronunciation")) n[w.dialect] = (n[w.dialect] || 0) + 1;
+    const voices = (variants[w.id] || []).filter(v => v.variant_type === "pronunciation");
+    if (!voices.length) continue;
+    if (voices.every(v => v.word_id?.startsWith("sprint:"))) {
+      const key = `${w.dialect} ${voices[0].word_id}`;
+      if (listed.has(key)) continue;
+      listed.add(key);
+    }
+    n[w.dialect] = (n[w.dialect] || 0) + 1;
   }
   return n;
 }

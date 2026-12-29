@@ -2,7 +2,7 @@ import { PenLine } from "lucide-react";
 import { dialects } from "@/data/staticData";
 import { categoryName } from "@/components/DictionaryFilters";
 import { isDraftEntry } from "@/components/ui";
-import { topPronunciation } from "@/components/HearItButton";
+import { topPronunciation } from "@/lib/topVoice";
 import { isChecked } from "@/lib/useCheckStatus";
 
 // What we say about an entry besides its dialect: [label, kind].

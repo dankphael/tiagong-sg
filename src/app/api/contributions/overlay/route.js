@@ -2,6 +2,7 @@ import dictionary from '../../../../../public/dictionary.json';
 import { query } from '@/lib/db';
 import { countRecorded } from '@/lib/recordedCount';
 import { shareMergedVariants } from '@/lib/mergedWords';
+import { withListVoices } from '@/lib/sprintVoices';
 import { memberRef } from '@/lib/memberCode';
 import { creditColumns } from '@/lib/publicName';
 import { publicCredit } from '@/lib/publicCredit';
@@ -59,7 +60,12 @@ export async function GET(req) {
       variants[wordId].sort((a, b) => (b.score || 0) - (a.score || 0));
     }
 
-    return Response.json({ variants, newWords, recorded: countRecorded(dictionary.words || [], shareMergedVariants(variants)) }, {
+    // Recordings made from the 100-word list are heard on the same word's
+    // dictionary entry too.
+    const words = dictionary.words || [];
+    const shared = withListVoices(words, variants);
+
+    return Response.json({ variants: shared, newWords, recorded: countRecorded(words, shareMergedVariants(shared)) }, {
       status: 200,
       // Short TTL — most contribution types now publish instantly (see
       // api/contributions/route.js), and a submitter should see their own
