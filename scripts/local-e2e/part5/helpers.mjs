@@ -17,7 +17,7 @@ export const MODES = [
 export const ROUTES = [
   '/', '/welcome', '/learn', ...DIALECTS.map(d => `/learn/${d}`), '/dictionary', `/dictionary?word=${WORD}`, '/singlish',
   '/associations', '/community', '/community/leaderboard', '/community/people', '/community/people?show=sinsehs', '/about',
-  '/contribute', '/signin', '/family', '/privacy', '/terms', '/how-we-write', '/member/<code>', '/member/2', '/sprint', '/sprint/hokkien',
+  '/contribute', '/profile', '/signin', '/family', '/privacy', '/terms', '/how-we-write', '/member/<code>', '/member/2', '/sprint', '/sprint/hokkien',
   `/record/${WORD}`, `/word/fdb18a9d-72fd-4293-bc84-826a97b4a584`, '/delete-account', '/offline', '/check',
 ].map(path => ({ path })).concat(
   [{ path: '/no-such-page', status: 404 }],

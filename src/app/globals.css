@@ -787,7 +787,7 @@ h1, h2 { text-wrap: balance; }
 
 /* "Can you say this?": photo, word, record button. In the order they are
    read out: the button comes before the two small links. */
-.say-panel { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr) auto; grid-template-rows: 1fr auto; min-height: 390px; border-radius: var(--radius-word); overflow: hidden; background: var(--tile, var(--ink-2)); color: var(--folio); scroll-margin-top: 80px; }
+.say-panel { display: grid; grid-template-columns: minmax(0, min(23rem, 38%)) minmax(0, 1fr) auto; grid-template-rows: 1fr auto; min-height: 390px; border-radius: var(--radius-word); overflow: hidden; background: var(--tile, var(--ink-2)); color: var(--folio); scroll-margin-top: 80px; }
 .say-panel-photo { position: relative; grid-row: 1 / 3; display: grid; place-items: center; min-height: 200px; background: rgba(27, 21, 17, 0.2); }
 .say-panel-photo img { object-fit: cover; }
 .say-panel-photo > span { font-family: var(--font-chinese); font-size: 10rem; line-height: 1; opacity: 0.45; }
@@ -842,6 +842,8 @@ h1, h2 { text-wrap: balance; }
 .words-tabs { display: flex; flex-wrap: wrap; gap: 8px; min-height: 48px; }
 .words-tabs button { min-height: 48px; padding: 8px 20px; border: 2px solid var(--tile); border-radius: 99px; background: none; color: var(--tile); font: inherit; font-size: 1.0625rem; font-weight: 700; cursor: pointer; }
 .words-tabs button[aria-pressed="true"] { background: var(--tile); color: var(--folio); }
+/* Keeps the space of what is still loading. */
+.hold { visibility: hidden; }
 .words-tabs [lang] { font-family: var(--font-chinese); }
 .word-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(3.125rem, 44px), 1fr)); gap: 5px; padding: 10px; border: 1px solid var(--rule-subtle); border-radius: var(--radius-word); background: var(--folio); }
 .word-tile { position: relative; display: grid; place-items: center; min-width: 0; min-height: max(3.125rem, 44px); padding: 0; border: 1px solid var(--rule); border-radius: var(--radius-word-inner); background: var(--paper-warm); color: var(--ink-2); font-family: var(--font-chinese); font-size: 1.25rem; line-height: 1.1; text-decoration: none; cursor: pointer; }
@@ -875,11 +877,13 @@ h1, h2 { text-wrap: balance; }
 .check-banner:hover .check-banner-go { background: var(--paper); }
 
 @media (max-width: 1023px) {
-  .say-panel { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; }
+  .say-panel { grid-template-columns: minmax(0, min(15rem, 34%)) minmax(0, 1fr) auto; }
   .say-panel-text { padding-left: 24px; }
   .say-panel-links { padding-left: 24px; }
   .say-panel-mic { margin-inline: 8px 24px; }
   .say-panel-mic > span:first-child { width: 140px; height: 140px; }
+  /* Always their own row, so they never drop to one while loading. */
+  .words-tabs { flex-basis: 100%; }
   .you-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .you-box:first-child { grid-column: 1 / -1; }
 }
@@ -1170,7 +1174,7 @@ h1, h2 { text-wrap: balance; }
   /* The footer ends every page, and its last line has to clear the bar. */
   .site-footer { padding: 36px 20px calc(96px + env(safe-area-inset-bottom)); margin-top: 56px; }
 }
-@media (max-width: 340px) { .tabbar-item { font-size: 0.875rem; } }
+@media (max-width: 340px) { .tabbar-item { font-size: min(0.875rem, 4.6vw); } }
 
 /* Phones: every control at least 44px tall (Apple/Google guidance; much
    easier for older hands). */
@@ -1377,9 +1381,27 @@ body:has([aria-modal="true"]) .name-card { display: none; }
 .set-open .credit-name-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .set-delete h3 { margin-bottom: 10px; }
 
-.profile-out { padding: 36px 0; text-align: center; }
-.profile-out h1 { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 600; }
-.profile-out p { max-width: 36rem; margin: 12px auto 24px; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); }
+/* /profile, signed out (components/profile/SignedOutProfile.js). */
+.out-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); border: 1px solid var(--rule-subtle); border-radius: var(--radius-word); overflow: hidden; background: var(--folio); }
+.out-text { align-self: center; padding: 32px 40px; }
+.out-text h1 { font-family: var(--font-serif); font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 600; line-height: 1.15; text-wrap: balance; }
+.out-text p { margin: 12px 0 22px; font-size: 1.1875rem; line-height: 1.5; color: var(--ink-2); }
+.out-text .btn { min-width: min(100%, 13rem); }
+.out-text .credit-name-error { margin: 14px 0 0; }
+.out-photos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; min-height: 340px; }
+.out-photos > span { position: relative; background: var(--paper-warm); }
+.out-photos > :first-child { grid-row: 1 / 3; }
+.out-photos img { object-fit: cover; }
+.out-gives { list-style: none; margin: 0; padding: 0; }
+.out-gives > li { display: flex; flex-direction: column; }
+.out-gives > li:hover { border-color: var(--rule-subtle); }
+@media (max-width: 767px) {
+  .out-hero { grid-template-columns: minmax(0, 1fr); }
+  .out-photos { grid-row: 1; min-height: 190px; }
+  .out-text { padding: 20px; }
+  .out-text .btn { width: 100%; }
+  .out-gives > li { flex-direction: row; }
+}
 
 .edit-form { max-width: 760px; margin: 0 auto; }
 .edit-form > h1 { margin-bottom: 16px; font-family: var(--font-serif); font-weight: 600; font-size: 2.25rem; line-height: 1.15; }

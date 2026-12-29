@@ -18,6 +18,10 @@ const colour = id => ({ "--tile": dialectOf(id)?.color });
 const recordHref = w => (w.conceptId ? `/record/${w.dialect}/${w.conceptId}` : `/record/${encodeURIComponent(w.id)}`);
 const STATE = { recorded: "recorded", waiting: "waiting for a check", needed: "not recorded yet" };
 
+// The dialects on the list today. Only for the space their buttons take while
+// the list loads: what shows is what the list says.
+const WHILE_LOADING = ["teochew", "hokkien"];
+
 // The list, with each word's state as of the latest recordings. null while
 // loading, [] if it couldn't be loaded.
 function useList() {
@@ -58,9 +62,10 @@ function Board({ list, dialect, onDialect, selected, onPick, onOtherWords }) {
           <h2 id="board-title">First 100 kopitiam and family words</h2>
           <p>{words
             ? <><strong>{count("recorded")} of {words.length}</strong> have a real {name} voice.{waiting > 0 && ` ${waiting} waiting for a check.`} Tap any word to say it.</>
-            : "Loading the words…"}</p>
+            : <><span className="sr-only">Loading the words…</span><span className="hold" aria-hidden><strong>0 of 100</strong> have a real Teochew voice. Tap any word to say it.</span></>}</p>
         </div>
         <div className="words-tabs" role="group" aria-label="Dialect">
+          {!list && WHILE_LOADING.map(id => <button key={id} type="button" disabled className="hold" aria-hidden><span lang="zh-Hans">{dialectOf(id).chinese}</span> {dialectOf(id).name}</button>)}
           {(list || []).map(d => (
             <button key={d.dialect} type="button" aria-pressed={d.dialect === dialect} style={colour(d.dialect)} onClick={() => onDialect(d.dialect)}>
               <span lang="zh-Hans">{dialectOf(d.dialect)?.chinese}</span> {dialectOf(d.dialect)?.name}
@@ -205,7 +210,7 @@ export function MemberStudio({ children, onOtherWords }) {
           </div>
           <div className="say-panel-text">
             <h2 id="say-panel-title" ref={title} tabIndex={-1}>
-              <span className="say-panel-ask">{word ? `Can you say this in ${dialectOf(word.dialect)?.name}?` : "Finding a word for you…"}</span>{" "}
+              <span className="say-panel-ask">{word ? `Can you say this in ${dialectOf(word.dialect)?.name}?` : `Finding a ${dialectOf(mine)?.name || "dialect"} word…`}</span>{" "}
               <span className={`say-panel-word${[...text].length > 2 ? " say-panel-word--long" : ""}`} lang="zh-Hant">{text || "\u00a0"}</span>
             </h2>
             <p className="say-panel-say romanized">{word?.romanisation || "\u00a0"}</p>
