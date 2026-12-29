@@ -9,7 +9,7 @@ import { ClockIcon, RecordMicIcon } from "@/components/icons";
 import { playClip, stopClip } from "@/lib/audioPlayback";
 import { dialects } from "@/data/staticData";
 
-const HEARD = { waiting: "Waiting for a check. Not public yet.", checkers: "Not public. Only you and the people checking words can hear it." };
+export const HEARD = { waiting: "Waiting for a check. Not public yet.", checkers: "Not public. Only you and the people checking words can hear it." };
 const auth = () => ({ Authorization: `Bearer ${localStorage.getItem("auth_token")}` });
 
 // One card per word, its newest recording first. The API sends newest first
@@ -43,11 +43,11 @@ export function useVoiceWords(userId) {
   return [words, () => { setRows(null); setTries(n => n + 1); }];
 }
 
-export default function VoiceWords({ words, retry }) {
+// Plays the member's own recordings, one at a time. Returns the key of the one
+// that's playing, and play({ key, clipId, heard }), which also stops it.
+export function useOwnPlayback() {
   const { showToast } = useApp();
-  const [all, setAll] = useState(false);
   const [playing, setPlaying] = useState(null);
-  const grid = useRef(null);
   const turn = useRef(0); // the latest tap, so a slow one can't start late
   useEffect(() => () => { turn.current = -1; stopClip(); }, []);
 
@@ -75,6 +75,13 @@ export default function VoiceWords({ words, retry }) {
       showToast("Couldn't play this recording", "error");
     }
   }
+  return [playing, play];
+}
+
+export default function VoiceWords({ words, retry }) {
+  const [all, setAll] = useState(false);
+  const [playing, play] = useOwnPlayback();
+  const grid = useRef(null);
 
   function showAll() {
     // The button goes, so take the reader to the first new word.
