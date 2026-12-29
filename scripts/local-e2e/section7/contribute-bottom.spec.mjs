@@ -16,10 +16,10 @@ export const mixed = () => { n = 500; return [
   row('new_word', 'pending', { word_id: null, xp_earned: 10, payload: { romanized: 'kopitiam', traditional: '咖啡店', english: 'Coffee shop', audioClipId: 5 }, voice: { clipId: 77, key: 'hokkien|new', characters: '咖啡店', romanisation: 'kopitiam', english: 'Coffee shop', picture: null, heard: 'waiting' } }),
   rec(3, { xp_awarded: true, score: 1, xp_earned: 25 }), rec(3, { score: -1 }),
   row('new_word', 'rejected', { word_id: null, payload: { romanized: 'abc', english: 'Test' }, review_note: 'We already have this one.' }),
-  row('usage_example', 'published', { word_label: '食 tsia̍h', payload: { exampleText: 'Lí tsia̍h pá buē?' }, xp_earned: 5 }),
-  row('interpretation', 'published', { word_label: '茶 tê', payload: { meaning: 'What my grandmother poured for every guest' }, xp_earned: 5, score: 0 }),
-  row('correction', 'published', { word_label: '魚 hî', payload: { field: 'romanisation', proposedValue: 'hû' }, xp_earned: 5 }),
-  row('error_flag', 'accepted', { word_label: '豬 ti', payload: { description: 'The photo shows a cow' }, xp_earned: 10 }),
+  row('usage_example', 'published', { word_id: '25d455c1-b75a-4368-9acc-cb92699464f7', word_label: '食 tsia̍h', payload: { exampleText: 'Lí tsia̍h pá buē?' }, xp_earned: 5 }),
+  row('interpretation', 'published', { word_id: 'd0b37eb8-b296-439e-b982-b71d77f19515', word_label: '茶 tê', payload: { meaning: 'What my grandmother poured for every guest' }, xp_earned: 5, score: 0 }),
+  row('correction', 'published', { word_id: '4a22cb5f-c5cb-4967-a2cc-9a9c377fcd80', word_label: '魚 hî', payload: { field: 'romanisation', proposedValue: 'hû' }, xp_earned: 5 }),
+  row('error_flag', 'accepted', { word_id: 'fdd3930e-e64b-4a07-94a1-c01a16fbfbd4', word_label: '豬 ti', payload: { description: 'The photo shows a cow' }, xp_earned: 10 }),
   row('new_word', 'accepted', { word_id: null, payload: { traditional: '囝仔', romanized: 'gín-á', english: 'Child' }, xp_earned: 60 }),
   row('pronunciation_audio', 'removed', { word_label: '狗 káu' }),
   row('pronunciation_audio', 'pending', { word_label: '飯 pn̄g', family: true }),
@@ -94,6 +94,17 @@ one('contribute bottom: every type and status is there', async page => {
   await card(page, 'Vegetables').getByRole('button', { name: /^See all 2/ }).click();
   const text = await mine(page).innerText(), want = ['6 live, 2 waiting for a custodian, 1 kept for checking only, 1 approved, 1 not added, 1 taken down', 'Kept for checking only (not public)', 'Waiting for a custodian', 'Waiting for a check. Not public yet.', 'Live · the community upvoted it', 'Live · score -1', 'Not added', "Custodian's note: We already have this one.", 'Approved', 'Taken down by a checker (not public)', 'Family recording', 'New word', 'Example sentence', 'Meaning', 'Correction', 'Reported problem', 'Lí tsia̍h pá buē?', 'The photo shows a cow', "+70 when it's approved"];
   fail([...want.filter(w => !text.includes(w)).map(w => `missing: ${w}`), /\ball\b.*\blive\b/i.test(await line(page)) && 'it says all are live', wrong('cards', await cards(page).count(), 11)]);
+});
+
+one('contribute bottom: the word\'s photo, or its character', async page => {
+  await asMember(page, mixed); const all = mine(page).getByRole('button', { name: /^Show all/ }); if (await all.isVisible()) await all.click();
+  const bad = [wrong('heading', await page.locator('#mine-title').innerText(), 'Your contributions')];
+  for (const [kind, file] of [['Meaning', 'tea-plain'], ['Correction', 'fish'], ['Reported problem', 'pig']]) await card(page, kind).locator(`.added-photo img[src*="${file}.webp"]`).waitFor({ timeout: 10000 }).catch(() => bad.push(`${kind}: no ${file} photo`));
+  bad.push(wrong('a word without a photo', await card(page, 'Example sentence').locator('.added-photo').innerText(), '食'));
+  const c = card(page, 'Example sentence'), round = async l => (await l.evaluateAll(b => b.map(e => getComputedStyle(e).borderRadius))).join();
+  bad.push(wrong('Delete corners', await round(c.getByRole('button')), '10px')); await c.getByRole('button', { name: /^Delete/ }).click();
+  bad.push(wrong('corners of its question', await round(c.getByRole('alertdialog').getByRole('button')), '10px,10px'));
+  fail(bad);
 });
 
 one('contribute bottom: loading failed, and nothing yet', async page => {

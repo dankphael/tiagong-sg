@@ -78,6 +78,7 @@ export default function ContributePage({ searchParams }) {
 
   const refresh = () => setVersion(v => v + 1);
   const wordName = useMemo(() => Object.fromEntries(apiWords.map(w => [w.id, w.headword?.romanized || w.headword?.traditional])), [apiWords]);
+  const meanings = useMemo(() => Object.fromEntries(apiWords.map(w => [w.id, w.definitions?.[0]?.english])), [apiWords]);
 
   // A word in the member's dialect that has no example sentence yet, for
   // the "Add an example" task.
@@ -149,7 +150,7 @@ export default function ContributePage({ searchParams }) {
             </Link>
           </section>
 
-          <WhatYouAdded rows={mine.submissions} wordName={wordName} onRecord={openRecord}
+          <WhatYouAdded rows={mine.submissions} wordName={wordName} meanings={meanings} onRecord={openRecord}
             retry={() => { setMine(m => ({ ...m, submissions: null })); refresh(); }}
             onDeleted={s => {
               if (s.xp_earned > 0) setXp(x => Math.max(0, x - s.xp_earned));

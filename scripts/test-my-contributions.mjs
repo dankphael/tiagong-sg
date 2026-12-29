@@ -1,4 +1,4 @@
-// node scripts/test-my-contributions.mjs: what "What you've added" on
+// node scripts/test-my-contributions.mjs: what "Your contributions" on
 // /contribute says (src/components/contribute/mine.mjs).
 import assert from "node:assert/strict";
 import { describe, groupMine, heldByDailyLimit, totals, TYPE_LABELS } from "../src/components/contribute/mine.mjs";

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Play, Square } from "lucide-react";
 import { ClockIcon, RecordMicIcon } from "@/components/icons";
@@ -36,10 +36,12 @@ function Status({ s, same }) {
   );
 }
 
-// "What you've added" on /contribute, signed in: three totals, then a card for
+// "Your contributions" on /contribute, signed in: three totals, then a card for
 // each recorded word and each other contribution, newest first. `rows` is
 // null while loading, "failed", or the list from GET /api/contributions.
-export default function WhatYouAdded({ rows, wordName, retry, onRecord, onDeleted }) {
+// `meanings`: each dictionary word's first English meaning, by word id.
+// The consent text and the privacy page send people here by the heading.
+export default function WhatYouAdded({ rows, wordName, meanings, retry, onRecord, onDeleted }) {
   const [playing, play] = useOwnPlayback();
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState(null); // the card showing all its recordings
@@ -49,6 +51,14 @@ export default function WhatYouAdded({ rows, wordName, retry, onRecord, onDelete
   const cards = groupMine(list);
   const sums = list.length ? totals(list) : null;
   const manyDialects = new Set(list.map(s => s.dialect)).size > 1;
+
+  // Recordings come with their photo. The rest look theirs up, and the list of
+  // photos is only fetched for someone who has such a card.
+  const [photoOf, setPhotoOf] = useState(null);
+  const needsPhotos = cards.some(c => !c.voice && c.items[0].word_id);
+  useEffect(() => {
+    if (needsPhotos) import("@/lib/wordPictures.mjs").then(m => setPhotoOf(() => m.wordPicture)).catch(() => {});
+  }, [needsPhotos]);
 
   function showAll() {
     // The button goes, so take the reader to the first new card.
@@ -74,6 +84,7 @@ export default function WhatYouAdded({ rows, wordName, retry, onRecord, onDelete
     const kind = s.family ? "Family recording" : s.type === "pronunciation_audio" && v ? "" : TYPE_LABELS[s.type] || s.type;
     const what = s.type === "pronunciation_audio" ? `Recording of ${v ? [text, v.english].filter(Boolean).join(", ") : text}` : detail || text || TYPE_LABELS[s.type];
     const Photo = v ? "button" : "div";
+    const picture = v ? v.picture : s.word_id && photoOf?.(s.word_id, meanings[s.word_id])?.src;
     const expanded = open === c.key && several;
     return (
       <li key={c.key} className={`added-card${on ? " added-card--on" : ""}${expanded ? " added-card--open" : ""}`} style={{ "--tile": dialects.find(d => d.id === c.dialect)?.color }}>
@@ -81,7 +92,7 @@ export default function WhatYouAdded({ rows, wordName, retry, onRecord, onDelete
           type: "button", onClick: () => play({ key: on ? playing : s.id, clipId: v.clipId, heard: v.heard }),
           "aria-label": [`${on ? "Stop" : "Play"} ${text}`, v.english, manyDialects && nameOf(c.dialect), HEARD[v.heard]].filter(Boolean).join(", "),
         } : { "aria-hidden": true })}>
-          {v?.picture ? <Image src={v.picture} alt="" fill sizes="(max-width: 767px) 46vw, 270px" /> : <i lang="zh-Hant">{/^\p{Script=Han}/u.test(text) ? [...text][0] : "音字"[v || s.type === "pronunciation_audio" ? 0 : 1]}</i>}
+          {picture ? <Image src={picture} alt="" fill sizes="(max-width: 767px) 46vw, 270px" /> : <i lang="zh-Hant">{/^\p{Script=Han}/u.test(text) ? [...text][0] : "音字"[v || s.type === "pronunciation_audio" ? 0 : 1]}</i>}
           {v && <span className="added-play">{on ? <Square size={18} fill="currentColor" /> : <Play size={22} fill="currentColor" />}</span>}
         </Photo>
         <div className="voice-text added-text">
@@ -130,7 +141,7 @@ export default function WhatYouAdded({ rows, wordName, retry, onRecord, onDelete
     <section className="home-block added" aria-labelledby="mine-title" aria-busy={rows === null}>
       <div className="words-head">
         <div>
-          <h2 id="mine-title" ref={title} tabIndex={-1}>What you&apos;ve added</h2>
+          <h2 id="mine-title" ref={title} tabIndex={-1}>Your contributions</h2>
           <p>{rows === null ? "Loading what you've added…"
             : rows === "failed" ? "Couldn't load what you've added. It's still saved."
             : sums ? sums.line

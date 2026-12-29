@@ -1,6 +1,6 @@
 import { CONTRIB_XP, DAILY_SUBMIT_XP_CAP } from "../../data/contribRules.js";
 
-// What "What you've added" says about a member's own contributions, worked
+// What "Your contributions" says about a member's own contributions, worked
 // out from GET /api/contributions. No React, so it can be tested on its own
 // (scripts/test-my-contributions.mjs).
 

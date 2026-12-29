@@ -1480,7 +1480,7 @@ html:has(.edit-form) { scroll-padding-bottom: 7rem; }
   body:has(.edit-form) .tabbar { display: none; }
 }
 
-/* The lower half of /contribute, signed in: "What you've added"
+/* The lower half of /contribute, signed in: "Your contributions"
    (WhatYouAdded.js), "How points add up" (PointsAddUp.js) and "Know a dialect
    really well?" (CustodianApply.js). The cards borrow .voice-grid and
    .voice-photo from the profile. */
