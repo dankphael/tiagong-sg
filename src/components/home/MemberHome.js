@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Play } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { isDraftEntry } from "@/components/ui";
-import { topPronunciation } from "@/components/HearItButton";
+import { topPronunciation } from "@/lib/topVoice";
 import { RecordMicIcon } from "@/components/icons";
 import { isChecked, useCheckStatus } from "@/lib/useCheckStatus";
 import { playClip } from "@/lib/audioPlayback";
