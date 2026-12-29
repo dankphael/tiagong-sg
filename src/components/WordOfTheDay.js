@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Play } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { DraftBadge, isDraftEntry } from "@/components/ui";
-import { topPronunciation } from "@/components/HearItButton";
+import { topPronunciation } from "@/lib/topVoice";
 import { dialects } from "@/data/staticData";
 import { playClip } from "@/lib/audioPlayback";
 
