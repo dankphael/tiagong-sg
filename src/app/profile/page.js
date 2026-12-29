@@ -2,13 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import FamilyLinksCard from "@/components/family/FamilyLinksCard";
 import EditProfile from "@/components/profile/EditProfile";
 import ProfileDialects from "@/components/profile/ProfileDialects";
 import ProfileSettings from "@/components/profile/ProfileSettings";
 import { ProfileHeader, ProfileNumbers, RankPath } from "@/components/profile/ProfileTop";
+import SignedOutProfile from "@/components/profile/SignedOutProfile";
 import VoiceWords, { useVoiceWords } from "@/components/profile/VoiceWords";
 import { dialects } from "@/data/staticData";
 import { useCreditName } from "@/lib/useCreditName";
@@ -72,16 +72,7 @@ export default function ProfilePage() {
       {!ready ? (
         <><h1 className="sr-only">Your profile</h1><div className="me me--wait" aria-hidden /></>
       ) : currentUser ? <MemberProfile key={currentUser.id} /> : (
-        <div className="card profile-out">
-          <h1>{pendingGoogle ? "Almost there" : "Welcome to tiagongSG"}</h1>
-          <p>
-            {pendingGoogle
-              ? "Just a few essentials left to finish setting up your account."
-              : "A language lost is a worldview lost. Sign in to start your dialect learning journey and connect with native speakers across Singapore."}
-          </p>
-          <Link href="/signin?next=/profile" className="btn btn-ink">{pendingGoogle ? "Finish setting up" : "Sign In"}</Link>
-          {authError && <p role="alert" className="credit-name-error">{authError}</p>}
-        </div>
+        <SignedOutProfile finishing={!!pendingGoogle} error={authError} />
       )}
     </div>
   );
