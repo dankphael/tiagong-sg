@@ -1454,6 +1454,7 @@ html:has(.edit-form) { scroll-padding-bottom: 7rem; }
   .voice-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.8rem), 1fr)); gap: 12px; }
   .voice-grid:not(.voice-grid--all) > li:nth-child(n + 7) { display: none; }
   .voice-photo { height: 118px; }
+  .voice-photo i { font-size: 76px; }
   .voice-play { top: 90px; }
   .voice-text { padding-inline: 14px; }
   .voice-more, .voice-more--phone { display: flex; width: 100%; }
