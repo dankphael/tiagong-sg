@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-// Delete on each row of "Your contributions": asks first, then removes the
+// Delete on each card of "What you've added": asks first, then removes the
 // contribution for good, whatever its status (DELETE /api/contributions/[id]).
 const zh = { fontFamily: "var(--font-chinese)", marginRight: 6 };
 const button = { minHeight: 48, padding: "0 16px", borderRadius: "var(--radius-sharp)", fontSize: "1rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit" };

@@ -156,7 +156,7 @@ export default function PrivacyPage() {
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
         <li style={li}><strong>Change your profile</strong> any time in <Link href="/profile">Profile</Link>.</li>
         <li style={li}><strong>Change who can hear you</strong> in <Link href="/profile">Profile</Link>. If you change to No, recordings you&apos;ve already made stop being public too. This doesn&apos;t change recordings other people made through your links. They gave their own answer.</li>
-        <li style={li}><strong>Delete anything you added</strong> in <Link href="/contribute">Contribute</Link>, under &ldquo;Your contributions&rdquo;. This deletes the recording itself, even one we turned down or took down.</li>
+        <li style={li}><strong>Delete anything you added</strong> in <Link href="/contribute">Contribute</Link>, under &ldquo;What you&apos;ve added&rdquo;. This deletes the recording itself, even one we turned down or took down.</li>
         <li style={li}><strong>Turn notifications off</strong> in Profile, or in your phone&apos;s settings.</li>
         <li style={li}><strong>See what we hold, or correct it:</strong> email us.</li>
         <li style={li}><strong>Delete your account and everything in it:</strong> open <Link href="/profile">Profile</Link>, scroll to the bottom and tap &ldquo;Delete my account…&rdquo;. It happens straight away. Can&apos;t sign in? Email us at <ContactLink /> from the address you sign in with, and we&apos;ll do it within 7 days.</li>
@@ -173,7 +173,7 @@ export default function PrivacyPage() {
       <p style={{ ...p, fontWeight: 600, marginBottom: 6 }}>If you&apos;re 13 to 17</p>
       <ul style={{ paddingLeft: 22, margin: "0 0 14px" }}>
         <li style={li}>You can make your own account. Read this page with a parent if anything is unclear.</li>
-        <li style={li}>New recordings you make aren&apos;t public. Only the people checking words can hear them. Any that are already public stay public until you make them private in <Link href="/profile">Profile</Link>, or delete them. You can delete your recordings yourself at any time, under &ldquo;Your contributions&rdquo; in <Link href="/contribute">Contribute</Link>. You or your parent can also ask us to, no questions asked.</li>
+        <li style={li}>New recordings you make aren&apos;t public. Only the people checking words can hear them. Any that are already public stay public until you make them private in <Link href="/profile">Profile</Link>, or delete them. You can delete your recordings yourself at any time, under &ldquo;What you&apos;ve added&rdquo; in <Link href="/contribute">Contribute</Link>. You or your parent can also ask us to, no questions asked.</li>
         <li style={li}>Never share your phone number, school or address with anyone you meet here, and never meet anyone from the site without your parent knowing.</li>
       </ul>
       <p style={p}>
