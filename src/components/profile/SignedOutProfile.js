@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 // /profile for someone who isn't signed in: what signing in gives them, and
-// one Sign in button. The pictures are photos from the dictionary.
+// one button (the header has the plain "Sign in"). The pictures are photos from the dictionary.
 const PHOTOS = ["hawker-centre", "laksa", "tiled-floor"];
 const GIVES = [
   ["read", "Keep your place", "Your saved words, points and streak are there on any phone or computer you sign in on."],
@@ -20,7 +20,7 @@ export default function SignedOutProfile({ finishing, error }) {
           <p>{finishing
             ? "Just a few details left to finish setting up your account."
             : "Sign in with your Google account to make this page yours."}</p>
-          <Link href="/signin?next=/profile" className="btn btn-ink">{finishing ? "Finish setting up" : "Sign in"}</Link>
+          <Link href="/signin?next=/profile" className="btn btn-ink">{finishing ? "Finish setting up" : "Sign in to see your profile"}</Link>
           {error && <p role="alert" className="credit-name-error">{error}</p>}
         </div>
         <div className="out-photos" aria-hidden>
