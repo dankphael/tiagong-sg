@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import { ReportButton } from "@/components/SafetyActions";
 import { playClip as playClipShared } from "@/lib/audioPlayback";
+import { HIDDEN_SCORE_THRESHOLD } from "@/lib/topVoice";
 
 const VARIANT_LABELS = {
   spelling: "Alternative spelling",
@@ -24,13 +25,6 @@ const FIX_LABELS = {
   romanisation: "Custodian's fix, romanisation",
   definition: "Custodian's fix, meaning",
 };
-
-// Variants at or below this net score are collapsed behind a "show hidden"
-// toggle rather than deleted — reversible, so a good entry that gets
-// brigaded is one click from visible again. Custodians can still remove a
-// variant outright (see the Remove action below) for content that needs to
-// come down regardless of vote count.
-export const HIDDEN_SCORE_THRESHOLD = -3;
 
 function variantValue(v) {
   if (v.variant_type === "usage_example") return v.payload?.exampleText;
