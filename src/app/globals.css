@@ -2657,11 +2657,40 @@ html[data-member] .home-guest::before { content: "Loading your page…"; positio
 
 /* Quick Record Studio Page & Live Waveform Recorder */
 .record-showcase {
+  display: block;
   color: var(--folio);
   border-radius: 18px;
   overflow: hidden;
   text-align: center;
+  text-decoration: none;
   box-shadow: 0 8px 24px rgba(27, 21, 17, 0.12);
+}
+.record-showcase--link {
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.record-showcase--link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(27, 21, 17, 0.18);
+}
+.record-showcase--link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+.record-showcase-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(250, 245, 234, 0.16);
+  border: 1px solid rgba(250, 245, 234, 0.35);
+  color: var(--folio);
+  font-weight: 600;
+  transition: background-color 140ms ease;
+}
+.record-showcase--link:hover .record-showcase-cta {
+  background: rgba(250, 245, 234, 0.28);
 }
 .record-showcase-photo {
   position: relative;
