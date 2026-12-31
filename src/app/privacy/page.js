@@ -11,7 +11,7 @@ import { buildMetadata } from "@/lib/pageMetadata";
 // section adapted from ops/community/privacy-children.md to the approved
 // "under 13: no account" design.
 
-const LAST_UPDATED = "28 December 2026";
+const LAST_UPDATED = "31 December 2026";
 
 export const metadata = buildMetadata({
   title: "Privacy",
@@ -25,7 +25,7 @@ const li = { fontSize: "1.0625rem", lineHeight: 1.65, marginBottom: 8 };
 const td = { fontSize: "1rem", lineHeight: 1.5, padding: "10px 12px", borderTop: "1px solid #EBE1CF", verticalAlign: "top", textAlign: "left" };
 
 const KEPT = [
-  ["Your name and email", "From your Google account when you sign in.", "To make your account and sign you in."],
+  ["Your name and email", "From your Google account when you sign in.", "To make your account, sign you in, and occasionally send personal thank-you or community check-in notes to contributors (you can reply any time to opt out)."],
   ["Your month and year of birth", "You choose them when you make an account. We don't ask for the day. If you once typed your age in your profile, we still have it, but we no longer use it.", "To check you're 13 or over, to keep younger members safe, and to show an age group to signed-in members if you're 18 or over."],
   ["What you tell us in your profile", "Username, gender (optional), occupation, the dialects you know and want to learn, how and when you'd like to meet other learners, your town area, interests, a short bio, your family story, your clan association.", "To show your profile and suggest people to learn with."],
   ["Your learning", "Progress, points, streak, saved words, votes.", "To run lessons, games and the leaderboard."],
