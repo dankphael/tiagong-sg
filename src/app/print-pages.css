@@ -213,25 +213,34 @@
 
 /* ── Family links ── */
 .family-page { padding-inline: 20px; }
-.voice-rights { margin-top: 20px; padding: 14px 0 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; font-size: 1rem; color: var(--ink-2); }
+.voice-rights { margin-top: 18px; padding: 14px 16px; border: 1px solid rgba(47, 107, 90, 0.25); border-radius: var(--radius-word-inner); background: #e9f2ef; font-size: 0.9375rem; line-height: 1.55; color: #204c40; }
 
-/* ── Sign in: picture on one half, the form straight on the paper ── */
+/* ── Sign in: full-bleed artwork on left, warm folio card on right ── */
 .signin-split { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100dvh - 64px); }
 .signin-split-art { position: relative; }
 .signin-split-art > div { position: sticky; top: 64px; height: calc(100dvh - 64px); }
 .signin-split-art img { object-fit: cover; }
-.signin-panel { width: 100%; max-width: 480px; margin: 0 auto; padding: 48px 20px; }
-.signin-split .signin-panel { align-self: center; }
-.signin-panel h1 { font-family: var(--font-serif); font-size: 2.125rem; font-weight: 600; line-height: 1.15; }
-.signin-panel--short { padding-top: 20px; }
+.signin-right { display: flex; align-items: center; justify-content: center; padding: 36px 24px 48px; }
+.signin-panel { width: 100%; max-width: 480px; margin: 0 auto; padding: 32px 28px; background: var(--folio); border: 1px solid var(--rule-subtle); border-radius: var(--radius-word); box-shadow: 0 4px 18px rgba(27, 21, 17, 0.06); }
+.signin-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.signin-seal { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--vermilion); border: 2px solid var(--gold-light); color: var(--folio); font-family: var(--font-chinese-display); font-size: 1.5rem; line-height: 1; }
+.signin-panel h1 { font-family: var(--font-serif); font-size: 1.875rem; font-weight: 600; line-height: 1.15; margin: 0; }
+.signin-panel--short { margin: 28px auto; }
 .signin-panel--short h1 { font-size: 1.5rem; margin-bottom: 12px; }
-.signin-lead { margin: 10px 0 0; line-height: 1.6; color: var(--ink-2); }
-.signin-benefits { list-style: none; margin: 18px 0 24px; border-top: 1px solid var(--rule); }
-.signin-benefits li { padding: 10px 0; border-bottom: 1px solid var(--rule-subtle); }
+.signin-lead { margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); }
+.signin-benefits { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.signin-benefits li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--radius-word-inner); background: var(--paper-warm); font-size: 0.9375rem; color: var(--ink); line-height: 1.4; }
+.signin-google-wrap { padding: 4px 0; }
+.signin-consent-drawer { margin-top: 14px; padding: 12px 16px; border: 1px solid var(--rule-subtle); border-radius: var(--radius-word-inner); background: rgba(244, 237, 225, 0.55); font-size: 0.9375rem; }
+.signin-consent-drawer > summary { cursor: pointer; font-weight: 700; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.signin-consent-drawer > summary::-webkit-details-marker { display: none; }
+.signin-consent-drawer > summary::after { content: "▾"; color: var(--vermilion); font-size: 1rem; }
+.signin-consent-drawer[open] > summary::after { content: "▴"; }
 @media (max-width: 767px) {
   .signin-split { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .signin-split-art > div { position: relative; top: 0; height: 150px; }
-  .signin-panel { max-width: none; padding: 24px 20px 32px; }
+  .signin-split-art > div { position: relative; top: 0; height: 180px; }
+  .signin-right { padding: 20px 16px 36px; }
+  .signin-panel { max-width: none; padding: 24px 20px; }
 }
 
 /* ── Legal and reading pages ── */

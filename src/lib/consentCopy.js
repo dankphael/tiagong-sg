@@ -61,7 +61,7 @@ export const CONSENT_COPY = {
       },
       {
         label: { en: "We never", zh: "我们绝不" },
-        text: { en: "sell your voice, use it for adverts, or use it to train commercial voice-cloning AI.", zh: "出售您的声音，也不会拿来做广告，或用来训练模仿人声的商业人工智能（AI）。" },
+        text: { en: "sell your voice or use it for adverts. Recordings are used only for non-commercial Singapore dialect preservation and community language tools (such as speech-to-text and pronunciation aids for seniors).", zh: "出售您的声音或拿来做广告。录音只用于非商业的新加坡方言传承与公益语言工具（如帮助长辈的语音识别与发音辅助）。" },
       },
       {
         label: { en: "Under 18?", zh: "未满 18 岁？" },

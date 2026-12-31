@@ -47,8 +47,9 @@ export default function PrivacyPage() {
       </p>
       <p style={p}>
         <strong>The short version:</strong>{" "}you can use the dictionary and games without an account. If you make one, we
-        keep only what the site needs. We don&apos;t show ads, we don&apos;t sell your data, we don&apos;t use voice
-        recordings to train commercial voice-cloning AI, and we don&apos;t use outside tracking or analytics.
+        keep only what the site needs. We don&apos;t show ads, we don&apos;t sell your data, we use voice recordings only
+        for non-commercial dialect preservation and community language tools for Singaporeans (such as speech-to-text and
+        pronunciation aids for seniors), and we don&apos;t use outside tracking or analytics.
       </p>
 
       <h2 style={h2}>Without an account</h2>
