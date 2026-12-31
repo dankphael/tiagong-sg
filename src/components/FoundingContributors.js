@@ -4,9 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-// "Founding Contributors": the first 10 members with a public recording.
-// Shown beside the boards until the places fill (CMO elder-first copy,
-// section 4). Renders nothing if the list can't load.
+// All-Time Top Contributors (ranked by total public contributions).
+// Renders nothing if the list can't load.
 export function useFounders() {
   const [data, setData] = useState(null);
   useEffect(() => {
@@ -23,34 +22,37 @@ export function useFounders() {
 export default function FoundingContributors({ data, compact = false }) {
   if (!data) return null;
   const places = data.places || 10;
-  const founders = data.founders.slice(0, places);
-  const open = places - founders.length;
-  const full = open <= 0;
+  const top = data.founders.slice(0, places);
 
   return (
     <section className={`founders${compact ? " founders--compact" : ""}`} aria-labelledby="founders-title">
       <div className="founders-art">
         <Image src="/images/leaderboard-founding-voices.webp" fill sizes="(max-width: 767px) 100vw, 480px"
-          alt="A brass microphone beside an open blank ledger notebook and kopi cup waiting for founding speakers" />
+          alt="A brass microphone beside an open ledger notebook and kopi cup celebrating top contributors" />
       </div>
       <div>
-        <h2 id="founders-title">{full ? "Our first 10 Founding Contributors" : "Founding Contributors"}</h2>
-        {full ? <p>Thank you.</p> : (
-          <p>
-            <strong>{open} of {places} places open.</strong> The first {places} members with a public recording become Founding Contributors. Your name (or nickname) stays here for good.
-          </p>
-        )}
-        {founders.length > 0 && (
+        <h2 id="founders-title">All-Time Top Contributors</h2>
+        <p>
+          The members who have shared the most public recordings, words, examples, and corrections on tiagongSG.
+        </p>
+        {top.length > 0 ? (
           <ol className="founders-names">
-            {founders.map((f, i) => <li key={i}>{f.userId ? <Link prefetch={false} href={`/member/${f.userId}`}>{f.name}</Link> : f.name}</li>)}
+            {top.map((f, i) => (
+              <li key={i}>
+                {f.userId ? <Link prefetch={false} href={`/member/${f.userId}`}>{f.name}</Link> : f.name}
+                {typeof f.count === "number" && <span style={{ color: "var(--ink-3)", fontWeight: 400 }}> ({f.count})</span>}
+              </li>
+            ))}
           </ol>
+        ) : (
+          <p>Be the first to contribute a recording or word.</p>
         )}
-        {!compact && !full && (
-          <p>A place goes to any member with at least one public recording. A recording made through your family link counts if it&apos;s credited to your name. One place per person. You can change or remove your name any time from your profile.</p>
+        {!compact && (
+          <p>Every public recording, new word, usage example, and correction counts toward your all-time total. You can change or hide your public name any time in your profile.</p>
         )}
         {compact
-          ? <Link href="/community/leaderboard?board=builders&period=all" className="btn-text-rule">See all-time contributors</Link>
-          : !full && <Link href="/contribute?mode=record" className="btn btn-rule">Record a word →</Link>}
+          ? <Link href="/community/leaderboard?board=builders&period=all" className="btn-text-rule">See full all-time leaderboard</Link>
+          : <Link href="/contribute?mode=record" className="btn btn-rule">Contribute a word →</Link>}
       </div>
     </section>
   );
