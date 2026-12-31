@@ -9,12 +9,12 @@ const TABS = [
   ["/community/leaderboard", "Leaderboard"],
 ];
 
-// The three Community sections as links (each has its own URL, so a tab can
-// be shared or bookmarked), on the masthead's rule.
+// The three Community sections as pill links (each has its own URL, so a tab
+// can be shared or bookmarked).
 export default function CommunityTabs() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Community sections" className="tabs community-tabs">
+    <nav aria-label="Community sections" className="kampung-tabs">
       {TABS.map(([href, label]) => {
         const active = pathname === href;
         return (
