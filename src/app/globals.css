@@ -787,7 +787,7 @@ h1, h2 { text-wrap: balance; }
 
 /* "Can you say this?": photo, word, record button. In the order they are
    read out: the button comes before the two small links. */
-.say-panel { display: grid; grid-template-columns: minmax(0, min(23rem, 38%)) minmax(0, 1fr) auto; grid-template-rows: 1fr auto; min-height: 390px; border-radius: var(--radius-word); overflow: hidden; background: var(--tile, var(--ink-2)); color: var(--folio); scroll-margin-top: 80px; }
+.say-panel { position: relative; display: grid; grid-template-columns: minmax(0, min(23rem, 38%)) minmax(0, 1fr) auto; grid-template-rows: 1fr auto; min-height: 390px; border-radius: var(--radius-word); overflow: hidden; background: var(--tile, var(--ink-2)); color: var(--folio); scroll-margin-top: 80px; }
 .say-panel-photo { position: relative; grid-row: 1 / 3; display: grid; place-items: center; min-height: 200px; background: rgba(27, 21, 17, 0.2); }
 .say-panel-photo img { object-fit: cover; }
 .say-panel-photo > span { font-family: var(--font-chinese); font-size: 10rem; line-height: 1; opacity: 0.45; }
@@ -802,15 +802,16 @@ h1, h2 { text-wrap: balance; }
 .say-panel-note { margin-top: 8px; font-size: 1.0625rem; line-height: 1.4; }
 .say-panel-note svg { display: inline; vertical-align: -3px; }
 .say-panel-mic { grid-column: 3; grid-row: 1 / 3; align-self: center; margin: 24px 48px 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; color: inherit; font-size: 1.25rem; font-weight: 700; text-align: center; text-decoration: none; }
-.say-panel-mic > span:first-child { display: grid; place-items: center; width: 172px; height: 172px; border: 8px solid var(--folio); border-radius: 50%; background: var(--vermilion); }
-.say-panel-mic:hover > span:first-child { background: var(--vermilion-hover); }
+.say-panel a.say-panel-mic::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.say-panel-mic > span:first-child { display: grid; place-items: center; width: 172px; height: 172px; border: 8px solid var(--folio); border-radius: 50%; background: var(--vermilion); transition: background-color 140ms ease, transform 140ms ease; }
+.say-panel-mic:hover > span:first-child { background: var(--vermilion-hover); transform: scale(1.03); }
 /* On Hokkien red the red button would disappear, so it turns around. */
 .say-panel--hokkien .say-panel-mic > span:first-child { background: var(--folio); color: var(--vermilion); }
 .say-panel--hokkien .say-panel-mic:hover > span:first-child { background: var(--paper); }
 .say-panel + .desk-section { border-top: 0; padding-bottom: 14px; }
 .say-panel-mic:focus-visible { outline: 3px solid var(--folio); outline-offset: 8px; border-radius: var(--radius-word); }
 .say-panel-links { grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; gap: 0 28px; padding: 0 12px 24px 40px; }
-.say-panel-links button { min-height: 44px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.0625rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.say-panel-links button { position: relative; z-index: 2; min-height: 44px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.0625rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .say-panel-links button:hover { text-decoration-thickness: 2px; }
 .say-panel-links button:focus-visible { outline: 3px solid var(--folio); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
