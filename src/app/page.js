@@ -39,21 +39,28 @@ function CommunityStrip() {
 
   return (
     <section className="colophon" aria-labelledby="news-title">
-      <h2 id="news-title" className="colophon-label">Just happened</h2>
+      <div className="colophon-head">
+        <h2 id="news-title" className="colophon-label">
+          <span className="colophon-dot" aria-hidden />
+          Just happened
+        </h2>
+        <Link href="/community" className="colophon-more">Community ledger →</Link>
+      </div>
       <ul className="colophon-list">
         {activity.map((item, i) => {
           const Row = item.userId ? Link : "span";
           return (
             <li key={i}>
-              <Row {...(item.userId ? { href: `/member/${item.userId}`, prefetch: false } : {})}>
-                {/* The name the member chose to show: first name unless they changed it. */}
-                <span><strong>{item.name}</strong> {item.label.replace(" tiagongSG", "")} {shortDate(item.at)}</span>
+              <Row className="colophon-item" {...(item.userId ? { href: `/member/${item.userId}`, prefetch: false } : {})}>
+                <span className="colophon-text">
+                  <strong>{item.name}</strong> {item.label.replace(" tiagongSG", "")}
+                </span>
+                <time className="colophon-date">{shortDate(item.at)}</time>
               </Row>
             </li>
           );
         })}
       </ul>
-      <Link href="/community" className="btn-text-rule">Community ledger →</Link>
     </section>
   );
 }
