@@ -1940,39 +1940,615 @@ html[data-member] .home-guest::before { content: "Loading your page…"; positio
 .page-aside { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--rule); line-height: 1.6; color: var(--ink-2); }
 .lacquer-band-inner > p { color: var(--on-dark-muted); font-size: 1.0625rem; line-height: 1.7; }
 
-/* Community: a counts strip across the page, then 7 columns and 5 */
-/* Few enough to wrap at the Largest text, so none is ever off to the side. */
+/* Community: Warm Social Kampung Feed + People & Leaderboard */
 :is(.community, .page-sheet) > .tabs, .board-head, .board-head .tabs, .people-toolbar .tabs { flex-wrap: wrap; }
 .board-head .tabs { flex: none; }
-.community h2:not(.stamp) { font-family: var(--font-serif); font-weight: 600; font-size: 1.5rem; line-height: 1.2; }
+.community h2:not(.stamp) { font-family: var(--font-serif); font-weight: 600; font-size: 1.375rem; line-height: 1.2; }
 .community p { line-height: 1.6; color: var(--ink-2); }
-.coverage { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(9.5rem, 18%), 1fr)); list-style: none; margin-top: 8px; border-block: 1px solid var(--rule); }
-.coverage li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 10px; padding: 14px 16px; border-left: 1px solid var(--rule); }
-.coverage li:first-child { padding-left: 0; border-left: 0; }
-.coverage-seal { grid-row: 1 / 3; align-self: center; font-family: var(--font-chinese-display); font-size: 2.5rem; line-height: 1; }
-.coverage-name { font-weight: 600; }
-.coverage-count { font-variant-numeric: tabular-nums; color: var(--ink-2); }
-.coverage .progress { grid-column: 1 / -1; display: block; margin-top: 10px; }
-.progress > span { display: block; }
-.sprint-line { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
-.sprint-line > div { flex: 1; min-width: 0; }
-.sprint-line div > span:not(.progress) { font-variant-numeric: tabular-nums; color: var(--ink-3); white-space: nowrap; }
-.sprint-line .progress { display: block; margin-top: 8px; }
-.sprint-line > .btn { flex: none; }
-.broadsheet { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: 32px; }
-.broadsheet > div:first-child { padding-right: 32px; }
-.broadsheet > div + div { padding-left: 32px; border-left: 1px solid var(--rule); }
-.broadsheet section + section { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
-.broadsheet .tabs { flex-wrap: wrap; margin-bottom: 0; }
-.broadsheet .tabs + .ledger, .broadsheet .tabs + p + .ledger { border-top: 0; }
-.broadsheet h2 + :is(p, .ledger) { margin-top: 8px; }
-.broadsheet .ledger-row a:not(.btn-text-rule) { color: var(--ink); font-weight: 600; text-decoration: none; }
-.broadsheet .ledger-row a.ledger-main { font-weight: 400; }
-.broadsheet .ledger-row a:hover { color: var(--vermilion); }
-.voices-list [lang] { font-family: var(--font-chinese); font-size: 1.1875rem; }
-.voices-list .btn-text-rule { flex: none; }
-.log .ledger-row { min-height: 48px; padding: 8px 0; color: var(--ink-2); }
-.log time { flex: none; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* Kampung Hero Banner (shared across Happening, People, Leaderboard) */
+.kampung-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  align-items: stretch;
+  background: var(--folio);
+  border: 1px solid var(--rule-subtle);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  margin: 20px 0 28px;
+}
+.kampung-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 32px;
+}
+.kampung-hero .kampung-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+.kampung-hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3.2vw, 2.375rem);
+  line-height: 1.12;
+  color: var(--ink);
+}
+.kampung-title-zh {
+  font-family: var(--font-chinese-display);
+  font-weight: 400;
+  color: var(--vermilion);
+}
+.kampung-hero-sub {
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.kampung-hero-art {
+  position: relative;
+  min-height: 240px;
+  background: var(--paper);
+}
+.kampung-hero-art img {
+  object-fit: cover;
+  object-position: center 45%;
+}
+.kampung-hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--folio) 0%, rgba(250, 245, 234, 0) 20%);
+  pointer-events: none;
+}
+
+/* Pill Navigation inside Kampung Hero */
+.kampung-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  margin-top: 6px;
+  padding: 4px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+.kampung-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.kampung-tabs a:hover {
+  color: var(--ink);
+  background: rgba(27, 21, 17, 0.06);
+}
+.kampung-tabs a.active {
+  background: var(--lacquer);
+  color: var(--on-dark);
+}
+
+/* Circular Dialect Story Rings */
+.kampung-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.kampung-stories-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.kampung-stories-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+}
+.kampung-clear-filter {
+  border: 1px solid var(--rule);
+  background: var(--folio);
+  color: var(--vermilion);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.kampung-clear-filter:hover {
+  border-color: var(--vermilion);
+}
+.kampung-stories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 24px;
+}
+.kampung-story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+.kampung-story:hover {
+  transform: translateY(-2px);
+  background: rgba(27, 21, 17, 0.04);
+}
+.kampung-story.is-active {
+  background: var(--folio);
+  box-shadow: 0 0 0 2px var(--lacquer);
+}
+.kampung-ring {
+  width: 68px;
+  height: 68px;
+  padding: 4px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+}
+.kampung-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--folio);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-chinese-display);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.kampung-story-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.kampung-story-count {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  margin-top: -2px;
+}
+
+/* 3-Column Social Feed Grid */
+.kampung-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.kampung-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.kampung-card {
+  background: var(--folio);
+  border: 1px solid var(--rule-subtle);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(27, 21, 17, 0.04);
+}
+.kampung-card--media {
+  padding: 0;
+  overflow: hidden;
+}
+.kampung-card-banner {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: var(--paper-warm);
+  overflow: hidden;
+}
+.kampung-card-banner img {
+  object-fit: cover;
+}
+.kampung-card-banner--elder img {
+  object-position: center 28%;
+}
+.kampung-card-body {
+  padding: 20px;
+}
+.kampung-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.kampung-card-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.kampung-card-eyebrow--gold { color: var(--gold-light); }
+.kampung-card-eyebrow--ochre { color: var(--dialect-hakka); }
+.kampung-card-eyebrow--jade { color: var(--jade); }
+.kampung-card-note {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+.kampung-empty {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+}
+.kampung-card-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--vermilion);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kampung-card-link:hover { color: var(--vermilion-hover); }
+.kampung-card-link--jade { color: var(--jade); }
+.kampung-card-link--jade:hover { color: var(--ink); }
+
+/* Starter Sprint Vermilion Card */
+.kampung-sprint {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: var(--folio);
+}
+.kampung-sprint .kampung-sprint-title {
+  color: var(--folio);
+  font-size: 1.375rem;
+}
+.kampung-sprint .kampung-sprint-sub {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: rgba(250, 245, 234, 0.88);
+}
+.kampung-sprint-bar {
+  height: 10px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: rgba(27, 21, 17, 0.28);
+  overflow: hidden;
+}
+.kampung-sprint-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gold-light);
+}
+.kampung-sprint-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--folio);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+.kampung-sprint-cta:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Voices Needed Now Card */
+.kampung-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.kampung-pills button {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-subtle);
+  background: var(--paper);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kampung-pills button:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.kampung-pills button.is-active {
+  background: var(--lacquer);
+  border-color: var(--lacquer);
+  color: var(--on-dark);
+}
+.kampung-voice-list {
+  list-style: none;
+}
+.kampung-voice-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px solid var(--rule-subtle);
+}
+.kampung-voice-badge {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--folio);
+  font-family: var(--font-chinese-display);
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+}
+.kampung-voice-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ink);
+}
+.kampung-voice-main:hover .kampung-voice-word {
+  color: var(--vermilion);
+}
+.kampung-voice-word {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.kampung-voice-word [lang] {
+  font-family: var(--font-chinese);
+  font-size: 1.0625rem;
+}
+.kampung-voice-rom {
+  font-family: var(--font-roman);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.kampung-voice-en {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  line-height: 1.35;
+}
+.kampung-voice-cta {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.kampung-voice-cta:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* All-Time Top Contributors List */
+.kampung-rank-list {
+  list-style: none;
+  margin-top: 12px;
+}
+.kampung-rank-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--rule-subtle);
+  font-size: 0.9375rem;
+}
+.kampung-rank-num {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--paper-warm);
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+}
+.kampung-rank-row:first-child .kampung-rank-num {
+  background: #f3e3bd;
+  color: var(--dialect-hakka);
+}
+.kampung-rank-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.kampung-rank-name a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.kampung-rank-name a:hover {
+  color: var(--vermilion);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kampung-rank-pill {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e9f2ef;
+  color: var(--jade);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Just Happened (Kampung Log) */
+.kampung-member-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--rule-subtle);
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.kampung-log-list {
+  list-style: none;
+}
+.kampung-log-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 1px solid var(--rule-subtle);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.kampung-log-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--jade);
+  transform: translateY(-1px);
+}
+.kampung-log-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.45;
+}
+.kampung-log-text a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.kampung-log-text a:hover {
+  color: var(--vermilion);
+}
+.kampung-log-row time {
+  flex: none;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* This Week's Builders Dark Lacquer Card */
+.kampung-builders {
+  background: var(--lacquer);
+  border-color: var(--lacquer);
+  color: var(--on-dark);
+}
+.kampung-builders h2 {
+  color: var(--folio);
+}
+.kampung-reset-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(241, 228, 204, 0.12);
+  color: var(--on-dark-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.kampung-builder-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kampung-builder-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--lacquer-2);
+  border: 1px solid var(--rule-on-dark);
+}
+.kampung-builder-medal {
+  flex: none;
+  min-width: 24px;
+  text-align: center;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+.kampung-builder-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+.kampung-builder-name a,
+.kampung-builder-name span {
+  color: var(--folio);
+  text-decoration: none;
+}
+.kampung-builder-name a:hover {
+  color: var(--gold-light);
+}
+.kampung-builder-pts {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  font-variant-numeric: tabular-nums;
+}
+.kampung-builders .kampung-builders-empty {
+  color: var(--on-dark-muted);
+  font-size: 0.9375rem;
+}
+.kampung-builders .last-week {
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  color: var(--on-dark-muted);
+}
+.kampung-builders .last-week a {
+  color: var(--folio);
+}
+.kampung-builders-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kampung-builders-link:hover {
+  color: var(--folio);
+}
+
 .last-week a, .founders a:not(.btn, .btn-text-rule), .board-table a, .board-voices a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
 .founders-art { position: relative; aspect-ratio: 2 / 1; border-radius: var(--radius-sharp); overflow: hidden; }
 .founders--compact .founders-art { margin-bottom: 16px; }
@@ -2033,10 +2609,17 @@ html[data-member] .home-guest::before { content: "Loading your page…"; positio
   .desk-ribbon { flex-wrap: wrap; }
   .learn-plate { grid-template-columns: 120px 1fr; gap: 16px; }
   .phrase-word { width: 200px; }
+  .kampung-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .kampung-hero { grid-template-columns: minmax(0, 1fr); }
+  .kampung-hero-art { order: -1; min-height: 0; aspect-ratio: 16 / 9; }
+  .kampung-hero-art::after { background: linear-gradient(0deg, var(--folio) 0%, rgba(250, 245, 234, 0) 24%); }
+  .kampung-hero-copy { align-items: center; text-align: center; padding: 20px 20px 24px; }
 }
 @media (max-width: 767px) {
   .page-sheet, .study-desk { padding-inline: 20px; }
-  .learn-grid, .welcome-split, .broadsheet, .people-door, .people-list, .founders:not(.founders--compact) { grid-template-columns: minmax(0, 1fr); }
+  .learn-grid, .welcome-split, .kampung-grid, .people-door, .people-list, .founders:not(.founders--compact) { grid-template-columns: minmax(0, 1fr); }
   .learn-grid { margin-top: -16px; }
   .learn-plate { grid-template-columns: 96px 1fr; padding: 18px 0; }
   .learn-plate-desc { font-size: 1rem; }
@@ -2060,15 +2643,10 @@ html[data-member] .home-guest::before { content: "Loading your page…"; positio
   .phrase-row { flex-wrap: wrap; gap: 0 12px; }
   .phrase-word { flex: 1; width: auto; }
   .phrase-row .ledger-main { order: 3; flex: 1 0 100%; }
-  .coverage { grid-template-columns: 1fr; border-bottom: 0; }
-  .coverage li, .coverage li:first-child { grid-template-columns: 2rem 1fr auto; padding: 10px 0 0; border-left: 0; }
-  .coverage-seal { grid-row: auto; font-size: 1.625rem; }
-  .coverage .progress { margin-top: 8px; }
-  .sprint-line { flex-direction: column; align-items: stretch; }
-  .sprint-line > div { flex: none; }
-  .broadsheet { margin-top: 24px; }
-  .broadsheet > div:first-child { padding-right: 0; }
-  .broadsheet > div + div { margin-top: 28px; padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .kampung-hero { margin: 14px 0 20px; border-radius: 16px; }
+  .kampung-stories { gap: 12px 14px; }
+  .kampung-ring { width: 58px; height: 58px; }
+  .kampung-ring-inner { font-size: 1.5rem; }
   .board-dialect > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .board-table :is(th, td) { padding-right: 10px; }
   .people-door { gap: 20px; }
