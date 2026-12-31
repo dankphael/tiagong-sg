@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Trash2 } from "lucide-react";
+import { Trash2, X, Sparkles, CheckCircle2 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
+import { dialects } from "@/data/staticData";
 import { useModalA11y } from "@/lib/useModalA11y";
 import AudioRecorder from "@/components/AudioRecorder";
 import { isSyntheticWordId } from "@/lib/wordId";
@@ -20,21 +21,15 @@ const CORRECTION_FIELDS = [
   ["usage_context", "Usage context"],
 ];
 
-// Every type this modal handles except 'error_flag' publishes instantly —
-// see api/contributions/route.js — and is added as a variant alongside the
-// existing entry rather than replacing it (db/schema.sql: word_variants).
 const INSTANT_PUBLISH_TYPES = ["correction", "usage_example", "pronunciation_audio", "interpretation"];
 
 // Single modal handling 'correction', 'usage_example', 'interpretation',
 // 'pronunciation_audio', and 'error_flag' submissions against an existing
-// dictionary word. New-word submissions are handled by the /contribute page
-// form instead, since they still go through custodian review rather than
-// publishing instantly.
+// dictionary word.
 export default function ContributionModal({ word, type, onClose }) {
   const router = useRouter();
   const { currentUser, showToast, refreshOverlay } = useApp();
   const giveXp = useContribXpFeedback();
-  // Their recording goes to the checkers only (lib/voice.js); AudioRecorder says so.
   const privateVoice = type === "pronunciation_audio" && !!currentUser?.voicePrivate;
   const [field, setField] = useState("definition");
   const [proposedValue, setProposedValue] = useState("");
@@ -45,7 +40,7 @@ export default function ContributionModal({ word, type, onClose }) {
   const [contextNote, setContextNote] = useState("");
   const [reason, setReason] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [audioClip, setAudioClip] = useState(null); // { base64, mimeType, durationMs }
+  const [audioClip, setAudioClip] = useState(null);
   const [existingRec, setExistingRec] = useState(null);
   const [deletingRec, setDeletingRec] = useState(false);
 
@@ -86,12 +81,12 @@ export default function ContributionModal({ word, type, onClose }) {
     }
   }
 
-  // Focus the panel, not its first link: that is far down the consent note,
-  // so the form opened half scrolled.
   const { containerRef, titleId } = useModalA11y(onClose, { active: !!word, focusPanel: true });
 
   if (!word) return null;
 
+  const dialectObj = dialects.find(d => d.id === word.dialect);
+  const accentColor = dialectObj?.color || "var(--lacquer)";
   const title = type === "correction" ? "Suggest an Edit"
     : type === "usage_example" ? "Add a Usage Example"
     : type === "pronunciation_audio" ? "Add a Pronunciation"
@@ -102,8 +97,6 @@ export default function ContributionModal({ word, type, onClose }) {
     if (!currentUser) {
       showToast("Sign in to contribute", "error");
       onClose();
-      // From the dictionary: back to this word, with this form open. Learn and
-      // Contribute open this form too, so from there: back to the same page.
       const { pathname, search } = window.location;
       const back = pathname === "/dictionary" && word.wordId ? `/dictionary?word=${encodeURIComponent(word.wordId)}&add=${type}` : pathname + search;
       router.push("/signin?next=" + encodeURIComponent(back));
@@ -130,11 +123,6 @@ export default function ContributionModal({ word, type, onClose }) {
       payload = { description: description.trim() };
     }
 
-    // A custodian reviewing this in the queue can only look up the current
-    // entry by word_id in public/dictionary.json — that lookup misses both
-    // game-flashcard flags (no wordId at all) and static/community dictionary
-    // cards (a synthetic wordId, see src/lib/wordId.js), so give the reviewer
-    // a snapshot of what the submitter actually saw.
     if (!word.wordId || isSyntheticWordId(word.wordId)) {
       payload.snapshot = { phrase: word.phrase, chinese: word.chinese, meaning: word.meaning, romanisation: word.romanisation };
       payload.source = { gameMode: word.gameMode, category: word.category, staticSource: word.staticSource };
@@ -183,130 +171,168 @@ export default function ContributionModal({ word, type, onClose }) {
     return "";
   }
 
+  const submitDisabled = submitting || (type === "pronunciation_audio" && !audioClip);
+
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 105, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px, 4vw, 24px)" }}
-      onClick={onClose}>
-      <div ref={containerRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}
-        style={{ background: "var(--folio)", borderRadius: "var(--radius-sharp)", padding: "clamp(20px, 5vw, 32px)", maxWidth: 460, width: "100%", maxHeight: "85vh", overflowY: "auto", outline: "none" }}
-        onClick={e => e.stopPropagation()}>
-        <div id={titleId} style={{ fontFamily: "var(--font-serif)", fontSize: "1.375rem", color: "#1B1511", marginBottom: 4 }}>{title}</div>
-        <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 8 }}>{word.phrase} · {word.meaning}</div>
-        {type !== "error_flag" && !privateVoice && (
-          <div style={{ fontSize: "1rem", color: "var(--ink-2)", borderTop: "1px solid var(--rule)", paddingTop: 10, marginBottom: 16 }}>
-            This goes live right away, added alongside the existing entry — it doesn&apos;t replace it. The community votes on it from there; a custodian can still remove anything that shouldn&apos;t be up.
+    <div className="contrib-scrim" onClick={onClose}>
+      <div
+        ref={containerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        className="contrib-modal"
+        onClick={e => e.stopPropagation()}
+      >
+        {/* Dialect-coloured heritage header */}
+        <header className="contrib-head" style={{ background: accentColor }}>
+          <div className="contrib-head-top">
+            <span id={titleId} className="contrib-head-eyebrow">
+              {title}{dialectObj ? ` · ${dialectObj.name}` : ""}
+            </span>
+            <button type="button" className="contrib-close" onClick={onClose} aria-label="Close">
+              <X size={18} aria-hidden="true" />
+            </button>
           </div>
-        )}
-
-        {type === "interpretation" && (
-          <>
-            <label htmlFor="cm-meaning" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>What does this word mean to you?</label>
-            <textarea id="cm-meaning" value={meaning} onChange={e => setMeaning(e.target.value)} rows={3}
-              placeholder="How your family or your community uses it — even if it differs from the entry above"
-              className="input" style={{ marginBottom: 16, resize: "vertical", padding: 12 }} />
-          </>
-        )}
-
-        {type === "correction" && (
-          <>
-            <label htmlFor="cm-field" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Which part would you change?</label>
-            <select id="cm-field" value={field} onChange={e => setField(e.target.value)} className="input" style={{ height: 44, marginBottom: 16 }}>
-              {CORRECTION_FIELDS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-            </select>
-            <label htmlFor="cm-proposed-value" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Your proposed value</label>
-            <input id="cm-proposed-value" type="text" value={proposedValue} onChange={e => setProposedValue(e.target.value)}
-              placeholder={currentFieldValue() ? `Current: ${currentFieldValue()}` : "Enter your proposed value"}
-              className="input" style={{ marginBottom: 16 }} />
-          </>
-        )}
-
-        {type === "usage_example" && (
-          <>
-            <label htmlFor="cm-example-text" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Example sentence</label>
-            <textarea id="cm-example-text" value={exampleText} onChange={e => setExampleText(e.target.value)} rows={2}
-              placeholder="e.g. how this word is used in a real sentence"
-              className="input" style={{ marginBottom: 16, resize: "vertical", padding: 12 }} />
-            <label htmlFor="cm-translation" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Translation (optional)</label>
-            <input id="cm-translation" type="text" value={translation} onChange={e => setTranslation(e.target.value)} className="input" style={{ marginBottom: 16 }} />
-          </>
-        )}
-
-        {type === "pronunciation_audio" && (
-          existingRec ? (
-            <div style={{ padding: "14px 16px", borderRadius: "var(--radius-word-inner)", background: "var(--paper)", border: "1px solid var(--rule-subtle)", marginBottom: 16 }}>
-              <div style={{ fontWeight: 700, color: "#1B1511", marginBottom: 6 }}>You&apos;ve already recorded this word</div>
-              <p style={{ fontSize: "0.875rem", color: "#5E4F3E", lineHeight: 1.5, margin: "0 0 12px" }}>
-                Each person can submit one recording per word listing. Delete your existing recording below if you&apos;d like to replace it.
-              </p>
-              {existingRec.audioClipId && (
-                <audio controls src={`/api/audio/${existingRec.audioClipId}`} style={{ width: "100%", height: 42, marginBottom: 10 }} />
-              )}
-              {existingRec.id && (
-                <button
-                  type="button"
-                  onClick={handleDeleteExisting}
-                  disabled={deletingRec}
-                  className="btn btn-rule"
-                  style={{ width: "100%", color: "#A3271F", borderColor: "rgba(163, 39, 31, 0.35)", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6 }}
-                >
-                  <Trash2 size={15} aria-hidden="true" />
-                  {deletingRec ? "Deleting…" : "Delete & record again"}
-                </button>
-              )}
+          <div className="contrib-head-word">
+            {word.chinese && (
+              <span className="contrib-head-zh" lang="zh-Hant">{word.chinese}</span>
+            )}
+            <div className="contrib-head-meta">
+              {word.phrase && <span className="contrib-head-rom romanized">{word.phrase}</span>}
+              {word.meaning && <span className="contrib-head-en">{word.meaning}</span>}
             </div>
-          ) : (
-            <>
-              <AudioRecorder onAudioReady={setAudioClip} onClear={() => setAudioClip(null)} />
-              <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", margin: "10px 0 0" }}>
-                Say it the way your family does. <Link href="/how-we-write" target="_blank">How we write dialects</Link>
-              </p>
-            </>
-          )
-        )}
+          </div>
+        </header>
 
-        {type === "error_flag" && (
-          <>
-            <label htmlFor="cm-description" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>What&apos;s wrong with this entry?</label>
-            <textarea id="cm-description" value={description} onChange={e => setDescription(e.target.value)} rows={3}
-              placeholder="Describe the issue you noticed..."
-              className="input" style={{ marginBottom: 16, resize: "vertical", padding: 12 }} />
-          </>
-        )}
+        {/* Clean action-first body */}
+        <div className="contrib-body">
+          {type !== "error_flag" && type !== "pronunciation_audio" && (
+            <p className="contrib-lead">
+              Published right away alongside the existing entry — community votes decide the top version.
+            </p>
+          )}
 
-        <details className="flow-more" style={{ marginBottom: 20 }}>
-          <summary>More details (optional)</summary>
-        {type !== "error_flag" && (
-          <>
-            <label htmlFor="cm-context-note" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Context note (optional)</label>
-            <input id="cm-context-note" type="text" value={contextNote} onChange={e => setContextNote(e.target.value)}
-              placeholder={`e.g. "This is how my grandma from Penang says it"`}
-              className="input" style={{ marginBottom: 16 }} />
-          </>
-        )}
+          {type === "interpretation" && (
+            <div className="contrib-fields">
+              <label htmlFor="cm-meaning" className="contrib-label">What does this word mean to you?</label>
+              <textarea id="cm-meaning" value={meaning} onChange={e => setMeaning(e.target.value)} rows={3}
+                placeholder="How your family or community uses it — even if it differs from the entry above"
+                className="input contrib-input" />
+            </div>
+          )}
 
-        <label htmlFor="cm-reason" style={{ display: "block", fontSize: "0.875rem", color: "#5E4F3E", fontWeight: 600, marginBottom: 8 }}>Why do you think this is right? (optional)</label>
-        <textarea id="cm-reason" value={reason} onChange={e => setReason(e.target.value)} rows={2}
-          placeholder={type === "error_flag" ? "Any evidence or background that helps a custodian review this" : "Any evidence or background that helps others judge this"}
-          className="input" style={{ marginBottom: 4, resize: "vertical", padding: 12 }} />
+          {type === "correction" && (
+            <div className="contrib-fields">
+              <label htmlFor="cm-field" className="contrib-label">Which part would you change?</label>
+              <select id="cm-field" value={field} onChange={e => setField(e.target.value)} className="input contrib-input">
+                {CORRECTION_FIELDS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              </select>
+              <label htmlFor="cm-proposed-value" className="contrib-label">Your proposed value</label>
+              <input id="cm-proposed-value" type="text" value={proposedValue} onChange={e => setProposedValue(e.target.value)}
+                placeholder={currentFieldValue() ? `Current: ${currentFieldValue()}` : "Enter your proposed value"}
+                className="input contrib-input" />
+            </div>
+          )}
 
-        </details>
+          {type === "usage_example" && (
+            <div className="contrib-fields">
+              <label htmlFor="cm-example-text" className="contrib-label">Example sentence</label>
+              <textarea id="cm-example-text" value={exampleText} onChange={e => setExampleText(e.target.value)} rows={2}
+                placeholder="e.g. how this word is used in a real sentence"
+                className="input contrib-input" />
+              <label htmlFor="cm-translation" className="contrib-label">Translation (optional)</label>
+              <input id="cm-translation" type="text" value={translation} onChange={e => setTranslation(e.target.value)} className="input contrib-input" />
+            </div>
+          )}
 
-        {CONTRIB_XP[type] && (
-          <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", margin: "0 0 16px" }}>
-            {CONTRIB_XP[type].now > 0 && <>Earns <strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].now} points</strong> now{privateVoice ? "" : " and "}</>}
-            {!privateVoice && <><strong style={{ color: "#2F6B5A" }}>+{CONTRIB_XP[type].confirmed} points</strong> {type === "error_flag" ? "if a custodian confirms the problem" : "when someone upvotes it"}</>}.
-          </p>
-        )}
+          {type === "pronunciation_audio" && (
+            existingRec ? (
+              <div className="contrib-existing">
+                <div className="contrib-existing-title">
+                  <CheckCircle2 size={18} color="var(--jade)" aria-hidden="true" />
+                  <span>You&apos;ve already recorded this word</span>
+                </div>
+                <p className="contrib-existing-sub">
+                  Each person can submit one recording per word listing. Delete your existing clip below if you&apos;d like to record a new take.
+                </p>
+                {existingRec.audioClipId && (
+                  <audio controls src={`/api/audio/${existingRec.audioClipId}`} style={{ width: "100%", height: 42, marginBottom: 12 }} />
+                )}
+                {existingRec.id && (
+                  <button
+                    type="button"
+                    onClick={handleDeleteExisting}
+                    disabled={deletingRec}
+                    className="contrib-btn contrib-btn--danger"
+                    style={{ width: "100%" }}
+                  >
+                    <Trash2 size={15} aria-hidden="true" />
+                    <span>{deletingRec ? "Deleting…" : "Delete & record again"}</span>
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="contrib-recorder-wrap">
+                <AudioRecorder compactConsent onAudioReady={setAudioClip} onClear={() => setAudioClip(null)} />
+                <p className="contrib-tip">
+                  Say it the way your family does · <Link href="/how-we-write" target="_blank">How we write dialects</Link>
+                </p>
+              </div>
+            )
+          )}
 
-        <div style={{ display: "flex", gap: 12 }}>
-          <button type="button" className="btn btn-rule btn-lg" style={{ flex: 1 }} onClick={onClose}>
+          {type === "error_flag" && (
+            <div className="contrib-fields">
+              <label htmlFor="cm-description" className="contrib-label">What&apos;s wrong with this entry?</label>
+              <textarea id="cm-description" value={description} onChange={e => setDescription(e.target.value)} rows={3}
+                placeholder="Describe the issue you noticed..."
+                className="input contrib-input" />
+            </div>
+          )}
+
+          {CONTRIB_XP[type] && !existingRec && (
+            <div className="contrib-xp-pill">
+              <Sparkles size={14} aria-hidden="true" />
+              <span>
+                {CONTRIB_XP[type].now > 0 && <><strong>+{CONTRIB_XP[type].now} pts</strong> now{privateVoice ? "" : " · "}</>}
+                {!privateVoice && <><strong>+{CONTRIB_XP[type].confirmed} pts</strong> {type === "error_flag" ? "if confirmed" : "when upvoted"}</>}
+              </span>
+            </div>
+          )}
+
+          {!existingRec && (
+            <details className="contrib-details">
+              <summary>More details (optional)</summary>
+              <div className="contrib-details-inner">
+                {type !== "error_flag" && (
+                  <>
+                    <label htmlFor="cm-context-note" className="contrib-label">Context note (optional)</label>
+                    <input id="cm-context-note" type="text" value={contextNote} onChange={e => setContextNote(e.target.value)}
+                      placeholder={`e.g. "How my grandma from Penang says it"`}
+                      className="input contrib-input" />
+                  </>
+                )}
+                <label htmlFor="cm-reason" className="contrib-label">Why do you think this is right? (optional)</label>
+                <textarea id="cm-reason" value={reason} onChange={e => setReason(e.target.value)} rows={2}
+                  placeholder={type === "error_flag" ? "Any background that helps a custodian review this" : "Any background that helps others judge this"}
+                  className="input contrib-input" />
+              </div>
+            </details>
+          )}
+        </div>
+
+        {/* Matching rounded footer actions */}
+        <footer className="contrib-foot">
+          <button type="button" className="contrib-btn contrib-btn--cancel" onClick={onClose}>
             {existingRec ? "Close" : "Cancel"}
           </button>
           {!existingRec && (
-            <button type="button" className="btn btn-ink btn-lg" style={{ flex: 1 }} onClick={handleSubmit} disabled={submitting}>
-              {submitting ? "Submitting..." : "Submit"}
+            <button type="button" className="contrib-btn contrib-btn--submit" onClick={handleSubmit} disabled={submitDisabled}>
+              {submitting ? "Submitting…" : "Submit"}
             </button>
           )}
-        </div>
+        </footer>
       </div>
     </div>
   );
