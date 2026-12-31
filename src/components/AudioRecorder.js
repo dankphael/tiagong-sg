@@ -252,7 +252,7 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
               width: "100%", padding: "12px", borderRadius: "var(--radius-word-inner)",
               background: recordSupported ? "#F5F0EA" : "#A3271F",
               color: recordSupported ? "#5E4F3E" : "white",
-              border: recordSupported ? "1px solid #E3D7C3" : "none",
+              border: recordSupported ? "1px solid var(--rule-subtle)" : "none",
               fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
               display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
             }}>
@@ -279,7 +279,7 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
           </div>
           <div className="big-rec-wave" style={{ height: 34 }} aria-hidden="true">
             {levels.map((lv, i) => (
-              <span key={i} style={{ height: `${Math.round(lv * 100)}%` }} />
+              <span key={i} style={{ transform: `scaleY(${lv.toFixed(3)})` }} />
             ))}
           </div>
           <button type="button" onClick={stopRecording}
@@ -309,12 +309,12 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
             </button>
             {audioSource === "upload" ? (
               <button type="button" onClick={chooseAnotherFile}
-                style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-word-inner)", background: "#F5F0EA", color: "#5E4F3E", border: "1px solid #E3D7C3", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+                style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-word-inner)", background: "#F5F0EA", color: "#5E4F3E", border: "1px solid var(--rule-subtle)", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
                 <Upload size={14} /> Choose a different file
               </button>
             ) : (
               <button type="button" onClick={reRecord}
-                style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-word-inner)", background: "#F5F0EA", color: "#5E4F3E", border: "1px solid #E3D7C3", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+                style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-word-inner)", background: "#F5F0EA", color: "#5E4F3E", border: "1px solid var(--rule-subtle)", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
                 <RotateCcw size={14} /> Re-record
               </button>
             )}
