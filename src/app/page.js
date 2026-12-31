@@ -200,7 +200,7 @@ function GuestHome() {
             </div>
             <Link href="/contribute" className="btn-text-rule">Contribute a voice →</Link>
           </div>
-          <div className="you-row">
+          <div className="you-row you-row--equal">
             {HOW_STEPS.map(([num, title, text]) => (
               <div key={num} className="you-box">
                 <span className="you-seal" lang="zh-Hans" aria-hidden>{num}</span>
