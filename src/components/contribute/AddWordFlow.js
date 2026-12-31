@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Mic } from "lucide-react";
+import { ArrowLeft, ArrowRight, Camera, Check, Mic, X } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import { CONTRIB_XP } from "@/data/contribRules";
@@ -32,6 +32,8 @@ export default function AddWordFlow({ initialQuery = "", onCancel, onDone, onRec
   const [query, setQuery] = useState(initialQuery);
   const [form, setForm] = useState({ romanized: "", traditional: "", english: "", partOfSpeech: "", contextNote: "" });
   const [clip, setClip] = useState(null);
+  const [photo, setPhoto] = useState(null); // { base64, mimeType, previewUrl }
+  const [photoError, setPhotoError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null); // the server's reply once sent
@@ -73,10 +75,51 @@ export default function AddWordFlow({ initialQuery = "", onCancel, onDone, onRec
 
   const describeReady = (form.romanized.trim() || form.traditional.trim()) && form.english.trim();
 
+  async function handlePhotoPick(e) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setPhotoError(null);
+    if (!file.type.startsWith("image/")) {
+      setPhotoError("Please choose an image file (JPEG, PNG, or WebP).");
+      return;
+    }
+    try {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Could not read image"));
+        reader.readAsDataURL(file);
+      });
+      const img = await new Promise((resolve, reject) => {
+        const el = new window.Image();
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error("Could not decode image"));
+        el.src = dataUrl;
+      });
+      const maxDim = 800;
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      const outUrl = canvas.toDataURL("image/jpeg", 0.82);
+      const base64 = outUrl.split(",")[1];
+      if (!base64 || base64.length > 1_250_000) {
+        setPhotoError("Photo is too large even after resizing. Please try a smaller image.");
+        return;
+      }
+      setPhoto({ base64, mimeType: "image/jpeg", previewUrl: outUrl });
+    } catch {
+      setPhotoError("Could not process that photo. Please try another image.");
+    }
+  }
+
   async function submit(withAudio) {
     setSubmitting(true);
     setError(null);
     const audio = withAudio && clip ? { audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs } : {};
+    const photoFields = photo ? { photoData: photo.base64, photoMimeType: photo.mimeType } : {};
     const res = await postContribution({
       type: "new_word",
       dialect,
@@ -88,6 +131,7 @@ export default function AddWordFlow({ initialQuery = "", onCancel, onDone, onRec
         contextNote: form.contextNote.trim(),
       },
       ...audio,
+      ...photoFields,
     });
     setSubmitting(false);
     if (!res.ok) { setError(res.error); return; }
@@ -98,7 +142,7 @@ export default function AddWordFlow({ initialQuery = "", onCancel, onDone, onRec
   }
 
   function startOver() {
-    setStep(0); setQuery(""); setClip(null); setResult(null); setError(null);
+    setStep(0); setQuery(""); setClip(null); setPhoto(null); setPhotoError(null); setResult(null); setError(null);
     setForm({ romanized: "", traditional: "", english: "", partOfSpeech: "", contextNote: "" });
   }
 
@@ -193,6 +237,24 @@ export default function AddWordFlow({ initialQuery = "", onCancel, onDone, onRec
           <label htmlFor="aw-english" className="flow-label">What it means in English</label>
           <input id="aw-english" className="input" value={form.english} onChange={e => set("english", e.target.value)}
             placeholder={example?.meaning ? `e.g. ${example.meaning}` : "e.g. to eat"} />
+
+          <div style={{ marginTop: 14 }}>
+            <span className="flow-label">Photo <span className="flow-optional">optional — reviewed before publishing</span></span>
+            {photo ? (
+              <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 6 }}>
+                <img src={photo.previewUrl} alt="Selected word preview" style={{ width: 80, height: 80, objectFit: "cover", borderRadius: 10, border: "1px solid var(--rule)" }} />
+                <button type="button" className="btn-secondary" onClick={() => setPhoto(null)} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                  <X size={14} aria-hidden /> Remove photo
+                </button>
+              </div>
+            ) : (
+              <label className="btn-secondary" style={{ display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer", marginTop: 4 }}>
+                <Camera size={16} aria-hidden /> Upload a photo
+                <input type="file" accept="image/*" onChange={handlePhotoPick} style={{ display: "none" }} />
+              </label>
+            )}
+            {photoError && <p role="alert" className="flow-error" style={{ marginTop: 6 }}>{photoError}</p>}
+          </div>
 
           <details className="flow-more">
             <summary>More details (optional)</summary>

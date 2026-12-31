@@ -205,6 +205,18 @@ CREATE INDEX idx_contributions_user ON contributions(user_id);
 CREATE INDEX idx_contributions_word ON contributions(word_id);
 CREATE INDEX idx_word_variants_word ON word_variants(word_id);
 CREATE INDEX idx_audio_clips_contribution ON audio_clips(contribution_id);
+
+-- Optional photos attached to new_word contributions (base64, served via /api/photo/[id]
+-- only after a custodian accepts the word)
+CREATE TABLE word_photos (
+  id SERIAL PRIMARY KEY,
+  contribution_id INT NOT NULL REFERENCES contributions(id) ON DELETE CASCADE,
+  mime_type VARCHAR(50) NOT NULL,
+  data TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+CREATE INDEX idx_word_photos_contribution ON word_photos(contribution_id);
+ALTER TABLE word_photos ENABLE ROW LEVEL SECURITY;
 CREATE INDEX idx_xp_events_user_time ON xp_events(user_id, created_at);
 CREATE INDEX idx_xp_events_time ON xp_events(created_at);
 CREATE INDEX idx_word_comments_word ON word_comments(word_id);
