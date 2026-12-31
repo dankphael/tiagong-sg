@@ -14,6 +14,7 @@ import { ownVoice } from '@/lib/ownVoice';
 import { VOICE_COLUMNS, voicePrivateBecause } from '@/lib/voice';
 import { normalizeAudioMimeType, validateAudioFields } from '@/lib/audioUpload';
 import { normalizePhotoMimeType, validatePhotoFields } from '@/lib/photoUpload';
+import { findExistingRecording, ALREADY_RECORDED_MESSAGE } from '@/lib/oneRecording';
 
 const VALID_DIALECTS = dialects.map(d => d.id);
 const VALID_TYPES = ['correction', 'new_word', 'usage_example', 'error_flag', 'pronunciation_audio', 'interpretation'];
@@ -134,12 +135,24 @@ export async function POST(req) {
       // word_variants row is created in the same transaction as the
       // contribution + clip, never orphaned. A private one (lib/voice.js) is
       // 'review_only' and never gets one.
-      const contribution = await withTransaction(async (client) => {
+      // Lock the user row first so each member can submit at most one active
+      // audio recording per word listing (across equivalent sprint/dictionary IDs).
+      const result = await withTransaction(async (client) => {
+        const q = (text, params) => client.query(text, params);
+        const userRow = (await client.query(`SELECT ${VOICE_COLUMNS} FROM users WHERE id = $1 FOR UPDATE`, [decoded.userId])).rows[0];
+        const existing = await findExistingRecording(q, decoded.userId, dialect, wordId);
+        if (existing) {
+          return { conflict: true, existing };
+        }
+
+        const now = voicePrivateBecause(userRow);
+        const isPrivate = !!(voicePrivate || now);
+
         const contributionResult = await client.query(
           `INSERT INTO contributions (user_id, type, word_id, dialect, payload, reason, status)
            VALUES ($1, $2, $3, $4, $5, $6, $7)
            RETURNING id`,
-          [decoded.userId, type, wordId, dialect, JSON.stringify({ contextNote: payload?.contextNote || null }), reason || null, voicePrivate ? 'review_only' : 'published']
+          [decoded.userId, type, wordId, dialect, JSON.stringify({ contextNote: payload?.contextNote || null }), reason || null, isPrivate ? 'review_only' : 'published']
         );
         const contributionId = contributionResult.rows[0].id;
 
@@ -156,24 +169,24 @@ export async function POST(req) {
         );
         const contribution = updated.rows[0];
 
-        // Said No while this was being saved? Then nothing goes public.
-        // (Waits for that answer, which hides only what was already saved.)
-        const now = voicePrivateBecause((await client.query(`SELECT ${VOICE_COLUMNS} FROM users WHERE id = $1 FOR UPDATE`, [decoded.userId])).rows[0]);
-        if (now && !voicePrivate) {
-          await client.query(`UPDATE contributions SET status = 'review_only' WHERE id = $1`, [contributionId]);
-          contribution.status = 'review_only';
-        }
-        if (!voicePrivate && !now) {
+        if (!isPrivate) {
           const contributorName = await resolveContributorName(decoded.userId, client);
           await insertVariant(contribution, contributorName, {}, client);
         }
 
         const xpAwarded = await awardSubmitXp(client, decoded.userId, contribution);
         const streak = await keepStreakSafely(client, decoded.userId);
-        return { ...contribution, xpAwarded, xpOnConfirm: contribution.status === 'review_only' ? 0 : CONTRIB_XP[type].confirmed, streak };
+        return { contribution: { ...contribution, xpAwarded, xpOnConfirm: contribution.status === 'review_only' ? 0 : CONTRIB_XP[type].confirmed, streak } };
       });
 
-      return Response.json(contribution, { status: 201 });
+      if (result.conflict) {
+        return Response.json(
+          { error: ALREADY_RECORDED_MESSAGE, code: 'ALREADY_RECORDED', existing: result.existing },
+          { status: 409 }
+        );
+      }
+
+      return Response.json(result.contribution, { status: 201 });
     }
 
     const isInstant = INSTANT_PUBLISH_TYPES.includes(type);
@@ -234,12 +247,20 @@ export async function POST(req) {
   }
 }
 
-// GET — the caller's own submissions, newest first
+// GET — the caller's own submissions, newest first.
+// With ?wordId=...&dialect=..., returns { existing } for fast one-recording checks.
 export async function GET(req) {
   const { error, status, decoded } = requireAuth(req);
   if (error) return Response.json({ error }, { status });
 
   try {
+    const { searchParams } = new URL(req.url);
+    const checkWordId = searchParams.get('wordId');
+    const checkDialect = searchParams.get('dialect');
+    if (checkWordId && checkDialect) {
+      const existing = await findExistingRecording(query, decoded.userId, checkDialect, checkWordId);
+      return Response.json({ existing }, { status: 200 });
+    }
     // wv.xp_awarded/score: a 'published' contribution doesn't earn XP until
     // the community upvotes it to net +1 (api/recordings/vote/route.js), so
     // the caller's own submissions list needs this to show real status

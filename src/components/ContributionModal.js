@@ -1,8 +1,9 @@
 'use client';
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Trash2 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { useModalA11y } from "@/lib/useModalA11y";
 import AudioRecorder from "@/components/AudioRecorder";
@@ -45,6 +46,45 @@ export default function ContributionModal({ word, type, onClose }) {
   const [reason, setReason] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [audioClip, setAudioClip] = useState(null); // { base64, mimeType, durationMs }
+  const [existingRec, setExistingRec] = useState(null);
+  const [deletingRec, setDeletingRec] = useState(false);
+
+  // Check if this member already has an active audio recording for this word.
+  useEffect(() => {
+    if (!word || type !== "pronunciation_audio" || !currentUser || !word.wordId || !word.dialect) {
+      setExistingRec(null);
+      return;
+    }
+    let live = true;
+    const token = localStorage.getItem("auth_token");
+    if (!token) return;
+    fetch(`/api/contributions?wordId=${encodeURIComponent(word.wordId)}&dialect=${encodeURIComponent(word.dialect)}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then(r => (r.ok ? r.json() : { existing: null }))
+      .then(d => { if (live) setExistingRec(d.existing || null); })
+      .catch(() => { if (live) setExistingRec(null); });
+    return () => { live = false; };
+  }, [word, type, currentUser]);
+
+  async function handleDeleteExisting() {
+    if (!existingRec?.id || deletingRec) return;
+    setDeletingRec(true);
+    try {
+      const res = await fetch(`/api/contributions/${existingRec.id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${localStorage.getItem("auth_token")}` },
+      });
+      if (!res.ok) throw new Error();
+      setExistingRec(null);
+      refreshOverlay();
+      showToast("Previous recording deleted — you can record a new one now.", "success");
+    } catch {
+      showToast("Couldn't delete your previous recording. Please try again.", "error");
+    } finally {
+      setDeletingRec(false);
+    }
+  }
 
   // Focus the panel, not its first link: that is far down the consent note,
   // so the form opened half scrolled.
@@ -111,7 +151,10 @@ export default function ContributionModal({ word, type, onClose }) {
         body: JSON.stringify({ type, wordId: word.wordId || undefined, dialect: word.dialect, payload, reason: reason.trim() || null, ...audioFields }),
       });
       const data = await res.json();
-      if (!res.ok) {
+      if (res.status === 409 && data.code === "ALREADY_RECORDED") {
+        setExistingRec(data.existing || { id: null });
+        showToast(data.error || "You have already recorded this word.", "error");
+      } else if (!res.ok) {
         showToast(data.error || "Failed to submit", "error");
       } else {
         if (audioFields.audioData) countRecording();
@@ -188,12 +231,36 @@ export default function ContributionModal({ word, type, onClose }) {
         )}
 
         {type === "pronunciation_audio" && (
-          <>
-            <AudioRecorder onAudioReady={setAudioClip} onClear={() => setAudioClip(null)} />
-            <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", margin: "10px 0 0" }}>
-              Say it the way your family does. <Link href="/how-we-write" target="_blank">How we write dialects</Link>
-            </p>
-          </>
+          existingRec ? (
+            <div style={{ padding: "14px 16px", borderRadius: "var(--radius-word-inner)", background: "var(--paper)", border: "1px solid var(--rule-subtle)", marginBottom: 16 }}>
+              <div style={{ fontWeight: 700, color: "#1B1511", marginBottom: 6 }}>You&apos;ve already recorded this word</div>
+              <p style={{ fontSize: "0.875rem", color: "#5E4F3E", lineHeight: 1.5, margin: "0 0 12px" }}>
+                Each person can submit one recording per word listing. Delete your existing recording below if you&apos;d like to replace it.
+              </p>
+              {existingRec.audioClipId && (
+                <audio controls src={`/api/audio/${existingRec.audioClipId}`} style={{ width: "100%", height: 42, marginBottom: 10 }} />
+              )}
+              {existingRec.id && (
+                <button
+                  type="button"
+                  onClick={handleDeleteExisting}
+                  disabled={deletingRec}
+                  className="btn btn-rule"
+                  style={{ width: "100%", color: "#A3271F", borderColor: "rgba(163, 39, 31, 0.35)", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6 }}
+                >
+                  <Trash2 size={15} aria-hidden="true" />
+                  {deletingRec ? "Deleting…" : "Delete & record again"}
+                </button>
+              )}
+            </div>
+          ) : (
+            <>
+              <AudioRecorder onAudioReady={setAudioClip} onClear={() => setAudioClip(null)} />
+              <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", margin: "10px 0 0" }}>
+                Say it the way your family does. <Link href="/how-we-write" target="_blank">How we write dialects</Link>
+              </p>
+            </>
+          )
         )}
 
         {type === "error_flag" && (
@@ -232,11 +299,13 @@ export default function ContributionModal({ word, type, onClose }) {
 
         <div style={{ display: "flex", gap: 12 }}>
           <button type="button" className="btn btn-rule btn-lg" style={{ flex: 1 }} onClick={onClose}>
-            Cancel
+            {existingRec ? "Close" : "Cancel"}
           </button>
-          <button type="button" className="btn btn-ink btn-lg" style={{ flex: 1 }} onClick={handleSubmit} disabled={submitting}>
-            {submitting ? "Submitting..." : "Submit"}
-          </button>
+          {!existingRec && (
+            <button type="button" className="btn btn-ink btn-lg" style={{ flex: 1 }} onClick={handleSubmit} disabled={submitting}>
+              {submitting ? "Submitting..." : "Submit"}
+            </button>
+          )}
         </div>
       </div>
     </div>

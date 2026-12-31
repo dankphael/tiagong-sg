@@ -1,18 +1,16 @@
 'use client';
 
 import { useState, useEffect, useRef } from "react";
-import { Mic, Square, Play, Pause, RotateCcw, Upload } from "lucide-react";
+import { Mic, Square, Play, Pause, RotateCcw, Upload, Scissors } from "lucide-react";
 import ConsentNote from "@/components/ConsentNote";
 import { useApp } from "@/components/AppProvider";
+import { analyzeAndTrimAudio, formatTimer, startLevelMeter } from "@/lib/audioProcess";
 
 const MAX_DURATION_MS = 10_000;
+const BAR_COUNT = 18;
 const CONSENT_KEY = "tg_record_consent_v1";
 const MAX_BASE64_CHARS = 1_400_000; // keep in sync with server's MAX_AUDIO_BASE64_CHARS
 const MIME_CANDIDATES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
-const EXTENSION_MIME_TYPES = {
-  mp3: "audio/mpeg", m4a: "audio/mp4", aac: "audio/aac",
-  wav: "audio/wav", flac: "audio/flac", ogg: "audio/ogg", webm: "audio/webm",
-};
 
 function pickMimeType() {
   if (typeof MediaRecorder === "undefined") return null;
@@ -26,15 +24,6 @@ function detectRecordSupport() {
   return !!(navigator.mediaDevices?.getUserMedia && typeof window.MediaRecorder !== "undefined");
 }
 
-function guessMimeType(file) {
-  if (file.type) return file.type;
-  const ext = file.name.split(".").pop()?.toLowerCase();
-  return EXTENSION_MIME_TYPES[ext] || "audio/mpeg";
-}
-
-// Reads a file/blob's playback duration via a detached <audio> element.
-// Some containers never report a finite duration — callers should treat a
-// null result as "unknown" rather than a validation failure.
 function readAudioDuration(url) {
   return new Promise(resolve => {
     const probe = document.createElement("audio");
@@ -46,26 +35,24 @@ function readAudioDuration(url) {
 }
 
 // In-browser pronunciation contributor: record (max 10s) or upload an audio
-// file, then preview → re-record/choose another. Calls
-// onAudioReady({ base64, mimeType, durationMs }) once a clip is ready, and
-// onClear() when the user discards it. Recording needs getUserMedia +
-// MediaRecorder; uploading works on every device, so it's always offered.
+// file, validate distinct speech articulation, auto-trim front & end silence,
+// then preview → re-record/choose another. Calls
+// onAudioReady({ base64, mimeType, durationMs }) once a clip is ready.
 export default function AudioRecorder({ onAudioReady, onClear }) {
   const { currentUser } = useApp();
   const voicePrivate = currentUser?.voicePrivate || null;
-  // Starts false to match server-rendered markup (recording needs browser
-  // APIs unavailable during SSR), then flips after mount once we can check.
   const [recordSupported, setRecordSupported] = useState(false);
-  // The full "Before you record" note is shown once per device before the
-  // first recording; after that, the short line sits beside the button.
   const [consentOk, setConsentOk] = useState(() => {
     try { return typeof window === "undefined" || localStorage.getItem(CONSENT_KEY) === "1"; } catch { return true; }
   });
   const [permissionError, setPermissionError] = useState(null);
   const [uploadError, setUploadError] = useState(null);
   const [recording, setRecording] = useState(false);
+  const [processing, setProcessing] = useState(false);
   const [elapsedMs, setElapsedMs] = useState(0);
+  const [levels, setLevels] = useState(() => new Array(BAR_COUNT).fill(0.1));
   const [previewUrl, setPreviewUrl] = useState(null);
+  const [clipMeta, setClipMeta] = useState(null); // { durationMs, trimmedMs }
   const [audioSource, setAudioSource] = useState(null); // 'record' | 'upload'
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -73,6 +60,7 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
   const streamRef = useRef(null);
   const chunksRef = useRef([]);
   const timerRef = useRef(null);
+  const stopMeterRef = useRef(null);
   const startTimeRef = useRef(0);
   const audioElRef = useRef(null);
   const fileInputRef = useRef(null);
@@ -88,15 +76,41 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
   }, []);
 
   function stopStream() {
+    stopMeterRef.current?.();
+    stopMeterRef.current = null;
     if (streamRef.current) {
       streamRef.current.getTracks().forEach(t => t.stop());
       streamRef.current = null;
     }
   }
 
+  async function finalizeBlob(rawBlob, fallbackDurationMs, source) {
+    setProcessing(true);
+    const processed = await analyzeAndTrimAudio(rawBlob, fallbackDurationMs);
+    setProcessing(false);
+
+    if (!processed.ok) {
+      setUploadError(processed.errorEn);
+      onClear?.();
+      return;
+    }
+    if (processed.base64.length > MAX_BASE64_CHARS) {
+      setUploadError("This clip is too large — please keep it under 10 seconds.");
+      onClear?.();
+      return;
+    }
+
+    const url = URL.createObjectURL(processed.blob);
+    setPreviewUrl(url);
+    setClipMeta({ durationMs: processed.durationMs, trimmedMs: processed.trimmedMs });
+    setAudioSource(source);
+    onAudioReady({ base64: processed.base64, mimeType: processed.mimeType, durationMs: processed.durationMs });
+  }
+
   async function startRecording() {
     setPermissionError(null);
     setUploadError(null);
+    setLevels(new Array(BAR_COUNT).fill(0.1));
     const mimeType = pickMimeType();
     if (mimeType === null) return;
 
@@ -110,31 +124,25 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
 
       recorder.ondataavailable = e => { if (e.data.size > 0) chunksRef.current.push(e.data); };
       recorder.onstop = () => {
+        const rawDurationMs = Math.min(Date.now() - startTimeRef.current, MAX_DURATION_MS);
         const blob = new Blob(chunksRef.current, { type: recorder.mimeType || mimeType || "audio/webm" });
-        const url = URL.createObjectURL(blob);
-        setPreviewUrl(url);
-        setAudioSource("record");
         stopStream();
-
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const base64 = String(reader.result).split(",")[1] || "";
-          onAudioReady({ base64, mimeType: blob.type, durationMs: Date.now() - startTimeRef.current });
-        };
-        reader.readAsDataURL(blob);
+        finalizeBlob(blob, rawDurationMs, "record");
       };
 
       startTimeRef.current = Date.now();
       recorder.start();
       setRecording(true);
       setElapsedMs(0);
+      stopMeterRef.current = startLevelMeter(stream, setLevels, BAR_COUNT);
       timerRef.current = setInterval(() => {
         const elapsed = Date.now() - startTimeRef.current;
-        setElapsedMs(elapsed);
+        setElapsedMs(Math.min(elapsed, MAX_DURATION_MS));
         if (elapsed >= MAX_DURATION_MS) stopRecording();
       }, 100);
     } catch (e) {
       console.error("Microphone access failed:", e);
+      stopStream();
       setPermissionError("Microphone access was denied. Check your browser's site permissions and try again.");
     }
   }
@@ -150,6 +158,7 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
   function reRecord() {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(null);
+    setClipMeta(null);
     setAudioSource(null);
     setIsPlaying(false);
     onClear?.();
@@ -159,6 +168,7 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
   function chooseAnotherFile() {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(null);
+    setClipMeta(null);
     setAudioSource(null);
     setIsPlaying(false);
     onClear?.();
@@ -167,42 +177,25 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
 
   async function handleFileChange(e) {
     const file = e.target.files?.[0];
-    e.target.value = ""; // allow re-selecting the same file
+    e.target.value = "";
     if (!file) return;
 
     setPermissionError(null);
     setUploadError(null);
 
-    const url = URL.createObjectURL(file);
-    const durationMs = await readAudioDuration(url);
+    const probeUrl = URL.createObjectURL(file);
+    const durationMs = await readAudioDuration(probeUrl);
+    URL.revokeObjectURL(probeUrl);
     if (durationMs == null) {
-      URL.revokeObjectURL(url);
       setUploadError("Couldn't read this file's length — please try a different format.");
       return;
     }
-    if (durationMs > MAX_DURATION_MS) {
-      URL.revokeObjectURL(url);
+    if (durationMs > MAX_DURATION_MS + 1000) {
       setUploadError(`This clip is ${(durationMs / 1000).toFixed(1)}s — please choose one under ${MAX_DURATION_MS / 1000}s.`);
       return;
     }
 
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const base64 = String(reader.result).split(",")[1] || "";
-      if (base64.length > MAX_BASE64_CHARS) {
-        URL.revokeObjectURL(url);
-        setUploadError("This file is too large — please choose a shorter or more compressed clip.");
-        return;
-      }
-      setPreviewUrl(url);
-      setAudioSource("upload");
-      onAudioReady({ base64, mimeType: guessMimeType(file), durationMs });
-    };
-    reader.onerror = () => {
-      URL.revokeObjectURL(url);
-      setUploadError("Couldn't read that file — please try another.");
-    };
-    reader.readAsDataURL(file);
+    await finalizeBlob(file, durationMs, "upload");
   }
 
   function togglePlay() {
@@ -231,21 +224,21 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
       <ConsentNote kind="short" voicePrivate={voicePrivate} style={{ marginBottom: 10 }} />
 
       {permissionError && (
-        <div style={{ padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#FDEDEC", color: "#A3271F", fontSize: "0.875rem", marginBottom: 10 }}>
+        <div role="alert" style={{ padding: "10px 14px", borderRadius: "var(--radius-word-inner)", background: "#FDEDEC", color: "#A3271F", fontSize: "0.875rem", marginBottom: 10 }}>
           {permissionError}
         </div>
       )}
       {uploadError && (
-        <div style={{ padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#FDEDEC", color: "#A3271F", fontSize: "0.875rem", marginBottom: 10 }}>
+        <div role="alert" style={{ padding: "10px 14px", borderRadius: "var(--radius-word-inner)", background: "#FDEDEC", color: "#A3271F", fontSize: "0.875rem", marginBottom: 10 }}>
           {uploadError}
         </div>
       )}
 
-      {!previewUrl && !recording && (
+      {!previewUrl && !recording && !processing && (
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {recordSupported && (
             <button type="button" onClick={startRecording}
-              style={{ width: "100%", padding: "14px", borderRadius: "var(--radius-sharp)", background: "#A3271F", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+              style={{ width: "100%", padding: "14px", borderRadius: "var(--radius-word-inner)", background: "#A3271F", color: "white", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
               <Mic size={16} /> Start Recording
             </button>
           )}
@@ -256,7 +249,7 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
           )}
           <button type="button" onClick={() => fileInputRef.current?.click()}
             style={{
-              width: "100%", padding: "14px", borderRadius: "var(--radius-sharp)",
+              width: "100%", padding: "12px", borderRadius: "var(--radius-word-inner)",
               background: recordSupported ? "#F5F0EA" : "#A3271F",
               color: recordSupported ? "#5E4F3E" : "white",
               border: recordSupported ? "1px solid #E3D7C3" : "none",
@@ -268,31 +261,60 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
         </div>
       )}
 
-      {recording && (
-        <button type="button" onClick={stopRecording}
-          style={{ width: "100%", minHeight: 56, padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "1.25rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "2px 14px" }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 10, whiteSpace: "nowrap" }}><Square size={18} fill="currentColor" aria-hidden /> <span><span lang="zh-Hans">停</span> Stop</span></span>
-          {/* Hidden from screen readers: it changes ten times a second. */}
-          <span aria-hidden style={{ fontSize: "0.9375rem", fontWeight: 400, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{(elapsedMs / 1000).toFixed(1)}s / 10s</span>
-        </button>
+      {processing && (
+        <div role="status" style={{ padding: "14px", borderRadius: "var(--radius-word-inner)", background: "var(--paper)", textAlign: "center", fontSize: "0.875rem", color: "var(--ink-2)" }}>
+          Checking speech &amp; trimming silence…
+        </div>
       )}
 
-      {previewUrl && !recording && (
+      {recording && (
+        <div className="big-rec-live" style={{ marginBottom: 0 }}>
+          <div className="big-rec-live-head">
+            <span className="big-rec-badge">
+              <span className="big-rec-dot" aria-hidden="true" /> REC
+            </span>
+            <span className="big-rec-timer" aria-hidden="true">
+              {formatTimer(elapsedMs)} <span className="big-rec-timer-max">/ {formatTimer(MAX_DURATION_MS)}</span>
+            </span>
+          </div>
+          <div className="big-rec-wave" style={{ height: 34 }} aria-hidden="true">
+            {levels.map((lv, i) => (
+              <span key={i} style={{ height: `${Math.round(lv * 100)}%` }} />
+            ))}
+          </div>
+          <button type="button" onClick={stopRecording}
+            style={{ width: "100%", minHeight: 48, marginTop: 10, padding: "10px 14px", borderRadius: "var(--radius-word-inner)", background: "#1B1511", color: "#F4EDE1", border: "none", fontSize: "1rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+            <Square size={16} fill="currentColor" aria-hidden="true" /> <span lang="zh-Hans">停</span> Stop
+          </button>
+        </div>
+      )}
+
+      {previewUrl && !recording && !processing && (
         <div>
           <audio ref={audioElRef} src={previewUrl} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} />
+          {clipMeta && (
+            <div className="big-rec-review-meta" style={{ marginBottom: 8 }}>
+              <span className="big-rec-dur">{(clipMeta.durationMs / 1000).toFixed(1)}s</span>
+              {clipMeta.trimmedMs >= 200 && (
+                <span className="big-rec-trimmed">
+                  <Scissors size={13} aria-hidden="true" /> Trimmed {(clipMeta.trimmedMs / 1000).toFixed(1)}s of silence
+                </span>
+              )}
+            </div>
+          )}
           <div style={{ display: "flex", gap: 8 }}>
             <button type="button" onClick={togglePlay}
-              style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-sharp)", background: "#EAFAF1", color: "#2F6B5A", border: "1px solid #2F6B5A40", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+              style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-word-inner)", background: "#EAFAF1", color: "#2F6B5A", border: "1px solid #2F6B5A40", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
               {isPlaying ? <Pause size={14} /> : <Play size={14} />} {isPlaying ? "Playing" : "Preview"}
             </button>
             {audioSource === "upload" ? (
               <button type="button" onClick={chooseAnotherFile}
-                style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-sharp)", background: "#F5F0EA", color: "#5E4F3E", border: "1px solid #E3D7C3", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+                style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-word-inner)", background: "#F5F0EA", color: "#5E4F3E", border: "1px solid #E3D7C3", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
                 <Upload size={14} /> Choose a different file
               </button>
             ) : (
               <button type="button" onClick={reRecord}
-                style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-sharp)", background: "#F5F0EA", color: "#5E4F3E", border: "1px solid #E3D7C3", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+                style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-word-inner)", background: "#F5F0EA", color: "#5E4F3E", border: "1px solid #E3D7C3", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
                 <RotateCcw size={14} /> Re-record
               </button>
             )}

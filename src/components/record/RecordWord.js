@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Trash2, CheckCircle2 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
@@ -72,6 +73,8 @@ export default function RecordWord({ word, dialect }) {
   const [scale, setScale] = useTextScale();
   const [copied, setCopied] = useState(null); // true | false (couldn't copy)
   const [nextHref, setNextHref] = useState(undefined); // undefined: still looking; null: none left
+  const [existing, setExisting] = useState(undefined); // undefined: checking | null: none | { id, audioClipId, status }
+  const [removingExisting, setRemovingExisting] = useState(false);
   const t20 = { fontSize: 20 * scale, color: INK, lineHeight: 1.5, margin: "0 0 12px" };
 
   const signInHref = `/signin?next=${encodeURIComponent(word.conceptId ? `/record/${dialect.id}/${word.conceptId}` : `/record/${word.id}`)}`;
@@ -107,6 +110,41 @@ export default function RecordWord({ word, dialect }) {
     };
   }, [currentUser, visit]);
 
+  // Check whether this member already has an active recording for this word listing.
+  useEffect(() => {
+    if (!ready) return;
+    if (!currentUser) { setExisting(null); return; }
+    let live = true;
+    const token = localStorage.getItem("auth_token");
+    if (!token) { setExisting(null); return; }
+    fetch(`/api/contributions?wordId=${encodeURIComponent(word.id)}&dialect=${encodeURIComponent(dialect.id)}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then(r => (r.ok ? r.json() : { existing: null }))
+      .then(d => { if (live) setExisting(d.existing || null); })
+      .catch(() => { if (live) setExisting(null); });
+    return () => { live = false; };
+  }, [ready, currentUser, word.id, dialect.id]);
+
+  async function deleteExisting() {
+    if (!existing || removingExisting) return;
+    setRemovingExisting(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/contributions/${existing.id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${localStorage.getItem("auth_token")}` },
+      });
+      if (!res.ok) throw new Error();
+      setExisting(null);
+      refreshOverlay();
+    } catch {
+      setError("没有删除。请稍后再试。Couldn't delete your previous recording. Please try again.");
+    } finally {
+      setRemovingExisting(false);
+    }
+  }
+
   // The next word for the thank-you screen. A guest who has used today's
   // recordings isn't sent on to a word they can't record.
   const lookForNext = screen === "thanks" && !(saved?.left <= 0);
@@ -133,6 +171,10 @@ export default function RecordWord({ word, dialect }) {
         body: JSON.stringify({ type: "pronunciation_audio", wordId: word.id, dialect: dialect.id, payload: {}, audioData: clip.base64, audioMimeType: clip.mimeType, durationMs: clip.durationMs }),
       });
       const d = await res.json().catch(() => ({}));
+      if (res.status === 409 && d.code === "ALREADY_RECORDED") {
+        setExisting(d.existing || { id: null });
+        return;
+      }
       if (!res.ok) { setError(d.error || "没有保存。Not saved. Please try again."); return; }
       countRecording();
       setSaved({ member: true, isPublic: d.status === "published" });
@@ -255,7 +297,7 @@ export default function RecordWord({ word, dialect }) {
             <div lang="zh-Hant" style={{ ...zh, fontSize: Math.round(58 * scale), fontWeight: 600, lineHeight: 1.18, wordBreak: "break-all" }}>
               {word.characters}
             </div>
-            <MeaningZh word={word} scale={scale} />
+            <MeaningZh word={word} scale={scale} color="var(--folio)" />
             <div style={{ fontSize: 22 * scale, fontWeight: 600, marginTop: 8, opacity: 0.95 }}>
               {word.english}
             </div>
@@ -382,37 +424,96 @@ export default function RecordWord({ word, dialect }) {
     );
   } else if (current === "word") {
     body = (
-      <>
-        <div style={{ textAlign: "center", margin: "8px 0 18px" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+        {/* Dialect-coloured word showcase matching the Contribute say-panel */}
+        <section
+          className="record-showcase"
+          aria-label={word.english || word.characters}
+          style={{ background: dialect.color || "var(--ink)" }}
+        >
           {word.picture && (
-            <div style={{ position: "relative", width: "100%", height: 180, borderRadius: "var(--radius-word)", overflow: "hidden", marginBottom: 14, background: "var(--paper-warm)" }}>
+            <div className="record-showcase-photo">
               <Image src={word.picture} alt="" fill priority sizes="(max-width: 600px) 100vw, 560px" style={{ objectFit: "cover" }} />
             </div>
           )}
-          <h1 lang="zh-Hant" style={{ ...zh, fontSize: Math.round(64 * scale), fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all", margin: 0 }}>{word.characters || word.english}</h1>
-          <MeaningZh word={word} scale={scale} />
-          <div style={{ fontSize: 24 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 10 }}>{word.english}</div>
-          {word.romanisation && <div style={{ fontSize: "1.125rem", color: "#6E5B46", marginTop: 6 }}>{word.romanisation}</div>}
-        </div>
-        {word.unconfirmed && <UncheckedNote scale={scale} />}
-        <BigRecorder onSend={currentUser ? sendMember : sendGuest} sending={sending}
-          note={!currentUser && (
-            <div>
-              <WhoHears yes={thisWord ?? visit.voicePublic} onChange={setThisWord} disabled={sending} scale={scale} />
-              {visit.nickname && (
-                <p style={{ fontSize: 16 * scale, color: INK, lineHeight: 1.35, margin: "8px 4px 0" }}><span lang="zh-Hans" style={zh}>显示的名字：</span>Name shown: <strong>{visit.nickname}</strong></p>
-              )}
+          <div className="record-showcase-body">
+            <div className="record-showcase-dialect" style={{ fontSize: 15 * scale }}>
+              <span lang="zh-Hans" style={zh}>{dialect.chinese}</span> · {dialect.name}
             </div>
-          )} />
-        {currentUser?.voicePrivate && <PrivateVoiceNote reason={currentUser.voicePrivate} style={{ marginTop: 14, fontSize: "1.125rem" }} />}
-        {currentUser && !currentUser.voicePrivate && (
-          <p style={{ fontSize: "1rem", color: "#5E4F3E", lineHeight: 1.5, marginTop: 14 }}>
-            Your recording is public. It shows your first name, unless you choose another name or no name in your profile. You can delete it any time.
-          </p>
+            <h1 lang="zh-Hant" className="record-showcase-word" style={{ ...zh, fontSize: Math.round(58 * scale) }}>
+              {word.characters || word.english}
+            </h1>
+            <MeaningZh word={word} scale={scale} color="var(--folio)" />
+            <div className="record-showcase-en" style={{ fontSize: 22 * scale }}>
+              {word.english}
+            </div>
+            {word.romanisation && (
+              <div className="romanized record-showcase-rom" style={{ fontSize: 18 * scale }}>
+                {word.romanisation}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {word.unconfirmed && <UncheckedNote scale={scale} />}
+
+        {/* Studio recorder card OR already-recorded notice */}
+        {currentUser && existing ? (
+          <section className="record-studio-card" aria-labelledby="already-recorded-title">
+            <div className="record-existing-head">
+              <CheckCircle2 size={22} color="#2F6B5A" aria-hidden="true" style={{ flexShrink: 0 }} />
+              <h2 id="already-recorded-title" style={{ margin: 0, fontFamily: "var(--font-serif)", fontSize: 20 * scale, color: INK }}>
+                <span lang="zh-Hans" style={{ ...zh, display: "block", fontSize: 19 * scale }}>您已经录过这个词了</span>
+                You&apos;ve already recorded this word
+              </h2>
+            </div>
+            <p style={{ fontSize: 15 * scale, color: "#5E4F3E", lineHeight: 1.55, margin: "8px 0 14px" }}>
+              <span lang="zh-Hans" style={{ ...zh, display: "block", marginBottom: 2 }}>每个词每人只能保存一个录音。如果想重新录，可以先删除原来的录音。</span>
+              Each person can submit one recording per word listing. To record a new take, delete your current one first.
+            </p>
+            {existing.audioClipId && (
+              <audio controls src={`/api/audio/${existing.audioClipId}`} style={{ width: "100%", height: 46, marginBottom: 14 }} />
+            )}
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              {existing.id && (
+                <button
+                  type="button"
+                  onClick={deleteExisting}
+                  disabled={removingExisting}
+                  style={{ ...outline, minHeight: 54, fontSize: 17 * scale, color: "#A3271F", borderColor: "rgba(163, 39, 31, 0.35)" }}
+                >
+                  <Trash2 size={18} aria-hidden="true" />
+                  <span>{removingExisting ? "删除中… Deleting…" : "删除并重新录制 · Delete & record again"}</span>
+                </button>
+              )}
+              <Link href="/contribute" style={{ ...primaryCta, minHeight: 54, fontSize: 17 * scale }}>
+                <span><span lang="zh-Hans" style={zh}>录别的词</span> · Record another word →</span>
+              </Link>
+            </div>
+            {error && <p role="alert" style={{ ...t20, color: "#A3271F", textAlign: "center", marginTop: 12 }}>{error}</p>}
+          </section>
+        ) : (
+          <section className="record-studio-card" aria-label="Voice recorder">
+            <BigRecorder onSend={currentUser ? sendMember : sendGuest} sending={sending}
+              note={!currentUser && (
+                <div>
+                  <WhoHears yes={thisWord ?? visit.voicePublic} onChange={setThisWord} disabled={sending} scale={scale} />
+                  {visit.nickname && (
+                    <p style={{ fontSize: 16 * scale, color: INK, lineHeight: 1.35, margin: "8px 4px 0" }}><span lang="zh-Hans" style={zh}>显示的名字：</span>Name shown: <strong>{visit.nickname}</strong></p>
+                  )}
+                </div>
+              )} />
+            {currentUser?.voicePrivate && <PrivateVoiceNote reason={currentUser.voicePrivate} style={{ marginTop: 14, fontSize: "1.0625rem" }} />}
+            {currentUser && !currentUser.voicePrivate && (
+              <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", lineHeight: 1.5, marginTop: 14, textAlign: "center" }}>
+                Your recording is public and shows your first name (change or hide it any time in your profile). You can delete it any time.
+              </p>
+            )}
+            {error && <p role="alert" style={{ ...t20, color: "#A3271F", textAlign: "center", marginTop: 12 }}>{error}</p>}
+            {!currentUser && someoneElseButton}
+          </section>
         )}
-        {error && <p role="alert" style={{ ...t20, color: "#A3271F", textAlign: "center", marginTop: 12 }}>{error}</p>}
-        {!currentUser && someoneElseButton}
-      </>
+      </div>
     );
   } else if (current === "thanks") {
     body = (
