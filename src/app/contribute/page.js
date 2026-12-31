@@ -95,8 +95,10 @@ export default function ContributePage({ searchParams }) {
     });
   }
 
-  // This address with its ?type=, ?q= or ?mode=, to come back to after signing in.
-  const kept = new URLSearchParams(["type", "q", "mode"].filter(k => typeof params?.[k] === "string").map(k => [k, params[k]])).toString();
+  const initialDialect = typeof params?.dialect === "string" ? params.dialect : null;
+
+  // This address with its ?type=, ?q=, ?mode= or ?dialect=, to come back to after signing in.
+  const kept = new URLSearchParams(["type", "q", "mode", "dialect"].filter(k => typeof params?.[k] === "string").map(k => [k, params[k]])).toString();
   const here = kept ? `/contribute?${kept}` : "/contribute";
 
   const tasks = [
@@ -111,7 +113,7 @@ export default function ContributePage({ searchParams }) {
 
       {!currentUser ? (
         <>
-          <MemberStudio>
+          <MemberStudio initialDialect={initialDialect}>
             <SignedOutSteps next={here} />
           </MemberStudio>
           <SignedOutStudio next={here} />
@@ -122,7 +124,7 @@ export default function ContributePage({ searchParams }) {
         <RecordMode onExit={() => { backToMenu(); refresh(); }} />
       ) : (
         <>
-          <MemberStudio onOtherWords={openRecord}>
+          <MemberStudio initialDialect={initialDialect} onOtherWords={openRecord}>
             <Standing stats={mine.stats} />
           </MemberStudio>
 

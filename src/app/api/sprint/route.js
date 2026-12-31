@@ -46,7 +46,14 @@ export async function GET(req) {
       return Response.json({ title: data.title, ...progress(one) }, { headers });
     }
     const all = sprintDialects().map(progress);
-    return Response.json({ title: data.title, dialects: q.has('words') ? all : all.map(({ words, ...rest }) => rest) }, { headers });
+    return Response.json(
+      {
+        title: data.title,
+        categories: data.categories || {},
+        dialects: q.has('words') ? all : all.map(({ words, ...rest }) => rest),
+      },
+      { headers }
+    );
   } catch (err) {
     console.error('Error reading sprint progress:', err);
     return Response.json({ error: 'Failed' }, { status: 500 });

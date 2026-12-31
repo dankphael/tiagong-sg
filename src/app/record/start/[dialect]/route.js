@@ -1,17 +1,14 @@
 import { redirect } from 'next/navigation';
 import { dictionaryWords, recordedIds } from '@/lib/needsVoice';
-import { sprintDialects } from '@/lib/sprint';
 import { dialects } from '@/data/staticData';
 
-// GET /record/start/<dialect>: "Record a word in Hakka" from /contribute.
-// A dialect on the 100-word list opens that list. The others open one
-// everyday word that has no recording yet.
+// GET /record/start/<dialect>: "Record a word in <dialect>" — jumps straight
+// into recording an everyday word in that dialect that has no recording yet.
 export const dynamic = 'force-dynamic';
 
 export async function GET(_req, { params }) {
   const { dialect } = await params;
   if (!dialects.some(d => d.id === dialect)) redirect('/contribute');
-  if (sprintDialects().includes(dialect)) redirect(`/sprint/${dialect}`);
 
   let recorded = new Set();
   try {
