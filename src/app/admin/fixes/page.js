@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ArrowLeft, CheckCircle2, Download } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
+import { dialects } from "@/data/staticData";
 
-// "Needs a fix": words someone answered "Not quite" for on /check, about
-// the entry as it is today, most-flagged by custodians first. For the CLO's
-// weekly fix run; the CSV has the same rows. Server: api/admin/review/fixes.
+// "Needs a fix": words marked "Not quite" about the entry as it is today,
+// most-flagged by custodians first. For periodic linguistics review; the CSV
+// has the same rows. Server: api/admin/review/fixes.
 export default function NeedsAFixPage() {
   const { currentUser, ready, showToast } = useApp();
   const [rows, setRows] = useState(null);
@@ -24,11 +26,15 @@ export default function NeedsAFixPage() {
 
   async function downloadCsv() {
     try {
-      const res = await fetch("/api/admin/review/fixes?format=csv", { headers: { Authorization: `Bearer ${localStorage.getItem("auth_token")}` } });
+      const res = await fetch("/api/admin/review/fixes?format=csv", {
+        headers: { Authorization: `Bearer ${localStorage.getItem("auth_token")}` },
+      });
       if (!res.ok) throw new Error();
       const url = URL.createObjectURL(await res.blob());
       const a = document.createElement("a");
-      a.href = url; a.download = "needs-a-fix.csv"; a.click();
+      a.href = url;
+      a.download = "needs-a-fix.csv";
+      a.click();
       URL.revokeObjectURL(url);
     } catch {
       showToast("Couldn't download the list", "error");
@@ -38,67 +44,101 @@ export default function NeedsAFixPage() {
   if (!ready) return null;
   if (!isAdmin) {
     return (
-      <div style={{ maxWidth: 560, margin: "0 auto", padding: "80px 24px", textAlign: "center" }}>
-        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.625rem", color: "#1B1511" }}>Admin access required</h1>
+      <div className="adm-page">
+        <section className="adm-gate">
+          <span className="adm-seal adm-seal--lg" lang="zh-Hans" aria-hidden>管</span>
+          <h1 className="adm-gate-title">Admin access required</h1>
+          <p className="adm-gate-desc">This page is restricted to platform administrators.</p>
+        </section>
       </div>
     );
   }
 
-  const cell = { padding: "10px 8px", borderBottom: "1px solid #EBE1CF", fontSize: "0.875rem", verticalAlign: "top", textAlign: "left" };
   return (
-    <div style={{ maxWidth: 960, margin: "0 auto", padding: "40px 20px" }}>
-      <Link href="/admin" style={{ color: "#A3271F", fontWeight: 600, display: "inline-flex", alignItems: "center", minHeight: 44 }}>← Admin</Link>
-      <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "1.75rem", color: "#1B1511", margin: "4px 0 8px" }}>Needs a fix</h1>
-      <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", lineHeight: 1.55, margin: "0 0 16px" }}>
-        Words checkers answered &quot;Not quite&quot; for. Answers about an older version of a word drop off once it&apos;s fixed.
-        Custodians&apos; answers sort first.
-      </p>
-      <button type="button" onClick={downloadCsv}
-        style={{ minHeight: 44, padding: "0 18px", borderRadius: "var(--radius-sharp)", background: "var(--vermilion)", color: "var(--folio)", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", marginBottom: 16 }}>
-        Download CSV for the CLO
-      </button>
+    <div className="adm-page">
+      <div className="adm-subhead">
+        <div>
+          <Link href="/admin" className="adm-back-link">
+            <ArrowLeft size={16} aria-hidden /> Back to Admin
+          </Link>
+          <h1 className="adm-subhead-title">Flagged Words &amp; Fixes</h1>
+          <p className="adm-subhead-desc">
+            Entries flagged for spelling, sound, or meaning corrections. Answers drop off automatically once an entry is updated; custodian flags sort first.
+          </p>
+        </div>
+        <button type="button" onClick={downloadCsv} className="cust-cta cust-cta--primary">
+          <Download size={16} aria-hidden /> Download CSV
+        </button>
+      </div>
 
       {rows === null ? (
-        <p style={{ fontSize: "0.9375rem", color: "#5E4F3E" }}>Loading…</p>
+        <div className="adm-skeleton-card shimmer" style={{ height: 220 }} />
       ) : rows.length === 0 ? (
-        <div className="card" style={{ padding: 24, textAlign: "center", color: "#5E4F3E" }}>Nothing flagged yet.</div>
+        <div className="cust-empty">
+          <div className="cust-empty-icon" aria-hidden>
+            <CheckCircle2 size={28} />
+          </div>
+          <h2 className="cust-empty-title">Nothing flagged yet</h2>
+          <p className="cust-empty-desc">Entries needing review will appear here for bulk inspection or CSV export.</p>
+        </div>
       ) : (
-        <div style={{ overflowX: "auto" }}>
-          <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 640, background: "var(--folio)" }}>
-            <thead>
-              <tr>
-                {["Word", "Dialect", "Not quite", "By custodians", "Wrong word", "Said differently", "Wrong meaning", "Also said", "Recordings"].map(h => (
-                  <th key={h} style={{ ...cell, fontWeight: 700, color: "#6E5B46" }}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(r => (
-                <tr key={r.entryId}>
-                  <td style={cell}>
-                    <Link href={`/dictionary?word=${encodeURIComponent(r.entryId)}`} style={{ color: "#1B1511", fontWeight: 700 }}>
-                      <span style={{ fontFamily: "var(--font-chinese)" }}>{r.characters}</span> {r.romanisation}
-                    </Link>
-                    <div style={{ color: "#5E4F3E" }}>{r.english}</div>
-                    {r.proposed && (
-                      <div style={{ marginTop: 6, color: "#2F6B5A", fontWeight: 600 }}>
-                        Fix: {[...r.proposed.spelling, ...r.proposed.romanisation, ...r.proposed.definition].join(" · ")}
-                        {r.proposed.notes.length > 0 && <div style={{ fontWeight: 400, color: "#5E4F3E" }}>{r.proposed.notes.join(" · ")}</div>}
-                      </div>
-                    )}
-                  </td>
-                  <td style={cell}>{r.dialect}</td>
-                  <td style={cell}>{r.notQuite}</td>
-                  <td style={cell}>{r.byCustodians}</td>
-                  <td style={cell}>{r.word}</td>
-                  <td style={cell}>{r.sound}</td>
-                  <td style={cell}>{r.meaning}</td>
-                  <td style={cell}>{r.alsoSaid}</td>
-                  <td style={cell}>{r.recordings.length}</td>
+        <div className="adm-table-card">
+          <div className="adm-table-scroll">
+            <table className="adm-table">
+              <thead>
+                <tr>
+                  <th>Word</th>
+                  <th>Dialect</th>
+                  <th>Total</th>
+                  <th>Custodians</th>
+                  <th>Word</th>
+                  <th>Sound</th>
+                  <th>Meaning</th>
+                  <th>Also said</th>
+                  <th>Audio</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map(r => {
+                  const d = dialects.find(x => x.id === r.dialect);
+                  return (
+                    <tr key={r.entryId}>
+                      <td>
+                        <Link href={`/dictionary?word=${encodeURIComponent(r.entryId)}`} className="adm-table-word">
+                          <span className="adm-table-zh" lang="zh-Hant">{r.characters}</span>
+                          <span className="romanized">{r.romanisation}</span>
+                        </Link>
+                        <div className="adm-table-en">{r.english}</div>
+                        {r.proposed && (
+                          <div className="adm-table-fix">
+                            Fix: {[...r.proposed.spelling, ...r.proposed.romanisation, ...r.proposed.definition].join(" · ")}
+                            {r.proposed.notes.length > 0 && (
+                              <div className="adm-table-fix-note">{r.proposed.notes.join(" · ")}</div>
+                            )}
+                          </div>
+                        )}
+                      </td>
+                      <td>
+                        {d ? (
+                          <span className="cust-dialect-pill" style={{ "--d-color": d.color, "--d-bg": d.bg }}>
+                            <span className="cust-dialect-seal" lang="zh-Hans" aria-hidden>{d.seal}</span>
+                            {d.name}
+                          </span>
+                        ) : r.dialect}
+                      </td>
+                      <td className="adm-num">{r.notQuite}</td>
+                      <td className="adm-num">{r.byCustodians}</td>
+                      <td className="adm-num">{r.word}</td>
+                      <td className="adm-num">{r.sound}</td>
+                      <td className="adm-num">{r.meaning}</td>
+                      <td className="adm-num">{r.alsoSaid}</td>
+                      <td className="adm-num">{r.recordings.length}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>
