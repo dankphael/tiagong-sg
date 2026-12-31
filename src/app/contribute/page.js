@@ -10,8 +10,8 @@ import { CONTRIB_XP } from "@/data/contribRules";
 import Masthead from "@/components/Masthead";
 import ContributionModal from "@/components/ContributionModal";
 import AddWordFlow from "@/components/contribute/AddWordFlow";
-import SignedOutStudio from "@/components/contribute/SignedOutStudio";
-import WordBoard, { MemberStudio } from "@/components/contribute/WordBoard";
+import SignedOutStudio, { SignedOutSteps } from "@/components/contribute/SignedOutStudio";
+import { MemberStudio } from "@/components/contribute/WordBoard";
 import Standing from "@/components/contribute/Standing";
 import WhatYouAdded from "@/components/contribute/WhatYouAdded";
 import PointsAddUp from "@/components/contribute/PointsAddUp";
@@ -107,12 +107,14 @@ export default function ContributePage({ searchParams }) {
 
   return (
     <div className={`contribute-page${currentUser ? "" : " contribute-page--guest"}`}>
-      {currentUser && <Masthead title="Contribute" chinese="一字一音" className="contribute-title" />}
+      <Masthead title="Contribute" chinese="一字一音" className="contribute-title" />
 
       {!currentUser ? (
         <>
+          <MemberStudio>
+            <SignedOutSteps next={here} />
+          </MemberStudio>
           <SignedOutStudio next={here} />
-          <WordBoard />
         </>
       ) : view === "add" ? (
         <AddWordFlow initialQuery={params?.q || ""} onCancel={backToMenu} onDone={refresh} onRecordMode={openRecord} />

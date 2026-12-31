@@ -1,24 +1,19 @@
 'use client';
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { dialects } from "@/data/staticData";
-import DialectSeal from "@/components/DialectSeal";
-import { FamilyLinkIcon, RecordMicIcon } from "@/components/icons";
 import BigRecorder from "@/components/check/BigRecorder";
-import PointsTable from "@/components/contribute/PointsTable";
+import PointsAddUp from "@/components/contribute/PointsAddUp";
 import { guestRecordingOn } from "@/lib/guestRecording";
 
-// /contribute for someone who isn't signed in (design prescription 3.2 A):
-// how recording works, a microphone test that never leaves the phone, the
-// two ways to record with family, and the points. Words: the prescription,
-// as changed in prescription-copy-cmo.md (C7 to C16) and prescription-clo.md.
-// `next`: the /contribute address to come back to after signing in.
+// /contribute for someone who isn't signed in — aligned with the signed-in
+// Contribute design scheme (say-panel hero + 3-card strip + 100-word board
+// + dialect tiles + photo cards + PointsAddUp).
 const STEPS = [
-  ["选一个您会说的词。", "屏幕上有大字和英文意思。", "Pick a word you know.", "Big Chinese characters, with the English meaning."],
-  ["按红色的麦克风，自然地说。", "大约3到5秒。", "Tap the red mic and speak naturally.", "3 to 5 seconds."],
-  ["听一听，再保存。", "录音会显示您的名字，不显示姓氏。您可以在个人资料里改用化名，或者不显示名字。", "Listen back & save.", "It shows your first name. You can choose a nickname or no name in your profile."],
+  ["一", "选一个您会说的词", "Pick a word you know", "Big Chinese characters with the English meaning."],
+  ["二", "按红色麦克风，自然地说", "Tap the mic & speak", "Say it like you do at home — 3 to 5 seconds."],
+  ["三", "听一听，再保存", "Listen back & save", "Shows your first name, or choose a nickname / no name."],
 ];
 const TEST_MS = 6000;
 
@@ -27,125 +22,97 @@ function Zh({ children, inline }) {
 }
 const signIn = to => `/signin?next=${encodeURIComponent(to)}`;
 
+// Sits right below the say-panel hero (in the same slot as Standing for members):
+// 3 compact step boxes + a clear sign-in banner.
+export function SignedOutSteps({ next }) {
+  return (
+    <section aria-label="How recording works">
+      <div className="you-row">
+        {STEPS.map(([num, zh, title, note]) => (
+          <div key={title} className="you-box">
+            <span className="you-seal" lang="zh-Hans" aria-hidden>{num}</span>
+            <div className="you-rank">
+              <strong><Zh>{zh}</Zh>{title}</strong>
+              <p>{note}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <Link href={signIn(next)} className="check-banner" style={{ background: "var(--ink)", marginBottom: 0 }}>
+        <span className="check-banner-cn" lang="zh-Hans" aria-hidden>登入</span>
+        <span className="check-banner-text">
+          <strong><span lang="zh-Hans">登入保存您的声音</span> Sign in to save your voice &amp; earn points</strong>
+          Keep track of the words you&apos;ve recorded, earn Builder points, and unlock family links.
+        </span>
+        <span className="check-banner-go">Sign in →</span>
+      </Link>
+    </section>
+  );
+}
+
 export default function SignedOutStudio({ next }) {
   return (
     <>
-      <section className="desk-hero" aria-labelledby="studio-title">
-        <div>
-          <h1 id="studio-title"><Zh>您的声音，能让方言传下去。</Zh>Your voice keeps a dialect alive.</h1>
-          <p className="desk-lead">
-            <Zh>您不需要当老师。只要像在家里那样，说说每天用的词。每个录音只要几秒钟。</Zh>
-            You don&apos;t need to be a teacher. Just say everyday words the way your family says them — each recording takes only a few seconds.
-          </p>
-          <ol className="desk-steps">
-            {STEPS.map(([zhBold, zhRest, enBold, enRest], i) => (
-              <li key={enBold}>
-                <span className="numeral" lang="zh-Hans" aria-hidden="true">{"一二三"[i]}</span>
-                <span><Zh><strong>{zhBold}</strong>{zhRest}</Zh><strong>{enBold}</strong>{" "}{enRest}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="contribute-note">
-            <Zh>录音一发送，大家就能听到。如果您未满18岁，只有检查的人能听到。</Zh>
-            Your recording is public straight away. If you&apos;re under 18, only the people checking words can hear it.
-          </p>
+      <section id="pick-word" className="home-block" aria-labelledby="pick-title">
+        <div className="words-head">
+          <div>
+            <h2 id="pick-title"><Zh inline>选一种方言录音</Zh> Record in any dialect</h2>
+            <p>
+              {guestRecordingOn()
+                ? "No account needed to try (18+): a checker listens before anyone else hears it. Under-18 recordings stay private to checkers."
+                : "Your recording helps learners hear real Singapore dialect voices."}
+            </p>
+          </div>
         </div>
-        <div className="desk-hero-img">
-          <Image src="/images/contribute-record-guide.webp" alt="A smiling elderly Singaporean speaker comfortably recording a phrase over tea" fill sizes="(max-width: 900px) 100vw, 520px" preload />
-        </div>
-      </section>
-
-      <MicTestCard sample after={
-        <Link href={signIn(next)} className="btn btn-ink btn-lg contribute-wide"><span><Zh>准备好了吗？登入后，就可以录下您的声音 →</Zh>Ready? Sign in to save your real voice →</span></Link>
-      } />
-
-      <section id="pick-word" className="desk-section" aria-labelledby="pick-title">
-        <h2 id="pick-title"><Zh>选一个词</Zh>Pick a word</h2>
-        <div>
-        <p><Zh>您说哪种方言？</Zh>Which dialect do you speak?</p>
-        <div className="desk-dialects">
+        <div className="home-grid home-tiles">
           {dialects.map(d => (
-            <Link key={d.id} href={`/record/start/${d.id}`} prefetch={false}>
-              <DialectSeal dialect={d} size={28} /> <span><Zh inline>{d.chinese}</Zh> {d.name}</span>
+            <Link key={d.id} href={`/record/start/${d.id}`} prefetch={false} className="home-tile" style={{ "--tile": d.color }}>
+              <span lang="zh-Hans" aria-hidden>{d.seal}</span>
+              {d.name}
             </Link>
           ))}
         </div>
-        {guestRecordingOn() && <>
-          <p><Zh>不登入：别人听到之前，检查的人会先听。</Zh><strong>No account:</strong>{" "}a checker listens before anyone else hears it.</p>
-          <p><Zh>不登入录音的人，必须年满 18 岁。</Zh>You must be 18 or older to record without an account.</p>
-        </>}
-        <NeedsVoice />
-        </div>
       </section>
 
-      <section className="desk-section" aria-labelledby="family-title">
-        <div>
-          <h2 id="family-title" style={{ marginBottom: 16 }}><Zh>和阿嬷、阿公一起录音</Zh>Pass the mic: record with Ah Ma or Ah Gong</h2>
-        <div className="contribute-family-img">
-          <Image src="/images/family-whatsapp-invite.webp" alt="Two generations' hands resting across a kopitiam table connected by warm golden soundwaves" fill sizes="(max-width: 900px) 92vw, 300px" />
-        </div>
-        </div>
-        <div>
-          <div className="contribute-modes">
-            <div>
-              <p>
-                <Zh><strong>现在坐在一起吗？</strong>在这个手机上打开录音页，再把手机交给他们。他们自己回答问题，不用登入。录音的人必须年满18岁。</Zh>
-                <strong>Sitting together right now?</strong>{" "}Open a recording page on this phone and pass it over. They answer the questions themselves and don&apos;t need to sign in. For speakers aged 18 and over.
-              </p>
-              <Link href={signIn("/family?how=together")} className="btn btn-rule btn-lg"><RecordMicIcon size={20} /> <span><Zh>在这个手机上录音</Zh>Record on this phone</span></Link>
-            </div>
-            <div>
-              <p>
-                <Zh><strong>不在一起吗？用 WhatsApp 发一个家人录音链接。</strong>他们按一下链接就可以录音，屏幕上一次只有一个词，字很大。他们不用登入。</Zh>
-                <strong>Not together? Send a WhatsApp family link.</strong>{" "}They tap it and record, one big word at a time. They don&apos;t need an account.
-              </p>
-              <Link href={signIn("/family")} className="btn btn-rule btn-lg"><FamilyLinkIcon size={20} /> <span><Zh>做一个家人录音链接</Zh>Make a family link</span></Link>
-            </div>
+      <section className="home-block" aria-labelledby="family-title">
+        <div className="words-head">
+          <div>
+            <h2 id="family-title"><Zh inline>和阿嬷、阿公一起录音</Zh> Pass the mic: record with family</h2>
+            <p>You sign in first — Ah Ma or Ah Gong won&apos;t need an account.</p>
           </div>
-          <p className="contribute-note"><Zh>您要先登入，他们不用。</Zh>You&apos;ll sign in first. They won&apos;t need to.</p>
+        </div>
+        <div className="home-grid home-carry">
+          <Link href={signIn("/family?how=together")} className="home-card ways-card">
+            <span className="ways-photo">
+              <Image src="/images/contribute-record-guide.webp" alt="A smiling elderly Singaporean speaker comfortably recording a phrase over tea" fill sizes="(max-width: 767px) 112px, 520px" />
+            </span>
+            <span className="ways-text">
+              <strong><Zh>现在坐在一起？在这个手机上录音</Zh>Sitting together? Record on this phone</strong>
+              <span>Open a recording page on this phone and pass it over. No sign-in needed for them (18+).</span>
+              <span className="ways-points">Start together →</span>
+            </span>
+          </Link>
+
+          <Link href={signIn("/family")} className="home-card ways-card">
+            <span className="ways-photo">
+              <Image src="/images/family-whatsapp-invite.webp" alt="Two generations' hands resting across a kopitiam table connected by warm golden soundwaves" fill sizes="(max-width: 767px) 112px, 520px" />
+            </span>
+            <span className="ways-text">
+              <strong><Zh>用 WhatsApp 发一个家人录音链接</Zh>Not together? Send a WhatsApp family link</strong>
+              <span>They tap the link and record one big word at a time — no account needed.</span>
+              <span className="ways-points">Make a family link →</span>
+            </span>
+          </Link>
         </div>
       </section>
 
-      <PointsTable />
+      <PointsAddUp />
     </>
   );
 }
 
-// A few everyday words nobody has recorded yet, from each dialect in the
-// 100-word sprint. Nothing shows until they've loaded, or if there are none.
-function NeedsVoice() {
-  const [words, setWords] = useState([]);
-  useEffect(() => {
-    let live = true;
-    const get = url => fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    get("/api/sprint")
-      .then(all => Promise.all((all?.dialects || []).map(d => get(`/api/sprint?dialect=${encodeURIComponent(d.dialect)}`).then(list =>
-        (list?.words || []).filter(w => w.state === "needed" && w.characters).slice(0, 4).map(w => ({ ...w, dialect: d.dialect }))))))
-      .then(lists => { if (live) setWords(lists.flat()); });
-    return () => { live = false; };
-  }, []);
-  if (!words.length) return null;
-  return (
-    <div className="desk-needs">
-      <h3>Needs a voice</h3>
-      <ul className="ledger">
-        {words.map(w => (
-          <li key={`${w.dialect}-${w.id}`}>
-            <Link href={`/record/${w.dialect}/${w.conceptId}`} prefetch={false} className="ledger-row">
-              <span className="needs-word" lang="zh-Hant">{w.characters}</span>
-              <span className="ledger-main"><span className="ledger-title">{w.english}</span><span className="ledger-note">{dialects.find(d => d.id === w.dialect)?.name}</span></span>
-              <span className="ledger-go">Record →</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <Link href="/sprint" className="btn-text-rule">See all the words →</Link>
-    </div>
-  );
-}
-
-// "Test your microphone": up to 6 seconds, kept on the phone. Shown signed
-// out (with a word to say) and on members' Contribute menu.
+// "Test your microphone": up to 6 seconds, kept on the phone. Shown when the
+// speaker taps "Test my microphone" inside the say-panel.
 export function MicTestCard({ after, sample = false }) {
   return (
     <section className="desk-section mic-test" aria-labelledby="mic-title">
