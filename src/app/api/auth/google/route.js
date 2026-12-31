@@ -18,8 +18,12 @@ async function verifyGoogleCredential(credential) {
   );
   if (!res.ok) return null;
   const payload = await res.json();
-  const expectedAud = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
-  if (!expectedAud || payload.aud !== expectedAud) return null;
+  const allowedAudiences = [
+    process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID,
+    process.env.GOOGLE_IOS_CLIENT_ID,
+    process.env.GOOGLE_ANDROID_CLIENT_ID,
+  ].filter(Boolean);
+  if (allowedAudiences.length === 0 || !allowedAudiences.includes(payload.aud)) return null;
   if (!payload.email || payload.email_verified !== 'true') return null;
   // Never split the full name: in "Tan Ah Hock" the first word is the family
   // name, which would then show in public next to recordings. No given name

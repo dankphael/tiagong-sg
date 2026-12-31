@@ -10,7 +10,8 @@ export async function GET(req) {
   try {
     const { rows } = await query(
       `SELECT notify_streak, notify_messages,
-              (SELECT COUNT(*)::int FROM push_subscriptions WHERE user_id = users.id) AS devices
+              (SELECT COUNT(*)::int FROM push_subscriptions WHERE user_id = users.id)
+              + (SELECT COUNT(*)::int FROM expo_push_tokens WHERE user_id = users.id) AS devices
          FROM users WHERE id = $1`,
       [decoded.userId]
     );
