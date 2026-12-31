@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { entryCard } from "@/lib/review";
 import { recordableEntry } from "@/lib/recordable";
+import { getEntryWithCustodianFixes } from "@/lib/custodianFixesServer";
 import { wordPicture } from "@/lib/wordPictures.mjs";
 import { dialects } from "@/data/staticData";
 import RecordWord from "@/components/record/RecordWord";
@@ -19,8 +20,9 @@ export const metadata = {
 
 export default async function RecordWordPage({ params }) {
   const { id } = await params;
-  const entry = recordableEntry(id);
-  if (!entry || !(entry.headword?.traditional || entry.headword?.simplified)) notFound();
+  const rawEntry = recordableEntry(id);
+  if (!rawEntry || !(rawEntry.headword?.traditional || rawEntry.headword?.simplified)) notFound();
+  const entry = await getEntryWithCustodianFixes(rawEntry);
   const d = dialects.find(x => x.id === entry.dialect);
   const pic = wordPicture(entry.id, entry.definitions?.[0]?.english)?.src || null;
   return (

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { query } from "@/lib/db";
 import { heardIds } from "@/lib/sprintVoices";
 import { getWord, wordTitle, wordDescription, wordShareText } from "@/lib/wordEntry";
+import { getEntryWithCustodianFixes } from "@/lib/custodianFixesServer";
 import SendToFamily from "@/components/SendToFamily";
 
 // One page per built-in dictionary word, so a shared link previews that word
@@ -28,9 +29,30 @@ async function hasRecording(w) {
   }
 }
 
+async function getResolvedWord(id) {
+  const w = getWord(id);
+  if (!w) return null;
+  const patched = await getEntryWithCustodianFixes({
+    id: w.id,
+    headword: { traditional: w.headword, romanized: w.romanisation },
+    definitions: w.definitions,
+    pronunciations: w.pronunciations,
+  });
+  if (!patched?.custodianFix) return w;
+  return {
+    ...w,
+    headword: patched.headword?.traditional || w.headword,
+    romanisation: patched.headword?.romanized || w.romanisation,
+    meaning: patched.definitions?.[0]?.english || w.meaning,
+    definitions: patched.definitions || w.definitions,
+    pronunciations: patched.pronunciations || w.pronunciations,
+    isDraft: false,
+  };
+}
+
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const w = getWord(id);
+  const w = await getResolvedWord(id);
   if (!w) return { title: "Word not found — tiagongSG", robots: { index: false } };
   const title = wordTitle(w);
   const description = wordDescription(w, { hasRecording: await hasRecording(w) });
@@ -45,7 +67,7 @@ export async function generateMetadata({ params }) {
 
 export default async function WordPage({ params }) {
   const { id } = await params;
-  const w = getWord(id);
+  const w = await getResolvedWord(id);
   if (!w) notFound();
 
   const label = { fontFamily: "var(--font-serif)", fontSize: "1.1875rem", fontWeight: 600, marginBottom: 6 };

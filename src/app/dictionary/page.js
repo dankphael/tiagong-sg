@@ -248,6 +248,7 @@ export default function DictionaryPage() {
         dialectIcon: dialectInfo?.icon || "",
         category: cat,
         variants: overlay.variants[word.id] || [],
+        custodianFix: word.custodianFix || null,
         verifiedBy: word.verified_by || null,
         frequency: word.frequency || null,
         phonetic: (word.pronunciations?.[0]?.ipa || "").replace(/^[[/]|[\]/]$/g, ""),
@@ -255,11 +256,15 @@ export default function DictionaryPage() {
         search: {
           romanisations: [
             word.headword?.romanized,
+            word.custodianFix?.original?.romanized,
             ...(word.pronunciations || []).map(pr => pr.romanization || pr.romanized),
             ...(Array.isArray(word.headword?.sg_spelling) ? word.headword.sg_spelling : []),
           ],
-          chinese: [word.headword?.traditional, word.headword?.simplified],
-          meanings: (word.definitions || []).flatMap(d => [d.english, d.mandarin]),
+          chinese: [word.headword?.traditional, word.custodianFix?.original?.traditional, word.headword?.simplified],
+          meanings: [
+            ...(word.definitions || []).flatMap(d => [d.english, d.mandarin]),
+            word.custodianFix?.original?.english,
+          ],
         },
       });
     }

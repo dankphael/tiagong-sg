@@ -169,8 +169,15 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
   }
 
   const scored = list.map(v => ({ v, score: voteState[v.id]?.score ?? (v.score || 0) }));
-  const visible = scored.filter(x => x.score > HIDDEN_SCORE_THRESHOLD).sort((a, b) => b.score - a.score).map(x => x.v);
-  const hidden = scored.filter(x => x.score <= HIDDEN_SCORE_THRESHOLD).sort((a, b) => b.score - a.score).map(x => x.v);
+  // Custodian fixes are authoritative and never hidden behind community votes.
+  const visible = scored
+    .filter(x => x.v.payload?.fix || x.score > HIDDEN_SCORE_THRESHOLD)
+    .sort((a, b) => Number(!!b.v.payload?.fix) - Number(!!a.v.payload?.fix) || b.score - a.score)
+    .map(x => x.v);
+  const hidden = scored
+    .filter(x => !x.v.payload?.fix && x.score <= HIDDEN_SCORE_THRESHOLD)
+    .sort((a, b) => b.score - a.score)
+    .map(x => x.v);
 
   // The member deletes their own word, meaning, example or recording
   // (terms of use, section 3). The server removes it entirely.
@@ -229,6 +236,11 @@ export default function VariantChips({ variants, canModerate, onRemove, voteMap,
           <div style={{ fontSize: "0.875rem", color: "#1B1511" }}>
             <span style={{ fontWeight: 600, color: "#2F6B5A" }}>{(v.payload?.fix && FIX_LABELS[v.variant_type]) || VARIANT_LABELS[v.variant_type] || v.variant_type}:</span>{" "}
             {variantValue(v)}
+            {v.payload?.fix && (
+              <span style={{ marginLeft: 6, padding: "1px 7px", borderRadius: 999, background: "#e9f2ef", color: "#2F6B5A", fontSize: "0.75rem", fontWeight: 700 }}>
+                Active
+              </span>
+            )}
             {v.context_note && <span style={{ color: "#6E5B46", fontStyle: "italic" }}> — &quot;{v.context_note}&quot;</span>}
             {v.contributor_name && <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Contributed by <Credit v={v} /></div>}
           </div>
