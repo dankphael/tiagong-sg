@@ -7,6 +7,7 @@ import { useApp } from "@/components/AppProvider";
 import BigRecorder, { bigButton } from "@/components/check/BigRecorder";
 import NicknameField from "@/components/record/NicknameField";
 import SprintRecordings, { JumpToRecordings } from "@/components/sprint/SprintRecordings";
+import DialectSeal from "@/components/DialectSeal";
 import BackToSite from "@/components/BackToSite";
 import TextSizeButtons from "@/components/record/TextSizeButtons";
 import MeaningZh from "@/components/record/MeaningZh";
@@ -32,7 +33,28 @@ import { countRecording } from "@/lib/referralClient";
 const CREAM = "var(--color-bg)";
 const INK = "#1B1511";
 const zh = { fontFamily: "var(--font-chinese)" };
-const outline = { ...bigButton, background: "var(--folio)", color: INK, border: "1px solid var(--ink)" };
+const outline = {
+  ...bigButton,
+  background: "var(--folio)",
+  color: INK,
+  border: "1.5px solid var(--rule)",
+  borderRadius: "var(--radius-word-inner)",
+};
+const surfaceCard = {
+  background: "var(--folio)",
+  border: "1px solid var(--rule-subtle)",
+  borderRadius: "var(--radius-word)",
+  padding: "24px 22px",
+  boxShadow: "0 2px 10px rgba(27, 21, 17, 0.05)",
+};
+const primaryCta = {
+  ...bigButton,
+  background: "var(--vermilion)",
+  color: "var(--folio)",
+  borderRadius: "var(--radius-word-inner)",
+  textDecoration: "none",
+  boxShadow: "0 4px 12px rgba(163, 39, 31, 0.22)",
+};
 
 export default function RecordWord({ word, dialect }) {
   const { currentUser, ready, refreshOverlay } = useApp();
@@ -207,36 +229,71 @@ export default function RecordWord({ word, dialect }) {
     body = <p style={t20}>请稍等… Loading…</p>;
   } else if (current === "signin") {
     body = (
-      <>
-        <h1 style={{ ...t20, fontSize: 28 * scale, fontWeight: 700 }}><span lang="zh-Hans" style={{ ...zh, display: "block" }}>登入后，就可以录这个词</span>Sign in to record this word</h1>
-        <div className="word-plate">
-          <div lang="zh-Hant" style={{ ...zh, fontSize: 48 * scale, fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all" }}>{word.characters}</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+        {/* Dialect-coloured word showcase matching the Contribute say-panel */}
+        <section
+          aria-label={word.english || word.characters}
+          style={{
+            background: dialect.color || "var(--ink)",
+            color: "var(--folio)",
+            borderRadius: "var(--radius-word)",
+            padding: "28px 24px",
+            textAlign: "center",
+            boxShadow: "0 6px 20px rgba(27, 21, 17, 0.12)",
+          }}
+        >
+          <div style={{ fontSize: 15 * scale, fontWeight: 700, letterSpacing: "0.02em", opacity: 0.9, marginBottom: 8 }}>
+            <span lang="zh-Hans" style={zh}>{dialect.chinese}</span> · {dialect.name}
+          </div>
+          <div lang="zh-Hant" style={{ ...zh, fontSize: Math.round(58 * scale), fontWeight: 600, lineHeight: 1.18, wordBreak: "break-all" }}>
+            {word.characters}
+          </div>
           <MeaningZh word={word} scale={scale} />
-          <div style={{ fontSize: 20 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 4 }}>{word.english}</div>
-        </div>
-        {word.conceptId && <JumpToRecordings wordId={word.id} dialect={dialect.id} style={{ fontSize: 18 * scale, marginBottom: 14 }} />}
-        <p style={t20}>
-          <span lang="zh-Hans" style={{ ...zh, display: "block" }}>免费的。登入后会回到这个词。录音会保存在您的账户里，您随时可以删除。</span>
-          It&apos;s free, and you&apos;ll come straight back to this word. Your recordings stay in your account, so you can delete them any time.
-        </p>
-        <Link href={signInHref} style={{ ...bigButton, background: "var(--vermilion)", color: "var(--folio)", fontSize: 22 * scale, textDecoration: "none" }}>
-          <span><span lang="zh-Hans" style={zh}>登入，开始录音</span><br />Sign in to record</span>
-        </Link>
-        <section aria-labelledby="family-link-title" style={{ borderTop: "1px solid var(--rule)", marginTop: 28, paddingTop: 20 }}>
-          <h2 id="family-link-title" style={{ ...t20, fontWeight: 700 }}><span lang="zh-Hans" style={{ ...zh, display: "block" }}>是家里的长辈要录音吗？</span>Is an older relative recording?</h2>
-          <p style={t20}>
-            <span lang="zh-Hans" style={{ ...zh, display: "block" }}>他们不用登入。您做一个家人录音链接，发给他们。他们按一下链接，就可以录音。</span>
-            They don&apos;t need to sign in. Make a family link and send it to them. They tap it and record.
+          <div style={{ fontSize: 22 * scale, fontWeight: 600, marginTop: 8, opacity: 0.95 }}>
+            {word.english}
+          </div>
+          {word.romanisation && (
+            <div className="romanized" style={{ fontSize: 18 * scale, marginTop: 4, opacity: 0.85 }}>
+              {word.romanisation}
+            </div>
+          )}
+        </section>
+
+        {word.conceptId && <JumpToRecordings wordId={word.id} dialect={dialect.id} style={{ fontSize: 18 * scale }} />}
+
+        {/* Main sign-in card */}
+        <section style={surfaceCard} aria-labelledby="signin-record-title">
+          <h1 id="signin-record-title" style={{ ...t20, fontFamily: "var(--font-serif)", fontSize: 26 * scale, fontWeight: 600, lineHeight: 1.25, margin: "0 0 10px" }}>
+            <span lang="zh-Hans" style={{ ...zh, display: "block", fontSize: 24 * scale, marginBottom: 2 }}>登入后，就可以录这个词</span>
+            Sign in to record this word
+          </h1>
+          <p style={{ ...t20, fontSize: 17 * scale, color: "#5E4F3E", margin: "0 0 20px" }}>
+            <span lang="zh-Hans" style={{ ...zh, display: "block", marginBottom: 4 }}>免费的。登入后会回到这个词。录音会保存在您的账户里，您随时可以删除。</span>
+            It&apos;s free, and you&apos;ll come straight back to this word. Your recordings stay in your account, so you can delete them any time.
           </p>
-          <Link href={`/signin?next=${encodeURIComponent("/profile#family-link")}`} style={{ ...outline, fontSize: 20 * scale, textDecoration: "none" }}>
+          <Link href={signInHref} style={{ ...primaryCta, fontSize: 20 * scale }}>
+            <span><span lang="zh-Hans" style={zh}>登入，开始录音</span><br />Sign in to record →</span>
+          </Link>
+        </section>
+
+        {/* Separate warm card for family recording */}
+        <section aria-labelledby="family-link-title" style={{ ...surfaceCard, background: "var(--paper-warm)" }}>
+          <h2 id="family-link-title" style={{ ...t20, fontFamily: "var(--font-serif)", fontSize: 21 * scale, fontWeight: 600, lineHeight: 1.3, margin: "0 0 8px" }}>
+            <span lang="zh-Hans" style={{ ...zh, display: "block" }}>是家里的长辈要录音吗？</span>
+            Is an older relative recording?
+          </h2>
+          <p style={{ ...t20, fontSize: 17 * scale, color: "#5E4F3E", margin: "0 0 16px" }}>
+            <span lang="zh-Hans" style={{ ...zh, display: "block", marginBottom: 4 }}>他们不用登入。您做一个家人录音链接，发给他们。他们按一下链接，就可以录音。</span>
+            They don&apos;t need to sign in. Make a family link and send it to them — they tap it and record.
+          </p>
+          <Link href={`/signin?next=${encodeURIComponent("/profile#family-link")}`} style={{ ...outline, fontSize: 19 * scale, textDecoration: "none" }}>
             <span><span lang="zh-Hans" style={zh}>做一个家人录音链接</span><br />Make a family link</span>
           </Link>
-          <p style={{ ...t20, fontSize: 17 * scale, color: "#5E4F3E", marginTop: 10 }}>
-            <span lang="zh-Hans" style={{ ...zh, display: "block" }}>您要先登入，他们不用。</span>
-            You&apos;ll sign in first. They won&apos;t need to.
+          <p style={{ fontSize: 15 * scale, color: "#6E5B46", margin: "10px 0 0", textAlign: "center" }}>
+            <span lang="zh-Hans" style={zh}>您要先登入，他们不用。</span> You&apos;ll sign in first. They won&apos;t need to.
           </p>
         </section>
-      </>
+      </div>
     );
   } else if (current === "hello") {
     body = (
@@ -439,10 +496,13 @@ export default function RecordWord({ word, dialect }) {
 
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 100, background: CREAM, overflowY: "auto" }}>
-      <div style={{ maxWidth: 520, margin: "0 auto", padding: "8px 18px 40px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
+      <div style={{ maxWidth: 560, margin: "0 auto", padding: "16px 20px 48px", minHeight: "100%", display: "flex", flexDirection: "column" }}>
         <BackToSite />
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, minHeight: 48, marginBottom: 10 }}>
-          <div style={{ fontSize: "1.25rem", fontWeight: 700, color: INK }}><span style={zh}>{dialect.chinese}</span> {dialect.name}</div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, minHeight: 48, marginBottom: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: "1.1875rem", fontWeight: 700, color: INK }}>
+            <DialectSeal dialect={dialect} size={32} />
+            <span><span style={zh}>{dialect.chinese}</span> {dialect.name}</span>
+          </div>
           <div style={{ display: "flex", gap: 8 }}>
             <TextSizeButtons scale={scale} setScale={setScale} />
           </div>
