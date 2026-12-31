@@ -8,6 +8,7 @@ import { insertVariant, resolveContributorName } from '@/lib/variants';
 import { awardSubmitXp, awardCheckXp } from '@/lib/contribXp';
 import { normalizeAudioMimeType, validateAudioFields } from '@/lib/audioUpload';
 import { ANSWERS, PROBLEMS, REVIEW_XP, REVIEWS_PER_DAY, getEntry, entryHash } from '@/lib/review';
+import { findExistingRecording, ALREADY_RECORDED_MESSAGE } from '@/lib/oneRecording';
 
 // POST — save one answer from /check, with an optional recording.
 // { entryId, answer: correct|not_quite|dont_know, problem?: word|sound|meaning,
@@ -68,6 +69,11 @@ export async function POST(req) {
       let recordingId = null;
       let recordingPublic = false;
       if (hasAudio) {
+        await client.query(`SELECT id FROM users WHERE id = $1 FOR UPDATE`, [userId]);
+        const existing = await findExistingRecording((t, p) => client.query(t, p), userId, entry.dialect, entry.id);
+        if (existing) {
+          return { conflict: true, existing };
+        }
         const note = body.answer === 'not_quite' && othersSayItToo ? 'Also said this way' : null;
         const c = await client.query(
           `INSERT INTO contributions (user_id, type, word_id, dialect, payload, reason, status)
@@ -108,6 +114,13 @@ export async function POST(req) {
 
       return { id: reviewId, counted, recordingId, recordingPublic, xpAwarded };
     });
+
+    if (saved.conflict) {
+      return Response.json(
+        { error: ALREADY_RECORDED_MESSAGE, code: 'ALREADY_RECORDED', existing: saved.existing },
+        { status: 409 }
+      );
+    }
 
     return Response.json(saved, { status: 201 });
   } catch (err) {
