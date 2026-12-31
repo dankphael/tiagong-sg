@@ -231,6 +231,10 @@
 .signin-benefits { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .signin-benefits li { display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: var(--radius-word-inner); background: var(--paper-warm); font-size: 0.9375rem; color: var(--ink); line-height: 1.4; }
 .signin-google-wrap { padding: 6px 0; display: flex; flex-direction: column; align-items: center; }
+.signin-google-btn { display: flex; justify-content: center; zoom: var(--text-scale, 1); max-width: 100%; }
+@media (max-width: 520px) {
+  .signin-google-btn { zoom: min(var(--text-scale, 1), 1.15); }
+}
 .signin-consent-drawer { margin-top: 14px; padding: 12px 16px; border: 1px solid var(--rule-subtle); border-radius: var(--radius-word-inner); background: rgba(244, 237, 225, 0.55); font-size: 0.9375rem; }
 .signin-consent-drawer > summary { cursor: pointer; font-weight: 700; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .signin-consent-drawer > summary::-webkit-details-marker { display: none; }

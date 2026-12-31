@@ -100,13 +100,13 @@ function SignInContent() {
         {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ? (
           <div className="signin-google-wrap">
             <AgeGatedSignIn>
-              <div style={{ display: "flex", justifyContent: "center" }}>
+              <div className="signin-google-btn">
                 <GoogleLogin
                   onSuccess={onGoogleSuccess}
                   onError={() => setAuthError("Google sign-in failed")}
                   text="signin_with"
                   size="large"
-                  width="360"
+                  width="320"
                 />
               </div>
             </AgeGatedSignIn>
