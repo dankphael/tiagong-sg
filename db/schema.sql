@@ -37,9 +37,11 @@ CREATE TABLE users (
   leaderboard_opt_out BOOLEAN DEFAULT false,
   credit_name_mode TEXT NOT NULL DEFAULT 'first' CHECK (credit_name_mode IN ('first', 'full', 'alias', 'none')),
   credit_alias VARCHAR(40),
-  -- Notifications (see push_subscriptions)
+  -- Notifications (see push_subscriptions & expo_push_tokens)
   notify_streak BOOLEAN NOT NULL DEFAULT true,
   notify_messages BOOLEAN NOT NULL DEFAULT true,
+  -- Sign in with Apple subject ID (iOS native app)
+  apple_sub VARCHAR(255) UNIQUE,
   -- neutral age screen: month and year only (migration 20261220010000)
   birth_year SMALLINT,
   birth_month SMALLINT CHECK (birth_month BETWEEN 1 AND 12),
@@ -230,6 +232,19 @@ CREATE TABLE push_subscriptions (
   last_success_at TIMESTAMPTZ
 );
 CREATE INDEX idx_push_subscriptions_user ON push_subscriptions(user_id);
+
+-- Native mobile devices subscribed via Expo Push Service (APNs / FCM)
+CREATE TABLE expo_push_tokens (
+  id SERIAL PRIMARY KEY,
+  user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  token TEXT NOT NULL UNIQUE,
+  platform VARCHAR(20),
+  device_name VARCHAR(200),
+  created_at TIMESTAMPTZ DEFAULT now(),
+  last_success_at TIMESTAMPTZ
+);
+CREATE INDEX idx_expo_push_tokens_user ON expo_push_tokens(user_id);
+ALTER TABLE expo_push_tokens ENABLE ROW LEVEL SECURITY;
 
 -- A member reports a comment, a published contribution (variant), a chat
 -- or another member. snapshot keeps the reported text as it was, so the
