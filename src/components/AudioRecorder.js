@@ -38,7 +38,7 @@ function readAudioDuration(url) {
 // file, validate distinct speech articulation, auto-trim front & end silence,
 // then preview → re-record/choose another. Calls
 // onAudioReady({ base64, mimeType, durationMs }) once a clip is ready.
-export default function AudioRecorder({ onAudioReady, onClear }) {
+export default function AudioRecorder({ onAudioReady, onClear, compactConsent = false }) {
   const { currentUser } = useApp();
   const voicePrivate = currentUser?.voicePrivate || null;
   const [recordSupported, setRecordSupported] = useState(false);
@@ -219,9 +219,9 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
   }
 
   return (
-    <div style={{ marginBottom: 16 }}>
+    <div style={{ marginBottom: compactConsent ? 0 : 16 }}>
       <input ref={fileInputRef} type="file" accept="audio/*" onChange={handleFileChange} style={{ display: "none" }} />
-      <ConsentNote kind="short" voicePrivate={voicePrivate} style={{ marginBottom: 10 }} />
+      {!compactConsent && <ConsentNote kind="short" voicePrivate={voicePrivate} style={{ marginBottom: 10 }} />}
 
       {permissionError && (
         <div role="alert" style={{ padding: "10px 14px", borderRadius: "var(--radius-word-inner)", background: "#FDEDEC", color: "#A3271F", fontSize: "0.875rem", marginBottom: 10 }}>
@@ -235,11 +235,10 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
       )}
 
       {!previewUrl && !recording && !processing && (
-        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {recordSupported && (
-            <button type="button" onClick={startRecording}
-              style={{ width: "100%", padding: "14px", borderRadius: "var(--radius-word-inner)", background: "#A3271F", color: "white", border: "none", fontSize: "0.9375rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-              <Mic size={16} /> Start Recording
+            <button type="button" onClick={startRecording} className="big-rec-btn big-rec-btn--send" style={{ minHeight: 54, fontSize: "1rem" }}>
+              <Mic size={18} aria-hidden="true" /> Start Recording
             </button>
           )}
           {!recordSupported && (
@@ -247,16 +246,8 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
               Recording isn&apos;t available in this browser — you can still upload a clip.
             </div>
           )}
-          <button type="button" onClick={() => fileInputRef.current?.click()}
-            style={{
-              width: "100%", padding: "12px", borderRadius: "var(--radius-word-inner)",
-              background: recordSupported ? "#F5F0EA" : "#A3271F",
-              color: recordSupported ? "#5E4F3E" : "white",
-              border: recordSupported ? "1px solid var(--rule-subtle)" : "none",
-              fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
-              display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
-            }}>
-            <Upload size={16} /> Upload an audio file
+          <button type="button" onClick={() => fileInputRef.current?.click()} className={recordSupported ? "big-rec-btn big-rec-btn--outline" : "big-rec-btn big-rec-btn--send"} style={{ minHeight: 48, fontSize: "0.9375rem" }}>
+            <Upload size={16} aria-hidden="true" /> Upload an audio file
           </button>
         </div>
       )}
@@ -320,6 +311,17 @@ export default function AudioRecorder({ onAudioReady, onClear }) {
             )}
           </div>
         </div>
+      )}
+
+      {compactConsent && (
+        <details className="contrib-consent-fold">
+          <summary>
+            {voicePrivate
+              ? "Private to checkers · How your recording is used"
+              : "Public under your first name · Delete any time"}
+          </summary>
+          <ConsentNote kind="short" voicePrivate={voicePrivate} style={{ borderTop: 0, paddingTop: 8, fontSize: "0.875rem" }} />
+        </details>
       )}
     </div>
   );
