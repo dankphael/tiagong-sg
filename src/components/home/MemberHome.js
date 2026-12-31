@@ -51,7 +51,7 @@ function Standing() {
 
 // `known` is false until we know who has recorded what: the buttons keep
 // their place until then, so none of them moves or changes under a finger.
-function TodaysWord({ word, known }) {
+export function TodaysWord({ word, known }) {
   const { overlay, showToast } = useApp();
   const check = useCheckStatus(word?.id);
   const dialect = dialects.find(d => d.id === word?.dialect);
@@ -69,7 +69,9 @@ function TodaysWord({ word, known }) {
   return (
     <section className="today" aria-labelledby="today-title" style={word ? colour(word.dialect) : undefined}>
       <div className="today-photo">
-        {word && <Image src={word.picture.src} alt={word.picture.alt} fill loading="eager" fetchPriority="high" sizes="(max-width: 767px) 100vw, 560px" />}
+        {word && (word.picture
+          ? <Image src={word.picture.src} alt={word.picture.alt} fill loading="eager" fetchPriority="high" sizes="(max-width: 767px) 100vw, 560px" />
+          : <span lang="zh-Hant" aria-hidden style={{ fontFamily: "var(--font-chinese)", fontSize: "7rem", opacity: 0.45 }}>{[...(word.traditional || "")][0]}</span>)}
       </div>
       <div className="today-text">
         <h2 id="today-title" className="today-label">Today&apos;s word{dialect && ` · ${dialect.name}`}</h2>
@@ -89,7 +91,7 @@ function TodaysWord({ word, known }) {
 
 // Words with the fewest recordings first. Nothing here says a word has none:
 // once most are recorded, some of these will have one.
-function CanYouSay({ data, known, dialect }) {
+export function CanYouSay({ data, known, dialect }) {
   const { overlay } = useApp();
   const words = useMemo(() => {
     if (!data?.photoWords || !known) return null;

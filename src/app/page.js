@@ -9,30 +9,19 @@ import Image, { getImageProps } from "next/image";
 import heroDesktopImg from "../../public/images/hero-street-desktop.webp";
 import heroTabletImg from "../../public/images/hero-street.webp";
 import heroMobileImg from "../../public/images/hero-street-mobile.webp";
-import hokkienImg from "../../public/images/dialect-hokkien.webp";
-import cantoneseImg from "../../public/images/dialect-cantonese.webp";
-import teochewImg from "../../public/images/dialect-teochew.webp";
-import hakkaImg from "../../public/images/dialect-hakka.webp";
-import hainaneseImg from "../../public/images/dialect-hainanese.webp";
 
-const HERO_ALT = "Watercolor illustration of a sunlit Singapore heritage shophouse five-foot way and kopitiam tables";
-
-const DIALECT_PICTURES = {
-  hokkien: { src: hokkienImg, alt: "Illustration: a plate of Hokkien prawn noodles on a marble kopitiam table, in front of a temple roof with dragons." },
-  cantonese: { src: cantoneseImg, alt: "Illustration: dim sum in a bamboo steamer beside a Cantonese opera headdress and an old radio." },
-  teochew: { src: teochewImg, alt: "Illustration: Teochew porridge with salted egg and small side dishes, and a tea set, before a carved gold screen." },
-  hakka: { src: hakkaImg, alt: "Illustration: Hakka thunder tea rice with a mortar and pestle, in front of a round earthen house." },
-  hainanese: { src: hainaneseImg, alt: "Illustration: Hainanese chicken rice with chilli and dark soy sauce, and a cup of kopi from a coffee pot." },
-};
 import { Search } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { dialects } from "@/data/staticData";
 import { shortDate } from "@/lib/time";
-import MemberHome from "@/components/home/MemberHome";
+import MemberHome, { TodaysWord, CanYouSay } from "@/components/home/MemberHome";
+import LazySusan from "@/components/LazySusan";
 import { RecordMicIcon } from "@/components/icons";
-import WordOfTheDay from "@/components/WordOfTheDay";
 import { recordedDictionaryWordCount, DICTIONARY_WORD_COUNT } from "@/lib/recordedCount";
 import { formatCount } from "@/lib/wordCount";
+
+const HERO_ALT = "Watercolor illustration of a sunlit Singapore heritage shophouse five-foot way and kopitiam tables";
+const colour = id => ({ "--tile": dialects.find(d => d.id === id)?.color });
 
 // One ruled line of news: the latest 3 things that happened. Renders nothing
 // if the fetch fails or there's nothing yet, so it never looks broken.
@@ -70,10 +59,7 @@ function CommunityStrip() {
 }
 
 // Legacy ?screen=&dialect= query params (pre-route-split) redirect to their
-// new routes so old bookmarks/links keep working. Kept in its own component
-// under its own <Suspense>: reading search params opts that subtree out of
-// static rendering, and when it lived in the page component the server HTML
-// for "/" was just the "Loading..." fallback, invisible to search engines.
+// new routes so old bookmarks/links keep working.
 function LegacyRedirect() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -114,16 +100,38 @@ function HeroImage() {
     <picture className="home-hero-img">
       <source media="(min-width: 1024px)" srcSet={desktop} sizes="(min-width: 1351px) 1351px, 100vw" />
       <source media="(min-width: 768px)" srcSet={tablet} sizes="100vw" />
-      {/* srcSet goes back on <img>: without it phones only had `src`, the
-          largest width (w=3840 on the live site). */}
       <img {...rest} srcSet={mobile} alt={HERO_ALT} />
     </picture>
   );
 }
 
+const HOW_STEPS = [
+  ["一", "A word goes up.", "Speakers add missing words. Starting drafts stay labelled until checked."],
+  ["二", "Speakers fix & record it.", "Anyone who grew up with the dialect can add their real voice."],
+  ["三", "The community votes.", "The best recording rises to the top for every learner to hear."],
+];
+
+const EXPLORE_LINKS = [
+  ["/dictionary", "read", "Search the dictionary", "Browse all 5 dialects with community voices and examples"],
+  ["/singlish", "have-tea", "Singlish roots & Huay Kuan", "Trace everyday Singaporean slang back to its dialect origins"],
+];
+
 function GuestHome() {
   const { overlay } = useApp();
   const recorded = recordedDictionaryWordCount(overlay);
+  const [data, setData] = useState(null);
+  const [waited, setWaited] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/word-of-the-day?photos=1")
+      .then(r => (r.ok ? r.json() : {}))
+      .then(setData)
+      .catch(() => setData({}));
+    const timer = setTimeout(() => setWaited(true), 5000);
+    return () => clearTimeout(timer);
+  }, []);
+  const known = overlay.recorded !== undefined || waited;
+
   return (
     <div className="home-guest">
       <section className="home-hero" aria-labelledby="home-title">
@@ -133,8 +141,6 @@ function GuestHome() {
           <h1 id="home-title" className="home-hero-title">Our dialects, in real Singaporean voices</h1>
           <p className="home-hero-lede">
             Learn Hokkien, Teochew, Cantonese, Hakka and Hainanese — and help replace computer voices with real Singaporean ones{" "}
-            {/* The page is built before the count is known, so the number waits
-                for it, in its own space: nothing jumps when it arrives. */}
             <span style={recorded === null ? { visibility: "hidden" } : undefined}>(<strong>{recorded === null ? "…" : formatCount(recorded)} of {formatCount(DICTIONARY_WORD_COUNT)}</strong> recorded so far)</span>.
           </p>
           <div className="home-hero-ctas">
@@ -142,67 +148,83 @@ function GuestHome() {
             <Link href="/contribute" className="btn btn-rule btn-lg"><RecordMicIcon /> <span className="home-hero-record-words"><span lang="zh-Hans" className="home-hero-record-zh">录一个词</span> <span>Record a word</span></span></Link>
           </div>
           <div className="home-hero-links">
-            {/* Phones have Dictionary in the bottom bar. */}
             <Link href="/dictionary" className="btn-text-rule home-hero-search"><Search size={18} aria-hidden /> Search dictionary</Link>
             <Link href="/welcome" className="btn-text-rule">New here? 2-minute intro →</Link>
           </div>
         </div>
       </section>
 
-      <WordOfTheDay />
-
-      <section className="home-section" aria-labelledby="dialects-title">
-        <div className="home-section-head">
-          <h2 id="dialects-title" className="home-h2">Pick a dialect<span className="home-h2-cn" lang="zh">五种方言</span></h2>
-          <p className="home-section-lede">Each one came with a different wave of migrants and still lives in Singapore&apos;s kitchens, markets and temples.</p>
-        </div>
-        <div className="plates">
-          {dialects.map(d => (
-            <Link key={d.id} href={`/learn/${d.id}`} className="plate" style={{ "--seal-color": d.color }}>
-              <span className="plate-img">
-                <Image src={DIALECT_PICTURES[d.id].src} alt={DIALECT_PICTURES[d.id].alt} placeholder="blur" loading="eager" fill sizes="(max-width: 767px) 160px, 220px" />
-              </span>
-              <span className="plate-caption">
-                <span className="plate-stamp" lang="zh" aria-hidden>{d.seal || [...d.chinese][0]}</span>
-                <span className="plate-name">{d.name}</span>
-                <span className="plate-cn" lang="zh-Hans">{d.chinese}</span>
-                <span className="plate-meta">{d.homeland} ·{"\u00a0"}{d.share}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-        <p className="source-note">Share of Singapore&apos;s Chinese residents by dialect group, Census 2020.</p>
-      </section>
-
-      <section className="lacquer-band on-lacquer" aria-labelledby="record-title" style={{ marginTop: 56 }}>
-        <div className="lacquer-band-inner">
-          <div className="lacquer-band-img">
-            <Image src="/images/record-elder.webp" alt="Illustration: a grandmother talks while a young man records her on his phone over kaya toast and coffee in a kopitiam"
-              fill sizes="(max-width: 767px) 100vw, 560px" />
-          </div>
-          <div>
-            <div className="home-hero-cn" lang="zh">一字一音</div>
-            <h2 id="record-title">Words start as drafts. Speakers make them real.</h2>
-            <ol className="lacquer-steps">
-              {[
-                ["一", "A word goes up.", "Speakers add the words they know are missing. The starting set began as AI drafts, each labelled until a speaker checks it."],
-                ["二", "Speakers fix and record it.", "Anyone who grew up with the dialect can correct it and add their pronunciation."],
-                ["三", "The community votes.", "The best recording rises to the top and is what learners hear."],
-              ].map(([n, title, text]) => (
-                <li key={n}><span className="numeral" lang="zh-Hans" aria-hidden>{n}</span><span><strong>{title}</strong> {text}</span></li>
-              ))}
-            </ol>
-            <div className="lacquer-actions">
-              <Link href="/contribute" className="btn btn-ink">Record a word</Link>
-              <Link href="/community" className="btn btn-on-dark">See who&apos;s contributing</Link>
+      <div className="home-member">
+        {/* Interactive Lazy Susan on desktop, dialect tiles on phones/tablets */}
+        <section className="home-block home-susan" aria-labelledby="dialects-title" style={{ marginTop: 12 }}>
+          <div className="words-head">
+            <div>
+              <h2 id="dialects-title">Pick a dialect <span lang="zh" style={{ fontFamily: "var(--font-chinese)", fontWeight: 400, color: "var(--vermilion)", marginLeft: 8 }}>五种方言</span></h2>
+              <p>Each one came with a different wave of migrants and still lives in Singapore&apos;s kitchens, markets and temples.</p>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section className="home-section">
-        <CommunityStrip />
-      </section>
+          <LazySusan
+            dialect={dialects[0]}
+            hrefFor={d => `/learn/${d.id}`}
+            labelFor={d => `Learn ${d.name}`}
+          />
+
+          <div className="learn-list">
+            <div className="home-grid home-tiles">
+              {dialects.map(d => (
+                <Link key={d.id} href={`/learn/${d.id}`} className="home-tile" style={colour(d.id)}>
+                  <span lang="zh-Hans" aria-hidden>{d.seal || [...d.chinese][0]}</span>{d.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Today's Word — exact signed-in .today split photo card (recorded audio only) */}
+        {(!data || data.word) && (
+          <div className="home-block">
+            <TodaysWord word={data?.word} known={known && !!data} />
+          </div>
+        )}
+
+        {/* Everyday words waiting for a voice — exact signed-in .home-say photo cards */}
+        <CanYouSay data={data} known={known} dialect={null} />
+
+        {/* How speakers make it real — exact .you-row 3-card strip + Explore photo cards */}
+        <section className="home-block" aria-labelledby="record-title">
+          <div className="words-head">
+            <div>
+              <h2 id="record-title">Words start as drafts. Speakers make them real.</h2>
+              <p>Every recording helps replace synthetic audio with living Singaporean voices.</p>
+            </div>
+            <Link href="/contribute" className="btn-text-rule">Contribute a voice →</Link>
+          </div>
+          <div className="you-row">
+            {HOW_STEPS.map(([num, title, text]) => (
+              <div key={num} className="you-box">
+                <span className="you-seal" lang="zh-Hans" aria-hidden>{num}</span>
+                <div className="you-rank">
+                  <strong>{title}</strong>
+                  <p>{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="home-grid home-carry" style={{ marginTop: 14 }}>
+            {EXPLORE_LINKS.map(([href, photo, title, note]) => (
+              <Link key={href} href={href} className="home-card carry-card">
+                <span className="carry-photo"><Image src={`/images/words/${photo}.webp`} alt="" fill sizes="84px" /></span>
+                <span className="carry-text"><b>{title}</b>{note}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <div className="home-block">
+          <CommunityStrip />
+        </div>
+      </div>
     </div>
   );
 }
