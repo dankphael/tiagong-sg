@@ -15,9 +15,9 @@ import { safeNext } from "@/lib/safeNext";
 import { AgeGatedSignIn } from "@/components/AgeGate";
 
 const BENEFITS = [
-  "Save your streak and points across devices",
-  "Contribute words, examples, and recordings",
-  "Learn alongside your family and other learners",
+  ["🔥", "Save your streak and points across devices"],
+  ["🎙️", "Contribute words, examples, and real voice recordings"],
+  ["👨‍👩‍👧", "Learn alongside your family and Sin Seh mentors"],
 ];
 
 function SignInContent() {
@@ -77,20 +77,33 @@ function SignInContent() {
 
   const panel = (
       <div className={`signin-panel${fromWord ? " signin-panel--short" : ""}`}>
-        <h1>Sign in to tiagongSG</h1>
-        {!fromWord && <p className="signin-lead"><Bi t={SIGN_IN_LINE} /></p>}
-        {!fromWord && <ul className="signin-benefits">{BENEFITS.map(text => <li key={text}>{text}</li>)}</ul>}
+        <div className="signin-head">
+          <span className="signin-seal" lang="zh-Hans" aria-hidden="true">听</span>
+          <div>
+            <h1>Sign in to tiagongSG</h1>
+            {!fromWord && <p className="signin-lead"><Bi t={SIGN_IN_LINE} /></p>}
+          </div>
+        </div>
+        {!fromWord && (
+          <ul className="signin-benefits">
+            {BENEFITS.map(([icon, text]) => (
+              <li key={text}><span aria-hidden="true">{icon}</span><span>{text}</span></li>
+            ))}
+          </ul>
+        )}
 
         {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ? (
-          <AgeGatedSignIn>
-            <div style={{ display: "flex", justifyContent: "flex-start" }}>
-              <GoogleLogin
-                onSuccess={onGoogleSuccess}
-                onError={() => setAuthError("Google sign-in failed")}
-                text="signin_with"
-              />
-            </div>
-          </AgeGatedSignIn>
+          <div className="signin-google-wrap">
+            <AgeGatedSignIn>
+              <div style={{ display: "flex", justifyContent: "flex-start" }}>
+                <GoogleLogin
+                  onSuccess={onGoogleSuccess}
+                  onError={() => setAuthError("Google sign-in failed")}
+                  text="signin_with"
+                />
+              </div>
+            </AgeGatedSignIn>
+          </div>
         ) : (
           <p className="signin-lead">
             Sign-in is temporarily unavailable — please check back soon.
@@ -99,7 +112,12 @@ function SignInContent() {
 
         <VoiceRightsNote />
 
-        <ConsentNote kind="full" style={{ marginTop: 20 }} />
+        <details className="signin-consent-drawer">
+          <summary>
+            <span><span lang="zh-Hans" style={{ fontFamily: "var(--font-chinese)" }}>录音之前，请先看一看</span> · Before you record</span>
+          </summary>
+          <ConsentNote kind="full" style={{ marginTop: 12 }} />
+        </details>
 
         {authError && <SignUpError error={signUpError(authError)} />}
       </div>
@@ -110,7 +128,9 @@ function SignInContent() {
       <div className="signin-split-art" aria-hidden="true">
         <div><Image src="/images/page-signin.webp" alt="" fill sizes="(max-width: 767px) 100vw, 50vw" preload /></div>
       </div>
-      {panel}
+      <div className="signin-right">
+        {panel}
+      </div>
     </div>
   );
 }

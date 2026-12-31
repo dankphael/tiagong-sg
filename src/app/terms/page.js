@@ -55,7 +55,7 @@ export default function TermsPage() {
         word into a game) on the tiagongSG website and app, for as long as it&apos;s on the site. Other members may listen
         to and use it for their own learning.
       </p>
-      <p style={p}><strong>Non-commercial only.</strong>{" "}We use recordings only to preserve and teach Singapore&apos;s dialects, never commercially. We don&apos;t sell them. We don&apos;t use your recordings to train commercial voice-cloning AI, and we don&apos;t give anyone else permission to.</p>
+      <p style={p}><strong>Non-commercial only.</strong>{" "}We use recordings only to preserve and teach Singapore&apos;s dialects and to build non-commercial community language tools (such as speech-to-text and pronunciation aids for seniors), never commercially. We don&apos;t sell them or use them for advertising.</p>
       <p style={p}><strong>We ask before using it elsewhere.</strong>{" "}We won&apos;t use your recording or your words in social media posts, videos or printed material without asking you first.</p>
       <p style={p}><strong>You choose the name on your recordings.</strong>{" "}Recordings show your first name, unless you choose your full name, a nickname or no name in your profile. Only signed-in members see a full name. You can change this any time.</p>
       <p style={p}><strong>Most recordings are public.</strong>{" "}Anyone using the site can hear them. If you said No to everyone hearing your voice, only the people checking words can hear yours. If your account doesn&apos;t show that you&apos;re 18 or over, only they can hear new recordings you make. Any that are already public stay public until you make them private in your profile, or delete them.</p>
@@ -78,7 +78,7 @@ export default function TermsPage() {
         <li>Be kind, especially to elders and learners.</li>
         <li>Keep comments about the words.</li>
         <li>Add only what&apos;s true and what you know; don&apos;t copy from books or websites without permission.</li>
-        <li>Don&apos;t copy recordings from tiagongSG to sell them, or to train AI that imitates people&apos;s voices.</li>
+        <li>Don&apos;t copy recordings from tiagongSG to sell them or use them commercially.</li>
         <li>Never ask anyone for money, bank details, NRIC numbers or passwords.</li>
         <li><strong>Never ask a young member for their phone number, school, address or photos, or to move to another app.</strong></li>
         <li>No harassment, threats, hate, sexual content, spam, adverts or scams.</li>
