@@ -27,7 +27,7 @@ const signIn = to => `/signin?next=${encodeURIComponent(to)}`;
 export function SignedOutSteps({ next }) {
   return (
     <section aria-label="How recording works">
-      <div className="you-row">
+      <div className="you-row you-row--equal">
         {STEPS.map(([num, zh, title, note]) => (
           <div key={title} className="you-box">
             <span className="you-seal" lang="zh-Hans" aria-hidden>{num}</span>
