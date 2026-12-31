@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { sprintCard } from "@/lib/sprint";
+import { sprintPicture } from "@/lib/sprintPicture";
 import { dialects } from "@/data/staticData";
 import RecordWord from "@/components/record/RecordWord";
 
@@ -22,8 +23,8 @@ export default async function RecordSprintWordPage({ params }) {
   const d = dialects.find(x => x.id === dialectId);
   return (
     <RecordWord
-      word={card}
-      dialect={{ id: dialectId, name: d?.name || dialectId, chinese: d?.chinese || "" }}
+      word={{ ...card, picture: sprintPicture(dialectId, card) }}
+      dialect={{ id: dialectId, name: d?.name || dialectId, chinese: d?.chinese || "", color: d?.color, seal: d?.seal }}
     />
   );
 }
