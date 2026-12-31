@@ -12,6 +12,7 @@ function entryFacts(word, checkStatus) {
   if (word.isCommunity) facts.push(["Community"]);
   if (topPronunciation(word.variants)) facts.push(["Real voice", "jade"]);
   if (checkStatus?.speakers) facts.push([isChecked(checkStatus) ? "Checked" : "Checked by 1 speaker", "jade"]);
+  else if (word.custodianFix) facts.push(["Custodian fixed", "jade"]);
   else if (isDraftEntry(word)) facts.push(["AI draft", "draft"]);
   return facts;
 }

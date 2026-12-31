@@ -3,7 +3,8 @@
 import { canonicalWordId, shareMergedVariants } from "@/lib/mergedWords";
 import { markNameNoteSeen } from "@/lib/nameNote";
 import { usePathname } from "next/navigation";
-import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
+import { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { applyCustodianFixesToList } from "@/lib/custodianFixes";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { getAvatar } from "@/lib/avatar";
 import { sgToday, sgYesterday } from "@/lib/time";
@@ -593,6 +594,11 @@ export function AppProvider({ children }) {
     }
   }
 
+  const resolvedApiWords = useMemo(
+    () => applyCustodianFixesToList(apiWords, overlay?.variants),
+    [apiWords, overlay?.variants]
+  );
+
   const value = {
     currentUser, setCurrentUser,
     registeredUsers, setRegisteredUsers, profilesLoading, profilesError, loadProfiles, overlay, refreshOverlay,
@@ -604,7 +610,7 @@ export function AppProvider({ children }) {
     progress, setProgress,
     knownCards, setKnownCards,
     selectedDialect, setSelectedDialect, dialect,
-    apiWords, wordsLoading, wordsError, loadDictionary,
+    apiWords: resolvedApiWords, wordsLoading, wordsError, loadDictionary,
     authError, setAuthError,
     successMessage, setSuccessMessage,
     pendingGoogle, setPendingGoogle,

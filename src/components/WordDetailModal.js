@@ -27,9 +27,9 @@ const REPORT_STATUS_COLORS = { pending: "#7A5718", accepted: "#2F6B5A", rejected
 // etymology, and synonyms.
 export default function WordDetailModal({ word, fullWord, onClose, onContribute, onRemoveVariant, commentCount, isSaved, onToggleSave, reportStatus }) {
   const { showToast, currentUser } = useApp();
-  // Checked by native speakers on /check: replaces the "AI draft" label.
+  // Checked by native speakers on /check or fixed by a custodian: replaces "AI draft".
   const checkStatus = useCheckStatus(word?.wordId);
-  const showDraft = isDraftEntry(word) && !checkStatus;
+  const showDraft = isDraftEntry(word) && !checkStatus && !word?.custodianFix;
   const canModerate = !!currentUser && (currentUser.accountType === 'admin' || (currentUser.custodianDialects || []).includes(word?.dialect));
 
   // "Send to family": built-in words have their own page (/word/[id]) whose
@@ -123,6 +123,11 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
       ) : <p className="folio-meaning">{word.meaning}</p>}
 
       {word.sgSpelling?.length > 0 && <p className="folio-line">Often written: {word.sgSpelling.join(", ")}</p>}
+      {word.custodianFix && (
+        <p className="folio-line" style={{ color: "var(--jade)", fontWeight: 600 }}>
+          Corrected by {word.custodianFix.by || "a custodian"} (supersedes the original AI draft)
+        </p>
+      )}
       {word.isCommunity && word.contributorName && <p className="folio-line">Added by {word.contributorName}</p>}
       {reportStatus && (
         <p className="folio-line" style={{ color: REPORT_STATUS_COLORS[reportStatus.status] || "#7A5718", fontWeight: 600 }}>

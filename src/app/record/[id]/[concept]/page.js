@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { sprintCard } from "@/lib/sprint";
 import { sprintPicture } from "@/lib/sprintPicture";
+import { getSprintCardWithCustodianFixes } from "@/lib/custodianFixesServer";
 import { dialects } from "@/data/staticData";
 import RecordWord from "@/components/record/RecordWord";
 
@@ -18,8 +19,9 @@ export const metadata = {
 
 export default async function RecordSprintWordPage({ params }) {
   const { id: dialectId, concept } = await params;
-  const card = sprintCard(dialectId, concept);
-  if (!card) notFound();
+  const rawCard = sprintCard(dialectId, concept);
+  if (!rawCard) notFound();
+  const card = await getSprintCardWithCustodianFixes(dialectId, rawCard);
   const d = dialects.find(x => x.id === dialectId);
   return (
     <RecordWord
