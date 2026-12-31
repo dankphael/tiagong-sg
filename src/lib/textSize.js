@@ -20,6 +20,7 @@ export function readTextScale() {
 
 export function applyTextScale(scale) {
   document.documentElement.style.fontSize = scale === 1 ? "" : `${scale * 100}%`;
+  document.documentElement.style.setProperty("--text-scale", String(scale));
 }
 
 export function setTextScale(scale) {
@@ -38,7 +39,7 @@ export function subscribeTextScale(cb) {
 
 // Runs before the page paints (root layout), so a saved size
 // doesn't flash from small to big. Kept tiny and dependency-free.
-export const TEXT_SCALE_BOOT = `try{var v=Number(localStorage.getItem(${JSON.stringify(TEXT_SCALE_KEY)}));if(${JSON.stringify(TEXT_SCALES)}.indexOf(v)>0)document.documentElement.style.fontSize=(v*100)+"%"}catch(e){}`;
+export const TEXT_SCALE_BOOT = `try{var v=Number(localStorage.getItem(${JSON.stringify(TEXT_SCALE_KEY)}));if(${JSON.stringify(TEXT_SCALES)}.indexOf(v)>0){document.documentElement.style.fontSize=(v*100)+"%";document.documentElement.style.setProperty("--text-scale",String(v))}}catch(e){}`;
 
 // The home page arrives as the signed-out one. On a signed-in device it stays
 // hidden (globals.css, .home-guest) until we know which one to show, so members
