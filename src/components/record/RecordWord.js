@@ -22,6 +22,7 @@ import ContactLink from "@/components/ContactLink";
 import { readVisit, saveVisit, updateVisit, endVisit, visitOver } from "@/lib/guestVisit";
 import { Ask, WhoHears, SomeoneElse } from "@/components/record/GuestVisit";
 import { countRecording } from "@/lib/referralClient";
+import { listWordIds } from "@/lib/sprintVoices";
 
 // One word to record, for /record/<word id> (elder-first plan item 3).
 // - Signed in: record and send as a normal recording (POST /api/contributions).
@@ -78,6 +79,10 @@ export default function RecordWord({ word, dialect }) {
   const t20 = { fontSize: 20 * scale, color: INK, lineHeight: 1.5, margin: "0 0 12px" };
 
   const signInHref = `/signin?next=${encodeURIComponent(word.conceptId ? `/record/${dialect.id}/${word.conceptId}` : `/record/${word.id}`)}`;
+  const dictWordId = word.conceptId ? listWordIds(dialect.id, word.id)[1] : word.id;
+  const wordEntryHref = dictWordId
+    ? `/dictionary?word=${encodeURIComponent(dictWordId)}`
+    : `/dictionary?q=${encodeURIComponent(word.characters || word.english || "")}`;
 
   // A guest never gets the recorder without a visit, even after signing in and out.
   const allowed = currentUser || visit;
@@ -274,40 +279,39 @@ export default function RecordWord({ word, dialect }) {
     body = (
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         {/* Dialect-coloured word showcase matching the Contribute say-panel */}
-        <section
-          aria-label={word.english || word.characters}
-          style={{
-            background: dialect.color || "var(--ink)",
-            color: "var(--folio)",
-            borderRadius: "var(--radius-word)",
-            overflow: "hidden",
-            textAlign: "center",
-            boxShadow: "0 6px 20px rgba(27, 21, 17, 0.12)",
-          }}
+        <Link
+          href={wordEntryHref}
+          prefetch={false}
+          className="record-showcase record-showcase--link"
+          aria-label={`Open full dictionary entry for ${word.english || word.characters}`}
+          style={{ background: dialect.color || "var(--ink)" }}
         >
           {word.picture && (
-            <div style={{ position: "relative", width: "100%", height: 200, background: "rgba(27, 21, 17, 0.2)" }}>
+            <div className="record-showcase-photo">
               <Image src={word.picture} alt="" fill priority sizes="(max-width: 600px) 100vw, 560px" style={{ objectFit: "cover" }} />
             </div>
           )}
-          <div style={{ padding: "24px 24px 26px" }}>
-            <div style={{ fontSize: 15 * scale, fontWeight: 700, letterSpacing: "0.02em", opacity: 0.9, marginBottom: 8 }}>
+          <div className="record-showcase-body">
+            <div className="record-showcase-dialect" style={{ fontSize: 15 * scale }}>
               <span lang="zh-Hans" style={zh}>{dialect.chinese}</span> · {dialect.name}
             </div>
-            <div lang="zh-Hant" style={{ ...zh, fontSize: Math.round(58 * scale), fontWeight: 600, lineHeight: 1.18, wordBreak: "break-all" }}>
+            <div lang="zh-Hant" className="record-showcase-word" style={{ ...zh, fontSize: Math.round(58 * scale) }}>
               {word.characters}
             </div>
             <MeaningZh word={word} scale={scale} color="var(--folio)" />
-            <div style={{ fontSize: 22 * scale, fontWeight: 600, marginTop: 8, opacity: 0.95 }}>
+            <div className="record-showcase-en" style={{ fontSize: 22 * scale }}>
               {word.english}
             </div>
             {word.romanisation && (
-              <div className="romanized" style={{ fontSize: 18 * scale, marginTop: 4, opacity: 0.85 }}>
+              <div className="romanized record-showcase-rom" style={{ fontSize: 18 * scale }}>
                 {word.romanisation}
               </div>
             )}
+            <div className="record-showcase-cta" style={{ fontSize: 15 * scale }}>
+              <span lang="zh-Hans" style={zh}>查看完整词条</span> · See full word card →
+            </div>
           </div>
-        </section>
+        </Link>
 
         {word.conceptId && <JumpToRecordings wordId={word.id} dialect={dialect.id} style={{ fontSize: 18 * scale }} />}
 
@@ -426,9 +430,11 @@ export default function RecordWord({ word, dialect }) {
     body = (
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         {/* Dialect-coloured word showcase matching the Contribute say-panel */}
-        <section
-          className="record-showcase"
-          aria-label={word.english || word.characters}
+        <Link
+          href={wordEntryHref}
+          prefetch={false}
+          className="record-showcase record-showcase--link"
+          aria-label={`Open full dictionary entry for ${word.english || word.characters}`}
           style={{ background: dialect.color || "var(--ink)" }}
         >
           {word.picture && (
@@ -452,8 +458,11 @@ export default function RecordWord({ word, dialect }) {
                 {word.romanisation}
               </div>
             )}
+            <div className="record-showcase-cta" style={{ fontSize: 15 * scale }}>
+              <span lang="zh-Hans" style={zh}>查看完整词条</span> · See full word card →
+            </div>
           </div>
-        </section>
+        </Link>
 
         {word.unconfirmed && <UncheckedNote scale={scale} />}
 
