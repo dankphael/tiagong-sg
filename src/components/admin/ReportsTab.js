@@ -2,17 +2,13 @@
 
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import { CheckCircle2, MessageSquare, ShieldAlert, Trash2, UserX } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { REPORT_REASONS } from "@/lib/reportReasons";
 import { relativeTime } from "@/lib/time";
 
 const REASON_LABEL = Object.fromEntries(REPORT_REASONS.map(r => [r.id, r.label]));
 const TARGET_LABEL = { comment: "Comment", variant: "Contribution", chat: "Chat", user: "Member" };
-
-const btn = (bg, color, border) => ({
-  minHeight: 44, padding: "0 14px", borderRadius: "var(--radius-sharp)", background: bg, color, border: `1px solid ${border}`,
-  fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
-});
 
 // Admin Reports tab: open reports, child safety first. Actions: Dismiss,
 // Remove (the comment, the contribution, or one message of a chat) and
@@ -41,7 +37,9 @@ export default function ReportsTab({ onCount }) {
   useEffect(() => { load(); }, [load]);
 
   async function openChat(r) {
-    const res = await fetch(`/api/admin/reports/${r.id}`, { headers: { Authorization: `Bearer ${localStorage.getItem("auth_token")}` } });
+    const res = await fetch(`/api/admin/reports/${r.id}`, {
+      headers: { Authorization: `Bearer ${localStorage.getItem("auth_token")}` },
+    });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) { showToast(data.error || "Couldn't load the chat", "error"); return; }
     setChat(c => ({ ...c, [r.id]: data.messages || [] }));
@@ -61,64 +59,109 @@ export default function ReportsTab({ onCount }) {
     load();
   }
 
-  if (reports === null) return <div style={{ color: "#6E5B46", fontSize: "0.875rem" }}>Loading reports…</div>;
+  if (reports === null) {
+    return (
+      <div className="adm-list">
+        <div className="adm-skeleton-card shimmer" />
+        <div className="adm-skeleton-card shimmer" />
+      </div>
+    );
+  }
 
   return (
-    <div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 16 }}>
-        <p style={{ fontSize: "0.875rem", color: "#6E5B46", margin: 0, lineHeight: 1.5, flex: "1 1 260px" }}>
-          Check at least twice a day. Child-safety reports come first: deal with those the same day.
-        </p>
-        <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: "0.875rem", color: "#5E4F3E", minHeight: 44, cursor: "pointer" }}>
-          <input type="checkbox" checked={showAll} onChange={e => setShowAll(e.target.checked)} style={{ width: 20, height: 20 }} />
-          Show closed reports too
+    <div className="adm-reports-wrap">
+      <div className="adm-reports-bar">
+        <div className="adm-safety-note">
+          <ShieldAlert size={16} aria-hidden />
+          <span>Check twice daily. Child-safety reports come first and are handled the same day.</span>
+        </div>
+        <label className="adm-toggle-label">
+          <input
+            type="checkbox"
+            checked={showAll}
+            onChange={e => setShowAll(e.target.checked)}
+            className="adm-toggle-input"
+          />
+          <span>Show closed reports</span>
         </label>
       </div>
 
       {reports.length === 0 ? (
-        <div className="card" style={{ padding: 24, textAlign: "center", color: "#6E5B46", fontSize: "0.9375rem" }}>No open reports.</div>
+        <div className="cust-empty">
+          <div className="cust-empty-icon" aria-hidden>
+            <CheckCircle2 size={28} />
+          </div>
+          <h3 className="cust-empty-title">No open reports</h3>
+          <p className="cust-empty-desc">
+            {showAll ? "No safety reports have been filed." : "The kampung is quiet — no open safety reports right now."}
+          </p>
+        </div>
       ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <div className="adm-list">
           {reports.map(r => {
             const child = r.reason === "child_safety";
             const open = r.status === "open";
             return (
-              <div key={r.id} className="card" style={{ padding: 18, borderLeft: `4px solid ${child ? "#A3271F" : "#E3D7C3"}`, opacity: open ? 1 : 0.7 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
-                  <div style={{ fontWeight: 700, fontSize: "0.9375rem", color: child ? "#A3271F" : "#1B1511" }}>
-                    {REASON_LABEL[r.reason] || r.reason} · {TARGET_LABEL[r.targetType] || r.targetType}
+              <article
+                key={r.id}
+                className={`adm-report-card${child ? " is-urgent" : ""}${!open ? " is-closed" : ""}`}
+              >
+                <div className="adm-report-head">
+                  <div className="sub-card-badges">
+                    <span className={`sub-type-pill ${child ? "sub-type-pill--vermilion" : "sub-type-pill--ochre"}`}>
+                      {REASON_LABEL[r.reason] || r.reason}
+                    </span>
+                    <span className="adm-target-pill">
+                      {TARGET_LABEL[r.targetType] || r.targetType}
+                    </span>
+                    {!open && <span className="adm-status-pill">{r.status}</span>}
                   </div>
-                  <div style={{ fontSize: "0.875rem", color: "#6E5B46" }}>
-                    {relativeTime(r.createdAt)}{!open && ` · ${r.status}`}
-                  </div>
+                  <span className="adm-date">{relativeTime(r.createdAt)}</span>
                 </div>
-                <div style={{ fontSize: "0.875rem", color: "#5E4F3E", marginBottom: 8, lineHeight: 1.5 }}>
-                  From {r.reporterName}
+
+                <div className="adm-report-parties">
+                  From <strong>{r.reporterName}</strong>
                   {r.targetUserId && (
-                    <> about <Link href={`/member/${r.targetUserId}`} style={{ color: "#A3271F", fontWeight: 600 }}>{r.targetName || `member ${r.targetUserId}`}</Link>
-                      {r.reportsAboutUser > 1 && <> ({r.reportsAboutUser} reports in all)</>}
-                      {r.targetDeactivated && <> · already deactivated</>}
+                    <>
+                      {" "}about{" "}
+                      <Link href={`/member/${r.targetUserId}`} className="adm-report-link">
+                        {r.targetName || `member ${r.targetUserId}`}
+                      </Link>
+                      {r.reportsAboutUser > 1 && (
+                        <span className="adm-repeat-pill">{r.reportsAboutUser} reports total</span>
+                      )}
+                      {r.targetDeactivated && <span className="adm-tag adm-tag--danger">Deactivated</span>}
                     </>
                   )}
                 </div>
-                {r.note && <div style={{ fontSize: "0.875rem", color: "#1B1511", marginBottom: 8 }}><strong>Note:</strong> {r.note}</div>}
+
+                {r.note && (
+                  <p className="adm-report-note"><strong>Reporter note:</strong> {r.note}</p>
+                )}
+
                 {r.snapshot && (
-                  <pre style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", fontFamily: "inherit", fontSize: "0.875rem", color: "#1B1511", background: "#F4EDE1", borderRadius: "var(--radius-sharp)", padding: 12, margin: "0 0 10px", maxHeight: 240, overflowY: "auto" }}>
-                    {r.snapshot}
-                  </pre>
+                  <pre className="adm-snapshot">{r.snapshot}</pre>
                 )}
 
                 {chat[r.id] && (
-                  <div style={{ marginBottom: 10, display: "flex", flexDirection: "column", gap: 6 }}>
+                  <div className="adm-chat-log">
                     {chat[r.id].map(m => (
-                      <div key={m.id} style={{ display: "flex", gap: 8, alignItems: "center", justifyContent: "space-between", fontSize: "0.875rem", padding: "6px 10px", borderRadius: "var(--radius-sharp)", background: m.removed ? "#FDEDEC" : "white", border: "1px solid #EBE1CF" }}>
-                        <span style={{ minWidth: 0, wordBreak: "break-word" }}>
+                      <div key={m.id} className={`adm-chat-msg${m.removed ? " is-removed" : ""}`}>
+                        <span className="adm-chat-body">
                           <strong>{m.senderName}:</strong>{" "}
-                          {m.type === "meetup_proposal" ? `[meetup: ${m.metadata?.date || ""} at ${m.metadata?.place || ""}]` : m.body}
+                          {m.type === "meetup_proposal"
+                            ? `[meetup: ${m.metadata?.date || ""} at ${m.metadata?.place || ""}]`
+                            : m.body}
                           {m.removed && <em> (removed)</em>}
                         </span>
                         {open && !m.removed && (
-                          <button onClick={() => act(r, "remove", { messageId: m.id })} style={{ ...btn("white", "#A3271F", "#A3271F40"), minHeight: 36, flexShrink: 0 }}>Remove</button>
+                          <button
+                            type="button"
+                            onClick={() => act(r, "remove", { messageId: m.id })}
+                            className="adm-mini-btn adm-mini-btn--danger"
+                          >
+                            Remove
+                          </button>
                         )}
                       </div>
                     ))}
@@ -126,23 +169,40 @@ export default function ReportsTab({ onCount }) {
                 )}
 
                 {open && (
-                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                    <button onClick={() => act(r, "dismiss")} style={btn("white", "#5E4F3E", "#E3D7C3")}>Dismiss</button>
+                  <div className="adm-report-actions">
+                    <button type="button" onClick={() => act(r, "dismiss")} className="adm-mini-btn adm-mini-btn--ghost">
+                      Dismiss
+                    </button>
                     {r.targetType === "chat" ? (
-                      !chat[r.id] && <button onClick={() => openChat(r)} style={btn("white", "#A3271F", "#A3271F40")}>Open chat to remove a message</button>
+                      !chat[r.id] && (
+                        <button type="button" onClick={() => openChat(r)} className="adm-mini-btn adm-mini-btn--danger">
+                          <MessageSquare size={15} aria-hidden /> Inspect chat
+                        </button>
+                      )
                     ) : r.targetType !== "user" && (
-                      <button onClick={() => act(r, "remove")} style={btn("white", "#A3271F", "#A3271F40")}>Remove {r.targetType === "comment" ? "comment" : "contribution"}</button>
+                      <button type="button" onClick={() => act(r, "remove")} className="adm-mini-btn adm-mini-btn--danger">
+                        <Trash2 size={15} aria-hidden /> Remove {r.targetType === "comment" ? "comment" : "contribution"}
+                      </button>
                     )}
                     {r.targetUserId && !r.targetDeactivated && (
                       confirmDeactivate === r.id ? (
-                        <button onClick={() => act(r, "deactivate")} style={btn("#A3271F", "white", "#A3271F")}>Yes, deactivate {r.targetName || "member"}</button>
+                        <div className="adm-confirm-group">
+                          <button type="button" onClick={() => setConfirmDeactivate(null)} className="adm-mini-btn adm-mini-btn--ghost">
+                            Cancel
+                          </button>
+                          <button type="button" onClick={() => act(r, "deactivate")} className="adm-mini-btn adm-mini-btn--danger-solid">
+                            <UserX size={15} aria-hidden /> Confirm deactivate {r.targetName || "member"}
+                          </button>
+                        </div>
                       ) : (
-                        <button onClick={() => setConfirmDeactivate(r.id)} style={btn("white", "#A3271F", "#A3271F40")}>Deactivate member</button>
+                        <button type="button" onClick={() => setConfirmDeactivate(r.id)} className="adm-mini-btn adm-mini-btn--danger">
+                          <UserX size={15} aria-hidden /> Deactivate member
+                        </button>
                       )
                     )}
                   </div>
                 )}
-              </div>
+              </article>
             );
           })}
         </div>
