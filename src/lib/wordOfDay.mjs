@@ -77,9 +77,26 @@ export function toCard(word) {
   };
 }
 
-// Today's card, or null.
-export function wordOfTheDay(list, words, today) {
+// Today's card, or null. When `recordedIds` (a Set of word ids with real
+// community audio) is passed and non-empty, only recorded words are eligible.
+export function wordOfTheDay(list, words, today, recordedIds = null) {
   const byId = new Map(words.map(w => [w.id, w]));
+  if (recordedIds && recordedIds.size > 0) {
+    const id = pickWordId(list, today, x => canFeature(byId.get(x)) && recordedIds.has(x));
+    if (id) return toCard(byId.get(id));
+
+    // Fallback among recorded words if none of word-of-the-day.json's curated
+    // entries have a recording yet: prefer recorded words with a photo.
+    const recordedWithPhoto = words.filter(w => recordedIds.has(w.id) && w.headword?.traditional && wordPicture(w.id, meaningOf(w)));
+    const pool = recordedWithPhoto.length > 0
+      ? recordedWithPhoto
+      : words.filter(w => recordedIds.has(w.id) && w.headword?.traditional);
+    if (pool.length > 0) {
+      const days = list?.start && today ? daysBetween(list.start, today) : 0;
+      const idx = wrapIndex(Number.isFinite(days) ? days : 0, pool.length);
+      return toCard(pool[idx]);
+    }
+  }
   const id = pickWordId(list, today, x => canFeature(byId.get(x)));
   return id ? toCard(byId.get(id)) : null;
 }

@@ -1747,6 +1747,7 @@ html[data-member] .home-guest::before { content: "Loading your page…"; positio
 @property --turn { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
 .learn-page { container: learn / inline-size; }
 .susan { display: none; }
+.home-susan { container: learn / inline-size; }
 @media (min-width: 1024px) and (min-height: 640px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
   @container learn (min-width: 50rem) {
     .susan { display: grid; }
