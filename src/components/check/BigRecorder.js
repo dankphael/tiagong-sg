@@ -182,11 +182,11 @@ export default function BigRecorder({ prompt, onSend, sending, local = false, ma
           </div>
           <div className="big-rec-wave" aria-hidden="true">
             {levels.map((lv, i) => (
-              <span key={i} style={{ height: `${Math.round(lv * 100)}%` }} />
+              <span key={i} style={{ transform: `scaleY(${lv.toFixed(3)})` }} />
             ))}
           </div>
           <div className="big-rec-progress" aria-hidden="true">
-            <span style={{ width: `${progressPct}%` }} />
+            <span style={{ transform: `scaleX(${(progressPct / 100).toFixed(4)})` }} />
           </div>
         </div>
       )}
