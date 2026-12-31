@@ -78,11 +78,16 @@ function SignInContent() {
   const panel = (
       <div className={`signin-panel${fromWord ? " signin-panel--short" : ""}`}>
         <div className="signin-head">
-          <span className="signin-seal" lang="zh-Hans" aria-hidden="true">听</span>
-          <div>
-            <h1>Sign in to tiagongSG</h1>
-            {!fromWord && <p className="signin-lead"><Bi t={SIGN_IN_LINE} /></p>}
-          </div>
+          <Image
+            src="/logo/02-vertical-cropped.png"
+            alt="tiagongSG"
+            width={136}
+            height={122}
+            className="signin-brand-logo"
+            priority
+          />
+          <h1>Sign in to tiagongSG</h1>
+          {!fromWord && <p className="signin-lead"><Bi t={SIGN_IN_LINE} /></p>}
         </div>
         {!fromWord && (
           <ul className="signin-benefits">
@@ -95,11 +100,13 @@ function SignInContent() {
         {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ? (
           <div className="signin-google-wrap">
             <AgeGatedSignIn>
-              <div style={{ display: "flex", justifyContent: "flex-start" }}>
+              <div style={{ display: "flex", justifyContent: "center" }}>
                 <GoogleLogin
                   onSuccess={onGoogleSuccess}
                   onError={() => setAuthError("Google sign-in failed")}
                   text="signin_with"
+                  size="large"
+                  width="360"
                 />
               </div>
             </AgeGatedSignIn>
