@@ -126,7 +126,7 @@ function offer(words) {
 export function MemberStudio({ children, onOtherWords }) {
   const { currentUser, overlay } = useApp();
   const list = useList();
-  const mine = currentUser.dialectPicked && dialects.find(d => d.name === currentUser.languageInterest)?.id;
+  const mine = currentUser?.dialectPicked && dialects.find(d => d.name === currentUser.languageInterest)?.id;
   const [photos, setPhotos] = useState(null); // words for the dialects that aren't on the list
   const [waited, setWaited] = useState(false);
   const [word, setWord] = useState(null);
