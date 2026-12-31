@@ -13,6 +13,7 @@ import { sprintCard, isSprintId, SPRINT_PREFIX } from '@/lib/sprint';
 import { ownVoice } from '@/lib/ownVoice';
 import { VOICE_COLUMNS, voicePrivateBecause } from '@/lib/voice';
 import { normalizeAudioMimeType, validateAudioFields } from '@/lib/audioUpload';
+import { normalizePhotoMimeType, validatePhotoFields } from '@/lib/photoUpload';
 
 const VALID_DIALECTS = dialects.map(d => d.id);
 const VALID_TYPES = ['correction', 'new_word', 'usage_example', 'error_flag', 'pronunciation_audio', 'interpretation'];
@@ -58,12 +59,13 @@ export async function POST(req) {
 
   try {
     const body = await req.json();
-    const { type, wordId, dialect, reason, audioData, audioMimeType, durationMs } = body;
-    // audioClipId is only ever set by the server, after it stores the clip;
-    // never accept one from the client (it could point at someone else's).
+    const { type, wordId, dialect, reason, audioData, audioMimeType, durationMs, photoData, photoMimeType } = body;
+    // audioClipId and photoId are only ever set by the server, after it stores
+    // the media; never accept them from the client.
     const payload = body.payload && typeof body.payload === 'object' ? { ...body.payload } : body.payload;
     if (payload && typeof payload === 'object') {
       delete payload.audioClipId;
+      delete payload.photoId;
       delete payload.audioPrivate; // set below, from the member's age and voice answer
       delete payload.fix; // only api/review/fix may mark a custodian's fix
     }
@@ -93,12 +95,17 @@ export async function POST(req) {
     });
     if (rateLimited) return Response.json({ error: rateLimited.error }, { status: rateLimited.status });
 
-    // A new word may arrive with its own recording; it's held with the
-    // pending word and published alongside it if a custodian approves.
+    // A new word may arrive with its own recording and/or photo; both are held
+    // with the pending word and published alongside it if a custodian approves.
     const newWordAudio = type === 'new_word' && audioData != null;
     if (newWordAudio) {
       const audioError = validateAudioFields(audioData, audioMimeType, durationMs);
       if (audioError) return Response.json({ error: audioError }, { status: 400 });
+    }
+    const newWordPhoto = type === 'new_word' && photoData != null;
+    if (newWordPhoto) {
+      const photoError = validatePhotoFields(photoData, photoMimeType);
+      if (photoError) return Response.json({ error: photoError }, { status: 400 });
     }
 
     // Their own voice: public, or only for the people checking words.
@@ -192,6 +199,19 @@ export async function POST(req) {
            RETURNING id, user_id, type, word_id, dialect, payload, reason, status, review_note, reviewed_at, created_at`,
           // audioPrivate: approving the word never publishes this recording.
           [JSON.stringify({ audioClipId: clip.rows[0].id, ...(voicePrivate ? { audioPrivate: true } : {}) }), contribution.id]
+        );
+        contribution = updated.rows[0];
+      }
+
+      if (newWordPhoto) {
+        const photoRow = await client.query(
+          `INSERT INTO word_photos (contribution_id, mime_type, data) VALUES ($1, $2, $3) RETURNING id`,
+          [contribution.id, normalizePhotoMimeType(photoMimeType), photoData]
+        );
+        const updated = await client.query(
+          `UPDATE contributions SET payload = payload || $1::jsonb WHERE id = $2
+           RETURNING id, user_id, type, word_id, dialect, payload, reason, status, review_note, reviewed_at, created_at`,
+          [JSON.stringify({ photoId: photoRow.rows[0].id }), contribution.id]
         );
         contribution = updated.rows[0];
       }

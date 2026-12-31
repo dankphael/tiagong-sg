@@ -279,6 +279,7 @@ export default function DictionaryPage() {
         category: nw.payload?.partOfSpeech || "other",
         variants: overlay.variants[wordId] || [],
         isCommunity: true,
+        photoId: nw.payload?.photoId || null,
         contributorName: nw.contributor_name,
         search: {
           romanisations: [nw.payload?.romanized],
@@ -607,7 +608,7 @@ export default function DictionaryPage() {
                           </p>
                         )}
                       </div>
-                      <WordPicture picture={wordPicture(p.wordId, p.meaning)} dialect={p.dialect} eager={i < 4} />
+                      <WordPicture picture={p.photoId ? { src: `/api/photo/${p.photoId}` } : wordPicture(p.wordId, p.meaning)} dialect={p.dialect} eager={i < 4} />
                     </div>
                     {/* Everything else is in the ••• menu, so the buttons stay on one line. */}
                     <div className="entry-tools card-layer">

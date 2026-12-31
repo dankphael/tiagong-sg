@@ -25,6 +25,7 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [audioUrl, setAudioUrl] = useState(null);
+  const [photoUrl, setPhotoUrl] = useState(null);
   const [audioLoading, setAudioLoading] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioElRef = useRef(null);
@@ -37,6 +38,26 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
     if (audioUrl && audioElRef.current) audioElRef.current.play().catch(() => {});
     return () => { if (audioUrl) URL.revokeObjectURL(audioUrl); };
   }, [audioUrl]);
+
+  useEffect(() => {
+    const photoId = submission.payload?.photoId;
+    if (!photoId) return;
+    let active = true;
+    let objUrl = null;
+    const token = localStorage.getItem("auth_token");
+    fetch(`/api/photo/${photoId}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
+      .then(r => (r.ok ? r.blob() : null))
+      .then(blob => {
+        if (!active || !blob) return;
+        objUrl = URL.createObjectURL(blob);
+        setPhotoUrl(objUrl);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+      if (objUrl) URL.revokeObjectURL(objUrl);
+    };
+  }, [submission.payload?.photoId]);
 
   async function handlePlayPending() {
     if (audioUrl) {
@@ -107,10 +128,15 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
       )}
 
       {submission.type === "new_word" && (
-        <div style={{ padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#F4EDE1", marginBottom: 10, fontSize: "0.875rem", color: "#1B1511" }}>
-          <div><strong>{submission.payload?.romanized}</strong> {submission.payload?.traditional}</div>
-          <div style={{ color: "#5E4F3E" }}>{submission.payload?.english}</div>
-          {submission.payload?.partOfSpeech && <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>{submission.payload.partOfSpeech}</div>}
+        <div style={{ padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#F4EDE1", marginBottom: 10, fontSize: "0.875rem", color: "#1B1511", display: "flex", gap: 12, alignItems: "flex-start" }}>
+          <div style={{ flex: 1 }}>
+            <div><strong>{submission.payload?.romanized}</strong> {submission.payload?.traditional}</div>
+            <div style={{ color: "#5E4F3E" }}>{submission.payload?.english}</div>
+            {submission.payload?.partOfSpeech && <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>{submission.payload.partOfSpeech}</div>}
+          </div>
+          {photoUrl && (
+            <img src={photoUrl} alt="Submitted word photo" style={{ width: 88, height: 88, objectFit: "cover", borderRadius: 8, border: "1px solid var(--rule)", flexShrink: 0 }} />
+          )}
         </div>
       )}
 

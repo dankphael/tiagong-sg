@@ -9,7 +9,7 @@ export default function WordPicture({ picture, dialect, eager }) {
     return (
       <span className="word-picture">
         {/* 85px asks a 3x phone for the 256px file instead of the 384px one. */}
-        <Image src={picture.src} alt="" fill sizes="(max-width: 767px) 85px, 112px" loading={eager ? "eager" : "lazy"} />
+        <Image src={picture.src} alt="" fill sizes="(max-width: 767px) 85px, 112px" loading={eager ? "eager" : "lazy"} unoptimized={picture.src.startsWith("/api/")} />
       </span>
     );
   }
