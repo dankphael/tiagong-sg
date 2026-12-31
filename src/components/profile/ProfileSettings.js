@@ -1,9 +1,8 @@
 'use client';
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LogOut, Mic, Pencil, SpellCheck, UserRound, Users, UsersRound } from "lucide-react";
+import { LogOut, Mic, Pencil, UserRound, Users, UsersRound } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import PublicCreditName from "@/components/PublicCreditName";
 import VoiceSetting from "@/components/VoiceSetting";
@@ -63,11 +62,6 @@ export default function ProfileSettings({ credit, onCredit, onEdit }) {
       <NotificationSettings />
 
       <div className="set-card set-rows">
-        <Link href="/check" className="set-row">
-          <span className="set-icon" aria-hidden><SpellCheck size={24} /></span>
-          <span className="set-text"><strong><span lang="zh-Hans" className="me-cn">帮忙看字</span> Check words</strong><span>Speak a dialect? Tell us if a word is right, ten at a time.</span></span>
-          <span className="set-go">Start ›</span>
-        </Link>
         <Row icon={UsersRound} title="Community role" action="Find people ›" onClick={() => router.push("/community/people")}>
           {currentUser.role === "none" ? <Bi t={MEMBER_LINE} /> : ROLES[currentUser.role] || ROLES.mentee}
         </Row>

@@ -3,7 +3,6 @@ import { dialects } from "@/data/staticData";
 import { categoryName } from "@/components/DictionaryFilters";
 import { isDraftEntry } from "@/components/ui";
 import { topPronunciation } from "@/lib/topVoice";
-import { isChecked } from "@/lib/useCheckStatus";
 
 // What we say about an entry besides its dialect: [label, kind].
 // Two facts, two labels: a recorded word can still be an unchecked draft.
@@ -11,7 +10,7 @@ function entryFacts(word, checkStatus) {
   const facts = [[categoryName(word.category), "topic"]];
   if (word.isCommunity) facts.push(["Community"]);
   if (topPronunciation(word.variants)) facts.push(["Real voice", "jade"]);
-  if (checkStatus?.speakers) facts.push([isChecked(checkStatus) ? "Checked" : "Checked by 1 speaker", "jade"]);
+  if (checkStatus?.speakers) facts.push(["Checked", "jade"]);
   else if (word.custodianFix) facts.push(["Custodian fixed", "jade"]);
   else if (isDraftEntry(word)) facts.push(["AI draft", "draft"]);
   return facts;

@@ -13,7 +13,7 @@ export async function GET() {
       const label = labelFor(c);
       if (label) out[entryId] = { speakers: c.speakers, soundConfirmed: c.soundConfirmed, label };
     }
-    return Response.json(out, { headers: { 'Cache-Control': 'public, max-age=60' } });
+    return Response.json(out, { headers: { 'Cache-Control': 'public, max-age=15, stale-while-revalidate=60' } });
   } catch (err) {
     console.error('Error loading check status:', err);
     return Response.json({ error: 'Failed to load' }, { status: 500 });

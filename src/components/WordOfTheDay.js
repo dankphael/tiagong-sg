@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Play } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { DraftBadge, isDraftEntry } from "@/components/ui";
+import { useCheckStatus } from "@/lib/useCheckStatus";
 import { topPronunciation } from "@/lib/topVoice";
 import { dialects } from "@/data/staticData";
 import { playClip } from "@/lib/audioPlayback";
@@ -19,6 +20,7 @@ const sameWords = (a, b) => letters(a) === letters(b);
 export default function WordOfTheDay() {
   const { overlay, showToast } = useApp();
   const [data, setData] = useState(null);
+  const check = useCheckStatus(data?.word?.id);
 
   useEffect(() => {
     fetch("/api/word-of-the-day")
@@ -58,7 +60,7 @@ export default function WordOfTheDay() {
         <div className="wotd-head">
           <h2 id="wotd-title" className="wotd-label">Word of the day</h2>
           <span className="wotd-dialect">{dialect?.name}</span>
-          {isDraftEntry(word) && <DraftBadge />}
+          {isDraftEntry(word) && !check?.speakers && !word.custodianFix && <DraftBadge />}
         </div>
         <div className="wotd-chars" lang="zh-Hant">
           {word.traditional}

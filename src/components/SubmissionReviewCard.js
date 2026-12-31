@@ -1,25 +1,34 @@
 'use client';
 
 import { useState, useEffect, useRef } from "react";
-import { Play, Pause } from "lucide-react";
+import { Check, ExternalLink, Pause, Play, X } from "lucide-react";
+import { dialects } from "@/data/staticData";
 
-const TYPE_LABELS = {
-  correction: "Correction",
-  new_word: "New Word",
-  usage_example: "Usage Example",
-  error_flag: "Error Flag",
-  pronunciation_audio: "Pronunciation Recording",
-  interpretation: "Community Interpretation",
+const TYPE_META = {
+  correction: { label: "Correction", tone: "ochre" },
+  new_word: { label: "New Word", tone: "jade" },
+  usage_example: { label: "Usage Example", tone: "ochre" },
+  error_flag: { label: "Flagged Issue", tone: "vermilion" },
+  pronunciation_audio: { label: "Pronunciation", tone: "jade" },
+  interpretation: { label: "Interpretation", tone: "ochre" },
 };
 
+function formatSubmittedAt(ts) {
+  if (!ts) return null;
+  const d = new Date(ts);
+  if (Number.isNaN(d.getTime())) return null;
+  const diffMin = Math.round((Date.now() - d.getTime()) / 60000);
+  if (diffMin < 1) return "Just now";
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHr = Math.round(diffMin / 60);
+  if (diffHr < 24) return `${diffHr}h ago`;
+  const diffDays = Math.round(diffHr / 24);
+  if (diffDays < 14) return `${diffDays}d ago`;
+  return d.toLocaleDateString("en-SG", { day: "numeric", month: "short" });
+}
+
 // Renders one pending contribution in the custodian review queue, with
-// Accept / Reject actions. Only 'new_word' and 'error_flag' still reach
-// this queue — every other contribution type now publishes instantly and
-// is decided by community votes (see api/contributions/route.js) — but the
-// per-type render branches below are kept for the rare pre-existing
-// pending row from before that change. `currentWord` is the existing
-// dictionary entry (from apiWords), resolved by word_id, used to show
-// current-vs-proposed for corrections.
+// Accept / Reject actions.
 export default function SubmissionReviewCard({ submission, currentWord, onReview }) {
   const [rejecting, setRejecting] = useState(false);
   const [note, setNote] = useState("");
@@ -30,9 +39,12 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
   const [isPlaying, setIsPlaying] = useState(false);
   const audioElRef = useRef(null);
 
+  const dialect = dialects.find(d => d.id === submission.dialect);
+  const typeInfo = TYPE_META[submission.type] || { label: submission.type, tone: "ochre" };
   const submitterName = submission.payload?.source === "guest"
-    ? "a guest (no account)"
-    : `${submission.first_name || ''} ${submission.last_name || ''}`.trim() || 'Unknown';
+    ? "Guest (no account)"
+    : `${submission.first_name || ""} ${submission.last_name || ""}`.trim() || "Unknown member";
+  const when = formatSubmittedAt(submission.created_at);
 
   useEffect(() => {
     if (audioUrl && audioElRef.current) audioElRef.current.play().catch(() => {});
@@ -67,7 +79,9 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
     setAudioLoading(true);
     try {
       const token = localStorage.getItem("auth_token");
-      const res = await fetch(`/api/audio/${submission.payload?.audioClipId}`, { headers: { Authorization: `Bearer ${token}` } });
+      const res = await fetch(`/api/audio/${submission.payload?.audioClipId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       if (!res.ok) throw new Error("Failed to load audio");
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
@@ -81,33 +95,44 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
 
   async function handle(action) {
     setBusy(true);
-    await onReview(submission.id, action, action === 'reject' ? note.trim() || null : null);
+    await onReview(submission.id, action, action === "reject" ? note.trim() || null : null);
     setBusy(false);
   }
 
   return (
-    <div className="card" style={{ padding: 20 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10, flexWrap: "wrap", gap: 8 }}>
-        <div>
-          <span style={{ fontSize: "0.875rem", background: "#FEF3E2", color: "#7A5718", padding: "3px 10px", borderRadius: "var(--radius-sharp)", fontWeight: 700, marginRight: 6 }}>
-            {TYPE_LABELS[submission.type] || submission.type}
+    <article
+      className="sub-card"
+      style={{ "--sub-color": dialect?.color || "var(--vermilion)", "--sub-bg": dialect?.bg || "#F5F0EA" }}
+    >
+      <div className="sub-card-head">
+        <div className="sub-card-badges">
+          <span className="sub-dialect-pill">
+            {dialect?.seal && <span className="sub-dialect-seal" lang="zh-Hans" aria-hidden>{dialect.seal}</span>}
+            {dialect?.name || submission.dialect}
           </span>
-          <span style={{ fontSize: "0.875rem", background: "#F5F0EA", color: "#5E4F3E", padding: "3px 10px", borderRadius: "var(--radius-sharp)", fontWeight: 700, textTransform: "capitalize" }}>
-            {submission.dialect}
+          <span className={`sub-type-pill sub-type-pill--${typeInfo.tone}`}>
+            {typeInfo.label}
           </span>
         </div>
-        <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>Submitted by {submitterName}</div>
+        <div className="sub-card-meta">
+          <span>{submitterName}</span>
+          {when && <span className="sub-card-time">· {when}</span>}
+        </div>
       </div>
 
       {currentWord ? (
-        <div style={{ fontSize: "0.875rem", color: "#1B1511", fontWeight: 600, marginBottom: 8 }}>
-          {currentWord.phrase} · {currentWord.chinese} · {currentWord.meaning}
+        <div className="sub-word-ref">
+          {currentWord.chinese && <span className="sub-word-zh" lang="zh-Hant">{currentWord.chinese}</span>}
+          <span className="romanized sub-word-rom">{currentWord.phrase}</span>
+          {currentWord.meaning && <span className="sub-word-en">· {currentWord.meaning}</span>}
         </div>
       ) : submission.payload?.snapshot ? (
-        <div style={{ fontSize: "0.875rem", color: "#1B1511", fontWeight: 600, marginBottom: 8 }}>
-          {[submission.payload.snapshot.phrase, submission.payload.snapshot.chinese, submission.payload.snapshot.meaning].filter(Boolean).join(" · ")}
-          {submission.payload?.source && (
-            <span style={{ display: "inline-block", marginLeft: 8, fontSize: "0.875rem", background: "#F5F0EA", color: "#5E4F3E", padding: "2px 8px", borderRadius: "var(--radius-sharp)", fontWeight: 700 }}>
+        <div className="sub-word-ref">
+          {submission.payload.snapshot.chinese && <span className="sub-word-zh" lang="zh-Hant">{submission.payload.snapshot.chinese}</span>}
+          {submission.payload.snapshot.phrase && <span className="romanized sub-word-rom">{submission.payload.snapshot.phrase}</span>}
+          {submission.payload.snapshot.meaning && <span className="sub-word-en">· {submission.payload.snapshot.meaning}</span>}
+          {submission.payload?.source?.gameMode && (
+            <span className="sub-source-tag">
               {[submission.payload.source.gameMode, submission.payload.source.category].filter(Boolean).join(" · ")}
             </span>
           )}
@@ -115,126 +140,142 @@ export default function SubmissionReviewCard({ submission, currentWord, onReview
       ) : null}
 
       {submission.type === "correction" && (
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 10 }}>
-          <div style={{ padding: "8px 12px", borderRadius: "var(--radius-sharp)", background: "#F4EDE1" }}>
-            <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: 2 }}>Current ({submission.payload?.field})</div>
-            <div style={{ fontSize: "0.875rem", color: "#1B1511" }}>{submission.payload?.currentValue || "—"}</div>
+        <div className="sub-diff-grid">
+          <div className="sub-diff-box sub-diff-box--old">
+            <div className="sub-diff-label">Current ({submission.payload?.field})</div>
+            <div className="sub-diff-val">{submission.payload?.currentValue || "—"}</div>
           </div>
-          <div style={{ padding: "8px 12px", borderRadius: "var(--radius-sharp)", background: "#EAFAF1" }}>
-            <div style={{ fontSize: "0.875rem", color: "#2F6B5A", marginBottom: 2 }}>Proposed</div>
-            <div style={{ fontSize: "0.875rem", color: "#1B1511", fontWeight: 600 }}>{submission.payload?.proposedValue}</div>
+          <div className="sub-diff-box sub-diff-box--new">
+            <div className="sub-diff-label">Proposed</div>
+            <div className="sub-diff-val">{submission.payload?.proposedValue}</div>
           </div>
         </div>
       )}
 
       {submission.type === "new_word" && (
-        <div style={{ padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#F4EDE1", marginBottom: 10, fontSize: "0.875rem", color: "#1B1511", display: "flex", gap: 12, alignItems: "flex-start" }}>
-          <div style={{ flex: 1 }}>
-            <div><strong>{submission.payload?.romanized}</strong> {submission.payload?.traditional}</div>
-            <div style={{ color: "#5E4F3E" }}>{submission.payload?.english}</div>
-            {submission.payload?.partOfSpeech && <div style={{ fontSize: "0.875rem", color: "var(--color-text-muted)" }}>{submission.payload.partOfSpeech}</div>}
+        <div className="sub-panel sub-newword">
+          <div className="sub-newword-text">
+            <div className="sub-newword-head">
+              {submission.payload?.traditional && (
+                <span className="sub-newword-zh" lang="zh-Hant">{submission.payload.traditional}</span>
+              )}
+              {submission.payload?.romanized && (
+                <span className="romanized sub-newword-rom">{submission.payload.romanized}</span>
+              )}
+            </div>
+            {submission.payload?.english && (
+              <div className="sub-newword-en">{submission.payload.english}</div>
+            )}
+            {submission.payload?.partOfSpeech && (
+              <div className="sub-newword-pos">{submission.payload.partOfSpeech}</div>
+            )}
           </div>
           {photoUrl && (
-            <img src={photoUrl} alt="Submitted word photo" style={{ width: 88, height: 88, objectFit: "cover", borderRadius: 8, border: "1px solid var(--rule)", flexShrink: 0 }} />
+            <img src={photoUrl} alt="Submitted word photo" className="sub-newword-photo" />
           )}
         </div>
       )}
 
       {submission.type === "usage_example" && (
-        <div style={{ padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#F4EDE1", marginBottom: 10, fontSize: "0.875rem", color: "#1B1511" }}>
-          &quot;{submission.payload?.exampleText}&quot;
-          {submission.payload?.translation && <div style={{ color: "#5E4F3E", fontSize: "0.875rem" }}>{submission.payload.translation}</div>}
+        <div className="sub-panel">
+          <div className="sub-quote">&ldquo;{submission.payload?.exampleText}&rdquo;</div>
+          {submission.payload?.translation && (
+            <div className="sub-quote-tr">{submission.payload.translation}</div>
+          )}
         </div>
       )}
 
       {submission.payload?.source === "guest" && (
-        <div style={{ padding: "8px 12px", borderRadius: "var(--radius-sharp)", background: "#FEF9E7", border: "1px solid #D4860B30", color: "#5E4F3E", fontSize: "0.875rem", marginBottom: 10, lineHeight: 1.5 }}>
-          Recorded by a guest without an account (they said they are 18 or older).
-          Reject it if you hear a child, someone else in the background, or anything that isn&apos;t this word.
-          Approving makes it public only if they said everyone can hear their voice; otherwise it&apos;s kept for checking only.
+        <div className="sub-notice">
+          Recorded by a guest without an account (confirmed 18+). Reject if you hear a child, background voices, or anything other than this word.
         </div>
       )}
       {submission.payload?.source === "family_link" && (
-        <div style={{ padding: "8px 12px", borderRadius: "var(--radius-sharp)", background: "#FEF9E7", border: "1px solid #D4860B30", color: "#5E4F3E", fontSize: "0.875rem", marginBottom: 10, lineHeight: 1.5 }}>
-          Recorded by an older family member through a family link (they said they are 18 or older).
-          Reject it if you hear a child, someone else in the background, or anything that isn&apos;t this word.
-          Approving makes it public only if the speaker said everyone can hear their voice; otherwise it&apos;s kept for checking only.
+        <div className="sub-notice">
+          Recorded by an older family member through a family link (confirmed 18+). Reject if you hear a child, background voices, or anything other than this word.
         </div>
       )}
 
-      {/* A recording on its own, or one that came with a new word */}
       {(submission.type === "pronunciation_audio" || (submission.type === "new_word" && submission.payload?.audioClipId)) && (
-        <div style={{ padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#F4EDE1", marginBottom: 10, display: "flex", alignItems: "center", gap: 10 }}>
-          <audio ref={audioElRef} src={audioUrl || undefined} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} onEnded={() => setIsPlaying(false)} />
-          <button onClick={handlePlayPending} disabled={audioLoading}
-            style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: "var(--radius-sharp)", background: "#2F6B5A", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-            {isPlaying ? <Pause size={13} /> : <Play size={13} />} {audioLoading ? "Loading…" : isPlaying ? "Pause" : "Play"}
+        <div className="sub-audio">
+          <audio
+            ref={audioElRef}
+            src={audioUrl || undefined}
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onEnded={() => setIsPlaying(false)}
+          />
+          <button type="button" onClick={handlePlayPending} disabled={audioLoading} className="sub-play-btn">
+            {isPlaying ? <Pause size={14} aria-hidden /> : <Play size={14} fill="currentColor" aria-hidden />}
+            {audioLoading ? "Loading…" : isPlaying ? "Pause clip" : "Play recording"}
           </button>
           {submission.duration_ms && (
-            <span style={{ fontSize: "0.875rem", color: "#5E4F3E" }}>{(submission.duration_ms / 1000).toFixed(1)}s</span>
+            <span className="sub-audio-dur">{(submission.duration_ms / 1000).toFixed(1)}s</span>
           )}
         </div>
       )}
 
       {submission.type === "interpretation" && (
-        <div style={{ padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#F4EDE1", marginBottom: 10, fontSize: "0.875rem", color: "#1B1511" }}>
-          {submission.payload?.meaning}
-        </div>
+        <div className="sub-panel">{submission.payload?.meaning}</div>
       )}
 
       {submission.type === "error_flag" && (
-        <div style={{ padding: "10px 14px", borderRadius: "var(--radius-sharp)", background: "#FDEDEC", marginBottom: 10, fontSize: "0.875rem", color: "#1B1511" }}>
-          {submission.payload?.description}
+        <div className="sub-flag-box">
+          <p className="sub-flag-desc">{submission.payload?.description}</p>
           {submission.word_id && (
-            <div style={{ marginTop: 8 }}>
-              <a href={`/dictionary?word=${encodeURIComponent(submission.word_id)}`} target="_blank" rel="noopener noreferrer"
-                style={{ fontSize: "0.875rem", fontWeight: 600, color: "#A3271F" }}>
-                View reported entry →
+            <div className="sub-flag-link-row">
+              <a
+                href={`/dictionary?word=${encodeURIComponent(submission.word_id)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sub-flag-link"
+              >
+                Inspect entry in Dictionary <ExternalLink size={14} aria-hidden />
               </a>
-              <span style={{ fontSize: "0.875rem", color: "#6E5B46" }}> — remove any contribution directly from there if it needs to come down</span>
+              <span className="sub-flag-hint">Fix the entry or remove any contribution directly there</span>
             </div>
           )}
         </div>
       )}
 
       {submission.payload?.contextNote && (
-        <div style={{ fontSize: "0.875rem", color: "#6E5B46", fontStyle: "italic", marginBottom: 10 }}>Context: {submission.payload.contextNote}</div>
+        <p className="sub-note"><em>Context:</em> {submission.payload.contextNote}</p>
       )}
       {submission.reason && (
-        <div style={{ fontSize: "0.875rem", color: "#6E5B46", marginBottom: 10 }}>Reason: {submission.reason}</div>
+        <p className="sub-note"><strong>Reason:</strong> {submission.reason}</p>
       )}
 
       {rejecting && (
-        <textarea value={note} onChange={e => setNote(e.target.value)} rows={2}
-          placeholder="Optional note for the submitter..."
-          className="input" style={{ marginBottom: 10, resize: "vertical", padding: 10, fontSize: "0.875rem" }} />
+        <textarea
+          value={note}
+          onChange={e => setNote(e.target.value)}
+          rows={2}
+          placeholder="Optional note for the submitter (e.g., why it wasn't accepted)..."
+          className="sub-reject-input"
+        />
       )}
 
-      <div style={{ display: "flex", gap: 8 }}>
+      <div className="sub-actions">
         {rejecting ? (
           <>
-            <button onClick={() => setRejecting(false)} disabled={busy}
-              style={{ flex: 1, padding: "9px", borderRadius: "var(--radius-sharp)", background: "#F5F0EA", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit", color: "#5E4F3E" }}>
+            <button type="button" onClick={() => setRejecting(false)} disabled={busy} className="sub-btn sub-btn--ghost">
               Cancel
             </button>
-            <button onClick={() => handle('reject')} disabled={busy}
-              style={{ flex: 1, padding: "9px", borderRadius: "var(--radius-sharp)", background: "#A3271F", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-              Confirm Reject
+            <button type="button" onClick={() => handle("reject")} disabled={busy} className="sub-btn sub-btn--danger-solid">
+              <X size={16} aria-hidden /> Confirm Reject
             </button>
           </>
         ) : (
           <>
-            <button onClick={() => setRejecting(true)} disabled={busy}
-              style={{ flex: 1, padding: "9px", borderRadius: "var(--radius-sharp)", background: "#FDEDEC", color: "#A3271F", border: "1px solid #A3271F40", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-              Reject
+            <button type="button" onClick={() => setRejecting(true)} disabled={busy} className="sub-btn sub-btn--danger">
+              <X size={16} aria-hidden /> Reject
             </button>
-            <button onClick={() => handle('accept')} disabled={busy}
-              style={{ flex: 1, padding: "9px", borderRadius: "var(--radius-sharp)", background: "#2F6B5A", color: "white", border: "none", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
-              Accept
+            <button type="button" onClick={() => handle("accept")} disabled={busy} className="sub-btn sub-btn--accept">
+              <Check size={16} aria-hidden /> Accept
             </button>
           </>
         )}
       </div>
-    </div>
+    </article>
   );
 }
