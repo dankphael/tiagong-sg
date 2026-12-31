@@ -145,11 +145,6 @@ export default function ContributePage({ searchParams }) {
                   : <button key={t.id} type="button" className="home-card ways-card" onClick={t.onClick}>{inner}</button>;
               })}
             </div>
-            <Link href="/check" className="check-banner">
-              <span className="check-banner-cn" lang="zh-Hans" aria-hidden>看字</span>
-              <span className="check-banner-text"><strong><span lang="zh-Hans">帮忙看字</span> Check words</strong>Speak a dialect? Tell us if a word is right, ten at a time.</span>
-              <span className="check-banner-go">Start checking →</span>
-            </Link>
           </section>
 
           <WhatYouAdded rows={mine.submissions} wordName={wordName} meanings={meanings} onRecord={openRecord}

@@ -1,18 +1,18 @@
 'use client';
 
 import { useState } from "react";
-import { Wrench } from "lucide-react";
+import { Check, CheckCircle2, Wrench } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { ensureGuidelines } from "@/lib/guidelines";
+import { markWordChecked, refreshCheckStatus } from "@/lib/useCheckStatus";
 
-// "Fix this word" in the word's pop-up, for custodians of its dialect and
-// admins: characters, romanisation and meaning in one form, already filled
-// in. Server: api/review/fix. `entry` is the dictionary.json entry.
-const label = { display: "block", fontSize: "0.9375rem", fontWeight: 700, color: "#1B1511", margin: "0 0 4px" };
-const input = { width: "100%", minHeight: 48, fontSize: "1.0625rem", padding: "8px 12px", borderRadius: "var(--radius-sharp)", border: "1px solid var(--rule-strong)", marginBottom: 12, fontFamily: "inherit", boxSizing: "border-box", background: "var(--folio)", color: "#1B1511" };
-const btn = { minHeight: 48, padding: "0 18px", borderRadius: "var(--radius-sharp)", fontSize: "1rem", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 };
-
-export default function QuickFix({ entry }) {
+// Custodian-only controls inside the Dictionary word card (rendered only when
+// canModerate is true — custodians of this dialect and admins):
+// 1. 1-tap "Verify & remove AI draft" (or "Looks right ✓") to mark the entry
+//    accurate and remove the AI draft disclaimer immediately via /api/review/answer.
+// 2. "Fix this word" inline editor to override characters, romanisation, and
+//    meaning immediately via /api/review/fix.
+export default function QuickFix({ entry, checkStatus, isDraft }) {
   const { currentUser, showToast, refreshOverlay } = useApp();
   const was = {
     characters: entry.headword?.traditional || "",
@@ -23,8 +23,43 @@ export default function QuickFix({ entry }) {
   const [form, setForm] = useState(was);
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
+  const [verifying, setVerifying] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
+
+  const alreadyVerified = confirmed || (checkStatus?.speakers || 0) > 0;
   const changed = Object.keys(was).some(k => form[k].trim() && form[k].trim() !== was[k].trim());
   const set = k => e => setForm(f => ({ ...f, [k]: e.target.value }));
+
+  async function verifyAccurate() {
+    if (verifying || alreadyVerified) return;
+    setVerifying(true);
+    try {
+      const res = await fetch("/api/review/answer", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("auth_token")}`,
+        },
+        body: JSON.stringify({ entryId: entry.id, answer: "correct" }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showToast(d.error || "Couldn't save verification", "error");
+        return;
+      }
+      setConfirmed(true);
+      markWordChecked(entry.id);
+      refreshCheckStatus();
+      showToast(
+        isDraft ? "Verified — AI draft label removed" : "Marked as verified",
+        "success"
+      );
+    } catch {
+      showToast("Network error. Please try again.", "error");
+    } finally {
+      setVerifying(false);
+    }
+  }
 
   async function save(e) {
     e.preventDefault();
@@ -50,27 +85,63 @@ export default function QuickFix({ entry }) {
 
   if (!open) {
     return (
-      <button type="button" onClick={() => { setForm(was); setOpen(true); }} style={{ ...btn, width: "100%", background: "var(--vermilion)", color: "var(--folio)", border: "none", marginBottom: 16 }}>
-        <Wrench size={18} aria-hidden="true" /> Fix this word
-      </button>
+      <div className="cust-word-bar" role="region" aria-label="Custodian controls">
+        <div className="cust-word-bar-eyebrow">Custodian tools</div>
+        <div className="cust-word-bar-actions">
+          {alreadyVerified ? (
+            <span className="cust-word-btn cust-word-btn--verified" aria-live="polite">
+              <Check size={17} aria-hidden="true" />
+              Verified accurate
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={verifyAccurate}
+              disabled={verifying}
+              className="cust-word-btn cust-word-btn--verify"
+            >
+              <CheckCircle2 size={17} aria-hidden="true" />
+              {verifying
+                ? "Verifying…"
+                : isDraft
+                  ? "Verify & remove AI draft"
+                  : "Looks right"}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => { setForm(was); setOpen(true); }}
+            className="cust-word-btn cust-word-btn--fix"
+          >
+            <Wrench size={16} aria-hidden="true" />
+            Fix this word
+          </button>
+        </div>
+      </div>
     );
   }
+
   return (
-    <form onSubmit={save} aria-label="Fix this word" style={{ borderBlock: "1px solid var(--rule)", padding: "16px 0", marginBottom: 16 }}>
-      <label style={label} htmlFor="fix-characters">Characters</label>
-      <input id="fix-characters" lang="zh" maxLength={60} value={form.characters} onChange={set("characters")} style={{ ...input, fontFamily: "var(--font-chinese)", fontSize: "1.375rem" }} />
-      <label style={label} htmlFor="fix-romanisation">Romanisation</label>
-      <input id="fix-romanisation" maxLength={120} autoCapitalize="none" autoCorrect="off" spellCheck={false} value={form.romanisation} onChange={set("romanisation")} style={input} />
-      <label style={label} htmlFor="fix-english">Meaning in English</label>
-      <input id="fix-english" maxLength={300} value={form.english} onChange={set("english")} style={input} />
-      <label style={label} htmlFor="fix-note">Why? <span style={{ fontWeight: 400, color: "#5E4F3E" }}>(optional, everyone can see this)</span></label>
-      <input id="fix-note" maxLength={300} value={note} onChange={e => setNote(e.target.value)} style={input} />
-      <p style={{ fontSize: "0.9375rem", color: "#5E4F3E", lineHeight: 1.5, margin: "0 0 12px" }}>
+    <form onSubmit={save} aria-label="Fix this word" className="cust-fix-form">
+      <div className="cust-word-bar-eyebrow" style={{ marginBottom: 12 }}>Fix this word</div>
+      <label className="cust-fix-label" htmlFor="fix-characters">Characters</label>
+      <input id="fix-characters" lang="zh" maxLength={60} value={form.characters} onChange={set("characters")} className="cust-fix-input cust-fix-input--zh" />
+      <label className="cust-fix-label" htmlFor="fix-romanisation">Romanisation</label>
+      <input id="fix-romanisation" maxLength={120} autoCapitalize="none" autoCorrect="off" spellCheck={false} value={form.romanisation} onChange={set("romanisation")} className="cust-fix-input" />
+      <label className="cust-fix-label" htmlFor="fix-english">Meaning in English</label>
+      <input id="fix-english" maxLength={300} value={form.english} onChange={set("english")} className="cust-fix-input" />
+      <label className="cust-fix-label" htmlFor="fix-note">Why? <span className="cust-fix-opt">(optional, everyone can see this)</span></label>
+      <input id="fix-note" maxLength={300} value={note} onChange={e => setNote(e.target.value)} className="cust-fix-input" />
+      <p className="cust-fix-hint">
         Your fix takes effect immediately, superseding the original entry across the dictionary and recording pages.
       </p>
-      <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-        <button type="submit" disabled={!changed || saving} style={{ ...btn, background: "var(--vermilion)", color: "var(--folio)", border: "none", opacity: !changed || saving ? 0.55 : 1 }}>{saving ? "Saving…" : "Save fix"}</button>
-        <button type="button" disabled={saving} onClick={() => { setOpen(false); setForm(was); setNote(""); }} style={{ ...btn, background: "var(--folio)", color: "#1B1511", border: "1px solid var(--rule-strong)" }}>Cancel</button>
+      <div className="cust-word-bar-actions">
+        <button type="submit" disabled={!changed || saving} className="cust-word-btn cust-word-btn--fix">
+          {saving ? "Saving…" : "Save fix"}
+        </button>
+        <button type="button" disabled={saving} onClick={() => { setOpen(false); setForm(was); setNote(""); }} className="cust-word-btn cust-word-btn--cancel">
+          Cancel
+        </button>
       </div>
     </form>
   );

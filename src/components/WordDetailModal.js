@@ -138,7 +138,7 @@ export default function WordDetailModal({ word, fullWord, onClose, onContribute,
 
       {showDraft && <DraftNote />}
 
-      {canModerate && fullWord && <QuickFix key={fullWord.id} entry={fullWord} />}
+      {canModerate && fullWord && <QuickFix key={fullWord.id} entry={fullWord} checkStatus={checkStatus} isDraft={showDraft} />}
 
       {otherReadings.length > 0 && (
         <>

@@ -8,7 +8,7 @@ import { useApp } from "@/components/AppProvider";
 import { isDraftEntry } from "@/components/ui";
 import { topPronunciation } from "@/lib/topVoice";
 import { RecordMicIcon } from "@/components/icons";
-import { isChecked, useCheckStatus } from "@/lib/useCheckStatus";
+import { useCheckStatus } from "@/lib/useCheckStatus";
 import { playClip } from "@/lib/audioPlayback";
 import { wordsToSay } from "@/lib/wordsToSay.mjs";
 import { getLevelProgress, getNextLevel } from "@/data/xpSystem";
@@ -58,7 +58,8 @@ export function TodaysWord({ word, known }) {
   // No computer voice here: browsers read Hokkien, Teochew, Hakka and
   // Hainanese with a Mandarin voice, which teaches the wrong sound.
   const clip = word && topPronunciation(overlay.variants[word.id]);
-  const status = check?.speakers ? (isChecked(check) ? "Checked by speakers" : "Checked by 1 speaker")
+  const status = check?.speakers ? "Checked by custodian"
+    : word?.custodianFix ? "Fixed by custodian"
     : word && isDraftEntry(word) ? "AI draft: no speaker has checked it yet" : "Checked";
   const waiting = known ? undefined : { visibility: "hidden" };
 

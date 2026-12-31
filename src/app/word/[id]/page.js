@@ -4,6 +4,7 @@ import { query } from "@/lib/db";
 import { heardIds } from "@/lib/sprintVoices";
 import { getWord, wordTitle, wordDescription, wordShareText } from "@/lib/wordEntry";
 import { getEntryWithCustodianFixes } from "@/lib/custodianFixesServer";
+import { entryHash } from "@/lib/review";
 import SendToFamily from "@/components/SendToFamily";
 
 // One page per built-in dictionary word, so a shared link previews that word
@@ -29,16 +30,39 @@ async function hasRecording(w) {
   }
 }
 
+async function isCustodianChecked(w) {
+  try {
+    const hash = entryHash({
+      headword: { traditional: w.headword, romanized: w.romanisation },
+      definitions: w.definitions,
+    });
+    const { rows } = await query(
+      `SELECT 1 FROM entry_reviews
+        WHERE entry_id = $1 AND entry_hash = $2 AND counted AND answer = 'correct'
+        LIMIT 1`,
+      [w.id, hash]
+    );
+    return rows.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 async function getResolvedWord(id) {
   const w = getWord(id);
   if (!w) return null;
-  const patched = await getEntryWithCustodianFixes({
-    id: w.id,
-    headword: { traditional: w.headword, romanized: w.romanisation },
-    definitions: w.definitions,
-    pronunciations: w.pronunciations,
-  });
-  if (!patched?.custodianFix) return w;
+  const [patched, checked] = await Promise.all([
+    getEntryWithCustodianFixes({
+      id: w.id,
+      headword: { traditional: w.headword, romanized: w.romanisation },
+      definitions: w.definitions,
+      pronunciations: w.pronunciations,
+    }),
+    w.isDraft ? isCustodianChecked(w) : Promise.resolve(false),
+  ]);
+  if (!patched?.custodianFix) {
+    return checked ? { ...w, isDraft: false } : w;
+  }
   return {
     ...w,
     headword: patched.headword?.traditional || w.headword,

@@ -47,8 +47,8 @@ export async function POST(req) {
     });
     if (limited) return Response.json({ error: "That's a lot for one day. Thank you! Please come back tomorrow." }, { status: 429 });
 
-    const me = (await query(`SELECT custodian_dialects, ${VOICE_COLUMNS} FROM users WHERE id = $1`, [userId])).rows[0];
-    const counted = (me?.custodian_dialects || []).includes(entry.dialect);
+    const me = (await query(`SELECT account_type, custodian_dialects, ${VOICE_COLUMNS} FROM users WHERE id = $1`, [userId])).rows[0];
+    const counted = me?.account_type === 'admin' || (me?.custodian_dialects || []).includes(entry.dialect);
     // Known adult only (from the age screen's birth month and year).
     const publicVoice = me?.voice_public === true && isAdult(me);
 

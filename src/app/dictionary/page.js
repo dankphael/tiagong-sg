@@ -339,7 +339,7 @@ export default function DictionaryPage() {
       if (searchCategory !== "all" && p.category !== searchCategory) return false;
       if (savedOnly && !bookmarks[p.wordId]) return false;
       if (!passesVoiceFilter(show, p.variants)) return false;
-      if (show === "checked" && !isChecked(checks[p.wordId])) return false;
+      if (show === "checked" && !isChecked(checks[p.wordId]) && !p.custodianFix) return false;
       return true;
     });
 
