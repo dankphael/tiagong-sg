@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/components/AppProvider";
@@ -237,26 +238,33 @@ export default function RecordWord({ word, dialect }) {
             background: dialect.color || "var(--ink)",
             color: "var(--folio)",
             borderRadius: "var(--radius-word)",
-            padding: "28px 24px",
+            overflow: "hidden",
             textAlign: "center",
             boxShadow: "0 6px 20px rgba(27, 21, 17, 0.12)",
           }}
         >
-          <div style={{ fontSize: 15 * scale, fontWeight: 700, letterSpacing: "0.02em", opacity: 0.9, marginBottom: 8 }}>
-            <span lang="zh-Hans" style={zh}>{dialect.chinese}</span> · {dialect.name}
-          </div>
-          <div lang="zh-Hant" style={{ ...zh, fontSize: Math.round(58 * scale), fontWeight: 600, lineHeight: 1.18, wordBreak: "break-all" }}>
-            {word.characters}
-          </div>
-          <MeaningZh word={word} scale={scale} />
-          <div style={{ fontSize: 22 * scale, fontWeight: 600, marginTop: 8, opacity: 0.95 }}>
-            {word.english}
-          </div>
-          {word.romanisation && (
-            <div className="romanized" style={{ fontSize: 18 * scale, marginTop: 4, opacity: 0.85 }}>
-              {word.romanisation}
+          {word.picture && (
+            <div style={{ position: "relative", width: "100%", height: 200, background: "rgba(27, 21, 17, 0.2)" }}>
+              <Image src={word.picture} alt="" fill priority sizes="(max-width: 600px) 100vw, 560px" style={{ objectFit: "cover" }} />
             </div>
           )}
+          <div style={{ padding: "24px 24px 26px" }}>
+            <div style={{ fontSize: 15 * scale, fontWeight: 700, letterSpacing: "0.02em", opacity: 0.9, marginBottom: 8 }}>
+              <span lang="zh-Hans" style={zh}>{dialect.chinese}</span> · {dialect.name}
+            </div>
+            <div lang="zh-Hant" style={{ ...zh, fontSize: Math.round(58 * scale), fontWeight: 600, lineHeight: 1.18, wordBreak: "break-all" }}>
+              {word.characters}
+            </div>
+            <MeaningZh word={word} scale={scale} />
+            <div style={{ fontSize: 22 * scale, fontWeight: 600, marginTop: 8, opacity: 0.95 }}>
+              {word.english}
+            </div>
+            {word.romanisation && (
+              <div className="romanized" style={{ fontSize: 18 * scale, marginTop: 4, opacity: 0.85 }}>
+                {word.romanisation}
+              </div>
+            )}
+          </div>
         </section>
 
         {word.conceptId && <JumpToRecordings wordId={word.id} dialect={dialect.id} style={{ fontSize: 18 * scale }} />}
@@ -376,6 +384,11 @@ export default function RecordWord({ word, dialect }) {
     body = (
       <>
         <div style={{ textAlign: "center", margin: "8px 0 18px" }}>
+          {word.picture && (
+            <div style={{ position: "relative", width: "100%", height: 180, borderRadius: "var(--radius-word)", overflow: "hidden", marginBottom: 14, background: "var(--paper-warm)" }}>
+              <Image src={word.picture} alt="" fill priority sizes="(max-width: 600px) 100vw, 560px" style={{ objectFit: "cover" }} />
+            </div>
+          )}
           <h1 lang="zh-Hant" style={{ ...zh, fontSize: Math.round(64 * scale), fontWeight: 700, color: INK, lineHeight: 1.2, wordBreak: "break-all", margin: 0 }}>{word.characters || word.english}</h1>
           <MeaningZh word={word} scale={scale} />
           <div style={{ fontSize: 24 * scale, color: "#2F6B5A", fontWeight: 600, marginTop: 10 }}>{word.english}</div>

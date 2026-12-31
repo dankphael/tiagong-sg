@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { entryCard } from "@/lib/review";
 import { recordableEntry } from "@/lib/recordable";
+import { wordPicture } from "@/lib/wordPictures.mjs";
 import { dialects } from "@/data/staticData";
 import RecordWord from "@/components/record/RecordWord";
 
@@ -21,10 +22,11 @@ export default async function RecordWordPage({ params }) {
   const entry = recordableEntry(id);
   if (!entry || !(entry.headword?.traditional || entry.headword?.simplified)) notFound();
   const d = dialects.find(x => x.id === entry.dialect);
+  const pic = wordPicture(entry.id, entry.definitions?.[0]?.english)?.src || null;
   return (
     <RecordWord
-      word={entryCard(entry)}
-      dialect={{ id: entry.dialect, name: d?.name || entry.dialect, chinese: d?.chinese || "" }}
+      word={{ ...entryCard(entry), picture: pic }}
+      dialect={{ id: entry.dialect, name: d?.name || entry.dialect, chinese: d?.chinese || "", color: d?.color, seal: d?.seal }}
     />
   );
 }
