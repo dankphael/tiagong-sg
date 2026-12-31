@@ -5204,3 +5204,139 @@ html[data-member] .home-guest::before { content: "Loading your page…"; positio
   .adm-tabs { width: 100%; }
   .adm-tab { flex: 1; justify-content: center; padding: 0 10px; font-size: 0.85rem; }
 }
+
+/* ── Contribute First 100 Words: Tiles | List toggle & inline list view ── */
+.words-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.words-view-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--paper-warm);
+  border: 1px solid var(--rule);
+  gap: 2px;
+}
+.words-view-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.words-view-toggle button:active { transform: scale(0.98); }
+.words-view-toggle button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.words-view-toggle button[aria-pressed="true"] {
+  background: var(--folio);
+  color: var(--ink);
+  border-color: var(--rule);
+  box-shadow: var(--shadow-xs), var(--highlight-surface);
+}
+
+.word-board-list {
+  padding: 16px 18px;
+  border-radius: var(--radius-word);
+  background: var(--folio);
+  border: 1px solid var(--rule-subtle);
+  box-shadow: var(--highlight-surface), var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.word-board-list-loading {
+  padding: 20px;
+  text-align: center;
+  color: var(--ink-3);
+}
+.word-board-group-title {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.word-board-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.word-board-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--rule-subtle);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.word-board-row:hover {
+  background: var(--paper-warm);
+  transform: translateY(-1px);
+}
+.word-board-row:active { transform: scale(0.99); }
+.word-board-row.is-selected {
+  border-color: var(--tile, var(--vermilion));
+  box-shadow: 0 0 0 1px var(--tile, var(--vermilion));
+}
+.word-board-row-cn {
+  font-family: var(--font-chinese);
+  font-size: 1.375rem;
+  line-height: 1.1;
+  color: var(--ink);
+  min-width: 2.5rem;
+}
+.word-board-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.word-board-row-main strong {
+  font-size: 0.925rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.word-board-row-main .romanized {
+  font-size: 0.825rem;
+  color: var(--ink-3);
+}
+.word-board-row-badge {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.word-board-row-badge--jade { background: #e6efea; color: var(--jade); }
+.word-board-row-badge--ochre { background: #f5eddc; color: #7a5718; }
+.word-board-row-badge--vermilion { background: #fdedec; color: var(--vermilion); }
+
+@media (max-width: 767px) {
+  .word-board-rows { grid-template-columns: 1fr; }
+}

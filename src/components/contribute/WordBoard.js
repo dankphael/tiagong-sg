@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { LayoutGrid, List } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { ClockIcon, RecordMicIcon } from "@/components/icons";
 import { MicTestCard } from "@/components/contribute/SignedOutStudio";
@@ -17,6 +18,11 @@ const dialectOf = id => dialects.find(d => d.id === id);
 const colour = id => ({ "--tile": dialectOf(id)?.color });
 const recordHref = w => (w.conceptId ? `/record/${w.dialect}/${w.conceptId}` : `/record/${encodeURIComponent(w.id)}`);
 const STATE = { recorded: "recorded", waiting: "waiting for a check", needed: "not recorded yet" };
+const STATE_LABEL = {
+  recorded: { label: "Recorded", tone: "jade" },
+  waiting: { label: "Waiting", tone: "ochre" },
+  needed: { label: "Needs voice", tone: "vermilion" },
+};
 
 // The dialects on the list today. Only for the space their buttons take while
 // the list loads: what shows is what the list says.
@@ -30,22 +36,48 @@ function useList() {
   useEffect(() => {
     let live = true;
     fetch("/api/sprint?words=1").then(r => (r.ok ? r.json() : Promise.reject()))
-      .then(d => { if (live) setData(d.dialects || []); })
-      .catch(() => { if (live) setData([]); });
+      .then(d => { if (live) setData({ dialects: d.dialects || [], categories: d.categories || {} }); })
+      .catch(() => { if (live) setData({ dialects: [], categories: {} }); });
     return () => { live = false; };
   }, []);
-  return useMemo(() => data && data.map(d => ({
-    dialect: d.dialect,
-    words: d.words.map(w => ({ ...w, state: liveState(overlay, d.dialect, w) })),
-  })), [data, overlay]);
+  return useMemo(() => {
+    if (!data) return { list: null, categories: {} };
+    return {
+      categories: data.categories,
+      list: data.dialects.map(d => ({
+        dialect: d.dialect,
+        words: d.words.map(w => ({ ...w, state: liveState(overlay, d.dialect, w) })),
+      })),
+    };
+  }, [data, overlay]);
 }
 
-function Board({ list, dialect, onDialect, selected, onPick, onOtherWords }) {
+function Board({ list, categories, dialect, onDialect, selected, onPick, onOtherWords }) {
   const [all, setAll] = useState(false); // phones start with the first 30
+  const [viewMode, setViewMode] = useState("tiles"); // "tiles" | "list"
   const grid = useRef(null);
-  if (list?.length === 0) return null;
   const words = list?.find(d => d.dialect === dialect)?.words;
   const name = dialectOf(dialect)?.name;
+
+  const grouped = useMemo(() => {
+    if (!words) return [];
+    const catEntries = Object.entries(categories || {});
+    if (!catEntries.length) return [["all", "", words]];
+    const seen = new Set();
+    const out = [];
+    for (const [key, label] of catEntries) {
+      const items = words.filter(w => w.category === key);
+      if (items.length) {
+        out.push([key, label, items]);
+        seen.add(key);
+      }
+    }
+    const rest = words.filter(w => !seen.has(w.category));
+    if (rest.length) out.push(["other", "Other", rest]);
+    return out;
+  }, [words, categories]);
+
+  if (list?.length === 0) return null;
   const count = state => words.filter(w => w.state === state).length;
   const waiting = words ? count("waiting") : 0;
 
@@ -64,39 +96,98 @@ function Board({ list, dialect, onDialect, selected, onPick, onOtherWords }) {
             ? <><strong>{count("recorded")} of {words.length}</strong> have a real {name} voice.{waiting > 0 && ` ${waiting} waiting for a check.`} Tap any word to say it.</>
             : <><span className="sr-only">Loading the words…</span><span className="hold" aria-hidden><strong>0 of 100</strong> have a real Teochew voice. Tap any word to say it.</span></>}</p>
         </div>
-        <div className="words-tabs" role="group" aria-label="Dialect">
-          {!list && WHILE_LOADING.map(id => <button key={id} type="button" disabled className="hold" aria-hidden><span lang="zh-Hans">{dialectOf(id).chinese}</span> {dialectOf(id).name}</button>)}
-          {(list || []).map(d => (
-            <button key={d.dialect} type="button" aria-pressed={d.dialect === dialect} style={colour(d.dialect)} onClick={() => onDialect(d.dialect)}>
-              <span lang="zh-Hans">{dialectOf(d.dialect)?.chinese}</span> {dialectOf(d.dialect)?.name}
+        <div className="words-controls">
+          <div className="words-tabs" role="group" aria-label="Dialect">
+            {!list && WHILE_LOADING.map(id => <button key={id} type="button" disabled className="hold" aria-hidden><span lang="zh-Hans">{dialectOf(id).chinese}</span> {dialectOf(id).name}</button>)}
+            {(list || []).map(d => (
+              <button key={d.dialect} type="button" aria-pressed={d.dialect === dialect} style={colour(d.dialect)} onClick={() => onDialect(d.dialect)}>
+                <span lang="zh-Hans">{dialectOf(d.dialect)?.chinese}</span> {dialectOf(d.dialect)?.name}
+              </button>
+            ))}
+          </div>
+          <div className="words-view-toggle" role="group" aria-label="View mode">
+            <button type="button" aria-pressed={viewMode === "tiles"} onClick={() => setViewMode("tiles")}>
+              <LayoutGrid size={15} aria-hidden /> Tiles
             </button>
-          ))}
+            <button type="button" aria-pressed={viewMode === "list"} onClick={() => setViewMode("list")}>
+              <List size={15} aria-hidden /> List
+            </button>
+          </div>
         </div>
       </div>
-      <div ref={grid} className={`word-board${all ? " word-board--all" : ""}`} role="group" aria-label={name ? `100 words in ${name}` : undefined}>
-        {!words ? Array.from({ length: 100 }, (_, i) => <span key={i} className="word-tile" aria-hidden />) : words.map(w => {
-          const text = w.characters || w.english;
-          const props = {
-            className: `word-tile word-tile--${w.state}${[...text].length > 2 ? " word-tile--long" : ""}`,
-            "aria-label": `${text}, ${w.english}, ${STATE[w.state]}`,
-          };
-          const inner = <><span lang="zh-Hant">{text}</span>{w.state === "waiting" && <ClockIcon size={16} />}</>;
-          return onPick
-            ? <button key={w.id} type="button" {...props} aria-pressed={selected === w.id} onClick={() => onPick({ ...w, dialect })}>{inner}</button>
-            : <Link key={w.id} href={recordHref({ ...w, dialect })} prefetch={false} {...props}>{inner}</Link>;
-        })}
-      </div>
-      {words && !all && <button type="button" className="btn btn-rule words-more" onClick={showAll}>Show all {words.length} words</button>}
+
+      {viewMode === "tiles" ? (
+        <>
+          <div ref={grid} className={`word-board${all ? " word-board--all" : ""}`} role="group" aria-label={name ? `100 words in ${name}` : undefined}>
+            {!words ? Array.from({ length: 100 }, (_, i) => <span key={i} className="word-tile" aria-hidden />) : words.map(w => {
+              const text = w.characters || w.english;
+              const props = {
+                className: `word-tile word-tile--${w.state}${[...text].length > 2 ? " word-tile--long" : ""}`,
+                "aria-label": `${text}, ${w.english}, ${STATE[w.state]}`,
+              };
+              const inner = <><span lang="zh-Hant">{text}</span>{w.state === "waiting" && <ClockIcon size={16} />}</>;
+              return onPick
+                ? <button key={w.id} type="button" {...props} aria-pressed={selected === w.id} onClick={() => onPick({ ...w, dialect })}>{inner}</button>
+                : <Link key={w.id} href={recordHref({ ...w, dialect })} prefetch={false} {...props}>{inner}</Link>;
+            })}
+          </div>
+          {words && !all && <button type="button" className="btn btn-rule words-more" onClick={showAll}>Show all {words.length} words</button>}
+        </>
+      ) : (
+        <div className="word-board-list">
+          {!words ? (
+            <div className="word-board-list-loading">Loading words…</div>
+          ) : grouped.map(([key, label, items]) => (
+            <div key={key} className="word-board-group">
+              {label && <h3 className="word-board-group-title">{label}</h3>}
+              <ul className="word-board-rows">
+                {items.map(w => {
+                  const st = STATE_LABEL[w.state] || STATE_LABEL.needed;
+                  const inner = (
+                    <>
+                      <span className="word-board-row-cn" lang="zh-Hant">{w.characters || w.english}</span>
+                      <span className="word-board-row-main">
+                        <strong>{w.english}</strong>
+                        {w.romanisation && <span className="romanized">{w.romanisation}</span>}
+                      </span>
+                      <span className={`word-board-row-badge word-board-row-badge--${st.tone}`}>{st.label}</span>
+                    </>
+                  );
+                  return (
+                    <li key={w.id}>
+                      {onPick ? (
+                        <button
+                          type="button"
+                          className={`word-board-row${selected === w.id ? " is-selected" : ""}`}
+                          onClick={() => onPick({ ...w, dialect })}
+                        >
+                          {inner}
+                        </button>
+                      ) : (
+                        <Link href={recordHref({ ...w, dialect })} prefetch={false} className="word-board-row">
+                          {inner}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+
       <div className="words-foot">
         <ul className="words-key" aria-label="What the tiles mean">
           <li><span className="word-tile word-tile--recorded" aria-hidden />Recorded</li>
           <li><span className="word-tile word-tile--waiting" aria-hidden><ClockIcon size={16} /></span>Waiting for a check</li>
           <li><span className="word-tile word-tile--needed" aria-hidden />Needs a voice</li>
         </ul>
-        <div className="words-links">
-          <Link href="/sprint" className="btn-text-rule">See the words as a list →</Link>
-          {onOtherWords && <button type="button" className="btn-text-rule" onClick={onOtherWords}>Record other words, in any dialect →</button>}
-        </div>
+        {onOtherWords && (
+          <div className="words-links">
+            <button type="button" className="btn-text-rule" onClick={onOtherWords}>Record other words, in any dialect →</button>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -104,9 +195,9 @@ function Board({ list, dialect, onDialect, selected, onPick, onOtherWords }) {
 
 // Signed out: the board on its own.
 export default function WordBoard() {
-  const list = useList();
+  const { list, categories } = useList();
   const [chosen, setChosen] = useState(null);
-  return <Board list={list} dialect={chosen || list?.[0]?.dialect} onDialect={setChosen} />;
+  return <Board list={list} categories={categories} dialect={chosen || list?.[0]?.dialect} onDialect={setChosen} />;
 }
 
 // The words to offer, best first: no recording yet, sure of the writing, with
@@ -123,10 +214,12 @@ function offer(words) {
 
 // Signed in: "Can you say this?", then `children` (the member's standing),
 // then the board.
-export function MemberStudio({ children, onOtherWords }) {
+export function MemberStudio({ children, onOtherWords, initialDialect }) {
   const { currentUser, overlay } = useApp();
-  const list = useList();
-  const mine = currentUser?.dialectPicked && dialects.find(d => d.name === currentUser.languageInterest)?.id;
+  const { list, categories } = useList();
+  const preferred = (initialDialect && dialects.some(d => d.id === initialDialect) ? initialDialect : null)
+    || (currentUser?.dialectPicked && dialects.find(d => d.name === currentUser.languageInterest)?.id);
+  const mine = preferred;
   const [photos, setPhotos] = useState(null); // words for the dialects that aren't on the list
   const [waited, setWaited] = useState(false);
   const [word, setWord] = useState(null);
@@ -231,7 +324,7 @@ export function MemberStudio({ children, onOtherWords }) {
       )}
       {testing && <MicTestCard after={word && <Link href={recordHref(word)} prefetch={false} className="btn btn-ink">Record {text}</Link>} />}
       {children}
-      <Board list={list} dialect={boardDialect} onDialect={chooseDialect} selected={word?.id} onPick={pick} onOtherWords={onOtherWords} />
+      <Board list={list} categories={categories} dialect={boardDialect} onDialect={chooseDialect} selected={word?.id} onPick={pick} onOtherWords={onOtherWords} />
     </>
   );
 }
